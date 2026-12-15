@@ -104,7 +104,18 @@ def page_cours(p, prec, suiv, bib, maths):
                      f'<iframe title="Problème : {titre}" loading="lazy" data-src="{r}generateurs/{code}.html?embed=1"></iframe></section>')
     if p.get('problemes'):
         sur.append(f'<a href="#probleme-{p["problemes"][0][0]}">Problème{"s" if len(p["problemes"]) > 1 else ""}</a>')
-    corps.append(notes_html(p['notes']))
+    # notes : ne garder que celles dont l'appel figure dans la page (un exercice remplacé par un problème emporte ses notes), renumérotées
+    texte = ''.join(corps)
+    presents = [int(k) for k in re.findall(r'id="appel-(\d+)"', texte)]
+    notes = p['notes']
+    if len(presents) != len(notes) or presents != list(range(1, len(notes) + 1)):
+        nouv = {old: i for i, old in enumerate(presents, 1)}
+        def ren(m):
+            k = int(m.group(1))
+            return f'<sup class="appel"><a href="#note-{nouv[k]}" id="appel-{nouv[k]}">{nouv[k]}</a></sup>' if k in nouv else ''
+        corps = [re.sub(r'<sup class="appel"><a href="#note-(\d+)" id="appel-\d+">\d+</a></sup>', ren, c) for c in corps]
+        notes = [notes[k - 1] for k in presents if 0 < k <= len(notes)]
+    corps.append(notes_html(notes))
     qh = '' if p.get('eco') else qcm_cours.html(p['id'])
     if qh:
         corps.append(f'<div class="prose">{qh}</div>')

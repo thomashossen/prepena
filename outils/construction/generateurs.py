@@ -55,9 +55,9 @@ GENERATEURS = {
     'gest7': ('Le budget de trésorerie', []),
     'gest8': ('Les centres d’analyse', []),
 }
-# exercices statiques du LaTeX remplacés par le problème correspondant (chapitre 4 : finance) ; les autres restent dans le cours
+# exercices statiques du LaTeX remplacés par le problème correspondant (chapitre 4 : finance ; chapitre 5 : croissance et cycles), pour éviter les doublons
 REMPLACES = {lab for code, (t, labs) in GENERATEURS.items() for lab in labs
-             if code.startswith(('mcaf', 'der', 'cycl11'))}
+             if code.startswith(('mcaf', 'der', 'cycl'))}
 # placement par page pour les générateurs sans exercice du LaTeX correspondant (titre de page -> générateurs)
 PAR_PAGE = {
     "Décision d'achats et coûts de stockage": ['gest5'],
@@ -146,14 +146,14 @@ html .sol-card th, html .sol-card thead td, html .sol-card tr.total-row td, html
 main .context-block, main .context-block p, main .q-text, main .q-content, main .qt, main .enum-list > li, main .card-body > p,
 main .calc-box, main .calc-box p, main .calc-box li, main .method-box, main .method-box p, main .method-box li,
 main .persp-box, main .persp-box p, main .persp-box li, main .verdict-box, main .verdict-box p, main .dossier-inline,
-main .sol-card p, main .sol-card li, main #sol-content p, main #sol-content li, main .sol-q, main .card-body li, main .event-list > li
+main .sol-card p, main .sol-card li, main [id="sol-content"] p, main [id="sol-content"] li, main .sol-q, main .card-body li, main .event-list > li
 { font-family: 'Literata', Georgia, serif !important; font-size: 18px !important; line-height: 31px !important; font-weight: 400; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 main .calc-box :is(strong, b, em, i, span.pos, span.neg), main .method-box :is(strong, b, em, i), main .persp-box :is(strong, b, em, i),
 main .verdict-box :is(strong, b, em, i), main .sol-card li :is(strong, b, em, i), main .sol-card p :is(strong, b, em, i)
 { font-size: inherit !important; font-family: inherit !important; line-height: inherit !important; }
 main .calc-box span.formula { font-size: 17px !important; line-height: 1.6 !important; }
 /* titres d'étape du corrigé : comme les titres d'encadrés du cours */
-main .sol-sub, main .sol-sub .tt, main .box-title, main .sol-q, main .persp-box .sol-sub:not(.persp-titre)
+:root:root body main .sol-sub, :root:root body main .sol-sub .tt, :root:root body main .box-title, :root:root body main .sol-q, :root:root body main .persp-box .sol-sub:not(.persp-titre)
 { font-family: 'Public Sans', sans-serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #8A1E2C !important; text-align: left !important; }
 main .box-title { display: block; margin: 0 0 .5rem !important; }
 /* intertitres de l'énoncé (« Paramètres… », « Travail à faire ») et titre de la carte : même style que les titres d'étape */
@@ -161,9 +161,10 @@ main .card-body > p[style*="font-weight:600"], main .card-body > p[style*="font-
 { font-family: 'Public Sans', sans-serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #8A1E2C !important; text-align: left !important; }
 main .card-body > p[style*="font-weight:600"], main .card-body > p[style*="font-weight: 600"] { margin: 1.4rem 0 .6rem !important; }
 /* légendes et notes sous les tableaux et graphiques */
-main .table-caption, main .chart-cap, main .fig-caption, main .table-note, main .dtable caption
+:root:root body main :is(.table-caption, .chart-cap, .fig-caption, .table-note), :root:root body main .dtable caption,
+:root:root body main :is(p[style*="font-size:.8"], p[style*="font-size: .8"], p[style*="font-size:0.8"], p[style*="font-size: 0.8"])
 { font-family: 'Public Sans', sans-serif !important; font-size: 14px !important; line-height: 1.5 !important; font-style: normal !important; color: #5E584F !important; }
-main .table-caption, main .chart-cap, main .fig-caption { text-align: center !important; }
+:root:root body main :is(.table-caption, .chart-cap, .fig-caption) { text-align: center !important; }
 /* encadré de conclusion : étiquette et phrase-clef comme les encadrés du site */
 main .verdict-box .v-title { font-family: 'Public Sans', sans-serif !important; font-size: 12px !important; font-weight: 700 !important; letter-spacing: .08em; text-transform: uppercase; color: #8A1E2C !important; line-height: 1.4 !important; }
 main .verdict-box .v-main { display: block; font-family: 'Public Sans', sans-serif !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.4 !important; color: #8A1E2C !important; margin: .3rem 0 .4rem; }
@@ -171,6 +172,15 @@ main .verdict-box .v-main { display: block; font-family: 'Public Sans', sans-ser
 main table th, main table td, html.kit-embed main table th, html.kit-embed main table td
 { font-family: 'Public Sans', sans-serif !important; font-size: 14.5px !important; line-height: 1.4 !important; }
 main table td strong, main table th strong { font-family: inherit !important; }
+/* formules MathJax dans les tableaux : chiffres, opérateurs et texte dans la police du tableau (tableau homogène) */
+main table mjx-container :is(mjx-mn:not(mjx-sqrt mjx-mn), mjx-mtext, mjx-mo:not(.mjx-sop):not(.mjx-lop):not(mjx-surd > *)) > mjx-c,
+main table mjx-container mjx-mi > mjx-c { font-family: 'Public Sans', sans-serif !important; }
+main table mjx-container :is(mjx-mn:not(mjx-sqrt mjx-mn), mjx-mtext, mjx-mo:not(.mjx-sop):not(.mjx-lop):not(mjx-surd > *), mjx-mi) > mjx-c::before
+{ font-family: 'Public Sans', sans-serif !important; display: inline !important; width: auto !important; padding: 0 !important; }
+main table mjx-container mjx-mi > mjx-c { font-style: italic; }
+main table mjx-container[jax="CHTML"] { font-size: 100% !important; }
+/* graphiques des corrigés : axes et légendes en Public Sans, comme les figures du cours */
+main svg text { font-family: 'Public Sans', sans-serif !important; }
 """
 
 CORRIGE_JS = r"""
