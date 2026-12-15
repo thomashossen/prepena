@@ -205,6 +205,9 @@ def tout(base, chapitres, pages, ctx, bib, maths):
             ecrire_fichier(base, ch['url'], page_simple(ch['url'], f'Chapitre {ch["num"]}', c, 'cours'))
             continue
         prem = next((p for p in pages if p['chap'] is ch), None)
-        ecrire_fichier(base, ch['url'], page_chapitre(ch, bib, maths, prem))
+        doc_ch = page_chapitre(ch, bib, maths, prem)
+        ecrire_fichier(base, ch['url'], doc_ch)
+        # les notions définies sur la page d'ouverture du chapitre entrent aussi au glossaire
+        rendus.append((ch['url'], f'Ch.\u00a0{ch["num"]} {ch["titre"]}', doc_ch))
     import annexes
     annexes.ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_fichier, extraire_termes, lettre)

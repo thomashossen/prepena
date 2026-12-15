@@ -72,6 +72,7 @@ CRITERES = {
 }
 
 AFF = {}
+CLE_G = {}  # clé d'une notion dans les données de l'infobulle (glossaire-donnees.js)
 DIFF = {1: 'sujet accessible, en deçà des exigences habituelles', 2: 'difficulté attendue au concours',
         3: 'sujet complexe', 4: 'sujet au-delà des exigences usuelles'}
 
@@ -213,7 +214,7 @@ def grille_html(ep, s, typ, glos_aff, ident, auteurs):
     nk = [(k, AFF.get(k, k)) for k in notions(s['corrige'], glos_aff)]
     if nk:
         att.append('<dt>Notions mobilisées</dt><dd>' + ' · '.join(
-            f'<a href="../glossaire.html#{ident(k)}">{esc(aff)}</a>' for k, aff in nk) + '</dd>')
+            f'<a class="notion" data-terme="{esc(CLE_G.get(k, k))}" href="../glossaire.html#{ident(k)}">{esc(aff)}</a>' for k, aff in nk) + '</dd>')
     au = auteurs_cites(s['corrige'], s['refs'], auteurs)
     if au:
         att.append('<dt>Auteurs cités</dt><dd>' + ' · '.join(f'<a href="../auteurs/{sl}.html">{esc(n)}</a>' for n, sl in au) + '</dd>')
@@ -306,6 +307,59 @@ def _cle_tri(h):
     t = BeautifulSoup(h, 'html.parser').get_text().lower()
     t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode()
     return re.sub(r'^(d|de|du|des|la|le|les|l)[\s’\']+', '', re.sub(r'^[^a-z0-9]+', '', t))
+
+
+def _cle_nom(t):
+    t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z]', '', t)
+
+
+def lier_citations(corps, bib, n):
+    """Relie chaque citation auteur-date du corrigé (« Piketty (2013) », « (André et Guillot, 2014) ») à son entrée de bibliographie."""
+    index = {}
+    for i, b in enumerate(bib, 1):
+        t = BeautifulSoup(b, 'html.parser').get_text(' ')
+        an = re.search(r'\((\d{4})[a-z]?[,)]', t)
+        if not an:
+            continue
+        auteurs = t[:an.start()]
+        noms = re.findall(r'([A-ZÀ-Ý][\wÀ-ÿ’\'\-]+(?:\s+[A-ZÀ-Ý][\wÀ-ÿ’\'\-]+)?),', auteurs) or [auteurs.strip().split('(')[0].strip()]
+        for nom in noms[:1] + [auteurs.strip()]:
+            for variante in (nom, nom.split()[-1] if nom.split() else nom):
+                index.setdefault((_cle_nom(variante), an.group(1)), i)
+    if not index:
+        return corps
+    soup = BeautifulSoup(corps, 'html.parser')
+    NOM = r'[A-ZÀ-Ý][\wÀ-ÿ’\'\-]+(?:\s+(?:de|von|van|d’)\s*[A-ZÀ-Ý][\wÀ-ÿ’\'\-]+)?'
+    narratif = re.compile(r'(' + NOM + r')((?:\s+et\s+al\.)|(?:\s*(?:&|et)\s*' + NOM + r'))?\s*\((\d{4})[a-z]?\)')
+    entre = re.compile(r'(' + NOM + r')((?:\s+et\s+al\.)|(?:\s*(?:&|et)\s*' + NOM + r'))?,\s*(\d{4})[a-z]?(?=\s*[;),])')
+    def remplacer(texte):
+        morceaux, pos = [], 0
+        trouves = sorted([m for m in narratif.finditer(texte)] + [m for m in entre.finditer(texte)], key=lambda m: m.start())
+        for m in trouves:
+            if m.start() < pos:
+                continue
+            i = index.get((_cle_nom(m.group(1)), m.group(3)))
+            if not i:
+                continue
+            morceaux.append(esc_txt(texte[pos:m.start()]))
+            morceaux.append(f'<a class="cite" href="#bib-{n}-{i}">{esc_txt(re.sub(r" &amp; | & ", " et ", m.group(0)))}</a>')
+            pos = m.end()
+        if not morceaux:
+            return None
+        morceaux.append(esc_txt(texte[pos:]))
+        return ''.join(morceaux)
+    for noeud in list(soup.find_all(string=True)):
+        if noeud.find_parent(['a', 'h3', 'h4', 'h5', 'code']) is not None:
+            continue
+        h = remplacer(str(noeud))
+        if h is not None:
+            noeud.replace_with(BeautifulSoup(h, 'html.parser'))
+    return str(soup)
+
+
+def esc_txt(t):
+    return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
 
 def bibliographie(refs):
@@ -440,8 +494,9 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
                                               r'<p class="proposition"><strong>\1</strong>', s['corrige']))
         bib = bibliographie(s['refs'])
         if bib:
+            corps = lier_citations(corps, bib, s['n'])
             corps += ('<section class="biblio ann-biblio"><h3 class="biblio-titre">Bibliographie du corrigé</h3>'
-                      + ''.join(f'<p>{b}</p>' for b in bib) + '</section>')
+                      + ''.join(f'<p id="bib-{s["n"]}-{i}">{b}</p>' for i, b in enumerate(bib, 1)) + '</section>')
         h.append(f'<section class="ann-corrige" id="{ancre}"><h2>{t2}</h2>'
                  + (f'<p class="ann-titre-rappel">{esc(s["titre"])}</p>' if plusieurs else '') +
                  f'<details class="ann-det"><summary>Afficher le corrigé</summary>'
@@ -467,6 +522,8 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
     glos.sort(key=lambda x: -len(x[0]))
     AFF.clear()
     AFF.update({k: f['aff'] for k, f in fiches.items()})
+    CLE_G.clear()
+    CLE_G.update({k: sorted(f['cles'])[0] for k, f in fiches.items() if f.get('cles')})
     glos_aff = glos
     pages = {}
     titres = {}

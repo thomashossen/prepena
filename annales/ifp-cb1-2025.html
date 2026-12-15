@@ -6,8 +6,8 @@
 <title>IFP · Concours blanc n° 1 · 2025 — Prép’ENA</title>
 
 <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=202612151649">
-<link rel="stylesheet" href="../assets/css/site.css?v=202612151649">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=202612151813">
+<link rel="stylesheet" href="../assets/css/site.css?v=202612151813">
 </head>
 <body data-racine="../">
 <a class="saut" href="#contenu">Aller au contenu</a><header class="barre"><div class="barre-in"><button type="button" class="btn-menu" aria-label="Sommaire du chapitre" aria-expanded="false" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1B18" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button><a class="marque" href="../index.html"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><polygon points="4,13.5 20,4.5 36,13.5" fill="#8A1E2C"></polygon><rect x="4" y="15" width="32" height="2.5" fill="#8A1E2C"></rect><rect x="8" y="26" width="5" height="8" fill="#8A1E2C"></rect><rect x="17.5" y="22" width="5" height="12" fill="#8A1E2C"></rect><rect x="27" y="19" width="5" height="15" fill="#8A1E2C"></rect><rect x="4" y="34.5" width="32" height="2.5" fill="#8A1E2C"></rect></svg><span>Prép’ENA</span></a><nav class="onglets" aria-label="Navigation principale"><a href="../index.html">Cours</a><a href="../glossaire.html">Glossaire</a><a href="../auteurs.html">Auteurs</a><a href="../qrc.html">QRC</a><a href="../annales.html" aria-current="page">Annales</a><a href="../problemes.html">Problèmes</a><a href="../chiffres-clefs.html">Chiffres clefs</a><a href="../chronologie.html">Chronologie</a></nav><div class="outils-barre"><div class="langue" role="group" aria-label="Langue"><a class="actif" href="#" aria-current="true">FR</a><span aria-disabled="true" title="Version anglaise en préparation" lang="en">EN</span></div><button type="button" class="btn-recherche" data-recherche><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E584F" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button></div></div></header>
@@ -15,30 +15,25 @@
 <p class="q"><span class="q-n">1</span>Qu’est-ce qu’un jeu statique à n joueurs (n étant un nombre entier au moins égal à 2) en information complète ? Donner une définition intuitive. Comment modélise-t-on l’issue du jeu ? Autrement dit, vous devez définir les quatre termes suivants : jeu, jeu statique, fonction de gain et jeu en information complète.</p>
 <p class="q"><span class="q-n">2</span>La matrice des gains (représentation normale du jeu) est donnée ci-dessous :</p>
 <div class="tableau"><table>
-<colgroup>
-<col/>
-<col/>
-<col/>
-<col/>
-</colgroup>
+
 <thead>
-<tr>
+<tr class="header">
 <th colspan="2" rowspan="2"></th>
 <th colspan="2"><strong>Entreprise <em>B</em></strong></th>
 </tr>
-<tr>
+<tr class="odd">
 <th><strong>Publicité</strong></th>
 <th><strong>Pas de pub</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td rowspan="2"><strong>Entreprise <em>A</em></strong></td>
 <td><strong>Publicité</strong></td>
 <td>(10, 5)</td>
 <td>(15, 0)</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>Pas de publicité</strong></td>
 <td>(6, 8)</td>
 <td>(10, 2)</td>
@@ -48,30 +43,25 @@
 <p>Après avoir rappelé la définition d’une stratégie dominante et de stratégie strictement dominée, déterminer le ou les équilibre(s) de Nash en stratégie pure du jeu.</p>
 <p class="q"><span class="q-n">3</span>À la suite d’une modification du contexte concurrentiel, les gains de l’entreprise A évoluent. La nouvelle matrice des gains est représentée ci-dessous :</p>
 <div class="tableau"><table>
-<colgroup>
-<col/>
-<col/>
-<col/>
-<col/>
-</colgroup>
+
 <thead>
-<tr>
+<tr class="header">
 <th colspan="2" rowspan="2"></th>
 <th colspan="2"><strong>Entreprise <em>B</em></strong></th>
 </tr>
-<tr>
+<tr class="odd">
 <th><strong>Publicité</strong></th>
 <th><strong>Pas de pub</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td rowspan="2"><strong>Entreprise <em>A</em></strong></td>
 <td><strong>Publicité</strong></td>
 <td>(10, 10)</td>
 <td>(15, 0)</td>
 </tr>
-<tr>
+<tr class="even">
 <td><strong>Pas de publicité</strong></td>
 <td>(6, 8)</td>
 <td>(20, 20)</td>
@@ -81,73 +71,67 @@
 <p>Après avoir rappelé la définition d’un équilibre de Nash, à la fois intuitivement et mathématiquement, déterminer le ou les équilibre(s) de Nash en stratégie pure du jeu.</p>
 <p class="q"><span class="q-n">4</span>Reprenant la matrice des gains de la question précédente, on suppose que les deux entreprises ont fait le choix de faire de la publicité. Une telle situation est-elle logique ? Quelle mesure pourrait envisager la puissance publique pour forcer les deux protagonistes à renoncer tous deux à la publicité ?</p></div></div></div><div class="minuteur" data-duree="10800"><span class="m-lab">Composer en temps limité</span><span class="m-temps" aria-live="off">3:00:00</span><button type="button" class="b-plein" data-m="go">Démarrer</button><button type="button" class="b-filet" data-m="raz">Réinitialiser</button></div></section><section class="ann-corrige" id="sujet-1"><h2>Corrigé du sujet n° 1</h2><p class="ann-titre-rappel">L’efficacité de la politique monétaire en Europe</p><details class="ann-det"><summary>Afficher le corrigé</summary><p class="ann-avert">Rédigé hors des conditions de l’épreuve, ce corrigé est plus développé qu’une copie en temps limité : il montre ce vers quoi tendre.</p><div class="corrige-texte"><div class="encadre-remarque"><p><em>Remarques : cet exercice rentre dans la partie « La monnaie. Les politiques monétaires » du programme d’analyse économique du concours d’inspecteur des finances publiques (IFP). La problématique de la politique monétaire a été explicitement traité dans le sujet de dissertation 2021 du concours IFP (« Les politiques monétaires non conventionnelles »), bien que l’axe adopté diffère de la dissertation présentement traitée.</em></p></div>
 <p>Les objectifs d’une banque centrale, architecte de la politique monétaire, s’articulent autour de trois volets : (i) émettre de la monnaie fiduciaire de sorte à réguler la masse monétaire, afin de favoriser la croissance économique tout en maintenant la stabilité des taux de change ; (ii) garantir la stabilité des prix grâce aux taux directeurs, qui correspondent aux taux fixés au jour de le jour pour prêter de l’argent aux banques commerciales et pour rémunérer les dépôts que celles-ci effectuent auprès de la banque centrale ; (iii) prêter de l’argent aux banques commerciales, la banque centrale jouant alors le rôle de « prêteur en dernier ressort ». La banque centrale aide ainsi à maintenir la stabilité financière en assurant la continuité du système financier, en empêchant les faillites en cascade et en préservant la confiance dans le système bancaire.</p>
-<p>En France, la politique monétaire englobe l’ensemble des actions et des décisions de la Banque de France, sous la tutelle de la Banque centrale européenne (BCE), visant à maintenir une économie stable. Si la Banque de France ne fixe pas elle-même les objectifs macroéconomiques, elle joue toutefois un rôle essentiel dans la mise en œuvre de la politique monétaire définie par la BCE : cette dernière, ayant pour impératif la stabilité des prix avec un taux d’inflation cible de 2 %, utilise en effet les données fournies par la Banque de France et des banques centrales des dix-neuf autres pays de la zone euro dans son processus de décision. Cette cible est toutefois difficile à atteindre ; Christine Lagarde, présidente de la BCE, a en effet souligné dans sa conférence du 20 septembre 2022 que « l’inflation globale, encore négative en décembre 2020, a augmenté de 9,4 points de pourcentage par rapport au creux atteint pendant la pandémie, s’établissant à son plus haut ni- veau » en août 2022 (Lagarde, 2022). Les pressions inflationnistes des dernières années, bien plus fortes et durables qu’anticipées, ont été exacerbées par la crise du Covid-19 et le conflit russo-ukrainien, qui ont perturbé les chaînes d’approvisionnement et ont renchéri les prix de l’énergie et des matières premières. Certes, le taux d’inflation annuel dans la zone euro est retombé à 2,4 % en novembre 2023 (Eurostat, 2023) ; mais cette désinflation résulte d’une remontée sans précédent des taux directeurs de la BCE, qui ont bondi de 0,5 % en juillet 2022 à 4,5 % en septembre 2023 (BCE, 2023). Or la hausse des taux d’intérêt met en péril la croissance économique : le modèle Mésange, modèle macroéconomique trimestriel de l’INSEE et de la direction générale du Trésor (DGT) repris d’Allard-Prigent et al. (2002), rappelle en effet qu’un choc monétaire de 100 points de base (ou 1 %) sur les taux directeurs de la banque centrale se traduit par une baisse du produit intérieur brut (PIB) de 0,2 % au bout d’un an, 0,8 % au bout de trois ans et de 3 % à long terme ; cette baisse s’explique notamment par la forte chute de l’investissement de 2,7 % au bout de 3 ans (Bardaji et al., 2017).</p>
+<p>En France, la politique monétaire englobe l’ensemble des actions et des décisions de la Banque de France, sous la tutelle de la Banque centrale européenne (BCE), visant à maintenir une économie stable. Si la Banque de France ne fixe pas elle-même les objectifs macroéconomiques, elle joue toutefois un rôle essentiel dans la mise en œuvre de la politique monétaire définie par la BCE : cette dernière, ayant pour impératif la stabilité des prix avec un taux d’inflation cible de 2 %, utilise en effet les données fournies par la Banque de France et des banques centrales des dix-neuf autres pays de la zone euro dans son processus de décision. Cette cible est toutefois difficile à atteindre ; Christine Lagarde, présidente de la BCE, a en effet souligné dans sa conférence du 20 septembre 2022 que « l’inflation globale, encore négative en décembre 2020, a augmenté de 9,4 points de pourcentage par rapport au creux atteint pendant la pandémie, s’établissant à son plus haut ni- veau » en août 2022 (Lagarde, 2022). Les pressions inflationnistes des dernières années, bien plus fortes et durables qu’anticipées, ont été exacerbées par la crise du Covid-19 et le conflit russo-ukrainien, qui ont perturbé les chaînes d’approvisionnement et ont renchéri les prix de l’énergie et des matières premières. Certes, le taux d’inflation annuel dans la zone euro est retombé à 2,4 % en novembre 2023 (<a class="cite" href="#bib-1-9">Eurostat, 2023</a>) ; mais cette désinflation résulte d’une remontée sans précédent des taux directeurs de la BCE, qui ont bondi de 0,5 % en juillet 2022 à 4,5 % en septembre 2023 (BCE, 2023). Or la hausse des taux d’intérêt met en péril la croissance économique : le modèle Mésange, modèle macroéconomique trimestriel de l’INSEE et de la direction générale du Trésor (DGT) repris d’<a class="cite" href="#bib-1-1">Allard-Prigent et al. (2002)</a>, rappelle en effet qu’un choc monétaire de 100 points de base (ou 1 %) sur les taux directeurs de la banque centrale se traduit par une baisse du produit intérieur brut (PIB) de 0,2 % au bout d’un an, 0,8 % au bout de trois ans et de 3 % à long terme ; cette baisse s’explique notamment par la forte chute de l’investissement de 2,7 % au bout de 3 ans (<a class="cite" href="#bib-1-5">Bardaji et al., 2017</a>).</p>
 <p>Le contrôle actuel de l’inflation n’est-il pas dès lors une victoire à la Pyrrhus ? Dans quelle mesure la politique monétaire peut-elle être efficace en Europe ?</p>
 <p>Après avoir montré que les politiques monétaires peuvent mettre en péril la croissance économique européenne (I), nous mettrons en exergue les conditions d’efficacité de la politique monétaire (II).</p>
 <h3 class="c-titre">I. Les politiques monétaires peuvent mettre en péril la croissance économique</h3>
 <p>Aussi bien une politique de taux directeurs élevés (A) qu’une politique de taux directeurs bas (B) semble inadaptée à la situation européenne actuelle</p>
 <h4 class="c-titre">A. Les limites d’une politique de taux directeurs élevés</h4>
 <p>Le premier levier des banques centrales (BC) pour juguler l’inflation est de rehausser leur taux directeur, ce qui rend plus difficile l’investissement des entreprises</p>
-<p>En effet, la demande de capital et, par conséquent, l’investissement à long terme sont étroitement liés au coût du capital ; cette relation découle de la théorie microéconomique standard, selon laquelle les entreprises optent pour la combinaison optimale de capital et de travail visant à maximiser leurs profits. Une augmentation du coût du capital incite alors les entreprises à substituer du travail au capital, entraînant une diminution de l’investissement. Plus précisément, l’élasticité à long terme de l’investissement par rapport à ce coût d’utilisation est estimée à 0,44 dans le modèle Mésange ; en supposant un taux de dépréciation du capital de 10 %, des taux nominaux initiaux à 0 %, et en négligeant les primes de risque, une augmentation d’un point de pourcentage du taux d’intérêt entraîne à long terme une réduction de l’investissement de 5 % (Aurissergues, 2022). En outre, l’augmentation du coût du capital se traduit par une hausse des coûts de production, impactant les prix de vente, induisant in fine une inflation et une perte de compétitivité. Bien que cet effet positif des hausses de taux d’intérêt sur les prix via le canal du coût du capital ait été récemment exploré (Portier, Beaudry &amp; Hou, 2022), il est important de noter que sa détection est complexe avec des méthodes empiriques plus agnostiques, telles que les modèles VAR sans restriction ou les projections locales. Bien que des effets positifs à court terme sur les prix soient parfois observés, les résultats deviennent souvent non significatifs ou clairement négatifs à des horizons temporels plus étendus (Miranda-Agrippino &amp; Ricco, 2021) : loin de juguler l’inflation, la hausse des taux directeurs semble donc in fine la renforcer à long terme.</p>
+<p>En effet, la demande de capital et, par conséquent, l’investissement à long terme sont étroitement liés au coût du capital ; cette relation découle de la théorie microéconomique standard, selon laquelle les entreprises optent pour la combinaison optimale de capital et de travail visant à maximiser leurs profits. Une augmentation du coût du capital incite alors les entreprises à substituer du travail au capital, entraînant une diminution de l’investissement. Plus précisément, l’élasticité à long terme de l’investissement par rapport à ce coût d’utilisation est estimée à 0,44 dans le modèle Mésange ; en supposant un taux de dépréciation du capital de 10 %, des taux nominaux initiaux à 0 %, et en négligeant les primes de risque, une augmentation d’un point de pourcentage du taux d’intérêt entraîne à long terme une réduction de l’investissement de 5 % (<a class="cite" href="#bib-1-2">Aurissergues, 2022</a>). En outre, l’augmentation du coût du capital se traduit par une hausse des coûts de production, impactant les prix de vente, induisant in fine une inflation et une perte de compétitivité. Bien que cet effet positif des hausses de taux d’intérêt sur les prix via le canal du coût du capital ait été récemment exploré (Portier, Beaudry &amp; Hou, 2022), il est important de noter que sa détection est complexe avec des méthodes empiriques plus agnostiques, telles que les modèles VAR sans restriction ou les projections locales. Bien que des effets positifs à court terme sur les prix soient parfois observés, les résultats deviennent souvent non significatifs ou clairement négatifs à des horizons temporels plus étendus (Miranda-Agrippino &amp; Ricco, 2021) : loin de juguler l’inflation, la hausse des taux directeurs semble donc in fine la renforcer à long terme.</p>
 <h4 class="c-titre">B. Les limites d’une politique de taux directeurs faibles</h4>
-<p>Inversement, en période d’inflation très faible, les BC ont depuis la crise financière de 2008 adopté des politiques monétaires dites « non conventionnelles ». Ainsi, entre janvier 2015 et décembre 2018, la BCE était parvenue à maintenir des taux d’intérêt bas grâce à une politique d’assouplissement quantitatif (quantitative easing, QE). Le QE se manifeste par l’achat massif et prolongé sur le marché secondaire d’actifs, principalement des obligations émises par les États de la zone euro, auprès des banques (en conformité avec les traités européens qui prohibent le financement direct des États par les banques centrales lors de l’émission sur le marché primaire). L’achat massif de titres par les banques centrales injecte en effet de la liquidité dans l’économie, entraînant une baisse des taux d’intérêt. Ce mécanisme agit de manière indirecte contre le risque de déflation (baisse des prix) et le ralentissement de la croissance : en effet, la baisse des taux stimule le crédit aux entreprises et aux ménages ; selon les estimations de la BCE, le QE européen aurait ainsi contribué à accroître l’activité économique dans la zone euro d’environ 1,9 % sur la période de 2016 à 2020 (Banque de France, 2019). Cependant, les politiques de QE, en ce qu’elles renforcent la demande, génèrent également de l’inflation : elles sont donc inadaptées en période inflationniste comme actuellement. Comment construire des politiques monétaires efficaces dans la situation économique actuelle ?</p>
+<p>Inversement, en période d’inflation très faible, les BC ont depuis la crise financière de 2008 adopté des politiques monétaires dites « non conventionnelles ». Ainsi, entre janvier 2015 et décembre 2018, la BCE était parvenue à maintenir des taux d’intérêt bas grâce à une politique d’assouplissement quantitatif (quantitative easing, QE). Le QE se manifeste par l’achat massif et prolongé sur le marché secondaire d’actifs, principalement des obligations émises par les États de la zone euro, auprès des banques (en conformité avec les traités européens qui prohibent le financement direct des États par les banques centrales lors de l’émission sur le marché primaire). L’achat massif de titres par les banques centrales injecte en effet de la liquidité dans l’économie, entraînant une baisse des taux d’intérêt. Ce mécanisme agit de manière indirecte contre le risque de déflation (baisse des prix) et le ralentissement de la croissance : en effet, la baisse des taux stimule le crédit aux entreprises et aux ménages ; selon les estimations de la BCE, le QE européen aurait ainsi contribué à accroître l’activité économique dans la zone euro d’environ 1,9 % sur la période de 2016 à 2020 (<a class="cite" href="#bib-1-4">Banque de France, 2019</a>). Cependant, les politiques de QE, en ce qu’elles renforcent la demande, génèrent également de l’inflation : elles sont donc inadaptées en période inflationniste comme actuellement. Comment construire des politiques monétaires efficaces dans la situation économique actuelle ?</p>
 <h3 class="c-titre">II. Les conditions d’efficacité de la politique monétaire</h3>
 <p>Pour qu’une politique monétaire soit efficace, elle doit être assurée par une autorité monétaire indépendante des gouvernements (A), ce qui n’exclut pas pour autant la nécessité d’une coordination entre politique monétaire et politique budgétaire (B).</p>
 <h4 class="c-titre">A. L’indépendance des banques centrales</h4>
-<p>D’un côté, des taux directeurs trop élevés obèrent la croissance économique, et risquent même de générer de l’inflation à long terme ; de l’autre, des taux trop faibles, s’ils stimulent l’économie, engendrent une spirale inflationniste à court terme. Si l’on considère que l’objectif de la BCE est de contenir l’inflation à hauteur de 2 % par an, le maintien de taux directeurs élevés apparaît donc actuellement comme la politique du moindre mal : c’est la raison pour laquelle 60 % des économistes interrogés par Reuters ne prévoient pas de baisse des taux directeurs de la BCE avant au moins juillet 2024 (La Tribune, 2023). Mais alors la politique monétaire restrictive de la BCE vient en opposition avec la politique budgétaire des gouvernements qui, elle, vise à soutenir la croissance économique. Plus précisément, le maintien d’une inflation faible est corrélé, comme l’indique la courbe de Phillips, à un taux de chômage élevé : les objectifs du gouvernement et de la banque centrale s’opposent alors. C’est pourquoi la politique monétaire, pour être efficace, doit être indépendante de la politique budgétaire menée par les gouvernements. Dans ce contexte, la crédibilité des BC repose sur sa capacité à respecter leurs propres annonces de politique monétaire et à bannir les politiques discrétionnaires : le banquier central se lie les mains tel Ulysse face aux sirènes (Elster, 1986) ; cela se matérialise par la mise en place d’un banquier central conservateur ayant une forte aversion pour l’inflation (Rogoff, 1985). Ce n’est que ce conservatisme qui permet aux BC d’échapper au risque d’incohérence temporelle (Kydland &amp; Prescott, 1977), c’est-à-dire au risque qu’une annonce optimale à la date t puisse cesser de l’être à la date t + 1, incitant alors la BC à s’écarter du choix annoncé en t. Or une telle situation génèrerait un biais inflationniste : les agents, conscients de l’incohérence temporelle, intègreraient dans leurs décisions le non-respect futur des engagements de la BC, de telle sorte à aboutir à un niveau d’inflation supérieur à celui annoncé sans que le niveau de l’emploi soit effectivement supérieur à celui de long terme (Barro &amp; Gordon, 1983). Ce biais, lié à la tentation du non-respect des engagements initiaux en matière d’inflation, porterait in fine un coup à la crédibilité des autorités monétaires. Or le manque de crédibilité entraîne une baisse de la confiance des investisseurs envers le pays, ce qui augmente de la prime de risque du pays, et donc les taux d’intérêts exigés par les investisseurs, jusqu’à provoquer des retraits des capitaux : on estime par exemple que 80 milliards d’euros ont fui la Grèce en 2010 (Renier, Duval &amp; Toulon, 2015).</p>
+<p>D’un côté, des taux directeurs trop élevés obèrent la croissance économique, et risquent même de générer de l’inflation à long terme ; de l’autre, des taux trop faibles, s’ils stimulent l’économie, engendrent une spirale inflationniste à court terme. Si l’on considère que l’objectif de la BCE est de contenir l’inflation à hauteur de 2 % par an, le maintien de taux directeurs élevés apparaît donc actuellement comme la politique du moindre mal : c’est la raison pour laquelle 60 % des économistes interrogés par Reuters ne prévoient pas de baisse des taux directeurs de la BCE avant au moins juillet 2024 (La <a class="cite" href="#bib-1-15">Tribune, 2023</a>). Mais alors la politique monétaire restrictive de la BCE vient en opposition avec la politique budgétaire des gouvernements qui, elle, vise à soutenir la croissance économique. Plus précisément, le maintien d’une inflation faible est corrélé, comme l’indique la courbe de Phillips, à un taux de chômage élevé : les objectifs du gouvernement et de la banque centrale s’opposent alors. C’est pourquoi la politique monétaire, pour être efficace, doit être indépendante de la politique budgétaire menée par les gouvernements. Dans ce contexte, la crédibilité des BC repose sur sa capacité à respecter leurs propres annonces de politique monétaire et à bannir les politiques discrétionnaires : le banquier central se lie les mains tel Ulysse face aux sirènes (<a class="cite" href="#bib-1-8">Elster, 1986</a>) ; cela se matérialise par la mise en place d’un banquier central conservateur ayant une forte aversion pour l’inflation (<a class="cite" href="#bib-1-14">Rogoff, 1985</a>). Ce n’est que ce conservatisme qui permet aux BC d’échapper au risque d’incohérence temporelle (<a class="cite" href="#bib-1-10">Kydland et Prescott, 1977</a>), c’est-à-dire au risque qu’une annonce optimale à la date t puisse cesser de l’être à la date t + 1, incitant alors la BC à s’écarter du choix annoncé en t. Or une telle situation génèrerait un biais inflationniste : les agents, conscients de l’incohérence temporelle, intègreraient dans leurs décisions le non-respect futur des engagements de la BC, de telle sorte à aboutir à un niveau d’inflation supérieur à celui annoncé sans que le niveau de l’emploi soit effectivement supérieur à celui de long terme (<a class="cite" href="#bib-1-6">Barro et Gordon, 1983</a>). Ce biais, lié à la tentation du non-respect des engagements initiaux en matière d’inflation, porterait in fine un coup à la crédibilité des autorités monétaires. Or le manque de crédibilité entraîne une baisse de la confiance des investisseurs envers le pays, ce qui augmente de la prime de risque du pays, et donc les taux d’intérêts exigés par les investisseurs, jusqu’à provoquer des retraits des capitaux : on estime par exemple que 80 milliards d’euros ont fui la Grèce en 2010 (Renier, Duval &amp; Toulon, 2015).</p>
 <h4 class="c-titre">B. La coordination entre politique monétaire et politique budgétaire</h4>
 <p>Cependant, le besoin de crédibilité d’une BC indépendante ne doit pas occulter la nécessité d’une certaine coordination entre politique budgétaire et politique monétaire : une politique budgétaire expansionniste, se traduisant par l’augmentation des déficits publics, couplée à une politique monétaire restrictive, se traduisant par une hausse des taux d’intérêt, pourrait par exemple alourdir le poids de la dette et la mener sur une trajectoire explosive. Sargent &amp; Wallace (1981) modélisent alors, selon un « jeu de la poule mouillée », la « désagréable arithmétique » à laquelle se livrent gouvernements et BC pour coordonner la politique économique. Ainsi, dans le cas d’une politique budgétaire expansionniste couplée à une politique monétaire restrictive, deux possibilités se dessinent : dans un régime de domination monétaire (la banque centrale « joue en premier »), c’est le gouvernement qui s’adapte, en réduisant ses dépenses et en augmentant ses impôts ; inversement, dans un régime de domination budgétaire (le gouvernement « joue en premier »), c’est la BC qui s’adapte, en acceptant une monétisation de la dette et, in fine, plus d’inflation. Dès lors, si l’indépendance réduit le risque de monétisation, celui-ci existe toujours et elle peut ne pas être suffisante pour garantir la crédibilité de la BC si, en parallèle, le gouvernement mène une politique budgétaire laxiste. Enfin, même une banque centrale crédible peut déstabiliser les marchés financiers : c’est le paradoxe de la crédibilité (Borio &amp; Shim, 2003). En effet, les banques bénéficient d’une forte crédibilité en matière de lutte contre l’inflation, ce qui favorise le maintien des anticipations inflationnistes des agents à des niveaux très bas. Il en résulte des taux d’intérêt plus bas que par le passé, pour des niveaux d’inflation similaires, ce qui favorise les investissements risqués. Le degré de prise de risques dans l’économie est donc plus fort, ce qui favorise la formation de bulles et, à terme, les crises liées à leur éclatement.</p>
-<p>La politique monétaire, en période inflationniste, consiste à maintenir des taux élevés pour juguler l’inflation, ce qui peut mettre en péril la croissance économique. L’objectif de la banque centrale peuvent donc s’opposer à celui des gouvernements de maintenir un chômage fort et une croissance soutenue. En Europe, cette tension est en outre exacerbée par le fait que la BCE doit orchestrer une politique monétaire commune pour les vingt pays de la zone euro. In fine, pour interroger l’efficacité de la politique de la BCE, il convient de questionner la pertinence des objectifs qu’elle se fixe : l’objectif unique de contenir l’inflation à 2 % se justifie-t-il toujours, alors que la FED, la banque centrale étatsunienne, couple son objectif de limitation de l’inflation à des objectifs de soutien de l’activité économique ?</p><section class="biblio ann-biblio"><h3 class="biblio-titre">Bibliographie du corrigé</h3><p>Allard-Prigent, C., Audenis, C., Berger, K., Carnot, N., Duchêne, S. et Pesin, F. (2002). Présentation du modèle Mésange, modèle économétrique de simulation et d’analyse générale de l’économie, document de travail.</p><p>Aurissergues, E. (2022). <i>Quels effets de la hausse des taux d’intérêt sur la croissance économique française ?</i> Un tour d’horizon des modèles macroéconométriques, OFCE, le blog (Sciences Po).</p><p>Banque centrale européenne (2023). Key ECB interest rates. <a class="lien-ref" href="https://data.ecb.europa.eu/main-figures/ecb-interest-rates-and-exchange-rates/key-ecb-interest-rates">lien</a></p><p>Banque de France (2019). Les politiques monétaires non conventionnelles, L’éco en bref. <a class="lien-ref" href="https://abc-economie.banque-france.fr/sites/default/files/medias/documents/l-eco-en-bref-politiques-monetaires-%20non-conventionnelles-2019-02-21_0.pdf">pdf</a></p><p>Bardaji, J., Campagne, B., Khder, M., Lafféter, Q. et Simon, O. (2017), Le modèle macroéconométrique Mésange : réestimation et nouveautés, document de travail INSEE.</p><p>Barro, R. J. et Gordon, D. B. (1983). A positive theory of monetary policy in a natural rate model, Journal of Political Economy, 91 (4), 589–610.</p><p>Beaudry P., Hou S. et Portier, F. (2020), Monetary policy when the Phillips Curve is quite flat, CEPR discussion paper.</p><p>Elster, J. (1986). <i>Rational choice</i>. New York University Press.</p><p>Eurostat (2023). Le taux d’inflation annuel de la zone euro en baisse à 2.4 %. <a class="lien-ref" href="https://ec.europa.eu/eurostat/documents/2995521/18005473/2-30112023-AP-FR.pdf/b01fbb1d-bb08-1f83-67c8-1a5162d0d84a">lien</a></p><p>Kydland, F. E. et Prescott, E. C. (1977). Rules rather than discretion : the inconsistency of optimal plans. <i>Journal of Political Economy</i>, <i>85</i>(3), 473–491.</p><p>Lagarde, C. (2023). <i>La politique monétaire dans la zone euro</i>. Conférence Karl Otto Pöhl. <a class="lien-ref" href="https://www.ecb.uropa.eu/press/key/date/2022/html/ecb.sp220920~c3afc1a441.fr.html">lien</a></p><p>Miranda-Agrippino S. et Ricco, G. (2021). The transmission of monetary policy shocks. <i>American Economic Journal : macroeconomics</i>, <i>13</i>(3), 74–107.</p><p>Renier, R., Duval, G. et Toulon, A. (2015). <i>Trois choses à savoir pour comprendre la crise grecque</i>. Alternatives économiques.</p><p>Rogoff, K. (1985). The Optimal Degree of Commitment to an Intermediate Monetary Target. <i>The Quarterly Journal of Economics</i>, <i>100</i>(4), 1169–1189.</p><p>La Tribune (2023). BCE : pour les économistes, il n’y aura pas de baisse de taux avant le deuxième semestre 2024. <a class="lien-ref" href="https://www.latribune.fr/economie/union-europeenne/bce-pour-les-economistes-il-n-y-aura-pas-de-baisse-de-taux-avant-le-deuxieme-semestre-2024-976826.html">lien</a></p></section></div></details><details class="ann-det"><summary>Grille d’autoévaluation</summary><div class="grille" data-grille="ifp-cb1-2025#1"><p class="g-consigne">Relisez votre copie critère par critère, puis comparez-la aux attendus du corrigé.</p><div class="g-ligne"><div class="g-crit"><strong>Introduction</strong><span>Accroche, définition des termes du sujet, problématique explicite, annonce du plan.</span></div><div class="g-note"><input type="range" min="0" max="4" step="0.5" value="0" aria-label="Introduction (sur 4)"><output>0</output><span class="g-sur">/ 4</span></div></div><div class="g-ligne"><div class="g-crit"><strong>Plan</strong><span>Structuré, équilibré et apparent ; chaque partie répond à la problématique.</span></div><div class="g-note"><input type="range" min="0" max="3" step="0.5" value="0" aria-label="Plan (sur 3)"><output>0</output><span class="g-sur">/ 3</span></div></div><div class="g-ligne"><div class="g-crit"><strong>Connaissances</strong><span>Mécanismes, modèles et auteurs mobilisés à bon escient, sans récitation.</span></div><div class="g-note"><input type="range" min="0" max="5" step="0.5" value="0" aria-label="Connaissances (sur 5)"><output>0</output><span class="g-sur">/ 5</span></div></div><div class="g-ligne"><div class="g-crit"><strong>Données</strong><span>Chiffres récents, datés et sourcés, au service de l’argument.</span></div><div class="g-note"><input type="range" min="0" max="3" step="0.5" value="0" aria-label="Données (sur 3)"><output>0</output><span class="g-sur">/ 3</span></div></div><div class="g-ligne"><div class="g-crit"><strong>Argumentation</strong><span>Discussion, nuances, transitions ; le raisonnement progresse.</span></div><div class="g-note"><input type="range" min="0" max="3" step="0.5" value="0" aria-label="Argumentation (sur 3)"><output>0</output><span class="g-sur">/ 3</span></div></div><div class="g-ligne"><div class="g-crit"><strong>Conclusion</strong><span>Réponse nette à la problématique et ouverture pertinente.</span></div><div class="g-note"><input type="range" min="0" max="1" step="0.5" value="0" aria-label="Conclusion (sur 1)"><output>0</output><span class="g-sur">/ 1</span></div></div><div class="g-ligne"><div class="g-crit"><strong>Expression</strong><span>Orthographe, syntaxe, vocabulaire économique précis.</span></div><div class="g-note"><input type="range" min="0" max="1" step="0.5" value="0" aria-label="Expression (sur 1)"><output>0</output><span class="g-sur">/ 1</span></div></div><div class="g-total">Total : <strong><span data-total>0</span> / 20</strong><button type="button" class="b-lien" data-raz>Remettre à zéro</button></div><dl class="g-attendus"><dt>Problématique du corrigé</dt><dd>Le contrôle actuel de l’inflation n’est-il pas dès lors une victoire à la Pyrrhus ? Dans quelle mesure la politique monétaire peut-elle être efficace en Europe ?</dd><dt>Plan du corrigé</dt><dd><ul class="g-plan"><li class="niv1">I. Les politiques monétaires peuvent mettre en péril la croissance économique</li><li class="niv2">A. Les limites d’une politique de taux directeurs élevés</li><li class="niv2">B. Les limites d’une politique de taux directeurs faibles</li><li class="niv1">II. Les conditions d’efficacité de la politique monétaire</li><li class="niv2">A. L’indépendance des banques centrales</li><li class="niv2">B. La coordination entre politique monétaire et politique budgétaire</li></ul></dd><dt>Notions mobilisées</dt><dd><a href="../glossaire.html#g-politique-monetaire">Politique monétaire</a> · <a href="../glossaire.html#g-inflation">Inflation</a> · <a href="../glossaire.html#g-banque-centrale">Banque centrale</a> · <a href="../glossaire.html#g-taux-directeurs">Taux directeurs</a> · <a href="../glossaire.html#g-cout-du-capital">Coût du capital</a> · <a href="../glossaire.html#g-capital-comptabilite-nationale">Capital (comptabilité nationale)</a> · <a href="../glossaire.html#g-investissement">Investissement</a> · <a href="../glossaire.html#g-politique-budgetaire-expansionniste">Politique budgétaire expansionniste</a> · <a href="../glossaire.html#g-preteur-en-dernier-ressort">Prêteur en dernier ressort</a> · <a href="../glossaire.html#g-incoherence-temporelle">Incohérence temporelle</a></dd><dt>Auteurs cités</dt><dd><a href="../auteurs/edward-prescott.html">Edward Prescott</a> · <a href="../auteurs/robert-j-gordon.html">Robert J. Gordon</a> · <a href="../auteurs/finn-kydland.html">Finn Kydland</a> · <a href="../auteurs/robert-barro.html">Robert Barro</a></dd></dl></div></details></section><section class="ann-corrige" id="sujet-2"><h2>Corrigé du sujet n° 2</h2><p class="ann-titre-rappel">Théorie des jeux : choix de la publicité dans le cadre d’un duopole</p><details class="ann-det"><summary>Afficher le corrigé</summary><p class="ann-avert">Rédigé hors des conditions de l’épreuve, ce corrigé est plus développé qu’une copie en temps limité : il montre ce vers quoi tendre.</p><div class="corrige-texte"><div class="encadre-remarque"><p><em>Remarques : cet exercice rentre dans la partie « Introduction. La théorie des jeux » du programme d’analyse économique du concours externe d’inspecteur des finances publiques (IFP). Cette notion a notamment été testée dans l’annale 2023, sujet 2, partie A du concours externe IFP.</em></p></div>
+<p>La politique monétaire, en période inflationniste, consiste à maintenir des taux élevés pour juguler l’inflation, ce qui peut mettre en péril la croissance économique. L’objectif de la banque centrale peuvent donc s’opposer à celui des gouvernements de maintenir un chômage fort et une croissance soutenue. En Europe, cette tension est en outre exacerbée par le fait que la BCE doit orchestrer une politique monétaire commune pour les vingt pays de la zone euro. In fine, pour interroger l’efficacité de la politique de la BCE, il convient de questionner la pertinence des objectifs qu’elle se fixe : l’objectif unique de contenir l’inflation à 2 % se justifie-t-il toujours, alors que la FED, la banque centrale étatsunienne, couple son objectif de limitation de l’inflation à des objectifs de soutien de l’activité économique ?</p><section class="biblio ann-biblio"><h3 class="biblio-titre">Bibliographie du corrigé</h3><p id="bib-1-1">Allard-Prigent, C., Audenis, C., Berger, K., Carnot, N., Duchêne, S. et Pesin, F. (2002). Présentation du modèle Mésange, modèle économétrique de simulation et d’analyse générale de l’économie, document de travail.</p><p id="bib-1-2">Aurissergues, E. (2022). <i>Quels effets de la hausse des taux d’intérêt sur la croissance économique française ?</i> Un tour d’horizon des modèles macroéconométriques, OFCE, le blog (Sciences Po).</p><p id="bib-1-3">Banque centrale européenne (2023). Key ECB interest rates. <a class="lien-ref" href="https://data.ecb.europa.eu/main-figures/ecb-interest-rates-and-exchange-rates/key-ecb-interest-rates">lien</a></p><p id="bib-1-4">Banque de France (2019). Les politiques monétaires non conventionnelles, L’éco en bref. <a class="lien-ref" href="https://abc-economie.banque-france.fr/sites/default/files/medias/documents/l-eco-en-bref-politiques-monetaires-%20non-conventionnelles-2019-02-21_0.pdf">pdf</a></p><p id="bib-1-5">Bardaji, J., Campagne, B., Khder, M., Lafféter, Q. et Simon, O. (2017), Le modèle macroéconométrique Mésange : réestimation et nouveautés, document de travail INSEE.</p><p id="bib-1-6">Barro, R. J. et Gordon, D. B. (1983). A positive theory of monetary policy in a natural rate model, Journal of Political Economy, 91 (4), 589–610.</p><p id="bib-1-7">Beaudry P., Hou S. et Portier, F. (2020), Monetary policy when the Phillips Curve is quite flat, CEPR discussion paper.</p><p id="bib-1-8">Elster, J. (1986). <i>Rational choice</i>. New York University Press.</p><p id="bib-1-9">Eurostat (2023). Le taux d’inflation annuel de la zone euro en baisse à 2.4 %. <a class="lien-ref" href="https://ec.europa.eu/eurostat/documents/2995521/18005473/2-30112023-AP-FR.pdf/b01fbb1d-bb08-1f83-67c8-1a5162d0d84a">lien</a></p><p id="bib-1-10">Kydland, F. E. et Prescott, E. C. (1977). Rules rather than discretion : the inconsistency of optimal plans. <i>Journal of Political Economy</i>, <i>85</i>(3), 473–491.</p><p id="bib-1-11">Lagarde, C. (2023). <i>La politique monétaire dans la zone euro</i>. Conférence Karl Otto Pöhl. <a class="lien-ref" href="https://www.ecb.uropa.eu/press/key/date/2022/html/ecb.sp220920~c3afc1a441.fr.html">lien</a></p><p id="bib-1-12">Miranda-Agrippino S. et Ricco, G. (2021). The transmission of monetary policy shocks. <i>American Economic Journal : macroeconomics</i>, <i>13</i>(3), 74–107.</p><p id="bib-1-13">Renier, R., Duval, G. et Toulon, A. (2015). <i>Trois choses à savoir pour comprendre la crise grecque</i>. Alternatives économiques.</p><p id="bib-1-14">Rogoff, K. (1985). The Optimal Degree of Commitment to an Intermediate Monetary Target. <i>The Quarterly Journal of Economics</i>, <i>100</i>(4), 1169–1189.</p><p id="bib-1-15">La Tribune (2023). BCE : pour les économistes, il n’y aura pas de baisse de taux avant le deuxième semestre 2024. <a class="lien-ref" href="https://www.latribune.fr/economie/union-europeenne/bce-pour-les-economistes-il-n-y-aura-pas-de-baisse-de-taux-avant-le-deuxieme-semestre-2024-976826.html">lien</a></p></section></div></details><details class="ann-det"><summary>Grille d’autoévaluation</summary><div class="grille" data-grille="ifp-cb1-2025#1"><p class="g-consigne">Relisez votre copie critère par critère, puis comparez-la aux attendus du corrigé.</p><div class="g-ligne"><div class="g-crit"><strong>Introduction</strong><span>Accroche, définition des termes du sujet, problématique explicite, annonce du plan.</span></div><div class="g-note"><input type="range" min="0" max="4" step="0.5" value="0" aria-label="Introduction (sur 4)"><output>0</output><span class="g-sur">/ 4</span></div></div><div class="g-ligne"><div class="g-crit"><strong>Plan</strong><span>Structuré, équilibré et apparent ; chaque partie répond à la problématique.</span></div><div class="g-note"><input type="range" min="0" max="3" step="0.5" value="0" aria-label="Plan (sur 3)"><output>0</output><span class="g-sur">/ 3</span></div></div><div class="g-ligne"><div class="g-crit"><strong>Connaissances</strong><span>Mécanismes, modèles et auteurs mobilisés à bon escient, sans récitation.</span></div><div class="g-note"><input type="range" min="0" max="5" step="0.5" value="0" aria-label="Connaissances (sur 5)"><output>0</output><span class="g-sur">/ 5</span></div></div><div class="g-ligne"><div class="g-crit"><strong>Données</strong><span>Chiffres récents, datés et sourcés, au service de l’argument.</span></div><div class="g-note"><input type="range" min="0" max="3" step="0.5" value="0" aria-label="Données (sur 3)"><output>0</output><span class="g-sur">/ 3</span></div></div><div class="g-ligne"><div class="g-crit"><strong>Argumentation</strong><span>Discussion, nuances, transitions ; le raisonnement progresse.</span></div><div class="g-note"><input type="range" min="0" max="3" step="0.5" value="0" aria-label="Argumentation (sur 3)"><output>0</output><span class="g-sur">/ 3</span></div></div><div class="g-ligne"><div class="g-crit"><strong>Conclusion</strong><span>Réponse nette à la problématique et ouverture pertinente.</span></div><div class="g-note"><input type="range" min="0" max="1" step="0.5" value="0" aria-label="Conclusion (sur 1)"><output>0</output><span class="g-sur">/ 1</span></div></div><div class="g-ligne"><div class="g-crit"><strong>Expression</strong><span>Orthographe, syntaxe, vocabulaire économique précis.</span></div><div class="g-note"><input type="range" min="0" max="1" step="0.5" value="0" aria-label="Expression (sur 1)"><output>0</output><span class="g-sur">/ 1</span></div></div><div class="g-total">Total : <strong><span data-total>0</span> / 20</strong><button type="button" class="b-lien" data-raz>Remettre à zéro</button></div><dl class="g-attendus"><dt>Problématique du corrigé</dt><dd>Le contrôle actuel de l’inflation n’est-il pas dès lors une victoire à la Pyrrhus ? Dans quelle mesure la politique monétaire peut-elle être efficace en Europe ?</dd><dt>Plan du corrigé</dt><dd><ul class="g-plan"><li class="niv1">I. Les politiques monétaires peuvent mettre en péril la croissance économique</li><li class="niv2">A. Les limites d’une politique de taux directeurs élevés</li><li class="niv2">B. Les limites d’une politique de taux directeurs faibles</li><li class="niv1">II. Les conditions d’efficacité de la politique monétaire</li><li class="niv2">A. L’indépendance des banques centrales</li><li class="niv2">B. La coordination entre politique monétaire et politique budgétaire</li></ul></dd><dt>Notions mobilisées</dt><dd><a class="notion" data-terme="politique monétaire" href="../glossaire.html#g-politique-monetaire">Politique monétaire</a> · <a class="notion" data-terme="inflation" href="../glossaire.html#g-inflation">Inflation</a> · <a class="notion" data-terme="banque centrale" href="../glossaire.html#g-banque-centrale">Banque centrale</a> · <a class="notion" data-terme="taux directeurs" href="../glossaire.html#g-taux-directeurs">Taux directeurs</a> · <a class="notion" data-terme="croissance économique" href="../glossaire.html#g-croissance-economique">Croissance économique</a> · <a class="notion" data-terme="coût du capital" href="../glossaire.html#g-cout-du-capital">Coût du capital</a> · <a class="notion" data-terme="capital" href="../glossaire.html#g-capital-comptabilite-nationale">Capital (comptabilité nationale)</a> · <a class="notion" data-terme="investissement" href="../glossaire.html#g-investissement">Investissement</a> · <a class="notion" data-terme="politique budgétaire expansionniste" href="../glossaire.html#g-politique-budgetaire-expansionniste">Politique budgétaire expansionniste</a> · <a class="notion" data-terme="prêteur en dernier ressort" href="../glossaire.html#g-preteur-en-dernier-ressort">Prêteur en dernier ressort</a></dd><dt>Auteurs cités</dt><dd><a href="../auteurs/edward-prescott.html">Edward Prescott</a> · <a href="../auteurs/robert-j-gordon.html">Robert J. Gordon</a> · <a href="../auteurs/finn-kydland.html">Finn Kydland</a> · <a href="../auteurs/robert-barro.html">Robert Barro</a></dd></dl></div></details></section><section class="ann-corrige" id="sujet-2"><h2>Corrigé du sujet n° 2</h2><p class="ann-titre-rappel">Théorie des jeux : choix de la publicité dans le cadre d’un duopole</p><details class="ann-det"><summary>Afficher le corrigé</summary><p class="ann-avert">Rédigé hors des conditions de l’épreuve, ce corrigé est plus développé qu’une copie en temps limité : il montre ce vers quoi tendre.</p><div class="corrige-texte"><div class="encadre-remarque"><p><em>Remarques : cet exercice rentre dans la partie « Introduction. La théorie des jeux » du programme d’analyse économique du concours externe d’inspecteur des finances publiques (IFP). Cette notion a notamment été testée dans l’annale 2023, sujet 2, partie A du concours externe IFP.</em></p></div>
 <p class="q"><span class="q-n">1</span>Un <em>jeu stratégique</em> à n agents (n étant un entier naturel au moins égal à 2) est une représentation formelle d’une situation d’interdépendance stratégique, au sens où, d’une part, les préférences d’un agent dépendent des décisions prises par les autres et, d’autre part, que la décision optimale d’un agent dépend des décisions des autres. De façon intuitive, on parle de <em>jeu statique</em> lorsque les joueurs choisissent simultanément leurs actions. Nous nous restreindrons en général à l’étude des jeux statiques en <em>information complète</em>, c’est-à-dire à des situations où chaque joueur connaît exactement la conséquence de sa décision en fonction de la décision des autres joueurs. Pour modéliser la conséquence d’une décision, nous construirons des <em>fonctions de gain</em>, c’est- à-dire des applications qui définissent le gain de chaque joueur en fonction des actions simultanément choisies par l’ensemble des joueurs. Ainsi, avec les jeux en information complète, nous étudierons des situations dans lesquelles les fonctions de gain sont connues de chaque joueur (<em>common knowledge</em>).</p>
 <p class="q"><span class="q-n">2</span>On rappelle qu’une stratégie est dite (<em>strictement</em>) <em>dominante</em> pour un joueur i si quelles que soient les actions réalisées par les autres joueurs, le gain obtenu par le joueur i sera systématiquement supérieur (au sens strict) au gain qu’il aurait obtenu en jouant toute autre stratégie. Par ailleurs, une stratégie s<sub>i</sub> est dite (<em>strictement</em>) <em>dominée</em> pour un joueur i s’il existe une autre stratégie s′<sub>i</sub> (éventuellement mixte) telle que, quelles que soit les actions réalisées par les autres joueurs, le gain obtenu par le joueur i pour la stratégie s′<sub>i</sub> sera systématiquement supérieur (au sens strict) au gain qu’il aurait obtenu en jouant la stratégie s<sub>i</sub>. Tout joueur rationnel choisira de jouer sa stratégie dominante s’il en dispose d’une, et éliminera ses stratégies strictement dominées s’il y en a. On cherche dans ce contexte s’il existe une stratégie dominante pour chacun des joueurs dans le jeu suivant :</p>
 <div class="tableau"><table>
-<colgroup>
-<col/>
-<col/>
-<col/>
-<col/>
-</colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th colspan="2" rowspan="2"></th>
-<th colspan="2"><blockquote>
-<p><strong>Entreprise <em>B</em></strong></p>
-</blockquote></th>
+<th colspan="2">
+<strong>Entreprise <em>B</em></strong>
+</th>
 </tr>
-<tr>
-<th><blockquote>
-<p><strong>Publicité</strong></p>
-</blockquote></th>
-<th><blockquote>
-<p><strong>Pas de pub</strong></p>
-</blockquote></th>
+<tr class="odd">
+<th>
+<strong>Publicité</strong>
+</th>
+<th>
+<strong>Pas de pub</strong>
+</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td rowspan="2"><blockquote>
-<p><strong>Entreprise <em>A</em></strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Publicité</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p>(10, 5)</p>
-</blockquote></td>
-<td><blockquote>
-<p>(15, 0)</p>
-</blockquote></td>
+<tr class="odd">
+<td rowspan="2">
+<strong>Entreprise <em>A</em></strong>
+</td>
+<td>
+<strong>Publicité</strong>
+</td>
+<td>
+(10, 5)
+</td>
+<td>
+(15, 0)
+</td>
 </tr>
-<tr>
-<td><blockquote>
-<p><strong>Pas de publicité</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p>(6, 8)</p>
-</blockquote></td>
-<td><blockquote>
-<p>(10, 2)</p>
-</blockquote></td>
+<tr class="even">
+<td>
+<strong>Pas de publicité</strong>
+</td>
+<td>
+(6, 8)
+</td>
+<td>
+(10, 2)
+</td>
 </tr>
 </tbody>
 </table></div>
@@ -155,53 +139,47 @@
 <div class="encadre-remarque"><p><strong>A retenir</strong> :</p><p><strong>Élimination répétée des stratégies strictement dominées</strong>. Pour résoudre ce jeu, on a utilisé la technique de l’<em>élimination répétée des stratégies strictement dominées</em> (ERSSD). À la première étape de l’ERSSD, toutes les stratégies dominées sont éliminées du jeu, puisque les joueurs ne vont pas les choisir à l’équilibre. Cela conduit à un nouveau jeu, plus réduit. Des stratégies qui n’étaient pas auparavant dominées peuvent le devenir, du fait de l’élimination de situations non pertinentes. On les élimine à leur tour, jusqu’à ce qu’il n’existe plus de stratégie dominée dans le jeu. Si on a éliminé ainsi uniquement les stratégies strictement dominées et qu’il ne reste plus qu’une stratégie pour chaque joueur, on a déterminé un équilibre de Nash (en stratégie pure) du jeu, et cet équilibre est alors unique.</p></div>
 <p class="q"><span class="q-n">3</span>On rappelle tout d’abord qu’un équilibre de Nash désigne une situation dans laquelle aucun joueur n’a intérêt à dévier unilatéralement de sa stratégie. Dans notre cas présent, pour tout entier i compris entre 1 et n (où n désigne le nombre total de joueurs dans le jeu), en notant S<sub>i</sub> l’ensemble des stratégies possibles du joueur i, l’ensemble des situations possibles s’écrit S = S<sub>1</sub> × · · · × S<sub>n</sub> où, pour toute famille (s<sub>1</sub>, …, s<sub>n</sub>) de S, s<sub>1</sub> désigne la stratégie du joueur 1, s<sub>2</sub> celle du joueur 2, etc. Notons par suite G la fonction qui, à tout élément (s<sub>1</sub>, …, s<sub>n</sub>) de S, associe le gain de chaque joueur, dans le même ordre. Dès lors, une situation (s<sup>∗</sup><sub>1</sub>, …, s<sup>∗</sup><sub>n</sub>) constitue un équilibre de Nash si, et seulement si, pour tout entier i compris entre 1 et n et toute stratégie s<sub>i</sub> de S<sub>i</sub>, on a G(s<sup>∗</sup><sub>1</sub>, …, s<sup>∗</sup><sub>i-1</sub>, s<sub>i</sub>, s<sup>∗</sup><sub>i+1</sub>, …, s<sup>*</sup><sub>n</sub>) ≤ G(s<sup>∗</sup><sub>1</sub>, …, s<sup>∗</sup><sub>i-1</sub>, s<sup>*</sup><sub>i</sub>, s<sup>∗</sup><sub>i+1</sub>, …, s<sup>*</sup><sub>n</sub>) (cela signifie exactement que le joueur <em>i</em> ne peut gagner davantage en déviant unilatéralement de sa stratégie s<sup>∗</sup><sub>i</sub>). Par suite, déterminons le ou les équilibre(s) de Nash du jeu suivant :</p>
 <div class="tableau"><table>
-<colgroup>
-<col/>
-<col/>
-<col/>
-<col/>
-</colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th colspan="2" rowspan="2"></th>
-<th colspan="2"><blockquote>
-<p><strong>Entreprise <em>B</em></strong></p>
-</blockquote></th>
+<th colspan="2">
+<strong>Entreprise <em>B</em></strong>
+</th>
 </tr>
-<tr>
-<th><blockquote>
-<p><strong>Publicité</strong></p>
-</blockquote></th>
-<th><blockquote>
-<p><strong>Pas de pub</strong></p>
-</blockquote></th>
+<tr class="odd">
+<th>
+<strong>Publicité</strong>
+</th>
+<th>
+<strong>Pas de pub</strong>
+</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td rowspan="2"><blockquote>
-<p><strong>Entreprise <em>A</em></strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Publicité</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p>(10, 10)</p>
-</blockquote></td>
-<td><blockquote>
-<p>(15, 0)</p>
-</blockquote></td>
+<tr class="odd">
+<td rowspan="2">
+<strong>Entreprise <em>A</em></strong>
+</td>
+<td>
+<strong>Publicité</strong>
+</td>
+<td>
+(10, 10)
+</td>
+<td>
+(15, 0)
+</td>
 </tr>
-<tr>
-<td><blockquote>
-<p><strong>Pas de publicité</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p>(6, 8)</p>
-</blockquote></td>
-<td><blockquote>
-<p>(20, 20)</p>
-</blockquote></td>
+<tr class="even">
+<td>
+<strong>Pas de publicité</strong>
+</td>
+<td>
+(6, 8)
+</td>
+<td>
+(20, 20)
+</td>
 </tr>
 </tbody>
 </table></div>
@@ -213,53 +191,47 @@
 <p>On constate que les fonctions de meilleure réponse des deux joueurs se croisent pour deux situations : celles où les deux entreprises font le même choix. Ces deux situations constituent des équilibres de Nash en stratégies pures.</p>
 <p class="q"><span class="q-n">4</span>Ici, on dégage deux équilibres de Nash, et on ne donc pas savoir <em>a priori</em> quel sera le choix final : faire tous les deux de la publicité, ou ne pas en faire tous les deux. En revanche, la situation où les deux entreprises renoncent à faire de la publicité est Pareto-optimale, et est donc préférable à la situation où les deux entreprises font de la publicité : en effet, la situation de renoncement constitue une situation qui maximise le profit des deux entreprises, au sens où il n’existe aucune autre stratégie possible qui permette d’améliorer le gain de l’une d’entre elle sans dégrader celui de l’autre. On pourrait donc subodorer que les deux entreprises vont, parmi les deux équilibres possibles, choisir celui qui est Pareto-optimal<sup>1</sup>. Mais ce n’est pas une nécessité, et il est tout à fait possible d’envisager que les deux entreprises choisissent de faire de la publicité, donc de se placer à l’équilibre de Nash sous-optimal. Après tout, dans une telle situation, aucune des deux entreprises n’a intérêt à dévier unilatéralement. Comment dès lors la puissance publique pourrait-elle alors forcer les deux entreprises à « bouger » vers l’équilibre Pareto-optimal de renoncement mutuel à la publicité ? On pourrait par exemple imaginer une taxe forfaitaire de t sur toute entreprise pratiquant de la publicité, de sorte à ce qu’il ne reste qu’un seul équilibre de Nash possible : celui où les deux entreprises renoncent effectivement à la publicité. Comment alors fixer t ? Examinons la nouvelle matrice des gains :</p>
 <div class="tableau"><table>
-<colgroup>
-<col/>
-<col/>
-<col/>
-<col/>
-</colgroup>
 <thead>
-<tr>
+<tr class="header">
 <th colspan="2" rowspan="2"></th>
-<th colspan="2"><blockquote>
-<p><strong>Entreprise <em>B</em></strong></p>
-</blockquote></th>
+<th colspan="2">
+<strong>Entreprise <em>B</em></strong>
+</th>
 </tr>
-<tr>
-<th><blockquote>
-<p><strong>Publicité</strong></p>
-</blockquote></th>
-<th><blockquote>
-<p><strong>Pas de pub</strong></p>
-</blockquote></th>
+<tr class="odd">
+<th>
+<strong>Publicité</strong>
+</th>
+<th>
+<strong>Pas de pub</strong>
+</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td rowspan="2"><blockquote>
-<p><strong>Entreprise <em>A</em></strong></p>
-</blockquote></td>
-<td><blockquote>
-<p><strong>Publicité</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p>(10 − t, 10 − t)</p>
-</blockquote></td>
-<td><blockquote>
-<p>(15 − t, 0)</p>
-</blockquote></td>
+<tr class="odd">
+<td rowspan="2">
+<strong>Entreprise <em>A</em></strong>
+</td>
+<td>
+<strong>Publicité</strong>
+</td>
+<td>
+(10 − t, 10 − t)
+</td>
+<td>
+(15 − t, 0)
+</td>
 </tr>
-<tr>
-<td><blockquote>
-<p><strong>Pas de publicité</strong></p>
-</blockquote></td>
-<td><blockquote>
-<p>(6, 8 − t)</p>
-</blockquote></td>
-<td><blockquote>
-<p>(20, 20)</p>
-</blockquote></td>
+<tr class="even">
+<td>
+<strong>Pas de publicité</strong>
+</td>
+<td>
+(6, 8 − t)
+</td>
+<td>
+(20, 20)
+</td>
 </tr>
 </tbody>
 </table></div>
@@ -269,8 +241,8 @@
 <ol>
 <li id="fn1"><p>Attention, lorsqu’il existe plusieurs équilibres de Nash, il n’en existe pas toujours un qui soit Pareto-optimal. Pire encore : il existe même des situations où l’équilibre de Nash n’est pas l’optimum de Pareto, ce dernier n’étant donc jamais joué ; c’est le cas du dilemme du prisonnier par exemple↩︎</p></li>
 </ol>
-</aside></div></details><details class="ann-det"><summary>Grille d’autoévaluation</summary><div class="grille" data-grille="ifp-cb1-2025#2"><p class="g-consigne">Relisez votre copie critère par critère, puis comparez-la aux attendus du corrigé.</p><div class="g-ligne"><div class="g-crit"><strong>Exactitude</strong><span>Résultats justes, unités et ordres de grandeur corrects.</span></div><div class="g-note"><input type="range" min="0" max="10" step="0.5" value="0" aria-label="Exactitude (sur 10)"><output>0</output><span class="g-sur">/ 10</span></div></div><div class="g-ligne"><div class="g-crit"><strong>Démarche</strong><span>Formules posées, étapes de calcul justifiées et lisibles.</span></div><div class="g-note"><input type="range" min="0" max="6" step="0.5" value="0" aria-label="Démarche (sur 6)"><output>0</output><span class="g-sur">/ 6</span></div></div><div class="g-ligne"><div class="g-crit"><strong>Interprétation</strong><span>Lecture économique des résultats obtenus.</span></div><div class="g-note"><input type="range" min="0" max="4" step="0.5" value="0" aria-label="Interprétation (sur 4)"><output>0</output><span class="g-sur">/ 4</span></div></div><div class="g-total">Total : <strong><span data-total>0</span> / 20</strong><button type="button" class="b-lien" data-raz>Remettre à zéro</button></div><dl class="g-attendus"><dt>Problématique du corrigé</dt><dd>Comment dès lors la puissance publique pourrait-elle alors forcer les deux entreprises à « bouger » vers l’équilibre Pareto-optimal de renoncement mutuel à la publicité ?</dd><dt>Notions mobilisées</dt><dd><a href="../glossaire.html#g-action">Action</a> · <a href="../glossaire.html#g-performance">Performance</a></dd></dl></div></details></section></main></div>
+</aside></div></details><details class="ann-det"><summary>Grille d’autoévaluation</summary><div class="grille" data-grille="ifp-cb1-2025#2"><p class="g-consigne">Relisez votre copie critère par critère, puis comparez-la aux attendus du corrigé.</p><div class="g-ligne"><div class="g-crit"><strong>Exactitude</strong><span>Résultats justes, unités et ordres de grandeur corrects.</span></div><div class="g-note"><input type="range" min="0" max="10" step="0.5" value="0" aria-label="Exactitude (sur 10)"><output>0</output><span class="g-sur">/ 10</span></div></div><div class="g-ligne"><div class="g-crit"><strong>Démarche</strong><span>Formules posées, étapes de calcul justifiées et lisibles.</span></div><div class="g-note"><input type="range" min="0" max="6" step="0.5" value="0" aria-label="Démarche (sur 6)"><output>0</output><span class="g-sur">/ 6</span></div></div><div class="g-ligne"><div class="g-crit"><strong>Interprétation</strong><span>Lecture économique des résultats obtenus.</span></div><div class="g-note"><input type="range" min="0" max="4" step="0.5" value="0" aria-label="Interprétation (sur 4)"><output>0</output><span class="g-sur">/ 4</span></div></div><div class="g-total">Total : <strong><span data-total>0</span> / 20</strong><button type="button" class="b-lien" data-raz>Remettre à zéro</button></div><dl class="g-attendus"><dt>Problématique du corrigé</dt><dd>Comment dès lors la puissance publique pourrait-elle alors forcer les deux entreprises à « bouger » vers l’équilibre Pareto-optimal de renoncement mutuel à la publicité ?</dd><dt>Notions mobilisées</dt><dd><a class="notion" data-terme="entreprise" href="../glossaire.html#g-entreprise">Entreprise</a> · <a class="notion" data-terme="action" href="../glossaire.html#g-action">Action</a> · <a class="notion" data-terme="performance" href="../glossaire.html#g-performance">Performance</a></dd></dl></div></details></section></main></div>
 <footer class="pied">© Thomas Hossen · Tous droits réservés · <a href="../plan-du-site.html">Plan du site</a> · <a href="../bibliographie.html">Bibliographie générale</a> · <a href="../progression.html">Ma progression</a></footer>
-<script src="../assets/js/site-donnees.js?v=202612151649" defer></script><script src="../assets/js/glossaire-donnees.js?v=202612151649" defer></script><script src="../assets/js/site.js?v=202612151649" defer></script><script src="../assets/js/annales.js?v=202612151649" defer></script>
+<script src="../assets/js/site-donnees.js?v=202612151813" defer></script><script src="../assets/js/glossaire-donnees.js?v=202612151813" defer></script><script src="../assets/js/site.js?v=202612151813" defer></script><script src="../assets/js/annales.js?v=202612151813" defer></script>
 </body>
 </html>

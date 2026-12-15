@@ -155,6 +155,8 @@ def main():
             shutil.rmtree(os.path.join(RACINE_SITE, d))
     import ecrire
     ecrire.tout(RACINE_SITE, chapitres, pages, ctx, bib, maths)
+    import finitions
+    finitions.tout(RACINE_SITE)
     print(len(pages), 'pages ;', len(ctx.maths), 'formules ;', len(erreurs), 'erreurs KaTeX ;', len(ctx.dessins), 'dessins ;', len(ctx.avert), 'avertissements')
 
 

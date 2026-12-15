@@ -41,16 +41,11 @@ Chaque mise à jour arrive sous la forme d'un zip `prepena-maj.zip` (dossier `pr
 cd ~/Downloads
 rm -rf prepena-maj
 unzip -q prepena-maj.zip
-mv prepena-site/.git prepena-maj/.git
-rm -rf prepena-site
-mv prepena-maj prepena-site
-cd prepena-site
-git add -A
-git commit -m "Mise à jour du site"
-git push
+cd ~/Downloads/prepena-site
+test -d .git && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} + && cp -R ~/Downloads/prepena-maj/. . && git add -A && git commit -m "Mise à jour du site" && git push
 ```
 
-Le dossier caché `.git`, qui relie le dossier au dépôt GitHub, passe de l'ancienne version à la nouvelle, puis la nouvelle prend la place de l'ancienne. Ne pas utiliser `rsync` : sur les macOS récents (openrsync), il peut effacer `.git` malgré `--exclude`. Si `git` répond « not a git repository », reconnecter le dossier : `git init -q`, `git checkout -q -b main`, `git remote add origin https://github.com/thomashossen/prepena.git`, `git fetch -q origin`, `git reset -q origin/main`, puis `git push -u origin main` au premier envoi. Au moment du `git push`, coller le jeton GitHub si le mot de passe est demandé. Le site en ligne est à jour une à deux minutes plus tard.
+Le dossier caché `.git`, qui relie le dossier au dépôt GitHub, reste en place : on vide le dossier sauf `.git`, puis on y copie la nouvelle version. Si `.git` manque, la ligne s'arrête sans rien effacer ; reconnecter alors le dossier : `git init -q`, `git checkout -q -b main`, `git remote add origin https://github.com/thomashossen/prepena.git`, `git fetch -q origin`, `git reset -q origin/main`, puis `git push -u origin main` au premier envoi. Au moment du `git push`, coller le jeton GitHub si le mot de passe est demandé. Le site en ligne est à jour une à deux minutes plus tard.
 
 ## Organisation
 

@@ -126,30 +126,81 @@
   /* ---------- infobulles du glossaire ---------- */
   var bulle = null;
   function fermerBulle() { if (bulle) { bulle.remove(); bulle = null; } }
-  document.querySelectorAll('strong.terme').forEach(function (el) {
+  var minuterie = null;
+  function montrerBulle(el, g) {
+    clearTimeout(minuterie);
+    if (bulle && bulle.cible === el) return;
+    fermerBulle();
+    bulle = document.createElement('div');
+    bulle.className = 'bulle';
+    bulle.setAttribute('role', 'tooltip');
+    bulle.cible = el;
+    bulle.innerHTML = '<b></b><div></div><p class="bulle-liens"></p>';
+    bulle.querySelector('b').textContent = g.t;
+    bulle.querySelector('div').textContent = g.d;
+    var pl = bulle.querySelector('.bulle-liens');
+    function lien(href, txt) { var a = document.createElement('a'); a.href = href; a.textContent = txt; if (pl.childNodes.length) pl.appendChild(document.createTextNode(' · ')); pl.appendChild(a); }
+    if (g.u && g.u !== pageUrl) lien(RAC + g.u, 'Voir dans le cours');
+    lien(RAC + 'glossaire.html' + (g.a ? '#' + g.a : ''), 'Glossaire');
+    bulle.addEventListener('mouseenter', function () { clearTimeout(minuterie); });
+    bulle.addEventListener('mouseleave', function () { minuterie = setTimeout(fermerBulle, 250); });
+    document.body.appendChild(bulle);
+    var r = el.getBoundingClientRect();
+    var larg = document.documentElement.clientWidth;
+    var x = Math.min(window.scrollX + r.left, window.scrollX + larg - bulle.offsetWidth - 10);
+    bulle.style.left = Math.max(window.scrollX + 8, x) + 'px';
+    var haut = bulle.offsetHeight;
+    var y = (r.bottom + 6 + haut > window.innerHeight && r.top - 6 - haut > 0) ? r.top - 6 - haut : r.bottom + 6;
+    bulle.style.top = (window.scrollY + y) + 'px';
+  }
+  document.querySelectorAll('strong.terme, a.notion[data-terme]').forEach(function (el) {
     var g = G[el.getAttribute('data-terme')];
-    if (!g || (pageUrl && g.u === pageUrl)) return;
-    el.setAttribute('tabindex', '0');
-    function montrer() {
-      fermerBulle();
-      bulle = document.createElement('div');
-      bulle.className = 'bulle';
-      bulle.innerHTML = '<b></b><div></div><p class="bulle-liens"><a></a><span> · </span><a></a></p>';
-      bulle.querySelector('b').textContent = g.t;
-      bulle.querySelector('div').textContent = g.d;
-      var liens = bulle.querySelectorAll('.bulle-liens a');
-      liens[0].href = RAC + g.u; liens[0].textContent = 'Voir dans le cours';
-      liens[1].href = RAC + 'glossaire.html' + (g.a ? '#' + g.a : ''); liens[1].textContent = 'Glossaire';
-      document.body.appendChild(bulle);
-      var r = el.getBoundingClientRect();
-      var x = Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - bulle.offsetWidth - 10);
-      bulle.style.left = Math.max(8, x) + 'px';
-      bulle.style.top = (window.scrollY + r.bottom + 6) + 'px';
-    }
-    el.addEventListener('mouseenter', montrer);
-    el.addEventListener('focus', montrer);
-    el.addEventListener('mouseleave', function () { setTimeout(function () { if (bulle && !bulle.matches(':hover')) fermerBulle(); }, 250); });
-    el.addEventListener('blur', function () { setTimeout(fermerBulle, 200); });
+    if (!g) { el.classList.remove('terme'); return; }
+    if (el.tagName === 'STRONG') { el.setAttribute('tabindex', '0'); }
+    el.addEventListener('mouseenter', function () { montrerBulle(el, g); });
+    el.addEventListener('focus', function () { montrerBulle(el, g); });
+    el.addEventListener('mouseleave', function () { minuterie = setTimeout(function () { if (bulle && !bulle.matches(':hover')) fermerBulle(); }, 250); });
+    el.addEventListener('blur', function () { minuterie = setTimeout(function () { if (bulle && !bulle.contains(document.activeElement)) fermerBulle(); }, 200); });
+    if (el.tagName === 'STRONG') el.addEventListener('click', function (e) { e.stopPropagation(); if (bulle && bulle.cible === el) fermerBulle(); else montrerBulle(el, g); });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermerBulle(); });
+
+  /* ---------- aperçu des références : survol d'une citation auteur-date ---------- */
+  function montrerRef(el, cible) {
+    clearTimeout(minuterie);
+    if (bulle && bulle.cible === el) return;
+    fermerBulle();
+    bulle = document.createElement('div');
+    bulle.className = 'bulle bulle-ref';
+    bulle.setAttribute('role', 'tooltip');
+    bulle.cible = el;
+    var copie = cible.cloneNode(true);
+    copie.removeAttribute('id');
+    bulle.appendChild(copie);
+    bulle.addEventListener('mouseenter', function () { clearTimeout(minuterie); });
+    bulle.addEventListener('mouseleave', function () { minuterie = setTimeout(fermerBulle, 250); });
+    document.body.appendChild(bulle);
+    var r = el.getBoundingClientRect();
+    var larg = document.documentElement.clientWidth;
+    var x = Math.min(window.scrollX + r.left, window.scrollX + larg - bulle.offsetWidth - 10);
+    bulle.style.left = Math.max(window.scrollX + 8, x) + 'px';
+    var haut = bulle.offsetHeight;
+    var y = (r.bottom + 6 + haut > window.innerHeight && r.top - 6 - haut > 0) ? r.top - 6 - haut : r.bottom + 6;
+    bulle.style.top = (window.scrollY + y) + 'px';
+  }
+  document.querySelectorAll('a.cite[href^="#"], sup.appel a[href^="#"]').forEach(function (el) {
+    var id = decodeURIComponent(el.getAttribute('href').slice(1));
+    var cible = document.getElementById(id);
+    if (!cible) return;
+    el.addEventListener('mouseenter', function () { montrerRef(el, cible); });
+    el.addEventListener('focus', function () { montrerRef(el, cible); });
+    el.addEventListener('mouseleave', function () { minuterie = setTimeout(function () { if (bulle && !bulle.matches(':hover')) fermerBulle(); }, 250); });
+    el.addEventListener('blur', function () { minuterie = setTimeout(fermerBulle, 200); });
+    el.addEventListener('click', function () {
+      /* corrigé replié : on l'ouvre avant de descendre à la référence */
+      var d = cible.closest('details');
+      if (d && !d.open) d.open = true;
+    });
   });
   document.addEventListener('click', function (e) { if (bulle && !bulle.contains(e.target)) fermerBulle(); });
 

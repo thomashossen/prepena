@@ -23,7 +23,25 @@ const macros = {
 };
 const out = [];
 let err = 0;
-for (const [tex, display] of items) {
+// une formule en ligne entièrement entourée d'accolades ne forme qu'une boîte insécable :
+// on retire ce groupe extérieur pour laisser le navigateur couper après =, +, etc.
+function sansGroupeExterieur(t) {
+  for (;;) {
+    const s = t.trim();
+    if (!(s.startsWith('{') && s.endsWith('}'))) return t;
+    let d = 0, ok = true;
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (c === '\\') { i++; continue; }
+      if (c === '{') d++;
+      else if (c === '}') { d--; if (d === 0 && i < s.length - 1) { ok = false; break; } }
+    }
+    if (!ok) return t;
+    t = s.slice(1, -1);
+  }
+}
+for (let [tex, display] of items) {
+  if (!display) tex = sansGroupeExterieur(tex);
   try {
     out.push(katex.renderToString(tex, { displayMode: display, throwOnError: true, macros: { ...macros }, strict: 'ignore', trust: false, output: 'html' }));
   } catch (e) {

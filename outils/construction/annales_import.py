@@ -38,6 +38,8 @@ def existe(rel):
 
 
 # ----------------------------------------------------------------------------- concours
+# concours dont les épreuves ne relèvent pas du propos du site (mathématiques, comptabilité, QCM)
+RETIRES = {'ifp-compta', 'ifp-maths', 'ifp-qcm', 'cfp-compta'}
 CONCOURS = [
     ('insp', 'INSP', 'Institut national du service public',
      'Deuxième épreuve d’admissibilité : note opérationnelle d’économie à partir d’un dossier.'),
@@ -233,6 +235,73 @@ def formes(el):
     return dict(gras=couvre('strong'), ital=couvre('em'), pc=couvre('span.smallcaps'), soul=couvre('span.underline, u'))
 
 
+def niveaux_docx(rel):
+    """Niveau de chaque paragraphe numéroté ou titre du document Word (0 = partie, 1 = sous-partie, 2 = sous-sous-partie, 3+ = liste)."""
+    import zipfile
+    from lxml import etree
+    W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+    try:
+        z = zipfile.ZipFile(f(rel))
+        doc = etree.fromstring(z.read('word/document.xml'))
+        styles = etree.fromstring(z.read('word/styles.xml'))
+    except Exception:
+        return {}
+    st = {}
+    for x in styles.iter(W + 'style'):
+        il = x.find('.//' + W + 'ilvl')
+        nid = x.find('.//' + W + 'numId')
+        st[x.get(W + 'styleId')] = (il.get(W + 'val') if il is not None else None, nid.get(W + 'val') if nid is not None else None)
+    # format de numérotation de chaque (liste, niveau) : I, A, a ou 1
+    fmt = {}
+    try:
+        num = etree.fromstring(z.read('word/numbering.xml'))
+        abstr = {}
+        for a in num.iter(W + 'abstractNum'):
+            abstr[a.get(W + 'abstractNumId')] = {lv.get(W + 'ilvl'): (lv.find(W + 'numFmt').get(W + 'val') if lv.find(W + 'numFmt') is not None else '')
+                                                 for lv in a.iter(W + 'lvl')}
+        for n_ in num.iter(W + 'num'):
+            aid = n_.find(W + 'abstractNumId')
+            if aid is not None:
+                fmt[n_.get(W + 'numId')] = abstr.get(aid.get(W + 'val'), {})
+    except Exception:
+        pass
+    res = {}
+    for par in doc.iter(W + 'p'):
+        t = ''.join(x.text or '' for x in par.iter(W + 't')).strip()
+        if not t or len(t) > 300:
+            continue
+        ppr = par.find(W + 'pPr')
+        if ppr is None:
+            continue
+        sty = ppr.find(W + 'pStyle')
+        sty = sty.get(W + 'val') if sty is not None else ''
+        il = ppr.find('.//' + W + 'ilvl')
+        nid = ppr.find('.//' + W + 'numId')
+        if nid is not None and nid.get(W + 'val') == '0':
+            continue
+        if il is None and nid is None and not st.get(sty, (None, None))[1]:
+            continue
+        lv = int(il.get(W + 'val')) if il is not None else int(st.get(sty, (None, None))[0] or 0)
+        n_id = nid.get(W + 'val') if nid is not None else st.get(sty, (None, None))[1]
+        f_ = fmt.get(n_id, {}).get(str(lv), '')
+        if f_ == 'upperRoman':
+            lv = 0
+        elif f_ == 'upperLetter':
+            lv = 1
+        elif f_ in ('lowerLetter', 'lowerRoman') and lv < 2:
+            lv = 2
+        elif f_ in ('bullet', 'none'):
+            lv = max(lv, 3)
+        res[cle_para(t)[:60]] = lv
+    return res
+
+
+def sans_numero(t):
+    """Retire la numérotation saisie en tête d'un titre (I., II/, A., 1., 1.1., I.A., 2.1.2…)."""
+    return re.sub(r'^\s*(?:(?:[IVX]+|[A-H]|\d+)\s*[./)\-–—]?\s*){1,3}(?<=[.)/\-–—\s])\s*', '', t) if re.match(
+        r'^\s*(?:[IVX]+|[A-H]|\d+)(?:\s*[./)\-–—]\s*|\.(?:[A-H]|\d+))', t) else t
+
+
 ROM = re.compile(r'^(?:Partie\s+)?(I{1,3}|IV|VI{0,3}|V)\s*[/.)\-–—]\s*(?![A-H][./])')
 LET = re.compile(r'^(?:(?:I{1,3}|IV|V)\s*[./]?\s*)?([A-H])\s*[./)\-–—]\s+')
 NUM = re.compile(r'^(\d+)\s*[.)\-–]\s+(?!\d)')
@@ -282,7 +351,7 @@ def blocs(soup):
                 # liste de titres (un seul paragraphe court par élément) ou vraie liste
                 titres = all(len(txt(li)) < 260 and not li.find(['ol', 'ul']) and len(li.find_all('p')) <= 1 for li in lis)
                 fmt = [formes(li) for li in lis]
-                if c.name == 'ol' and len(lis) == 1 and titres and (fmt[0]['gras'] or fmt[0]['pc'] or fmt[0]['ital'] or fmt[0]['soul']):
+                if c.name == 'ol' and len(lis) == 1 and titres and (fmt[0]['gras'] or fmt[0]['pc'] or fmt[0]['ital'] or fmt[0]['soul'] or c.get('type') == 'I'):
                     out.append(('titre-liste', lis[0], c.get('type', '1'), int(c.get('start', 1))))
                 else:
                     out.append((c.name, c, None, None))
@@ -304,6 +373,7 @@ ADMIN = re.compile(r'prepa-isp|ISP\b|espace réservé|copies@|CONSIGNES PREALABL
 
 def typo(t, decimales=True):
     t = t.replace("'", '’')
+    t = re.sub(r'(?<=\b[lLdDjJnNsScCmMtT])"(?=[A-Za-zÀ-ÿ])|(?<=\bqu)"(?=[A-Za-zÀ-ÿ])|(?<=\bQu)"(?=[A-Za-zÀ-ÿ])', '’', t)
     t = re.sub(r'(?<=[^\s (\[«/])\s*([;!?])(?=[\s )\]»,.]|$)', NBSP + r'\1', t)
     t = re.sub(r'(?<=[^\s (\[«/\d])\s*(:)(?=[\s )\]»]|$)', NBSP + r'\1', t)
     t = re.sub(r'(\d)\s*(%|€|‰)(?![0-9A-F]{2})', r'\1' + NBSP + r'\2', t)
@@ -328,7 +398,7 @@ def typo(t, decimales=True):
     t = re.sub(r' +,', ',', t)
     for a, b in (('interêt', 'intérêt'), ('répartation', 'répartition'), ('Tarifls', 'Tariffs'), ('RoyaumeUni', 'Royaume-Uni'),
                  ('on reitre les', 'on retire les'), ('Lorsqu’on intéresse à', 'Lorsqu’on s’intéresse à'), ('représen- tation', 'représentation'),
-                 ('Shiffer', 'Schiffer'), ('A Unitedé', 'A Unified'), ('A United Welfare', 'A Unified Welfare')):
+                 ('Shiffer', 'Schiffer'), ('« crypto-arts)', '« crypto-arts »'), ('«\u00a0crypto-arts)', '«\u00a0crypto-arts\u00a0»'), (' 1 er ', ' 1er '), ('(1 er ', '(1er '), (', 1 er ', ', 1er '), ('A Unitedé', 'A Unified'), ('A United Welfare', 'A Unified Welfare')):
         t = t.replace(a, b)
     for a, b in (('courbe de Philips', 'courbe de Phillips'), ('Philips Curve', 'Phillips Curve'), ('BC indépendance', 'BC indépendante'),
                  ('Wall Stret', 'Wall Street')):
@@ -348,7 +418,7 @@ def typo_html(el, decimales=True):
 
 
 def est_refs_titre(t):
-    return re.match(r'^(Références bibliographiques|Références|Bibliographie|Sources|Pour aller plus loin)\s*[.:]?\s*$', t, re.I)
+    return re.match(r'^(?:[IVX]+\.|[A-H]\.|\d+\.)?\s*(Références bibliographiques|Autres r[ée]f[ée]rences|R[ée]f[ée]rences|Bibliographie|Sources|Pour aller plus loin|Pour approfondir)\s*[.:]?\s*$', t, re.I)
 
 
 def html_propre(el):
@@ -362,6 +432,7 @@ class Corrige:
         self.rel = rel
         self.type = type_
         self.exclure = exclure or set()
+        self.niveaux = niveaux_docx(rel) if rel.endswith('.docx') else {}
         soup, self.mdir = html_de(rel)
         self.b = blocs(soup)
         self.entete = []      # lignes d'en-tête retirées
@@ -497,6 +568,18 @@ class Corrige:
         del s['blocs']
 
     def _html(self, bl):
+        # retrait Word englobant plusieurs paragraphes (et non citation) : on l'ouvre pour traiter chaque bloc
+        plat = []
+        for b_ in bl:
+            if b_[0] == 'blockquote':
+                t_ = txt(b_[1])
+                citation_ = re.match(r'^[«“"]', t_) and re.search(r'[»”"]\s*[.)]?\s*$', t_) and len(t_) < 900
+                if not citation_ and len(b_[1].find_all(['p', 'h1', 'h2', 'h3', 'h4', 'ol', 'ul', 'table', 'blockquote'], recursive=False)) > 1:
+                    sous = BeautifulSoup('<div>' + b_[1].decode_contents() + '</div>', 'html.parser')
+                    plat.extend(blocs(sous.div))
+                    continue
+            plat.append(b_)
+        bl = plat
         out = []
         plan = []
         refs = []
@@ -547,9 +630,7 @@ class Corrige:
                     out.append(f'<div class="encadre-{cls}">{contenu}</div>')
                     continue
                 nettoie_inline(el)
-                el.attrs = {}
-                for x in el.find_all(True):
-                    x.attrs = {k: v for k, v in x.attrs.items() if k in ('colspan', 'rowspan', 'href')}
+                tableau_propre(el)
                 out.append('<div class="tableau">' + str(typo_html(el)) + '</div>')
                 continue
             if est_refs_titre(t):
@@ -577,7 +658,21 @@ class Corrige:
             label = ''
             texte_titre = t
             fm = formes(el) if tag in ('p', 'titre-liste') else {}
-            if tag == 'titre-liste':
+            lv = self.niveaux.get(cle_para(t)[:60]) if tag in ('titre-liste', 'p', 'h1', 'h2', 'h3', 'h4', 'h5') else None
+            if lv is not None and lv >= 3 and tag == 'titre-liste':
+                # quatrième niveau de numérotation Word : élément de liste (éléments de langage, etc.)
+                nettoie_inline(el)
+                typo_html(el)
+                item = '<li>' + el.decode_contents().strip() + '</li>'
+                if out and out[-1].startswith('<ul class="liste-n4">'):
+                    out[-1] = out[-1][:-5] + item + '</ul>'
+                else:
+                    out.append('<ul class="liste-n4">' + item + '</ul>')
+                continue
+            if lv is not None and lv <= 2 and (tag in ('titre-liste', 'h1', 'h2', 'h3', 'h4', 'h5') or
+                                               (tag == 'p' and len(t) < 260 and (fm.get('gras') or fm.get('soul') or fm.get('pc') or fm.get('ital')))):
+                niv = lv + 1
+            elif tag == 'titre-liste':
                 if typ == 'I':
                     niv, label = 1, roman(num) + '. '
                 elif typ == 'A':
@@ -587,12 +682,6 @@ class Corrige:
                 else:
                     sg = (fm['gras'], fm['ital'], fm['pc'], fm['soul'])
                     niv = min(3, sigs.index(sg) + 1) if sg in sigs else 2
-                    cpt[niv - 1] = num
-                    for k in range(niv, 3):
-                        cpt[k] = 0
-                    for k in range(niv - 1):
-                        cpt[k] = cpt[k] or 1
-                    label = '.'.join(str(cpt[k]) for k in range(niv)) + '. '
             elif tag in ('h1', 'h2', 'h3', 'h4', 'h5'):
                 if NUM3.match(t):
                     niv = 3
@@ -613,9 +702,19 @@ class Corrige:
                     niv = 3
                 elif fm.get('soul') and fm.get('gras') and len(t) < 160 and not t.endswith('.'):
                     niv = 2
+            elif tag == 'p' and len(t) < 260 and re.match(r'^(I{1,3}|IV)\s*[.)/–-]\s+[A-ZÉÈÀÂÎÔ«]', t):
+                # titre de partie saisi comme un paragraphe ordinaire (« I. Le système financier… »)
+                niv = 1
             if niv:
-                texte_titre = typo(casse_titre(re.sub(r'^(I{1,3}|IV|VI{0,3}|V)\s*[/–-]\s*', r'\1. ', t)))
-                lab = typo(label) if label else ''
+                # numérotation uniforme I., II. / A., B. / 1., 2., quelle que soit la saisie d'origine
+                cpt[niv - 1] += 1
+                for k in range(niv, 3):
+                    cpt[k] = 0
+                for k in range(niv - 1):
+                    cpt[k] = cpt[k] or 1
+                label = (roman(cpt[0]) if niv == 1 else chr(64 + cpt[1]) if niv == 2 else str(cpt[2])) + '. '
+                texte_titre = typo(casse_titre(sans_numero(t)))
+                lab = label
                 h = {1: 'h3', 2: 'h4', 3: 'h5'}[niv]
                 out.append(f'<{h} class="c-titre">{esc(lab + texte_titre)}</{h}>')
                 if niv <= 2:
@@ -639,12 +738,17 @@ class Corrige:
             elif tag == 'blockquote':
                 nettoie_inline(el)
                 typo_html(el)
+                for tb in el.find_all('table'):
+                    tableau_propre(tb)
+                    tb.wrap(BeautifulSoup('<div class="tableau"></div>', 'html.parser').div)
                 inner = el.decode_contents().strip()
-                if out and out[-1].startswith('<h'):
-                    inner = re.sub(r'^<p>', '<p class="chapeau">', inner)
-                    out.append(inner)
-                else:
+                citation = re.match(r'^[«“"]', t) and re.search(r'[»”"]\s*[.)]?\s*$', t) and len(t) < 900
+                if out and out[-1].startswith('<h') and fm.get('ital', formes(el)['ital']):
+                    out.append(re.sub(r'^<p>', '<p class="chapeau">', inner))
+                elif citation:
                     out.append('<blockquote>' + inner + '</blockquote>')
+                else:
+                    out.append(inner)       # simple retrait de paragraphe dans le document Word
             elif tag in ('ul', 'ol'):
                 nettoie_inline(el)
                 typo_html(el)
@@ -664,6 +768,23 @@ class Corrige:
         # images dans les paragraphes
         h = '\n'.join(out)
         h = re.sub(r'<img [^>]*src="([^"]+)"[^>]*>', lambda m: self._img_src(m.group(1)), h)
+        # paragraphe coupé par un saut de page dans la source : la suite (minuscule, chiffre suivi d'unité…) rejoint le paragraphe précédent
+        soup_ = BeautifulSoup(h, 'html.parser')
+        prec = None
+        for el_ in list(soup_.children):
+            if not isinstance(el_, Tag):
+                continue
+            if el_.name == 'p' and not el_.get('class') and prec is not None:
+                t_ = el_.get_text().lstrip()
+                tp_ = prec.get_text().rstrip()
+                if t_ and tp_ and not re.search(r'[.!?:»)…]$', tp_) and (re.match(r'^[a-zàâçéèêëîïôûù(,;%]', t_) or re.match(r'^[+−-]?\d[\d\s,]*\s?%', t_)):
+                    prec.append(' ')
+                    for c_ in list(el_.contents):
+                        prec.append(c_)
+                    el_.decompose()
+                    continue
+            prec = el_ if el_.name == 'p' and not el_.get('class') else None
+        h = str(soup_)
         return h, plan, refs, reperes
 
     def _img_src(self, src):
@@ -712,6 +833,36 @@ class Corrige:
 
     def _image(self, el):
         return str(el)
+
+
+NUM_RE = re.compile(r'^[−\-–+]?\s?\(?[\d\s\u00a0\u202f]+(?:[,.]\d+)?\)?\s?(?:%|€|M€|Md€|pts?)?\*?$')
+
+
+def tableau_propre(el):
+    """Tableau Word nettoyé : pas de citations ni de paragraphes dans les cellules, nombres alignés à droite."""
+    for cg in el.find_all('colgroup'):
+        cg.decompose()
+    for cell in el.find_all(['td', 'th']):
+        for bq in cell.find_all('blockquote'):
+            bq.unwrap()
+        ps = cell.find_all('p', recursive=False)
+        for k, p_ in enumerate(ps):
+            if k:
+                p_.insert_before(BeautifulSoup('<br>', 'html.parser'))
+            p_.unwrap()
+        t = re.sub(r'\s+', ' ', cell.get_text(' ')).strip()
+        if t and NUM_RE.match(t):
+            cell['class'] = 'num'
+            for sx in cell.find_all(string=True):
+                if re.match(r'^\s*-\s?\d', sx):
+                    sx.replace_with(re.sub(r'^(\s*)-\s?', r'\1−', str(sx)))
+        a = {k: v for k, v in cell.attrs.items() if k in ('colspan', 'rowspan', 'class')}
+        cell.attrs = a
+    for x in el.find_all(True):
+        if x.name not in ('td', 'th'):
+            x.attrs = {k: v for k, v in x.attrs.items() if k in ('href', 'class', 'data-d', 'src', 'alt')}
+    el.attrs = {}
+    return el
 
 
 def cle_para(t):
@@ -803,9 +954,7 @@ def enonce_multi(rel, cb):
             note = BeautifulSoup(f'<span class="ann-doc-absent">Document non reproduit{" : " + esc(alt) if alt else ""}.</span>', 'html.parser')
             im.replace_with(note)
         if tag == 'table':
-            el.attrs = {}
-            for x in el.find_all(True):
-                x.attrs = {k: v for k, v in x.attrs.items() if k in ('colspan', 'rowspan')}
+            tableau_propre(el)
             courant['html'].append('<div class="tableau">' + str(el) + '</div>')
         elif tag == 'titre-liste':
             courant['html'].append('<p>' + el.decode_contents() + '</p>')
@@ -873,10 +1022,24 @@ def enonce_multi(rel, cb):
     return dict(entete=entete, consigne=consigne, sujets=sujets, duree=d, coef=c, paras=paras)
 
 
+def blocs_ouverts(soup):
+    """Comme blocs(), mais un retrait Word englobant plusieurs paragraphes (et non une citation) est ouvert."""
+    res = []
+    for b_ in blocs(soup):
+        if b_[0] == 'blockquote':
+            t_ = txt(b_[1])
+            citation_ = re.match(r'^[«“"]', t_) and re.search(r'[»”"]\s*[.)]?\s*$', t_) and len(t_) < 900
+            if not citation_ and len(b_[1].find_all(['p', 'h1', 'h2', 'h3', 'h4', 'ol', 'ul', 'table', 'blockquote'], recursive=False)) > 1:
+                res.extend(blocs_ouverts(BeautifulSoup('<div>' + b_[1].decode_contents() + '</div>', 'html.parser').div))
+                continue
+        res.append(b_)
+    return res
+
+
 def enonce_dossier(rel):
     """Énoncé d'une épreuve sur dossier : description, sujet, consigne, références des documents."""
     soup, mdir = html_de(rel)
-    b = blocs(soup)
+    b = blocs_ouverts(soup)
     lignes = []
     docs = []
     vus = set()
@@ -953,10 +1116,49 @@ def editeur_ouvert(ref, debut=''):
                 or re.search(r'France Stratégie|Économie et statistique', ref))
 
 
+def notes_en_fin(h):
+    """Document converti depuis un PDF : notes de bas de page renvoyées en fin de document, phrases coupées par la note recollées."""
+    soup = BeautifulSoup(h, 'html.parser')
+    blocs_ = [c for c in soup.contents if isinstance(c, Tag)]
+    notes = []
+    for b_ in blocs_:
+        if b_.name == 'p' and b_.contents and isinstance(b_.contents[0], Tag) and b_.contents[0].name == 'sup' \
+                and re.fullmatch(r'\d{1,3}', b_.contents[0].get_text().strip()) and len(b_.get_text()) < 3000:
+            notes.append(b_.extract())
+    if not notes:
+        return h
+    blocs_ = [c for c in soup.contents if isinstance(c, Tag)]
+    k = 1
+    while k < len(blocs_):
+        a_, b_ = blocs_[k - 1], blocs_[k]
+        ta, tb = a_.get_text().rstrip(), b_.get_text().lstrip()
+        if a_.name == 'p' and b_.name == 'p' and not a_.get('class') and not b_.get('class') and ta and tb \
+                and not re.search(r'[.!?:»)…]$', ta) and re.match(r'^[a-zàâçéèêëîïôûù(«]', tb):
+            a_.append(' ')
+            for c_ in list(b_.contents):
+                a_.append(c_)
+            b_.decompose()
+            del blocs_[k]
+            continue
+        k += 1
+    for n_ in notes:
+        n_['class'] = ['doc-note']
+    soup.append(BeautifulSoup('<div class="doc-notes">' + ''.join(str(n_) for n_ in notes) + '</div>', 'html.parser'))
+    return str(soup)
+
+
 def documents(rel):
     """Documents d'un dossier : [{k, ref, ouvert, html, texte}] (corps du document, références des images)."""
     soup, mdir = html_de(rel)
-    b = blocs(soup)
+    b = []
+    # les en-têtes « Document n° k » sont parfois logés, avec le corps du document, dans une citation Word : on l'ouvre
+    for bl in blocs(soup):
+        el = bl[1]
+        if bl[0] == 'blockquote' and any(DOC_RE.match(txt(p_)) for p_ in el.find_all(['p', 'h1', 'h2', 'h3', 'h4'])):
+            sous = BeautifulSoup('<div>' + el.decode_contents() + '</div>', 'html.parser')
+            b.extend(blocs(sous.div))
+        else:
+            b.append(bl)
     occ = {}
     for i, (tag, el, _, _) in enumerate(b):
         if tag in ('ol', 'ul', 'table'):
@@ -993,10 +1195,17 @@ def documents(rel):
             nettoie_inline(el)
             typo_html(el)
             if tag == 'table':
-                el.attrs = {}
-                for x in el.find_all(True):
-                    x.attrs = {k2: v for k2, v in x.attrs.items() if k2 in ('colspan', 'rowspan', 'src', 'alt')}
+                tableau_propre(el)
                 html.append('<div class="tableau">' + str(el) + '</div>')
+            elif tag == 'blockquote':
+                for x in el.find_all(True):
+                    x.attrs = {k2: v for k2, v in x.attrs.items() if k2 in ('href', 'src', 'alt', 'class', 'data-d')}
+                for tb in el.find_all('table'):
+                    tableau_propre(tb)
+                    tb.wrap(BeautifulSoup('<div class="tableau"></div>', 'html.parser').div)
+                html.append(el.decode_contents())
+            elif tag == 'p' and len(t) < 240 and t.upper() == t and re.search(r'[A-ZÉÈ]{4}', t):
+                html.append('<p class="doc-legende">' + el.decode_contents() + '</p>')
             elif tag in ('h1', 'h2', 'h3', 'h4', 'h5', 'h6'):
                 html.append('<p class="doc-inter">' + el.decode_contents() + '</p>')
             elif tag == 'titre-liste':
@@ -1005,7 +1214,7 @@ def documents(rel):
                 for x in [el] + el.find_all(True):
                     x.attrs = {k2: v for k2, v in x.attrs.items() if k2 in ('href', 'src', 'alt', 'class', 'data-d', 'colspan', 'rowspan', 'start')}
                 html.append(str(el))
-        h = '\n'.join(html)
+        h = notes_en_fin('\n'.join(html))
         h = re.sub(r'<img [^>]*src="([^"]+)"[^>]*>', lambda mm: Corrige._img_src(None, mm.group(1)), h)
         res.append(dict(k=k, ref=typo(ref, False), ouvert=editeur_ouvert(ref, ' '.join(textes)) or editeur_ouvert(src), html=h,
                         texte=' '.join(textes)))
@@ -1378,7 +1587,7 @@ def principal():
         info['sujets'] = sujets
         info['empreinte'] = norm_sh(' '.join(s['corrige'] for s in sujets))
         res.append(info)
-    for e in maths_epreuves() + qcm_epreuves():
+    for e in []:  # épreuves de mathématiques, de comptabilité et QCM retirées du site (hors du propos du cours)
         e['empreinte'] = norm_sh(' '.join(s_['corrige'] for s_ in e['sujets']) or json.dumps(e.get('qcm', []), ensure_ascii=False))
         res.append(e)
     # dédoublonnage dans un même concours (sujet repris d'une année sur l'autre)
@@ -1430,7 +1639,34 @@ def principal():
         if nom not in USAGES:
             os.remove(os.path.join(MEDIA, nom))
     os.makedirs(SORTIE, exist_ok=True)
-    json.dump(dict(concours=CONCOURS, epreuves=garde), open(os.path.join(SORTIE, 'epreuves.json'), 'w', encoding='utf-8'),
+    garde = [e for e in garde if e['concours'] not in RETIRES and e['type'] not in ('maths', 'compta', 'qcm')]
+    # plans réécrits (2 parties × 2 sous-parties ; × 2 sous-sous-parties et propositions pour les notes)
+    import annales_plans, annales_plans_donnees
+    fiches_plan = {} if os.environ.get('PREPENA_SANS_PLANS') else {i: fp for fp in annales_plans_donnees.PLANS.values() for i in fp['ids']}
+    for e in garde:
+        for s_ in e['sujets']:
+            fp = fiches_plan.get(f"{e['id']}#{s_['n']}") or (fiches_plan.get(e['id']) if s_['n'] == 1 else None)
+            if not fp:
+                continue
+            h_, plan_, av_, refs_ = annales_plans.appliquer(s_['corrige'], fp)
+            s_['corrige'], s_['plan'] = h_, plan_ or s_['plan']
+            for r_ in refs_:
+                if r_.startswith('§URL§'):
+                    if s_['refs']:
+                        s_['refs'][-1] = re.sub(r'</p>$', '', s_['refs'][-1]) + ' ' + r_[5:]
+                else:
+                    s_['refs'].append(r_)
+            if av_:
+                print('PLAN', e['id'], s_['n'], av_)
+            if not annales_plans.verifier_structure(h_, note=e['type'] == 'note'):
+                print('PLAN NON CONFORME', e['id'], s_['n'])
+    import annales_sources
+    for e in garde:
+        for s_ in e['sujets']:
+            n_src, n_sans = annales_sources.traiter(s_, s_['n'])
+            if n_src or n_sans:
+                print('SOURCES', e['id'], s_['n'], n_src, 'sources numérotées,', n_sans, 'appels sans source')
+    json.dump(dict(concours=[c for c in CONCOURS if c[0] not in RETIRES], epreuves=garde), open(os.path.join(SORTIE, 'epreuves.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     return garde
 
