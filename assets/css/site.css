@@ -675,3 +675,4 @@ main .gd-arbre .ga-q,main .gd-arbre .ga-f{line-height:1.45!important}
 .corrige-texte .c-titre,.corrige-texte td,.corrige-texte th,.corrige-texte td p,.corrige-texte th p,.ann-enonce-texte td,.ann-enonce-texte th,.ann-enonce-texte td p,.ann-doc-corps td,.ann-doc-corps th,.ann-doc-corps td p,.ann-doc-corps p.doc-inter,.ann-doc-corps .doc-notes p.doc-note,.ann-doc-corps p.illustration{text-align:left;hyphens:manual;-webkit-hyphens:manual}
 .ann-doc-corps p.illustration{text-align:center}
 .prop-boite div.pb-langage>p{margin:0 0 4px}
+.qcm-intro{font-size:16px;color:var(--gris);margin:0 0 6px}

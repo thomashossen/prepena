@@ -86,11 +86,19 @@ R = [
     ("\\cite{Aurissergues2022}", "\\cite{aurissergues2022}", 2),
     # 5.3.2.1 : le comité a été installé en décembre 2018 ; son rapport final date d'octobre 2023 (chiffre de 4 Md€ vérifié).
     ("installé à \\cite{FranceStrategie2023FiscaliteCapital},  les travaux", "installé en décembre~2018 auprès de France Stratégie, dont le rapport final est publié par \\cite{FranceStrategie2023FiscaliteCapital}, les travaux", 1),
+    # relecture : clefs de citation pointant vers une autre œuvre que celle décrite
+    ("\\cite{AghionHowitt2014}", "\\cite{AghionAntoninBunel2021}", 3),
+    ("\\cite{shankgov1993} plaide ainsi", "\\cite{shankgov1993} plaident ainsi", 1),
 ]
 import re
 
 PAGE_REF = re.compile(r',?\s*pages?~\\pageref\{[^}]*\}(--\\pageref\{[^}]*\})?')
 
+
+
+# relecture intégrale (décembre 2026) : corrections page par page, dans un fichier séparé
+import retouches_lecture as _rl
+R += _rl.R
 
 def _champs(arbres):
     for ch in arbres:

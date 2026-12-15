@@ -30,6 +30,13 @@ def main():
     corrections_bib.appliquer(bib)
     arbres, niveaux = cours.charger(os.path.join(LATEX, '02_chapitres'))
     arbres = retouches.appliquer(arbres)
+    # accord du verbe avec le nombre d'auteurs cités (« comme le rappellent Smith (1776) » → « rappelle »)
+    import accords_cites
+    n_acc = []
+    for obj_, k_ in retouches._champs(arbres):
+        if isinstance(obj_.get(k_) if isinstance(obj_, dict) else obj_[k_], str):
+            obj_[k_] = accords_cites.accorder(obj_[k_], bib, n_acc)
+    print(len(n_acc), 'accords verbe-auteurs corrigés')
     # section 1.4 : rappels mathématiques repris d'econometrie
     import import_eco
     eco = import_eco.pages(RACINE_SITE)

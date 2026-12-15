@@ -3,6 +3,7 @@ import graphes_cours
 import os, re, json, html, csv, unicodedata
 from bs4 import BeautifulSoup
 import gabarit, cours
+import qcm_cours
 from latex2html import esc, typo_fr
 
 NB = ' '
@@ -99,6 +100,10 @@ def page_cours(p, prec, suiv, bib, maths):
     if p.get('problemes'):
         sur.append(f'<a href="#probleme-{p["problemes"][0][0]}">Problème{"s" if len(p["problemes"]) > 1 else ""}</a>')
     corps.append(notes_html(p['notes']))
+    qh = '' if p.get('eco') else qcm_cours.html(p['id'])
+    if qh:
+        corps.append(f'<div class="prose">{qh}</div>')
+        sur.append('<a href="#comprehension">Questions de compréhension</a>')
     restants = [x for x in p['exercices'] if not x.get('remplace')]
     if restants:
         sur.append('<a href="#' + (restants[0]['id'] or 'contenu') + '">Exercices</a>')
@@ -124,6 +129,8 @@ def page_cours(p, prec, suiv, bib, maths):
     html_, graphes = graphes_cours.remplacer(html_)
     titre = re.sub(r'<[^>]+>', '', f'{p["id"]} {p["titre_h"]}') + " — Prép’ENA"
     sc = ('assets/vendor/katex/katex.min.js', 'assets/js/eco/compat.js', 'assets/js/eco/stats.js', 'assets/js/eco/flash.js', 'assets/js/eco/figures.js') if p.get('eco') else ()
+    if qh:
+        sc = sc + ('assets/js/eco/compat.js',)
     if figs:
         sc = sc + ('assets/js/figures-prepena.js',)
     if graphes:
