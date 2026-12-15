@@ -79,7 +79,11 @@ def bloc_v3():
     a = src.index('/* ==========================================================================\n   Adresse partageable')
     b = src.index('</script>', a)
     js = src[a:b]
-    js = js.replace("var seed = P.get('seed');", "var seed = P.get('n') || P.get('seed');")
+    js = js.replace("var seed = P.get('seed');",
+                    "var seed = P.get('n') || P.get('seed');\n    if (!seed) { seed = '1'; DEFAUT = true; }  /* ouverture sur l'énoncé n° 1 */")
+    js = js.replace("var EMBED = P.get('embed') === '1';", "var EMBED = P.get('embed') === '1';\n  var DEFAUT = false;")
+    js = js.replace("    var s = currentSeed();\n    if (!s) return;", "    var s = currentSeed();\n    if (!s) return;\n    if (DEFAUT && s === '1') return;")
+    js = js.replace("      btn.click();\n      if (P.get('sol')", "      btn.click();\n      btn.addEventListener('click', function () { DEFAUT = false; });\n      if (P.get('sol')")
     js = js.replace("if (u.searchParams.get('seed') === s) return;\n    u.searchParams.set('seed', s);",
                     "if (u.searchParams.get('n') === s) return;\n    u.searchParams.delete('seed');\n    u.searchParams.set('n', s);")
     return js
@@ -137,6 +141,36 @@ html .sol-card .calc-box.kl, html .calc-box.kl { padding-left: 4.7rem !important
   display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: .65rem; font-weight: 400; box-sizing: border-box; }
 .kt .tt { padding-top: 4px; line-height: 1.35; }
 html .sol-card th, html .sol-card thead td, html .sol-card tr.total-row td, html .sol-card .total-row, html .sol-card td.amt, html .sol-card td { background: transparent !important; }
+/* --- Prép'ENA : même typographie que le cours, d'un générateur à l'autre --- */
+/* corps de texte (énoncé et corrigé) : Literata 18 px, interligne 31 px, justifié */
+main .context-block, main .context-block p, main .q-text, main .q-content, main .qt, main .enum-list > li, main .card-body > p,
+main .calc-box, main .calc-box p, main .calc-box li, main .method-box, main .method-box p, main .method-box li,
+main .persp-box, main .persp-box p, main .persp-box li, main .verdict-box, main .verdict-box p, main .dossier-inline,
+main .sol-card p, main .sol-card li, main #sol-content p, main #sol-content li, main .sol-q, main .card-body li, main .event-list > li
+{ font-family: 'Literata', Georgia, serif !important; font-size: 18px !important; line-height: 31px !important; font-weight: 400; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+main .calc-box :is(strong, b, em, i, span.pos, span.neg), main .method-box :is(strong, b, em, i), main .persp-box :is(strong, b, em, i),
+main .verdict-box :is(strong, b, em, i), main .sol-card li :is(strong, b, em, i), main .sol-card p :is(strong, b, em, i)
+{ font-size: inherit !important; font-family: inherit !important; line-height: inherit !important; }
+main .calc-box span.formula { font-size: 17px !important; line-height: 1.6 !important; }
+/* titres d'étape du corrigé : comme les titres d'encadrés du cours */
+main .sol-sub, main .sol-sub .tt, main .box-title, main .sol-q, main .persp-box .sol-sub:not(.persp-titre)
+{ font-family: 'Public Sans', sans-serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #8A1E2C !important; text-align: left !important; }
+main .box-title { display: block; margin: 0 0 .5rem !important; }
+/* intertitres de l'énoncé (« Paramètres… », « Travail à faire ») et titre de la carte : même style que les titres d'étape */
+main .card-body > p[style*="font-weight:600"], main .card-body > p[style*="font-weight: 600"], main .card-body h3, main .card-body h4, main .card-header h2
+{ font-family: 'Public Sans', sans-serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #8A1E2C !important; text-align: left !important; }
+main .card-body > p[style*="font-weight:600"], main .card-body > p[style*="font-weight: 600"] { margin: 1.4rem 0 .6rem !important; }
+/* légendes et notes sous les tableaux et graphiques */
+main .table-caption, main .chart-cap, main .fig-caption, main .table-note, main .dtable caption
+{ font-family: 'Public Sans', sans-serif !important; font-size: 14px !important; line-height: 1.5 !important; font-style: normal !important; color: #5E584F !important; }
+main .table-caption, main .chart-cap, main .fig-caption { text-align: center !important; }
+/* encadré de conclusion : étiquette et phrase-clef comme les encadrés du site */
+main .verdict-box .v-title { font-family: 'Public Sans', sans-serif !important; font-size: 12px !important; font-weight: 700 !important; letter-spacing: .08em; text-transform: uppercase; color: #8A1E2C !important; line-height: 1.4 !important; }
+main .verdict-box .v-main { display: block; font-family: 'Public Sans', sans-serif !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.4 !important; color: #8A1E2C !important; margin: .3rem 0 .4rem; }
+/* tableaux : Public Sans 14,5 px, comme les tableaux du cours */
+main table th, main table td, html.kit-embed main table th, html.kit-embed main table td
+{ font-family: 'Public Sans', sans-serif !important; font-size: 14.5px !important; line-height: 1.4 !important; }
+main table td strong, main table th strong { font-family: inherit !important; }
 """
 
 CORRIGE_JS = r"""
@@ -170,7 +204,23 @@ CORRIGE_JS = r"""
       boite.classList.add(l ? 'kl' : 'kn');
     });
   }
-  function tout() { document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter); }
+  /* apostrophes droites → apostrophes typographiques (texte affiché seulement) */
+  function apostrophes(racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      var p = n.parentNode;
+      if (!p || (n.nodeValue.indexOf("'") < 0 && n.nodeValue.indexOf('\u202f') < 0)) return NodeFilter.FILTER_REJECT;
+      if (p.closest && p.closest('script, style, textarea, input, code, pre, mjx-container, .MathJax, [contenteditable]')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var l = [], n;
+    while ((n = w.nextNode())) l.push(n);
+    /* et espace fine insécable des milliers (absente de Literata) → espace insécable, comme dans le cours */
+    l.forEach(function (t) { t.nodeValue = t.nodeValue.replace(/([A-Za-zÀ-ÖØ-öø-ÿŒœ])'(?=[A-Za-zÀ-ÖØ-öø-ÿŒœ0-9])/g, '$1\u2019').replace(/\u202f/g, '\u00a0'); });
+  }
+  function tout() {
+    document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    var m = document.querySelector('main') || document.body;
+    if (m) apostrophes(m);
+  }
   new MutationObserver(function () { tout(); }).observe(document.documentElement, { childList: true, subtree: true });
   if (document.readyState !== 'loading') tout(); else document.addEventListener('DOMContentLoaded', tout);
 })();

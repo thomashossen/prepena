@@ -215,3 +215,33 @@ html .sol-card .calc-box.kl, html .calc-box.kl { padding-left: 4.7rem !important
   display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: .65rem; font-weight: 400; box-sizing: border-box; }
 .kt .tt { padding-top: 4px; line-height: 1.35; }
 html .sol-card th, html .sol-card thead td, html .sol-card tr.total-row td, html .sol-card .total-row, html .sol-card td.amt, html .sol-card td { background: transparent !important; }
+/* --- Prép'ENA : même typographie que le cours, d'un générateur à l'autre --- */
+/* corps de texte (énoncé et corrigé) : Literata 18 px, interligne 31 px, justifié */
+main .context-block, main .context-block p, main .q-text, main .q-content, main .qt, main .enum-list > li, main .card-body > p,
+main .calc-box, main .calc-box p, main .calc-box li, main .method-box, main .method-box p, main .method-box li,
+main .persp-box, main .persp-box p, main .persp-box li, main .verdict-box, main .verdict-box p, main .dossier-inline,
+main .sol-card p, main .sol-card li, main #sol-content p, main #sol-content li, main .sol-q, main .card-body li, main .event-list > li
+{ font-family: 'Literata', Georgia, serif !important; font-size: 18px !important; line-height: 31px !important; font-weight: 400; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+main .calc-box :is(strong, b, em, i, span.pos, span.neg), main .method-box :is(strong, b, em, i), main .persp-box :is(strong, b, em, i),
+main .verdict-box :is(strong, b, em, i), main .sol-card li :is(strong, b, em, i), main .sol-card p :is(strong, b, em, i)
+{ font-size: inherit !important; font-family: inherit !important; line-height: inherit !important; }
+main .calc-box span.formula { font-size: 17px !important; line-height: 1.6 !important; }
+/* titres d'étape du corrigé : comme les titres d'encadrés du cours */
+main .sol-sub, main .sol-sub .tt, main .box-title, main .sol-q, main .persp-box .sol-sub:not(.persp-titre)
+{ font-family: 'Public Sans', sans-serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #8A1E2C !important; text-align: left !important; }
+main .box-title { display: block; margin: 0 0 .5rem !important; }
+/* intertitres de l'énoncé (« Paramètres… », « Travail à faire ») et titre de la carte : même style que les titres d'étape */
+main .card-body > p[style*="font-weight:600"], main .card-body > p[style*="font-weight: 600"], main .card-body h3, main .card-body h4, main .card-header h2
+{ font-family: 'Public Sans', sans-serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #8A1E2C !important; text-align: left !important; }
+main .card-body > p[style*="font-weight:600"], main .card-body > p[style*="font-weight: 600"] { margin: 1.4rem 0 .6rem !important; }
+/* légendes et notes sous les tableaux et graphiques */
+main .table-caption, main .chart-cap, main .fig-caption, main .table-note, main .dtable caption
+{ font-family: 'Public Sans', sans-serif !important; font-size: 14px !important; line-height: 1.5 !important; font-style: normal !important; color: #5E584F !important; }
+main .table-caption, main .chart-cap, main .fig-caption { text-align: center !important; }
+/* encadré de conclusion : étiquette et phrase-clef comme les encadrés du site */
+main .verdict-box .v-title { font-family: 'Public Sans', sans-serif !important; font-size: 12px !important; font-weight: 700 !important; letter-spacing: .08em; text-transform: uppercase; color: #8A1E2C !important; line-height: 1.4 !important; }
+main .verdict-box .v-main { display: block; font-family: 'Public Sans', sans-serif !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.4 !important; color: #8A1E2C !important; margin: .3rem 0 .4rem; }
+/* tableaux : Public Sans 14,5 px, comme les tableaux du cours */
+main table th, main table td, html.kit-embed main table th, html.kit-embed main table td
+{ font-family: 'Public Sans', sans-serif !important; font-size: 14.5px !important; line-height: 1.4 !important; }
+main table td strong, main table th strong { font-family: inherit !important; }

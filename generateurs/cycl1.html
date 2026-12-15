@@ -2371,6 +2371,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
 (function () {
   var P = new URLSearchParams(location.search);
   var EMBED = P.get('embed') === '1';
+  var DEFAUT = false;
   var Q = P.get('q');
   if (EMBED) document.documentElement.classList.add('kit-embed');
 
@@ -2415,6 +2416,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   function syncUrl() {
     var s = currentSeed();
     if (!s) return;
+    if (DEFAUT && s === '1') return;
     var u = new URL(location.href);
     if (u.searchParams.get('n') === s) return;
     u.searchParams.delete('seed');
@@ -2431,11 +2433,13 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   function start() {
     var seed = P.get('n') || P.get('seed');
+    if (!seed) { seed = '1'; DEFAUT = true; }  /* ouverture sur l'énoncé n° 1 */
     var inp = document.getElementById('seed-input');
     var btn = genButton();
     if (seed && /^\d+$/.test(seed) && inp && btn) {
       inp.value = seed;
       btn.click();
+      btn.addEventListener('click', function () { DEFAUT = false; });
       if (P.get('sol') === '1' && typeof window.toggleSol === 'function') {
         setTimeout(function () { try { window.toggleSol(); } catch (e) {} }, 50);
       }
@@ -2495,7 +2499,23 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       boite.classList.add(l ? 'kl' : 'kn');
     });
   }
-  function tout() { document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter); }
+  /* apostrophes droites → apostrophes typographiques (texte affiché seulement) */
+  function apostrophes(racine) {
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      var p = n.parentNode;
+      if (!p || (n.nodeValue.indexOf("'") < 0 && n.nodeValue.indexOf('\u202f') < 0)) return NodeFilter.FILTER_REJECT;
+      if (p.closest && p.closest('script, style, textarea, input, code, pre, mjx-container, .MathJax, [contenteditable]')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var l = [], n;
+    while ((n = w.nextNode())) l.push(n);
+    /* et espace fine insécable des milliers (absente de Literata) → espace insécable, comme dans le cours */
+    l.forEach(function (t) { t.nodeValue = t.nodeValue.replace(/([A-Za-zÀ-ÖØ-öø-ÿŒœ])'(?=[A-Za-zÀ-ÖØ-öø-ÿŒœ0-9])/g, '$1\u2019').replace(/\u202f/g, '\u00a0'); });
+  }
+  function tout() {
+    document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    var m = document.querySelector('main') || document.body;
+    if (m) apostrophes(m);
+  }
   new MutationObserver(function () { tout(); }).observe(document.documentElement, { childList: true, subtree: true });
   if (document.readyState !== 'loading') tout(); else document.addEventListener('DOMContentLoaded', tout);
 })();

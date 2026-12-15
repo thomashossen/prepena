@@ -681,3 +681,25 @@ main .gd-arbre .ga-q,main .gd-arbre .ga-f{line-height:1.45!important}
 .comprehension>h2{margin-bottom:6px}
 .comprehension .qcm-score:empty{min-height:0;margin:0}
 .comprehension .qcm-score+.qcm{padding-top:12px}
+/* notes sous les figures et texte des panneaux de lecture : interligne resserré */
+figcaption{line-height:1.5}
+.figure-int figcaption{line-height:1.5;margin-top:12px}
+.figure-int .fi-cotes{line-height:1.45}
+/* cellules fusionnées verticalement : contenu centré dans la hauteur */
+.tableau td[rowspan],.tableau th[rowspan]{vertical-align:middle}
+/* matrice de risques : dégradé en cinq paliers, du vert (faible) au rouge (critique) — \cellcolor{risklow…riskcrit} */
+.tableau td[class^="cc-risk"]{text-align:center;font-weight:600}
+.tableau td.cc-risklow{background:#D6E9CC;color:#1F3D17}
+.tableau td.cc-riskmed{background:#F6E7A6;color:#4A3B06}
+.tableau td.cc-riskhigh{background:#F4C38E;color:#4A2508}
+.tableau td.cc-riskvhigh{background:#E8894F;color:#2E1003}
+.tableau td.cc-riskcrit{background:#B8322C;color:#FFFFFF}
+/* formules dans les tableaux : pas de coupure à l'intérieur d'une formule, taille proche du texte du tableau */
+.tableau td .katex,.tableau th .katex{white-space:nowrap;font-size:1em}
+/* tableaux homogènes : les formules prennent la police du tableau (chiffres, opérateurs et texte), seules les grandes accolades restent en police mathématique */
+.tableau .katex,.tableau .katex .mathrm,.tableau .katex .textrm,.tableau .katex .text,.tableau .katex .mathnormal,.tableau .katex .mathit,.tableau .katex .mathbf,.tableau .katex .boldsymbol,.tableau .katex .mainrm{font-family:var(--sans)}
+.tableau .katex{font-variant-numeric:tabular-nums}
+/* blocs de formules (accolades, tableaux d'équations) dans une cellule : sans marges, alignés à gauche */
+.prose .tableau .katex-display,.tableau .katex-display{margin:2px 0;padding:0;overflow:visible}
+.tableau .math-bloc{display:block;margin:0}
+.tableau .katex-display>.katex{text-align:left;font-size:1em}

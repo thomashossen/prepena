@@ -139,6 +139,7 @@ def typo_fr(t):
     t = re.sub(r'(?<=[^\s\u00a0(\[«/])\s*([:;!?])(?=[\s\u00a0)\]»,.<]|$)', NBSP + r'\1', t)
     t = re.sub(r'(\d)\s+(%|€|‰)', r'\1' + NBSP + r'\2', t)
     t = re.sub(r'(?<![\d.])(\d+)\.(\d+)(?![\d.])', r'\1,\2', t)  # décimale française (pas 5.2.1)
+    t = re.sub(r'(?<![\d,.])(\d)(\d{3})(?=[\s\u00a0]+(?:milliards?|millions?)\b)', r'\1' + NBSP + r'\2', t)  # 2555 milliards → 2 555 milliards
     t = re.sub(r'(?i)\b(web|industrie|version)(\s|\u00a0)(\d),(\d)\b', r'\1\2\3.\4', t)  # Web 3.0, industrie 4.0
     t = re.sub(r'«\s*', '«' + NBSP, t)
     t = re.sub(r'\s*»', NBSP + '»', t)
@@ -183,6 +184,7 @@ class Conv:
             tex = re.sub(r'(\\\\|\s)*$', '', tex)
             tex = re.sub(r'[.,;]\s*$', '', tex)
             tex = re.sub(r'\\quad\s*$', '', tex).strip()
+        tex = re.sub(r'(\d)\{\.\}(\d)', r'\1{,}\2', tex)  # 56{.}3 → 56,3
         tex = re.sub(r'(\d)\.(\d)', r'\1{,}\2', tex)
         tex = re.sub(r'\\(vspace|hspace)\*?\{[^}]*\}|\\(label|index)\{[^}]*\}|\\(nonumber|notag|qedhere|noindent|medskip|bigskip|smallskip|centering)\b', '', tex)
         tex = re.sub(r'@\{[^}]*\}', '', tex)
@@ -208,6 +210,10 @@ class Conv:
 
     # ---------- en ligne ----------
     def inline(self, s):
+        s = re.sub(r'(\d)\{\.\}(\d)', r'\1,\2', s)  # décimale écrite 56{.}3 dans le source
+        # [\cite{A}, \cite{B}] ou (\cite{A} ; \cite{B}) → \citep{A,B}
+        s = re.sub(r'[\[(]\s*((?:\\cite[a-z]*\{[^}]*\}\s*[,;]\s*)+\\cite[a-z]*\{[^}]*\})\s*[\])]',
+                   lambda m: '\\citep{' + ','.join(re.findall(r'\\cite[a-z]*\{([^}]*)\}', m.group(1))) + '}', s)
         s = re.sub(r'\[\s*\\cite[a-z]*\{([^}]*)\}\s*\]', r'\\citep{\1}', s)
         s = re.sub(r'\(\s*\\cite[a-z]*\{([^}]*)\}\s*\)', r'\\citep{\1}', s)
         out = []
@@ -709,37 +715,82 @@ class Conv:
             _, j = groupe(corps, 0)
             corps = corps[j:]
         lignes = scinder(corps, '\\\\')
-        rows = []
-        tete = None
+        rows = []          # chaque ligne : liste de cellules {cs, rs, html, col}
+        filet_plein = []   # filet complet (\hline…) au-dessus de la ligne
+        filet_partiel = [] # colonnes couvertes par un \cline au-dessus de la ligne (sinon None)
+        en_attente_plein, en_attente_part = False, set()
         for idx, l in enumerate(lignes):
             l2 = re.sub(r'^\s*\[[^\]]*\]', '', l)
             hl = bool(re.search(r'\\(hline|midrule|toprule)', l2))
+            for m in re.finditer(r'\\(?:cline|cmidrule)(?:\([^)]*\))?\{(\d+)-(\d+)\}', l2):
+                en_attente_part.update(range(int(m.group(1)), int(m.group(2)) + 1))
+            en_attente_plein = en_attente_plein or hl
             l3 = re.sub(r'\\(hline|toprule|midrule|bottomrule)|\\(cline|cmidrule)(\([^)]*\))?\{[^}]*\}', '', l2).strip()
             if not l3:
-                if hl and rows and tete is None and len(rows) == 1:
-                    tete = 1
                 continue
             cells = scinder(l3, '&')
-            tds = []
+            tds, col = [], 1
             for c in cells:
-                cs = ''
+                n = 1
                 mm = re.match(r'\s*\\multicolumn\{(\d+)\}', c)
                 if mm:
-                    cs = f' colspan="{mm.group(1)}"'
-                h = self.inline(c.strip())
-                tds.append((cs, h))
+                    n = int(mm.group(1))
+                rs = 1
+                mr = re.match(r'\s*(?:\\multicolumn\{\d+\}\{[^}]*\}\{\s*)?\\multirow\{(-?\d+)\}', c)
+                if mr:
+                    rs = max(1, abs(int(mr.group(1))))
+                mc = re.search(r'\\cellcolor(?:\[[^\]]*\])?\{([^}]*)\}', c)
+                cls = ('cc-' + re.sub(r'[^a-z0-9]+', '-', mc.group(1).lower()).strip('-')) if mc else ''
+                tds.append({'cs': n, 'rs': rs, 'html': self.inline(c.strip()), 'col': col, 'cls': cls})
+                col += n
             rows.append(tds)
-            if tete is None and idx + 1 < len(lignes) and re.match(r'\s*\\(hline|midrule)', lignes[idx + 1]) and len(rows) == 1:
-                tete = 1
+            filet_plein.append(en_attente_plein)
+            filet_partiel.append(set(en_attente_part) if (en_attente_part and not en_attente_plein) else None)
+            en_attente_plein, en_attente_part = False, set()
         if not rows:
             return ''
+        tete = 0
+        if len(rows) > 1 and filet_plein[1]:
+            tete = 1
+        elif len(rows) > 2 and filet_plein[2] and (filet_partiel[1] is not None or any(c['rs'] > 1 for c in rows[0])):
+            tete = 2  # en-tête sur deux rangées (cellules fusionnées verticalement)
+        # cellules fusionnées : \multirow, puis (dans l'en-tête) colonnes laissées ouvertes par un \cline partiel
+        proprio = {}   # colonne -> (cellule, rangées restantes couvertes par un \multirow)
+        for k, r in enumerate(rows):
+            garde = []
+            for c in r:
+                cols = range(c['col'], c['col'] + c['cs'])
+                p0 = proprio.get(c['col'])
+                if p0 and p0[1] > 0 and not re.sub(r'<[^>]+>|\s|&nbsp;', '', c['html']):
+                    continue  # place occupée par un \multirow de la rangée précédente
+                ouvert = k < tete and not filet_plein[k] and not any(x in (filet_partiel[k] or ()) for x in cols)
+                if ouvert and p0 and p0[0]['col'] == c['col'] and p0[0]['cs'] == c['cs'] and p0[1] <= 0:
+                    txt = c['html'].strip()
+                    if re.sub(r'<[^>]+>|\s|&nbsp;', '', txt):
+                        hh = p0[0]['html'].rstrip()
+                        mt = re.search(r'-((?:</[^>]+>)*)$', hh)
+                        if mt:  # « Amortis- » + « sement » → « Amortissement »
+                            p0[0]['html'] = hh[:mt.start()] + mt.group(1) + txt
+                        else:
+                            p0[0]['html'] = hh + ' ' + txt
+                    p0[0]['rs'] += 1
+                    continue
+                garde.append(c)
+            rows[k] = garde
+            for col in list(proprio):
+                cel, reste = proprio[col]
+                proprio[col] = (cel, reste - 1)
+            for c in garde:
+                for x in range(c['col'], c['col'] + c['cs']):
+                    proprio[x] = (c, c['rs'] - 1)
+        # en-tête : rangées qui précèdent le premier filet complet (au plus trois)
+        def attrs(c):
+            return (f' colspan="{c["cs"]}"' if c['cs'] > 1 else '') + (f' rowspan="{c["rs"]}"' if c['rs'] > 1 else '') + (f' class="{c["cls"]}"' if c.get('cls') else '')
         h = ['<div class="tableau"><table>']
-        start = 0
-        if tete and len(rows) > 1:
-            h.append('<thead><tr>' + ''.join(f'<th{cs}>{c}</th>' for cs, c in rows[0]) + '</tr></thead>')
-            start = 1
+        if tete:
+            h.append('<thead>' + ''.join('<tr>' + ''.join(f'<th{attrs(c)}>{c["html"]}</th>' for c in r) + '</tr>' for r in rows[:tete]) + '</thead>')
         h.append('<tbody>')
-        for r in rows[start:]:
-            h.append('<tr>' + ''.join(f'<td{cs}>{c}</td>' for cs, c in r) + '</tr>')
+        for r in rows[tete:]:
+            h.append('<tr>' + ''.join(f'<td{attrs(c)}>{c["html"]}</td>' for c in r) + '</tr>')
         h.append('</tbody></table></div>')
         return ''.join(h)
