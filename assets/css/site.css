@@ -670,3 +670,8 @@ main .gf-etape p{line-height:1.5!important}
 main .gci-liste li,main .gpa-liste li{line-height:1.5!important}
 main .gd-arbre .ga-q,main .gd-arbre .ga-f{line-height:1.45!important}
 @media (max-width:560px){.gd-circuit .gc-svg{display:none}.gci-liste{margin-top:4px}}
+/* annales : texte courant justifié et césuré, comme le cours ; titres, tableaux et notes restent alignés à gauche */
+.corrige-texte p,.corrige-texte li,.corrige-texte blockquote,.ann-enonce-texte p,.ann-enonce-texte li,.ann-doc-corps p,.ann-doc-corps li,.ann-consigne,.ann-q2,.ann-resume,.encadre-remarque p,.prop-boite .pb-mesure,.prop-boite .pb-langage,.prop-boite .pb-langage li,.langage-boite li,.langage-boite p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.corrige-texte .c-titre,.corrige-texte td,.corrige-texte th,.corrige-texte td p,.corrige-texte th p,.ann-enonce-texte td,.ann-enonce-texte th,.ann-enonce-texte td p,.ann-doc-corps td,.ann-doc-corps th,.ann-doc-corps td p,.ann-doc-corps p.doc-inter,.ann-doc-corps .doc-notes p.doc-note,.ann-doc-corps p.illustration{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+.ann-doc-corps p.illustration{text-align:center}
+.prop-boite div.pb-langage>p{margin:0 0 4px}

@@ -396,6 +396,12 @@ class Conv:
                     cible = self.ctx.etiquettes.get(lab)
                     if cible:
                         u, anc, txt = cible
+                        # « voir figure~\\ref{x} » : le libellé du renvoi contient déjà « figure 4.8 » ; on ne garde que le numéro
+                        prec = out[-1] if out else ''
+                        mp = re.search(r'(figures?|tableaux?|tables?|parties?|sous-sections?|sections?|chapitres?|équations?|encadrés?|annexes?)[\s\u00a0~]*$', re.sub(r'<[^>]+>', '', prec), re.I)
+                        mots_ = txt.split(' ', 1)
+                        if mp and len(mots_) == 2 and mots_[0][:4].lower() == mp.group(1)[:4].lower().replace('tabl', 'tabl'):
+                            txt = mots_[1]
                         out.append(f'<a href="{{{{RACINE}}}}{u}#{anc}">{esc(txt)}</a>')
                     else:
                         self.ctx.avert.append(f'{self.page} : renvoi inconnu {lab}')

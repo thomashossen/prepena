@@ -36,8 +36,56 @@ R = [
     # 4.1.2.2 : la BCE a adopté la forward guidance en juillet 2013 (et non dès 2012).
     ("Dès 2012, elle a commencé à annoncer explicitement", "À partir de juillet 2013, elle a commencé à annoncer explicitement", 1),
     # renvois de type « table » et numéros de page
-    ("la table~\\ref", "le tableau~\\ref", None), ("de la table~\\ref", "du tableau~\\ref", None), ("des tables~\\ref", "des tableaux~\\ref", None),
-    ("les tables~\\ref", "les tableaux~\\ref", None),
+    ("de la table~\\ref", "du tableau~\\ref", None), ("des tables~\\ref", "des tableaux~\\ref", None),
+    ("les tables~\\ref", "les tableaux~\\ref", None), ("la table~\\ref", "le tableau~\\ref", None),
+    # MiCA est un règlement (applicable directement) : l'ordonnance du 15 octobre 2024 adapte le droit français, elle ne « transpose » pas
+    ("applicable depuis 2024, transposé en droit français par l'ordonnance du 15 octobre 2024", "applicable depuis 2024 ; le droit français a été adapté par l'ordonnance n° 2024-936 du 15 octobre 2024", None),
+    ("applicable depuis 2024, transposé en droit français par l’ordonnance du 15 octobre 2024", "applicable depuis 2024 ; le droit français a été adapté par l’ordonnance n° 2024-936 du 15 octobre 2024", None),
+    # coquilles : mots doublés
+    ("trimestre 2023 selon selon \\cite", "trimestre 2023 selon \\cite", 1),
+    ("dichotomie entre  entre {monnaie", "dichotomie entre {monnaie", 1),
+    # Actualisations (décembre 2026)
+    ("dont le taux est fixé à 3~\\%{} jusqu'en janvier~2025, avec un plafond",
+     "dont le taux, fixé à 3~\\%{} de février~2023 à janvier~2025, a été ramené à 2.4~\\%{} en février~2025, à 1.7~\\%{} en août~2025 puis à 1.5~\\%{} en février~2026, avant d'être relevé à 1.7~\\%{} au 1\\textsuperscript{er}~août~2026, avec un plafond", 1),
+    ("partage le taux du livret~A de 3~\\%, bien que", "partage le taux du livret~A (1.7~\\%{} depuis le 1\\textsuperscript{er}~août~2026), bien que", 1),
+    ("au cours du premier semestre~2025 à l'issue d'une série de baisses successives.",
+     "au cours du premier semestre~2025 à l'issue d'une série de baisses successives (la BCE l'a ensuite relevé à 2.25~\\%{} en juin~2026 puis à 2.5~\\%{} en septembre~2026, face au choc énergétique lié à la guerre au Moyen-Orient).", 1),
+    ("ainsi que le nuancent les chiffres de la \\cite{BCE2023}.",
+     "ainsi que le nuancent les chiffres de la \\cite{BCE2023}. Après huit baisses entre juin~2024 et juin~2025, qui ont ramené le taux de dépôt de 4~\\%{} à 2~\\%{}, la BCE a de nouveau relevé ses taux en~2026 (taux de dépôt porté à 2.25~\\%{} en juin, puis à 2.5~\\%{} en septembre), l'inflation de la zone euro étant remontée à 3.3~\\%{} en août~2026 sous l'effet du choc énergétique ; elle les a maintenus en octobre~2026.", 1),
+    ("113.0~\\%{} fin 2024 puis 115.6~\\%{} fin 2025,",
+     "112.6~\\%{} fin 2024 puis 115.7~\\%{} fin 2025 (séries révisées en 2026), et jusqu'à 119.0~\\%{} à la fin du deuxième trimestre~2026,", 1),
+    ("la dette publique atteint 3305~milliards d'euros, soit 113.2~\\%{} du PIB,",
+     "la dette publique atteint 3305~milliards d'euros, soit 113.2~\\%{} du PIB (112.6~\\%{} après la révision des comptes nationaux publiée en 2026 ; 115.7~\\%{} fin 2025),", 1),
+    ("malgré la remontée simultanée du taux de chômage à 8.1~\\%{} selon l'\\cite{INSEE2026Chomage},",
+     "malgré la remontée simultanée du taux de chômage à 8.1~\\%{} selon l'\\cite{INSEE2026Chomage} (puis 8.3~\\%{} au deuxième trimestre et 8.2~\\%{} au troisième trimestre~2026),", 1),
+    ("Luna et Terra (qui ont aujourd’hui disparu de la circulation)", "Luna et Terra (effondrées en mai~2022 ; la chaîne d’origine survit sous le nom de Terra Classic)", 1),
+    ("en juin 2019, le projet Terra a créé", "après le lancement de sa blockchain en avril~2019, le projet Terra a créé en septembre~2020", 1),
+    ("alliance des cinq plus grandes économies de marché émergent", "alliance de cinq grandes économies émergentes", 1),
+    # En 2008, la BCE était présidée par Jean-Claude Trichet (Mario Draghi lui succède le 1er novembre 2011).
+    ("comme en 2008 avec la baisse des taux sous la présidence de Mario Draghi", "comme en 2008-2009 avec la baisse des taux sous la présidence de Jean-Claude Trichet, puis sous celle de Mario Draghi à partir de novembre~2011", 1),
+    # Coquilles (inspection du 15 décembre 2026)
+    ("commute l'erreur de composition", "commet l'erreur de composition", 1),
+    ("dans des marchés concurrenciels. Ce primat", "dans des marchés concurrentiels. Ce primat", 1),
+    ("plus long insitant à couvrir", "plus long incitant à couvrir", 1),
+    ("qualifiée, et intègrerait des éléments", "qualifiée, et intégrerait des éléments", 1),
+    ("de prévoire des \\textbf{moyens de contrôle}", "de prévoir des \\textbf{moyens de contrôle}", 1),
+    ("\\emph{Réserves réglémentées}", "\\emph{Réserves réglementées}", 1),
+    ("d’un salaire d’un an de stagé payé en", "d’un salaire d’un an de stage payé en", 1),
+    ("\\emph{Summa di arithmetica, geometria, proportioni et proportionalita}", "\\emph{Summa de arithmetica, geometria, proportioni et proportionalità}", 1),
+    ("les mesures de sauvégarde du Pilier~2", "les mesures de sauvegarde du Pilier~2", 1),
+    ("n'ont pas ratifié les sauvégardes,", "n'ont pas ratifié les mesures de sauvegarde,", 1),
+    ("de suivi et de sauvégarde des actifs", "de suivi et de sauvegarde des actifs", 1),
+    ("à partir de 1996 a entrainé des risques", "à partir de 1996 a entraîné des risques", 1),
+    ("en termes nominals (avec inflation incluse)", "en termes nominaux (avec inflation incluse)", 1),
+    ("dans les marchés de commodités. La thèse", "sur les marchés de matières premières. La thèse", 1),
+    ("de travail impropable sauf recours", "de travail improbable sauf recours", 1),
+    ("La production initale est", "La production initiale est", 1),
+    ("toutes choses égales par ailleurs entrainera à sa suite", "toutes choses égales par ailleurs entraînera à sa suite", 2),
+    # clés de citation dont la casse ne correspond pas à ref.bib (s'affichaient « parkervanalstyne2005 (s. d.) »)
+    ("\\cite{parkervanalstyne2005}", "\\cite{ParkerVanAlstyne2005}", 2),
+    ("\\cite{Aurissergues2022}", "\\cite{aurissergues2022}", 2),
+    # 5.3.2.1 : le comité a été installé en décembre 2018 ; son rapport final date d'octobre 2023 (chiffre de 4 Md€ vérifié).
+    ("installé à \\cite{FranceStrategie2023FiscaliteCapital},  les travaux", "installé en décembre~2018 auprès de France Stratégie, dont le rapport final est publié par \\cite{FranceStrategie2023FiscaliteCapital}, les travaux", 1),
 ]
 import re
 

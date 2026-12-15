@@ -57,15 +57,59 @@ def _trouver(blocs, ancre, depuis=0, strict=False):
 def _mesure_depuis(el):
     """Texte de la mesure à partir d'un paragraphe « Proposition k. … » (sans les mentions reprises dans l'encadré)."""
     h = el.decode_contents()
-    h = re.sub(r'^\s*(?:<strong>)?\s*Proposition\s*n?°?\s*\d+\s*[.:–-]?\s*(?:</strong>)?\s*', '', h)
-    h = re.split(r'\s*(?:<strong>)?\s*(?:<em>)?\s*Éléments? de langage', h)[0]
+    h = re.sub(r'^\s*(?:<strong>)?\s*Proposition\s*n?°?\s*\d+\s*[.:–-]?\s*(?:</strong>)?\s*[.:–-]?\s*', '', h)
+    h = re.split(LANGAGE, h)[0]
     h = re.split(r'\s*[;,.]\s*(?:mesure|réflexion|étude|action)s?\s+à\s+(?:mettre en œuvre|réaliser|mettre à l’ordre|conduire|engager)', h)[0]
     h = re.split(r'\s*[;,]\s*coût\b', h)[0]
     h = h.strip().rstrip(';,. ')
+    # point final : pas de second point après une balise fermante qui suit déjà un point (« 2026.</strong> »)
+    h = re.sub(r'[\s;,]+((?:</[a-z]+>)+)$', r'\1', h)
+    if re.search(r'[.!?…]\s*(?:</[a-z]+>)*$', h):
+        return h
     return h + '.' if h else h
 
 
+# « Éléments de langage », avec ou sans accent, au singulier ou au pluriel, en gras ou en italique, suivi de « : » ou « . »
+# (minuscule seulement suivi de « : », pour ne pas couper une phrase qui mentionne des éléments de langage)
+LANGAGE = (r'\s*(?:<(?:strong|em|b|i)>\s*)*(?:[ÉE]l[ée]ments?\s+de\s+langages?|[ée]l[ée]ments?\s+de\s+langages?(?=\s*(?:</[a-z]+>\s*)*:))'
+           r'\s*(?:</(?:strong|em|b|i)>\s*)*[:.]?\s*(?:</(?:strong|em|b|i)>\s*)*')
+
+
+def _phrase(t):
+    """Message de langage propre : majuscule initiale, ponctuation finale unique."""
+    t = re.sub(r'^[\s:;,.–-]+', '', t.strip())
+    t = re.sub(r'[\s;,]+$', '', t)
+    t = re.sub(r'\.{2,}$', '.', t)
+    if t and t[0].islower():
+        t = t[0].upper() + t[1:]
+    if t and not re.search(r'[.!?…»”]\s*(?:</[a-z]+>)*$', t):
+        t += '.'
+    return t
+
+
+def separer_langage(mesure_html):
+    """Sépare de la mesure les éléments de langage restés dans son texte. Renvoie (mesure, [messages])."""
+    paras = mesure_html.split('</p><p class="pb-mesure">')
+    garde, msgs = [], []
+    for para in paras:
+        morceaux = re.split(LANGAGE, para)
+        if len(morceaux) == 1:
+            garde.append(para)
+            continue
+        if re.sub(r'<[^>]+>|\s', '', morceaux[0]):
+            garde.append(re.sub(r'[\s;,]+$', '', morceaux[0]).rstrip())
+        msgs += [_phrase(m) for m in morceaux[1:] if re.sub(r'<[^>]+>|\s|[.:;,]', '', m)]
+    garde = [g if re.search(r'[.!?…»]\s*(?:</[a-z]+>)*$', g) else g + '.' for g in garde if g]
+    return '</p><p class="pb-mesure">'.join(garde), msgs
+
+
 def encadre_prop(p, mesure_html):
+    mesure_html, extra = separer_langage(mesure_html)
+    if p.get('langage') and p.get('langage_brut') and '<ul' not in p['langage'] and '<ol' not in p['langage']:
+        p = dict(p, langage=_phrase(p['langage']))
+    if extra and not p.get('langage'):
+        p = dict(p, langage=extra[0], langage_brut=True)
+        extra = extra[1:]
     meta = []
     for lab, cle in (('Pilote', 'pilote'), ('Échéance', 'echeance'), ('Coût', 'cout')):
         if p.get(cle):
@@ -73,8 +117,13 @@ def encadre_prop(p, mesure_html):
     if p.get('langage'):
         l_ = p['langage']
         l_ = l_ if ('«' in l_ or '“' in l_ or p.get('langage_brut')) else f'« {l_} »'
-        lang = (f'<div class="pb-langage"><strong>Éléments de langage.</strong>{l_}</div>' if '<ul' in l_ or '<ol' in l_
-                else f'<p class="pb-langage"><strong>Éléments de langage.</strong> {l_}</p>')
+        if extra:
+            lis = ''.join(f'<li>{x}</li>' for x in extra)
+            lang = f'<div class="pb-langage"><p><strong>Éléments de langage.</strong> {l_}</p><ul>{lis}</ul></div>'
+        elif '<ul' in l_ or '<ol' in l_:
+            lang = f'<div class="pb-langage"><strong>Éléments de langage.</strong>{l_}</div>'
+        else:
+            lang = f'<p class="pb-langage"><strong>Éléments de langage.</strong> {l_}</p>'
     else:
         lang = ''
     return (f'<div class="prop-boite" id="proposition-{p["n"]}"><p class="pb-titre"><span class="pb-n">Proposition {p["n"]}</span>'
@@ -200,9 +249,13 @@ def appliquer(html, fiche):
         est_prop = re.match(r'(?i)^\s*proposition\s*n?°?\s*\d', _texte(el))
         mesure = p.get('mesure') or (_mesure_depuis(el) if est_prop else '')
         if est_prop:
-            m_ = re.search(r'(?:<strong>|<em>)*\s*Éléments? de langage\s*(?:</strong>|</em>)*\s*:?\s*(?:</strong>|</em>)*\s*(.+)$', el.decode_contents(), re.S)
+            m_ = re.search(LANGAGE + r'(.*)$', el.decode_contents(), re.S)
             if m_:
-                p = dict(p, langage=m_.group(1).strip(), langage_brut=True)
+                reste_ = m_.group(1).strip()
+                if re.sub(r'<[^>]+>|[\s:.]', '', reste_):
+                    p = dict(p, langage=reste_, langage_brut=True)
+                else:                                   # « Éléments de langage : » en fin de paragraphe, liste à suivre
+                    p = dict(p, langage_attente=True)
         # blocs suivants absorbés dans l'encadré : description de la mesure, éléments de langage de la source
         if p.get('suite'):
             supl = []
@@ -211,11 +264,16 @@ def appliquer(html, fiche):
                     break
                 b2 = blocs.pop(i + 1)
                 t2 = _texte(b2)
-                if re.match(r'(?i)^\s*[ée]l[ée]ments? de langage', t2):
-                    reste = re.sub(r'(?i)^\s*(?:<[^>]+>)*\s*[ée]l[ée]ments? de langage\s*(?:</[^>]+>)*\s*:?\s*(?:</[^>]+>)*', '', b2.decode_contents()).strip()
+                if re.match(r'(?i)^\s*[ée]l[ée]ments?\s+de\s+langages?', t2):
+                    reste = re.sub(r'(?i)^\s*(?:<[^>]+>)*\s*[ée]l[ée]ments?\s+de\s+langages?\s*(?:</[^>]+>)*\s*:?\s*(?:</[^>]+>)*', '', b2.decode_contents()).strip()
                     p = dict(p, langage=reste, langage_brut=True) if reste else dict(p, langage_attente=True)
                 elif b2.name in ('ul', 'ol') and p.get('langage_attente'):
                     p = dict(p, langage=str(b2), langage_brut=True, langage_attente=False)
+                elif re.search(LANGAGE + r'(?:</[a-z]+>\s*)*$', b2.decode_contents()):
+                    avant_ = re.split(LANGAGE, b2.decode_contents())[0].strip()
+                    if re.sub(r'<[^>]+>|\s', '', avant_):
+                        supl.append(avant_)
+                    p = dict(p, langage_attente=True)
                 else:
                     supl.append(b2.decode_contents().strip())
                 b2.decompose()

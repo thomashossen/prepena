@@ -406,7 +406,10 @@ def bibliographie(refs):
     import annales_dois
     vus, sortie = set(), []
     for t in morceaux:
-        h = _une_ref(annales_dois.completer(t))
+        t = annales_dois.completer(t)
+        if not t:
+            continue
+        h = _une_ref(t)
         k = _cle_tri(h)[:80]
         if k in vus:
             continue

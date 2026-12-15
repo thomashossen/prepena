@@ -1839,6 +1839,12 @@ def principal():
         for doc_ in e.get('documents') or []:
             annales_liens.appliquer(doc_, e['id'])
             annales_graphes.appliquer(doc_)
+    import annales_corrections as _ac, annales_dois as _ad
+    for e in garde:
+        for s_ in e['sujets']:
+            s_['refs'] = (s_.get('refs') or []) + _ad.AJOUTS.get(f"{e['id']}#{s_['n']}", [])
+            if s_.get('corrige'):
+                s_['corrige'] = _ac.nettoyer_ponctuation(s_['corrige'])
     import annales_sources
     for e in garde:
         for s_ in e['sujets']:

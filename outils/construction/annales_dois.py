@@ -51,11 +51,107 @@ ADRESSES = {
     'macroeconomics of unbalanced growth': 'https://www.jstor.org/stable/1812111',
 }
 
-# erreurs d'auteur relevées dans les bibliographies des corrigés
+# erreurs relevées dans les bibliographies des corrigés (vérification du 15 décembre 2026) : (motif, remplacement)
+# Un remplacement vide retire la référence (inexistante ou remplacée par une source vérifiée citée dans le texte).
 CORRECTIONS = [
     (r'Tobias A\.,\s*He,\s*D\.', 'Adrian, T., He, D.'),
     (r'(laissé à la Grèce)\.\s*RTBF\s+Slate\.\s*\(2014', r'\1. RTBF. Slate. (2014'),
+    # Alesina, Favero et Giavazzi : synthèse parue dans le Journal of Economic Perspectives (2019)
+    (r'Alesina, A\., Favero, C\., (?:&amp;|&) Giavazzi, F\. \(2018\)\. Effects of Austerity\s?: Expenditure-Reducing Fiscal Consolidations\..*',
+     'Alesina, A., Favero, C., &amp; Giavazzi, F. (2019). Effects of Austerity: Expenditure- and Tax-Based Approaches. <em>Journal of Economic Perspectives</em>, <em>33</em>(2), 141–162. https://doi.org/10.1257/jep.33.2.141'),
+    # référence inexistante remplacée par la source réelle des chiffres cités
+    (r'Duclos, J\.-Y\., (?:&amp;|&) Echevin, D\. \(2020\)\..*',
+     'INSEE (2019). Redistribution monétaire. Dans <em>France, portrait social</em> (édition 2019, fiche 4.4). Insee Références. https://www.insee.fr/fr/statistiques/4238399'),
+    (r'Daly, H\. E\. \(1974\)\. The Economics of the Steady-State\. The American Economic Review, 64 \(2\)\.',
+     'Daly, H. E. (1974). The Economics of the Steady State. <em>The American Economic Review</em>, <em>64</em>(2), 15–21.'),
+    (r'Jackson, M\. O\., (?:&amp;|&) Pernoud, A\. \(20(?:20|22)\)\. Systemic Risk in Financial Networks\s?: A Survey\..*',
+     'Jackson, M. O., &amp; Pernoud, A. (2021). Systemic Risk in Financial Networks: A Survey. <em>Annual Review of Economics</em>, <em>13</em>, 171–202. https://doi.org/10.1146/annurev-economics-083120-111540'),
+    (r'Baudry, P\. \(2021\)\. La politique économique allemande, Revue française de science politique, 71 \(2\), 219-237\.\s*', ''),
+    (r'Penrose, E\. T\. \(1955\)\. Limites à la croissance et à la taille des entreprises\.',
+     'Penrose, E. T. (1955). Limits to the Growth and Size of Firms.'),
+    (r'Reddit AskEconomics\. \(2024\)\..*',
+     'Krueger, A. O., &amp; Tuncer, B. (1982). An Empirical Test of the Infant Industry Argument. <em>The American Economic Review</em>, <em>72</em>(5), 1142–1152.'),
+    (r'Krausmann, F\., Gingrich, S\., Eisenmenger, N\., Erb, K\.-H\., Haberl, H\., (?:&amp;|&) Fischer-Kowalski, M\. \(2014\)\.',
+     'Giljum, S., Dittrich, M., Lieber, M., &amp; Lutter, S. (2014).'),
+    (r'(Global Patterns of Material Flows and their Socio-Economic and Environmental Implications.*?319-339\.)(?!\s*https)', r'\1 https://doi.org/10.3390/resources3010319'),
+    (r'Bown, C\. P\. \(2008\)\. Developing countries and enforcement of trade agreements\s?: why dispute settlement is not enough\. Journal of World Trade, 42 \(1\)\.',
+     'Bown, C. P., &amp; Hoekman, B. M. (2008). Developing Countries and Enforcement of Trade Agreements: Why Dispute Settlement Is Not Enough. <em>Journal of World Trade</em>, <em>42</em>(1). https://hdl.handle.net/10986/5442'),
+    (r'Kindleberger, C\. P\. (?:&amp;|&) Aliber, R\. Z\. \(1978\)\.', 'Kindleberger, C. P. (1978).'),
+    (r'Johnson, I\. C\. \(2001\)\. « A Reappraisal of the Say’s Law Controversy »\. The Quarterly Journal of Australian Economics.*',
+     'Johnson, I. C. (2001). A Reappraisal of the Say’s Law Controversy. <em>The Quarterly Journal of Austrian Economics</em>, <em>4</em>(4), 25–53. https://mises.org/quarterly-journal-austrian-economics/reappraisal-says-law-controversy'),
+    (r'(Plantin, G\. \(2014\)\. L’euro dans la « guerre des monnaies »),?\s*$', r'\1. <em>Les notes du Conseil d’analyse économique</em>, n° 11.'),
+    (r'Kates, S\. \(2019\)\..*', ''),
+    (r'Keynes, J\. M\. \(1936\)\. « Théorie générale de l’emploi, de l’intérêt et de la monnaie »\. <em>The Quarterly Journal of Economics</em>, 51\(2\)\.',
+     'Keynes, J. M. (1936). <em>The General Theory of Employment, Interest and Money</em>. Macmillan.'),
+    (r'Allen, R\. C\. \(2005\)\. « English and Welsh Agriculture, 1300–1850: Output, Inputs, and Incomes »\..*',
+     'Allen, R. C. (2005). <em>English and Welsh Agriculture, 1300–1850: Outputs, Inputs, and Income</em> [document de travail]. Nuffield College, University of Oxford.'),
+    (r'Oosterbeek, H\. et al\. \(2004\)\..*',
+     'Oosterbeek, H., Sloof, R., &amp; van de Kuilen, G. (2004). Cultural Differences in Ultimatum Game Experiments: Evidence from a Meta-Analysis. <em>Experimental Economics</em>, <em>7</em>(2), 171–188.'),
+    (r'Hinterhuber, A\. \(2008\)\. Value-based pricing\s?: The perception of value\. Journal of Business Strategy\.',
+     'Hinterhuber, A. (2008). Customer value-based pricing strategies: Why companies resist. <em>Journal of Business Strategy</em>, <em>29</em>(4), 41–50.'),
+    (r'Akerlof, George A\. \(1970\)\. « The market of "lemons"\s?: Quality uncertainty and the market mechanism »\.',
+     'Akerlof, George A. (1970). « The Market for “Lemons”: Quality Uncertainty and the Market Mechanism ».'),
+    (r'Ambec, S\., Cohen, M\.\s?A\., Elgie, S\., (?:&amp;|&) Lanoie, P\. \(2011\)\..*',
+     'Ambec, S., Cohen, M. A., Elgie, S., &amp; Lanoie, P. (2013). The Porter Hypothesis at 20: Can Environmental Regulation Enhance Innovation and Competitiveness? <em>Review of Environmental Economics and Policy</em>, <em>7</em>(1), 2–22. https://doi.org/10.1093/reep/res016'),
+    (r'Commission européenne\. \(2020\)\. <strong>Règlement \(UE\) 2020/852</strong>.*',
+     'Parlement européen et Conseil de l’Union européenne (2020). Règlement (UE) 2020/852 du 18 juin 2020 sur l’établissement d’un cadre visant à favoriser les investissements durables. <em>Journal officiel de l’Union européenne</em>, L 198, 13–43. https://eur-lex.europa.eu/eli/reg/2020/852/oj'),
+    (r'London Borough of Newham\. \(2021\)\. Homelessness Review 2021\. <em>London Borough of Newham</em>\. Retrieved from \[lien\]\.',
+     'London Borough of Newham (2021). <em>Homelessness Review 2021</em>.'),
+    (r'(Allemagne d’aujourd’hui\s?: Revue française d’information sur l’Allemagne, 184</em>, )136146\.<em>TBF</em>\.', r'\g<1>136–146.'),
+    (r'Sonntag, A\. \(2022\)\..*',
+     'Sonntag, A. (2022). Que reste-t-il du conte de fées ? L’héritage de la Coupe du monde 2006 en Allemagne. <em>Football(s). Histoire, culture, économie, société</em>, 1, 71–80. https://doi.org/10.58335/football-s.116'),
+    # corrigé dh-cb4-2026 : références introuvables retirées ou remplacées par les travaux vérifiés désormais cités dans le texte
+    (r'Albouy, V\., (?:&amp;|&) Legendre, F\. \(2020\)\..*',
+     'Arrondel, L., Debbich, M., &amp; Savignac, F. (2013). Financial Literacy and Financial Planning in France. <em>Numeracy</em>, <em>6</em>(2), article 8. https://doi.org/10.5038/1936-4660.6.2.8'),
+    (r'Bach, L\., Calvet, L\. E\., (?:&amp;|&) Sodini, P\. \(2020\)\..*',
+     'Bach, L., Calvet, L. E., &amp; Sodini, P. (2020). Rich Pickings? Risk, Return, and Skill in Household Wealth. <em>American Economic Review</em>, <em>110</em>(9), 2703–2747. https://doi.org/10.1257/aer.20170666'),
+    (r'Bjorklund, A\., (?:&amp;|&) Freeman, R\. B\. \(2015\)\..*',
+     'Björklund, A., &amp; Freeman, R. B. (1997). Generating Equality and Eliminating Poverty, the Swedish Way. Dans R. B. Freeman, R. Topel et B. Swedenborg (dir.), <em>The Welfare State in Transition: Reforming the Swedish Model</em>. University of Chicago Press.'),
+    (r'Bozio, A\., (?:&amp;|&) Guillot, M\. \(2021\)\..*', ''),
+    (r'Bozio, A\., (?:&amp;|&) Malgouyres, C\. \(2018\)\..*',
+     'France Stratégie (2023). <em>Comité d’évaluation des réformes de la fiscalité du capital : rapport final</em>. https://www.strategie.gouv.fr/sites/strategie.gouv.fr/files/atoms/files/fs-2023-rapport-isf-quatrieme_rapport_complet_17octobre.pdf'),
+    (r'Fama, E\. F\., (?:&amp;|&) French, K\. R\. \(2012\)\..*', ''),
+    (r'Thoresen, T\. O\., (?:&amp;|&) Vattø, T\. E\. \(2020\)\..*',
+     'Thoresen, T. O., Bø, E. E., Fjærli, E., &amp; Halvorsen, E. (2012). A Suggestion for Evaluating the Redistributional Effects of Tax Changes: With an Application to the 2006 Norwegian Tax Reform. <em>Public Finance Review</em>, <em>40</em>(3), 303–338. https://doi.org/10.1177/1091142111432446'),
+    (r'Conseil d’Analyse Économique\. \(2019\)\. (?:Actionnariat et dividendes|Répartition des revenus et fiscalité du capital).*', ''),
+    (r'Landais, C\. \(2020\)\. La fiscalité des dividendes.*', ''),
+    (r'Godechot, O\. \(2021\)\. Finance, travail et inégalités.*',
+     'Godechot, O. (2007). <em>Working rich : salaires, bonus et appropriation du profit dans l’industrie financière</em>. La Découverte.'),
+    (r'Banque de France\. \(2022\)\. (?:Rapport sur les inégalités économiques|Rapport annuel sur la stabilité financière).*', ''),
+    (r'INSEE\. \(2020\)\. Les mécanismes de redistribution en France\.?', 'INSEE (2019). Redistribution monétaire. Dans <em>France, portrait social</em> (édition 2019, fiche 4.4). Insee Références. https://www.insee.fr/fr/statistiques/4238399'),
+    (r'INSEE\.? \((?:2020|2022)\)\.? (?:Répartition des revenus et des patrimoines en France|Les inégalités économiques en France\s?: Revenu|Les inégalités de revenus en France\s?: une analyse|Revenus et patrimoine des ménages – Données détaillées|Les revenus du capital en France\s?: répartition).*', ''),
+    (r'OCDE\. \(2021\)\. (?:Inégalités économiques\s?: tendances mondiales|Statistiques des revenus des ménages et des inégalités).*',
+     'OCDE (2018). <em>Taxation of Household Savings</em>. Études de politique fiscale de l’OCDE, n° 25. Éditions OCDE. https://doi.org/10.1787/9789264289536-en'),
+    (r'Internal Revenue Service \(IRS\)\. \(2020\)\. Guide sur les taux d’imposition.*',
+     'Internal Revenue Service (2020). <em>Topic No. 409, Capital Gains and Losses</em>. https://www.irs.gov/taxtopics/tc409'),
+    (r'Chauvel, L\. \(2022\)\. Les inégalités intergénérationnelles.*', ''),
+    (r'AMF\. \(2021\)\. Les performances réelles de différents placements.*', ''),
 ]
+
+# références à ajouter (sources désormais citées dans le texte corrigé) : clef « id#n »
+AJOUTS = {
+    'dgccrf-officiel-2026#1': ['Amsden, A. H. (1989). <em>Asia’s Next Giant: South Korea and Late Industrialization</em>. Oxford University Press.'],
+    'ifp-cb2-2027#2': [
+        'Glasner, D. (2019). <em>Say’s Law and the Classical Theory of Depressions</em> [document de travail]. SSRN. https://doi.org/10.2139/ssrn.3401002',
+        'Kates, S. (1998). <em>Say’s Law and the Keynesian Revolution: How Macroeconomic Theory Lost Its Way</em>. Edward Elgar.',
+    ],
+    'police-cb5-2027#1': [
+        'Glasner, D. (2019). <em>Say’s Law and the Classical Theory of Depressions</em> [document de travail]. SSRN. https://doi.org/10.2139/ssrn.3401002',
+        'Kates, S. (1998). <em>Say’s Law and the Keynesian Revolution: How Macroeconomic Theory Lost Its Way</em>. Edward Elgar.',
+        'Johnson, I. C. (2001). A Reappraisal of the Say’s Law Controversy. <em>The Quarterly Journal of Austrian Economics</em>, <em>4</em>(4), 25–53. https://mises.org/quarterly-journal-austrian-economics/reappraisal-says-law-controversy',
+    ],
+}
+
+
+def _brut(m):
+    return re.sub(r'</?(?:em|strong)>', '', m)
+
+
+def _marque(r):
+    return r.replace('<em>', '\x01').replace('</em>', '\x02').replace('&amp;', '&')
+
+
+_CORR = [(_brut(m), _marque(r)) for m, r in CORRECTIONS]
 
 
 def _norm(t):
@@ -69,8 +165,13 @@ _CLES = sorted(((_norm(k), v) for k, v in ADRESSES.items()), key=lambda kv: -len
 
 def completer(t):
     """Corrige les erreurs connues et ajoute l'adresse d'une référence qui n'en a pas."""
-    for motif, rempl in CORRECTIONS:
-        t = re.sub(motif, rempl, t)
+    # la référence arrive en texte brut (italique marquée \x01…\x02) : comparaison sans les marques
+    for motif, rempl in _CORR:
+        brut = t.replace('\x01', '').replace('\x02', '')
+        if re.search(motif, brut, flags=re.S):
+            t = re.sub(motif, rempl, brut, flags=re.S)
+    if not re.sub(r'[\x01\x02\s.]', '', t):
+        return ''
     if re.search(r'https?://', t):
         return t
     n = ' ' + _norm(t) + ' '
