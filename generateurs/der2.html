@@ -4,8 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simulateur Finance - Modèle Binomial</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
 <script>
   window.MathJax = {
@@ -21,7 +19,7 @@
   };
 </script>
 <script>window.MathJax=window.MathJax||{};window.MathJax.options=window.MathJax.options||{};window.MathJax.options.enableAssistiveMml=true;</script>
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script id="MathJax-script" async src="../assets/vendor/mathjax/tex-mml-chtml.js"></script>
 
 <style>
 :root {
@@ -2552,5 +2550,41 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
 })();
 </script>
 <!-- KIT2:JS:END -->
+<script>
+(function () {
+  /* titres du corrigé « 2. a) Titre » : pastilles comme dans l'énoncé */
+  function numeroter(racine) {
+    var dernier = null;
+    racine.querySelectorAll('.sol-sub:not([data-kt])').forEach(function (h) {
+      h.setAttribute('data-kt', '1');
+      var boite = h.parentElement;
+      if (!boite || !boite.classList.contains('calc-box') || boite.firstElementChild !== h) return;
+      var m = /^\s*(\d+)\s*[.)]\s*(?:([a-z])\s*\)\s*)?([\s\S]*)$/.exec(h.textContent);
+      if (!m) return;
+      var n = m[1], l = m[2], t = m[3].trim();
+      var avant = boite.previousElementSibling, prec = avant && avant.querySelector(':scope > .sol-sub.kt');
+      var meme = prec && prec.getAttribute('data-n') === n;
+      var html = '';
+      if (l) html += meme ? '<span class="rv"></span>' : '<span class="rn">' + n + '</span>';
+      else html += '<span class="rn">' + n + '</span>';
+      if (l) html += '<span class="rl">' + l + '</span>';
+      var tete = document.createElement('span');
+      tete.className = 'sol-sub kt'; tete.setAttribute('data-kt', '1'); tete.setAttribute('data-n', n);
+      tete.innerHTML = html + '<span class="tt"></span>';
+      /* on conserve le contenu (MathJax éventuel) en retirant le préfixe numéroté du premier nœud texte */
+      var tt = tete.querySelector('.tt');
+      while (h.firstChild) tt.appendChild(h.firstChild);
+      var w = document.createTreeWalker(tt, NodeFilter.SHOW_TEXT), nd = w.nextNode();
+      while (nd && !nd.nodeValue.trim()) nd = w.nextNode();
+      if (nd) nd.nodeValue = nd.nodeValue.replace(/^\s*\d+\s*[.)]\s*(?:[a-z]\s*\)\s*)?/, '');
+      h.replaceWith(tete);
+      boite.classList.add(l ? 'kl' : 'kn');
+    });
+  }
+  function tout() { document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter); }
+  new MutationObserver(function () { tout(); }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState !== 'loading') tout(); else document.addEventListener('DOMContentLoaded', tout);
+})();
+</script>
 </body>
 </html>

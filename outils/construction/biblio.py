@@ -61,14 +61,15 @@ def lire(path):
 def texte(s):
     if not s:
         return ''
-    s = s.replace('~', ' ').replace('\\&', '&').replace('\\%', '%').replace('--', '–')
+    s = s.replace('~', ' ').replace('\\&', '\x02').replace('...', '…').replace('\\%', '\x01').replace('%', '\x01').replace('--', '–')
     s = re.sub(r'\\url\{([^}]*)\}', r'\1', s)
     try:
         t = _l2t.latex_to_text(s)
     except Exception:
         t = re.sub(r'[{}\\]', '', s)
     t = t.replace('{', '').replace('}', '')
-    return re.sub(r'\s+', ' ', t).strip()
+    t = re.sub(r'\s+', ' ', t).strip()
+    return re.sub(r'\s*\x01', '\u00a0%', t).replace("'", '’').replace('\x02', '&')
 
 
 def urls(e):
@@ -198,7 +199,10 @@ class Biblio:
             bt = esc(texte(e.get('booktitle', '')))
             ed = _noms(e.get('editor', ''))
             dans = f" Dans {esc(liste(ed))} (dir.), " if ed else ' Dans '
-            corps = f'{titre}.{dans}<i>{bt}</i>' + (f' (p. {esc(pp)})' if pp else '') + '.' + (f' {pub}.' if pub else '')
+            if bt:
+                corps = f'{titre}.{dans}<i>{bt}</i>' + (f' (p. {esc(pp)})' if pp else '') + '.' + (f' {pub}.' if pub else '')
+            else:
+                corps = f'<i>{titre}</i>' + (f' (p. {esc(pp)})' if pp else '') + '.' + (f' {pub}.' if pub else '')
         elif typ in ('phdthesis', 'mastersthesis'):
             corps = f'<i>{titre}</i> [{"Thèse de doctorat" if typ == "phdthesis" else "Mémoire"}{", " + pub if pub else ""}].'
         elif typ == 'techreport':
@@ -219,5 +223,7 @@ class Biblio:
         if doi and not any('doi.org' in u for u in us[:1]):
             d = re.sub(r'^https?://(dx\.)?doi\.org/', '', doi)
             liens.append(f'<a class="lien-ref" href="https://doi.org/{html.escape(d)}">doi</a>')
-        corps = corps.replace('..', '.').replace('?.', '?').replace('!.', '!')
+        corps = re.sub(r'^(<i></i>|\s)*\.\s*', '', corps).replace('<i></i>', '')
+        corps = re.sub(r'([.?!…])(</i>)\.', r'\1\2', corps)
+        corps = corps.replace('..', '.').replace('?.', '?').replace('!.', '!').replace('….', '…')
         return (tete + corps + (' ' + ' · '.join(liens) if liens else '')).strip()

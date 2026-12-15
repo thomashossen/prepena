@@ -13,6 +13,16 @@ SITE_ECO = 'https://thomashossen.github.io/econometrie/econometrie/'
 CORRESP = {'1.2': '1.4.1', '1.3': '1.4.2', '1.4': '1.4.3'}
 
 
+# Place de chaque exercice de fin de page (dans l'ordre d'économétrie) : indice de la partie (h3)
+# après laquelle il est inséré, pour que les exercices suivent le paragraphe qu'ils illustrent.
+EXO_PLACE = {
+    '1.2.1': [0, 1, 2, 3, 4, 5], '1.2.2': [0, 3, 2], '1.2.3': [0, 1, 2, 3, 4, 5],
+    '1.3.1': [0, 1, 5, 6, 7], '1.3.2': [7], '1.3.3': [4], '1.3.4': [5], '1.3.5': [4, 1, 2, 3], '1.3.6': [0],
+    '1.3.7': [0, 1, 2, 3, 4, 5], '1.3.8': [0, 1, 2],
+    '1.4.1': [2], '1.4.2': [0, 1, 2, 3, 5], '1.4.3': [0, 1, 2, 4, 5], '1.4.4': [4], '1.4.5': [2, 1], '1.4.6': [3],
+}
+
+
 def num_neuf(n):
     for a, b in CORRESP.items():
         if n == a or n.startswith(a + '.'):
@@ -123,7 +133,8 @@ def transformer(p, urls, site_dir):
         elif 'entrainement' in cl:
             extras.append(f'<section class="entrainement" id="entrainement">{sec.decode_contents()}</section>')
         elif 'exercices-fin' in cl:
-            for ex in sec.select('.bloc.exo'):
+            places = EXO_PLACE.get(p['ancien'])
+            for k, ex in enumerate(sec.select('.bloc.exo')):
                 et = ex.select_one('p.etiquette')
                 niv = et.select_one('.niveau')
                 niv_h = str(niv) if niv else ''
@@ -132,6 +143,9 @@ def transformer(p, urls, site_dir):
                 titre = et.get_text(' ').strip()
                 et.replace_with(BeautifulSoup(f'<div class="bloc-lab">Exercice {niv_h}</div><h4 class="bloc-titre">{html.escape(titre)}</h4>', 'html.parser'))
                 ex['class'] = ['exercice', 'eco-exo']
-            extras.append(f'<section class="exercices-fin" id="exercices">{sec.decode_contents()}</section>')
+                if places and k < len(places) and places[k] < len(parties):
+                    parties[places[k]][1].append(str(ex.extract()))
+            if sec.select('.exercice'):
+                extras.append(f'<section class="exercices-fin" id="exercices">{sec.decode_contents()}</section>')
     return {'intro_h': ''.join(intro), 'parties_h': [(t, ''.join(h)) for t, h in parties], 'extras_h': ''.join(extras), 'eco': True,
             'titre_h': html.escape(p['titre']), 'cites': [], 'notes': [], 'qrcs': [], 'exercices': [], 'aide': bool(art.select('.flash, .figure-int'))}

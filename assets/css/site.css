@@ -65,9 +65,9 @@ button{font:inherit}
 .plan details{margin-bottom:10px}
 .plan summary{list-style:none;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);padding:4px 0}
 .plan summary::-webkit-details-marker{display:none}
-.plan .sous-titre{font-size:12.5px;color:var(--gris);font-style:italic;margin:8px 0 2px}
-.plan a{display:block;padding:5px 0;color:var(--gris)}
-.plan a.courant{background:var(--encart);color:var(--bordeaux);font-weight:600;padding:5px 10px;margin:0 -10px}
+.plan .sous-titre{font-size:14px;color:var(--encre);font-weight:500;margin:10px 0 2px}
+.plan a{display:block;padding:4px 0 4px 10px;color:var(--gris);font-size:12.5px;font-style:italic}
+.plan a.courant{background:var(--encart);color:var(--bordeaux);font-weight:600;padding:4px 10px;margin:0 -10px 0 0}
 .plan a.lu::before{content:'✓ ';color:var(--bordeaux)}
 .contenu{flex:999 1 560px;min-width:0;max-width:760px}
 .sur-page{flex:1 1 190px;max-width:230px;font-family:var(--sans);font-size:14px;line-height:1.4;position:sticky;top:calc(var(--barre-h) + 16px);max-height:calc(100vh - var(--barre-h) - 32px);overflow-y:auto}
@@ -294,3 +294,15 @@ details.repli>.contenu{padding:6px 0 0 22px}
 .katex.tasse .base{margin-top:var(--mt);margin-bottom:var(--mb)}
 .katex.trop-large{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:4px 0}
 .katex.trop-large .katex-html{white-space:nowrap}
+.fp{border:1px solid var(--filet);background:var(--papier);padding:18px 20px}
+.fp .fi-titre{margin-bottom:10px}
+.fp-curseurs{display:grid;align-items:end;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 22px;margin-top:10px;font-family:var(--sans);font-size:14px}
+.fp-curseur{display:flex;flex-direction:column;gap:4px}
+.fp-curseur input[type=range]{width:100%;accent-color:var(--bordeaux);min-height:28px}
+.fp-curseur select{font-family:var(--sans);font-size:14px;min-height:40px;max-width:100%}
+.fp-cotes{font-family:var(--sans);font-size:14.5px;line-height:1.55;color:#3B3732;margin:12px 0 0;text-align:left}
+.biblio-generale h2{font-family:var(--sans);font-size:22px;color:var(--bordeaux);margin:26px 0 8px;scroll-margin-top:calc(var(--barre-h) + 52px)}
+.lettres + * h2[id], h2[id^="l-"]{scroll-margin-top:calc(var(--barre-h) + 52px)}
+main .katex-display{overflow-x:auto;overflow-y:hidden}
+main .katex-display.deborde,main .katex-display.deborde>.katex{text-align:left}
+details.corrige table,details.corrige th,details.corrige td,.qrc-corrige table,.qrc-corrige th,.qrc-corrige td,.eco-exo details table,.eco-exo details th,.eco-exo details td{background:transparent!important}

@@ -1,4 +1,4 @@
-"""Construction du site Prép'ENA à partir du LaTeX.
+"""Construction du site Prép’ENA à partir du LaTeX.
 
     python3 construire.py            (variables : PREPENA_LATEX, dossier du cours LaTeX)
 """

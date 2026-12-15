@@ -35,18 +35,20 @@ Le fichier `.nojekyll` doit rester à la racine.
 
 ## Mises à jour
 
-Décompresser le nouveau zip dans `~/Downloads/prepena-site` (en remplaçant l'ancien dossier), puis :
+Chaque mise à jour arrive sous la forme d'un zip `prepena-maj.zip` (dossier `prepena-maj` à l'intérieur). Le placer dans `Téléchargements` sans l'ouvrir (si Safari l'a décompressé tout seul, supprimer le dossier créé), puis dans le Terminal :
 
 ```
-cd ~/Downloads/prepena-site
-git init
-git remote add origin https://github.com/thomashossen/prepena.git 2>/dev/null
-git fetch origin
-git reset --soft origin/main
+cd ~/Downloads
+rm -rf prepena-maj
+unzip -q prepena-maj.zip
+rsync -a --delete --exclude .git prepena-maj/ prepena-site/
+cd prepena-site
 git add -A
 git commit -m "Mise à jour du site"
-git push origin HEAD:main
+git push
 ```
+
+`rsync` remplace le contenu de `prepena-site` par la nouvelle version sans toucher au dossier caché `.git`, qui relie le dossier au dépôt GitHub. Au moment du `git push`, coller le jeton GitHub si le mot de passe est demandé. Le site en ligne est à jour une à deux minutes plus tard.
 
 ## Organisation
 

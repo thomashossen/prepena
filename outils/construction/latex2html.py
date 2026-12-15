@@ -185,6 +185,7 @@ class Conv:
         tex = re.sub(r'(\d)\.(\d)', r'\1{,}\2', tex)
         tex = re.sub(r'\\(vspace|hspace)\*?\{[^}]*\}|\\(label|index)\{[^}]*\}|\\(nonumber|notag|qedhere|noindent|medskip|bigskip|smallskip|centering)\b', '', tex)
         tex = re.sub(r'@\{[^}]*\}', '', tex)
+        tex = re.sub(r'(?<!\\)(\\!)+', '', tex)  # espaces négatifs de mise en page PDF : décalent et rognent les formules à l'écran
         tex = re.sub(r'\\color\{([a-zA-Z]+)![^}]*\}', r'\\color{\1}', tex)
         self.ctx.maths.append((tex, display))
         return f'\x00M{len(self.ctx.maths) - 1}\x00'
@@ -266,6 +267,10 @@ class Conv:
             if ch == "'" and s.startswith("''", i):
                 buf.append(NBSP + '»')
                 i += 2
+                continue
+            if ch == "'":
+                buf.append('’')
+                i += 1
                 continue
             if ch == '\\':
                 m = re.match(r'\\([a-zA-Z@]+)(\*?)', s[i:])

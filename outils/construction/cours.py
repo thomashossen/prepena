@@ -2,8 +2,8 @@
 import re, os, unicodedata, json
 
 CHAPITRES = [
-    ('1', '01_introduction', "L'économie aux concours de la haute administration"),
-    ('2', '02_entreprises', "L'entreprise et ses enjeux"),
+    ('1', '01_introduction', 'L’économie aux concours de la haute administration'),
+    ('2', '02_entreprises', 'L’entreprise et ses enjeux'),
     ('3', None, 'De la consommation au marché'),
     ('4', '04_MBF', 'Monnaie, banques, finance'),
     ('5', '05_croissance', 'Croissance et cycles économiques'),
@@ -56,12 +56,17 @@ def sans_commentaires(src):
 
 
 def titre_tex(t):
-    return t.strip()
+    """Titre LaTeX : apostrophe typographique hors formules."""
+    morceaux = re.split(r'(\$[^$]*\$)', t.strip())
+    return ''.join(m if m.startswith('$') else m.replace("'", '’') for m in morceaux)
 
 
 def lire_chapitre(src_dir, fichier, num):
     s = open(os.path.join(src_dir, fichier + '.tex'), encoding='utf-8').read()
     s = sans_commentaires(s)
+    from corriges_qrc import CORRIGES
+    for tete, corps in CORRIGES.items():
+        s = re.sub(re.escape(tete) + r'\s*\\end\{qrc\}', lambda m, t=tete, c=corps: t + '\n' + c + '\n\\end{qrc}', s)
     s = re.sub(r'\\\((.*?)\\\)', lambda m: '$' + m.group(1) + '$', s, flags=re.S)
     niveaux = {}
     for m in re.finditer(r'\\noindent\\textbf\{\\large\{Liste.*?\\end\{center\}', s, re.S):
@@ -69,6 +74,11 @@ def lire_chapitre(src_dir, fichier, num):
             niveaux[r.group(3)] = r.group(1).count('star')
     s = re.sub(r'\\noindent\\textbf\{\\large\{Liste.*?\\end\{center\}', '', s, flags=re.S)
     s = re.sub(r'\\chapter\*?\{.*?\}\n', '', s, count=1)
+    # réglages de mise en page LaTeX sans équivalent web (sinon leurs arguments s'affichent)
+    s = re.sub(r'\\(?:setlength|addtolength)\s*\{?\\[a-zA-Z]+\}?\s*\{[^{}]*\}', '', s)
+    s = re.sub(r'\\renewcommand\s*\{?\\arraystretch\}?\s*\{[^{}]*\}', '', s)
+    s = re.sub(r'\\(?:fancyhead|fancyfoot)\[[^\]]*\]\{(?:[^{}]|\{[^{}]*\})*\}', '', s)
+    s = re.sub(r'\\(?:minitoc|linespread\{[^}]*\}|selectfont)\b', '', s)
     if num == '5':
         s = s[:s.index(r'\section{Financer la croissance de demain}')]
     if num == '1':

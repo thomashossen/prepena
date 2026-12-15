@@ -21,8 +21,8 @@ def nom_famille(nom):
     parts = nom.replace('N. Gregory', 'Gregory').split()
     if nom in ('Xénophon', 'Platon', 'Aristote'):
         return nom
-    if nom == "Thomas d'Aquin":
-        return "Thomas d'Aquin"
+    if nom == 'Thomas d’Aquin':
+        return 'Thomas d’Aquin'
     if nom.startswith('Jean de Sismondi'):
         return 'Sismondi'
     for i, w in enumerate(parts):
@@ -88,6 +88,8 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
 
     # ---------- auteurs ----------
     auteurs = list(csv.DictReader(open(os.path.join(base, 'assets/portraits/portraits.csv'), encoding='utf-8')))
+    for a in auteurs:
+        a['nom'] = a['nom'].replace("'", '’')
     cites_par_page = {p['url']: p['cites'] for p in pages}
     cartes = []
     for a in auteurs:
@@ -152,11 +154,21 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
         for k in ch.get('cites', []):
             par_cle.setdefault(k, [])
     cles = sorted(par_cle, key=bib.cle_tri)
-    items = ''.join(f'<p id="ref-{esc(k)}" class="ref-gen">{bib.notice(k)} <span style="font-family:var(--sans);font-size:13px;color:var(--gris)">— '
-                    + ', '.join(f'<a href="{{{{RACINE}}}}{u}">{i}</a>' for u, i in par_cle[k][:8]) + '</span></p>' for k in cles if k in bib.ent)
-    corps = (f'<h1 class="titre">Bibliographie générale</h1><p class="prose">Les {len(cles)} références citées dans le cours, avec les pages qui les citent. Les liens « pdf » mènent directement au texte quand il est librement accessible.</p>'
+    gb = {}
+    for k in cles:
+        if k in bib.ent:
+            l0 = (bib.cle_tri(k)[0][:1] or '#').upper()
+            gb.setdefault(l0 if l0.isalpha() else '#', []).append(k)
+    def ligne(k):
+        return (f'<p id="ref-{esc(k)}" class="ref-gen">{bib.notice(k)} <span style="font-family:var(--sans);font-size:13px;color:var(--gris)">— '
+                + ', '.join(f'<a href="{{{{RACINE}}}}{u}">{i}</a>' for u, i in par_cle[k][:8]) + '</span></p>')
+    ordre = sorted(gb, key=lambda l: (l == '#', l))
+    items = ''.join(f'<div class="groupe-lettre"><h2 id="b-{"autres" if l == "#" else l}">{l}</h2>' + ''.join(ligne(k) for k in gb[l]) + '</div>' for l in ordre)
+    lettres_b = ''.join(f'<a href="#b-{"autres" if l == "#" else l}">{l}</a>' for l in ordre)
+    corps = (f'<h1 class="titre">Bibliographie générale</h1>'
              f'<label class="saut" for="filtre-bib">Filtrer</label><input id="filtre-bib" class="filtre" type="search" placeholder="Filtrer par auteur, titre ou année" data-filtre=".ref-gen">'
-             f'<section class="biblio" style="margin-top:20px">{items}</section>')
+             f'<nav class="lettres" aria-label="Lettres">{lettres_b}</nav>'
+             f'<section class="biblio biblio-generale" style="margin-top:12px">{items}</section>')
     ecrire_fichier(base, 'bibliographie.html', page_simple('bibliographie.html', 'Bibliographie générale', corps, ''))
 
     # ---------- accueil ----------
@@ -170,17 +182,15 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
               ('problemes.html', 'Problèmes', 'Exercices chiffrés aux valeurs renouvelables'), ('chiffres-clefs.html', 'Chiffres clefs', 'Les données à connaître, datées et sourcées'),
               ('chronologie.html', 'Chronologie', 'Auteurs, courants et grands faits économiques')]
     corps = (f'<div class="cadre"><main class="contenu" id="contenu" style="max-width:1120px">'
-             f'<h1 class="titre" style="font-size:44px;margin-bottom:8px">Prép\'ENA</h1>'
+             f'<h1 class="titre" style="font-size:44px;margin-bottom:8px">Prép’ENA</h1>'
              f'<p style="font-family:var(--sans);font-size:19px;color:var(--gris);margin:0 0 18px">Économie pour les concours de la haute fonction publique</p>'
-             f'<div class="prose"><p>Cours complet, questions à réponse courte corrigées, problèmes aux valeurs renouvelables et annales pour préparer les épreuves d’économie des concours administratifs : INSP, Finances publiques, DGCCRF, Douanes, Police, Assemblée nationale, directeurs d’hôpital…</p>'
-             f'<p>L’École nationale d’administration (ENA) a été remplacée le 1<sup>er</sup> janvier 2022 par l’Institut national du service public (INSP) ; Prép’ENA reste le nom sous lequel cette préparation est connue.</p></div>'
              f'<div id="reprendre"></div>'
              f'<h2 style="font-family:var(--sans)">Le cours</h2><div class="carte-grille">{"".join(cartes)}</div>'
              f'<h2 style="font-family:var(--sans)">S’entraîner et réviser</h2><div class="carte-grille">'
              + ''.join(f'<a class="carte" href="{u}"><div class="t">{t}</div><div class="d">{d}</div></a>' for u, t, d in outils) +
              '</div></main></div>')
     from gabarit import document
-    ecrire_fichier(base, 'index.html', document("Prép'ENA — économie pour les concours de la haute fonction publique", '', corps, 'cours',
+    ecrire_fichier(base, 'index.html', document("Prép’ENA — économie pour les concours de la haute fonction publique", '', corps, 'cours',
                                                 "Cours d'économie, QRC, problèmes et annales pour les concours administratifs (INSP, DGFiP, DGCCRF, Police…).", katex=False))
 
     # ---------- pages en préparation ----------
@@ -198,7 +208,7 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
     for p in pages:
         for code, t in p.get('problemes', []):
             ou.setdefault(code, []).append(p)
-    c = ['<h1 class="titre">Problèmes</h1><div class="prose"><p>Des problèmes d’examen dont on peut renouveler les valeurs à volonté. Chaque énoncé porte un numéro : il figure dans l’adresse de la page, ce qui permet de retrouver exactement le même sujet, de le partager ou de le refaire plus tard. Le corrigé détaillé s’affiche sous l’énoncé.</p></div>']
+    c = ['<h1 class="titre">Problèmes</h1><div class="prose"><p>Des problèmes dont on peut renouveler les valeurs à volonté. Chaque énoncé porte un numéro : il figure dans l’adresse de la page, ce qui permet de retrouver exactement le même sujet, de le partager ou de le refaire plus tard. Le corrigé détaillé s’affiche sous l’énoncé.</p></div>']
     for ch in chapitres:
         codes = [code for code in gen if any(pp['chap'] is ch for pp in ou.get(code, []))]
         if not codes:

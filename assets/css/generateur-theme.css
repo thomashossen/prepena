@@ -196,3 +196,22 @@ html.kit-embed .dtable caption { caption-side: bottom; font-family: 'Public Sans
 .fig-wrap svg { border: 0 !important; border-radius: 0 !important; }
 .fig-cap { font-family: 'Public Sans', sans-serif !important; font-style: normal !important; font-size: 13.5px !important; line-height: 21px !important; color: #5E584F !important; }
 html.kit-embed .persp-box, html.kit-embed .sol-card .persp-box { background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; }
+
+/* --- Prép'ENA : corrigés --- */
+html .calc-box, html .method-box, html .aide, html.kit-embed .calc-box, html.kit-embed .method-box, html.kit-embed .aide { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+html .calc-box, html.kit-embed .calc-box, html .sol-card .calc-box { padding: 0 !important; margin: 0 0 1.6rem !important; }
+html .method-box, html.kit-embed .method-box { border-left: 3px solid #8A1E2C !important; padding: 2px 0 2px 1.1rem !important; margin: 0 0 1.8rem !important; }
+.calc-box > .sol-sub:first-child, .method-box > .sol-sub:first-child, .calc-box > :first-child, .method-box > :first-child { margin-top: 0 !important; }
+.method-box .sol-sub { display: block; margin: 0 0 .4rem !important; }
+html .sol-card .calc-box.kn, html .calc-box.kn { padding-left: 2.6rem !important; }
+html .sol-card .calc-box.kl, html .calc-box.kl { padding-left: 4.7rem !important; }
+.sol-sub.kt { display: flex !important; align-items: flex-start; margin: 0 0 .5rem !important; text-align: left; }
+.calc-box.kn > .sol-sub.kt { margin-left: -2.6rem !important; }
+.calc-box.kl > .sol-sub.kt { margin-left: -4.7rem !important; }
+.kt .rn, .kt .rv { flex: none; width: 28px; height: 28px; margin-right: calc(2.6rem - 28px); }
+.kt .rn { border-radius: 50%; background: var(--navy); color: var(--cream); display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 500; }
+.kt .rl { flex: none; width: 22px; height: 22px; margin: 3px calc(2.1rem - 22px) 0 0; border-radius: 50%; border: 1px solid var(--gold); color: var(--navy);
+  display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: .65rem; font-weight: 400; box-sizing: border-box; }
+.kt .tt { padding-top: 4px; line-height: 1.35; }
+html .sol-card th, html .sol-card thead td, html .sol-card tr.total-row td, html .sol-card .total-row, html .sol-card td.amt, html .sol-card td { background: transparent !important; }

@@ -1,6 +1,13 @@
 /* Prép'ENA — comportements communs : menu, recherche, glossaire, progression, QRC. */
 (function () {
   'use strict';
+  /* hauteur réelle de la barre d'en-tête (éléments collants placés juste dessous) */
+  (function () {
+    var barre = document.querySelector('.barre');
+    if (!barre) return;
+    function maj() { document.documentElement.style.setProperty('--barre-h', barre.getBoundingClientRect().height + 'px'); }
+    maj(); window.addEventListener('resize', maj);
+  })();
   var D = window.PREPENA || { pages: [], chapitres: [], qrc: [], auteurs: [] };
   var G = window.PREPENA_GLOSSAIRE || {};
   var RAC = document.body.getAttribute('data-racine') || '';
@@ -107,6 +114,10 @@
       var q = norm(inp.value);
       document.querySelectorAll(sel).forEach(function (el) {
         el.style.display = !q || norm(el.textContent).indexOf(q) >= 0 ? '' : 'none';
+      });
+      document.querySelectorAll('.groupe-lettre').forEach(function (g) {
+        var vis = Array.prototype.some.call(g.querySelectorAll(sel), function (el) { return el.style.display !== 'none'; });
+        g.style.display = vis ? '' : 'none';
       });
     });
   });
@@ -273,9 +284,25 @@
       if (k.classList.contains('trop-large') || k.getBoundingClientRect().width > dispo + 1) k.classList.add('trop-large');
     });
   }
-  largeurs();
-  window.addEventListener('load', largeurs);
-  window.addEventListener('resize', largeurs);
+  /* formules centrées trop larges : réduction (jusqu'à 70 %), puis défilement aligné à gauche */
+  function displays() {
+    document.querySelectorAll('main .katex-display').forEach(function (d) {
+      var k = d.querySelector(':scope > .katex');
+      if (!k) return;
+      k.style.fontSize = '';
+      d.classList.remove('deborde');
+      var cw = d.clientWidth, sw = d.scrollWidth;
+      if (!cw || sw <= cw + 1) return;
+      var f = Math.max(0.7, (cw - 2) / sw);
+      k.style.fontSize = (parseFloat(getComputedStyle(k).fontSize) * f).toFixed(2) + 'px';
+      if (d.scrollWidth > d.clientWidth + 1) d.classList.add('deborde');
+    });
+  }
+  function tout() { largeurs(); displays(); }
+  tout();
+  window.addEventListener('load', tout);
+  window.addEventListener('resize', tout);
+  document.addEventListener('toggle', function (e) { if (e.target.tagName === 'DETAILS' && e.target.open) displays(); }, true);
 })();
 /* ---------- problèmes intégrés : numéro dans l'adresse, hauteur ---------- */
 (function () {

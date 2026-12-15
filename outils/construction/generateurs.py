@@ -97,15 +97,101 @@ def theme_css():
            ('border-radius: 8px', 'border-radius: 0'), ('border-radius: 14px', 'border-radius: 0'), ('border-radius: 10px', 'border-radius: 0')]
     for a, b in rep:
         src = src.replace(a, b)
-    return src
+    return src + CORRIGE_CSS
+
+
+# Corrigés : aucun fond coloré ; numérotation entourée identique à celle de l'énoncé (1 plein, a creux),
+# texte aligné sur le centre des pastilles.
+CORRIGE_CSS = """
+/* --- Prép'ENA : corrigés --- */
+html .calc-box, html .method-box, html .aide, html.kit-embed .calc-box, html.kit-embed .method-box, html.kit-embed .aide { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+html .calc-box, html.kit-embed .calc-box, html .sol-card .calc-box { padding: 0 !important; margin: 0 0 1.6rem !important; }
+html .method-box, html.kit-embed .method-box { border-left: 3px solid #8A1E2C !important; padding: 2px 0 2px 1.1rem !important; margin: 0 0 1.8rem !important; }
+.calc-box > .sol-sub:first-child, .method-box > .sol-sub:first-child, .calc-box > :first-child, .method-box > :first-child { margin-top: 0 !important; }
+.method-box .sol-sub { display: block; margin: 0 0 .4rem !important; }
+html .sol-card .calc-box.kn, html .calc-box.kn { padding-left: 2.6rem !important; }
+html .sol-card .calc-box.kl, html .calc-box.kl { padding-left: 4.7rem !important; }
+.sol-sub.kt { display: flex !important; align-items: flex-start; margin: 0 0 .5rem !important; text-align: left; }
+.calc-box.kn > .sol-sub.kt { margin-left: -2.6rem !important; }
+.calc-box.kl > .sol-sub.kt { margin-left: -4.7rem !important; }
+.kt .rn, .kt .rv { flex: none; width: 28px; height: 28px; margin-right: calc(2.6rem - 28px); }
+.kt .rn { border-radius: 50%; background: var(--navy); color: var(--cream); display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 500; }
+.kt .rl { flex: none; width: 22px; height: 22px; margin: 3px calc(2.1rem - 22px) 0 0; border-radius: 50%; border: 1px solid var(--gold); color: var(--navy);
+  display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: .65rem; font-weight: 400; box-sizing: border-box; }
+.kt .tt { padding-top: 4px; line-height: 1.35; }
+html .sol-card th, html .sol-card thead td, html .sol-card tr.total-row td, html .sol-card .total-row, html .sol-card td.amt, html .sol-card td { background: transparent !important; }
+"""
+
+CORRIGE_JS = r"""
+(function () {
+  /* titres du corrigé « 2. a) Titre » : pastilles comme dans l'énoncé */
+  function numeroter(racine) {
+    var dernier = null;
+    racine.querySelectorAll('.sol-sub:not([data-kt])').forEach(function (h) {
+      h.setAttribute('data-kt', '1');
+      var boite = h.parentElement;
+      if (!boite || !boite.classList.contains('calc-box') || boite.firstElementChild !== h) return;
+      var m = /^\s*(\d+)\s*[.)]\s*(?:([a-z])\s*\)\s*)?([\s\S]*)$/.exec(h.textContent);
+      if (!m) return;
+      var n = m[1], l = m[2], t = m[3].trim();
+      var avant = boite.previousElementSibling, prec = avant && avant.querySelector(':scope > .sol-sub.kt');
+      var meme = prec && prec.getAttribute('data-n') === n;
+      var html = '';
+      if (l) html += meme ? '<span class="rv"></span>' : '<span class="rn">' + n + '</span>';
+      else html += '<span class="rn">' + n + '</span>';
+      if (l) html += '<span class="rl">' + l + '</span>';
+      var tete = document.createElement('span');
+      tete.className = 'sol-sub kt'; tete.setAttribute('data-kt', '1'); tete.setAttribute('data-n', n);
+      tete.innerHTML = html + '<span class="tt"></span>';
+      /* on conserve le contenu (MathJax éventuel) en retirant le préfixe numéroté du premier nœud texte */
+      var tt = tete.querySelector('.tt');
+      while (h.firstChild) tt.appendChild(h.firstChild);
+      var w = document.createTreeWalker(tt, NodeFilter.SHOW_TEXT), nd = w.nextNode();
+      while (nd && !nd.nodeValue.trim()) nd = w.nextNode();
+      if (nd) nd.nodeValue = nd.nodeValue.replace(/^\s*\d+\s*[.)]\s*(?:[a-z]\s*\)\s*)?/, '');
+      h.replaceWith(tete);
+      boite.classList.add(l ? 'kl' : 'kn');
+    });
+  }
+  function tout() { document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter); }
+  new MutationObserver(function () { tout(); }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState !== 'loading') tout(); else document.addEventListener('DOMContentLoaded', tout);
+})();
+"""
+
 
 
 def polices_css():
     s = open(os.path.join(SITE, 'assets/css/site.css'), encoding='utf-8').read()
-    return '\n'.join(l for l in s.split('\n') if l.startswith('@font-face')) + '\n'
+    faces = [l for l in s.split('\n') if l.startswith('@font-face')]
+    # alias : les générateurs d'ecogest demandent Source Serif 4 et Playfair Display (Google Fonts) ;
+    # on leur sert Literata et Public Sans, déjà hébergées par le site.
+    alias = [l.replace("font-family:'Literata'", "font-family:'Source Serif 4'") for l in faces if "'Literata'" in l]
+    alias += [l.replace("font-family:'Public Sans'", "font-family:'Playfair Display'") for l in faces if "'Public Sans'" in l and ('600' in l or '700' in l)]
+    return '\n'.join(faces + alias) + '\n'
+
+
+def mathjax():
+    """MathJax 3 servi localement (sous-ensemble utile du paquet npm mathjax@3)."""
+    import shutil, subprocess, tarfile, tempfile
+    cible = os.path.join(SITE, 'assets/vendor/mathjax')
+    if os.path.exists(os.path.join(cible, 'tex-mml-chtml.js')):
+        return
+    tmp = tempfile.mkdtemp()
+    subprocess.run(['npm', 'pack', 'mathjax@3', '--silent'], cwd=tmp, check=True)
+    tgz = [f for f in os.listdir(tmp) if f.endswith('.tgz')][0]
+    tarfile.open(os.path.join(tmp, tgz)).extractall(tmp)
+    es5 = os.path.join(tmp, 'package/es5')
+    os.makedirs(cible, exist_ok=True)
+    shutil.copy(os.path.join(es5, 'tex-mml-chtml.js'), cible)
+    shutil.copy(os.path.join(tmp, 'package/LICENSE'), os.path.join(cible, 'LICENCE.txt'))
+    for d in ('input/tex/extensions', 'output/chtml', 'a11y', 'ui'):
+        shutil.copytree(os.path.join(es5, d), os.path.join(cible, d), dirs_exist_ok=True)
 
 
 def copier():
+    mathjax()
     out = os.path.join(SITE, 'generateurs')
     os.makedirs(out, exist_ok=True)
     js = bloc_v3()
@@ -115,6 +201,10 @@ def copier():
         s = open(os.path.join(ECOGEST, code + '.html'), encoding='utf-8').read()
         if 'Adresse partageable' not in s:
             s = s.replace('<!-- KIT2:JS:END -->', '<script>\n' + js + '</script>\n<!-- KIT2:JS:END -->', 1)
+        s = re.sub(r'<link rel="preconnect" href="https://fonts\.(googleapis|gstatic)\.com"[^>]*>\n?', '', s)
+        s = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">\n?', '', s)
+        s = s.replace('https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js', '../assets/vendor/mathjax/tex-mml-chtml.js')
+        s = s.replace('</body>', '<script>' + CORRIGE_JS + '</script>\n</body>', 1)
         s = s.replace('</head>', f'<style>{CSS_EMBED}</style>\n<link rel="stylesheet" href="../assets/css/generateur-theme.css">\n</head>', 1)
         for a, b in [('Seed de reproductibilité', 'N° de l’énoncé'), ('Seed active :', 'N° :'), ('Seed active', 'N°'), ('>Seed<', '>N°<'),
                      ('Reproducibility seed', 'Problem no.'), ('Active seed:', 'No.:')]:

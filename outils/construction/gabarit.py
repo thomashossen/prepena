@@ -23,7 +23,7 @@ def entete(racine, actif):
             f'<header class="barre"><div class="barre-in">'
             f'<button type="button" class="btn-menu" aria-label="Sommaire du chapitre" aria-expanded="false" hidden>'
             f'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D1B18" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>'
-            f'<a class="marque" href="{racine}index.html">{LOGO}<span>Prép\'ENA</span></a>'
+            f'<a class="marque" href="{racine}index.html">{LOGO}<span>Prép’ENA</span></a>'
             f'<nav class="onglets" aria-label="Navigation principale">{ong}</nav>'
             f'<div class="outils-barre"><div class="langue" role="group" aria-label="Langue"><a class="actif" href="#" aria-current="true">FR</a>'
             f'<span aria-disabled="true" title="Version anglaise en préparation" lang="en">EN</span></div>'
