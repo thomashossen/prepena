@@ -175,7 +175,7 @@ def extraire_termes(pages_html):
                 i = phr.find(t)
                 deb = max(0, i - 180)
                 phr = ('…' if deb else '') + phr[deb:deb + 400] + '…'
-            e = termes.setdefault(cle, {'terme': t, 'def': phr, 'url': url, 'titre': titre, 'autres': []})
+            e = termes.setdefault(cle, {'terme': t, 'def': phr, 'url': url, 'titre': titre, 'autres': [], 'cle': st.get('data-terme') or cle})
             if e['url'] != url and (url, titre) not in e['autres']:
                 e['autres'].append((url, titre))
     return termes

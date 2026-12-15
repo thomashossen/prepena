@@ -139,6 +139,7 @@ def typo_fr(t):
     t = re.sub(r'(?<=[^\s\u00a0(\[«/])\s*([:;!?])(?=[\s\u00a0)\]»,.<]|$)', NBSP + r'\1', t)
     t = re.sub(r'(\d)\s+(%|€|‰)', r'\1' + NBSP + r'\2', t)
     t = re.sub(r'(?<![\d.])(\d+)\.(\d+)(?![\d.])', r'\1,\2', t)  # décimale française (pas 5.2.1)
+    t = re.sub(r'(?i)\b(web|industrie|version)(\s|\u00a0)(\d),(\d)\b', r'\1\2\3.\4', t)  # Web 3.0, industrie 4.0
     t = re.sub(r'«\s*', '«' + NBSP, t)
     t = re.sub(r'\s*»', NBSP + '»', t)
     t = t.replace(NBSP + NBSP, NBSP)
@@ -354,7 +355,9 @@ class Conv:
                     o, a, j = args(s, j, 0, 1)
                     inner = self.inline(a[0])
                     flush()
-                    terme = re.sub(r'<[^>]+>', '', inner)
+                    GREC = {'\\beta': 'β', '\\sigma': 'σ', '\\alpha': 'α', '\\gamma': 'γ', '\\delta': 'δ', '\\lambda': 'λ', '\\pi': 'π', '\\rho': 'ρ'}
+                    terme = re.sub(r'\x00M(\d+)\x00', lambda m: GREC.get(self.ctx.maths[int(m.group(1))][0].strip(), ''), inner)
+                    terme = re.sub(r'<[^>]+>', '', terme).replace('\x00', '')
                     self.ctx.termes.append((terme, self.page, self.url, None))
                     out.append(f'<strong class="terme" data-terme="{esc(terme.lower())}">{inner}</strong>')
                     i = j

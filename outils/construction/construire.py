@@ -136,6 +136,7 @@ def main():
     rendus, promues = tasser.appliquer(ctx.maths, rendus, en_display)
     json.dump([ctx.maths[i][0] for i in promues], open(os.path.join(TRAVAIL, 'formules_a_la_ligne.json'), 'w'), ensure_ascii=False, indent=1)
     print(len(promues), 'formules en ligne trop hautes passées sur une ligne à part')
+    print(tasser.appliquer_html(pages, en_display), 'formules des pages de maths passées sur une ligne à part')
     json.dump(erreurs, open(os.path.join(TRAVAIL, 'maths_erreurs.json'), 'w'), ensure_ascii=False, indent=1)
 
     def maths(h):

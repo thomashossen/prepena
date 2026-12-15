@@ -306,3 +306,24 @@ details.repli>.contenu{padding:6px 0 0 22px}
 main .katex-display{overflow-x:auto;overflow-y:hidden}
 main .katex-display.deborde,main .katex-display.deborde>.katex{text-align:left}
 details.corrige table,details.corrige th,details.corrige td,.qrc-corrige table,.qrc-corrige th,.qrc-corrige td,.eco-exo details table,.eco-exo details th,.eco-exo details td{background:transparent!important}
+/* exposants et indices sans effet sur l'interligne */
+sup,sub{font-size:72%;line-height:0;position:relative;vertical-align:baseline}
+sup{top:-.48em}
+sub{top:.24em}
+/* images et dessins centrés dans le texte */
+main p.illustration,main .figure-seule{text-align:center;text-indent:0}
+main img.figure-latex,main img.img-cours,main .figure-seule img.dessin{display:block;margin:14px auto;max-width:100%;height:auto}
+main figure{text-align:center}
+main figure img{margin-left:auto;margin-right:auto}
+/* figures interactives : en-tête commun (pages de maths et figures du cours) */
+.fi-kicker{display:block;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bordeaux);margin-bottom:4px;text-indent:0}
+p.fi-titre,.fi-titre{font-family:var(--sans);font-weight:600;font-size:17px;line-height:1.4;margin:0 0 10px;text-align:left;text-indent:0}
+.figure-bloc{border:1px solid var(--filet);background:var(--papier);padding:18px 20px;margin:28px 0}
+.figure-bloc .figure-int{margin:0}
+.glos-entree dd{line-height:1.6;text-align:left}
+.glos-pages{display:block;margin-top:4px;font-family:var(--sans);font-size:13px}
+.glos-pages a{margin-right:2px}
+.glos-renvoi dd{font-family:var(--sans);font-size:14.5px;color:var(--gris)}
+.glos-entree:target{background:var(--encart)}
+.bulle .bulle-liens{margin:8px 0 0;font-family:var(--sans);font-size:13px}
+.bulle .bulle-liens span{color:var(--gris)}

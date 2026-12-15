@@ -45,27 +45,78 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
             s.decompose()
         textes[url] = (titre, re.sub(r'\s+', ' ', main.get_text(' ')))
 
-    # ---------- glossaire ----------
+    # ---------- glossaire (définitions rédigées, glossaire/defs_*.py) ----------
+    import glossaire
+    from latex2html import typo_fr
     termes = extraire_termes([(u, t, d) for u, t, d in rendus])
-    ent = sorted(termes.values(), key=lambda e: unicodedata.normalize('NFKD', e['terme'].lower()).encode('ascii', 'ignore').decode())
+
+    def propre(t):
+        return esc(typo_fr(t.replace("'", '’')))
+    fiches, sans_def = {}, []
+    for e in termes.values():
+        r = glossaire.chercher(e['cle']) or glossaire.chercher(e['terme'])
+        if r is None:
+            sans_def.append(e['cle'])
+            continue
+        k, aff, d = r
+        f = fiches.setdefault(k, {'aff': aff, 'def': d, 'pages': [], 'cles': set()})
+        f['cles'].add(e['cle'])
+        for u, t in [(e['url'], e['titre'])] + e['autres']:
+            if u not in [x for x, _ in f['pages']]:
+                f['pages'].append((u, t))
+    # renvois : formes secondaires présentes dans le cours (sigles, synonymes)
+    renvois = []
+    for e in termes.values():
+        kk = glossaire.INDEX.get(glossaire.norm(e['cle']))
+        if kk and glossaire.DEFS[kk][0] == '→':
+            r = glossaire.chercher(e['cle'])
+            if r and r[0] in fiches:
+                renvois.append((e['terme'], r[0]))
+    def translit(t):
+        for x, y in (('β', 'beta'), ('σ', 'sigma'), ('€', 'euro'), ('α', 'alpha')):
+            t = t.replace(x, y)
+        return re.sub(r'^[\s«»"“”\u00a0]+', '', t)
+
+    def cle_tri(t):
+        return unicodedata.normalize('NFKD', translit(t).lower()).encode('ascii', 'ignore').decode()
+    def ident(k):
+        return 'g-' + cours.slug(fiches[k]['aff'], 60)
+    entrees = [(f['aff'], 'fiche', k) for k, f in fiches.items()]
+    vus = set()
+    for t, k in renvois:
+        if cle_tri(t) not in vus and cle_tri(t) != cle_tri(fiches[k]['aff']):
+            vus.add(cle_tri(t))
+            entrees.append((t[:1].upper() + t[1:] if t[:1].islower() and len(t) > 4 and not t.isupper() else t, 'renvoi', k))
+    entrees.sort(key=lambda x: cle_tri(x[0]))
     groupes = {}
-    for e in ent:
-        groupes.setdefault(lettre(e['terme']), []).append(e)
-    lettres = ''.join(f'<a href="#l-{l}">{l}</a>' for l in sorted(groupes))
-    corps = [f'<h1 class="titre">Glossaire</h1><p class="prose">Les {len(ent)} notions définies dans le cours, avec la phrase qui les introduit et la page où elles sont expliquées.</p>',
+    for x in entrees:
+        groupes.setdefault(lettre(translit(x[0])), []).append(x)
+    ordre = sorted(groupes, key=lambda l: (l == '#', l))
+    lettres = ''.join(f'<a href="#l-{"autres" if l == "#" else l}">{l}</a>' for l in ordre)
+    corps = ['<h1 class="titre">Glossaire</h1>',
              '<label class="saut" for="filtre-glos">Filtrer</label><input id="filtre-glos" class="filtre" type="search" placeholder="Filtrer les notions" data-filtre=".glos-entree">',
              f'<nav class="lettres" aria-label="Lettres">{lettres}</nav>']
-    for l in sorted(groupes):
-        corps.append(f'<h2 id="l-{l}">{l}</h2><dl>')
-        for e in groupes[l]:
-            aut = ''.join(f' · <a href="{{{{RACINE}}}}{u}">{esc(t.split(" ")[0])}</a>' for u, t in e['autres'][:6])
-            corps.append(f'<div class="glos-entree" id="g-{cours.slug(e["terme"], 50)}"><dt>{esc(e["terme"])}</dt><dd>{esc(e["def"])} '
-                         f'<a href="{{{{RACINE}}}}{e["url"]}">{esc(e["titre"].split(" ")[0])}</a>{aut}</dd></div>')
-        corps.append('</dl>')
+    for l in ordre:
+        corps.append(f'<div class="groupe-lettre"><h2 id="l-{"autres" if l == "#" else l}">{l}</h2><dl>')
+        for aff, genre, k in groupes[l]:
+            f = fiches[k]
+            if genre == 'renvoi':
+                corps.append(f'<div class="glos-entree glos-renvoi"><dt>{propre(aff)}</dt><dd>Voir <a href="#{ident(k)}">{propre(f["aff"])}</a>.</dd></div>')
+                continue
+            pp = ' · '.join(f'<a href="{{{{RACINE}}}}{u}">{esc(t.split(" ")[0])}</a>' for u, t in f['pages'][:8])
+            corps.append(f'<div class="glos-entree" id="{ident(k)}"><dt>{propre(aff)}</dt><dd>{propre(f["def"])}'
+                         f'<span class="glos-pages">{pp}</span></dd></div>')
+        corps.append('</dl></div>')
     ecrire_fichier(base, 'glossaire.html', page_simple('glossaire.html', 'Glossaire', ''.join(corps), 'glossaire'))
-    gl = {e['terme'].lower(): {'t': e['terme'], 'd': e['def'][:300], 'u': e['url']} for e in ent}
-    with open(os.path.join(base, 'assets/js/glossaire-donnees.js'), 'w', encoding='utf-8') as f:
-        f.write('window.PREPENA_GLOSSAIRE=' + json.dumps(gl, ensure_ascii=False) + ';\n')
+    gl = {}
+    for k, f in fiches.items():
+        for c in f['cles']:
+            gl[c] = {'t': typo_fr(f['aff'].replace("'", '’')), 'd': typo_fr(f['def'].replace("'", '’')), 'u': f['pages'][0][0], 'a': ident(k)}
+    with open(os.path.join(base, 'assets/js/glossaire-donnees.js'), 'w', encoding='utf-8') as fjs:
+        fjs.write('window.PREPENA_GLOSSAIRE=' + json.dumps(gl, ensure_ascii=False) + ';\n')
+    if sans_def:
+        print('GLOSSAIRE : termes sans définition :', sans_def)
+    print(len(fiches), 'notions au glossaire,', len(entrees) - len(fiches), 'renvois')
 
     # ---------- QRC ----------
     qrcs = []

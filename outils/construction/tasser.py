@@ -71,3 +71,52 @@ def appliquer(maths, rendus, rendre_display):
             if isinstance(h, str):
                 rendus[i] = f'<span class="math-bloc">{h}</span>'
     return rendus, promues
+
+
+def appliquer_html(pages, rendre_display):
+    """Pages importées d'économétrie (KaTeX déjà rendu) : même tassement sur leurs formules en ligne."""
+    from bs4 import BeautifulSoup
+    champs = []
+    for p in pages:
+        if not p.get('eco'):
+            continue
+        champs.append((p, 'intro_h', None))
+        champs.append((p, 'extras_h', None))
+        for k in range(len(p.get('parties_h', []))):
+            champs.append((p, 'parties_h', k))
+    soupes = []
+    for p, cle, k in champs:
+        h = p[cle] if k is None else p[cle][k][1]
+        s = BeautifulSoup(h or '', 'html.parser')
+        els = [e for e in s.select('span.katex') if not e.find_parent(class_='katex-display') and 'tasse' not in e.get('class', [])]
+        soupes.append((p, cle, k, s, els))
+    tous = [str(e) for *_, els in soupes for e in els]
+    marges = mesurer(tous)
+    it = iter(marges)
+    promues = []
+    for p, cle, k, s, els in soupes:
+        for e in els:
+            mg = next(it)
+            if mg is None:
+                continue
+            a, b = mg
+            if a > MAX or b > MAX:
+                ann = e.find('annotation')
+                if ann is not None:
+                    promues.append((e, ann.get_text()))
+                continue
+            e['class'] = e.get('class', []) + ['tasse']
+            e['style'] = f'--mt:-{a}px;--mb:-{b}px'
+    if promues:
+        disp = rendre_display([t for _, t in promues])
+        for (e, _), h in zip(promues, disp):
+            if isinstance(h, str):
+                cible = e.parent if e.parent is not None and 'colle' in (e.parent.get('class') or []) else e
+                cible.replace_with(BeautifulSoup(f'<span class="math-bloc">{h}</span>', 'html.parser'))
+    for p, cle, k, s, els in soupes:
+        if k is None:
+            p[cle] = str(s)
+        else:
+            t, _ = p[cle][k]
+            p[cle][k] = (t, str(s))
+    return len(promues)

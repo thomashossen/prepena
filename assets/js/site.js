@@ -134,10 +134,12 @@
       fermerBulle();
       bulle = document.createElement('div');
       bulle.className = 'bulle';
-      bulle.innerHTML = '<b></b><div></div><a></a>';
+      bulle.innerHTML = '<b></b><div></div><p class="bulle-liens"><a></a><span> · </span><a></a></p>';
       bulle.querySelector('b').textContent = g.t;
       bulle.querySelector('div').textContent = g.d;
-      var a = bulle.querySelector('a'); a.href = RAC + g.u; a.textContent = 'Voir la page';
+      var liens = bulle.querySelectorAll('.bulle-liens a');
+      liens[0].href = RAC + g.u; liens[0].textContent = 'Voir dans le cours';
+      liens[1].href = RAC + 'glossaire.html' + (g.a ? '#' + g.a : ''); liens[1].textContent = 'Glossaire';
       document.body.appendChild(bulle);
       var r = el.getBoundingClientRect();
       var x = Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - bulle.offsetWidth - 10);

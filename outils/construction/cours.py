@@ -85,7 +85,7 @@ def lire_chapitre(src_dir, fichier, num):
         a = s.index(r'\paragraph{Rédiger ses copies et les faire corriger}')
         b = s.index(r'\subsection{Méthodologie des épreuves aux concours administratifs}')
         s = s[:a] + s[b:]
-        s, k = PARA_ISP_ANCIEN.subn(PARA_ISP_NOUVEAU.replace('\\\\', '\\'), s)
+        s, k = PARA_ISP_ANCIEN.subn(lambda m: PARA_ISP_NOUVEAU.replace('\\\\', '\\'), s)
         assert k == 1, 'paragraphe ISP introuvable'
     return s, niveaux
 

@@ -20,6 +20,14 @@ R = [
     ("$\\alpha=0.2$ et $s=0.35$", "$\\alpha=0.25$ et $s=0.35$", 1),
     ("{{$s\\widetilde{k}^*$}}", "{{$s\\widetilde{y}^*$}}", 1),
     ("(1+\\gamma)(1+n)\\widetilde{k}(t+1)-(1+\\delta)\\widetilde{k}(t)", "(1+\\gamma)(1+n)\\widetilde{k}(t+1)-(1-\\delta)\\widetilde{k}(t)", 1),
+    # 2.4.3.2 : SLI = service level indicators (indicateurs de niveau de service), non « soutien logistique intégré ».
+    ("\\myind{soutien logistique intégré}, SLI", "\\emph{service level indicators}, SLI", 1),
+    # 2.1.3.2 : dénomination officielle de l'APE
+    ("Agence de participation de l'État", "Agence des participations de l'État", None),
+    # coquilles
+    ("McKinsley", "McKinsey", 2), ("citizenship bahaviour", "citizenship behaviour", None),
+    # 4.1.2.2 : la BCE a adopté la forward guidance en juillet 2013 (et non dès 2012).
+    ("Dès 2012, elle a commencé à annoncer explicitement", "À partir de juillet 2013, elle a commencé à annoncer explicitement", 1),
     # renvois de type « table » et numéros de page
     ("la table~\\ref", "le tableau~\\ref", None), ("de la table~\\ref", "du tableau~\\ref", None), ("des tables~\\ref", "des tableaux~\\ref", None),
     ("les tables~\\ref", "les tableaux~\\ref", None),
