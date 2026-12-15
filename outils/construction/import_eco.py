@@ -1,0 +1,137 @@
+"""Reprise des rappels mathématiques du site econometrie (chapitre 1, sections 1.2 à 1.4) dans la section 1.4.
+
+Les pages construites d'econometrie sont lues telles quelles (texte, formules KaTeX déjà rendues, questions,
+exercices, entraînements, figures), renumérotées (1.2.k → 1.4.1.k, 1.3.k → 1.4.2.k, 1.4.k → 1.4.3.k) et
+débarrassées de ce qui ne concerne que l'économétrie (encadrés « En pratique », renvois aux chapitres d'économétrie,
+qui deviennent des liens vers le site d'économétrie)."""
+import os, re, glob, shutil, html
+from bs4 import BeautifulSoup
+import cours
+
+ECO = os.environ.get('PREPENA_ECO', '/home/claude/src/econometrie/econometrie-main')
+SITE_ECO = 'https://thomashossen.github.io/econometrie/econometrie/'
+CORRESP = {'1.2': '1.4.1', '1.3': '1.4.2', '1.4': '1.4.3'}
+
+
+def num_neuf(n):
+    for a, b in CORRESP.items():
+        if n == a or n.startswith(a + '.'):
+            return b + n[len(a):]
+    return None
+
+
+def pages(site_dir):
+    fichiers = sorted(glob.glob(os.path.join(ECO, 'econometrie', '1-[234]-[0-9]*.html')))
+    res = []
+    urls = {}
+    for f in fichiers:
+        nom = os.path.basename(f)
+        m = re.match(r'1-(\d)-(\d+)-', nom)
+        ancien = f'1.{m.group(1)}.{m.group(2)}'
+        neuf = num_neuf(ancien)
+        b = BeautifulSoup(open(f, encoding='utf-8').read(), 'lxml')
+        titre = b.find('h1').get_text(' ').strip()
+        url = f"chapitre-1/{neuf.replace('.', '-')}-{cours.slug(titre, 55)}.html"
+        urls[nom] = url
+        res.append({'fichier': f, 'nom': nom, 'ancien': ancien, 'id': neuf, 'titre': titre, 'url': url, 'soup': b})
+    for p in res:
+        p.update(transformer(p, urls, site_dir))
+    return res
+
+
+def renumeroter_texte(t):
+    def rep(m):
+        n = num_neuf(m.group(2))
+        return m.group(1) + (n if n else m.group(2))
+    return re.sub(r'((?:sous-section|section|page)\s|\(|^)(1\.[234](?:\.\d+)*)(?=[\s).,;:]|$)', rep, t)
+
+
+def transformer(p, urls, site_dir):
+    b = p['soup']
+    art = b.find('article')
+    for s in art.select('.fil, .voisins, .en-pratique'):
+        s.decompose()
+    # liens
+    for a in art.find_all('a', href=True):
+        h = a['href']
+        if h.startswith('#'):
+            continue
+        base, _, anc = h.partition('#')
+        nom = base.split('/')[-1]
+        if nom in urls:
+            a['href'] = '{{RACINE}}' + urls[nom] + ('#' + anc if anc else '')
+        elif base.startswith('../econometrie/'):
+            a['href'] = SITE_ECO + nom + ('#' + anc if anc else '')
+            a['class'] = a.get('class', []) + ['lien-externe']
+        elif base.startswith('../glossaire'):
+            a.unwrap()
+    # termes du glossaire d'économétrie : on garde le texte
+    for s in art.select('span.terme'):
+        s.unwrap()
+    # numéros des intertitres et renvois textuels
+    for s in art.select('.hn'):
+        n = num_neuf(s.get_text().strip())
+        if n:
+            s.string = n
+            s['class'] = ['n']
+    for t in art.find_all(string=True):
+        if t.find_parent(class_='katex'):
+            continue
+        nt = renumeroter_texte(str(t))
+        nt = re.sub(r'\b(du|au|le|les tests du|des tests du) chapitre (\d)\b', lambda m: f"{m.group(1)} chapitre {m.group(2)} du cours d’économétrie" if m.group(2) != '1' else m.group(0), nt)
+        nt = nt.replace('tous les tests de l’économétrie (chapitre 5)', 'tous les tests de l’économétrie')
+        nt = re.sub(r'\((chapitre \d)\)', r'(\1 du cours d’économétrie)', nt)
+        if nt != str(t):
+            t.replace_with(nt)
+    # images compilées
+    for im in art.find_all('img', src=True):
+        src = im['src']
+        if 'assets/img/latex/' in src:
+            nom = src.split('/')[-1]
+            dst = os.path.join(site_dir, 'assets/img/eco', nom)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy(os.path.join(ECO, 'assets/img/latex', nom), dst)
+            im['src'] = '{{RACINE}}assets/img/eco/' + nom
+    # couleur des chevrons
+    for svg in art.select('details.repli summary svg'):
+        svg['stroke'] = '#8A1E2C'
+    prose = art.select_one('.prose')
+    # découpage en parties (h3)
+    parties, intro, cur = [], [], None
+    for el in list(prose.children):
+        if getattr(el, 'name', None) == 'h3':
+            if cur:
+                parties.append(cur)
+            hn = el.select_one('.n')
+            if hn:
+                hn.extract()
+            cur = [el.get_text(' ').strip(), []]
+            continue
+        (cur[1] if cur else intro).append(str(el))
+    if cur:
+        parties.append(cur)
+    extras = []
+    for sec in art.find_all('section', recursive=False):
+        cl = sec.get('class', [])
+        h2 = sec.find('h2')
+        if 'retenir' in cl:
+            if h2:
+                h2.decompose()
+            extras.append(f'<section class="bloc retenir eco-retenir"><div class="bloc-lab">À retenir</div>{sec.decode_contents()}</section>')
+        elif 'comprehension' in cl:
+            extras.append(f'<section class="comprehension" id="comprehension">{sec.decode_contents()}</section>')
+        elif 'entrainement' in cl:
+            extras.append(f'<section class="entrainement" id="entrainement">{sec.decode_contents()}</section>')
+        elif 'exercices-fin' in cl:
+            for ex in sec.select('.bloc.exo'):
+                et = ex.select_one('p.etiquette')
+                niv = et.select_one('.niveau')
+                niv_h = str(niv) if niv else ''
+                if niv:
+                    niv.extract()
+                titre = et.get_text(' ').strip()
+                et.replace_with(BeautifulSoup(f'<div class="bloc-lab">Exercice {niv_h}</div><h4 class="bloc-titre">{html.escape(titre)}</h4>', 'html.parser'))
+                ex['class'] = ['exercice', 'eco-exo']
+            extras.append(f'<section class="exercices-fin" id="exercices">{sec.decode_contents()}</section>')
+    return {'intro_h': ''.join(intro), 'parties_h': [(t, ''.join(h)) for t, h in parties], 'extras_h': ''.join(extras), 'eco': True,
+            'titre_h': html.escape(p['titre']), 'cites': [], 'notes': [], 'qrcs': [], 'exercices': [], 'aide': bool(art.select('.flash, .figure-int'))}

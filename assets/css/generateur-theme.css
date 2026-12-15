@@ -1,0 +1,198 @@
+/* ==========================================================================
+   Habillage des générateurs aux couleurs du site de cours.
+   Chargé après les styles propres à chaque générateur : il ne change que
+   l'apparence (couleurs, polices, filets), jamais le fonctionnement.
+   ========================================================================== */
+@import url(polices.css);
+
+:root {
+  --navy: #8A1E2C; --navy-mid: #8A1E2C; --cream: #F8F5EE; --cream-dark: #F1EBDF;
+  --gold: #8A1E2C; --gold-light: #5E1320; --green: #8A1E2C; --red: #A3271B;
+  --text: #1D1B18; --text-muted: #5E584F; --border: #D9D2C3; --shadow: none;
+}
+body { background: #F8F5EE !important; color: #1D1B18; font-family: 'Literata', Georgia, serif !important; font-size: 17px; line-height: 1.75; }
+h1, h2, h3, h4, .mh h3, .dossier-title, .card-header h2 { font-family: 'Public Sans', system-ui, sans-serif !important; letter-spacing: -.01em; }
+
+/* En-tête et barre de réglages */
+header { background: #F8F5EE !important; color: #1D1B18 !important; border-bottom: 1px solid #D9D2C3 !important; padding-top: 2rem; }
+header h1 { color: #1D1B18 !important; font-weight: 600 !important; font-size: 1.9rem !important; }
+header .subtitle { color: #8A8377 !important; font-style: normal !important; font-family: 'Public Sans', sans-serif; font-size: .8rem !important; }
+.header-badge { font-family: 'Public Sans', sans-serif !important; font-size: .78rem !important; font-weight: 600; letter-spacing: .02em !important; text-transform: none !important; color: #8A1E2C !important; border: 0 !important; padding: 0 !important; }
+#controls-bar { border-top: 1px solid #D9D2C3 !important; }
+.ctrl-lbl { font-family: 'Public Sans', sans-serif !important; font-size: .75rem !important; letter-spacing: 0 !important; text-transform: none !important; color: #5E584F !important; }
+.ctrl-tip { font-family: 'Public Sans', sans-serif !important; font-size: .7rem !important; color: #8A8377 !important; }
+.ctrl-inp, .ctrl-sel, header select, header input[type=number], header input[type=text] { background: #F8F5EE !important; color: #1D1B18 !important; border: 1px solid #CFC6B4 !important; border-radius: 0 !important; font-family: 'Public Sans', sans-serif !important; }
+.ctrl-inp:focus, .ctrl-sel:focus { border-color: #8A1E2C !important; outline: none; }
+.ctrl-inp::placeholder { color: #8A8377 !important; }
+.ctrl-vsep { background: #D9D2C3 !important; }
+.btn-copy-seed { background: #F8F5EE !important; border: 1px solid #CFC6B4 !important; color: #5E584F !important; border-radius: 0 !important; font-family: 'Public Sans', sans-serif !important; }
+.btn-copy-seed:hover { border-color: #8A1E2C !important; color: #8A1E2C !important; }
+.btn-gen { background: #8A1E2C !important; color: #fff !important; border-radius: 0 !important; font-family: 'Public Sans', sans-serif !important; font-weight: 500 !important; }
+.btn-gen:hover { background: #5E1320 !important; }
+.flag-btn { border-color: #D9D2C3 !important; }
+.flag-btn.active { border-color: #8A1E2C !important; }
+
+/* Barre d'actions */
+.btn-sm { font-family: 'Public Sans', sans-serif !important; font-size: .8rem !important; letter-spacing: 0 !important; text-transform: none !important; color: #1D1B18 !important; border: 1px solid #CFC6B4 !important; border-radius: 0 !important; background: #F8F5EE !important; }
+.btn-sm:hover { background: #EFE6DA !important; border-color: #8A1E2C !important; color: #8A1E2C !important; }
+.seed-badge { font-family: 'Public Sans', sans-serif !important; background: #F1EBDF !important; border: 0 !important; border-radius: 0 !important; color: #5E584F !important; }
+.seed-badge span { color: #1D1B18 !important; }
+.welcome-msg { font-style: normal !important; font-family: 'Public Sans', sans-serif; color: #5E584F !important; }
+
+/* Cartes énoncé et corrigé */
+main { background: #fff; }
+.card { box-shadow: none !important; border: 1px solid #D9D2C3 !important; border-radius: 0 !important; }
+.card-header { background: #F8F5EE !important; color: #1D1B18 !important; border-bottom: 1px solid #D9D2C3; }
+.card-header h2 { color: #1D1B18 !important; font-weight: 600 !important; font-size: 1.05rem !important; }
+.card-header .tag, .tag { font-family: 'Public Sans', sans-serif !important; font-size: .72rem !important; font-weight: 600; letter-spacing: 0 !important; text-transform: none !important; color: #8A1E2C !important; background: #EFE6DA !important; border: 0 !important; border-radius: 999px !important; padding: 3px 10px !important; }
+.sol-card .card-header { background: #F8F5EE !important; }
+.sol-card .card-header .tag { color: #8A1E2C !important; background: #EFE6DA !important; }
+.context-block { background: #F1EBDF !important; border-left: 0 !important; border-radius: 0 !important; }
+.questions ol > li::before, .st > ol > li::before { font-family: 'Public Sans', sans-serif !important; font-weight: 600 !important; }
+.st > ol > li::before { background: #8A1E2C !important; color: #fff !important; min-width: 28px !important; height: 28px !important; font-size: .72rem !important; }
+.questions ol > li::before { background: #8A1E2C !important; color: #fff !important; }
+/* Bouton du corrigé : même apparence que les replis « Corrigé » du site (chevron bleu, sans cadre) */
+.sol-toggle-wrap { text-align: left !important; margin: 1.4rem 0 .4rem !important; }
+.btn-toggle { display: inline-flex !important; align-items: center; gap: 10px; font-family: 'Public Sans', sans-serif !important; font-size: 15px !important; font-weight: 600 !important;
+  color: #8A1E2C !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 6px 0 !important; top: 0 !important; box-shadow: none !important; cursor: pointer; }
+.btn-toggle::before { content: ''; width: 14px; height: 14px; flex: none; transition: transform .15s;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A1E2C' stroke-width='2.5'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") no-repeat center / 14px 14px; }
+.btn-toggle.shown::before { transform: rotate(90deg); }
+.btn-toggle:hover, .btn-toggle.shown { background: transparent !important; color: #8A1E2C !important; }
+.btn-toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sol-sub { font-family: 'Public Sans', sans-serif !important; color: #8A1E2C !important; }
+
+/* Tableaux et encadrés internes */
+table th, .dtable th, .rtable th { background: #F1EBDF !important; color: #1D1B18 !important; font-family: 'Public Sans', sans-serif !important; }
+.dtable tr:nth-child(even) td, table tr:nth-child(even) td { background: #fbfbfc !important; }
+.dtable th, .dtable td, table th, table td { border-color: #D9D2C3 !important; }
+.persp-box, .info-block, .calc-box, .aide { background: #F1EBDF !important; border-color: #D9D2C3 !important; border-left-color: #8A1E2C !important; }
+.mh { background: #F8F5EE !important; color: #1D1B18 !important; border-bottom: 1px solid #D9D2C3; }
+.mclose { color: #5E584F !important; }
+.btn-print { background: #8A1E2C !important; color: #fff !important; font-family: 'Public Sans', sans-serif !important; border-radius: 0 !important; }
+.btn-cancel { font-family: 'Public Sans', sans-serif !important; border-radius: 0 !important; }
+#pdf-modal { border-top: 0 !important; border-radius: 0 !important; }
+.seed-note { font-family: 'Public Sans', sans-serif !important; border-radius: 0 !important; }
+.kit-focus { outline-color: #8A1E2C !important; }
+
+/* Intitulés de questions et de parties (souvent en capitales à chasse fixe) */
+.q-lbl, .aide-t, .sol-sub, .dossier-title, .sn, .opt-lbl { font-family: 'Public Sans', sans-serif !important; text-transform: none !important; letter-spacing: 0 !important; font-weight: 600 !important; color: #8A1E2C !important; font-size: .85rem !important; }
+.persp-box h3, .persp-box h4, .info-block h3, .info-block h4 { font-family: 'Public Sans', sans-serif !important; color: #1D1B18 !important; }
+/* choix du type d'exercice (ANOVA à 1 ou 2 facteurs, etc.) : boutons discrets, de la taille des autres réglages */
+.btn-group { gap: .5rem !important; margin-bottom: 1.1rem !important; }
+.btn-factor { background: #F8F5EE !important; border: 1px solid #CFC6B4 !important; color: #1D1B18 !important; padding: .4rem .85rem !important; border-radius: 0 !important; font-family: 'Public Sans', sans-serif !important; }
+.btn-factor .btn-top { display: none !important; }
+.btn-factor .btn-bottom { font-size: .85rem !important; font-weight: 500 !important; color: inherit !important; }
+.btn-factor:hover { background: #F8F5EE !important; border-color: #8A1E2C !important; color: #8A1E2C !important; }
+.btn-factor.active { background: #EFE6DA !important; border-color: #8A1E2C !important; color: #8A1E2C !important; }
+
+/* ==========================================================================
+   Générateur intégré à une page de cours (?embed=1, classe html.kit-embed) :
+   même typographie et même mise en page que les exercices du site
+   (texte en Source Serif 4 18 px, interligne 32 px, intitulés en Inter bleu,
+   questions numérotées (1), (2)…, corrigé replié sous un chevron).
+   ========================================================================== */
+html.kit-embed, html.kit-embed body { background: #F8F5EE !important; }
+html.kit-embed body { font-size: 18px !important; line-height: 32px !important; }
+html.kit-embed main { padding: 0 24px 24px !important; max-width: none !important; }
+
+/* réglages : une ligne discrète, sans aides */
+html.kit-embed header { padding: 12px 24px 0 !important; border-bottom: 0 !important; }
+html.kit-embed #controls-bar { border-top: 0 !important; padding: 0 !important; margin: 0 !important; background: transparent !important; }
+html.kit-embed .ctrls { display: flex !important; flex-wrap: wrap; align-items: flex-end; gap: 10px 18px !important; padding: 10px 14px !important; margin: 0 !important; background: #F1EBDF !important; border-radius: 0 !important; border: 0 !important; }
+html.kit-embed .ctrl-g { gap: 4px !important; }
+html.kit-embed .ctrl-tip, html.kit-embed .ctrl-vsep { display: none !important; }
+html.kit-embed .ctrl-lbl { font-size: 12px !important; }
+html.kit-embed .ctrl-inp, html.kit-embed .ctrl-sel { height: 32px !important; padding: 0 8px !important; font-size: 14px !important; }
+html.kit-embed .btn-gen { height: 32px !important; padding: 0 14px !important; font-size: 14px !important; margin: 0 !important; }
+html.kit-embed .btn-copy-seed { height: 32px !important; font-size: 12px !important; }
+
+/* barre d'actions : liens discrets */
+html.kit-embed .top-bar { margin: 18px 0 6px !important; padding: 0 !important; border: 0 !important; gap: 4px 18px !important; align-items: center !important; }
+html.kit-embed .top-bar-left { gap: 4px 18px !important; }
+html.kit-embed .btn-sm { border: 0 !important; background: transparent !important; padding: 2px 0 !important; color: #8A1E2C !important; font-size: 14px !important; font-weight: 500 !important; }
+html.kit-embed .btn-sm:hover { background: transparent !important; text-decoration: underline; text-underline-offset: 3px; }
+html.kit-embed .seed-badge { background: transparent !important; padding: 0 !important; font-size: 13px !important; color: #8A8377 !important; }
+
+/* énoncé : plus de carte, un intitulé comme celui des exercices du site */
+html.kit-embed .card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; background: transparent !important; overflow: visible !important; }
+html.kit-embed .card-header { padding: 14px 0 4px !important; border: 0 !important; background: transparent !important; display: block !important; }
+html.kit-embed .card-header .tag { display: none !important; }
+html.kit-embed .card-header h2 { font-size: 16px !important; font-weight: 600 !important; color: #8A1E2C !important; margin: 0 !important; line-height: 20px !important; }
+html.kit-embed .card-body { padding: 0 !important; font-size: 18px !important; line-height: 32px !important; }
+html.kit-embed .card-body p { margin: 16px 0 0 !important; text-align: justify; }
+html.kit-embed .context-block { background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 8px 0 0 !important; font-size: 18px !important; line-height: 32px !important; text-align: justify; }
+html.kit-embed .info-block, html.kit-embed .persp-box, html.kit-embed .calc-box, html.kit-embed .aide { background: #F1EBDF !important; border: 0 !important; border-radius: 0 !important; }
+
+/* questions numérotées comme les listes du site : (1), (2)… */
+html.kit-embed .questions { margin-top: 16px !important; }
+html.kit-embed .questions ol, html.kit-embed .st > ol { padding-left: 32px !important; margin: 0 !important; counter-reset: kq !important; }
+html.kit-embed .questions ol > li, html.kit-embed .st > ol > li { display: block !important; position: relative; padding-left: 0 !important; margin: 16px 0 0 !important; counter-increment: kq !important; }
+html.kit-embed .questions ol > li::before, html.kit-embed .st > ol > li::before {
+  content: '(' counter(kq) ')' !important; position: absolute; left: -36px; top: 0; width: 30px; height: auto !important; min-width: 0 !important;
+  display: block !important; text-align: right; background: transparent !important; color: #8A1E2C !important; border-radius: 0 !important;
+  font-family: 'Public Sans', sans-serif !important; font-size: 14px !important; font-weight: 600 !important; margin: 0 !important; line-height: 32px; }
+html.kit-embed .questions ol > li .q-text, html.kit-embed .st .q-content { font-size: 18px !important; line-height: 32px !important; text-align: justify; }
+
+/* corrigé : replié sous le chevron « Corrigé », sans carte, en retrait comme les replis du site */
+html.kit-embed .sol-toggle-wrap { margin: 20px 0 0 !important; }
+html.kit-embed .sol-card .card-header { display: none !important; }
+html.kit-embed .sol-card .card-body { padding: 4px 0 0 24px !important; }
+html.kit-embed .sol-sub { font-size: 15px !important; margin-top: 20px !important; }
+html.kit-embed table th, html.kit-embed table td { font-size: 15px !important; }
+html.kit-embed mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 4px 0; }
+html.kit-embed .questions ol > li::before, html.kit-embed .st > ol > li::before { top: 1px; }
+/* corrigés : même taille de texte que l'énoncé et que le cours, quel que soit le générateur */
+html.kit-embed .st, html.kit-embed .st p, html.kit-embed .st li, html.kit-embed .sol-card .card-body { font-size: 18px !important; line-height: 32px !important; }
+html.kit-embed .res { font-size: 16px !important; line-height: 28px !important; background: #F1EBDF !important; border: 0 !important; border-radius: 0 !important; }
+html.kit-embed .sol-sec h3, html.kit-embed .step-heading { font-family: 'Public Sans', sans-serif !important; font-size: 15px !important; font-weight: 600 !important; color: #8A1E2C !important; }
+html.kit-embed .dtable th, html.kit-embed .dtable td { font-size: 15px !important; }
+
+/* sous-questions : (a), (b)…, sans cadre, à la taille du texte */
+html.kit-embed .questions li, html.kit-embed .questions li p, html.kit-embed .questions li div,
+html.kit-embed .st li, html.kit-embed .st li p { font-size: 18px !important; line-height: 32px !important; }
+html.kit-embed .questions ol ol, html.kit-embed .st ol ol { counter-reset: kq2 !important; padding-left: 32px !important; margin: 8px 0 0 !important; list-style: none !important; }
+html.kit-embed .questions ol ol > li, html.kit-embed .st ol ol > li { counter-increment: kq2 !important; display: block !important; position: relative; padding-left: 0 !important; margin: 12px 0 0 !important; }
+html.kit-embed .questions ol ol > li::before, html.kit-embed .st ol ol > li::before {
+  content: '(' counter(kq2, lower-alpha) ')' !important; border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important;
+  position: absolute; left: -36px; top: 1px; width: 30px; height: auto !important; min-width: 0 !important; display: block !important; text-align: right;
+  color: #8A1E2C !important; font-family: 'Public Sans', sans-serif !important; font-size: 14px !important; font-weight: 600 !important; line-height: 32px; margin: 0 !important; border-radius: 0 !important; }
+
+/* tableaux de données : comme les tableaux du cours (Inter, filets fins, légende sous le tableau) */
+html.kit-embed .dtable, html.kit-embed .dtable th, html.kit-embed .dtable td, html.kit-embed .dtable .num, html.kit-embed .dtable code { font-family: 'Public Sans', sans-serif !important; font-variant-numeric: tabular-nums; }
+html.kit-embed .dtable th, html.kit-embed .dtable td { font-size: 14px !important; line-height: 22px !important; padding: 6px 12px !important; border: 0 !important; border-bottom: 1px solid #D9D2C3 !important; background: #F8F5EE !important; }
+html.kit-embed .dtable tr:first-child th { border-bottom: 1px solid #1D1B18 !important; font-weight: 600 !important; }
+html.kit-embed .dtable tr:nth-child(even) td { background: #F8F5EE !important; }
+html.kit-embed .dtable caption { caption-side: bottom; font-family: 'Public Sans', sans-serif !important; font-style: normal !important; font-size: 13.5px !important; line-height: 21px !important; color: #5E584F !important; text-align: left; padding-top: 10px; }
+
+/* extraits de tables statistiques dans les corrigés : sans bandeau brun, aux couleurs du site */
+.ltab { border: 1px solid #D9D2C3 !important; border-radius: 12px !important; font-family: 'Literata', Georgia, serif !important; }
+.ltab-h { background: #F1EBDF !important; color: #1D1B18 !important; font-family: 'Public Sans', sans-serif !important; font-weight: 600 !important; font-size: 13px !important; padding: 8px 16px !important; letter-spacing: 0 !important; }
+.ltab-b { padding: 12px 16px 14px !important; }
+.ltab-s { font-family: 'Public Sans', sans-serif !important; font-size: 15px !important; font-weight: 600 !important; color: #8A1E2C !important; }
+.ltab-p { font-size: 16px !important; line-height: 28px !important; }
+.ltab-t { font-family: 'Public Sans', sans-serif !important; font-size: 13.5px !important; }
+.ltab-t th { border-top: 0 !important; border-bottom: 1px solid #1D1B18 !important; font-weight: 600 !important; padding: 4px 10px !important; }
+.ltab-t td { padding: 3px 10px !important; border-bottom: 1px solid #f0f1f4; }
+.ltab-t tbody tr:last-child td { border-bottom: 1px solid #1D1B18 !important; }
+.ltab-t .r, .ltab-t .c { background: #EFE6DA !important; }
+.ltab-t td.l.r, .ltab-t th.c { background: #dbe4fb !important; font-weight: 600 !important; }
+.ltab-t td.x { background: #c9d6f8 !important; font-weight: 700 !important; box-shadow: inset 0 0 0 2px #8A1E2C !important; }
+.ltab summary { font-family: 'Public Sans', sans-serif !important; font-size: 14px !important; font-weight: 600; color: #8A1E2C !important; }
+
+/* « Pour aller plus loin » : replié sous un chevron, comme les démonstrations et corrigés du site */
+.persp-box, .sol-card .persp-box { background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 28px 0 0 !important; }
+.persp-box > .persp-titre { display: inline-flex !important; align-items: center; gap: 10px; cursor: pointer; margin: 0 !important; padding: 6px 0 !important;
+  font-family: 'Public Sans', sans-serif !important; font-size: 15px !important; font-weight: 600 !important; color: #8A1E2C !important; }
+.persp-box > .persp-titre::before { content: ''; width: 14px; height: 14px; flex: none; transition: transform .15s;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A1E2C' stroke-width='2.5'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") no-repeat center / 14px 14px; }
+.persp-box.ouvert > .persp-titre::before { transform: rotate(90deg); }
+.persp-box:not(.ouvert) > :not(.persp-titre) { display: none !important; }
+.persp-box.ouvert > :not(.persp-titre) { margin-left: 24px !important; }
+.persp-box .sol-sub:not(.persp-titre) { font-family: 'Public Sans', sans-serif !important; font-size: 15px !important; color: #1D1B18 !important; }
+
+/* schémas (tests statistiques, graphiques) : sans cadre ; légende comme celles du cours */
+.fig-wrap { border: 0 !important; padding: 0 !important; border-radius: 0 !important; background: transparent !important; }
+.fig-wrap svg { border: 0 !important; border-radius: 0 !important; }
+.fig-cap { font-family: 'Public Sans', sans-serif !important; font-style: normal !important; font-size: 13.5px !important; line-height: 21px !important; color: #5E584F !important; }
+html.kit-embed .persp-box, html.kit-embed .sol-card .persp-box { background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; }

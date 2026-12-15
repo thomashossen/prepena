@@ -1,0 +1,310 @@
+/* Prép'ENA — comportements communs : menu, recherche, glossaire, progression, QRC. */
+(function () {
+  'use strict';
+  var D = window.PREPENA || { pages: [], chapitres: [], qrc: [], auteurs: [] };
+  var G = window.PREPENA_GLOSSAIRE || {};
+  var RAC = document.body.getAttribute('data-racine') || '';
+  var CLEF = 'prepena-progression';
+  var NB = ' ';
+
+  /* ---------- progression (localStorage) ---------- */
+  function lire() {
+    try { return JSON.parse(localStorage.getItem(CLEF)) || {}; } catch (e) { return {}; }
+  }
+  function ecrire(p) { try { localStorage.setItem(CLEF, JSON.stringify(p)); } catch (e) { } }
+  function prog() { var p = lire(); p.lus = p.lus || {}; p.qrc = p.qrc || {}; p.qcm = p.qcm || {}; return p; }
+  window.PrepenaProgression = { lire: prog, ecrire: ecrire };
+
+  var main = document.querySelector('main[data-page]');
+  var pageUrl = main ? main.getAttribute('data-page') : null;
+
+  function majPlan() {
+    var p = prog();
+    document.querySelectorAll('[data-url]').forEach(function (a) {
+      if (p.lus[a.getAttribute('data-url')]) a.classList.add('lu');
+    });
+    D.chapitres.forEach(function (c) {
+      var ps = D.pages.filter(function (x) { return x.c === c.n; });
+      if (!ps.length) return;
+      var n = ps.filter(function (x) { return p.lus[x.u]; }).length;
+      var pct = Math.round(100 * n / ps.length);
+      document.querySelectorAll('[data-chapitre="' + c.n + '"] [data-pct], [data-pct-chap="' + c.n + '"]').forEach(function (el) { el.textContent = pct; });
+      document.querySelectorAll('.bandeau-prog[data-chapitre="' + c.n + '"] .jauge > div').forEach(function (el) { el.style.width = pct + '%'; });
+    });
+  }
+
+  function marquer(lu) {
+    if (!pageUrl) return;
+    var p = prog();
+    if (lu) p.lus[pageUrl] = new Date().toISOString().slice(0, 10); else delete p.lus[pageUrl];
+    ecrire(p);
+    var b = document.querySelector('[data-marquer]');
+    if (b) { b.setAttribute('aria-pressed', lu ? 'true' : 'false'); b.textContent = lu ? 'Page lue ✓' : 'Marquer comme lue'; }
+    majPlan();
+  }
+  if (pageUrl) {
+    var p0 = prog();
+    p0.derniere = { u: pageUrl, d: Date.now() };
+    ecrire(p0);
+    var bm = document.querySelector('[data-marquer]');
+    if (bm) {
+      if (p0.lus[pageUrl]) { bm.setAttribute('aria-pressed', 'true'); bm.textContent = 'Page lue ✓'; }
+      bm.addEventListener('click', function () { marquer(bm.getAttribute('aria-pressed') !== 'true'); });
+      // lecture complète : fin de page visible deux secondes
+      var minuterie = null;
+      if ('IntersectionObserver' in window && D.pages.some(function (x) { return x.u === pageUrl; })) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { minuterie = setTimeout(function () { if (!prog().lus[pageUrl]) marquer(true); }, 2000); }
+            else clearTimeout(minuterie);
+          });
+        }).observe(bm);
+      }
+    }
+  }
+  majPlan();
+
+  /* ---------- reprendre la lecture (accueil) ---------- */
+  var rep = document.getElementById('reprendre');
+  if (rep) {
+    var dp = prog().derniere;
+    var pg = dp && D.pages.filter(function (x) { return x.u === dp.u; })[0];
+    if (pg) rep.innerHTML = '<p style="font-family:var(--sans)"><a class="b-filet" style="display:inline-block" href="' + RAC + pg.u + '">Reprendre la lecture : ' + pg.i + ' ' + pg.t + '</a></p>';
+  }
+
+  /* ---------- menu (téléphone) ---------- */
+  var plan = document.getElementById('plan');
+  var bmenu = document.querySelector('.btn-menu');
+  if (plan && bmenu) {
+    bmenu.hidden = false;
+    bmenu.addEventListener('click', function () {
+      var o = plan.classList.toggle('ouvert');
+      bmenu.setAttribute('aria-expanded', o ? 'true' : 'false');
+      if (o) plan.scrollIntoView({ block: 'start' });
+    });
+  }
+
+  /* ---------- sur cette page : partie courante ---------- */
+  var liens = document.querySelectorAll('.sur-page a[href^="#"]');
+  if (liens.length && 'IntersectionObserver' in window) {
+    var cibles = [];
+    liens.forEach(function (a) { var t = document.getElementById(a.getAttribute('href').slice(1)); if (t) cibles.push([t, a]); });
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          liens.forEach(function (a) { a.classList.remove('actif'); });
+          cibles.forEach(function (c) { if (c[0] === e.target) c[1].classList.add('actif'); });
+        }
+      });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    cibles.forEach(function (c) { obs.observe(c[0]); });
+  }
+
+  /* ---------- filtres de liste ---------- */
+  document.querySelectorAll('[data-filtre]').forEach(function (inp) {
+    var sel = inp.getAttribute('data-filtre');
+    inp.addEventListener('input', function () {
+      var q = norm(inp.value);
+      document.querySelectorAll(sel).forEach(function (el) {
+        el.style.display = !q || norm(el.textContent).indexOf(q) >= 0 ? '' : 'none';
+      });
+    });
+  });
+  function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+
+  /* ---------- infobulles du glossaire ---------- */
+  var bulle = null;
+  function fermerBulle() { if (bulle) { bulle.remove(); bulle = null; } }
+  document.querySelectorAll('strong.terme').forEach(function (el) {
+    var g = G[el.getAttribute('data-terme')];
+    if (!g || (pageUrl && g.u === pageUrl)) return;
+    el.setAttribute('tabindex', '0');
+    function montrer() {
+      fermerBulle();
+      bulle = document.createElement('div');
+      bulle.className = 'bulle';
+      bulle.innerHTML = '<b></b><div></div><a></a>';
+      bulle.querySelector('b').textContent = g.t;
+      bulle.querySelector('div').textContent = g.d;
+      var a = bulle.querySelector('a'); a.href = RAC + g.u; a.textContent = 'Voir la page';
+      document.body.appendChild(bulle);
+      var r = el.getBoundingClientRect();
+      var x = Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - bulle.offsetWidth - 10);
+      bulle.style.left = Math.max(8, x) + 'px';
+      bulle.style.top = (window.scrollY + r.bottom + 6) + 'px';
+    }
+    el.addEventListener('mouseenter', montrer);
+    el.addEventListener('focus', montrer);
+    el.addEventListener('mouseleave', function () { setTimeout(function () { if (bulle && !bulle.matches(':hover')) fermerBulle(); }, 250); });
+    el.addEventListener('blur', function () { setTimeout(fermerBulle, 200); });
+  });
+  document.addEventListener('click', function (e) { if (bulle && !bulle.contains(e.target)) fermerBulle(); });
+
+  /* ---------- fenêtres ---------- */
+  function fenetre(html, onClose) {
+    var v = document.createElement('div');
+    v.className = 'voile';
+    v.innerHTML = '<div class="fenetre" role="dialog" aria-modal="true">' + html + '</div>';
+    document.body.appendChild(v);
+    function fermer() { v.remove(); document.removeEventListener('keydown', esc); if (onClose) onClose(); }
+    function esc(e) { if (e.key === 'Escape') fermer(); }
+    v.addEventListener('click', function (e) { if (e.target === v) fermer(); });
+    document.addEventListener('keydown', esc);
+    v.fermer = fermer;
+    return v;
+  }
+
+  /* ---------- recherche ---------- */
+  function recherche() {
+    var v = fenetre('<label class="saut" for="rq">Rechercher</label><input id="rq" type="search" placeholder="Rechercher une page, une notion, un auteur, une QRC" autocomplete="off"><ul class="resultats"></ul>');
+    var inp = v.querySelector('input'), ul = v.querySelector('ul');
+    inp.focus();
+    var idx = [];
+    D.pages.forEach(function (p) { idx.push({ t: p.t, n: p.i, u: p.u, s: p.p.join(' · '), k: norm(p.i + ' ' + p.t + ' ' + p.p.join(' ')) }); });
+    D.qrc.forEach(function (q) { idx.push({ t: q.titre, n: 'QRC', u: q.url + '#' + q.id, s: 'Question à réponse courte · ' + q.page, k: norm(q.titre) }); });
+    D.auteurs.forEach(function (a) { idx.push({ t: a.n, n: 'Auteur', u: a.u, s: a.d, k: norm(a.n) }); });
+    Object.keys(G).forEach(function (k) { idx.push({ t: G[k].t, n: 'Notion', u: G[k].u, s: G[k].d.slice(0, 120) + '…', k: norm(G[k].t) }); });
+    inp.addEventListener('input', function () {
+      var mots = norm(inp.value).split(/\s+/).filter(Boolean);
+      if (!mots.length) { ul.innerHTML = ''; return; }
+      var res = idx.map(function (it) {
+        var sc = 0;
+        mots.forEach(function (m) { var i = it.k.indexOf(m); if (i >= 0) sc += (i === 0 ? 3 : 1) + (norm(it.t).indexOf(m) >= 0 ? 2 : 0); else sc -= 10; });
+        return [sc, it];
+      }).filter(function (x) { return x[0] > 0; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 25);
+      ul.innerHTML = res.map(function (x) {
+        var it = x[1];
+        return '<li><a href="' + RAC + it.u + '"><span class="n">' + it.n + '</span>' + esc(it.t) + '<small>' + esc(it.s || '') + '</small></a></li>';
+      }).join('') || '<li style="padding:8px;color:var(--gris)">Aucun résultat.</li>';
+    });
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  document.querySelectorAll('[data-recherche]').forEach(function (b) { b.addEventListener('click', recherche); });
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); recherche(); }
+  });
+
+  /* ---------- QRC : corrigé et entraînement ---------- */
+  document.querySelectorAll('.qrc').forEach(function (q) {
+    var bc = q.querySelector('[data-qrc-corrige]'), corr = q.querySelector('.qrc-corrige');
+    if (bc && corr) bc.addEventListener('click', function () {
+      var o = corr.hidden;
+      corr.hidden = !o;
+      bc.setAttribute('aria-expanded', o ? 'true' : 'false');
+      bc.textContent = o ? 'Masquer le corrigé' : 'Lire le corrigé';
+    });
+    var be = q.querySelector('[data-qrc-entrainer]');
+    if (be) be.addEventListener('click', function () { entrainer(q); });
+  });
+  var GRILLE = ['J’ai défini les termes du sujet et délimité son champ',
+    'Ma problématique pose une véritable question, qui ne se réduit pas à reformuler le sujet',
+    'Mon plan répond à la problématique, en deux ou trois parties équilibrées',
+    'J’ai mobilisé au moins deux auteurs ou théories, correctement présentés',
+    'J’ai cité des chiffres récents, datés et sourcés',
+    'J’ai expliqué les mécanismes économiques au lieu de les affirmer',
+    'Ma conclusion répond à la question posée et ouvre une perspective'];
+  function entrainer(q) {
+    var id = q.getAttribute('data-qrc');
+    var titre = q.querySelector('.qrc-titre').textContent;
+    var p = prog();
+    var notes = (p.qrc[id] && p.qrc[id].notes) || { pb: '', plan: '' };
+    var v = fenetre('<div class="lab">Entraînement · question à réponse courte</div><h2 style="font-size:21px;margin:8px 0 12px">' + esc(titre) + '</h2>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px"><label for="duree" style="font-size:14px">Durée</label>' +
+      '<select id="duree" style="font:inherit;font-size:14px;min-height:40px"><option value="15">15 min</option><option value="30" selected>30 min</option><option value="45">45 min</option><option value="60">1 h</option></select>' +
+      '<button type="button" class="b-filet" data-go>Lancer le minuteur</button><span class="minuteur" aria-live="polite">30:00</span></div>' +
+      '<label for="pb" style="font-weight:600">Problématique</label><textarea id="pb"></textarea>' +
+      '<label for="pl" style="font-weight:600;display:block;margin-top:10px">Plan</label><textarea id="pl" style="min-height:160px"></textarea>' +
+      '<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button type="button" class="b-plein" data-voir>Voir le corrigé et la grille</button><button type="button" class="b-filet" data-fermer>Fermer</button></div>' +
+      '<div data-suite></div>');
+    var pb = v.querySelector('#pb'), pl = v.querySelector('#pl'), m = v.querySelector('.minuteur'), sel = v.querySelector('#duree');
+    pb.value = notes.pb; pl.value = notes.plan;
+    var t = null, reste = 1800;
+    function aff() { var mm = Math.floor(reste / 60), ss = reste % 60; m.textContent = (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss; }
+    sel.addEventListener('change', function () { if (!t) { reste = +sel.value * 60; aff(); } });
+    v.querySelector('[data-go]').addEventListener('click', function () {
+      if (t) return;
+      reste = +sel.value * 60; aff();
+      t = setInterval(function () { reste--; aff(); if (reste <= 0) { clearInterval(t); m.textContent = 'Temps écoulé'; } }, 1000);
+    });
+    function sauver(extra) {
+      var p = prog();
+      p.qrc[id] = Object.assign(p.qrc[id] || {}, { notes: { pb: pb.value, plan: pl.value }, d: new Date().toISOString().slice(0, 10) }, extra || {});
+      ecrire(p);
+    }
+    v.querySelector('[data-fermer]').addEventListener('click', function () { sauver(); clearInterval(t); v.fermer(); });
+    v.querySelector('[data-voir]').addEventListener('click', function () {
+      clearInterval(t); sauver();
+      var corr = q.querySelector('.qrc-corrige');
+      var suite = v.querySelector('[data-suite]');
+      suite.innerHTML = '<h3 style="margin-top:20px">Grille d’autoévaluation</h3><div class="grille-auto">' +
+        GRILLE.map(function (g, i) { return '<label><input type="checkbox" data-g="' + i + '">' + esc(g) + '</label>'; }).join('') +
+        '</div><p style="margin:10px 0"><button type="button" class="b-plein" data-score>Enregistrer mon autoévaluation</button> <span data-res></span></p>' +
+        '<h3>Corrigé</h3><div class="prose" style="font-family:var(--serif)"></div>';
+      suite.querySelector('.prose').innerHTML = corr ? corr.innerHTML : '';
+      suite.querySelector('[data-score]').addEventListener('click', function () {
+        var n = suite.querySelectorAll('[data-g]:checked').length;
+        sauver({ score: n, sur: GRILLE.length });
+        suite.querySelector('[data-res]').textContent = n + ' critères sur ' + GRILLE.length + ' : enregistré dans Ma progression.';
+      });
+      suite.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+  document.querySelectorAll('[data-qrc-hasard]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!D.qrc.length) return;
+      var q = D.qrc[Math.floor(Math.random() * D.qrc.length)];
+      location.href = RAC + q.url + '?entrainer=' + encodeURIComponent(q.id) + '#' + q.id;
+    });
+  });
+  var m0 = location.search.match(/[?&]entrainer=([^&]+)/);
+  if (m0) {
+    var q0 = document.getElementById(decodeURIComponent(m0[1]));
+    if (q0 && q0.classList.contains('qrc')) setTimeout(function () { entrainer(q0); }, 300);
+  }
+
+  /* ---------- formules en ligne plus larges que la colonne : bande qui défile ---------- */
+  function largeurs() {
+    document.querySelectorAll('.prose .katex').forEach(function (k) {
+      if (k.closest('.formule, .katex-display, .math-bloc, .tableau')) return;
+      var bloc = k.closest('p, li, dd, td, div');
+      if (!bloc) return;
+      var cs = getComputedStyle(bloc);
+      var dispo = bloc.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (k.classList.contains('trop-large') || k.getBoundingClientRect().width > dispo + 1) k.classList.add('trop-large');
+    });
+  }
+  largeurs();
+  window.addEventListener('load', largeurs);
+  window.addEventListener('resize', largeurs);
+})();
+/* ---------- problèmes intégrés : numéro dans l'adresse, hauteur ---------- */
+(function () {
+  'use strict';
+  var boites = Array.prototype.slice.call(document.querySelectorAll('.probleme[data-gen]'));
+  if (!boites.length) return;
+  var url = new URL(location.href);
+  var n = url.searchParams.get('n');
+  var cible = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  boites.forEach(function (b, i) {
+    var f = b.querySelector('iframe');
+    var src = f.getAttribute('data-src');
+    var actif = (cible === b) || (!cible && i === 0);
+    if (n && /^\d+$/.test(n) && actif) src += '&n=' + n;
+    f.src = src;
+  });
+  window.addEventListener('message', function (ev) {
+    var d = ev.data || {};
+    boites.forEach(function (b) {
+      var f = b.querySelector('iframe');
+      if (ev.source !== f.contentWindow) return;
+      if (d.kitHeight) f.style.height = Math.max(400, Math.min(d.kitHeight + 8, 20000)) + 'px';
+      if (d.kitSeed && (b.dataset.vu || (b === boites[0] && !url.searchParams.get('n')))) {
+        var u = new URL(location.href);
+        u.searchParams.set('n', d.kitSeed);
+        u.hash = b.id;
+        try { history.replaceState(null, '', u.toString()); } catch (e) { }
+      }
+      if (d.kitSeed) b.dataset.vu = '1';
+    });
+  });
+})();

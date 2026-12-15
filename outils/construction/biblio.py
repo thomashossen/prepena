@@ -1,0 +1,223 @@
+"""Lecture de ref.bib, libellés de citation (APA) et notices formatées."""
+import re, unicodedata, html
+from pylatexenc.latex2text import LatexNodes2Text
+
+_l2t = LatexNodes2Text(math_mode='verbatim', strict_latex_spaces=True)
+MOIS = {'january': 'janvier', 'february': 'février', 'march': 'mars', 'april': 'avril', 'may': 'mai', 'june': 'juin', 'july': 'juillet',
+        'august': 'août', 'september': 'septembre', 'october': 'octobre', 'november': 'novembre', 'december': 'décembre',
+        'jan': 'janvier', 'feb': 'février', 'mar': 'mars', 'apr': 'avril', 'jun': 'juin', 'jul': 'juillet', 'aug': 'août', 'sep': 'septembre',
+        'oct': 'octobre', 'nov': 'novembre', 'dec': 'décembre'}
+
+
+def _groupe(s, i):
+    """s[i] == '{' : renvoie (contenu, fin)."""
+    d = 0
+    for j in range(i, len(s)):
+        if s[j] == '{' and (j == 0 or s[j - 1] != '\\'):
+            d += 1
+        elif s[j] == '}' and (j == 0 or s[j - 1] != '\\'):
+            d -= 1
+            if d == 0:
+                return s[i + 1:j], j + 1
+    return s[i + 1:], len(s)
+
+
+def lire(path):
+    src = open(path, encoding='utf-8').read()
+    ent = {}
+    for m in re.finditer(r'@(\w+)\s*\{\s*([^,\s]+)\s*,', src):
+        typ, key = m.group(1).lower(), m.group(2)
+        if typ in ('comment', 'string', 'preamble'):
+            continue
+        # corps : jusqu'à l'accolade fermante équilibrée
+        start = m.end() - 1
+        depth = 1
+        j = src.index('{', m.start())
+        body, fin = _groupe(src, j)
+        body = body[len(key) + 1:] if body.startswith(key) else body.split(',', 1)[1] if ',' in body else body
+        champs = {}
+        k = 0
+        while k < len(body):
+            mm = re.compile(r'\s*([A-Za-z_-]+)\s*=\s*').match(body, k)
+            if not mm:
+                k += 1
+                continue
+            name = mm.group(1).lower()
+            k = mm.end()
+            if k < len(body) and body[k] == '{':
+                val, k = _groupe(body, k)
+            elif k < len(body) and body[k] == '"':
+                e = body.index('"', k + 1)
+                val, k = body[k + 1:e], e + 1
+            else:
+                mv = re.compile(r'[^,]*').match(body, k)
+                val, k = mv.group(0).strip(), mv.end()
+            champs[name] = val
+        if key not in ent:
+            ent[key] = {'type': typ, 'key': key, **champs}
+    return ent
+
+
+def texte(s):
+    if not s:
+        return ''
+    s = s.replace('~', ' ').replace('\\&', '&').replace('\\%', '%').replace('--', '–')
+    s = re.sub(r'\\url\{([^}]*)\}', r'\1', s)
+    try:
+        t = _l2t.latex_to_text(s)
+    except Exception:
+        t = re.sub(r'[{}\\]', '', s)
+    t = t.replace('{', '').replace('}', '')
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def urls(e):
+    out = []
+    for f in ('url', 'howpublished', 'note'):
+        v = e.get(f, '')
+        out += re.findall(r'\\url\{([^}]*)\}', v)
+        if f == 'url' and v and not v.startswith('\\url'):
+            out.append(v.strip())
+    return [u.strip() for u in out if u.strip()]
+
+
+def _noms(auth):
+    """Liste de (nom, initiales) ; un auteur entre accolades doubles est institutionnel."""
+    auth = auth.strip()
+    if not auth:
+        return []
+    parts = re.split(r'\s+and\s+', auth)
+    res = []
+    for p in parts:
+        p = p.strip()
+        if p.startswith('{') and p.endswith('}'):
+            res.append((texte(p[1:-1]), '', True))
+            continue
+        if p in ('others',):
+            res.append(('et al.', '', True))
+            continue
+        if ',' in p:
+            last, first = p.split(',', 1)
+        else:
+            w = p.split()
+            # particules
+            idx = len(w) - 1
+            for i, x in enumerate(w[:-1]):
+                if x in ('von', 'van', 'de', 'del', 'della', 'di', 'da', 'du', 'des', 'le', 'la', 'ten', 'der'):
+                    idx = i
+                    break
+            last, first = ' '.join(w[idx:]), ' '.join(w[:idx])
+        last, first = texte(last), texte(first)
+        ini = ' '.join(x[0] + '.' if not x.endswith('.') else x for x in re.split(r'[\s]+', first) if x and x[0].isalpha())
+        ini = re.sub(r'(\w)\.-(\w)', r'\1.-\2.', ini)
+        if '-' in first and ini:
+            ini = '-'.join(y[0] + '.' for y in first.split('-') if y)
+        res.append((last, ini, False))
+    return res
+
+
+class Biblio:
+    def __init__(self, path):
+        self.ent = lire(path)
+        self.suffixe = {}
+
+    def libelle_base(self, key):
+        e = self.ent.get(key)
+        if not e:
+            return key
+        n = _noms(e.get('author') or e.get('editor') or '')
+        if not n:
+            return texte(e.get('title', key))[:40]
+        if len(n) == 1:
+            return n[0][0]
+        if len(n) == 2 and n[1][0] != 'et al.':
+            return f'{n[0][0]} et {n[1][0]}'
+        return f'{n[0][0]} et al.'
+
+    def annee(self, key):
+        e = self.ent.get(key, {})
+        y = texte(e.get('year', '')) or 's. d.'
+        return y + self.suffixe.get(key, '')
+
+    def preparer_suffixes(self, keys):
+        groupes = {}
+        for k in keys:
+            if k in self.ent:
+                groupes.setdefault((self.libelle_base(k), texte(self.ent[k].get('year', ''))), []).append(k)
+        for g, ks in groupes.items():
+            if len(ks) > 1:
+                ks.sort(key=lambda k: texte(self.ent[k].get('title', '')).lower())
+                for i, k in enumerate(ks):
+                    self.suffixe[k] = 'abcdefghijklmnopqrstuvwxyz'[i] if i < 26 else str(i)
+
+    def cle_tri(self, key):
+        e = self.ent.get(key, {})
+        b = self.libelle_base(key)
+        b = unicodedata.normalize('NFKD', b).encode('ascii', 'ignore').decode().lower()
+        return (b, self.annee(key))
+
+    def notice(self, key):
+        """Notice HTML au format APA (adapté), avec liens doi / pdf."""
+        e = self.ent.get(key)
+        if not e:
+            return html.escape(key)
+        esc = lambda x: html.escape(x, quote=False)
+        noms = _noms(e.get('author') or '')
+        def liste(nn):
+            f = [n if inst else (f'{n}, {i}' if i else n) for n, i, inst in nn]
+            if len(f) > 20:
+                f = f[:19] + ['…', f[-1]]
+            if len(f) == 1:
+                return f[0]
+            return ', '.join(f[:-1]) + ' et ' + f[-1]
+        aut = liste(noms) if noms else ''
+        y = self.annee(key)
+        date = y
+        if e['type'] in ('misc', 'online') and e.get('month'):
+            mo = MOIS.get(texte(e['month']).lower().strip('.'), texte(e['month']))
+            date = f"{y}, {texte(e.get('day', '')) + ' ' if e.get('day') else ''}{mo}"
+        titre = texte(e.get('title', ''))
+        if re.search(r"[éèàùâêîôûçœ]|\b(le|la|les|des|du|une|un|et|pour|dans|sur|en)\b", titre.lower()) and not re.search(r"\b(the|of|and|in|for)\b", titre.lower()):
+            titre = re.sub(r"\s*([:;!?])", "\u00a0\\1", titre)
+        titre = esc(titre)
+        typ = e['type']
+        rev = esc(texte(e.get('journal', '')))
+        vol, num, pp = texte(e.get('volume', '')), texte(e.get('number', '')), texte(e.get('pages', '')).replace('--', '–')
+        pub = esc(texte(e.get('publisher', '') or e.get('institution', '') or e.get('school', '') or e.get('organization', '')))
+        hp = e.get('howpublished', '')
+        hp = '' if '\\url' in hp else esc(texte(hp))
+        tete = f'{esc(aut)} ({esc(date)}). ' if aut else ''
+        if typ == 'article':
+            corps = f'{titre}. <i>{rev}</i>' if rev else f'<i>{titre}</i>'
+            if vol:
+                corps += f', <i>{esc(vol)}</i>' + (f'({esc(num)})' if num else '')
+            if pp:
+                corps += f', {esc(pp)}'
+            corps += '.'
+        elif typ in ('incollection', 'inbook', 'inproceedings'):
+            bt = esc(texte(e.get('booktitle', '')))
+            ed = _noms(e.get('editor', ''))
+            dans = f" Dans {esc(liste(ed))} (dir.), " if ed else ' Dans '
+            corps = f'{titre}.{dans}<i>{bt}</i>' + (f' (p. {esc(pp)})' if pp else '') + '.' + (f' {pub}.' if pub else '')
+        elif typ in ('phdthesis', 'mastersthesis'):
+            corps = f'<i>{titre}</i> [{"Thèse de doctorat" if typ == "phdthesis" else "Mémoire"}{", " + pub if pub else ""}].'
+        elif typ == 'techreport':
+            corps = f'<i>{titre}</i>' + (f' ({esc(texte(e.get("type", "")))} {esc(num)})' if num else '') + '.' + (f' {pub}.' if pub else '')
+        else:
+            corps = f'<i>{titre}</i>.' + (f' {pub}.' if pub else '') + (f' {hp}.' if hp else '')
+        if not aut:
+            corps = f'{corps[:-1] if corps.endswith(".") else corps} ({esc(date)}).'
+        liens = []
+        us = urls(e)
+        doi = texte(e.get('doi', ''))
+        us = [u for u in us if re.match(r'(https?://|www\.)', u)]
+        for u in us[:1]:
+            if u.startswith('www.'):
+                u = 'https://' + u
+            lab = 'pdf' if re.search(r'\.pdf($|[?#])', u, re.I) else ('doi' if 'doi.org/' in u else 'lien')
+            liens.append(f'<a class="lien-ref" href="{html.escape(u)}">{lab}</a>')
+        if doi and not any('doi.org' in u for u in us[:1]):
+            d = re.sub(r'^https?://(dx\.)?doi\.org/', '', doi)
+            liens.append(f'<a class="lien-ref" href="https://doi.org/{html.escape(d)}">doi</a>')
+        corps = corps.replace('..', '.').replace('?.', '?').replace('!.', '!')
+        return (tete + corps + (' ' + ' · '.join(liens) if liens else '')).strip()

@@ -1,0 +1,179 @@
+"""Écriture des pages du site."""
+import os, re, json, html, csv, unicodedata
+from bs4 import BeautifulSoup
+import gabarit, cours
+from latex2html import esc, typo_fr
+
+NB = ' '
+
+
+def racine_de(url):
+    return '../' * url.count('/')
+
+
+def ecrire_fichier(base, url, contenu):
+    p = os.path.join(base, url)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write(contenu)
+
+
+def plan_chapitre(ch, url_courante, racine):
+    h = [f'<nav class="plan" aria-label="Sommaire du chapitre" id="plan">']
+    for se in ch['sections']:
+        ouvert = any(p['url'] == url_courante for su in se['sous'] for p in su['pages']) or url_courante == ch['url']
+        h.append(f'<details{" open" if ouvert else ""}><summary>{se["id"]} {se["titre_h"]}</summary>')
+        for su in se['sous']:
+            h.append(f'<div class="sous-titre">{su["id"]} {su["titre_h"]}</div>')
+            for p in su['pages']:
+                cl = ' class="courant" aria-current="page"' if p['url'] == url_courante else ''
+                h.append(f'<a href="{racine}{p["url"]}" data-url="{p["url"]}"{cl}>{p["id"]} {p["titre_h"]}</a>')
+        h.append('</details>')
+    h.append('</nav>')
+    return ''.join(h)
+
+
+def bibliographie(cles, bib, titre='Bibliographie de la page'):
+    vues = []
+    for k in cles:
+        if k not in vues:
+            vues.append(k)
+    if not vues:
+        return ''
+    vues.sort(key=bib.cle_tri)
+    items = ''.join(f'<p id="ref-{esc(k)}">{bib.notice(k)}</p>' for k in vues)
+    return f'<section class="biblio" id="bibliographie" aria-labelledby="t-biblio"><h2 class="biblio-titre" id="t-biblio">{titre}</h2>{items}</section>'
+
+
+def notes_html(notes):
+    if not notes:
+        return ''
+    return '<div class="notes">' + ''.join(f'<p id="note-{i}"><a href="#appel-{i}">{i}</a>. {n}</p>' for i, n in enumerate(notes, 1)) + '</div>'
+
+
+def page_cours(p, prec, suiv, bib, maths):
+    url = p['url']
+    r = racine_de(url)
+    ch, se, su = p['chap'], p['sec'], p['sub']
+    corps = [f'<div class="prose">{p["intro_h"]}']
+    sur = []
+    for i, (t, h) in enumerate(p['parties_h'], 1):
+        n = f'{p["id"]}.{i}'
+        corps.append(f'<h2 id="p{i}"><span class="n">{n}</span> {t}</h2>{h}')
+        sur.append(f'<a href="#p{i}"><span class="n">{n}</span>{t}</a>')
+    corps.append('</div>')
+    if p.get('extras_h'):
+        corps.append(f'<div class="prose">{p["extras_h"]}</div>')
+        for sel, lab in (('class="comprehension"', 'Questions de compréhension'), ('class="entrainement"', 'Entraînement'), ('class="exercices-fin"', 'Exercices')):
+            if sel in p['extras_h']:
+                sur.append(f'<a href="#{ {"Questions de compréhension": "comprehension", "Entraînement": "entrainement", "Exercices": "exercices"}[lab] }">{lab}</a>')
+    for code, titre in p.get('problemes', []):
+        corps.append(f'<section class="probleme" id="probleme-{code}" data-gen="{code}"><div class="probleme-tete"><span class="lab">Problème</span>'
+                     f'<span class="probleme-titre">{titre}</span><a class="probleme-plein" href="{r}generateurs/{code}.html" target="_blank" rel="noopener">Plein écran</a></div>'
+                     f'<iframe title="Problème : {titre}" loading="lazy" data-src="{r}generateurs/{code}.html?embed=1"></iframe></section>')
+    if p.get('problemes'):
+        sur.append(f'<a href="#probleme-{p["problemes"][0][0]}">Problème{"s" if len(p["problemes"]) > 1 else ""}</a>')
+    corps.append(notes_html(p['notes']))
+    if p['exercices']:
+        sur.append('<a href="#' + (p['exercices'][0]['id'] or 'contenu') + '">Exercices</a>')
+    b = bibliographie(p['cites'], bib)
+    if b:
+        sur.append('<a href="#bibliographie">Bibliographie</a>')
+    vois = '<nav class="voisins" aria-label="Pages voisines">'
+    if prec:
+        vois += f'<a class="prec" href="{r}{prec["url"]}">← Précédent<b>{prec["id"]} {prec["titre_h"]}</b></a>'
+    if suiv:
+        vois += f'<a class="suiv" href="{r}{suiv["url"]}">Suivant →<b>{suiv["id"]} {suiv["titre_h"]}</b></a>'
+    vois += '</nav>'
+    main = (f'<main class="contenu" id="contenu" data-page="{url}">'
+            f'<div class="fil"><a href="{r}{ch["url"]}#sec-{se["id"].replace(".", "-")}">{se["id"]} {se["titre_h"]}</a> › {su["id"]} {su["titre_h"]}</div>'
+            f'<h1 class="titre"><span class="n">{p["id"]}</span> {p["titre_h"]}</h1>'
+            + ''.join(corps) + b + vois +
+            '<button type="button" class="b-plein marquer" data-marquer aria-pressed="false">Marquer comme lue</button></main>')
+    droite = f'<aside class="sur-page" aria-label="Sur cette page"><div class="lab" style="color:#5E584F;margin-bottom:10px">Sur cette page</div>{"".join(sur)}</aside>' if sur else ''
+    html_ = (gabarit.bandeau(r, ch['num'], ch['titre'], ch['url']) +
+             f'<div class="cadre">{plan_chapitre(ch, url, r)}{main}{droite}</div>')
+    html_ = maths(html_).replace('{{RACINE}}', r)
+    titre = re.sub(r'<[^>]+>', '', f'{p["id"]} {p["titre_h"]}') + " — Prép'ENA"
+    sc = ('assets/vendor/katex/katex.min.js', 'assets/js/eco/compat.js', 'assets/js/eco/stats.js', 'assets/js/eco/flash.js', 'assets/js/eco/figures.js') if p.get('eco') else ()
+    return gabarit.document(titre, r, html_, 'cours', description=re.sub(r'<[^>]+>', '', p['titre_h']), scripts=sc)
+
+
+def page_chapitre(ch, bib, maths, premiere):
+    url = ch['url']
+    r = racine_de(url)
+    h = [f'<main class="contenu" id="contenu" data-page="{url}"><div class="fil"><a href="{r}index.html">Cours</a></div>',
+         f'<h1 class="titre"><span class="n">Chapitre {ch["num"]}</span> {esc(ch["titre"])}</h1><div class="prose">{ch["intro_h"]}</div>']
+    for se in ch['sections']:
+        h.append(f'<h2 id="sec-{se["id"].replace(".", "-")}"><span class="n">{se["id"]}</span> {se["titre_h"]}</h2><div class="prose">{se["intro_h"]}</div>')
+        for su in se['sous']:
+            h.append(f'<h3 id="sec-{su["id"].replace(".", "-")}"><span class="n">{su["id"]}</span> {su["titre_h"]}</h3><div class="prose">{su["intro_h"]}</div>')
+            h.append('<ul class="liste-pages">' + ''.join(f'<li><a href="{r}{p["url"]}" data-url="{p["url"]}"><span class="n">{p["id"]}</span>{p["titre_h"]}</a></li>' for p in su['pages']) + '</ul>')
+    h.append(notes_html(ch['notes']))
+    h.append(bibliographie(ch['cites'], bib, 'Bibliographie de l’introduction'))
+    if premiere:
+        h.append(f'<nav class="voisins"><a class="suiv" href="{r}{premiere["url"]}">Commencer →<b>{premiere["id"]} {premiere["titre_h"]}</b></a></nav>')
+    h.append('</main>')
+    corps = gabarit.bandeau(r, ch['num'], ch['titre'], ch['url']) + f'<div class="cadre">{plan_chapitre(ch, url, r)}{"".join(h)}</div>'
+    corps = maths(corps).replace('{{RACINE}}', r)
+    return gabarit.document(f'Chapitre {ch["num"]} · {ch["titre"]} — Prép\'ENA', r, corps, 'cours')
+
+
+def page_simple(url, titre, contenu, actif, description='', scripts=(), katex=False):
+    r = racine_de(url)
+    corps = f'<div class="cadre"><main class="contenu" id="contenu" style="max-width:980px">{contenu}</main></div>'
+    return gabarit.document(f"{titre} — Prép'ENA", r, corps.replace('{{RACINE}}', r), actif, description, katex=katex, scripts=scripts)
+
+
+def texte_brut(h):
+    return re.sub(r'\s+', ' ', BeautifulSoup(h, 'lxml').get_text(' ')).strip()
+
+
+def extraire_termes(pages_html):
+    """Première phrase de chaque terme \\myind, avec sa page."""
+    termes = {}
+    for url, titre, h in pages_html:
+        soup = BeautifulSoup(h, 'lxml')
+        for st in soup.select('strong.terme'):
+            t = st.get_text(' ').strip()
+            cle = t.lower()
+            bloc = st.find_parent(['p', 'li']) or st.parent
+            txt = re.sub(r'\s+', ' ', bloc.get_text(' ')).strip()
+            phrases = re.split(r'(?<=[.!?])\s+(?=[A-ZÉÈÀÇ«])', txt)
+            phr = next((x for x in phrases if t in x), txt)
+            if len(phr) > 420:
+                i = phr.find(t)
+                deb = max(0, i - 180)
+                phr = ('…' if deb else '') + phr[deb:deb + 400] + '…'
+            e = termes.setdefault(cle, {'terme': t, 'def': phr, 'url': url, 'titre': titre, 'autres': []})
+            if e['url'] != url and (url, titre) not in e['autres']:
+                e['autres'].append((url, titre))
+    return termes
+
+
+def lettre(t):
+    c = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode()[:1].upper()
+    return c if c.isalpha() else '#'
+
+
+def tout(base, chapitres, pages, ctx, bib, maths):
+    # pages de cours
+    rendus = []
+    actives = [p for p in pages]
+    for i, p in enumerate(actives):
+        prec = actives[i - 1] if i > 0 else None
+        suiv = actives[i + 1] if i + 1 < len(actives) else None
+        doc = page_cours(p, prec, suiv, bib, maths)
+        ecrire_fichier(base, p['url'], doc)
+        rendus.append((p['url'], f'{p["id"]} {re.sub(r"<[^>]+>", "", p["titre_h"])}', doc))
+    for ch in chapitres:
+        if ch['prepa']:
+            r = racine_de(ch['url'])
+            c = (f'<h1 class="titre"><span class="n">Chapitre {ch["num"]}</span> {esc(ch["titre"])}</h1>'
+                 f'<p class="prose">Ce chapitre est en cours de réécriture complète et sera mis en ligne prochainement.</p>')
+            ecrire_fichier(base, ch['url'], page_simple(ch['url'], f'Chapitre {ch["num"]}', c, 'cours'))
+            continue
+        prem = next((p for p in pages if p['chap'] is ch), None)
+        ecrire_fichier(base, ch['url'], page_chapitre(ch, bib, maths, prem))
+    import annexes
+    annexes.ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_fichier, extraire_termes, lettre)

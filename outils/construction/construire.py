@@ -1,0 +1,161 @@
+"""Construction du site Prép'ENA à partir du LaTeX.
+
+    python3 construire.py            (variables : PREPENA_LATEX, dossier du cours LaTeX)
+"""
+import os, re, json, subprocess, html, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cours, biblio, gabarit
+from latex2html import Contexte, Conv, esc, typo_fr
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+RACINE_SITE = os.path.abspath(os.path.join(ICI, '..', '..'))
+LATEX = os.environ.get('PREPENA_LATEX', '/home/claude/src/ena/ENA')
+TRAVAIL = os.path.join(ICI, 'travail')
+os.makedirs(TRAVAIL, exist_ok=True)
+
+import corrections_bib
+import retouches
+
+
+def racine_de(url):
+    return '../' * url.count('/')
+
+
+def url_page(p):
+    return f"chapitre-{p['id'].split('.')[0]}/{p['id'].replace('.', '-')}-{cours.slug(re.sub(r'[{}]|\\\\[a-z]+', '', p['titre']), 55)}.html"
+
+
+def main():
+    bib = biblio.Biblio(os.path.join(LATEX, 'ref.bib'))
+    corrections_bib.appliquer(bib)
+    arbres, niveaux = cours.charger(os.path.join(LATEX, '02_chapitres'))
+    arbres = retouches.appliquer(arbres)
+    # section 1.4 : rappels mathématiques repris d'econometrie
+    import import_eco
+    eco = import_eco.pages(RACINE_SITE)
+    se14 = arbres[0]['sections'][3]
+    for su in se14['sous']:
+        su['pages'] = [dict(e, titre=e['titre']) for e in eco if e['id'].startswith(su['id'] + '.')]
+    pages, chapitres = [], []
+    for ch in arbres:
+        ch['url'] = f"chapitre-{ch['num']}/index.html"
+        chapitres.append(ch)
+        for se in ch['sections']:
+            for su in se['sous']:
+                for p in su['pages']:
+                    p['url'] = p.get('url') or url_page(p)
+                    p['chap'], p['sec'], p['sub'] = ch, se, su
+                    pages.append(p)
+    # étiquettes
+    etiq = {}
+    for ch in chapitres:
+        nfig = ntab = 0
+        morceaux = [(ch['intro'], ch['url'])]
+        for se in ch['sections']:
+            morceaux.append((se['intro'], ch['url']))
+            if se.get('label'):
+                etiq[se['label']] = (ch['url'], 'sec-' + se['id'].replace('.', '-'), 'partie ' + se['id'])
+            for su in se['sous']:
+                morceaux.append((su['intro'], ch['url']))
+                if su.get('label'):
+                    etiq[su['label']] = (ch['url'], 'sec-' + su['id'].replace('.', '-'), su['id'])
+                for p in su['pages']:
+                    if p.get('label'):
+                        etiq[p['label']] = (p['url'], 'contenu', p['id'])
+                    if not p.get('eco'):
+                        morceaux.append((p['intro'] + ''.join(t for _, t in p['parties']), p['url']))
+        for tex, u in morceaux:
+            for m in re.finditer(r'\\begin\{(figure|table)\*?\}(.*?)\\end\{\1\*?\}', tex, re.S):
+                if m.group(1) == 'figure':
+                    nfig += 1
+                    num = f"{ch['num']}.{nfig}"
+                    nom = 'figure'
+                else:
+                    ntab += 1
+                    num = f"{ch['num']}.{ntab}"
+                    nom = 'tableau'
+                for lab in re.findall(r'\\label\{([^}]*)\}', m.group(2)):
+                    etiq[lab] = (u, lab, f'{nom} {num}')
+            for lab in re.findall(r'\\label\{([^}]*)\}', tex):
+                etiq.setdefault(lab, (u, lab, 'ici'))
+    etiq.setdefault('stats', ('chapitre-1/index.html', 'sec-1-4-3', 'partie 1.4.3'))
+    ctx = Contexte(bib, etiq)
+    ctx.niveaux = niveaux
+    # suffixes a, b… des citations
+    tout = ''.join(ch['intro'] + ''.join(se['intro'] + ''.join(su['intro'] + ''.join(p.get('intro', '') + ''.join(t for _, t in p.get('parties', [])) for p in su['pages'] if not p.get('eco')) for su in se['sous']) for se in ch['sections']) for ch in chapitres)
+    cles = set()
+    for m in re.finditer(r'\\cite[a-z]*(?:\[[^\]]*\])*\{([^}]+)\}', tout):
+        cles.update(k.strip() for k in m.group(1).split(','))
+    bib.preparer_suffixes(sorted(cles))
+    # conversion
+    for p in pages:
+        if p.get('eco'):
+            continue
+        cv = Conv(ctx, p['id'], p['url'])
+        p['titre_h'] = cv.inline(p['titre'])
+        p['intro_h'] = cv.blocs(p['intro'])
+        p['parties_h'] = [(cv.inline(t), cv.blocs(x)) for t, x in p['parties']]
+        p['cites'], p['notes'], p['qrcs'], p['exercices'] = cv.cites, cv.notes, cv.qrcs, cv.exercices
+    for ch in chapitres:
+        cv = Conv(ctx, ch['num'], ch['url'])
+        ch['intro_h'] = cv.blocs(ch['intro'])
+        for se in ch['sections']:
+            se['titre_h'] = cv.inline(se['titre'])
+            se['intro_h'] = cv.blocs(se['intro'])
+            for su in se['sous']:
+                su['titre_h'] = cv.inline(su['titre'])
+                su['intro_h'] = cv.blocs(su['intro'])
+        ch['cites'], ch['notes'] = cv.cites, cv.notes
+        ch['qrcs'] = cv.qrcs
+    # problèmes (générateurs d'ecogest)
+    import generateurs
+    GEN, PAR_PAGE = generateurs.copier()
+    par_label = {lab: code for code, (t, labs) in GEN.items() for lab in labs}
+    for p in pages:
+        codes = []
+        for ex in p.get('exercices', []):
+            if ex['id'] in par_label:
+                codes.append(par_label[ex['id']])
+        for code in PAR_PAGE.get(p['titre'], []):
+            if code not in codes:
+                codes.append(code)
+        p['problemes'] = [(c, GEN[c][0]) for c in codes]
+    ctx.generateurs = GEN
+    # formules
+    with open(os.path.join(TRAVAIL, 'maths_in.json'), 'w') as f:
+        json.dump(ctx.maths, f)
+    subprocess.run(['node', os.path.join(ICI, 'katex_lot.js'), os.path.join(TRAVAIL, 'maths_in.json'), os.path.join(TRAVAIL, 'maths_out.json')], check=True)
+    rendus = json.load(open(os.path.join(TRAVAIL, 'maths_out.json')))
+    erreurs = [r for r in rendus if isinstance(r, dict)]
+    import tasser
+
+    def en_display(texs):
+        json.dump([[t, True] for t in texs], open(os.path.join(TRAVAIL, 'promo_in.json'), 'w'))
+        subprocess.run(['node', os.path.join(ICI, 'katex_lot.js'), os.path.join(TRAVAIL, 'promo_in.json'), os.path.join(TRAVAIL, 'promo_out.json')], check=True)
+        return json.load(open(os.path.join(TRAVAIL, 'promo_out.json')))
+    rendus, promues = tasser.appliquer(ctx.maths, rendus, en_display)
+    json.dump([ctx.maths[i][0] for i in promues], open(os.path.join(TRAVAIL, 'formules_a_la_ligne.json'), 'w'), ensure_ascii=False, indent=1)
+    print(len(promues), 'formules en ligne trop hautes passées sur une ligne à part')
+    json.dump(erreurs, open(os.path.join(TRAVAIL, 'maths_erreurs.json'), 'w'), ensure_ascii=False, indent=1)
+
+    def maths(h):
+        def rep(m):
+            r = rendus[int(m.group(1))]
+            if isinstance(r, dict):
+                return f'<code class="tex-brut">{esc(r["tex"])}</code>'
+            return r
+        return re.sub(r'\x00M(\d+)\x00', rep, h)
+    json.dump(ctx.dessins, open(os.path.join(TRAVAIL, 'dessins.json'), 'w'), ensure_ascii=False)
+    json.dump(sorted(ctx.images), open(os.path.join(TRAVAIL, 'images.json'), 'w'), ensure_ascii=False)
+    json.dump(ctx.avert, open(os.path.join(TRAVAIL, 'avertissements.json'), 'w'), ensure_ascii=False, indent=1)
+    # écriture (on repart de dossiers vides)
+    for d in os.listdir(RACINE_SITE):
+        if d.startswith('chapitre-') or d == 'auteurs':
+            shutil.rmtree(os.path.join(RACINE_SITE, d))
+    import ecrire
+    ecrire.tout(RACINE_SITE, chapitres, pages, ctx, bib, maths)
+    print(len(pages), 'pages ;', len(ctx.maths), 'formules ;', len(erreurs), 'erreurs KaTeX ;', len(ctx.dessins), 'dessins ;', len(ctx.avert), 'avertissements')
+
+
+if __name__ == '__main__':
+    main()

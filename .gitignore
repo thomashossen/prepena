@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+outils/construction/node_modules/
+outils/construction/travail/
+.DS_Store
