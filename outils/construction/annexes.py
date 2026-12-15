@@ -246,12 +246,18 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
 
     # ---------- pages en préparation ----------
     prep = {
-        'annales.html': ('Annales', 'annales', 'Sujets de concours et concours blancs (INSP, DGFiP, DGCCRF, Douanes, Police, Assemblée nationale, directeurs d’hôpital, INET…), chacun avec un corrigé détaillé et une grille d’autoévaluation. Cette rubrique est en cours de rédaction.'),
         'chiffres-clefs.html': ('Chiffres clefs', 'chiffres', 'Les chiffres à connaître pour les copies, datés de décembre 2026 et sourcés (croissance, inflation, emploi, finances publiques, monnaie, commerce extérieur, inégalités). Cette rubrique est en cours de rédaction.'),
         'chronologie.html': ('Chronologie', 'chronologie', 'Une frise des auteurs, des courants de pensée et des grands faits économiques, de l’Antiquité à nos jours. Cette rubrique est en cours de construction.'),
     }
     for url, (t, act, txt) in prep.items():
         ecrire_fichier(base, url, page_simple(url, t, f'<h1 class="titre">{t}</h1><p class="prose">{txt}</p>', act))
+
+    # ---------- annales ----------
+    import annales, pickle
+    aut_ann = [(a['nom'], a['fam'], a['slug']) for a in auteurs]
+    pickle.dump(({k: {'aff': f['aff'], 'cles': f['cles']} for k, f in fiches.items()}, aut_ann),
+                open(os.path.join(base, 'outils', 'construction', 'travail', 'annales_ctx.pkl'), 'wb'))
+    rech_annales = annales.ecrire(base, ecrire_fichier, page_simple, fiches, ident, aut_ann)
 
     # ---------- problèmes ----------
     gen = getattr(ctx, 'generateurs', {})
@@ -303,6 +309,7 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
         'chapitres': [{'n': ch['num'], 't': ch['titre'], 'u': ch['url'], 'prepa': ch['prepa']} for ch in chapitres],
         'qrc': [q for q in qrcs if not q['vide']],
         'auteurs': [{'n': a['nom'], 'u': f'auteurs/{a["slug"]}.html', 'd': a['dates']} for a in auteurs],
+        'annales': rech_annales,
     }
     with open(os.path.join(base, 'assets/js/site-donnees.js'), 'w', encoding='utf-8') as f:
         f.write('window.PREPENA=' + json.dumps(donnees, ensure_ascii=False) + ';\n')

@@ -1,0 +1,519 @@
+"""Pages Annales : index par concours et une page par épreuve (énoncé, minuteur, corrigés, grilles d'autoévaluation).
+
+Données : annales_donnees/epreuves.json, produit par annales_import.py à partir de l'archive Word de l'auteur.
+"""
+import json, os, re, subprocess, unicodedata
+from html import escape as esc
+from bs4 import BeautifulSoup
+import warnings
+from bs4 import MarkupResemblesLocatorWarning
+warnings.filterwarnings('ignore', category=MarkupResemblesLocatorWarning)
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+NB = ' '
+
+NATURE = {
+    'note': 'Note opérationnelle à partir d’un dossier',
+    'dossier': 'Composition à partir d’un dossier',
+    'dissertation': 'Composition',
+    'questions': 'Réponse à des questions',
+    'compta': 'Comptabilité et analyse financière',
+    'maths': 'Mathématiques',
+    'qcm': 'Questionnaire à choix multiples',
+}
+
+# ----------------------------------------------------------------------------- grilles
+CRITERES = {
+    'dissertation': [
+        ('Introduction', 'Accroche, définition des termes du sujet, problématique explicite, annonce du plan.', 4),
+        ('Plan', 'Structuré, équilibré et apparent ; chaque partie répond à la problématique.', 3),
+        ('Connaissances', 'Mécanismes, modèles et auteurs mobilisés à bon escient, sans récitation.', 5),
+        ('Données', 'Chiffres récents, datés et sourcés, au service de l’argument.', 3),
+        ('Argumentation', 'Discussion, nuances, transitions ; le raisonnement progresse.', 3),
+        ('Conclusion', 'Réponse nette à la problématique et ouverture pertinente.', 1),
+        ('Expression', 'Orthographe, syntaxe, vocabulaire économique précis.', 1),
+    ],
+    'dossier': [
+        ('Introduction', 'Accroche, définition des termes, problématique explicite, annonce du plan.', 4),
+        ('Plan', 'Structuré, équilibré et apparent ; chaque partie répond à la problématique.', 3),
+        ('Connaissances', 'Mécanismes, modèles et auteurs mobilisés à bon escient.', 4),
+        ('Exploitation du dossier', 'Documents cités, croisés et dépassés par les connaissances personnelles.', 3),
+        ('Données', 'Chiffres récents, datés et sourcés.', 2),
+        ('Argumentation et conclusion', 'Discussion nuancée, transitions, réponse nette à la problématique.', 3),
+        ('Expression', 'Orthographe, syntaxe, vocabulaire économique précis.', 1),
+    ],
+    'note': [
+        ('Forme administrative', 'Timbre, destinataire, objet, plan apparent et numéroté.', 2),
+        ('Introduction', 'Contexte, enjeu, problématique opérationnelle, annonce du plan.', 3),
+        ('Diagnostic', 'Analyse économique rigoureuse : concepts, mécanismes, ordres de grandeur.', 5),
+        ('Exploitation du dossier', 'Documents cités, croisés et dépassés par les connaissances personnelles.', 3),
+        ('Propositions', 'Opérationnelles, hiérarchisées et chiffrées : acteurs, calendrier, coût, risques.', 5),
+        ('Expression', 'Style administratif clair, concis et neutre.', 2),
+    ],
+    'questions': [
+        ('Définitions', 'Les notions du sujet sont définies avec précision dès l’introduction.', 3),
+        ('Problématique et structure', 'Une question directrice et une réponse en deux temps nettement articulés.', 4),
+        ('Mécanismes et théorie', 'Raisonnements économiques, modèles et auteurs pertinents.', 5),
+        ('Illustrations', 'Exemples et chiffres récents, datés et sourcés.', 4),
+        ('Concision', 'Réponse ciblée, à la longueur attendue, sans hors-sujet.', 2),
+        ('Expression', 'Orthographe, syntaxe, vocabulaire économique précis.', 2),
+    ],
+    'compta': [
+        ('Exactitude', 'Écritures, calculs et soldes justes ; comptes et montants corrects.', 8),
+        ('Démarche', 'Raisonnement posé, formules et étapes justifiées.', 5),
+        ('Analyse', 'Interprétation financière ou de gestion des résultats obtenus.', 5),
+        ('Présentation', 'Journal, tableaux et réponses de cours lisibles et ordonnés.', 2),
+    ],
+    'exercice': [
+        ('Exactitude', 'Résultats justes, unités et ordres de grandeur corrects.', 10),
+        ('Démarche', 'Formules posées, étapes de calcul justifiées et lisibles.', 6),
+        ('Interprétation', 'Lecture économique des résultats obtenus.', 4),
+    ],
+}
+
+AFF = {}
+DIFF = {1: 'sujet accessible, en deçà des exigences habituelles', 2: 'difficulté attendue au concours',
+        3: 'sujet complexe', 4: 'sujet au-delà des exigences usuelles'}
+
+
+def type_sujet(ep, s):
+    if ep['type'] == 'maths':
+        return 'exercice'
+    if ep['type'] == 'compta':
+        return 'compta'
+    if s.get('enonce') and not s.get('support') and not s['plan'] and ep['type'] == 'questions' and \
+            re.search(r'calcul|déterminer|matrice|équilibre|\(\d\)|taux|indice|tableau', BeautifulSoup(s['enonce'], 'html.parser').get_text(), re.I):
+        return 'exercice'
+    if ep['type'] == 'questions' and s.get('points') and int(s['points']) >= 11:
+        return 'dissertation'
+    if ep['type'] == 'questions' and ep['concours'] == 'an' and s['plan']:
+        return 'dissertation'
+    return ep['type'] if ep['type'] in CRITERES else 'dissertation'
+
+
+# ----------------------------------------------------------------------------- outils texte
+def texte(h):
+    return re.sub(r'\s+', ' ', BeautifulSoup(h, 'html.parser').get_text(' ')).strip()
+
+
+def norm(t):
+    t = unicodedata.normalize('NFC', t.lower()).replace(' ', ' ').replace("'", '’')
+    return re.sub(r'\s+', ' ', t)
+
+
+def problematique(h):
+    """Question(s) directrice(s) de l'introduction : phrases interrogatives avant le premier titre."""
+    avant = re.split(r'<h[345]\b', h, 1)[0]
+    t = texte(avant)
+    phrases = re.findall(r'[^.?!…]*\?', t)
+    phrases = [p.strip(' »«') for p in phrases if 25 < len(p.strip()) < 420]
+    return phrases[-2:] if phrases else []
+
+
+def notions(h, glos):
+    """Notions du glossaire présentes dans le corrigé, les plus caractéristiques d'abord."""
+    t = ' ' + norm(texte(h)) + ' '
+    vus = {}
+    for terme, k in glos:
+        if len(terme) < 6:
+            continue
+        n = len(re.findall(r'(?<![\w-])' + re.escape(terme) + r'(?![\w-])', t))
+        if n:
+            mots = len(terme.split())
+            sc = n * (1 + mots) ** 1.4
+            if k not in vus or vus[k] < sc:
+                vus[k] = sc
+    return [k for k, _ in sorted(vus.items(), key=lambda x: -x[1])[:10]]
+
+
+def auteurs_cites(h, refs, auteurs):
+    t = texte(h) + ' ' + ' '.join(texte(r) for r in refs)
+    res = []
+    for nom, fam, slug in auteurs:
+        if len(fam) < 3:
+            continue
+        motif = r'\b' + re.escape(fam) + r'\b[^.;()]{0,40}?[,(]\s*(?:1[5-9]|20)\d\d'
+        n = len(re.findall(motif, t)) + len(re.findall(r'\b' + re.escape(nom) + r'\b', t))
+        if n:
+            res.append((n, nom, slug))
+    res.sort(key=lambda x: -x[0])
+    return [(nom, slug) for _, nom, slug in res[:8]]
+
+
+# ----------------------------------------------------------------------------- formules
+def rendre_formules(pages_html):
+    """Rend les <span class="math-tex"> avec KaTeX (lot unique)."""
+    items = []
+    for h in pages_html.values():
+        for m in re.finditer(r'<span class="math-tex" data-d="([01])">(.*?)</span>', h, re.S):
+            items.append([BeautifulSoup(m.group(2), 'html.parser').get_text(), m.group(1) == '1'])
+    if not items:
+        return pages_html, 0
+    tmp_in, tmp_out = '/tmp/annales_maths_in.json', '/tmp/annales_maths_out.json'
+    json.dump(items, open(tmp_in, 'w'))
+    subprocess.run(['node', os.path.join(ICI, 'katex_lot.js'), tmp_in, tmp_out], check=True, capture_output=True)
+    rendus = json.load(open(tmp_out))
+    it = iter(rendus)
+    err = 0
+
+    def rep(m):
+        nonlocal err
+        r = next(it)
+        if isinstance(r, dict):
+            err += 1
+            return f'<code class="tex-brut">{esc(r["tex"])}</code>'
+        return r
+    out = {}
+    for u, h in pages_html.items():
+        out[u] = re.sub(r'<span class="math-tex" data-d="[01]">.*?</span>', rep, h, flags=re.S)
+    return out, err
+
+
+# ----------------------------------------------------------------------------- pages
+def ann_label(ep):
+    an = ep['annees']
+    if ep['officielle']:
+        return ep['label']
+    if len(an) == 1:
+        return f"{ep['label']} · {an[0]}"
+    return f"{ep['label']} · {', '.join(map(str, an[:-1]))} et {an[-1]}"
+
+
+def meta(ep, conc):
+    nat = NATURE.get(ep['type'], '')
+    if ep['concours'] == 'dgccrf-gea':
+        nat = 'Gestion et administration des entreprises'
+    elif ep['concours'] == 'inet-int':
+        nat = 'Note de synthèse et de propositions à partir d’un dossier'
+    parts = [nat] if nat else []
+    if ep.get('duree'):
+        parts.append(f"Durée{NB}: {ep['duree']}{NB}h")
+    if ep.get('coef'):
+        parts.append(f"Coefficient{NB}{ep['coef']}")
+    return ' · '.join(parts)
+
+
+def grille_html(ep, s, typ, glos_aff, ident, auteurs):
+    crit = CRITERES[typ]
+    cle = f"{ep['id']}#{s['n']}"
+    lignes = []
+    for i, (t, d, pts) in enumerate(crit):
+        lignes.append(f'<div class="g-ligne"><div class="g-crit"><strong>{esc(t)}</strong><span>{esc(d)}</span></div>'
+                      f'<div class="g-note"><input type="range" min="0" max="{pts}" step="0.5" value="0" aria-label="{esc(t)} (sur {pts})">'
+                      f'<output>0</output><span class="g-sur">/{NB}{pts}</span></div></div>')
+    att = []
+    pb = problematique(s['corrige'])
+    if pb:
+        att.append('<dt>Problématique du corrigé</dt><dd>' + ' '.join(esc(p) for p in pb) + '</dd>')
+    if s['plan']:
+        items = ''.join(f'<li class="niv{n}">{esc(t)}</li>' for n, t in s['plan'])
+        att.append(f'<dt>Plan du corrigé</dt><dd><ul class="g-plan">{items}</ul></dd>')
+    if s.get('reperes'):
+        att.append('<dt>Repères de correction</dt><dd>' + ''.join(s['reperes']) + '</dd>')
+    nk = [(k, AFF.get(k, k)) for k in notions(s['corrige'], glos_aff)]
+    if nk:
+        att.append('<dt>Notions mobilisées</dt><dd>' + ' · '.join(
+            f'<a href="../glossaire.html#{ident(k)}">{esc(aff)}</a>' for k, aff in nk) + '</dd>')
+    au = auteurs_cites(s['corrige'], s['refs'], auteurs)
+    if au:
+        att.append('<dt>Auteurs cités</dt><dd>' + ' · '.join(f'<a href="../auteurs/{sl}.html">{esc(n)}</a>' for n, sl in au) + '</dd>')
+    attendus = f'<dl class="g-attendus">{"".join(att)}</dl>' if att else ''
+    return (f'<div class="grille" data-grille="{esc(cle)}"><p class="g-consigne">Relisez votre copie critère par critère, puis comparez-la aux attendus du corrigé.</p>'
+            f'{"".join(lignes)}<div class="g-total">Total{NB}: <strong><span data-total>0</span>{NB}/{NB}{sum(c[2] for c in crit):g}</strong>'
+            f'<button type="button" class="b-lien" data-raz>Remettre à zéro</button></div>{attendus}</div>')
+
+
+def lier(t):
+    """Échappe une référence et rend ses adresses cliquables (libellé court, comme dans la bibliographie du cours)."""
+    out, pos = [], 0
+    # adresses coupées par des espaces : on recolle les fragments qui ressemblent à une suite d'adresse
+    t = re.sub(r'(https?://\s?\S+)((?:\s+(?=[\w/#?=&%.~+-]*[/_#=?][\w/#?=&%.~+-]*(?:\s|$))[\w/#?=&%.~+-]+)+)',
+               lambda m: m.group(1) + re.sub(r'\s+', '', m.group(2)), t)
+    for m in re.finditer(r'(?:URL\s*:\s*|Accessible\s*(?:sur|:)\s*:?\s*|Document complet accessible sur\s*|PDF accessible sur\s*)?(https?://\s?[^\s«»]+)', t):
+        out.append(esc(t[pos:m.start()]).rstrip(' .,;:'))
+        u = re.sub(r'\s', '', m.group(1)).rstrip('.,;)')
+        lab = 'doi' if 'doi.org' in u else ('pdf' if u.lower().endswith('.pdf') else 'lien')
+        out.append(f' <a class="lien-ref" href="{esc(u)}">{lab}</a>')
+        pos = m.end()
+    out.append(esc(t[pos:]))
+    return ''.join(out).strip()
+
+
+# ----------------------------------------------------------------------------- bibliographie des corrigés
+PREFIXES_URL = r'(?:Disponible sur\s*:?|Accessible sur\s*:?|Accessible\s*:|URL\s*:|Récupéré (?:de|sur)\s*:?|Consulté sur\s*:?|\[en ligne\]\s*:?|En ligne\s*:|Lien\s*:|Source\s*:)\s*'
+
+
+def _vers_marques(h):
+    """HTML d'une référence → texte où l'italique est marqué par \x01…\x02 et les liens remplacés par leur adresse."""
+    soup = BeautifulSoup(h, 'html.parser')
+    for a in soup.find_all('a'):
+        href = a.get('href', '')
+        a.replace_with(' ' + (href if href.startswith('http') else a.get_text()) + ' ')
+    for x in soup.find_all(['em', 'i']):
+        x.insert_before('\x01')
+        x.insert_after('\x02')
+        x.unwrap()
+    t = soup.get_text()
+    t = t.replace('\x02\x01', '').replace('\x01\x02', '')
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def _url_propre(u):
+    return re.sub(r'\s+', '', u).rstrip('.,;)»')
+
+
+def _une_ref(t):
+    # adresses : espaces parasites, préfixes, libellé court
+    t = re.sub(r'(https?://)\s*([^\s]*(?:\s(?=[\w%/-]*[/.-][\w%/.-]*)[\w%/.?=&#-]+)*)', lambda m: ' ' + _url_propre(m.group(1) + m.group(2)) + ' ', t)
+    urls = re.findall(r'https?://\S+', t)
+    t = re.sub(PREFIXES_URL + r'(?=https?://)', '', t, flags=re.I)
+    t = re.sub(r'\s*https?://\S+', '', t).strip(' .,;:')
+    # auteurs : « & » devient « et » avant l'année
+    m = re.match(r'^(.*?)(\(\s*(?:\d{4}|s\.\s?d\.)[^)]*\))', t)
+    if m:
+        aut = m.group(1).replace(' & ', ' et ').replace(', et ', ' et ')
+        t = aut + t[len(m.group(1)):]
+    t = re.sub(r'["“”]([^"“”]{6,})["“”]', r'\1', t)
+    t = re.sub(r'(\d)\s*-\s*(\d)', r'\1–\2', t)          # pages
+    t = re.sub(r'\s+([,.])', r'\1', t)
+    t = re.sub(r'\.\.+', '.', t)
+    # italique absente : revue (article) ou titre (ouvrage, rapport, page) ; pas pour les titres entre guillemets
+    if '\x01' not in t and '«' not in t:
+        mr = re.search(r'\)\.?\s+(.+?[.?!])\s+([A-Z][^.,()]{2,80}?),\s*(\d+)\s*(\(\s*[^)]+\))?\s*,\s*(?:pp?\.\s*)?(\d+(?:–\d+)?)', t)
+        if mr:
+            t = t[:mr.start(2)] + '\x01' + mr.group(2) + '\x02, \x01' + mr.group(3) + '\x02' + (mr.group(4) or '') + ', ' + mr.group(5) + t[mr.end(5):]
+        else:
+            mt = re.search(r'\)\.?\s+([^.]{8,}?[.?!])(\s|$)', t)
+            if mt:
+                titre = mt.group(1)
+                t = t[:mt.start(1)] + '\x01' + titre.rstrip('.') + '\x02' + ('.' if titre.endswith('.') else '') + t[mt.end(1):]
+    t = t.strip(' ,;')
+    if t and not t.endswith(('.', '?', '!', '»')):
+        t += '.'
+    h = esc(t).replace('\x01', '<i>').replace('\x02', '</i>')
+    h = re.sub(r'<i>\s*</i>', '', h)
+    h = re.sub(r'([?!])</i>\.', r'\1</i>', h)
+    h = re.sub(r'<i>([^<]{3,}?), (\d+)</i>', r'<i>\1</i>, <i>\2</i>', h)
+    h = re.sub(r'\s+\.', '.', h)
+    for u in dict.fromkeys(urls):
+        u = _url_propre(u)
+        lab = 'doi' if 'doi.org' in u else ('pdf' if re.search(r'\.pdf($|\?)', u, re.I) else 'lien')
+        h += f' <a class="lien-ref" href="{esc(u)}">{lab}</a>'
+    return h
+
+
+def _cle_tri(h):
+    t = BeautifulSoup(h, 'html.parser').get_text().lower()
+    t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode()
+    return re.sub(r'^(d|de|du|des|la|le|les|l)[\s’\']+', '', re.sub(r'^[^a-z0-9]+', '', t))
+
+
+def bibliographie(refs):
+    morceaux = []
+    for r in refs:
+        t = _vers_marques(r)
+        if not t or len(t) < 12:
+            continue
+        # deux références collées : coupure après une adresse suivie d'un nouvel auteur daté
+        t = t.replace('\u200b', '').replace('136146.\x01TBF\x02', '136–146').replace('136146.', '136–146.')
+        coupes = [m.end(1) for m in re.finditer(r'(https?://\S+)\s+(?=[A-ZÉ][^()]{2,90}?\(\d{4}[^)]*\)\.)', t)]
+        debut = 0
+        for c in coupes:
+            morceaux.append(t[debut:c])
+            debut = c
+        morceaux.append(t[debut:])
+    vus, sortie = set(), []
+    for t in morceaux:
+        h = _une_ref(t)
+        k = _cle_tri(h)[:80]
+        if k in vus:
+            continue
+        vus.add(k)
+        sortie.append(h)
+    sortie.sort(key=_cle_tri)
+    return sortie
+
+
+def doc_html(d, num, replie=False):
+    tete = (f'Document n°{NB}{num}' if num else 'Document')
+    ref = lier(d.get('ref') or '')
+    if d.get('lien'):
+        ref += f' <a class="lien-ref" href="{esc(d["lien"])}">lien</a>'
+    if d.get('ouvert') and d.get('html'):
+        corps = f'<div class="ann-doc-corps">{d["html"]}</div>'
+    elif d.get('resume'):
+        corps = f'<p class="ann-resume"><span>Résumé</span>{esc(d["resume"])}</p><p class="ann-doc-absent">Texte protégé, non reproduit : consulter l’original.</p>'
+    else:
+        corps = '<p class="ann-doc-absent">Document non reproduit.</p>'
+    if replie:
+        return (f'<details class="ann-doc"><summary><span class="ann-doc-n">{tete}</span><span class="ann-doc-ref">{ref}</span></summary>'
+                f'{corps}</details>')
+    return f'<div class="ann-doc"><p class="ann-doc-tete"><span class="ann-doc-n">{tete}</span><span class="ann-doc-ref">{ref}</span></p>{corps}</div>'
+
+
+def numeroter(h):
+    """Questions d'exercice « (1) … » en pastilles comme les problèmes ; sous-questions « (a) » ou « a) » en a., b., c."""
+    h = re.sub(r'<p>\s*(?:<strong>)?\((\d{1,2})\)(?:</strong>)?\s*', r'<p class="q"><span class="q-n">\1</span>', h)
+    h = re.sub(r'<p>\s*(?:<strong>)?(\d{1,2})\)(?:</strong>)?\s+', r'<p class="q"><span class="q-n">\1</span>', h)
+    h = re.sub(r'<p>\s*(?:<strong>)?\(?([a-h])\)(?:</strong>)?\s+', r'<p class="q q2"><span class="q-l">\1.</span>', h)
+    return h
+
+
+def page_qcm(ep, conc):
+    court, nom = conc[1], conc[2]
+    h = [f'<nav class="fil" aria-label="Fil d’Ariane"><a href="../annales.html">Annales</a> › <a href="../annales.html#c-{ep["concours"]}">{esc(court)}</a></nav>',
+         f'<h1 class="titre">{esc(ep["label"])}</h1>',
+         f'<p class="ann-meta">{esc(nom)}<br>{len(ep["qcm"])} questions · une seule bonne réponse par question</p>',
+         f'<form class="qcm" data-qcm="{esc(ep["id"])}">']
+    theme = None
+    for i, q in enumerate(ep['qcm'], 1):
+        if q['theme'] != theme:
+            theme = q['theme']
+            h.append(f'<h2 class="qcm-theme">{esc(theme)}</h2>')
+        opts = ''.join(f'<label class="qcm-opt"><input type="radio" name="q{i}" value="{j}"><span>{esc(o)}</span></label>'
+                       for j, o in enumerate(q['options'], 1))
+        h.append(f'<fieldset class="qcm-q" data-bonne="{q["reponse"] or ""}"><legend><span class="q-n">{i}</span>{esc(q["texte"])}</legend>{opts}</fieldset>')
+    h.append('<div class="qcm-fin"><button type="button" class="b-plein" data-qcm-corriger>Corriger</button>'
+             '<button type="button" class="b-filet" data-qcm-raz>Recommencer</button><span class="qcm-score" aria-live="polite"></span></div></form>')
+    return f"{court} · {ep['label']}", ''.join(h)
+
+
+def page_epreuve(ep, conc, glos_aff, ident, auteurs):
+    court, nom, nature_c = conc[1], conc[2], conc[3]
+    titre = f"{court} · {ann_label(ep)}"
+    an = ep['annees']
+    prop = ''
+    if not ep['officielle']:
+        prop = 'Proposé en ' + (str(an[0]) if len(an) == 1 else ', '.join(map(str, an[:-1])) + ' et ' + str(an[-1]))
+    h = [f'<nav class="fil" aria-label="Fil d’Ariane"><a href="../annales.html">Annales</a> › <a href="../annales.html#c-{ep["concours"]}">{esc(court)}</a></nav>',
+         f'<h1 class="titre">{esc(ep["label"])}</h1>',
+         f'<p class="ann-meta">{"<strong>" + esc(court) + "</strong> · " if not nom.startswith(court) else ""}{esc(nom)}<br>{esc(meta(ep, conc))}{"<br>" + prop if prop else ""}</p>']
+    # énoncé
+    h.append('<section class="ann-enonce" id="enonce"><h2>Énoncé</h2>')
+    for c in ep.get('consigne') or []:
+        if re.match(r'(?i)^réponse à des', c):
+            continue
+        if re.match(r'(?i)^(l’épreuve|vous|en tant que|à partir|a partir|le candidat|les .* questions|chaque réponse)', c) or len(c) > 60:
+            h.append(f'<p class="ann-consigne">{esc(c)}</p>')
+    plusieurs = len(ep['sujets']) > 1
+    for s in ep['sujets']:
+        tete = f'<span class="pastille">{s["n"]}</span>' if plusieurs else ''
+        pts = f'<span class="ann-pts">{s["points"]}{NB}points</span>' if s.get('points') else ''
+        diff = ''
+        if s.get('difficulte'):
+            d = s['difficulte']
+            diff = f' <span class="ann-diff" title="Difficulté{NB}: {DIFF.get(d, "")}">{"★" * d}{"☆" * (4 - d)}</span>'
+        lab = '' if plusieurs else 'Sujet'
+        ligne = (lab + pts + diff).strip()
+        ligne = f'<div class="ann-sujet-t">{ligne}</div>' if ligne else ''
+        h.append(f'<div class="ann-sujet">{tete}<div class="ann-sujet-c">{ligne}'
+                 f'<p class="ann-q">{esc(s["titre"])}</p>')
+        if s.get('question') and s['question'] != s['titre']:
+            h.append(f'<p class="ann-q2">{esc(s["question"])}</p>')
+        if s.get('enonce'):
+            h.append(f'<div class="ann-enonce-texte">{numeroter(s["enonce"])}</div>')
+        if s.get('support'):
+            docs = s['support'].get('docs') or []
+            for j, d in enumerate(docs, 1):
+                h.append(doc_html(d, j if len(docs) > 1 else None))
+        h.append('</div></div>')
+    docs = ep.get('documents') or []
+    if docs:
+        h.append('<h3>Dossier documentaire</h3><div class="ann-dossier">'
+                 '<p class="ann-support"><button type="button" class="b-lien" data-deplier>Tout déplier</button></p>')
+        for d in docs:
+            h.append(doc_html(d, d['k'], replie=True))
+        h.append('</div>')
+    elif ep['type'] in ('note', 'dossier'):
+        h.append('<p class="ann-support">Le dossier documentaire de ce sujet n’a pas pu être reconstitué document par document ; il n’est pas reproduit ici.</p>')
+    if ep.get('duree'):
+        h.append(f'<div class="minuteur" data-duree="{ep["duree"] * 3600}"><span class="m-lab">Composer en temps limité</span>'
+                 f'<span class="m-temps" aria-live="off">{ep["duree"]}:00:00</span>'
+                 f'<button type="button" class="b-plein" data-m="go">Démarrer</button><button type="button" class="b-filet" data-m="raz">Réinitialiser</button></div>')
+    h.append('</section>')
+    # corrigés
+    for s in ep['sujets']:
+        typ = type_sujet(ep, s)
+        ancre = f'sujet-{s["n"]}'
+        t2 = f'Corrigé du sujet n°{NB}{s["n"]}' if plusieurs else 'Corrigé'
+        corps = s.get('timbre', '') + numeroter(re.sub(r'<p class="proposition">(?:<strong>)?(Proposition\s*\d+\s*\.?)(?:</strong>)?',
+                                              r'<p class="proposition"><strong>\1</strong>', s['corrige']))
+        bib = bibliographie(s['refs'])
+        if bib:
+            corps += ('<section class="biblio ann-biblio"><h3 class="biblio-titre">Bibliographie du corrigé</h3>'
+                      + ''.join(f'<p>{b}</p>' for b in bib) + '</section>')
+        h.append(f'<section class="ann-corrige" id="{ancre}"><h2>{t2}</h2>'
+                 + (f'<p class="ann-titre-rappel">{esc(s["titre"])}</p>' if plusieurs else '') +
+                 f'<details class="ann-det"><summary>Afficher le corrigé</summary>'
+                 f'<p class="ann-avert">Rédigé hors des conditions de l’épreuve, ce corrigé est plus développé qu’une copie en temps limité : il montre ce vers quoi tendre.</p>'
+                 f'<div class="corrige-texte{" note-admin" if typ == "note" else ""}">{corps}</div></details>'
+                 f'<details class="ann-det"><summary>Grille d’autoévaluation</summary>{grille_html(ep, s, typ, glos_aff, ident, auteurs)}</details>'
+                 f'</section>')
+    page = ''.join(h).replace('@RACINE@', '../')
+    # 1er → 1<sup>er</sup> (hors balises et formules)
+    page = re.sub(r'>[^<]*\b1er\b[^<]*', lambda m: re.sub(r'\b1er\b', '1<sup>er</sup>', m.group(0)), page)
+    return titre, page
+
+
+def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
+    """Écrit annales.html et annales/*.html ; renvoie les entrées pour la recherche."""
+    d = json.load(open(os.path.join(ICI, 'annales_donnees', 'epreuves.json'), encoding='utf-8'))
+    conc = {c[0]: c for c in d['concours']}
+    # termes du glossaire : intitulé et clefs du cours, en minuscules
+    glos = []
+    for k, f in fiches.items():
+        for t in {f['aff']} | set(f['cles']):
+            glos.append((norm(re.sub(r'\s*\([^)]*\)\s*$', '', t)), k))
+    glos.sort(key=lambda x: -len(x[0]))
+    AFF.clear()
+    AFF.update({k: f['aff'] for k, f in fiches.items()})
+    glos_aff = glos
+    pages = {}
+    titres = {}
+    recherche = []
+    for ep in d['epreuves']:
+        c = conc[ep['concours']]
+        if ep['type'] == 'qcm':
+            t, h = page_qcm(ep, c)
+            u = f'annales/{ep["id"]}.html'
+            pages[u] = h
+            titres[u] = t
+            recherche.append({'t': ep['label'], 'u': u, 'c': c[1]})
+            continue
+        t, h = page_epreuve(ep, c, glos_aff, ident, auteurs)
+        u = f'annales/{ep["id"]}.html'
+        pages[u] = h
+        titres[u] = t
+        for s in ep['sujets']:
+            recherche.append({'t': s['titre'], 'u': u + (f'#sujet-{s["n"]}' if len(ep['sujets']) > 1 else ''), 'c': f'{c[1]} · {ann_label(ep)}'})
+    pages, err = rendre_formules(pages)
+    os.makedirs(os.path.join(base, 'annales'), exist_ok=True)
+    for f in os.listdir(os.path.join(base, 'annales')):
+        if f.endswith('.html'):
+            os.remove(os.path.join(base, 'annales', f))
+    for u, h in pages.items():
+        ecrire_fichier(base, u, page_simple(u, titres[u], h, 'annales', scripts=('assets/js/annales.js',), katex=True))
+    # index
+    corps = ['<h1 class="titre">Annales</h1>',
+             '<nav class="ann-chips" aria-label="Concours">' + ''.join(
+                 f'<a href="#c-{k}">{esc(c[1])}</a>' for k, c in conc.items() if any(e['concours'] == k for e in d['epreuves'])) + '</nav>']
+    for k, c in conc.items():
+        eps = [e for e in d['epreuves'] if e['concours'] == k]
+        if not eps:
+            continue
+        eps.sort(key=lambda e: (not e['officielle'], -max(e['annees']), e['cb'] or 0, e['id']))
+        corps.append(f'<section class="ann-concours" id="c-{k}"><h2>{esc(c[1])}<span class="ann-nom">{esc(c[2])}</span></h2>'
+                     f'<p class="ann-nature">{esc(c[3])}</p><ul class="ann-liste">')
+        for e in eps:
+            sj = ''.join(f'<span class="ann-s">{esc(s["titre"])}</span>' for s in e['sujets'])
+            if e['type'] == 'qcm':
+                themes = list(dict.fromkeys(q['theme'] for q in e['qcm']))
+                sj = f'<span class="ann-s">{len(e["qcm"])} questions : {esc(", ".join(t.lower() if i else t for i, t in enumerate(themes)))}</span>'
+            off = ' ann-officiel' if e['officielle'] else ''
+            corps.append(f'<li class="{off.strip()}"><a href="annales/{e["id"]}.html"><span class="ann-lab">{esc(ann_label(e))}</span>{sj}</a></li>')
+        corps.append('</ul></section>')
+    ecrire_fichier(base, 'annales.html', page_simple('annales.html', 'Annales', ''.join(corps), 'annales'))
+    n_s = sum(len(e['sujets']) for e in d['epreuves'])
+    n_q = sum(len(e.get('qcm') or []) for e in d['epreuves'])
+    print(len(d['epreuves']), 'épreuves d’annales,', n_s, 'sujets corrigés,', n_q, 'questions de QCM,', err, 'erreurs KaTeX')
+    return recherche

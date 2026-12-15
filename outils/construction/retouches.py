@@ -24,6 +24,8 @@ R = [
     ("\\myind{soutien logistique intégré}, SLI", "\\emph{service level indicators}, SLI", 1),
     # 2.1.3.2 : dénomination officielle de l'APE
     ("Agence de participation de l'État", "Agence des participations de l'État", None),
+    # mention de la préparation d'origine retirée (1.3.1.2)
+    ("La connaissance du cours dispensé à l’ISP est donc indispensable", "La connaissance du cours est donc indispensable", 1),
     # coquilles
     ("McKinsley", "McKinsey", 2), ("citizenship bahaviour", "citizenship behaviour", None),
     # 4.1.2.2 : la BCE a adopté la forward guidance en juillet 2013 (et non dès 2012).

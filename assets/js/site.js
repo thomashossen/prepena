@@ -155,6 +155,7 @@
 
   /* ---------- fenêtres ---------- */
   function fenetre(html, onClose) {
+    document.querySelectorAll('.voile').forEach(function (w) { if (w.fermer) w.fermer(); else w.remove(); });
     var v = document.createElement('div');
     v.className = 'voile';
     v.innerHTML = '<div class="fenetre" role="dialog" aria-modal="true">' + html + '</div>';
@@ -169,13 +170,17 @@
 
   /* ---------- recherche ---------- */
   function recherche() {
+    var ouverte = document.querySelector('.voile.voile-recherche');
+    if (ouverte) { var champ = ouverte.querySelector('input'); champ.focus(); champ.select(); return; }
     var v = fenetre('<label class="saut" for="rq">Rechercher</label><input id="rq" type="search" placeholder="Rechercher une page, une notion, un auteur, une QRC" autocomplete="off"><ul class="resultats"></ul>');
+    v.classList.add('voile-recherche');
     var inp = v.querySelector('input'), ul = v.querySelector('ul');
     inp.focus();
     var idx = [];
     D.pages.forEach(function (p) { idx.push({ t: p.t, n: p.i, u: p.u, s: p.p.join(' · '), k: norm(p.i + ' ' + p.t + ' ' + p.p.join(' ')) }); });
     D.qrc.forEach(function (q) { idx.push({ t: q.titre, n: 'QRC', u: q.url + '#' + q.id, s: 'Question à réponse courte · ' + q.page, k: norm(q.titre) }); });
     D.auteurs.forEach(function (a) { idx.push({ t: a.n, n: 'Auteur', u: a.u, s: a.d, k: norm(a.n) }); });
+    (D.annales || []).forEach(function (a) { idx.push({ t: a.t, n: 'Annale', u: a.u, s: a.c, k: norm(a.t + ' ' + a.c) }); });
     Object.keys(G).forEach(function (k) { idx.push({ t: G[k].t, n: 'Notion', u: G[k].u, s: G[k].d.slice(0, 120) + '…', k: norm(G[k].t) }); });
     inp.addEventListener('input', function () {
       var mots = norm(inp.value).split(/\s+/).filter(Boolean);
@@ -327,13 +332,19 @@
       var f = b.querySelector('iframe');
       if (ev.source !== f.contentWindow) return;
       if (d.kitHeight) f.style.height = Math.max(400, Math.min(d.kitHeight + 8, 20000)) + 'px';
-      if (d.kitSeed && (b.dataset.vu || (b === boites[0] && !url.searchParams.get('n')))) {
+      if (d.kitSeed && /^\d+$/.test(String(d.kitSeed))) {
+        /* numéro de l'énoncé dans l'adresse de la page (et du lien plein écran) pour retrouver l'exercice */
         var u = new URL(location.href);
         u.searchParams.set('n', d.kitSeed);
         u.hash = b.id;
         try { history.replaceState(null, '', u.toString()); } catch (e) { }
+        var plein = b.querySelector('.probleme-plein');
+        if (plein) {
+          var pu = new URL(plein.href, location.href);
+          pu.searchParams.set('n', d.kitSeed);
+          plein.href = pu.toString();
+        }
       }
-      if (d.kitSeed) b.dataset.vu = '1';
     });
   });
 })();

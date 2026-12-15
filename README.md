@@ -41,14 +41,16 @@ Chaque mise à jour arrive sous la forme d'un zip `prepena-maj.zip` (dossier `pr
 cd ~/Downloads
 rm -rf prepena-maj
 unzip -q prepena-maj.zip
-rsync -a --delete --exclude .git prepena-maj/ prepena-site/
+mv prepena-site/.git prepena-maj/.git
+rm -rf prepena-site
+mv prepena-maj prepena-site
 cd prepena-site
 git add -A
 git commit -m "Mise à jour du site"
 git push
 ```
 
-`rsync` remplace le contenu de `prepena-site` par la nouvelle version sans toucher au dossier caché `.git`, qui relie le dossier au dépôt GitHub. Au moment du `git push`, coller le jeton GitHub si le mot de passe est demandé. Le site en ligne est à jour une à deux minutes plus tard.
+Le dossier caché `.git`, qui relie le dossier au dépôt GitHub, passe de l'ancienne version à la nouvelle, puis la nouvelle prend la place de l'ancienne. Ne pas utiliser `rsync` : sur les macOS récents (openrsync), il peut effacer `.git` malgré `--exclude`. Si `git` répond « not a git repository », reconnecter le dossier : `git init -q`, `git checkout -q -b main`, `git remote add origin https://github.com/thomashossen/prepena.git`, `git fetch -q origin`, `git reset -q origin/main`, puis `git push -u origin main` au premier envoi. Au moment du `git push`, coller le jeton GitHub si le mot de passe est demandé. Le site en ligne est à jour une à deux minutes plus tard.
 
 ## Organisation
 

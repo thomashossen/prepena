@@ -15,15 +15,18 @@ GENERATEURS = {
     'mcaf1': ('Choix d’investissement', ['inv-exo']),
     'mcaf6': ('Coût du capital et effet de levier', ['cmpc-exo']),
     'mcaf7': ('Valorisation par les flux de trésorerie actualisés', ['dcf-exo']),
-    'mcaf2': ('Prêts bancaires : amortissement, annuités, différé', ['amor-const-exo']),
+    'mcaf2': ('Prêts bancaires : amortissement, annuités, différé', ['amor-const-exo', 'ann-cons-exo', 'diff-exo']),
     'mcaf8': ('Coût de la dette à court terme', ['fin-forme-exo']),
-    'mcaf3': ('Évaluation des actifs financiers', ['gor-sha-exo']),
+    'mcaf3': ('Évaluation des actifs financiers', ['obl-fix-exo', 'gor-sha-exo', 'capm-exo']),
     'mcaf5': ('Frontière efficiente et droite de marché des capitaux', ['fro-eff-exo']),
-    'der2': ('Options : le modèle binomial', ['opt-bin-exo']),
-    'der3': ('Options : le modèle de Black et Scholes', []),
-    'der4': ('Stratégies de couverture optionnelle', []),
-    'der5': ('Contrats à terme : futures, forwards et CFD', []),
-    'der7': ('Les swaps', []),
+    'der1': ('Options barrières', ['opt-barr-exo']),
+    'der2': ('Options : le modèle binomial', ['opt-bin-exo', 'call-deux-exo', 'call-trois-exo']),
+    'der3': ('Options : le modèle de Black et Scholes', ['bs-exo']),
+    'der4': ('Stratégies de couverture optionnelle', ['butter-exo', 'condor-exo']),
+    'der8': ('Couverture en delta et résultat par les grecques', ['delta-hedging-exo']),
+    'der5': ('Contrats à terme : futures, forwards et CFD', ['forw-exo', 'margin-exo', 'cfd-exo']),
+    'der6': ('Les swaptions', ['swaption-exo']),
+    'der7': ('Les swaps', ['irs-exo', 'swap-dev-exo', 'cds-exo', 'com-swap-exo']),
     'cycl3': ('PIB nominal et PIB réel', ['pib-re-nom']),
     'cycl4': ('Contributions à la croissance', ['contr-exo']),
     'cycl5': ('Différentiels de taux de croissance', ['taux-crois-exo']),
@@ -52,6 +55,9 @@ GENERATEURS = {
     'gest7': ('Le budget de trésorerie', []),
     'gest8': ('Les centres d’analyse', []),
 }
+# exercices statiques du LaTeX remplacés par le problème correspondant (chapitre 4 : finance) ; les autres restent dans le cours
+REMPLACES = {lab for code, (t, labs) in GENERATEURS.items() for lab in labs
+             if code.startswith(('mcaf', 'der', 'cycl11'))}
 # placement par page pour les générateurs sans exercice du LaTeX correspondant (titre de page -> générateurs)
 PAR_PAGE = {
     "Décision d'achats et coûts de stockage": ['gest5'],
@@ -84,6 +90,16 @@ html.kit-embed header .header-top, html.kit-embed header h1, html.kit-embed head
 html.kit-embed header { padding-top: 1rem !important; }
 html.kit-embed body { min-height: 0 !important; }
 .kit-focus { outline: 2px solid #8A1E2C; outline-offset: 6px; }
+/* intégré dans une page du cours : un seul fond (celui de l'encadré), pas de panneau coloré pour les réglages */
+html.kit-embed, html.kit-embed body, html.kit-embed header, html.kit-embed main, html.kit-embed .card { background: #FFFDF8 !important; }
+html.kit-embed body .ctrls, html.kit-embed header .ctrls { background: transparent !important; border: 0 !important; border-bottom: 1px solid #D9D2C3 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 0 1rem !important; }
+html.kit-embed header { border-bottom: 0 !important; box-shadow: none !important; }
+html.kit-embed header .header-inner { padding-bottom: 0 !important; }
+/* même corps de texte que les exercices du cours */
+html.kit-embed .context-block, html.kit-embed .context-block p, html.kit-embed .q-text, html.kit-embed .q-content,
+html.kit-embed .enum-list > li, html.kit-embed .card-body > p, html.kit-embed .sol-card p, html.kit-embed .sol-card li,
+html.kit-embed .calc-box p, html.kit-embed .calc-box li { font-size: 18px !important; line-height: 31px !important; }
+html.kit-embed .context-block { background: transparent !important; border-left: 3px solid #8A1E2C !important; padding: .2rem 0 .2rem 1.1rem !important; }
 """
 
 

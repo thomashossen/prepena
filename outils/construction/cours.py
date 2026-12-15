@@ -79,6 +79,17 @@ def lire_chapitre(src_dir, fichier, num):
     s = re.sub(r'\\renewcommand\s*\{?\\arraystretch\}?\s*\{[^{}]*\}', '', s)
     s = re.sub(r'\\(?:fancyhead|fancyfoot)\[[^\]]*\]\{(?:[^{}]|\{[^{}]*\})*\}', '', s)
     s = re.sub(r'\\(?:minitoc|linespread\{[^}]*\}|selectfont)\b', '', s)
+    # renvois aux questions d'exercice : (iii)-(c) devient 3.c, comme la numérotation affichée (1., a., i.)
+    ROM = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8}
+
+    def renvoi(m):
+        r = m.group(1) + m.group(2) + str(ROM[m.group(3)])
+        if m.group(4):
+            r += '.' + m.group(4)
+        if m.group(5):
+            r += '.' + m.group(5)
+        return r
+    s = re.sub(r'(questions?)(\s|~)\((i{1,3}|iv|vi{0,3}|v)\)(?:(?:\s|~|-)*\(([a-h])\)?(?:(?:\s|~)*(i{1,3}|iv|v)\b)?)?', renvoi, s)
     if num == '5':
         s = s[:s.index(r'\section{Financer la croissance de demain}')]
     if num == '1':

@@ -413,6 +413,16 @@ html.kit-embed header .header-top, html.kit-embed header h1, html.kit-embed head
 html.kit-embed header { padding-top: 1rem !important; }
 html.kit-embed body { min-height: 0 !important; }
 .kit-focus { outline: 2px solid #8A1E2C; outline-offset: 6px; }
+/* intégré dans une page du cours : un seul fond (celui de l'encadré), pas de panneau coloré pour les réglages */
+html.kit-embed, html.kit-embed body, html.kit-embed header, html.kit-embed main, html.kit-embed .card { background: #FFFDF8 !important; }
+html.kit-embed body .ctrls, html.kit-embed header .ctrls { background: transparent !important; border: 0 !important; border-bottom: 1px solid #D9D2C3 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 0 1rem !important; }
+html.kit-embed header { border-bottom: 0 !important; box-shadow: none !important; }
+html.kit-embed header .header-inner { padding-bottom: 0 !important; }
+/* même corps de texte que les exercices du cours */
+html.kit-embed .context-block, html.kit-embed .context-block p, html.kit-embed .q-text, html.kit-embed .q-content,
+html.kit-embed .enum-list > li, html.kit-embed .card-body > p, html.kit-embed .sol-card p, html.kit-embed .sol-card li,
+html.kit-embed .calc-box p, html.kit-embed .calc-box li { font-size: 18px !important; line-height: 31px !important; }
+html.kit-embed .context-block { background: transparent !important; border-left: 3px solid #8A1E2C !important; padding: .2rem 0 .2rem 1.1rem !important; }
 </style>
 <link rel="stylesheet" href="../assets/css/generateur-theme.css">
 </head>

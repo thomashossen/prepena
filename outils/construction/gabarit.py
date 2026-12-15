@@ -10,7 +10,8 @@ ONGLETS = [('cours', 'Cours', 'index.html'), ('glossaire', 'Glossaire', 'glossai
            ('qrc', 'QRC', 'qrc.html'), ('annales', 'Annales', 'annales.html'), ('problemes', 'Problèmes', 'problemes.html'),
            ('chiffres', 'Chiffres clefs', 'chiffres-clefs.html'), ('chronologie', 'Chronologie', 'chronologie.html')]
 
-VERSION = ''
+import time as _t
+VERSION = '?v=' + _t.strftime('%Y%m%d%H%M')
 
 
 def e(s):

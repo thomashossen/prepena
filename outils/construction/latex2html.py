@@ -657,6 +657,11 @@ class Conv:
             return (f'<section class="qrc" id="{d["id"]}" data-qrc="{d["id"]}"><div class="bloc-lab">Question à réponse courte</div>'
                     f'<h4 class="qrc-titre">{d["titre"]}</h4>{boutons}{corr}</section>')
         if d.get('exercice'):
+            from generateurs import REMPLACES
+            if d['id'] in REMPLACES:
+                d['remplace'] = True        # remplacé par le problème du simulateur, placé en fin de page
+                self.exercices.append(d)
+                return ''
             self.exercices.append(d)
             niv = self.ctx.niveaux.get(d['id'], 0)
             pastille = {1: ' <span class="niveau">●○○ Facile</span>', 2: ' <span class="niveau">●●○ Intermédiaire</span>',

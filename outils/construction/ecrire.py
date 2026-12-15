@@ -101,8 +101,9 @@ def page_cours(p, prec, suiv, bib, maths):
     if p.get('problemes'):
         sur.append(f'<a href="#probleme-{p["problemes"][0][0]}">Problème{"s" if len(p["problemes"]) > 1 else ""}</a>')
     corps.append(notes_html(p['notes']))
-    if p['exercices']:
-        sur.append('<a href="#' + (p['exercices'][0]['id'] or 'contenu') + '">Exercices</a>')
+    restants = [x for x in p['exercices'] if not x.get('remplace')]
+    if restants:
+        sur.append('<a href="#' + (restants[0]['id'] or 'contenu') + '">Exercices</a>')
     b = bibliographie(p['cites'], bib)
     if b:
         sur.append('<a href="#bibliographie">Bibliographie</a>')

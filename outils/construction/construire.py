@@ -114,7 +114,7 @@ def main():
     for p in pages:
         codes = []
         for ex in p.get('exercices', []):
-            if ex['id'] in par_label:
+            if ex['id'] in par_label and par_label[ex['id']] not in codes:
                 codes.append(par_label[ex['id']])
         for code in PAR_PAGE.get(p['titre'], []):
             if code not in codes:
