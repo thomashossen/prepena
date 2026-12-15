@@ -47,10 +47,15 @@ def bibliographie(cles, bib, titre='Bibliographie de la page'):
     return f'<section class="biblio" id="bibliographie" aria-labelledby="t-biblio"><h2 class="biblio-titre" id="t-biblio">{titre}</h2>{items}</section>'
 
 
+def _sans_point(n):
+    """Texte de note sans point ni espace parasites en tête (« . Au sens… » → « Au sens… »)."""
+    return re.sub(r'^(?:\s|&nbsp;|\u00a0|\u202f)*[.·]+(?:\s|&nbsp;|\u00a0|\u202f)*', '', n)
+
+
 def notes_html(notes):
     if not notes:
         return ''
-    return '<div class="notes">' + ''.join(f'<p id="note-{i}"><a href="#appel-{i}">{i}</a>. {n}</p>' for i, n in enumerate(notes, 1)) + '</div>'
+    return '<div class="notes">' + ''.join(f'<p id="note-{i}"><a href="#appel-{i}">{i}</a>{_sans_point(n)}</p>' for i, n in enumerate(notes, 1)) + '</div>'
 
 
 FIGURES = {

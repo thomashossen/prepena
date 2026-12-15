@@ -26,7 +26,6 @@ def html(pid):
     if not qs:
         return ''
     h = ['<section class="comprehension" id="comprehension"><h2>Questions de compréhension</h2>'
-         '<p class="qcm-intro">Quelques questions pour vérifier que l’essentiel de la page est acquis.</p>'
          '<p aria-live="polite" class="qcm-score"></p>']
     for n, (q, bonne, fausses, exp) in enumerate(qs, 1):
         opts = [bonne] + list(fausses)

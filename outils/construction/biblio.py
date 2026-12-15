@@ -87,7 +87,24 @@ def _noms(auth):
     auth = auth.strip()
     if not auth:
         return []
-    parts = re.split(r'\s+and\s+', auth)
+    # coupure sur « and » au premier niveau seulement : « {European Securities and Markets Authority} » reste un seul auteur
+    parts, prof, cur, i = [], 0, '', 0
+    while i < len(auth):
+        c = auth[i]
+        if c == '{':
+            prof += 1
+        elif c == '}':
+            prof -= 1
+        if prof == 0:
+            m = re.match(r'\s+and\s+', auth[i:])
+            if m:
+                parts.append(cur)
+                cur = ''
+                i += m.end()
+                continue
+        cur += c
+        i += 1
+    parts.append(cur)
     res = []
     for p in parts:
         p = p.strip()

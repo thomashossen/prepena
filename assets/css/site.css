@@ -470,7 +470,7 @@ form.corrige .qcm-q.juste{border-left:4px solid #2E6B3A}
 .corrige-texte .katex-display,.ann-enonce-texte .katex-display,.ann-doc-corps .katex-display{overflow-x:auto;overflow-y:hidden}
 .corrige-texte img,.ann-doc-corps img,.ann-enonce-texte img{max-width:100%;height:auto}
 /* tableaux des annales */
-.tableau table{overflow-wrap:normal;word-break:normal;hyphens:manual;width:auto;max-width:none;margin:0}
+.tableau table{overflow-wrap:normal;word-break:normal;hyphens:manual;width:auto;max-width:none;margin:0 auto}
 .tableau td,.tableau th{overflow-wrap:normal;word-break:normal;line-height:1.4;padding:5px 9px;font-size:13.5px}
 .tableau th{font-weight:600;background:var(--encart);text-align:center;vertical-align:bottom}
 .tableau td.num,.tableau th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -670,9 +670,14 @@ main .gf-etape p{line-height:1.5!important}
 main .gci-liste li,main .gpa-liste li{line-height:1.5!important}
 main .gd-arbre .ga-q,main .gd-arbre .ga-f{line-height:1.45!important}
 @media (max-width:560px){.gd-circuit .gc-svg{display:none}.gci-liste{margin-top:4px}}
-/* annales : texte courant justifié et césuré, comme le cours ; titres, tableaux et notes restent alignés à gauche */
+/* annales : texte courant justifié et césuré, comme le cours ; titres et notes restent alignés à gauche ; tableaux centrés */
 .corrige-texte p,.corrige-texte li,.corrige-texte blockquote,.ann-enonce-texte p,.ann-enonce-texte li,.ann-doc-corps p,.ann-doc-corps li,.ann-consigne,.ann-q2,.ann-resume,.encadre-remarque p,.prop-boite .pb-mesure,.prop-boite .pb-langage,.prop-boite .pb-langage li,.langage-boite li,.langage-boite p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .corrige-texte .c-titre,.corrige-texte td,.corrige-texte th,.corrige-texte td p,.corrige-texte th p,.ann-enonce-texte td,.ann-enonce-texte th,.ann-enonce-texte td p,.ann-doc-corps td,.ann-doc-corps th,.ann-doc-corps td p,.ann-doc-corps p.doc-inter,.ann-doc-corps .doc-notes p.doc-note,.ann-doc-corps p.illustration{text-align:left;hyphens:manual;-webkit-hyphens:manual}
 .ann-doc-corps p.illustration{text-align:center}
 .prop-boite div.pb-langage>p{margin:0 0 4px}
-.qcm-intro{font-size:16px;color:var(--gris);margin:0 0 6px}
+/* tableaux centrés partout (cours, annales, documents) ; un tableau trop large défile dans son cadre */
+.corrige-texte table,.ann-enonce-texte table,.ann-doc-corps table{margin-left:auto;margin-right:auto}
+/* questions de compréhension : titre plus près de la première question */
+.comprehension>h2{margin-bottom:6px}
+.comprehension .qcm-score:empty{min-height:0;margin:0}
+.comprehension .qcm-score+.qcm{padding-top:12px}

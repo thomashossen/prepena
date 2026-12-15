@@ -26,7 +26,7 @@ SG = {s: p for s, p in PAIRES}
 PL = {p: s for s, p in PAIRES}
 V = '|'.join(sorted(set(SG) | set(PL), key=len, reverse=True))
 # verbe placé juste avant la citation (« comme le rappellent \cite{X} »), sans autre citation coordonnée ensuite
-AVANT = re.compile(r'(?<![\wÀ-ÿ’\'-])(' + V + r')(\s+\\cite[tp]?\{([^},]+)\})(?!\s*(?:et|,)\s*\\cite)')
+AVANT = re.compile(r'(?:(?<=\bl\')|(?<=\bl’)|(?<![\wÀ-ÿ’\'-]))(' + V + r')(\s+\\cite[tp]?\{([^},]+)\})(?!\s*(?:et|,)\s*(?:l[\'’]\s*|la\s+|le\s+|les\s+|du\s+|de\s+la\s+|de\s+l[\'’]\s*)?\\cite)')
 # citation sujet suivie du verbe (« \cite{X} montrent que »), non précédée d'une autre citation ni d'un crochet
 # seulement quand la citation ouvre la phrase ou la proposition (après « . », « ; », « : », « , » ou en début de ligne) :
 # « les travaux de \cite{X} montrent » a pour sujet « les travaux », non la citation

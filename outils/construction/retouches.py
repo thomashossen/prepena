@@ -127,4 +127,15 @@ def appliquer(arbres):
     for i, (a, b, n) in enumerate(R):
         if n is not None and compte[i] != n:
             print(f'RETOUCHE {i} : {compte[i]} occurrence(s) au lieu de {n} : {a[:60]}')
+    # titres de parties
+    ct = {i: 0 for i in range(len(_rl.TITRES))}
+    for obj, k in _champs(arbres):
+        if k == 1:
+            for i, (a, b, n) in enumerate(_rl.TITRES):
+                if a in obj[0]:
+                    ct[i] += obj[0].count(a)
+                    obj[0] = obj[0].replace(a, b)
+    for i, (a, b, n) in enumerate(_rl.TITRES):
+        if ct[i] != n:
+            print(f'RETOUCHE TITRE {i} : {ct[i]} occurrence(s) au lieu de {n} : {a[:60]}')
     return arbres
