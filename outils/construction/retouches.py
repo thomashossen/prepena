@@ -28,6 +28,11 @@ R = [
     ("La connaissance du cours dispensé à l’ISP est donc indispensable", "La connaissance du cours est donc indispensable", 1),
     # coquilles
     ("McKinsley", "McKinsey", 2), ("citizenship bahaviour", "citizenship behaviour", None),
+    # 4.1.2.1 : le Federal Reserve Act date de 1913 ; le mandat dual vient du Federal Reserve Reform Act de 1977.
+    ("alors que le \\emph{Federal Reserve Act} de 1977 confie", "alors que le \\emph{Federal Reserve Act} de 1913, modifié par le \\emph{Federal Reserve Reform Act} de 1977, confie", 1),
+    # 4.1.1.2 : le SMIG est créé en 1950 ; c'est son indexation sur les prix (échelle mobile) qui date de 1952.
+    ("comme en 1952 en France, lors de l’introduction du SMIG (ancêtre du SMIC), alors que l’inflation dépassait les 20~\\%,",
+     "comme en France en 1952, lorsque le SMIG (ancêtre du SMIC, créé en 1950) fut indexé sur les prix dans un contexte de forte inflation,", 1),
     # 4.1.2.2 : la BCE a adopté la forward guidance en juillet 2013 (et non dès 2012).
     ("Dès 2012, elle a commencé à annoncer explicitement", "À partir de juillet 2013, elle a commencé à annoncer explicitement", 1),
     # renvois de type « table » et numéros de page

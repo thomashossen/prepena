@@ -96,8 +96,6 @@ h1.titre .n,h2 .n,h3 .n{color:var(--bordeaux)}
 .katex{font-size:1.05em}
 .katex-display{margin:0}
 sup.appel{font-family:var(--sans);font-size:.7em}
-.notes{margin-top:30px;border-top:1px solid var(--filet);padding-top:10px;font-size:15px;line-height:1.5}
-.notes p{margin:0 0 6px}
 .centre{text-align:center}
 .adroite{text-align:right}
 .tableau{overflow-x:auto;margin:16px 0}
@@ -509,5 +507,166 @@ sup.appel a{color:var(--bordeaux);text-decoration:none}
 .bulle.bulle-ref{max-width:440px;font-family:var(--serif);font-size:14.5px;line-height:1.5}
 .bulle.bulle-ref p,.bulle.bulle-ref li{margin:0}
 .ann-consigne,.ann-doc .doc-ref,.sources-boite li,.ann-biblio p{overflow-wrap:anywhere}
-.doc-notes{border-top:1px solid var(--filet2);margin-top:18px;padding-top:8px}
-.doc-notes p.doc-note{font-size:14px;line-height:1.5;margin:0 0 6px;color:var(--gris)}
+
+/* notes : nettement plus petites que le texte, retrait suspendu, numéros en bordeaux, filet court */
+.notes,.doc-notes{position:relative;margin-top:30px;padding-top:12px;font-family:var(--sans);font-size:13px;line-height:1.55;color:var(--gris)}
+.notes::before,.doc-notes::before{content:'';position:absolute;top:0;left:0;width:64px;border-top:1px solid var(--bordeaux)}
+.notes p{margin:0 0 6px;padding-left:24px;text-indent:-24px}
+.notes p>a:first-child{display:inline-block;min-width:24px;text-indent:0;color:var(--bordeaux);font-weight:600;text-decoration:none}
+.ann-doc-corps .doc-notes p.doc-note,.doc-notes p.doc-note{display:flex;gap:0;margin:0 0 6px;font-family:var(--sans);font-size:13px;line-height:1.55;color:var(--gris);text-indent:0;padding:0}
+.doc-notes .dn-n{flex:0 0 26px;color:var(--bordeaux);font-weight:600}
+.doc-notes .dn-t{flex:1 1 auto;min-width:0}
+.notes .katex{font-size:1em}
+.notes a,.doc-notes a{overflow-wrap:anywhere}
+/* notes, champ et source sous un tableau */
+.tab-notes{margin:6px 0 20px;font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--gris)}
+.tab-notes ol,.tab-notes ul{margin:0 0 4px;padding-left:1.7em}
+.tab-notes li{margin:0 0 2px;padding-left:2px}
+.tab-notes li::marker{color:var(--bordeaux);font-weight:600}
+.tab-notes p{margin:3px 0}
+.tab-notes p em,.tab-notes p i{font-style:normal}
+.tab-notes p strong:first-child{font-weight:600;color:var(--encre)}
+
+/* Graphiques en barres reconstruits (dossiers d'annales) */
+.graphe-barres{margin:10px 0 22px;font-family:var(--sans);text-align:left}
+.graphe-barres figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 12px}
+.graphe-barres .gb-titre{font-size:15px;font-weight:600;color:var(--encre);line-height:1.35}
+.graphe-barres .gb-unite{font-size:13px;color:var(--gris)}
+.gb-corps{display:flex;flex-direction:column;gap:2px}
+.gb-ligne{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);column-gap:12px;align-items:center;padding:3px 0;border-radius:4px;outline:none}
+.gb-lib{font-size:13.5px;line-height:1.3;color:var(--encre);text-align:right}
+.gb-piste{display:flex;align-items:center;gap:8px;min-height:22px;border-left:1px solid var(--filet2)}
+.gb-barre{display:block;height:14px;width:calc(var(--p) * (100% - 52px));min-width:2px;background:var(--bordeaux);border-radius:0 4px 4px 0;transition:background .12s}
+.gb-val{font-size:13px;color:var(--encre);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gb-ligne:hover,.gb-ligne:focus-visible{background:var(--encart2)}
+.gb-ligne:hover .gb-barre,.gb-ligne:focus-visible .gb-barre{background:var(--bordeaux-fonce)}
+.gb-source{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--gris)}
+.gb-donnees{margin-top:8px;font-size:13px;color:var(--gris)}
+.gb-donnees summary{cursor:pointer;color:var(--bordeaux);font-size:13px}
+.gb-donnees table{margin-top:8px;border-collapse:collapse;font-size:13px;color:var(--encre)}
+.gb-donnees td,.gb-donnees th{padding:3px 10px;border-bottom:1px solid var(--filet);text-align:left}
+.gb-donnees td:last-child,.gb-donnees th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:620px){
+  .gb-ligne{grid-template-columns:minmax(0,1fr);row-gap:3px;padding:5px 0}
+  .gb-lib{text-align:left}
+}
+
+/* ===== Graphiques interactifs du cours (graphes-cours.js) ===== */
+.graphe{margin:6px 0 4px;text-align:left;font-family:var(--sans);max-width:740px;margin-left:auto;margin-right:auto}
+.graphe-attente{font-size:13px;color:var(--gris);text-indent:0}
+.gc-hote{position:relative}
+.gc-hote svg{touch-action:pan-y}
+.gc-hote svg:focus-visible{outline:2px solid var(--bordeaux);outline-offset:4px;border-radius:4px}
+.gc-legende{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 8px;font-size:13px;line-height:1.4;color:var(--encre)}
+.gc-l{display:inline-flex;align-items:center;gap:7px}
+.gc-cle{display:inline-block;width:18px;height:3px;border-radius:2px;flex:0 0 18px}
+.gc-cle.gc-tirets{background:none!important;border-top:2.5px dashed currentColor;height:0}
+.gc-var{font-family:var(--serif);font-style:italic}
+.gc-bulle{position:absolute;z-index:5;pointer-events:none;background:var(--papier);border:1px solid var(--filet2);border-radius:6px;box-shadow:0 4px 14px rgba(29,27,24,.12);padding:7px 10px;font-size:12.5px;line-height:1.45;min-width:140px;max-width:260px}
+.gc-b-t{color:var(--gris);margin-bottom:3px}
+.gc-b-l{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.gc-b-l b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--encre)}
+.gc-b-l span:last-child{color:var(--gris);overflow:hidden;text-overflow:ellipsis}
+.gc-b-l .gc-cle{width:12px;flex-basis:12px;height:2.5px}
+.gc-reglages{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 24px;margin:12px 0 0}
+.gc-c{display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:#3B3732;margin:0}
+.gc-c-nom b{font-weight:600;color:var(--encre);font-variant-numeric:tabular-nums}
+.gc-c input[type=range]{width:100%;accent-color:var(--bordeaux);min-height:28px;margin:0}
+.gc-c select{font-family:var(--sans);font-size:14px;min-height:36px;max-width:100%;margin-top:2px}
+.gc-cotes{display:flex;flex-wrap:wrap;gap:4px 22px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--filet);font-size:13.5px;line-height:1.5;color:#3B3732}
+.gc-cotes em{font-style:normal;color:var(--gris);margin-right:4px}
+.gc-cotes b{font-weight:600;color:var(--encre)}
+.gc-cotes .gc-regime{flex-basis:100%;color:var(--gris)}
+.gc-donnees{margin-top:8px;font-size:13px}
+.gc-donnees summary{cursor:pointer;color:var(--bordeaux)}
+.gc-donnees table{margin-top:6px;border-collapse:collapse;font-size:13px}
+.gc-donnees td,.gc-donnees th{padding:3px 12px;border-bottom:1px solid var(--filet);text-align:right;font-variant-numeric:tabular-nums}
+figure.fig .graphe+figcaption,figure .gd-matrice~figcaption,figure .gd-flux~figcaption,figure .gd-arbre~figcaption,figure .gd-circuit~figcaption,figure .gd-anneaux~figcaption{margin-top:14px}
+svg.gc-mini{display:inline-block;vertical-align:middle}
+.gc-mini .gcm-axe{stroke:#B9AFA0;stroke-width:1}
+.gc-mini .gcm-p{fill:none;stroke:var(--bordeaux);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+
+/* Schémas : matrices 2 × 2 */
+.gd-matrice{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;gap:6px 8px;max-width:760px;margin:6px auto 0;font-family:var(--sans);text-align:left}
+.gm-axe-y{grid-row:1;grid-column:1;display:flex;align-items:center;justify-content:center;position:relative}
+.gm-axe-y span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;font-weight:600;color:var(--encre);white-space:nowrap}
+.gm-axe-y::before{content:'';position:absolute;left:50%;top:0;bottom:0;border-left:1.5px solid var(--gris);transform:translateX(-11px)}
+.gm-axe-y::after{content:'';position:absolute;top:-2px;left:calc(50% - 15px);border:4.5px solid transparent;border-bottom:7px solid var(--gris);border-top:0}
+.gm-grille{grid-row:1;grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gm-case{background:var(--papier);border:1px solid var(--filet);border-radius:8px;padding:12px 14px}
+.gm-case.gm-t1{background:#F4F1E6}.gm-case.gm-t2{background:#F6EADF}.gm-case.gm-t3{background:#F7F4EC}.gm-case.gm-t4{background:#F6E2DE}
+.gm-titre{margin:0 0 4px;font-weight:600;font-size:15px;color:var(--encre);text-indent:0;line-height:1.35}
+.gm-desc{margin:0 0 6px;font-size:13.5px;line-height:1.45;color:var(--gris);font-style:italic;text-indent:0}
+.gm-action{margin:0;font-size:13.5px;line-height:1.45;color:var(--encre);text-indent:0}
+.gm-action span{color:var(--bordeaux);font-weight:700}
+.gm-axe-x{grid-row:2;grid-column:2;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--gris);border-top:1.5px solid var(--gris);padding-top:5px;position:relative}
+.gm-axe-x::after{content:'';position:absolute;right:-2px;top:-5.5px;border:4.5px solid transparent;border-left:7px solid var(--gris);border-right:0}
+.gm-axe-x span:nth-child(2){font-weight:600;color:var(--encre)}
+@media (max-width:560px){.gm-grille{grid-template-columns:1fr}.gd-matrice{grid-template-columns:1fr}.gm-axe-y{display:none}.gm-axe-x{grid-column:1}}
+
+/* Schémas : flux successifs */
+.gd-flux{list-style:none;margin:8px auto 0;padding:0;max-width:560px;font-family:var(--sans);text-align:left}
+.gf-etape{background:var(--papier);border:1px solid var(--filet);border-left:3px solid var(--bordeaux);border-radius:6px;padding:9px 14px}
+.gf-etape p{margin:0;font-size:14px;line-height:1.5;color:#3B3732;text-indent:0}
+.gf-etape b{color:var(--encre)}
+.gf-fin{border-left-color:var(--bordeaux-fonce);background:#F6EADF}
+.gf-fleche{position:relative;padding:8px 0 8px 34px;font-size:13px;line-height:1.4;color:var(--gris);font-style:italic}
+.gf-fleche::before{content:'';position:absolute;left:18px;top:3px;bottom:7px;border-left:1.5px solid var(--gris)}
+.gf-fleche::after{content:'';position:absolute;left:13.5px;bottom:2px;border:5px solid transparent;border-top:7px solid var(--gris);border-bottom:0}
+
+/* Schémas : arbre de décision */
+.gd-arbre{max-width:620px;margin:8px auto 0;font-family:var(--sans);text-align:left}
+.gd-arbre p{margin:0;text-indent:0}
+.gd-arbre .ga-q{display:inline-block;background:var(--papier);border:1px solid var(--filet2);border-radius:8px;padding:8px 13px;font-size:14px;line-height:1.45;font-weight:600;color:var(--encre)}
+.gd-arbre ul{list-style:none;margin:0;padding:0 0 0 26px;position:relative}
+.gd-arbre li{position:relative;padding:10px 0 0 22px}
+.gd-arbre li::before{content:'';position:absolute;left:0;top:0;bottom:0;border-left:1.5px solid var(--filet2)}
+.gd-arbre li:last-child::before{bottom:auto;height:30px}
+.gd-arbre li::after{content:'';position:absolute;left:0;top:30px;width:16px;border-top:1.5px solid var(--filet2)}
+.gd-arbre .ga-r{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--bordeaux);margin:0 10px 4px 0;vertical-align:middle}
+.gd-arbre .ga-f{display:inline-block;vertical-align:middle;border-radius:8px;padding:7px 12px;font-size:14px;line-height:1.45;background:var(--encart2);color:var(--encre)}
+.gd-arbre .ga-immo{background:#E8EEF6}.gd-arbre .ga-stock{background:#F6EADF}
+
+/* Schémas : circuit économique */
+.gd-circuit{max-width:760px;margin:6px auto 0;font-family:var(--sans);text-align:left}
+.gc-svg{display:block;width:100%;height:auto}
+.gd-circuit .gci-l{stroke:#B9AFA0;stroke-width:2.5;transition:stroke .15s}
+.gd-circuit .gci-n circle{fill:var(--papier);stroke:var(--bordeaux);stroke-width:1.8}
+.gd-circuit .gci-n text{font-size:14px;font-weight:700;fill:var(--bordeaux);text-anchor:middle;font-family:var(--sans)}
+.gd-circuit .gci-a rect{fill:var(--papier);stroke:var(--encre);stroke-width:1.5}
+.gd-circuit .gci-a text{font-size:15px;font-weight:600;fill:var(--encre);text-anchor:middle;font-family:var(--sans)}
+.gd-circuit .gci-a,.gd-circuit .gci-n{cursor:pointer;outline:none}
+.gd-circuit.gci-focus .gci-l{stroke:#E3DCCD}
+.gd-circuit.gci-focus .gci-l.gci-actif{stroke:var(--bordeaux)}
+.gd-circuit.gci-focus .gci-a.gci-actif rect{fill:#F6EADF;stroke:var(--bordeaux)}
+.gd-circuit.gci-focus .gci-n.gci-actif circle{fill:var(--bordeaux)}
+.gd-circuit.gci-focus .gci-n.gci-actif text{fill:#fff}
+.gci-liste{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 22px;font-size:13.5px;line-height:1.5;color:#3B3732}
+.gci-liste li{display:flex;gap:10px;align-items:flex-start;padding:5px 6px;border-radius:6px;cursor:default}
+.gci-liste li.gci-actif{background:#F6EADF}
+.gci-num{flex:0 0 22px;height:22px;border-radius:50%;border:1.5px solid var(--bordeaux);color:var(--bordeaux);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.gci-liste b{color:var(--encre);font-weight:600}
+
+/* Schémas : parties prenantes en cercles */
+.gd-anneaux{max-width:760px;margin:6px auto 0;font-family:var(--sans);text-align:left}
+.gpa-svg .gpa-c3{fill:#F4F1E9;stroke:#B9AFA0;stroke-width:1.5}
+.gpa-svg .gpa-c2{fill:#EFE6DA;stroke:#B9AFA0;stroke-width:1.5}
+.gpa-svg .gpa-c1{fill:#E8D9CF;stroke:#B9AFA0;stroke-width:1.5}
+.gpa-svg .gpa-sep{stroke:#A79D8E;stroke-width:1.2;stroke-dasharray:3 5}
+.gpa-svg .gpa-centre{fill:var(--papier);stroke:var(--bordeaux);stroke-width:1.8}
+.gpa-svg .gpa-ct{font-size:16px;font-weight:700;fill:var(--bordeaux);text-anchor:middle}
+.gpa-svg .gpa-n{font-size:14px;fill:var(--encre);text-anchor:middle}
+.gpa-svg .gpa-s{font-size:16px;font-weight:700;fill:var(--bordeaux);text-anchor:middle;letter-spacing:.03em}
+.gpa-liste{display:none;margin:10px 0 0;padding-left:1.2em;font-size:14px;line-height:1.55;color:#3B3732}
+.gpa-liste li{margin-bottom:6px}
+.gpa-r{color:var(--gris);font-size:12.5px}
+@media (max-width:620px){.gd-anneaux .gpa-svg{display:none}.gpa-liste{display:block}}
+
+.graphe [hidden]{display:none!important}
+main .gd-matrice p,main .gd-flux p,main .gd-flux li,main .gd-arbre p,main .gci-liste li,main .gpa-liste li{text-align:left!important;text-indent:0;hyphens:manual;-webkit-hyphens:manual}
+main .gm-desc,main .gm-action{line-height:1.45!important}
+main .gm-titre{line-height:1.35!important}
+main .gf-etape p{line-height:1.5!important}
+main .gci-liste li,main .gpa-liste li{line-height:1.5!important}
+main .gd-arbre .ga-q,main .gd-arbre .ga-f{line-height:1.45!important}
+@media (max-width:560px){.gd-circuit .gc-svg{display:none}.gci-liste{margin-top:4px}}

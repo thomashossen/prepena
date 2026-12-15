@@ -1,4 +1,5 @@
 """Écriture des pages du site."""
+import graphes_cours
 import os, re, json, html, csv, unicodedata
 from bs4 import BeautifulSoup
 import gabarit, cours
@@ -52,13 +53,10 @@ def notes_html(notes):
 
 
 FIGURES = {
-    'solow': ('apres', 'Solow', 'L’état stationnaire du modèle de Solow'),
-    'islm': ('apres', 'ISLM', 'Politiques budgétaire et monétaire dans le modèle IS/LM'),
     'asad': ('avant', 'asad-exo', 'Chocs de demande et d’offre dans le modèle AS/AD'),
     'phillips': ('avant', 'infl-exo', 'La courbe de Phillips augmentée des anticipations'),
-    'lorenz': ('apres', 'GINI', 'Courbe de Lorenz et indice de Gini'),
-    'options': ('apres', 'straddle', 'Profil de gain des stratégies optionnelles'),
 }
+# les dessins TikZ du cours sont remplacés par des graphiques interactifs : voir graphes_cours.py
 
 
 def placer_figures(h):
@@ -123,10 +121,13 @@ def page_cours(p, prec, suiv, bib, maths):
              f'<div class="cadre">{plan_chapitre(ch, url, r)}{main}{droite}</div>')
     html_ = maths(html_).replace('{{RACINE}}', r)
     html_, figs = placer_figures(html_)
+    html_, graphes = graphes_cours.remplacer(html_)
     titre = re.sub(r'<[^>]+>', '', f'{p["id"]} {p["titre_h"]}') + " — Prép’ENA"
     sc = ('assets/vendor/katex/katex.min.js', 'assets/js/eco/compat.js', 'assets/js/eco/stats.js', 'assets/js/eco/flash.js', 'assets/js/eco/figures.js') if p.get('eco') else ()
     if figs:
         sc = sc + ('assets/js/figures-prepena.js',)
+    if graphes:
+        sc = sc + ('assets/js/graphes-cours.js',)
     return gabarit.document(titre, r, html_, 'cours', description=re.sub(r'<[^>]+>', '', p['titre_h']), scripts=sc)
 
 
@@ -147,7 +148,9 @@ def page_chapitre(ch, bib, maths, premiere):
     h.append('</main>')
     corps = gabarit.bandeau(r, ch['num'], ch['titre'], ch['url']) + f'<div class="cadre">{plan_chapitre(ch, url, r)}{"".join(h)}</div>'
     corps = maths(corps).replace('{{RACINE}}', r)
-    return gabarit.document(f'Chapitre {ch["num"]} · {ch["titre"]} — Prép’ENA', r, corps, 'cours')
+    corps, graphes = graphes_cours.remplacer(corps)
+    return gabarit.document(f'Chapitre {ch["num"]} · {ch["titre"]} — Prép’ENA', r, corps, 'cours',
+                            scripts=('assets/js/graphes-cours.js',) if graphes else ())
 
 
 def page_simple(url, titre, contenu, actif, description='', scripts=(), katex=False):

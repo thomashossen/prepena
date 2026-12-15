@@ -237,7 +237,8 @@ def lier(t):
         out.append(f' <a class="lien-ref" href="{esc(u)}">{lab}</a>')
         pos = m.end()
     out.append(esc(t[pos:]))
-    return ''.join(out).strip()
+    # italique des titres (références corrigées) : seule balise conservée
+    return re.sub(r'&lt;(/?)em&gt;', r'<\1em>', ''.join(out).strip())
 
 
 # ----------------------------------------------------------------------------- bibliographie des corrigés
@@ -371,14 +372,41 @@ def bibliographie(refs):
         # deux références collées : coupure après une adresse suivie d'un nouvel auteur daté
         t = t.replace('\u200b', '').replace('136146.\x01TBF\x02', '136–146').replace('136146.', '136–146.')
         coupes = [m.end(1) for m in re.finditer(r'(https?://\S+)\s+(?=[A-ZÉ][^()]{2,90}?\(\d{4}[^)]*\)\.)', t)]
+        # deux références sans adresse collées : « … 219-237. Bénassy-Quéré, A., … (2019). … », « … RTBF Slate. (2014, août 7). … »
+        for m_ in re.finditer(r'(?<=[.?!»”\x02])\s+(?=(?:[A-ZÉÀ][\w’\'-]+(?:\s[\w’\'-]+)?,\s(?:[A-ZÉ]\.\s?-?){1,3}[^()]{0,160}?|[A-ZÉ][\w’\'-]{1,30}\.\s)\(\d{4}[^)]{0,20}\)\.)', t):
+            if m_.start() > 25 and re.search(r'\(\d{4}', t[:m_.start()]):
+                coupes.append(m_.start())
+        coupes = sorted(set(coupes))
         debut = 0
         for c in coupes:
             morceaux.append(t[debut:c])
             debut = c
         morceaux.append(t[debut:])
+    # une référence coupée sur plusieurs paragraphes dans la source : la suite (titre seul, revue, adresse) rejoint son début
+    recolles = []
+    for t in morceaux:
+        brut = re.sub(r'[\x01\x02\x03]', '', t).strip()
+        sans_url = re.sub(r'https?://\S+', '', brut).strip()
+        debut_ref = re.match(r'^[^()]{1,260}?\((?:\d{4}|s\.\s?d\.|n\.\s?d\.|sans date)', sans_url) is not None
+        suite = False
+        if recolles and not debut_ref:
+            p_ = re.sub(r'[\x01\x02\x03]', '', recolles[-1]).strip()
+            p_url = re.search(r'https?://', p_) is not None
+            if not sans_url:
+                suite = True                                   # adresse seule
+            elif re.search(r'\((?:\d{4}|s\.\s?d\.)[^)]*\)\.?$', p_):
+                suite = True                                   # le début ne contient que les auteurs et l'année
+            elif not p_url and (not p_.endswith('.') or t.lstrip().startswith('\x01') or sans_url[:1].islower() or len(sans_url) < 80):
+                suite = True                                   # titre, revue ou éditeur sur la ligne suivante
+        if suite:
+            recolles[-1] = recolles[-1].rstrip() + ' ' + t.strip()
+        else:
+            recolles.append(t)
+    morceaux = recolles
+    import annales_dois
     vus, sortie = set(), []
     for t in morceaux:
-        h = _une_ref(t)
+        h = _une_ref(annales_dois.completer(t))
         k = _cle_tri(h)[:80]
         if k in vus:
             continue

@@ -373,6 +373,7 @@ ADMIN = re.compile(r'prepa-isp|ISP\b|espace réservé|copies@|CONSIGNES PREALABL
 
 def typo(t, decimales=True):
     t = t.replace("'", '’')
+    t = re.sub(r'(?<![\w!])([dlnsjmtcDLNSJMTC]|[Qq]u|[Jj]usqu|[Ll]orsqu|[Pp]uisqu)!(?=[a-zàâäçéèêëîïôöûùüœh])', r'\1’', t)
     t = re.sub(r'(?<=\b[lLdDjJnNsScCmMtT])"(?=[A-Za-zÀ-ÿ])|(?<=\bqu)"(?=[A-Za-zÀ-ÿ])|(?<=\bQu)"(?=[A-Za-zÀ-ÿ])', '’', t)
     t = re.sub(r'(?<=[^\s (\[«/])\s*([;!?])(?=[\s )\]»,.]|$)', NBSP + r'\1', t)
     t = re.sub(r'(?<=[^\s (\[«/\d])\s*(:)(?=[\s )\]»]|$)', NBSP + r'\1', t)
@@ -785,6 +786,7 @@ class Corrige:
                     continue
             prec = el_ if el_.name == 'p' and not el_.get('class') else None
         h = str(soup_)
+        h = notes_de_tableau(h)
         return h, plan, refs, reperes
 
     def _img_src(self, src):
@@ -1093,7 +1095,7 @@ def enonce_dossier(rel):
 
 
 # ----------------------------------------------------------------------------- documents des dossiers
-DOC_RE = re.compile(r'^(?:#\s*)?Document\s*(?:n\s*°\s*)?(\d+)\s*[.:—–-]\s*(.*)$')
+DOC_RE = re.compile(r'^(?:#\s*)?(?:Document|DOCUMENT)\s*(?:n\s*°\s*|N\s*°\s*)?(\d+)\s*[.:—–-]\s*(.*)$')
 # éditeurs dont les textes sont librement réutilisables (administrations, institutions publiques, auteur du site)
 EDITEURS_OUVERTS = re.compile(
     r'(?i)^\W*(INSEE|Eurostat|DARES|DREES|France Stratégie|Cour des comptes|La Cour des comptes|Sénat|Assemblée nationale|L[ée]gi[Ff]rance|'
@@ -1111,9 +1113,89 @@ DOMAINES_OUVERTS = re.compile(r'https?://\s*(?:[\w-]+\.)*(gouv\.fr|insee\.fr|ban
                               r'cae-eco\.fr|strategie\.gouv\.fr|legifrance\.gouv\.fr)\b', re.I)
 
 
+# Publications sous licence libre (CC BY) bien qu'éditées par un organisme dont le catalogue n'est pas libre par défaut
+LICENCE_LIBRE = re.compile(r'da2bbd99-fr')
+
+
 def editeur_ouvert(ref, debut=''):
+    if LICENCE_LIBRE.search(ref) or LICENCE_LIBRE.search(debut[:1200]):
+        return True
     return bool(EDITEURS_OUVERTS.search(ref) or DOMAINES_OUVERTS.search(ref) or DOMAINES_OUVERTS.search(debut[:400])
                 or re.search(r'France Stratégie|Économie et statistique', ref))
+
+
+NOTE_TAB = re.compile(r'(?i)^\s*(champ|sources?|lecture|clé de lecture|guide de lecture|notes?|unité|données|avertissement|note de lecture|périmètre)\b\s*[:.]')
+
+
+def notes_de_tableau(h):
+    """Notes, champ, source et lecture qui suivent un tableau : regroupés sous le tableau, en petit."""
+    soup = BeautifulSoup(h, 'html.parser')
+    blocs_ = [c for c in soup.contents if isinstance(c, Tag)]
+    i = 0
+    modif = False
+    while i < len(blocs_):
+        b_ = blocs_[i]
+        est_tab = b_.name == 'table' or (b_.name == 'div' and 'tableau' in (b_.get('class') or [])) or (b_.name in ('div', 'figure') and b_.find('table') is not None)
+        if not est_tab:
+            i += 1
+            continue
+        pris = []
+        j = i + 1
+        while j < len(blocs_):
+            c_ = blocs_[j]
+            t_ = c_.get_text(' ').strip()
+            if c_.name in ('ol', 'ul') and all(len(li.get_text()) < 450 for li in c_.find_all('li', recursive=False)) and (pris or len(c_.find_all('li', recursive=False)) >= 1) \
+                    and (pris or re.search(r'\d', t_) or len(t_) < 900):
+                pris.append(c_)
+            elif c_.name == 'p' and t_ and (NOTE_TAB.match(t_) or (pris and pris[-1].name in ('ol', 'ul') and re.match(r'^[<>≤≥(a-zà-ÿ]', t_) and len(t_) < 300)):
+                pris.append(c_)
+            elif c_.name == 'p' and t_ and len(t_) < 450 and re.match(r'^\d{1,2}\s*[.)]\s+\S', t_) and (pris or j == i + 1):
+                pris.append(c_)
+            elif c_.name == 'p' and t_ and pris and pris[-1].name == 'p' and re.match(r'^\d{1,2}\s*[.)]\s', pris[-1].get_text().strip()) \
+                    and re.match(r'^[<>≤≥(a-zà-ÿ]', t_) and len(t_) < 300:
+                pris.append(c_)
+            else:
+                break
+            j += 1
+        if pris and not (len(pris) == 1 and pris[0].name in ('ol', 'ul') and not re.search(r'\d|%', pris[0].get_text())):
+            boite = soup.new_tag('div')
+            boite['class'] = ['tab-notes']
+            b_.insert_after(boite)
+            for c_ in pris:
+                t_ = c_.get_text().strip()
+                m_num = re.match(r'^(\d{1,2})\s*[.)]\s+', t_) if c_.name == 'p' else None
+                if m_num:
+                    # note numérotée saisie comme paragraphe : élément d'une vraie liste numérotée
+                    if not (boite.contents and boite.contents[-1].name == 'ol' and boite.contents[-1].get('data-p')):
+                        ol_ = soup.new_tag('ol')
+                        ol_['data-p'] = '1'
+                        if m_num.group(1) != '1':
+                            ol_['start'] = m_num.group(1)
+                        boite.append(ol_)
+                    li_ = soup.new_tag('li')
+                    contenu = c_.decode_contents()
+                    contenu = re.sub(r'^\s*(?:<(strong|b|em|span)[^>]*>)?\s*' + m_num.group(1) + r'\s*[.)]\s*(?:</(?:strong|b|em|span)>)?\s*', '', contenu, count=1)
+                    li_.append(BeautifulSoup(contenu, 'html.parser'))
+                    boite.contents[-1].append(li_)
+                    c_.decompose()
+                    continue
+                # suite d'une note coupée (« …, » puis « >D9 : … ») : rattachée au dernier élément de la liste précédente
+                if c_.name == 'p' and boite.contents and boite.contents[-1].name in ('ol', 'ul') and re.match(r'^[<>≤≥(a-zà-ÿ]', c_.get_text().strip()):
+                    dernier = boite.contents[-1].find_all('li', recursive=False)[-1]
+                    dernier.append(' ')
+                    for x in list(c_.contents):
+                        dernier.append(x)
+                    c_.decompose()
+                else:
+                    boite.append(c_.extract())
+            modif = True
+            i = j
+        else:
+            i += 1
+    if modif:
+        for ol_ in soup.select('ol[data-p]'):
+            del ol_['data-p']
+    return str(soup) if modif else h
 
 
 def notes_en_fin(h):
@@ -1141,9 +1223,15 @@ def notes_en_fin(h):
             del blocs_[k]
             continue
         k += 1
+    lignes = []
     for n_ in notes:
-        n_['class'] = ['doc-note']
-    soup.append(BeautifulSoup('<div class="doc-notes">' + ''.join(str(n_) for n_ in notes) + '</div>', 'html.parser'))
+        num = n_.contents[0].get_text().strip()
+        n_.contents[0].extract()
+        contenu_ = n_.decode_contents().strip()
+        # adresses écrites en clair : rendues cliquables (hors liens existants)
+        contenu_ = re.sub(r'(?<!href=")(?<!">)(https?://[^\s<]+[^\s<.,;)])', r'<a href="\1">\1</a>', contenu_)
+        lignes.append(f'<p class="doc-note"><span class="dn-n">{num}</span><span class="dn-t">{contenu_}</span></p>')
+    soup.append(BeautifulSoup('<div class="doc-notes">' + ''.join(lignes) + '</div>', 'html.parser'))
     return str(soup)
 
 
@@ -1175,11 +1263,86 @@ def documents(rel):
         if len(occ[k]) == 1:
             ref = re.sub(r'\s+\d{1,3}$', '', ref).strip()
         corps = b[i + 1:fin]
+        # images ancrées dans la ligne d'en-tête (graphique placé dans le paragraphe du titre) : rendues au corps
+        imgs_tete = b[i][1].find_all('img')
+        if imgs_tete:
+            figs_ = []
+            for im_ in imgs_tete:
+                p_ = BeautifulSoup('<p></p>', 'html.parser').p
+                p_.append(im_.extract())
+                figs_.append(('p', p_, None, None))
+            # placées après le titre propre du graphique s'il suit l'en-tête (paragraphe court en gras)
+            pos_ = 1 if corps and corps[0][0] == 'p' and len(txt(corps[0][1])) < 140 and corps[0][1].find(['strong', 'b']) is not None else 0
+            corps = corps[:pos_] + figs_ + corps[pos_:]
         # titre courant de page (répétition du titre du document suivant) en fin de bloc
-        if corps and len(txt(corps[-1][1])) < 160 and corps[-1][0] == 'p' and j + 1 < len(debuts):
+        if corps and len(txt(corps[-1][1])) < 160 and corps[-1][0] in ('p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6') and j + 1 < len(debuts):
             suiv = txt(b[debuts[j + 1][0]][1])
             if cle_para(txt(corps[-1][1]))[:25] and cle_para(txt(corps[-1][1]))[:25] in cle_para(suiv):
                 corps = corps[:-1]
+        # auteur, revue et titre original sur les lignes courtes qui suivent l'en-tête
+        ajout_ref = []
+        while corps and len(ajout_ref) < 3:
+            t0 = txt(corps[0][1]) or ''
+            f0 = formes(corps[0][1]) if corps[0][0] == 'p' else {}
+            jetons_ = re.findall(r"[\w’'.-]+", t0)
+            nom_seul = 0 < len(jetons_) <= 14 and len(t0) < 140 and \
+                sum(1 for j_ in jetons_ if j_[:1].isupper() or j_ in ('et', 'de', 'van', 'von', 'der', 'da', 'del')) >= 0.85 * len(jetons_)
+            if corps[0][0] == 'p' and 0 < len(t0) < 260 and (nom_seul or (f0.get('ital') and re.search(r'(19|20)\d\d|vol\.|n°|pp?\.', t0)) or re.match(r'(?i)^(extrait|traduction|titre original)', t0)):
+                ajout_ref.append(re.sub(r'\s*\**\s*Extrait\s*\**\s*:?\s*$', '', t0).strip())
+                corps = corps[1:]
+            else:
+                break
+        if ajout_ref:
+            ref = (ref.rstrip(' .') + '. ' + '. '.join(x.rstrip(' .') for x in ajout_ref if x) + '.').strip()
+        # adresse du document sur la ligne qui suit l'en-tête (« … Accessible sur » puis l'adresse seule)
+        def _ligne_adresse(bloc):
+            t_ = txt(bloc) or ''
+            a_ = bloc.find('a', href=re.compile(r'^https?://'))
+            reste_ = re.sub(r'https?\s?://\S+|\[|\]|[\w.-]+\.(?:pdf|html?|php|aspx?)\S*|\s', '', t_)
+            # adresse coupée en plusieurs liens successifs : rien hors des liens
+            if a_ is not None:
+                hors_ = ''.join(str(x) for x in bloc.find_all(string=True) if x.find_parent('a') is None)
+                if not re.sub(r'[\s\[\]().,;:]', '', hors_):
+                    reste_ = ''
+            if (a_ is not None or re.search(r'https?\s?://', t_)) and len(re.sub(r'[^A-Za-zÀ-ÿ]', '', reste_)) < 4:
+                if a_ is not None:
+                    return a_['href']
+                return re.search(r'https?\s?://\S+', t_).group(0).replace(' ', '').rstrip(').,;]')
+            return None
+        # « Accessible sur : adresse (pages 19-20) » en tête du document, seul ou suivi du début du texte
+        if corps and not re.search(r'https?://', ref):
+            el0_ = corps[0][1]
+            t0_ = txt(el0_) or ''
+            if re.match(r'(?is)^\s*(?:Accessible|Disponible)\s+(?:sur|à l’adresse)\s*:?\s*https?\s?://', t0_):
+                a0_ = el0_.find('a', href=re.compile(r'^https?://'))
+                m_u = re.search(r'https?\s?://\S+(?:(?<=[-/_.=?&])\s+[^\s(]+)*', t0_)
+                u0_ = a0_['href'] if a0_ is not None else re.sub(r'\s+', '', m_u.group(0)).rstrip(').,;')
+                pages_ = re.match(r'\s*(\((?:pages?|p\.)[^)]*\))', t0_[m_u.end():], re.I) if m_u else None
+                ref = ref.rstrip(' .') + (' ' + pages_.group(1) if pages_ else '') + ' ' + u0_
+                # retrait de la mention et de l'adresse en tête du bloc
+                h0_ = el0_.decode_contents()
+                h0_ = re.sub(r'^\s*(?:<[^>]+>\s*)*(?:Accessible|Disponible)\s+(?:sur|à l’adresse)\s*:?\s*(?:</?[^>]+>\s*)*', '', h0_, count=1)
+                if a0_ is not None:
+                    h0_ = h0_.replace(str(a0_), '', 1)
+                h0_ = re.sub(r'^\s*(?:<[^>]+>\s*)*https?\s?://\S+(?:(?<=[-/_.=?&])\s+[^\s(<]+)*', '', h0_, count=1)
+                h0_ = re.sub(r'^\s*(?:</?[^>]+>\s*)*\((?:pages?|p\.)[^)]*\)', '', h0_, count=1, flags=re.I)
+                # fin d'adresse coupée restée en tête du texte : retirée si elle termine bien l'adresse extraite
+                for _ in range(3):
+                    m_frag = re.match(r'^\s*((?:</?[^>]+>\s*)*)([\w\-./?=&%#~]{6,})', h0_)
+                    if m_frag and ('/' in m_frag.group(2) or m_frag.group(2).count('-') >= 2) and m_frag.group(2) in u0_:
+                        h0_ = h0_[m_frag.end():]
+                        h0_ = re.sub(r'^\s*(?:</?[^>]+>\s*)*\((?:pages?|p\.)[^)]*\)', '', h0_, count=1, flags=re.I)
+                    else:
+                        break
+                if re.sub(r'<[^>]+>|\s', '', h0_):
+                    el0_.clear()
+                    el0_.append(BeautifulSoup(h0_.strip(), 'html.parser'))
+                else:
+                    corps = corps[1:]
+        while corps and _ligne_adresse(corps[0][1]):
+            u_ = _ligne_adresse(corps[0][1])
+            ref = re.sub(r'\s*(Accessible|Disponible)\s+sur\s*:?\s*$', '', ref).rstrip() + ' ' + u_
+            corps = corps[1:]
         if corps and re.match(r'(?i)^source\s*:', txt(corps[0][1])):
             ref = ref + ' — ' + txt(corps[0][1])
             src = txt(corps[0][1])
@@ -1214,7 +1377,7 @@ def documents(rel):
                 for x in [el] + el.find_all(True):
                     x.attrs = {k2: v for k2, v in x.attrs.items() if k2 in ('href', 'src', 'alt', 'class', 'data-d', 'colspan', 'rowspan', 'start')}
                 html.append(str(el))
-        h = notes_en_fin('\n'.join(html))
+        h = notes_de_tableau(notes_en_fin('\n'.join(html)))
         h = re.sub(r'<img [^>]*src="([^"]+)"[^>]*>', lambda mm: Corrige._img_src(None, mm.group(1)), h)
         res.append(dict(k=k, ref=typo(ref, False), ouvert=editeur_ouvert(ref, ' '.join(textes)) or editeur_ouvert(src), html=h,
                         texte=' '.join(textes)))
@@ -1640,6 +1803,16 @@ def principal():
             os.remove(os.path.join(MEDIA, nom))
     os.makedirs(SORTIE, exist_ok=True)
     garde = [e for e in garde if e['concours'] not in RETIRES and e['type'] not in ('maths', 'compta', 'qcm')]
+    # corrections de fond (erreurs avérées)
+    import annales_corrections
+    n_corr = 0
+    for e in garde:
+        for s_ in e['sujets']:
+            s_['corrige'], k_, manq_ = annales_corrections.appliquer(s_['corrige'], e['id'], s_['n'])
+            n_corr += k_
+            for m_ in manq_:
+                print('CORRECTION ANNALE introuvable', e['id'], s_['n'], m_)
+    print(n_corr, 'corrections de fond appliquées aux corrigés')
     # plans réécrits (2 parties × 2 sous-parties ; × 2 sous-sous-parties et propositions pour les notes)
     import annales_plans, annales_plans_donnees
     fiches_plan = {} if os.environ.get('PREPENA_SANS_PLANS') else {i: fp for fp in annales_plans_donnees.PLANS.values() for i in fp['ids']}
@@ -1660,6 +1833,12 @@ def principal():
                 print('PLAN', e['id'], s_['n'], av_)
             if not annales_plans.verifier_structure(h_, note=e['type'] == 'note'):
                 print('PLAN NON CONFORME', e['id'], s_['n'])
+    import annales_liens
+    import annales_graphes
+    for e in garde:
+        for doc_ in e.get('documents') or []:
+            annales_liens.appliquer(doc_, e['id'])
+            annales_graphes.appliquer(doc_)
     import annales_sources
     for e in garde:
         for s_ in e['sujets']:
