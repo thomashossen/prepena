@@ -228,7 +228,8 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
         n = sum(1 for p in pages if p['chap'] is ch)
         cartes.append(f'<a class="carte{" prepa" if ch["prepa"] else ""}" href="{ch["url"]}" data-chapitre="{ch["num"]}"><div class="num">{int(ch["num"]):02d}</div><div class="t">{esc(ch["titre"])}</div>'
                       f'<div class="d">{"En préparation" if ch["prepa"] else "Lu à <span data-pct-chap=" + chr(34) + ch["num"] + chr(34) + ">0</span>" + NB + "%"}</div></a>')
-    outils = [('glossaire.html', 'Glossaire', 'Les notions du cours et leur définition'), ('auteurs.html', 'Auteurs', 'Les grands noms et les pages qui les citent'),
+    outils = [('progression.html', 'Ma progression', 'Votre concours, votre planning et vos questions à revoir'),
+              ('glossaire.html', 'Glossaire', 'Les notions du cours et leur définition'), ('auteurs.html', 'Auteurs', 'Les grands noms et les pages qui les citent'),
               ('qrc.html', 'QRC', 'Les questions à réponse courte et le mode entraînement'), ('annales.html', 'Annales', 'Sujets de concours et concours blancs corrigés'),
               ('problemes.html', 'Problèmes', 'Exercices chiffrés aux valeurs renouvelables'), ('chiffres-clefs.html', 'Chiffres clefs', 'Les données à connaître, datées et sourcées'),
               ('chronologie.html', 'Chronologie', 'Auteurs, courants et grands faits économiques')]
@@ -279,9 +280,11 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
     ecrire_fichier(base, 'problemes.html', page_simple('problemes.html', 'Problèmes', ''.join(c), 'problemes'))
 
     # ---------- progression ----------
-    corps = ('<h1 class="titre">Ma progression</h1><p class="prose">Votre progression est enregistrée dans ce navigateur : pages lues, questions réussies, entraînements aux QRC. Rien n’est envoyé sur Internet.</p>'
-             '<div id="progression"></div>')
-    ecrire_fichier(base, 'progression.html', page_simple('progression.html', 'Ma progression', corps, '', scripts=('assets/js/page-progression.js',)))
+    corps = ('<h1 class="titre">Ma progression</h1>'
+             '<p class="prose">Choisissez le concours que vous préparez : vous obtenez le planning des pages à travailler, le programme officiel rubrique par rubrique, vos questions de compréhension à revoir et les sujets d’annales correspondants.</p>'
+             '<div id="progression"><noscript><p class="prose">Cette page a besoin de JavaScript.</p></noscript></div>')
+    ecrire_fichier(base, 'progression.html', page_simple('progression.html', 'Ma progression', corps, '', description='Planning de révision par concours, programme officiel et questions à revoir', katex=True,
+                                                      scripts=('assets/js/concours-donnees.js', 'assets/js/qcm-donnees.js', 'assets/js/page-progression.js')))
 
     # ---------- plan du site ----------
     c = ['<h1 class="titre">Plan du site</h1>']

@@ -140,7 +140,7 @@ def typo_fr(t):
     t = re.sub(r'(\d)\s+(%|€|‰)', r'\1' + NBSP + r'\2', t)
     t = re.sub(r'(?<![\d.])(\d+)\.(\d+)(?![\d.])', r'\1,\2', t)  # décimale française (pas 5.2.1)
     t = re.sub(r'(?<![\d,.])(\d)(\d{3})(?=[\s\u00a0]+(?:milliards?|millions?)\b)', r'\1' + NBSP + r'\2', t)  # 2555 milliards → 2 555 milliards
-    t = re.sub(r'(?i)\b(web|industrie|version)(\s|\u00a0)(\d),(\d)\b', r'\1\2\3.\4', t)  # Web 3.0, industrie 4.0
+    t = re.sub(r'(?i)\b(web|industrie|version|Road)(\s|\u00a0)(\d),(\d)\b', r'\1\2\3.\4', t)  # Web 3.0, industrie 4.0
     t = re.sub(r'«\s*', '«' + NBSP, t)
     t = re.sub(r'\s*»', NBSP + '»', t)
     t = t.replace(NBSP + NBSP, NBSP)
@@ -321,6 +321,12 @@ class Conv:
                     buf.append(SYMB[name])
                     if name in ('og',):
                         while j < n and s[j] == ' ':
+                            j += 1
+                    elif name in ('oe', 'OE', 'ae', 'AE'):
+                        # Comme en LaTeX, l'espace qui suit une macro-lettre est absorbé : « c\oe ur » → « cœur »
+                        if s.startswith('{}', j):
+                            j += 2
+                        elif j < n and s[j] == ' ' and j + 1 < n and s[j + 1].isalpha():
                             j += 1
                     i = j
                     continue

@@ -441,7 +441,14 @@ html.kit-embed .context-block, html.kit-embed .context-block p, html.kit-embed .
 html.kit-embed .enum-list > li, html.kit-embed .card-body > p, html.kit-embed .sol-card p, html.kit-embed .sol-card li,
 html.kit-embed .calc-box p, html.kit-embed .calc-box li { font-size: 18px !important; line-height: 31px !important; }
 html.kit-embed .context-block { background: transparent !important; border-left: 3px solid #8A1E2C !important; padding: .2rem 0 .2rem 1.1rem !important; }
-</style>
+
+html.kit-plein, html.kit-plein body, html.kit-plein header, html.kit-plein main, html.kit-plein .card { background: #FFFDF8 !important; }
+html.kit-plein body .ctrls, html.kit-plein header .ctrls { background: transparent !important; border: 0 !important; border-bottom: 1px solid #D9D2C3 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 0 1rem !important; }
+html.kit-plein header .header-inner { padding-bottom: 0 !important; }
+html.kit-plein .context-block, html.kit-plein .context-block p, html.kit-plein .q-text, html.kit-plein .q-content,
+html.kit-plein .enum-list > li, html.kit-plein .card-body > p, html.kit-plein .sol-card p, html.kit-plein .sol-card li,
+html.kit-plein .calc-box p, html.kit-plein .calc-box li { font-size: 18px !important; line-height: 31px !important; }
+html.kit-plein .context-block { background: transparent !important; border-left: 3px solid #8A1E2C !important; padding: .2rem 0 .2rem 1.1rem !important; }</style>
 <link rel="stylesheet" href="../assets/css/generateur-theme.css">
 </head>
 <body>
@@ -2604,6 +2611,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
 <!-- KIT2:JS:END -->
 <script>
 (function () {
+  if (!/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('kit-plein');
   /* titres du corrigé « 2. a) Titre » : pastilles comme dans l'énoncé */
   function numeroter(racine) {
     var dernier = null;
@@ -2645,10 +2653,67 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
     /* et espace fine insécable des milliers (absente de Literata) → espace insécable, comme dans le cours */
     l.forEach(function (t) { t.nodeValue = t.nodeValue.replace(/([A-Za-zÀ-ÖØ-öø-ÿŒœ])'(?=[A-Za-zÀ-ÖØ-öø-ÿŒœ0-9])/g, '$1\u2019').replace(/\u202f/g, '\u00a0'); });
   }
+  /* réglages : on ne laisse dans la barre que le numéro et « Générer » ; le reste se replie sous « Modifier les paramètres » */
+  function alleger() {
+    var c = document.querySelector('header .ctrls');
+    if (!c || c.getAttribute('data-allege')) return;
+    c.setAttribute('data-allege', '1');
+    var kids = Array.prototype.slice.call(c.children), gen = c.querySelector('.btn-gen');
+    var iGen = kids.indexOf(gen);
+    var params = kids.filter(function (k, i) { return (iGen >= 0 && i > iGen) || k.classList.contains('btn-preset'); });
+    if (!params.length) return;
+    var det = document.createElement('details'); det.className = 'kit-params';
+    var sum = document.createElement('summary');
+    sum.textContent = (document.documentElement.lang || '').indexOf('en') === 0 ? 'Change the parameters' : 'Modifier les paramètres';
+    var corps = document.createElement('div'); corps.className = 'kit-params-corps';
+    params.forEach(function (k) { corps.appendChild(k); });
+    det.appendChild(sum); det.appendChild(corps); c.appendChild(det);
+  }
+  /* figures : couleurs et police de la charte du site */
+  var COUL = {'#0d1b2a': '#1D1B18', '#1a2e42': '#1D1B18', '#1e1e1e': '#1D1B18', '#16181d': '#1D1B18', '#5a5a5a': '#5E584F',
+    '#b94040': '#8A1E2C', '#b3261e': '#8A1E2C', '#c0392b': '#8A1E2C', '#a3271b': '#8A1E2C',
+    '#1a4f8a': '#2F6690', '#1f4e79': '#2F6690', '#1f5fa6': '#2F6690', '#2a6bc9': '#2F6690', '#2448c7': '#2F6690', '#7bafd4': '#8DB0CB',
+    '#2d6b4a': '#1f7a4d', '#2e7d32': '#1f7a4d', '#c9952a': '#d98e04', '#b07d1e': '#d98e04', '#d2711a': '#d98e04',
+    '#8a8a8a': '#8A8377', '#9a9a9a': '#8A8377', '#9a9488': '#8A8377',
+    '#e2ded5': '#E3DCCD', '#e2ddd2': '#E3DCCD', '#e2ded4': '#E3DCCD', '#e4e0d7': '#E3DCCD', '#d4cfc4': '#D9D2C3', '#eeeae0': '#EDE7DB', '#eee': '#EDE7DB', '#eeeeee': '#EDE7DB',
+    '#ffffff': '#FFFDF8', '#fff': '#FFFDF8', '#fcfcfc': '#FFFDF8', 'white': '#FFFDF8'};
+  var MOTS = {vert: '#1f7a4d', verte: '#1f7a4d', green: '#1f7a4d', bleu: '#2F6690', bleue: '#2F6690', blue: '#2F6690', rouge: '#8A1E2C', red: '#8A1E2C', orange: '#d98e04'};
+  function harmoniserTexte(racine) {
+    racine.querySelectorAll('[style*="color"]').forEach(function (e) {
+      if (e.getAttribute('data-harmo') || (e.closest && e.closest('svg, header, button'))) return;
+      e.setAttribute('data-harmo', '1');
+      var st = e.getAttribute('style');
+      st = st.replace(/#[0-9a-fA-F]{3,6}\b/g, function (m) { return COUL[m.toLowerCase()] || m; });
+      var mot = (e.textContent || '').trim().toLowerCase();
+      if (MOTS[mot]) st = st.replace(/(^|;)\s*color\s*:[^;]*/i, '$1color:' + MOTS[mot]);
+      e.setAttribute('style', st);
+    });
+  }
+  function harmoniser(racine) {
+    harmoniserTexte(racine);
+    racine.querySelectorAll('svg').forEach(function (s) {
+      if (s.getAttribute('data-harmo') || (s.closest && s.closest('button, header, .flag-btn'))) return;
+      s.setAttribute('data-harmo', '1');
+      s.querySelectorAll('*').forEach(function (e) {
+        ['stroke', 'fill', 'stop-color'].forEach(function (a) {
+          var v = e.getAttribute(a); if (!v) return;
+          var k = v.trim().toLowerCase(); if (COUL[k]) e.setAttribute(a, COUL[k]);
+        });
+        var st = e.getAttribute('style');
+        if (st && /#[0-9a-fA-F]{3,6}/.test(st)) e.setAttribute('style', st.replace(/#[0-9a-fA-F]{3,6}\b/g, function (m) { return COUL[m.toLowerCase()] || m; }));
+        if (e.tagName === 'text' || e.tagName === 'tspan') e.setAttribute('font-family', 'Public Sans, sans-serif');
+      });
+    });
+  }
+  if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    var mm = document.querySelector('main') || document.body;
+    if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;
     if (m) apostrophes(m);
+    var hd = document.querySelector('header');
+    if (hd) apostrophes(hd);
   }
   new MutationObserver(function () { tout(); }).observe(document.documentElement, { childList: true, subtree: true });
   if (document.readyState !== 'loading') tout(); else document.addEventListener('DOMContentLoaded', tout);

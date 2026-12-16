@@ -41,7 +41,7 @@ def bandeau(racine, num, titre, url_chap):
 
 def pied(racine):
     return (f'<footer class="pied">© Thomas Hossen · Tous droits réservés · <a href="{racine}plan-du-site.html">Plan du site</a> · '
-            f'<a href="{racine}bibliographie.html">Bibliographie générale</a> · <a href="{racine}progression.html">Ma progression</a></footer>')
+            f'<a href="{racine}bibliographie.html">Bibliographie générale</a></footer>')
 
 
 def document(titre, racine, corps, actif='cours', description='', katex=True, scripts=()):

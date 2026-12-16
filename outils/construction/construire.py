@@ -164,6 +164,8 @@ def main():
     ecrire.tout(RACINE_SITE, chapitres, pages, ctx, bib, maths)
     import finitions
     finitions.tout(RACINE_SITE)
+    import progression_donnees
+    progression_donnees.tout(RACINE_SITE)
     print(len(pages), 'pages ;', len(ctx.maths), 'formules ;', len(erreurs), 'erreurs KaTeX ;', len(ctx.dessins), 'dessins ;', len(ctx.avert), 'avertissements')
 
 

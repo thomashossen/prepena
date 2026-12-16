@@ -231,7 +231,7 @@ main .calc-box span.formula { font-size: 17px !important; line-height: 1.6 !impo
 { font-family: 'Public Sans', sans-serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #8A1E2C !important; text-align: left !important; }
 main .box-title { display: block; margin: 0 0 .5rem !important; }
 /* intertitres de l'énoncé (« Paramètres… », « Travail à faire ») et titre de la carte : même style que les titres d'étape */
-main .card-body > p[style*="font-weight:600"], main .card-body > p[style*="font-weight: 600"], main .card-body h3, main .card-body h4, main .card-header h2
+:root:root body main p[style*="font-weight:600"][style*="color:var(--navy)"], :root:root body main p[style*="font-weight: 600"][style*="color: var(--navy)"], main .card-body > p[style*="font-weight:600"], main .card-body > p[style*="font-weight: 600"], main .card-body h3, main .card-body h4, :root:root body main .card-header h2
 { font-family: 'Public Sans', sans-serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #8A1E2C !important; text-align: left !important; }
 main .card-body > p[style*="font-weight:600"], main .card-body > p[style*="font-weight: 600"] { margin: 1.4rem 0 .6rem !important; }
 /* légendes et notes sous les tableaux et graphiques */
@@ -254,4 +254,169 @@ main table mjx-container :is(mjx-mn:not(mjx-sqrt mjx-mn), mjx-mtext, mjx-mo:not(
 main table mjx-container mjx-mi > mjx-c { font-style: italic; }
 main table mjx-container[jax="CHTML"] { font-size: 100% !important; }
 /* graphiques des corrigés : axes et légendes en Public Sans, comme les figures du cours */
-main svg text { font-family: 'Public Sans', sans-serif !important; }
+:root:root body main svg text, :root:root body main svg tspan, :root:root body main svg text * { font-family: 'Public Sans', sans-serif !important; }
+/* --- Prép'ENA : barre de réglages allégée (paramètres repliés, numéro redondant masqué) --- */
+html header .ctrls, html.kit-embed body header .ctrls { background: transparent !important; border: 0 !important; border-bottom: 1px solid #D9D2C3 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 0 12px !important; gap: 8px 14px !important; }
+html .seed-badge { display: none !important; }
+/* figures : sans cadre ni fond propres, posées sur la page comme les figures du cours */
+:root:root body main svg { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+:root:root body main :is(.chart-container, .chart-wrap, .tree-container, .fig-wrap) { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+:root:root body main #enonce-actions { color: #1D1B18 !important; }
+:root:root.kit-embed, :root:root.kit-embed body, :root:root.kit-plein, :root:root.kit-plein body { background: #FFFDF8 !important; }
+.kit-params { flex-basis: 100%; margin: 2px 0 0; }
+.kit-params > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-family: 'Public Sans', sans-serif; font-size: 13.5px; font-weight: 600; color: #8A1E2C; }
+.kit-params > summary::-webkit-details-marker { display: none; }
+.kit-params > summary::before { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .15s; margin-right: 2px; }
+.kit-params[open] > summary::before { transform: rotate(45deg); }
+.kit-params-corps { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; padding: 12px 0 2px; }
+.kit-params-corps .ctrl-sep { flex-basis: 100%; height: 0 !important; background: none !important; border-top: 1px solid #EDE7DB; margin: 2px 0 !important; }
+.kit-params-corps .ctrl-note { flex-basis: 100%; font-family: 'Public Sans', sans-serif !important; font-size: 12.5px !important; color: #5E584F !important; margin: 0 !important; }
+
+/* --- pleine page --- */
+
+
+/* ==========================================================================
+   Générateur intégré à une page de cours (?embed=1, classe html.kit-plein) :
+   même typographie et même mise en page que les exercices du site
+   (texte en Source Serif 4 18 px, interligne 32 px, intitulés en Inter bleu,
+   questions numérotées (1), (2)…, corrigé replié sous un chevron).
+   ========================================================================== */
+html.kit-plein, html.kit-plein body { background: #F8F5EE !important; }
+
+html.kit-plein body { font-size: 18px !important; line-height: 32px !important; }
+
+html.kit-plein main { padding: 0 24px 24px !important; max-width: none !important; }
+
+
+/* réglages : une ligne discrète, sans aides */
+html.kit-plein header { padding: 12px 24px 0 !important; border-bottom: 0 !important; }
+
+html.kit-plein #controls-bar { border-top: 0 !important; padding: 0 !important; margin: 0 !important; background: transparent !important; }
+
+html.kit-plein .ctrls { display: flex !important; flex-wrap: wrap; align-items: flex-end; gap: 10px 18px !important; padding: 10px 14px !important; margin: 0 !important; background: #F1EBDF !important; border-radius: 0 !important; border: 0 !important; }
+
+html.kit-plein .ctrl-g { gap: 4px !important; }
+
+html.kit-plein .ctrl-tip, html.kit-plein .ctrl-vsep { display: none !important; }
+
+html.kit-plein .ctrl-lbl { font-size: 12px !important; }
+
+html.kit-plein .ctrl-inp, html.kit-plein .ctrl-sel { height: 32px !important; padding: 0 8px !important; font-size: 14px !important; }
+
+html.kit-plein .btn-gen { height: 32px !important; padding: 0 14px !important; font-size: 14px !important; margin: 0 !important; }
+
+html.kit-plein .btn-copy-seed { height: 32px !important; font-size: 12px !important; }
+
+
+/* barre d'actions : liens discrets */
+html.kit-plein .top-bar { margin: 18px 0 6px !important; padding: 0 !important; border: 0 !important; gap: 4px 18px !important; align-items: center !important; }
+
+html.kit-plein .top-bar-left { gap: 4px 18px !important; }
+
+html.kit-plein .btn-sm { border: 0 !important; background: transparent !important; padding: 2px 0 !important; color: #8A1E2C !important; font-size: 14px !important; font-weight: 500 !important; }
+
+html.kit-plein .btn-sm:hover { background: transparent !important; text-decoration: underline; text-underline-offset: 3px; }
+
+html.kit-plein .seed-badge { background: transparent !important; padding: 0 !important; font-size: 13px !important; color: #8A8377 !important; }
+
+
+/* énoncé : plus de carte, un intitulé comme celui des exercices du site */
+html.kit-plein .card { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; background: transparent !important; overflow: visible !important; }
+
+html.kit-plein .card-header { padding: 14px 0 4px !important; border: 0 !important; background: transparent !important; display: block !important; }
+
+html.kit-plein .card-header .tag { display: none !important; }
+
+html.kit-plein .card-header h2 { font-size: 16px !important; font-weight: 600 !important; color: #8A1E2C !important; margin: 0 !important; line-height: 20px !important; }
+
+html.kit-plein .card-body { padding: 0 !important; font-size: 18px !important; line-height: 32px !important; }
+
+html.kit-plein .card-body p { margin: 16px 0 0 !important; text-align: justify; }
+
+html.kit-plein .context-block { background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 8px 0 0 !important; font-size: 18px !important; line-height: 32px !important; text-align: justify; }
+
+html.kit-plein .info-block, html.kit-plein .persp-box, html.kit-plein .calc-box, html.kit-plein .aide { background: #F1EBDF !important; border: 0 !important; border-radius: 0 !important; }
+
+
+/* questions numérotées comme les listes du site : (1), (2)… */
+html.kit-plein .questions { margin-top: 16px !important; }
+
+html.kit-plein .questions ol, html.kit-plein .st > ol { padding-left: 32px !important; margin: 0 !important; counter-reset: kq !important; }
+
+html.kit-plein .questions ol > li, html.kit-plein .st > ol > li { display: block !important; position: relative; padding-left: 0 !important; margin: 16px 0 0 !important; counter-increment: kq !important; }
+
+html.kit-plein .questions ol > li::before, html.kit-plein .st > ol > li::before {
+  content: '(' counter(kq) ')' !important; position: absolute; left: -36px; top: 0; width: 30px; height: auto !important; min-width: 0 !important;
+  display: block !important; text-align: right; background: transparent !important; color: #8A1E2C !important; border-radius: 0 !important;
+  font-family: 'Public Sans', sans-serif !important; font-size: 14px !important; font-weight: 600 !important; margin: 0 !important; line-height: 32px; }
+
+html.kit-plein .questions ol > li .q-text, html.kit-plein .st .q-content { font-size: 18px !important; line-height: 32px !important; text-align: justify; }
+
+
+/* corrigé : replié sous le chevron « Corrigé », sans carte, en retrait comme les replis du site */
+html.kit-plein .sol-toggle-wrap { margin: 20px 0 0 !important; }
+
+html.kit-plein .sol-card .card-header { display: none !important; }
+
+html.kit-plein .sol-card .card-body { padding: 4px 0 0 24px !important; }
+
+html.kit-plein .sol-sub { font-size: 15px !important; margin-top: 20px !important; }
+
+html.kit-plein table th, html.kit-plein table td { font-size: 15px !important; }
+
+html.kit-plein mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 4px 0; }
+
+html.kit-plein .questions ol > li::before, html.kit-plein .st > ol > li::before { top: 1px; }
+
+/* corrigés : même taille de texte que l'énoncé et que le cours, quel que soit le générateur */
+html.kit-plein .st, html.kit-plein .st p, html.kit-plein .st li, html.kit-plein .sol-card .card-body { font-size: 18px !important; line-height: 32px !important; }
+
+html.kit-plein .res { font-size: 16px !important; line-height: 28px !important; background: #F1EBDF !important; border: 0 !important; border-radius: 0 !important; }
+
+html.kit-plein .sol-sec h3, html.kit-plein .step-heading { font-family: 'Public Sans', sans-serif !important; font-size: 15px !important; font-weight: 600 !important; color: #8A1E2C !important; }
+
+html.kit-plein .dtable th, html.kit-plein .dtable td { font-size: 15px !important; }
+
+
+/* sous-questions : (a), (b)…, sans cadre, à la taille du texte */
+html.kit-plein .questions li, html.kit-plein .questions li p, html.kit-plein .questions li div,
+html.kit-plein .st li, html.kit-plein .st li p { font-size: 18px !important; line-height: 32px !important; }
+
+html.kit-plein .questions ol ol, html.kit-plein .st ol ol { counter-reset: kq2 !important; padding-left: 32px !important; margin: 8px 0 0 !important; list-style: none !important; }
+
+html.kit-plein .questions ol ol > li, html.kit-plein .st ol ol > li { counter-increment: kq2 !important; display: block !important; position: relative; padding-left: 0 !important; margin: 12px 0 0 !important; }
+
+html.kit-plein .questions ol ol > li::before, html.kit-plein .st ol ol > li::before {
+  content: '(' counter(kq2, lower-alpha) ')' !important; border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important;
+  position: absolute; left: -36px; top: 1px; width: 30px; height: auto !important; min-width: 0 !important; display: block !important; text-align: right;
+  color: #8A1E2C !important; font-family: 'Public Sans', sans-serif !important; font-size: 14px !important; font-weight: 600 !important; line-height: 32px; margin: 0 !important; border-radius: 0 !important; }
+
+
+/* tableaux de données : comme les tableaux du cours (Inter, filets fins, légende sous le tableau) */
+html.kit-plein .dtable, html.kit-plein .dtable th, html.kit-plein .dtable td, html.kit-plein .dtable .num, html.kit-plein .dtable code { font-family: 'Public Sans', sans-serif !important; font-variant-numeric: tabular-nums; }
+
+html.kit-plein .dtable th, html.kit-plein .dtable td { font-size: 14px !important; line-height: 22px !important; padding: 6px 12px !important; border: 0 !important; border-bottom: 1px solid #D9D2C3 !important; background: #F8F5EE !important; }
+
+html.kit-plein .dtable tr:first-child th { border-bottom: 1px solid #1D1B18 !important; font-weight: 600 !important; }
+
+html.kit-plein .dtable tr:nth-child(even) td { background: #F8F5EE !important; }
+
+html.kit-plein .dtable caption { caption-side: bottom; font-family: 'Public Sans', sans-serif !important; font-style: normal !important; font-size: 13.5px !important; line-height: 21px !important; color: #5E584F !important; text-align: left; padding-top: 10px; }
+
+html.kit-plein .persp-box, html.kit-plein .sol-card .persp-box { background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; }
+
+
+/* --- Prép'ENA : corrigés --- */
+html .calc-box, html .method-box, html .aide, html.kit-plein .calc-box, html.kit-plein .method-box, html.kit-plein .aide { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+
+html .calc-box, html.kit-plein .calc-box, html .sol-card .calc-box { padding: 0 !important; margin: 0 0 1.6rem !important; }
+
+html .method-box, html.kit-plein .method-box { border-left: 3px solid #8A1E2C !important; padding: 2px 0 2px 1.1rem !important; margin: 0 0 1.8rem !important; }
+
+/* tableaux : Public Sans 14,5 px, comme les tableaux du cours */
+main table th, main table td, html.kit-plein main table th, html.kit-plein main table td
+{ font-family: 'Public Sans', sans-serif !important; font-size: 14.5px !important; line-height: 1.4 !important; }
+
+/* --- Prép'ENA : barre de réglages allégée (paramètres repliés, numéro redondant masqué) --- */
+html header .ctrls, html.kit-plein body header .ctrls { background: transparent !important; border: 0 !important; border-bottom: 1px solid #D9D2C3 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 0 12px !important; gap: 8px 14px !important; }
+:root:root.kit-plein body main { max-width: 960px !important; margin: 0 auto !important; padding: 0 0 4rem !important; box-sizing: content-box; }

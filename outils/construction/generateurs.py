@@ -117,7 +117,13 @@ def theme_css():
            ('border-radius: 8px', 'border-radius: 0'), ('border-radius: 14px', 'border-radius: 0'), ('border-radius: 10px', 'border-radius: 0')]
     for a, b in rep:
         src = src.replace(a, b)
-    return src + CORRIGE_CSS
+    src = src + CORRIGE_CSS
+    # pleine page : même allègement qu'en page de cours (règles « kit-embed » dupliquées en « kit-plein »)
+    regles = re.findall(r'([^{}]*html\.kit-embed[^{}]*)\{([^{}]*)\}', src)
+    plein = ''.join(sel.replace('html.kit-embed', 'html.kit-plein') + '{' + corps + '}\n' for sel, corps in regles
+                    if 'header .header-top' not in sel and 'header h1' not in sel)
+    plein += ':root:root.kit-plein body main { max-width: 960px !important; margin: 0 auto !important; padding: 0 0 4rem !important; box-sizing: content-box; }\n'
+    return src + '\n/* --- pleine page --- */\n' + plein
 
 
 # Corrigés : aucun fond coloré ; numérotation entourée identique à celle de l'énoncé (1 plein, a creux),
@@ -157,7 +163,7 @@ main .calc-box span.formula { font-size: 17px !important; line-height: 1.6 !impo
 { font-family: 'Public Sans', sans-serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #8A1E2C !important; text-align: left !important; }
 main .box-title { display: block; margin: 0 0 .5rem !important; }
 /* intertitres de l'énoncé (« Paramètres… », « Travail à faire ») et titre de la carte : même style que les titres d'étape */
-main .card-body > p[style*="font-weight:600"], main .card-body > p[style*="font-weight: 600"], main .card-body h3, main .card-body h4, main .card-header h2
+:root:root body main p[style*="font-weight:600"][style*="color:var(--navy)"], :root:root body main p[style*="font-weight: 600"][style*="color: var(--navy)"], main .card-body > p[style*="font-weight:600"], main .card-body > p[style*="font-weight: 600"], main .card-body h3, main .card-body h4, :root:root body main .card-header h2
 { font-family: 'Public Sans', sans-serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #8A1E2C !important; text-align: left !important; }
 main .card-body > p[style*="font-weight:600"], main .card-body > p[style*="font-weight: 600"] { margin: 1.4rem 0 .6rem !important; }
 /* légendes et notes sous les tableaux et graphiques */
@@ -180,11 +186,28 @@ main table mjx-container :is(mjx-mn:not(mjx-sqrt mjx-mn), mjx-mtext, mjx-mo:not(
 main table mjx-container mjx-mi > mjx-c { font-style: italic; }
 main table mjx-container[jax="CHTML"] { font-size: 100% !important; }
 /* graphiques des corrigés : axes et légendes en Public Sans, comme les figures du cours */
-main svg text { font-family: 'Public Sans', sans-serif !important; }
+:root:root body main svg text, :root:root body main svg tspan, :root:root body main svg text * { font-family: 'Public Sans', sans-serif !important; }
+/* --- Prép'ENA : barre de réglages allégée (paramètres repliés, numéro redondant masqué) --- */
+html header .ctrls, html.kit-embed body header .ctrls { background: transparent !important; border: 0 !important; border-bottom: 1px solid #D9D2C3 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 0 12px !important; gap: 8px 14px !important; }
+html .seed-badge { display: none !important; }
+/* figures : sans cadre ni fond propres, posées sur la page comme les figures du cours */
+:root:root body main svg { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+:root:root body main :is(.chart-container, .chart-wrap, .tree-container, .fig-wrap) { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+:root:root body main #enonce-actions { color: #1D1B18 !important; }
+:root:root.kit-embed, :root:root.kit-embed body, :root:root.kit-plein, :root:root.kit-plein body { background: #FFFDF8 !important; }
+.kit-params { flex-basis: 100%; margin: 2px 0 0; }
+.kit-params > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-family: 'Public Sans', sans-serif; font-size: 13.5px; font-weight: 600; color: #8A1E2C; }
+.kit-params > summary::-webkit-details-marker { display: none; }
+.kit-params > summary::before { content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .15s; margin-right: 2px; }
+.kit-params[open] > summary::before { transform: rotate(45deg); }
+.kit-params-corps { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; padding: 12px 0 2px; }
+.kit-params-corps .ctrl-sep { flex-basis: 100%; height: 0 !important; background: none !important; border-top: 1px solid #EDE7DB; margin: 2px 0 !important; }
+.kit-params-corps .ctrl-note { flex-basis: 100%; font-family: 'Public Sans', sans-serif !important; font-size: 12.5px !important; color: #5E584F !important; margin: 0 !important; }
 """
 
 CORRIGE_JS = r"""
 (function () {
+  if (!/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('kit-plein');
   /* titres du corrigé « 2. a) Titre » : pastilles comme dans l'énoncé */
   function numeroter(racine) {
     var dernier = null;
@@ -226,10 +249,67 @@ CORRIGE_JS = r"""
     /* et espace fine insécable des milliers (absente de Literata) → espace insécable, comme dans le cours */
     l.forEach(function (t) { t.nodeValue = t.nodeValue.replace(/([A-Za-zÀ-ÖØ-öø-ÿŒœ])'(?=[A-Za-zÀ-ÖØ-öø-ÿŒœ0-9])/g, '$1\u2019').replace(/\u202f/g, '\u00a0'); });
   }
+  /* réglages : on ne laisse dans la barre que le numéro et « Générer » ; le reste se replie sous « Modifier les paramètres » */
+  function alleger() {
+    var c = document.querySelector('header .ctrls');
+    if (!c || c.getAttribute('data-allege')) return;
+    c.setAttribute('data-allege', '1');
+    var kids = Array.prototype.slice.call(c.children), gen = c.querySelector('.btn-gen');
+    var iGen = kids.indexOf(gen);
+    var params = kids.filter(function (k, i) { return (iGen >= 0 && i > iGen) || k.classList.contains('btn-preset'); });
+    if (!params.length) return;
+    var det = document.createElement('details'); det.className = 'kit-params';
+    var sum = document.createElement('summary');
+    sum.textContent = (document.documentElement.lang || '').indexOf('en') === 0 ? 'Change the parameters' : 'Modifier les paramètres';
+    var corps = document.createElement('div'); corps.className = 'kit-params-corps';
+    params.forEach(function (k) { corps.appendChild(k); });
+    det.appendChild(sum); det.appendChild(corps); c.appendChild(det);
+  }
+  /* figures : couleurs et police de la charte du site */
+  var COUL = {'#0d1b2a': '#1D1B18', '#1a2e42': '#1D1B18', '#1e1e1e': '#1D1B18', '#16181d': '#1D1B18', '#5a5a5a': '#5E584F',
+    '#b94040': '#8A1E2C', '#b3261e': '#8A1E2C', '#c0392b': '#8A1E2C', '#a3271b': '#8A1E2C',
+    '#1a4f8a': '#2F6690', '#1f4e79': '#2F6690', '#1f5fa6': '#2F6690', '#2a6bc9': '#2F6690', '#2448c7': '#2F6690', '#7bafd4': '#8DB0CB',
+    '#2d6b4a': '#1f7a4d', '#2e7d32': '#1f7a4d', '#c9952a': '#d98e04', '#b07d1e': '#d98e04', '#d2711a': '#d98e04',
+    '#8a8a8a': '#8A8377', '#9a9a9a': '#8A8377', '#9a9488': '#8A8377',
+    '#e2ded5': '#E3DCCD', '#e2ddd2': '#E3DCCD', '#e2ded4': '#E3DCCD', '#e4e0d7': '#E3DCCD', '#d4cfc4': '#D9D2C3', '#eeeae0': '#EDE7DB', '#eee': '#EDE7DB', '#eeeeee': '#EDE7DB',
+    '#ffffff': '#FFFDF8', '#fff': '#FFFDF8', '#fcfcfc': '#FFFDF8', 'white': '#FFFDF8'};
+  var MOTS = {vert: '#1f7a4d', verte: '#1f7a4d', green: '#1f7a4d', bleu: '#2F6690', bleue: '#2F6690', blue: '#2F6690', rouge: '#8A1E2C', red: '#8A1E2C', orange: '#d98e04'};
+  function harmoniserTexte(racine) {
+    racine.querySelectorAll('[style*="color"]').forEach(function (e) {
+      if (e.getAttribute('data-harmo') || (e.closest && e.closest('svg, header, button'))) return;
+      e.setAttribute('data-harmo', '1');
+      var st = e.getAttribute('style');
+      st = st.replace(/#[0-9a-fA-F]{3,6}\b/g, function (m) { return COUL[m.toLowerCase()] || m; });
+      var mot = (e.textContent || '').trim().toLowerCase();
+      if (MOTS[mot]) st = st.replace(/(^|;)\s*color\s*:[^;]*/i, '$1color:' + MOTS[mot]);
+      e.setAttribute('style', st);
+    });
+  }
+  function harmoniser(racine) {
+    harmoniserTexte(racine);
+    racine.querySelectorAll('svg').forEach(function (s) {
+      if (s.getAttribute('data-harmo') || (s.closest && s.closest('button, header, .flag-btn'))) return;
+      s.setAttribute('data-harmo', '1');
+      s.querySelectorAll('*').forEach(function (e) {
+        ['stroke', 'fill', 'stop-color'].forEach(function (a) {
+          var v = e.getAttribute(a); if (!v) return;
+          var k = v.trim().toLowerCase(); if (COUL[k]) e.setAttribute(a, COUL[k]);
+        });
+        var st = e.getAttribute('style');
+        if (st && /#[0-9a-fA-F]{3,6}/.test(st)) e.setAttribute('style', st.replace(/#[0-9a-fA-F]{3,6}\b/g, function (m) { return COUL[m.toLowerCase()] || m; }));
+        if (e.tagName === 'text' || e.tagName === 'tspan') e.setAttribute('font-family', 'Public Sans, sans-serif');
+      });
+    });
+  }
+  if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    var mm = document.querySelector('main') || document.body;
+    if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;
     if (m) apostrophes(m);
+    var hd = document.querySelector('header');
+    if (hd) apostrophes(hd);
   }
   new MutationObserver(function () { tout(); }).observe(document.documentElement, { childList: true, subtree: true });
   if (document.readyState !== 'loading') tout(); else document.addEventListener('DOMContentLoaded', tout);
@@ -281,7 +361,9 @@ def copier():
         s = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">\n?', '', s)
         s = s.replace('https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js', '../assets/vendor/mathjax/tex-mml-chtml.js')
         s = s.replace('</body>', '<script>' + CORRIGE_JS + '</script>\n</body>', 1)
-        s = s.replace('</head>', f'<style>{CSS_EMBED}</style>\n<link rel="stylesheet" href="../assets/css/generateur-theme.css">\n</head>', 1)
+        plein = '\n'.join(l.replace('html.kit-embed', 'html.kit-plein') for l in CSS_EMBED.strip().split('\n')
+                          if l.startswith('html.kit-embed') and 'header .header-top' not in l and 'header {' not in l and 'body { min-height' not in l)
+        s = s.replace('</head>', f'<style>{CSS_EMBED}\n{plein}</style>\n<link rel="stylesheet" href="../assets/css/generateur-theme.css">\n</head>', 1)
         for a, b in [('Seed de reproductibilité', 'N° de l’énoncé'), ('Seed active :', 'N° :'), ('Seed active', 'N°'), ('>Seed<', '>N°<'),
                      ('Reproducibility seed', 'Problem no.'), ('Active seed:', 'No.:')]:
             s = s.replace(a, b)
