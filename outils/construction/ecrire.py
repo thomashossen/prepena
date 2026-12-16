@@ -91,9 +91,9 @@ def page_cours(p, prec, suiv, bib, maths):
     i = 0
     for t, h in p['parties_h']:
         if re.sub(r'<[^>]+>', '', t).strip().lower() == 'points à retenir':
-            # les points à retenir ne sont jamais numérotés (demande de l'auteur, 16 décembre 2026)
-            corps.append(f'<h2 id="retenir">{t}</h2>{h}')
-            sur.append(f'<a href="#retenir">{t}</a>')
+            # les points à retenir ne sont jamais numérotés, et la partie n'a pas de titre : seul reste le
+            # cadre « À retenir », comme au chapitre 1 (demandes de l'auteur, 16 décembre 2026, 14 h 53 et 18 h 52)
+            corps.append(f'<div id="retenir">{h}</div>')
             continue
         i += 1
         n = f'{p["id"]}.{i}'

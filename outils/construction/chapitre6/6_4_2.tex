@@ -52,23 +52,6 @@ Un citadin obtient l'emploi moderne avec la probabilité $\frac{L_m}{L_m+U}$; so
 
 Le chômage urbain est donc un mécanisme d'équilibre, qui rationne l'accès au secteur moderne. Le modèle aboutit au \textbf{paradoxe de Todaro}: si le salaire urbain est le double du revenu rural, chaque emploi urbain créé attire deux migrants et accroît le chômage d'une unité. Les politiques qui visent à réduire le chômage urbain en créant des emplois en ville peuvent l'aggraver; il vaut mieux améliorer les revenus ruraux, par exemple par l'investissement agricole et les infrastructures rurales, ou réduire l'écart de salaires.
 
-\begin{exercice}
-\textbf{Le paradoxe de Todaro.} Dans une économie en développement, le revenu rural est de 60 et le salaire urbain moderne de 150. Le secteur moderne emploie 2~millions de personnes.
-\begin{enumerate}
-\item Calculer la population urbaine et le chômage urbain d'équilibre, ainsi que le taux de chômage urbain.
-\item Le gouvernement crée 400\,000 emplois publics urbains au même salaire. Calculer les nouvelles valeurs.
-\item Le gouvernement subventionne plutôt l'agriculture, ce qui porte le revenu rural à 75. Calculer le chômage urbain et comparer les deux politiques.
-\end{enumerate}
-\end{exercice}
-
-\begin{proof}[Solution]
-\begin{enumerate}
-\item La population urbaine vaut $2\times\frac{150}{60}=5$~millions, dont $U=2\times\frac{150-60}{60}=3$~millions de chômeurs, soit un taux de chômage de 60~\%{}: le revenu espéré, $0.4\times 150=60$, égale bien le revenu rural.
-\item L'emploi moderne passe à 2.4~millions, la population urbaine à $2.4\times 2.5=6$~millions et le chômage à 3.6~millions: il augmente de 600\,000, alors que 400\,000 emplois ont été créés. Le taux de chômage reste de 60~\%.
-\item Avec $w_a=75$, la population urbaine vaut $2\times\frac{150}{75}=4$~millions et le chômage 2~millions, soit un taux de 50~\%. La politique agricole réduit le chômage urbain d'un million, alors que la création d'emplois urbains l'accroît: c'est l'enseignement de Harris et Todaro.
-\end{enumerate}
-\end{proof}
-
 \paragraph{Points à retenir}
 
 \begin{retenir}
@@ -163,23 +146,6 @@ La \textbf{transition démographique} -- le passage d'une mortalité et d'une na
 À partir des années 2000, une nouvelle approche s'impose: plutôt que de chercher les causes profondes du sous-développement, il s'agit d'évaluer rigoureusement l'effet de politiques précises par des \myind{expérimentations aléatoires} contrôlées. Comme dans les essais cliniques, on tire au sort les bénéficiaires d'un programme parmi une population éligible: la comparaison des résultats moyens du groupe traité et du groupe témoin donne une estimation sans biais de l'effet moyen du programme, puisque le tirage au sort garantit que les deux groupes ne diffèrent qu'en raison du traitement. Abhijit Banerjee, Esther Duflo et Michael Kremer ont reçu le prix Nobel d'économie en 2019 pour avoir développé cette approche, qui a renouvelé la connaissance de l'éducation, de la santé ou de la microfinance. \cite{BanerjeeEtAl2015} ont ainsi montré, à partir de six expérimentations sur trois continents, que le microcrédit a des effets réels mais modestes, loin des promesses de transformation radicale qui avaient accompagné son essor.
 
 Cette approche a ses critiques. \cite{DeatonCartwright2018} rappellent qu'une expérimentation n'estime que l'effet moyen d'un programme dans un contexte donné et qu'elle ne dit rien de sa transposition à un autre contexte ou à une autre échelle: c'est le problème de la \textbf{validité externe}. Les expérimentations se prêtent mal à l'évaluation des grandes politiques macroéconomiques ou institutionnelles, et leur multiplication peut détourner l'attention des questions structurelles. La plupart des économistes du développement combinent désormais expérimentations, méthodes quasi expérimentales et modélisation théorique.
-
-\begin{exercice}
-\textbf{Évaluer un programme par tirage au sort.} Une organisation distribue des manuels scolaires dans 60 écoles tirées au sort parmi 120 écoles éligibles. Un an plus tard, le score moyen à un test standardisé est de 54 points dans les écoles traitées, avec un écart type des moyennes d'écoles de 10, et de 50 points dans les écoles témoins, avec le même écart type.
-\begin{enumerate}
-\item Estimer l'effet moyen du programme et son écart type, puis tester sa significativité au seuil de 5~\%.
-\item Pourquoi le tirage au sort permet-il d'interpréter cette différence comme un effet causal? Que donnerait la comparaison entre des écoles qui auraient choisi elles-mêmes de recevoir les manuels?
-\item Le gouvernement envisage de généraliser le programme à l'ensemble du pays. Quelles réserves faut-il formuler?
-\end{enumerate}
-\end{exercice}
-
-\begin{proof}[Solution]
-\begin{enumerate}
-\item L'effet estimé vaut $54-50=4$ points. L'écart type de la différence des moyennes vaut $\sqrt{\frac{10^2}{60}+\frac{10^2}{60}}\approx 1.83$. La statistique de test vaut $\frac{4}{1.83}\approx 2.19>1.96$: l'effet est significatif au seuil de 5~\%.
-\item Le tirage au sort rend les deux groupes identiques en moyenne avant le programme, pour toutes les caractéristiques, observées ou non: la différence des résultats ne peut provenir que du programme. Des écoles volontaires seraient sans doute mieux gérées ou plus motivées, et la comparaison mêlerait l'effet du programme à ces différences préexistantes: c'est un biais de sélection, qui conduirait ici probablement à surestimer l'effet.
-\item L'effet peut différer dans d'autres régions (validité externe); la généralisation peut modifier le contexte, par exemple si les manuels ne sont utiles qu'avec des enseignants formés ou si les effets d'équilibre général -- prix des manuels, concurrence entre écoles -- changent; et le coût, l'administration et la qualité de la mise en \oe{}uvre à grande échelle diffèrent souvent de ceux d'une expérimentation conduite par une organisation motivée.
-\end{enumerate}
-\end{proof}
 
 \begin{focus}
 \textbf{De l'expérimentation à la politique d'aide: le Fonds d'innovation pour le développement.} La France a cherché à traduire la révolution des expérimentations dans sa politique d'aide. Inauguré le 17 décembre 2020 lors du premier Conseil présidentiel pour le développement, le Fonds d'innovation pour le développement (FID), présidé par Esther Duflo et hébergé par l'Agence française de développement, finance par des subventions des innovations destinées aux populations vulnérables des pays à revenu faible et intermédiaire, à condition qu'elles soient évaluées selon des méthodes scientifiques éprouvées; l'\cite{AFD2021FID} précise qu'il disposait de 15~millions d'euros pour sa première année. Ses financements sont adaptés au stade de maturité des projets: de petites subventions pour tester une idée, des montants plus élevés pour la passer à l'échelle lorsque les preuves d'impact sont réunies, et un soutien à son intégration dans les politiques publiques. Le bilan publié par le \cite{FID2024Bilan} pour 2021--2023 fait état de 66 projets soutenus dans 25 pays pour 31~millions d'euros; 70~\%{} d'entre eux associent une équipe de recherche et 44~\%{} au moins un partenaire gouvernemental dans le pays de mise en \oe{}uvre. Ce dernier chiffre touche au c\oe{}ur de la critique de \cite{DeatonCartwright2018}: un effet mesuré sur un échantillon et dans un contexte donnés ne se transpose pas automatiquement à l'échelle d'un pays, où l'administration chargée de la mise en \oe{}uvre, les effets d'équilibre général et les réactions politiques diffèrent. Associer les gouvernements dès l'expérimentation vise précisément à réduire l'écart entre validité interne et validité externe. L'enjeu budgétaire reste modeste: 31~millions d'euros en trois ans, à rapprocher des 12.8~milliards d'euros d'APD que le \cite{Senat2026AvisAPD} attribue à la France pour la seule année 2025; et l'évaluation aléatoire ne couvre qu'une petite partie des dépenses de développement, dont l'essentiel finance des infrastructures et des institutions qu'il est difficile de tirer au sort.

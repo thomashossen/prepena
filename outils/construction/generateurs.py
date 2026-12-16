@@ -67,6 +67,41 @@ GENERATEURS = {
     'com2': ('Le modèle d’Heckscher-Ohlin-Samuelson', []),
     'com3': ('Droit de douane et protection effective', []),
     'com4': ('Union douanière : création et détournement de commerce', []),
+    'com5': ('Mesurer l’ouverture', []),
+    'com6': ('Commerce en valeur brute et en valeur ajoutée', []),
+    'com7': ('Taux de droit moyen et substitution', []),
+    'com8': ('L’indice de Grubel et Lloyd', []),
+    'com9': ('La formule des gains à l’échange', []),
+    'com10': ('L’équation de gravité', []),
+    'com11': ('Politique commerciale stratégique', []),
+    'com12': ('Le coût d’un emploi protégé', []),
+    'com13': ('Une guerre tarifaire', []),
+    'com14': ('Règles d’origine', []),
+    'com15': ('Mesurer une barrière non tarifaire', []),
+    'mic1': ('Équivalent certain, prime de risque et assurance', []),
+    'mic2': ('Actualisation quasi-hyperbolique et renversement des préférences', []),
+    'mic3': ('Le programme du consommateur', []),
+    'mic4': ('Effet de substitution et effet de revenu', []),
+    'mic5': ('Élasticité-prix et recette', []),
+    'mic6': ('Seuils de fermeture et de rentabilité', []),
+    'mic7': ('Équilibre, chocs et cobweb sur un marché linéaire', []),
+    'mic8': ('Incidence fiscale, perte sèche et prix plafond', []),
+    'mic9': ('Équilibre d’une économie d’échange', []),
+    'mic10': ('Norme, taxe ou permis', []),
+    'mic11': ('Le marché des citrons', []),
+    'mic12': ('Le signal d’éducation', []),
+    'mic13': ('Le taux marginal supérieur optimal', []),
+    'mic14': ('Jeux sous forme normale', []),
+    'mic15': ('Jeu simultané et jeu séquentiel', []),
+    'mic16': ('Collusion dans un oligopole répété', []),
+    'int7': ('Lisser la consommation', []),
+    'int8': ('La surréaction du change', []),
+    'int9': ('Multiplicateur et balance commerciale', []),
+    'int10': ('Un choc asymétrique', []),
+    'int11': ('Le privilège exorbitant', []),
+    'int12': ('Un arrêt brutal', []),
+    'int13': ('Le paradoxe de Todaro', []),
+    'int14': ('Évaluer par tirage au sort', []),
 }
 # exercices statiques du LaTeX remplacés par le problème correspondant (chapitre 4 : finance ; chapitre 5 : croissance et cycles), pour éviter les doublons
 REMPLACES = {lab for code, (t, labs) in GENERATEURS.items() for lab in labs
@@ -79,6 +114,19 @@ PAGE_IMPOSEE = {
 # placement par page pour les générateurs sans exercice du LaTeX correspondant (titre de page -> générateurs)
 PAR_PAGE = {
     "Décision d'achats et coûts de stockage": ['gest5'],
+    "Risque, incertitude et temps": ['mic1', 'mic2'],
+    "Le programme du consommateur": ['mic3'],
+    "Demande, effets revenu et substitution, élasticités": ['mic4', 'mic5'],
+    "Coûts et offre de la firme concurrentielle": ['mic6'],
+    "Offre, demande et équilibre": ['mic7'],
+    "Surplus, efficacité et incidence fiscale": ['mic8'],
+    "De Walras à Arrow et Debreu": ['mic9'],
+    "Les externalités: de Pigou à Coase": ['mic10'],
+    "Sélection adverse, signal et filtrage": ['mic11', 'mic12'],
+    "Fiscalité optimale et incidence": ['mic13'],
+    "Jeux statiques et équilibre de Nash": ['mic14'],
+    "Jeux séquentiels et crédibilité": ['mic15'],
+    "Jeux répétés, collusion et information incomplète": ['mic16'],
     "L'analyse du compte de résultat et les SIG": ['fin1', 'fin2'],
     "L'analyse du bilan": ['fin3', 'fin4', 'fin5'],
     "Quelques mots sur la comptabilité de gestion": ['gest1', 'gest2', 'gest3', 'gest4', 'gest8'],
@@ -89,8 +137,8 @@ PAR_PAGE = {
     "Stratégies de couverture optionnelle": ['der4'],
     "L'engagement directionnel ferme: \\emph{futures} et \\emph{forwards}": ['der5'],
     "L'échange de flux continus: les \\emph{swaps}": ['der7'],
-    "La balance des paiements et la position extérieure": ['int1'],
-    "La détermination du taux de change": ['int2'],
+    "La balance des paiements et la position extérieure": ['int1', 'int7'],
+    "La détermination du taux de change": ['int2', 'int8'],
     "Taux de change et compétitivité": ['int3'],
     "Changes flexibles et triangle d'incompatibilité": ['int4'],
     "Les crises de change": ['int5'],
@@ -99,6 +147,23 @@ PAR_PAGE = {
     "Le modèle d'Heckscher, Ohlin et Samuelson": ['com2'],
     "Les instruments de la protection et leurs effets": ['com3'],
     "Création et détournement de commerce": ['com4'],
+    "Deux mondialisations": ['com5'],
+    "Firmes multinationales, investissements directs et chaînes de valeur": ['com6'],
+    "Fragmentation géoéconomique: vers une démondialisation?": ['com7'],
+    "Rendements croissants et commerce intra-branche": ['com8'],
+    "Firmes hétérogènes et marges du commerce": ['com9'],
+    "Le modèle de gravité et la géographie économique": ['com10'],
+    "Les arguments en faveur de la protection": ['com11'],
+    "Ouverture et croissance: le bilan empirique": ['com12'],
+    "Économie politique de la politique commerciale": ['com13'],
+    "La politique commerciale de l'Union européenne": ['com14'],
+    "Le marché unique européen": ['com15'],
+    "Le modèle IS-LM-BP et les changes fixes": ['int9'],
+    "Les zones monétaires optimales et la zone euro": ['int10'],
+    "Le dollar et les monnaies internationales": ['int11'],
+    "Crises de dette, arrêts brutaux et contagion": ['int12'],
+    "Croissance et développement: les approches fondatrices": ['int13'],
+    "Institutions, géographie et évaluation des politiques": ['int14'],
 }
 
 
@@ -233,6 +298,19 @@ html .seed-badge { display: none !important; }
 .kit-params-corps { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; padding: 12px 0 2px; }
 .kit-params-corps .ctrl-sep { flex-basis: 100%; height: 0 !important; background: none !important; border-top: 1px solid #EDE7DB; margin: 2px 0 !important; }
 .kit-params-corps .ctrl-note { flex-basis: 100%; font-family: 'Public Sans', sans-serif !important; font-size: 12.5px !important; color: #5E584F !important; margin: 0 !important; }
+/* filet rouge des encadrés de méthode : il commence et finit au niveau du texte (demande de l'auteur, 16 décembre 2026, 21 h 35) */
+html main .method-box, html main [id="sol-content"] .method-box { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 26px !important; margin-bottom: calc(1.8rem + 8px) !important; }
+html main .method-box > :first-child, html main [id="sol-content"] .method-box > :first-child { margin-top: 0 !important; }
+html main .method-box > :last-child, html main [id="sol-content"] .method-box > :last-child { margin-bottom: 0 !important; }
+@supports (text-box-trim: trim-both) {
+  html main [id="sol-content"] .method-box > p:first-child, html main .method-box > p:first-child { text-box-trim: trim-start; text-box-edge: cap alphabetic; }
+  html main [id="sol-content"] .method-box > p:last-child, html main .method-box > p:last-child { text-box-trim: trim-end; text-box-edge: cap alphabetic; }
+  html main [id="sol-content"] .method-box > p:only-child, html main .method-box > p:only-child { text-box-trim: trim-both; text-box-edge: cap alphabetic; }
+}
+@supports not (text-box-trim: trim-both) {
+  html main [id="sol-content"] .method-box > p:first-child, html main .method-box > p:first-child { margin-top: -6.5px !important; }
+  html main [id="sol-content"] .method-box > p:last-child, html main .method-box > p:last-child { margin-bottom: -6.5px !important; }
+}
 """
 
 CORRIGE_JS = r"""

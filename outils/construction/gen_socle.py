@@ -66,6 +66,188 @@ GENERATEURS_SITE = {
         'options': [('cas', 'Bilan', [('auto', 'Aléatoire'), ('favorable', 'Union avantageuse'), ('defavorable', 'Union désavantageuse')]),
                     ('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (prix seuil)')])],
     },
+    'com5': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'Mesurer l’ouverture',
+        'carte': 'Taux d’ouverture, valeur ajoutée exportée et croissance relative des échanges',
+        'options': [],
+    },
+    'com6': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'Commerce en valeur brute et en valeur ajoutée',
+        'carte': 'Chaîne de valeur d’un produit assemblé et déficits bilatéraux',
+        'options': [],
+    },
+    'com7': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'Taux de droit moyen et substitution',
+        'carte': 'Taux moyen pondéré, recettes douanières et taux effectif',
+        'options': [],
+    },
+    'com8': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'L’indice de Grubel et Lloyd',
+        'carte': 'Commerce intra-branche par branche et agrégé',
+        'options': [],
+    },
+    'com9': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'La formule des gains à l’échange',
+        'carte': 'Gains à l’échange d’Arkolakis, Costinot et Rodríguez-Clare',
+        'options': [],
+    },
+    'com10': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'L’équation de gravité',
+        'carte': 'Taille, distance, accord commercial et élasticité à la distance',
+        'options': [],
+    },
+    'com11': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'Politique commerciale stratégique',
+        'carte': 'Jeu de Brander et Spencer, subvention et représailles',
+        'options': [('cas', 'Subvention', [('auto', 'Aléatoire'), ('suffisante', 'Suffisante'), ('insuffisante', 'Insuffisante')])],
+    },
+    'com12': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'Le coût d’un emploi protégé',
+        'carte': 'Hausse des prix, surcoût pour les consommateurs et coût par emploi',
+        'options': [],
+    },
+    'com13': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'Une guerre tarifaire',
+        'carte': 'Dilemme du prisonnier, accord commercial et jeu répété',
+        'options': [],
+    },
+    'com14': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'Règles d’origine',
+        'carte': 'Valeur ajoutée régionale, substitution de composants et coût de la preuve',
+        'options': [('cas', 'Substitution', [('auto', 'Aléatoire'), ('reste', 'La machine reste originaire'), ('perd', 'La machine perd son origine')])],
+    },
+    'com15': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'Mesurer une barrière non tarifaire',
+        'carte': 'Équivalent tarifaire, gain de surplus et limites de la méthode',
+        'options': [],
+    },
+    'mic1': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Équivalent certain, prime de risque et assurance',
+        'carte': 'Espérance d’utilité, prime de risque, demande d’assurance et approximation d’Arrow-Pratt',
+        'options': [('utilite', 'Fonction d’utilité', [('auto', 'Aléatoire'), ('racine', 'Racine carrée'), ('log', 'Logarithme')]),
+                    ('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (effet de la richesse)')])],
+    },
+    'mic2': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Actualisation quasi-hyperbolique et renversement des préférences',
+        'carte': 'Biais pour le présent, incohérence temporelle et valeur d’un dispositif d’engagement',
+        'options': [('cas', 'Situation', [('auto', 'Aléatoire'), ('renversement', 'Renversement des préférences'), ('coherent', 'Choix cohérents')]),
+                    ('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (engagement)')])],
+    },
+    'mic3': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Le programme du consommateur',
+        'carte': 'Demandes, taux marginal de substitution, solution en coin et variation compensatrice',
+        'options': [('forme', 'Préférences', [('auto', 'Aléatoire'), ('cobb', 'Cobb-Douglas'), ('quasi', 'Quasi-linéaire')]),
+                    ('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie')])],
+    },
+    'mic4': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Effet de substitution et effet de revenu',
+        'carte': 'Décompositions de Hicks et de Slutsky d’une variation de prix et équation de Slutsky',
+        'options': [('sens', 'Variation du prix', [('auto', 'Aléatoire'), ('hausse', 'Hausse'), ('baisse', 'Baisse')]),
+                    ('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (équation de Slutsky)')])],
+    },
+    'mic5': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Élasticité-prix et recette',
+        'carte': 'Élasticité le long d’une demande linéaire, effet d’une hausse de prix et recette maximale',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (élasticité constante)')])],
+    },
+    'mic6': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Seuils de fermeture et de rentabilité',
+        'carte': 'Coûts de court terme, courbe d’offre de l’entreprise et équilibre de long terme',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (long terme)')])],
+    },
+    'mic7': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Équilibre, chocs et cobweb sur un marché linéaire',
+        'carte': 'Équilibre partiel, élasticités, statique comparative, dynamique du cobweb et tâtonnement walrasien',
+        'options': [('choc', 'Choc', [('auto', 'Aléatoire'), ('demande', 'Choc de demande'), ('offre', 'Choc d’offre')]),
+                    ('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (dynamiques d’ajustement)')])],
+    },
+    'mic8': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Incidence fiscale, perte sèche et prix plafond',
+        'carte': 'Surplus, partage d’un impôt unitaire, triangle de Harberger et coût du rationnement',
+        'options': [('redevable', 'Redevable légal de l’impôt', [('auto', 'Aléatoire'), ('producteurs', 'Producteurs'), ('consommateurs', 'Consommateurs')]),
+                    ('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (prix plafond et rationnement)')])],
+    },
+    'mic9': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Équilibre d’une économie d’échange',
+        'carte': 'Boîte d’Edgeworth, équilibre walrasien, courbe des contrats et second théorème du bien-être',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (second théorème)')])],
+    },
+    'mic10': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Norme, taxe ou permis',
+        'carte': 'Réduire une pollution au moindre coût : norme uniforme, taxe, marché de permis et réduction efficace',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard (deux entreprises)'), ('2', 'Approfondie (trois entreprises, réduction efficace)')])],
+    },
+    'mic11': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Le marché des citrons',
+        'carte': 'Sélection adverse à la Akerlof : prix d’équilibre, véhicules échangés et gains perdus',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (information partielle)')])],
+    },
+    'mic12': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Le signal d’éducation',
+        'carte': 'Modèle de Spence : équilibres séparateurs, coût social du signal et critère intuitif',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (équilibre mélangeant et critère intuitif)')])],
+    },
+    'mic13': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Le taux marginal supérieur optimal',
+        'carte': 'Formule de Saez : effet mécanique, effet de comportement et taux qui maximise la recette',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (paramètre de Pareto estimé, poids social)')])],
+    },
+    'mic14': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Jeux sous forme normale',
+        'carte': 'Dominance, élimination itérée, équilibres de Nash en stratégies pures et mixtes, efficacité',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard (jeu 2 × 2)'), ('2', 'Approfondie (jeu 3 × 3 et élimination itérée)')])],
+    },
+    'mic15': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Jeu simultané et jeu séquentiel',
+        'carte': 'Induction à rebours, équilibre parfait en sous-jeux, valeur de l’engagement et menaces non crédibles',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (forme normale du jeu séquentiel)')])],
+    },
+    'mic16': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Collusion dans un oligopole répété',
+        'carte': 'Cartel, déviation et stratégie de déclenchement en concurrence de Cournot ou de Bertrand',
+        'options': [('concurrence', 'Concurrence', [('auto', 'Aléatoire'), ('cournot', 'En quantités (Cournot)'), ('bertrand', 'En prix (Bertrand)')]),
+                    ('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (concentration et collusion)')])],
+    },
+    'int7': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'Lisser la consommation',
+        'carte': 'Approche intertemporelle du solde courant : chocs temporaire et permanent',
+        'options': [],
+    },
+    'int8': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'La surréaction du change',
+        'carte': 'Modèle de Dornbusch : change, taux d’intérêt et demi-vie',
+        'options': [],
+    },
+    'int9': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'Multiplicateur et balance commerciale',
+        'carte': 'Multiplicateur ouvert, dilemme des objectifs et règle de Tinbergen',
+        'options': [('cas', 'Situation initiale', [('auto', 'Aléatoire'), ('surchauffe', 'Surchauffe et excédent'), ('sousemploi', 'Sous-emploi et déficit')])],
+    },
+    'int10': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'Un choc asymétrique',
+        'carte': 'Dépréciation réelle, inflations régionales et mécanismes d’ajustement',
+        'options': [('cas', 'Ajustement', [('auto', 'Aléatoire'), ('sans', 'Sans baisse des prix'), ('avec', 'Baisse des prix nécessaire')])],
+    },
+    'int11': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'Le privilège exorbitant',
+        'carte': 'Position extérieure, revenus d’investissement et effet de valorisation',
+        'options': [],
+    },
+    'int12': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'Un arrêt brutal',
+        'carte': 'Prix des biens non échangeables, PIB et poids de la dette en devises',
+        'options': [],
+    },
+    'int13': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'Le paradoxe de Todaro',
+        'carte': 'Migrations, chômage urbain et politiques de l’emploi',
+        'options': [],
+    },
+    'int14': {
+        'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'Évaluer par tirage au sort',
+        'carte': 'Effet moyen, test, intervalle de confiance et validité externe',
+        'options': [('issue', 'Résultat', [('auto', 'Aléatoire'), ('sig', 'Effet significatif'), ('nonsig', 'Effet non significatif')])],
+    },
 }
 
 SOCLE_JS = r"""

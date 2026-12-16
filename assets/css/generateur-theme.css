@@ -271,6 +271,19 @@ html .seed-badge { display: none !important; }
 .kit-params-corps { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; padding: 12px 0 2px; }
 .kit-params-corps .ctrl-sep { flex-basis: 100%; height: 0 !important; background: none !important; border-top: 1px solid #EDE7DB; margin: 2px 0 !important; }
 .kit-params-corps .ctrl-note { flex-basis: 100%; font-family: 'Public Sans', sans-serif !important; font-size: 12.5px !important; color: #5E584F !important; margin: 0 !important; }
+/* filet rouge des encadrés de méthode : il commence et finit au niveau du texte (demande de l'auteur, 16 décembre 2026, 21 h 35) */
+html main .method-box, html main [id="sol-content"] .method-box { padding-top: 0 !important; padding-bottom: 0 !important; margin-top: 26px !important; margin-bottom: calc(1.8rem + 8px) !important; }
+html main .method-box > :first-child, html main [id="sol-content"] .method-box > :first-child { margin-top: 0 !important; }
+html main .method-box > :last-child, html main [id="sol-content"] .method-box > :last-child { margin-bottom: 0 !important; }
+@supports (text-box-trim: trim-both) {
+  html main [id="sol-content"] .method-box > p:first-child, html main .method-box > p:first-child { text-box-trim: trim-start; text-box-edge: cap alphabetic; }
+  html main [id="sol-content"] .method-box > p:last-child, html main .method-box > p:last-child { text-box-trim: trim-end; text-box-edge: cap alphabetic; }
+  html main [id="sol-content"] .method-box > p:only-child, html main .method-box > p:only-child { text-box-trim: trim-both; text-box-edge: cap alphabetic; }
+}
+@supports not (text-box-trim: trim-both) {
+  html main [id="sol-content"] .method-box > p:first-child, html main .method-box > p:first-child { margin-top: -6.5px !important; }
+  html main [id="sol-content"] .method-box > p:last-child, html main .method-box > p:last-child { margin-bottom: -6.5px !important; }
+}
 
 mjx-container, mjx-container * { text-transform: none !important; letter-spacing: normal !important; }
 

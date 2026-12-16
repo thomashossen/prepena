@@ -77,7 +77,7 @@ CONCOURS = [
             ('1.3 · Les administrations', ['5.1.2.2', '5.3.3.1'], 'partiel',
              'Budget, lois de finances et Trésor public non traités sur le site.'),
             ('2.1 · La comptabilité nationale', ['5.1.1.1'], 'partiel', 'Tableaux des comptes d’agents et des opérations financières à venir.'),
-            ('2.2 · Les marchés et les prix', ['3.2.1', '3.4.1', '2.2.1.2'], '', ''),
+            ('2.2 · Les marchés et les prix', ['3.2.1', '3.4.2', '2.2.1.2'], '', ''),
             ('2.3 · La répartition des revenus', ['5.1.2.1', '5.3.2.1'], '', ''),
             ('2.4 · La monnaie', ['4.1.1', '4.1.2.1', '4.2.2', '4.1.3.1'], '', ''),
             ('2.5 · Fluctuations, inflation et croissance', ['5.2', '5.3.1', '5.3.2.2'], '', ''),

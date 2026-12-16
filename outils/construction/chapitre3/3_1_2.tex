@@ -14,11 +14,27 @@ Le contre-exemple classique est celui des \myind{préférences lexicographiques}
 
 La fonction d'utilité ainsi obtenue n'est pas unique. Si $U$ représente les préférences et si $f:\R\to\R$ est une fonction strictement croissante, alors $f\circ U$ les représente également, puisque $U(X)\leq U(Y)$ équivaut à $f(U(X))\leq f(U(Y))$. Les fonctions $U(x,y)=xy$, $V(x,y)=\ln x+\ln y$ et $W(x,y)=x^2y^2$ décrivent ainsi exactement le même consommateur sur $\R_{+}^{\star 2}$. L'utilité est donc un concept \textbf{ordinal}: seul compte le classement qu'elle induit, et ni son niveau, ni les écarts entre ses valeurs n'ont de signification. Dire qu'un panier procure une utilité de 10 et un autre une utilité de 20 ne signifie pas que le second procure deux fois plus de satisfaction, mais seulement qu'il est préféré; et l'on ne peut pas comparer l'utilité de deux individus. C'est le sens du raisonnement \og \emph{as if}\fg{} qui fonde la théorie du consommateur: le consommateur ne calcule pas une fonction d'utilité, mais, si ses préférences sont rationnelles et continues, il se comporte comme s'il maximisait l'une d'entre elles. Il en va différemment de l'utilité de von Neumann et Morgenstern utilisée pour les choix risqués, unique à une transformation affine croissante près, qui possède donc une dimension cardinale limitée: la courbure de la fonction y a un sens, puisqu'elle mesure l'aversion au risque.
 
+\begin{proposition}[Représentation des préférences sur un ensemble fini]
+Soit $E$ un ensemble fini de paniers et $\precsim$ une relation de préférences complète et transitive sur $E$. La fonction $U$ qui associe à chaque panier $X$ le nombre de paniers qui ne lui sont pas préférés,
+\[
+U(X)=\mathrm{card}\,\{Y\in E;\;Y\precsim X\},
+\]
+représente $\precsim$. Toute fonction $f\circ U$, où $f$ est strictement croissante, la représente aussi.
+\end{proposition}
+
+\begin{proof}
+Notons $L(X)=\{Y\in E;\,Y\precsim X\}$ l'ensemble des paniers qui ne sont pas préférés à $X$. Si $X\precsim Z$, tout panier $Y$ de $L(X)$ vérifie $Y\precsim X\precsim Z$, donc $Y\precsim Z$ par transitivité: $L(X)\subset L(Z)$ et $U(X)\leq U(Z)$. Si au contraire $X\precsim Z$ est faux, la complétude donne $Z\precsim X$, et $X$ est strictement préféré à $Z$; alors $L(Z)\subset L(X)$ par le même argument, et l'inclusion est stricte, puisque $X$ appartient à $L(X)$ mais pas à $L(Z)$: $U(Z)<U(X)$, donc $U(X)\leq U(Z)$ est faux. On a ainsi montré que $X\precsim Z$ équivaut à $U(X)\leq U(Z)$. Enfin, $f$ étant strictement croissante, $U(X)\leq U(Z)$ équivaut à $f(U(X))\leq f(U(Z))$.
+\end{proof}
+
+La construction échoue lorsque l'ensemble des paniers est infini, puisque les ensembles $L(X)$ sont alors infinis; c'est précisément la difficulté que résout l'hypothèse de continuité de \cite{Debreu1954}.
+
 \paragraph{Courbes d'indifférence et hypothèses usuelles}
 
 Étant donné une fonction d'utilité $U$ et un niveau d'utilité $\overline{U}$, l'ensemble $\{X\in\R_+^n;\,U(X)=\overline{U}\}$ des paniers qui procurent ce niveau d'utilité est appelé \myind{courbe d'indifférence}, ou courbe d'iso-utilité, de niveau $\overline{U}$. Dans une économie à deux biens, l'ensemble des courbes d'indifférence forme une \textbf{carte d'indifférence}, analogue aux courbes de niveau d'une carte topographique: chaque courbe relie les paniers \og situés à la même altitude\fg{} de satisfaction. Comme l'utilité est ordinale, la carte d'indifférence, qui ne dépend que des préférences, est l'objet véritablement fondamental; la fonction d'utilité n'en est qu'un étiquetage commode. Deux courbes d'indifférence ne peuvent pas se couper: si deux courbes de niveaux $\overline{U}_1<\overline{U}_2$ avaient un point commun $Z$, on aurait à la fois $U(Z)=\overline{U}_1$ et $U(Z)=\overline{U}_2$, ce qui est absurde, et, en termes de préférences, la transitivité serait violée.
 
 Deux hypothèses supplémentaires donnent aux courbes d'indifférence leur forme habituelle. La \textbf{monotonie} stipule que davantage de chaque bien est préférable: si le panier $Y$ contient au moins autant de chaque bien que $X$, et strictement plus de l'un d'entre eux, alors $Y$ est strictement préféré à $X$. Il en résulte que les courbes d'indifférence sont décroissantes -- pour conserver le même niveau de satisfaction en renonçant à une partie d'un bien, il faut obtenir davantage de l'autre -- et que les courbes situées plus loin de l'origine correspondent à des niveaux d'utilité plus élevés. La \textbf{convexité} des préférences stipule que, si $X$ et $Y$ sont indifférents, toute combinaison $\lambda X+(1-\lambda)Y$ avec $\lambda\in[0,1]$ est au moins aussi bonne que chacun d'eux: les consommateurs préfèrent les paniers diversifiés aux paniers extrêmes. Elle se traduit par la convexité des ensembles de paniers préférés à un panier donné, c'est-à-dire par des courbes d'indifférence convexes, tournées vers l'origine, et elle équivaut à la \textbf{quasi-concavité} de la fonction d'utilité. C'est cette propriété, et non la concavité de $U$, qui importe pour la théorie du consommateur: la concavité n'est pas préservée par les transformations croissantes et n'a donc pas de sens pour une utilité ordinale.
+
+Les courbes d'indifférence ont été introduites par \cite{Edgeworth1881}, qui les dessinait à partir d'une utilité cardinale; \cite{Pareto1916} a montré qu'elles suffisaient à décrire les choix sans mesurer l'utilité, et \cite{HicksAllen1934} en ont fait l'instrument central de la théorie ordinale de la demande, celle que développe cette page.
 
 \begin{exercice}
 \textbf{Détermination d'une courbe d'iso-utilité.} Supposons qu’il n’y ait que deux types de biens: les téléphones et les ordinateurs. On note les paniers de biens sous la forme $(x,y)$, où $x$ est la quantité de téléphones achetés et $y$ celle d'ordinateurs achetés. On suppose que la fonction d’utilité $U$ vérifie, pour tous réels positifs $x$ et $y$, $U(x,y)=\ln(1+xy)$ (c'est un exemple de modélisation possible: en pratique, les économistes estiment des systèmes de demande compatibles avec la théorie à partir d'enquêtes sur les budgets des ménages). Soit $\overline{U}$ un niveau d’utilité cible (c’est-à-dire un réel). Quelle est la courbe d’indifférence de niveau $\overline{U}$ ? 
@@ -70,6 +86,20 @@ Le TMS est la valeur absolue de la pente de la courbe d'indifférence. Contraire
 
 Les préférences convexes se traduisent par un \textbf{TMS décroissant}: plus le consommateur dispose d'un bien, moins il est prêt à sacrifier de l'autre bien pour en obtenir une unité supplémentaire. Si l'on prend l'exemple des ordinateurs et des téléphones, un consommateur qui possède de nombreux ordinateurs et un seul téléphone exigera beaucoup d'ordinateurs pour céder son unique téléphone, tandis qu'il en exigera peu s'il possède de nombreux téléphones. Le TMS dépend donc de la composition du panier. Cette propriété, qui traduit le goût pour la diversité, joue dans la théorie ordinale le rôle que jouait l'utilité marginale décroissante dans la théorie cardinale; c'est elle qui garantit que l'optimum du consommateur est caractérisé par une condition de tangence et qu'il est unique.
 
+La notion de taux marginal de substitution a été placée au centre de la théorie par \cite{HicksAllen1934}, qui ont montré que toute la théorie de la demande pouvait être reconstruite à partir de ce seul concept, sans référence à des utilités marginales mesurables. Le calcul du TMS repose sur le théorème des fonctions implicites, dont la proposition suivante donne une version élémentaire.
+
+\begin{proposition}[Le taux marginal de substitution ne dépend que des préférences]
+Soit $U$ une fonction d'utilité dérivable, d'utilités marginales strictement positives, et $y=\varphi(x)$ l'équation d'une courbe d'indifférence de niveau $\overline U$, supposée dérivable. Alors, en tout point de cette courbe:
+\[
+TMS_{x,y}=-\varphi'(x)=\frac{U'_x(x,\varphi(x))}{U'_y(x,\varphi(x))},
+\]
+et ce rapport est le même pour toute fonction $V=f\circ U$, avec $f$ strictement croissante et dérivable.
+\end{proposition}
+
+\begin{proof}
+Le long de la courbe, $U(x,\varphi(x))=\overline U$ pour tout $x$. Dérivons cette identité par rapport à $x$ à l'aide de la règle de dérivation des fonctions composées: $U'_x(x,\varphi(x))+U'_y(x,\varphi(x))\,\varphi'(x)=0$. Comme $U'_y>0$, on en tire $-\varphi'(x)=\frac{U'_x}{U'_y}$, qui est positif: la courbe est décroissante. Pour $V=f\circ U$, on a $V'_x=f'(U)\,U'_x$ et $V'_y=f'(U)\,U'_y$, et le facteur $f'(U)$, strictement positif, disparaît dans le rapport. La courbe d'indifférence, qui ne dépend que des préférences, a donc la même pente quelle que soit la fonction d'utilité choisie pour les représenter.
+\end{proof}
+
 \paragraph{Quelques familles de fonctions d'utilité}
 
 Les économistes utilisent un petit nombre de formes fonctionnelles, choisies pour leur maniabilité et pour la variété des comportements qu'elles décrivent. Dans une économie à deux biens, les plus courantes sont les suivantes:
@@ -83,6 +113,12 @@ Les économistes utilisent un petit nombre de formes fonctionnelles, choisies po
 Ces formes ne sont pas des descriptions réalistes des préférences d'un individu, mais des outils pour isoler un mécanisme: la fonction de Cobb-Douglas est la référence d'un consommateur \og moyen\fg, les substituts parfaits décrivent des biens interchangeables -- deux marques de stylos de même couleur --, les compléments parfaits des biens qui ne s'utilisent qu'ensemble -- une chaussure gauche et une chaussure droite.
 
 L'\myind{élasticité de substitution} mesure la facilité avec laquelle le consommateur remplace un bien par un autre. Elle est définie comme la variation relative du rapport des quantités $\frac{y}{x}$ consécutive à une variation relative d'un pour cent du TMS: $\sigma=\frac{\mathrm d\ln(y/x)}{\mathrm d\ln TMS_{x,y}}$. Lorsque $\sigma$ est élevée, une faible modification du taux auquel le consommateur est prêt à échanger les biens -- et donc, à l'optimum, du prix relatif -- entraîne une forte recomposition du panier; lorsque $\sigma$ est faible, le consommateur maintient ses proportions quelles que soient les conditions d'échange. Cette notion, introduite par Hicks pour les facteurs de production, est essentielle en économie appliquée: l'élasticité de substitution entre énergies fossiles et énergies décarbonées conditionne le coût de la transition écologique, celle entre biens nationaux et biens importés l'effet des droits de douane, celle entre capital et travail l'évolution du partage de la valeur ajoutée.
+
+Plusieurs de ces formes viennent de la théorie de la production: la fonction de \cite{CobbDouglas1928} a été estimée sur l'industrie manufacturière américaine, et la fonction CES a été proposée par \cite{ArrowCheneryMinhasSolow1961} pour mesurer la substitution entre capital et travail, avant d'être transposée à l'utilité, où elle sert aujourd'hui à modéliser le goût pour la variété dans les modèles de commerce international.
+
+\begin{focus}
+\textbf{Comparer le bien-être de ménages différents: les échelles d'équivalence.} La théorie ordinale interdit de comparer les utilités de deux individus. La politique sociale ne peut pourtant pas s'en passer: pour fixer un seuil de pauvreté ou le barème d'une prestation, il faut dire quel revenu procure à un couple avec enfants le même niveau de vie qu'à une personne seule. La statistique publique répond par une convention. Selon la définition de l'\cite{INSEE2024UC}, on divise le revenu du ménage par son nombre d'unités de consommation, calculé selon l'échelle dite de l'OCDE modifiée: une unité pour le premier adulte, 0.5 pour les autres personnes de 14 ans ou plus et 0.3 pour les enfants de moins de 14 ans, afin de tenir compte des économies d'échelle réalisées au sein du ménage. Un couple avec deux enfants de moins de 14 ans compte ainsi $1+0.5+2\times 0.3=2.1$ unités: il lui faut 2.1 fois le revenu d'une personne seule pour atteindre le même niveau de vie, et non quatre fois. Cette convention gouverne la mesure du niveau de vie et de la pauvreté, mais les politiques sociales retiennent parfois leurs propres échelles. Le chèque énergie, dont le montant dépend du revenu fiscal de référence par unité de consommation, comme le rappelle la \cite{DREES2024ChequeEnergie}, est ainsi attribué, selon l'\cite{ONPE2024ChequeEnergie}, aux ménages dont le revenu fiscal de référence ne dépasse pas 11~000 euros pour une personne seule, 16~500 euros pour un couple et 19~800 euros pour un couple avec un enfant, plafond majoré de 3~300 euros par personne supplémentaire: ces plafonds reviennent à compter 0.5 unité pour la deuxième personne et 0.3 pour chacune des suivantes, quel que soit leur âge. Les échelles reposent pourtant sur des hypothèses fragiles. \cite{Martin2017} montre, à partir des enquêtes Budget de famille de l'INSEE, que les estimations de l'équivalent-adulte d'un enfant de moins de 14 ans vont de 0.15 à 0.8 selon la méthode retenue, et recommande de vérifier la robustesse des résultats à un jeu d'échelles plutôt que de s'en remettre à une échelle unique. Le choix de l'échelle n'est pas neutre: une échelle qui attribue un poids plus élevé aux enfants augmente mécaniquement le taux de pauvreté des familles nombreuses et réduit celui des personnes seules, ce qui modifie le diagnostic et donc le ciblage des politiques. Les comparaisons de bien-être entre ménages relèvent ainsi d'un jugement normatif explicite, que la théorie du consommateur ne peut trancher à elle seule.
+\end{focus}
 
 \begin{exercice}
 \textbf{Élasticité de substitution d'une fonction CES.} On considère la fonction d'utilité $U(x,y)=\left(\alpha x^{\rho}+(1-\alpha)y^{\rho}\right)^{\frac{1}{\rho}}$ définie pour $x>0$ et $y>0$, avec $\alpha\in\,]0,1[$, $\rho<1$ et $\rho\neq 0$. Calculer le taux marginal de substitution $TMS_{x,y}$, puis l'élasticité de substitution. Étudier les cas limites $\rho\to 1$, $\rho\to 0$ et $\rho\to-\infty$.
@@ -99,13 +135,9 @@ L'élasticité de substitution est constante, ce qui justifie le nom de la fonct
 \paragraph{Points à retenir}
 
 \begin{retenir}
-\begin{itemize}
-\item Des préférences complètes, transitives et continues sont représentables par une fonction d'utilité continue (Debreu); sans continuité, la représentation peut être impossible, comme le montrent les préférences lexicographiques.
-\item L'utilité est ordinale: toute transformation strictement croissante d'une fonction d'utilité représente les mêmes préférences, de sorte que ni les niveaux, ni les écarts d'utilité, ni les comparaisons entre individus n'ont de sens.
-\item Les courbes d'indifférence ne se coupent pas; la monotonie les rend décroissantes et la convexité des préférences, équivalente à la quasi-concavité de l'utilité, les rend convexes.
-\item Le taux marginal de substitution, rapport des utilités marginales et valeur absolue de la pente de la courbe d'indifférence, est invariant par transformation croissante; il est décroissant lorsque les préférences sont convexes.
-\item Les fonctions de Cobb-Douglas, linéaire, de Leontief, quasi-linéaire et CES couvrent l'éventail des comportements de substitution; la CES a une élasticité de substitution constante $\sigma=\frac{1}{1-\rho}$.
-\end{itemize}
+Sur un ensemble fini de paniers, toute relation de préférences complète et transitive est représentée par la fonction qui compte les paniers qui ne sont pas préférés, comme le démontre cette page; sur un ensemble infini, il faut ajouter la continuité, sous laquelle \cite{Debreu1954} établit l'existence d'une fonction d'utilité continue, et les préférences lexicographiques montrent qu'une représentation peut être impossible sans elle. L'utilité est ordinale: toute transformation strictement croissante représente les mêmes préférences, si bien que ni les niveaux, ni les écarts d'utilité, ni les comparaisons entre individus n'ont de sens. Les courbes d'indifférence d'\cite{Edgeworth1881}, devenues l'instrument de la théorie ordinale avec \cite{HicksAllen1934}, ne se coupent pas, sont décroissantes sous l'hypothèse de monotonie et convexes lorsque les préférences le sont.
+
+Le taux marginal de substitution, rapport des utilités marginales et valeur absolue de la pente de la courbe d'indifférence, se calcule par dérivation de la fonction implicite et ne dépend pas de la fonction d'utilité retenue pour représenter les préférences. Les fonctions de \cite{CobbDouglas1928}, linéaire, de Leontief, quasi-linéaire et CES, cette dernière proposée par \cite{ArrowCheneryMinhasSolow1961}, couvrent l'éventail des comportements de substitution. L'interdiction des comparaisons interpersonnelles n'empêche pas la politique sociale d'en faire par convention: l'échelle d'équivalence retenue par l'\cite{INSEE2024UC} compte une unité de consommation pour le premier adulte, 0.5 pour les autres personnes de 14 ans ou plus et 0.3 pour les enfants plus jeunes, mais \cite{Martin2017} montre que l'équivalent-adulte d'un enfant estimé à partir des enquêtes Budget de famille varie de 0.15 à 0.8 selon la méthode, ce qui invite à éprouver les résultats sur un jeu d'échelles.
 \end{retenir}
 
 \subsubsection{Le programme du consommateur}
@@ -123,48 +155,9 @@ On peut alors résumer l’objectif du consommateur comme suit: il doit maximise
 \text{sous contrainte: } p_1x_1+\ldots+p_nx_n\leq R
 \end{cases}
 \end{equation*}
-En pratique, lorsqu’il n’y a que deux biens possibles ($n=2$), alors on peut résumer la contrainte budgétaire saturée $\left\{(x^*,y^*)\in\R^2;\,p_xx^*+p_yy^*=R\right\}$ par l’équation d’une fonction affine $y^*=-\frac{p_x}{p_y}x^*+\frac{R}{p_y}$\vspace{-2pt}. Or, dans le cas $n=2$, on peut également tracer des courbes d’indifférence. On peut donc tout résumer graphiquement dans un plan, comme l'illustre la figure~\ref{consoFIG}. Dès lors, le point $(x^*,y^*)$ qui résout le programme d’optimisation correspondra à un niveau d'utilité optimal $\overline{U}^*$ tel que la courbe d’indifférence de niveau d’utilité $\overline{U}^*$ sera tangente à la courbe correspondant à la contrainte budgétaire saturée, appelée \myind{droite budgétaire}. En effet, supposons que la courbe d’indifférence pour un niveau d'utilité $\overline{U}$ donné soit toujours au-dessus de la droite budgétaire: alors un tel niveau d’utilité n’est tout simplement pas atteignable au vu du budget. En revanche, si la courbe d’indifférence pour un niveau d'utilité $\overline{U}$ donné est située en partie sous la droite budgétaire, alors il serait possible de décaler vers le haut la courbe d’indifférence (donc, concrètement de remonter son niveau d’utilité) tout en restant accessible du point de vue budgétaire (puisque la courbe d’indifférence ainsi remontée coupera toujours la droite budgétaire des paniers de biens accessibles). Le panier de biens optimal est donc bien celui pour lequel on ne peut remonter davantage la courbe d’indifférence, donc le panier de biens tel que la courbe d’indifférence associée soit tangente à la droite budgétaire.
+En pratique, lorsqu’il n’y a que deux biens possibles ($n=2$), alors on peut résumer la contrainte budgétaire saturée $\left\{(x^*,y^*)\in\R^2;\,p_xx^*+p_yy^*=R\right\}$ par l’équation d’une fonction affine $y^*=-\frac{p_x}{p_y}x^*+\frac{R}{p_y}$\vspace{-2pt}. Or, dans le cas $n=2$, on peut également tracer des courbes d’indifférence. On peut donc tout résumer graphiquement dans un plan, comme l'illustre la figure interactive ci-dessous, où l'on peut choisir la famille de préférences. Dès lors, le point $(x^*,y^*)$ qui résout le programme d’optimisation correspondra à un niveau d'utilité optimal $\overline{U}^*$ tel que la courbe d’indifférence de niveau d’utilité $\overline{U}^*$ sera tangente à la courbe correspondant à la contrainte budgétaire saturée, appelée \myind{droite budgétaire}. En effet, supposons que la courbe d’indifférence pour un niveau d'utilité $\overline{U}$ donné soit toujours au-dessus de la droite budgétaire: alors un tel niveau d’utilité n’est tout simplement pas atteignable au vu du budget. En revanche, si la courbe d’indifférence pour un niveau d'utilité $\overline{U}$ donné est située en partie sous la droite budgétaire, alors il serait possible de décaler vers le haut la courbe d’indifférence (donc, concrètement de remonter son niveau d’utilité) tout en restant accessible du point de vue budgétaire (puisque la courbe d’indifférence ainsi remontée coupera toujours la droite budgétaire des paniers de biens accessibles). Le panier de biens optimal est donc bien celui pour lequel on ne peut remonter davantage la courbe d’indifférence, donc le panier de biens tel que la courbe d’indifférence associée soit tangente à la droite budgétaire.
 
-\begin{figure}[h!]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-            axis lines = middle,
-            legend style={draw=none},
-            legend cell align=left,
-            xlabel ={},
-            ylabel = {},
-            xlabel near ticks, 
-            ylabel near ticks,
-            xmin=-0.5, xmax=5,
-            ymin=-3, ymax=40,
-            domain=-1:5,
-            samples=100,
-            grid=none,
-            width=12cm, height=10cm,
-            xtick distance=1,
-            ytick distance=0.5,
-            xtick=\empty,
-            ytick=\empty,
-            ]
-            \addplot[thick, red,domain = 0:4] {-((exp(2)-1)/4)*x + (exp(2)-1)};
-            \addlegendentry{Droite budgétaire $y=-\frac{p_x}{p_y}x+\frac{R}{p_y}$}
-            \addplot[fill=red, fill opacity = 0.2, draw = none,area legend] coordinates {(0,0) (4,0) (0, 6.389)};
-        \addlegendentry{Ensemble des paniers de biens accessibles}
-            \addplot[thick, black,domain = 0.01:5] {(exp(2)-1)/x};
-            \addlegendentry{Niveau d'utilité maximal atteignable $U^*$}
-            \addplot[thick, gray, dashed,domain = 0.01:5] {(exp(1)-1)/x};
-            \addlegendentry{Niveau d'utilité sous-optimal $U<U^*$}
-            \addplot[thick, gray, dotted,domain = 0.01:5] {(exp(3)-1)/x};
-            \addlegendentry{Niveau d'utilité inatteignable $U>U^*$}
-            \draw[dotted, red] (axis cs:2,0) -- (axis cs:2,3.195);
-            \addplot[mark=*,only marks,red] coordinates {(2,0)} node[below] {$x^*$};
-            \draw[dotted, red] (axis cs:0,3.195) -- (axis cs:2,3.195);
-            \addplot[mark=*,only marks,red] coordinates {(0,3.195)} node[left] {$y^*$};
-\end{axis}
-\end{tikzpicture}
-\caption{Courbes d'iso-utilités et panier de biens optimal $(x^*,y^*)$ dans une économie à deux biens $X$ et $Y$ vendus aux prix unitaires respectifs $p_x$ et $p_y$, avec un revenu disponible $R$}\label{consoFIG}
-\end{figure}
+@@GRAPHE-consommateur@@
 
 La droite budgétaire se déplace avec le revenu et les prix. Une hausse du revenu $R$, les prix restant inchangés, la déplace parallèlement vers le haut: sa pente $-\frac{p_x}{p_y}$ est inchangée, mais ses ordonnée et abscisse à l'origine, $\frac{R}{p_y}$ et $\frac{R}{p_x}$, augmentent. Une hausse du prix $p_x$, le revenu et le prix $p_y$ restant inchangés, la fait pivoter autour de son ordonnée à l'origine: le consommateur qui n'achète que du bien $y$ n'est pas affecté, mais l'ensemble des paniers accessibles se réduit, et la droite devient plus pentue, le bien $x$ étant devenu relativement plus cher. Enfin, une hausse proportionnelle de tous les prix et du revenu laisse la droite budgétaire inchangée: le consommateur n'est pas victime d'\myind{illusion monétaire}, et seuls comptent les prix relatifs et le revenu réel. C'est pourquoi on choisit souvent l'un des biens comme \myind{numéraire}, en fixant son prix à 1 et en exprimant tous les autres prix en unités de ce bien.
 
@@ -178,45 +171,26 @@ Dans le cas général à $n$ biens, le programme du consommateur s'écrit $\max 
 
 La résolution du programme fournit les \myind{fonctions de demande marshalliennes} $x_i^*(p_1,\ldots,p_n,R)$, qui donnent la quantité demandée de chaque bien en fonction des prix et du revenu. Elles sont homogènes de degré zéro en $(p_1,\ldots,p_n,R)$, en vertu de l'absence d'illusion monétaire, et elles vérifient l'identité budgétaire $\sum_i p_ix_i^*=R$, parfois appelée loi de Walras du consommateur. L'exercice suivant les détermine pour une fonction de Cobb-Douglas, puis pour une fonction quasi-linéaire.
 
-\begin{exercice}
-\textbf{Demandes de Cobb-Douglas.} Un consommateur a pour fonction d'utilité $U(x,y)=x^{\alpha}y^{1-\alpha}$, avec $\alpha\in\,]0,1[$, et dispose d'un revenu $R>0$; les prix des biens sont $p_x>0$ et $p_y>0$. Déterminer ses fonctions de demande. Quelle part de son revenu consacre-t-il à chaque bien? Application numérique: $\alpha=0.3$, $R=2\,000$~euros, $p_x=20$~euros et $p_y=10$~euros.
-\end{exercice}
+Le traitement moderne de ce programme, y compris le cas des solutions en coin par les conditions de Kuhn et Tucker, est exposé par \cite{MasColellWhinstonGreen1995}. Dans le cas de deux biens, la condition de tangence se démontre sans lagrangien, par simple substitution.
 
-\begin{proof}[Solution]
-Les préférences sont monotones, donc la contrainte budgétaire est saturée à l'optimum, et l'utilité est nulle dès qu'un bien n'est pas consommé, donc la solution est intérieure. Comme le logarithme est strictement croissant, on peut maximiser $V(x,y)=\alpha\ln x+(1-\alpha)\ln y$, qui représente les mêmes préférences. Le lagrangien s'écrit $\mathcal L=\alpha\ln x+(1-\alpha)\ln y-\lambda(p_xx+p_yy-R)$, et les conditions du premier ordre donnent $\frac{\alpha}{x}=\lambda p_x$ et $\frac{1-\alpha}{y}=\lambda p_y$. On en déduit $p_xx=\frac{\alpha}{\lambda}$ et $p_yy=\frac{1-\alpha}{\lambda}$; en sommant, il vient $R=\frac{1}{\lambda}$, d'où
-$$x^*=\frac{\alpha R}{p_x}\qquad\text{et}\qquad y^*=\frac{(1-\alpha)R}{p_y}.$$
-Le consommateur consacre une part constante $\alpha$ de son revenu au bien $x$ et une part $1-\alpha$ au bien $y$, quels que soient les prix et le revenu: c'est la propriété caractéristique de la fonction de Cobb-Douglas. La demande de chaque bien est proportionnelle au revenu et inversement proportionnelle à son prix, et elle ne dépend pas du prix de l'autre bien. Application numérique: $x^*=\frac{0.3\times 2\,000}{20}=30$ et $y^*=\frac{0.7\times 2\,000}{10}=140$; on vérifie que la dépense vaut $20\times 30+10\times 140=2\,000$~euros, et que le TMS, égal à $\frac{\alpha}{1-\alpha}\frac{y^*}{x^*}=\frac{0.3}{0.7}\times\frac{140}{30}=2$, est bien égal au rapport des prix $\frac{20}{10}$.
+\begin{proposition}[Condition de tangence]
+Un consommateur a une fonction d'utilité $U$ dérivable, d'utilités marginales strictement positives, un revenu $R$ et fait face aux prix $p_x$ et $p_y$. Si le panier $(x^*,y^*)$, avec $x^*>0$ et $y^*>0$, maximise $U$ sous la contrainte $p_xx+p_yy\leq R$, alors la contrainte est saturée et:
+\[
+\frac{U'_x(x^*,y^*)}{U'_y(x^*,y^*)}=\frac{p_x}{p_y}.
+\]
+Si de plus les préférences sont convexes, cette condition est suffisante.
+\end{proposition}
+
+\begin{proof}
+Si la contrainte n'était pas saturée, le consommateur pourrait acheter un peu plus de $y$ en restant dans son budget, ce qui accroîtrait son utilité puisque $U'_y>0$: à l'optimum, $p_xx^*+p_yy^*=R$. On peut donc substituer $y=\frac{R-p_xx}{p_y}$ et maximiser la fonction d'une variable $g(x)=U\left(x,\frac{R-p_xx}{p_y}\right)$ sur $\left[0,\frac{R}{p_x}\right]$. Le maximum étant atteint en un point intérieur $x^*$, la dérivée s'y annule: $g'(x^*)=U'_x-\frac{p_x}{p_y}U'_y=0$, ce qui est la condition annoncée. Supposons maintenant les préférences convexes, c'est-à-dire $U$ quasi concave, et soit $X^*=(x^*,y^*)$ un panier de la droite budgétaire qui vérifie la condition de tangence: le vecteur des utilités marginales s'écrit alors $\left(U'_x,U'_y\right)=\lambda\,(p_x,p_y)$, avec $\lambda=\frac{U'_y}{p_y}>0$. Soit $Y=(x,y)$ un panier tel que $U(Y)\geq U(X^*)$. Pour $t\in\,]0,1]$, la quasi-concavité donne $U(X^*+t(Y-X^*))\geq U(X^*)$: le taux d'accroissement $\frac{U(X^*+t(Y-X^*))-U(X^*)}{t}$ est positif, et sa limite quand $t$ tend vers 0, égale à $U'_x\,(x-x^*)+U'_y\,(y-y^*)$, l'est aussi. On en déduit $\lambda\left(p_xx+p_yy-R\right)\geq 0$, soit $p_xx+p_yy\geq R$: tout panier au moins aussi bon que $X^*$ coûte au moins $R$. Si un panier accessible $Y$ était strictement préféré à $X^*$, on pourrait, par continuité, retirer une petite quantité d'un bien dont il contient une quantité positive et obtenir un panier encore strictement préféré à $X^*$ mais coûtant strictement moins que $R$, ce qui contredit ce qui précède. Le panier $X^*$ est donc optimal.
 \end{proof}
 
-\begin{exercice}
-\textbf{Programme du consommateur pour une fonction d'utilité quasi-linéaire.} On considère deux biens $X_1$ et $X_2$ consommés en quantités respectives $x_1$ et $x_2$, où $x_1$ et $x_2$ sont des réels positifs ou nuls. Soit $\alpha_1$ un réel strictement positif et $f$ une fonction définie, croissante, concave et deux fois dérivable sur $\R_+$, telle que $f'$ soit non constante. On suppose que la fonction $f'$ est injective; alors $f'$ est bijective de $\R_+$ sur $f'(\R_+)$: on note alors $h$ la bijection réciproque de $f'$, définie dès lors de $f'(\R_+)$ sur $\R_+$. On suppose par suite que l'utilité $U$ d'un consommateur représentatif est donnée par $U(x_1,x_2)=\alpha_1x_1+f(x_2)$ pour tous niveaux de consommation $x_1$ et $x_2$. On suppose également que le prix unitaire des biens $X_1$ et $X_2$ est donné respectivement par $p_1$ et $p_2$, où $p_1$ et $p_2$ sont des réels strictement positifs. On suppose enfin que le consommateur dispose d'un revenu strictement positif qu'on notera $W$. Déterminer alors les quantités respectives $x_1^*$ et $x_2^*$ de biens $X_1$ et $X_2$ qui permettent au consommateur d'atteindre une utilité maximale compte tenu de son budget disponible. Commenter.
-\end{exercice}
+\begin{proposition}[Demandes d'une fonction de Cobb-Douglas]
+Avec $U(x,y)=x^{\alpha}y^{1-\alpha}$ et $\alpha\in\,]0,1[$, les demandes valent $x^*=\frac{\alpha R}{p_x}$ et $y^*=\frac{(1-\alpha)R}{p_y}$: le consommateur consacre la part $\alpha$ de son revenu au bien $x$, quels que soient les prix.
+\end{proposition}
 
-\begin{proof}[Solution]
-Remarquons tout d'abord que la fonction $U$ est concave. En effet, pour toute famille $(x_1,x_1',x_2,x_2')$ de réels et tout réel $\lambda$ compris entre 0 et 1, on a: 
-$$\begin{aligned}
-U(\lambda x_1+(1-\lambda)x_1',\lambda x_2+(1-\lambda)x_2')
-&=\alpha_1(\lambda x_1+(1-\lambda)x_1')+f(\lambda x_2+(1-\lambda)x_2')\\
-&=\lambda \alpha_1x_1+(1-\lambda)\alpha_1x_1'+f(\lambda x_2+(1-\lambda)x_2')\\
-&\geq \lambda \alpha_1x_1+(1-\lambda)\alpha_1x_1'+\lambda f(x_2) +(1-\lambda)f(x_2')\quad\text{car $f$ est concave}\\
-&=\lambda(\alpha_1x_1+f(x_2))+(1-\lambda)(\alpha_1x'_1+f(x'_2))\\
-&=\lambda U(x_1,x_2)+(1-\lambda)U(x_1',x_2')
-\end{aligned}$$
-On a donc bien $U(\lambda x_1+(1-\lambda)x_1',\lambda x_2+(1-\lambda)x_2')\geq \lambda U(x_1,x_2)+(1-\lambda)U(x_1',x_2')$ pour tout $(x_1,x_1',x_2,x_2',\lambda)$ de $\R^4\times[0,1]$, ce qui prouve par définition que $U$ est une fonction concave. Par suite, soit $(x_1,x_2)$ un couple de réels positifs ou nuls. Si le consommateur représentatif achète $x_1$ unités de bien $X_1$ et $x_2$ unités de bien $X_2$, alors il paie $p_1x_1+p_2x_2$. Pour que le montant de cette consommation ne dépasse pas son budget, il doit donc satisfaire la {contrainte budgétaire} $p_1x_1+p_2x_2\leq W$. On note alors $x_1^*$ la quantité optimale consommée de biens $X_1$ et $x_2^*$ celle de biens $X_2$ de sorte à ce que le consommateur représentatif maximise son utilité compte tenu de sa contrainte budgétaire. Montrons alors, qu'à l'équilibre, le consommateur sature sa contrainte, c'est-à-dire vérifie $p_1x_1^*+p_2x_2^*=W$. En effet, supposons par l'absurde qu'on ait $p_1x_1^*+p_2x_2^*<W$. Alors on dispose d'un reliquat (épargne) $s:=W-p_1x_1^*-p_2x_2^*$ qu'on pourrait répartir en consommant strictement plus de bien $X_1$ (par exemple). Or, la fonction $U$ croît strictement lorsque $x_1$ (ou $x_2$) augmente. Donc on pourrait accroître notre utilité en utilisant notre épargne sans dépasser notre budget. Ainsi, $(x_1^*,x_2^*)$ ne peut pas constituer le panier de biens maximisant l'utilité du consommateur, ce qui contredit sa définition. Par l'absurde, on a donc bien montré, qu'à l'équilibre, on vérifie nécessairement $p_1x_1^*+p_2x_2^*=W$ (saturation de la contrainte). Le programme de maximisation du consommateur représentatif peut donc s'écrire:
-$$(x_1^*,x_2^*)=\begin{cases}
-\underset{(x_1,x_2)\in\R^2}{\text{arg max}}U(x_1,x_2)=\alpha_1x_1+f(x_2)\\
-\text{sous contrainte: } p_1x_1+p_2x_2=W
-\end{cases}$$
-Posons\vspace{-2pt} alors $g$ la fonction de $\R^2$ dans $\R$ qui, à tout couple $(x_1,x_2)$ de réels, associe ${g(x_1,x_2):=p_1x_1+p_2x_2-W}$. Alors la fonction $g$ \vspace{-5pt}admet  des dérivées partielles en tant que fonction affine et on a $\frac{\partial g}{\partial x_1}=p_1$ (fonction constante égale à $p_1$) et $\frac{\partial g}{\partial x_2}=p_2$. Ainsi, on a:
-$$\forall\,(x_1,x_2)\in\R_+^2\quad\nabla(g)(x_1,x_2):=\begin{pmatrix}
-\left.\frac{\partial g}{\partial x_1}\right|_{(x_1,x_2)}\\\left.\frac{\partial g}{\partial x_2}\right|_{(x_1,x_2)}
-\end{pmatrix}=\begin{pmatrix}p_1\\p_2\end{pmatrix}\ne\begin{pmatrix}0\\0\end{pmatrix}$$
-Ainsi, la contrainte $\{(x_1,x_2)\in\R^2;\,g(x_1,x_2)=0\}$ est non critique. On peut donc appliquer la méthode de Lagrange. On pose alors $\mathcal L$ la fonction de $\R^2\times\R^*$ dans $\R$ qui vérifie, pour tout élément $(x_1,x_2,\lambda)$ de $\R^2\times\R^*$, $\mathcal L(x_1,x_2,\lambda)=\alpha_1x_1+f(x_2)-\lambda(p_1x_1+p_2x_2-W)$. Les conditions du premier ordre de maximisation de l'utilité sous contrainte budgétaire vérifient alors:
-$$\begin{cases}
-\left.\frac{\partial\mathcal L}{\partial x_1}\right|_{(x_1,x_2,\lambda)}=\alpha_1-\lambda p_1=0\\
-\left.\frac{\partial\mathcal L}{\partial x_2}\right|_{(x_1,x_2,\lambda)}=f'(x_2)-\lambda p_2=0\\
-\end{cases}$$
-On \vspace{-2pt}a donc d'une part $\alpha_1=\lambda p_1$ et d'autre part $f'(x_2)=\lambda p_2$. En divisant la seconde équation par la première, on trouve alors $\frac{f'(x_2)}{\alpha_1}=\frac{p_2}{p_1}$, c'est-à-dire $f'(x_2)=\frac{\alpha_1p_2}{p_1}$. \vspace{-6pt}Cette relation implique, puisque la fonction $f'$ est supposée bijective de $\R_+$ sur $f'(\R_+)$ de bijection réciproque $h$, l'égalité $x_2=h\left(\frac{\alpha_1p_2}{p_1}\right)$. \vspace{-6pt}On en déduit alors la consommation de bien $X_1$ à l'aide de la contrainte budgétaire: $x_1=\frac{W}{p_1}-\frac{p_2}{p_1}x_2$, égalité qui se\vspace{-4pt} réécrit ${x_1=\frac{W}{p_1}-\frac{p_2}{p_1}h\left(\frac{\alpha_1p_2}{p_1}\right)}$. Reste\vspace{-2pt} à prouver que le point critique $\left(h\left(\frac{\alpha_1p_2}{p_1}\right),\frac{W}{p_1}-\frac{p_2}{p_1}h\left(\frac{\alpha_1p_2}{p_1}\right)\right)$ \vspace{-2pt}ainsi déterminé forme bel et bien un maximum pour $U$ sous la contrainte budgétaire. C'est bien le cas car $U$ est concave et $g$ affine: le point critique déterminé constitue donc le panier de biens qui maximise l'utilité du consommateur représentatif sous sa contrainte budgétaire. Ainsi, pour maximiser son utilité quasi-linéaire compte tenu de sa contrainte budgétaire, le \vspace{-2pt}consommateur représentatif doit acheter $x_1^*:=\frac{W}{p_1}-\frac{p_2}{p_1}h\left(\frac{\alpha_1p_2}{p_1}\right)$ unités de bien $X_1$ et $x_2^*:=h\left(\frac{\alpha_1p_2}{p_1}\right)$ \vspace{-2pt}unités de bien $X_2$. On note alors que la quantité de bien $X_2$ acquise ne dépend aucunement du revenu de l'agent; c'est le bien $X_1$ qui sert en revanche de \og variable d'ajustement\fg{} une fois la quantité désirée de biens $X_2$ acquise. Autrement dit, le consommateur acquiert d'abord la quantité $x_2^*$, fixée par la seule comparaison entre l'utilité marginale du bien $X_2$ et son prix relatif, quel que soit son revenu; ce qu'il lui reste, il le consacre au bien $X_1$. Cette conclusion suppose une solution intérieure, c'est-à-dire un revenu suffisant pour que $x_1^*$ soit positif, soit $W\geq p_2h\left(\frac{\alpha_1p_2}{p_1}\right)$; en deçà, le consommateur dépense tout son revenu en bien $X_2$. L'absence d'effet de revenu sur la demande de $X_2$ fait de l'utilité quasi-linéaire le cadre naturel de l'analyse en termes de surplus, présentée dans la section consacrée à l'équilibre partiel.
+\begin{proof}
+On a $U'_x=\alpha\frac{U}{x}$ et $U'_y=(1-\alpha)\frac{U}{y}$, d'où $TMS_{x,y}=\frac{\alpha}{1-\alpha}\frac{y}{x}$. La condition de tangence donne $\frac{\alpha}{1-\alpha}\frac{y}{x}=\frac{p_x}{p_y}$, soit $p_yy=\frac{1-\alpha}{\alpha}p_xx$. En reportant dans la contrainte saturée, $p_xx+\frac{1-\alpha}{\alpha}p_xx=R$, soit $p_xx=\alpha R$, puis $p_yy=(1-\alpha)R$. Les préférences étant convexes, ce panier est l'optimum.
 \end{proof}
 
 \paragraph{Biens parfaitement substituables: les solutions en coin}
@@ -239,47 +213,9 @@ U(x_1^*,x_2^*)
 &=\frac{R\alpha_1}{p_1}-\frac{p_2}{p_1}\alpha_1x_2^*+\alpha_2x_2^*\\
 &<\frac{R\alpha_1}{p_1}-\frac{\alpha_2}{\alpha_1}\alpha_1x_2^*+\alpha_2x_2^*\quad\text{car $-\frac{p_2}{p_1}<-\frac{\alpha_2}{\alpha_1}$}
 \end{aligned}$$
-Autrement dit, on a $U(x_1^*,x_2^*)<\frac{R\alpha_1}{p_1}$. Imaginons \emph{a contrario} que le consommateur représentatif n'achète que du bien $X_1$. \vspace{-1pt}Alors, en vertu de notre propos liminaire, sa contrainte budgétaire lui permet d'acheter $x_1^{\max}$ unités de bien $X_1$. Or on a $U(x_1^{\max},0)=\frac{R\alpha_1}{p_1}$. \vspace{-1pt}Ainsi, on a trouvé une situation qui, avec le budget de l'agent, lui permet d'obtenir une utilité supérieure à celle permise par le panier de biens $(x_1^*,x_2^*)$. Par conséquent, $(x_1^*,x_2^*)$ ne peut constituer le panier de biens optimal. Par l'absurde, on a donc prouvé qu'à l'équilibre, on ne peut pas vérifier l'inégalité $x_2^*>0$. Le consommateur représentatif va donc dépenser tout son revenu en biens $X_1$, et consommera donc à l'équilibre $x_1^*=x_1^{\max}$ et $x_2^*=0$ (solution dite \og en coin\fg, voir figure~\ref{linFIG1}).
+Autrement dit, on a $U(x_1^*,x_2^*)<\frac{R\alpha_1}{p_1}$. Imaginons \emph{a contrario} que le consommateur représentatif n'achète que du bien $X_1$. \vspace{-1pt}Alors, en vertu de notre propos liminaire, sa contrainte budgétaire lui permet d'acheter $x_1^{\max}$ unités de bien $X_1$. Or on a $U(x_1^{\max},0)=\frac{R\alpha_1}{p_1}$. \vspace{-1pt}Ainsi, on a trouvé une situation qui, avec le budget de l'agent, lui permet d'obtenir une utilité supérieure à celle permise par le panier de biens $(x_1^*,x_2^*)$. Par conséquent, $(x_1^*,x_2^*)$ ne peut constituer le panier de biens optimal. Par l'absurde, on a donc prouvé qu'à l'équilibre, on ne peut pas vérifier l'inégalité $x_2^*>0$. Le consommateur représentatif va donc dépenser tout son revenu en biens $X_1$, et consommera donc à l'équilibre $x_1^*=x_1^{\max}$ et $x_2^*=0$ (solution dite \og en coin\fg, voir la figure interactive ci-dessous).
 
-\begin{figure}[h!]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-            axis lines = middle,
-            legend style={draw=none},
-            legend cell align=left,
-            xlabel ={},
-            ylabel = {},
-            xlabel near ticks, 
-            ylabel near ticks,
-            xmin=-1.5, xmax=7.5,
-            ymin=-0.5, ymax=5.5,
-            domain=0:5,
-            samples=100,
-            grid=none,
-            width=16cm, height=10cm,
-            xtick distance=1,
-            ytick distance=0.5,
-            xtick=\empty,
-            ytick=\empty,
-            ]
-            \addplot[thick, red,domain = 0:4] {4-x};
-            \addlegendentry{Droite budgétaire $x_2=-\frac{p_1}{p_2}x_1+\frac{R}{p_2}$}
-            \addplot[fill=red, fill opacity = 0.2, draw = none,area legend] coordinates {(0,0) (4,0) (0, 4)};
-        \addlegendentry{Ensemble des paniers de biens accessibles}
-            \addplot[thick, black,domain = 0:4] {8-2*x};
-            \addlegendentry{Niveau d'utilité maximal atteignable $U^*=\frac{R\alpha_1}{p_1}$}
-            \addplot[thick, gray, dashed,domain = 0:3] {6-2*x};
-            \addlegendentry{Niveau d'utilité sous-optimal $U<U^*$}
-            \addplot[thick, gray, dotted,domain = 0:5] {10-2*x};
-            \addlegendentry{Niveau d'utilité inatteignable $U>U^*$}
-            \addplot[mark=*,only marks,red] coordinates {(4,0)} node[below] {$x_1^*=x_1^{\max}=\frac{R}{p_1}$};
-            \addplot[mark=*,only marks,red] coordinates {(0,0)} node[above left] {$x_2^*=0$};
-            \addplot[mark=*,only marks,black] coordinates {(0,4)} node[left] {$x_2^{\max}=\frac{R}{p_2}$};
-\end{axis}
-\end{tikzpicture}
-\caption{Courbes d'iso-utilités linéaire et panier de biens optimal $(x^*_1,x^*_2)$ dans une économie à deux biens $X_1$ et $X_2$ vendus aux prix unitaires respectifs $p_1$ et $p_2$, avec un revenu disponible $R$: cas où seul le premier bien est consommé}\label{linFIG1}
-\end{figure}
+@@GRAPHE-consommateur-substituts@@
 
 \item \textbf{Cas 2.} \vspace{-2pt}Supposons qu'on ait $\frac{p_1}{p_2}>\frac{\alpha_1}{\alpha_2}$. Montrons alors qu'à l'équilibre, on a nécessairement $x_1^*=0$. Supposons par l'absurde qu'on ait $0<x_1^*\leq x_1^{\max}$. Alors, en vertu de la contrainte budgétaire,\vspace{-1pt} il vient $x_2^*=\frac{R}{p_2}-\frac{p_1}{p_2}x_1^*\geq 0$ (le fait que $x_2^*$ soit positif découle de la définition de $x_1^{\max}$ et du fait que $x_1^*$ soit supposé inférieur à $x_1^{\max}$). Dans ce cas, l'utilité du consommateur représentatif vérifie: 
 $$\begin{aligned}
@@ -289,47 +225,9 @@ U(x_1^*,x_2^*)
 &=\alpha_1x_1^*+\frac{R\alpha_2}{p_2}-\frac{p_1}{p_2}\alpha_2x_1^*\\
 &<\alpha_1x_1^*+\frac{R\alpha_2}{p_2}-\frac{\alpha_1}{\alpha_2}\alpha_2x_1^*\quad\text{car $-\frac{p_1}{p_2}<-\frac{\alpha_1}{\alpha_2}$}
 \end{aligned}$$
-Autrement dit, on a $U(x_1^*,x_2^*)<\frac{R\alpha_2}{p_2}$. Imaginons \emph{a contrario} que le consommateur représentatif n'achète que du bien $X_2$. \vspace{-1pt}Alors, en vertu de notre propos liminaire, sa contrainte budgétaire lui permet d'acheter $x_2^{\max}$ unités de bien $X_2$. Or on a $U(0,x_2^{\max})=\frac{R\alpha_2}{p_2}$.\vspace{-1pt} Ainsi, on a trouvé une situation qui, avec le budget de l'agent, lui permet d'obtenir une utilité supérieure à celle permise par le panier de biens $(x_1^*,x_2^*)$. Par conséquent, $(x_1^*,x_2^*)$ ne peut constituer le panier de biens optimal. Par l'absurde, on a donc prouvé qu'à l'équilibre, on ne peut pas vérifier l'inégalité $x_1^*>0$. Le consommateur représentatif va donc dépenser tout son revenu en biens $X_2$, et consommera donc à l'équilibre $x_1^*=0$ et $x_2^*=x_2^{\max}$ (solution dite \og en coin\fg, voir figure~\ref{linFIG2}).
+Autrement dit, on a $U(x_1^*,x_2^*)<\frac{R\alpha_2}{p_2}$. Imaginons \emph{a contrario} que le consommateur représentatif n'achète que du bien $X_2$. \vspace{-1pt}Alors, en vertu de notre propos liminaire, sa contrainte budgétaire lui permet d'acheter $x_2^{\max}$ unités de bien $X_2$. Or on a $U(0,x_2^{\max})=\frac{R\alpha_2}{p_2}$.\vspace{-1pt} Ainsi, on a trouvé une situation qui, avec le budget de l'agent, lui permet d'obtenir une utilité supérieure à celle permise par le panier de biens $(x_1^*,x_2^*)$. Par conséquent, $(x_1^*,x_2^*)$ ne peut constituer le panier de biens optimal. Par l'absurde, on a donc prouvé qu'à l'équilibre, on ne peut pas vérifier l'inégalité $x_1^*>0$. Le consommateur représentatif va donc dépenser tout son revenu en biens $X_2$, et consommera donc à l'équilibre $x_1^*=0$ et $x_2^*=x_2^{\max}$ (solution dite \og en coin\fg, la même figure le montre lorsque le rapport des prix s'inverse).
 
-\begin{figure}[h!]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-            axis lines = middle,
-            legend style={draw=none},
-            legend cell align=left,
-            xlabel ={},
-            ylabel = {},
-            xlabel near ticks, 
-            ylabel near ticks,
-            xmin=-1.5, xmax=7.5,
-            ymin=-0.5, ymax=5.5,
-            domain=0:5,
-            samples=100,
-            grid=none,
-            width=16cm, height=10cm,
-            xtick distance=1,
-            ytick distance=0.5,
-            xtick=\empty,
-            ytick=\empty,
-            ]
-            \addplot[thick, red,domain = 0:4] {4-x};
-            \addlegendentry{Droite budgétaire $x_2=-\frac{p_1}{p_2}x_1+\frac{R}{p_2}$}
-            \addplot[fill=red, fill opacity = 0.2, draw = none,area legend] coordinates {(0,0) (4,0) (0, 4)};
-        \addlegendentry{Ensemble des paniers de biens accessibles}
-            \addplot[thick, black,domain = 0:8] {4-0.5*x};
-            \addlegendentry{Niveau d'utilité maximal atteignable $U^*=\frac{R\alpha_2}{p_2}$}
-            \addplot[thick, gray, dashed,domain = 0:6] {3-0.5*x};
-            \addlegendentry{Niveau d'utilité sous-optimal $U<U^*$}
-            \addplot[thick, gray, dotted,domain = 0:10] {5-0.5*x};
-            \addlegendentry{Niveau d'utilité inatteignable $U>U^*$}
-            \addplot[mark=*,only marks,black] coordinates {(4,0)} node[below] {$x_1^{\max}=\frac{R}{p_1}$};
-            \addplot[mark=*,only marks,red] coordinates {(0,0)} node[below right] {$x_1^*=0$};
-            \addplot[mark=*,only marks,red] coordinates {(0,4)} node[left] {$x_2^*=x_2^{\max}=\frac{R}{p_2}$};
-\end{axis}
-\end{tikzpicture}
-\caption{Courbes d'iso-utilités linéaire et panier de biens optimal $(x^*_1,x^*_2)$ dans une économie à deux biens $X_1$ et $X_2$ vendus aux prix unitaires respectifs $p_1$ et $p_2$, avec un revenu disponible $R$: cas où seul le second bien est consommé}\label{linFIG2}
-\end{figure}
+
 
 
 \item \textbf{Cas 3.} Supposons qu'on ait $\frac{p_1}{p_2}=\frac{\alpha_1}{\alpha_2}$. Soit $x_2$ un réel compris entre 0 et $x_2^{\max}$: $x_2$ désigne alors la consommation de biens $X_2$ par le consommateur représentatif. Alors, en vertu de la contrainte budgétaire, le consommateur représentatif achète $x_1=\frac{R}{p_1}-\frac{p_2}{p_1}x_2$ unités de bien $X_1$ pour saturer sa contrainte budgétaire, \vspace{-1pt}et $x_1$ est alors compris entre $0$ et $x_1^{\max}$ (le voir). L'utilité qu'il retire de cette consommation vérifie alors:
@@ -343,44 +241,7 @@ U(x_1,x_2)
 Autrement dit, quel que soit son niveau de consommation choisi de bien $X_2$, le niveau d'utilité du consommateur représentatif est constant égal à \vspace{-1pt}$\frac{R\alpha_1}{p_1}=\frac{R\alpha_2}{p_2}$: celui-ci est donc indifférent entre tous les paniers de biens possibles. Ainsi, il existe une infinité de paniers de consommation qui permettent au consommateur de \vspace{-1pt}maximiser son utilité dans l'ensemble $\left\{\left(\frac{R}{p_1}-\frac{p_2}{p_1}x_2^*,x_2^*\right)\in\R_+^2;\,x_2^*\in\left[0,x_2^{\max}\right]\right\}$\vspace{-2pt}. Le consommateur n'a donc aucune préférence selon qu'il consomme plus ou moins de biens $X_1$ par rapport aux biens $X_2$; c'est pourquoi ce cas particulier modélise très bien des situations économiques où deux biens sont de \textbf{parfaits substituts} (par exemple, une pomme Gala \emph{versus} une pomme Sunrise, toutes les deux rouges).
 \end{itemize}
 
-\begin{figure}[h!]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-            axis lines = middle,
-            legend style={draw=none},
-            legend cell align=left,
-            xlabel ={},
-            ylabel = {},
-            xlabel near ticks, 
-            ylabel near ticks,
-            xmin=-1.5, xmax=7.5,
-            ymin=-0.5, ymax=5.5,
-            domain=0:5,
-            samples=100,
-            grid=none,
-            width=16cm, height=10cm,
-            xtick distance=1,
-            ytick distance=0.5,
-            xtick=\empty,
-            ytick=\empty,
-            ]
-            \addplot[thick, red,domain = 0:4] {4-x};
-            \addlegendentry{Droite budgétaire $x_2=-\frac{p_1}{p_2}x_1+\frac{R}{p_2}$}
-            \addplot[fill=red, fill opacity = 0.2, draw = none,area legend] coordinates {(0,0) (4,0) (0, 4)};
-        \addlegendentry{Ensemble des paniers de biens accessibles}
-            \addplot[thick,dashed, black,domain = 0:4] {4-x};
-            \addlegendentry{Niveau d'utilité maximal atteignable $U^*=\frac{R\alpha_1}{p_1}=\frac{R\alpha_2}{p_2}$}
-            \addplot[thick, gray, dashed,domain = 0:3] {3-x};
-            \addlegendentry{Niveau d'utilité sous-optimal $U<U^*$}
-            \addplot[thick, gray, dotted,domain = 0:5] {5-x};
-            \addlegendentry{Niveau d'utilité inatteignable $U>U^*$}
-            \addplot[mark=*,only marks,red] coordinates {(4,0)} node[below] {$x_1^{\max}=\frac{R}{p_1}$};
-            \addplot[mark=*,only marks,red] coordinates {(0,4)} node[left] {$x_2^{\max}=\frac{R}{p_2}$};
-\end{axis}
-\end{tikzpicture}
-\caption{Courbes d'iso-utilités linéaire et panier de biens optimal $(x^*_1,x^*_2)$ dans une économie à deux biens $X_1$ et $X_2$ vendus aux prix unitaires respectifs $p_1$ et $p_2$, avec un revenu disponible $R$: biens parfaitement substituables}\label{linFIG3}
-\end{figure}
+
 
 \paragraph{Biens parfaitement complémentaires: les proportions fixes}
 
@@ -399,7 +260,7 @@ $$(x_1^*,x_2^*)=\begin{cases}
 \underset{(x_1,x_2)\in\R_+^2}{\text{arg max}}U(x_1,x_2)=\min(\alpha_1x_1,\alpha_2x_2)\\
 \text{sous contrainte: } p_1x_1+p_2x_2=R
 \end{cases}$$
-Montrons alors qu'à l'équilibre, on vérifie nécessairement $\alpha_1x_1^*=\alpha_2x_2^*$ (voir intuition graphique figure~\ref{LEONTIEFF}). 
+Montrons alors qu'à l'équilibre, on vérifie nécessairement $\alpha_1x_1^*=\alpha_2x_2^*$ (la figure interactive ci-dessous en donne l'intuition graphique). 
 \begin{itemize}[leftmargin=*]
 \item Supposons tout d'abord par l'absurde qu'on ait l'inégalité $\alpha_1x_1^*>\alpha_2x_2^*$, c'est-à-dire $x_1^*>\frac{\alpha_2x_2^*}{\alpha_1}$. Alors on a $U(x_1^*,x_2^*)=\min(\alpha_1x_1^*,\alpha_2x_2^*)=\alpha_2x_2^*$. \vspace{-4pt}Mais alors, on pourrait aussi réduire notre consommation de bien $X_1$ à $\widetilde{x}_1:=\frac{\alpha_2x_2^*}{\alpha_1}$ et alors on obtiendrait la même utilité: en effet, on a $U(\widetilde{x}_1,x_2^*)=\min(\alpha_2x_2^*,\alpha_2x_2^*)=\alpha_2x_2^*$. Et pourtant, en réduisant notre consommation de $x_1^*$ à $\widetilde{x}_1$, on épargne $s:=p_1(x_1^*-\widetilde{x}_1)>0$: ce reliquat pourrait alors être plus utilement réparti entre un accroissement de la consommation du bien $X_1$ et un accroissement de la consommation du bien $X_2$. \vspace{-2pt}Par exemple, on pourrait acheter avec ce reliquat $\frac{s}{2p_1}$ biens $X_1$ en plus et $\frac{s}{2p_2}$ biens $X_2$ en plus. Or cet accroissement conjoint de la consommation de biens $X_1$ et de biens $X_2$ est associé à un accroissement de l'utilité, tout en restant dans les clous de la contrainte budgétaire. En effet, on aurait:
 $$\begin{aligned}
@@ -444,64 +305,30 @@ x_1^*=\frac{R\alpha_2}{p_1\alpha_2+p_2\alpha_1}\\
 \end{aligned}$$
 Ainsi, pour maximiser son utilité compte tenu de sa contrainte budgétaire, le consommateur représentatif doit acheter $x_1^*$ unités de bien $X_1$ et $x_2^*$ unités de bien $X_2$. \vspace{-1pt}En particulier, lorsqu'on a $\alpha_1=\alpha_2=:\alpha$, on trouve ${x_1^*=x_2^*=\frac{R}{p_1+p_2}}$: il faut donc consommer une quantité identique de bien $X_1$ et de bien $X_2$ pour maximiser son utilité; l'un ne va pas sans l'autre. C'est pourquoi ce cas particulier modélise très bien des situations économiques où deux biens sont de \textbf{parfaits compléments} (par exemple, une machine à café ne vaut rien sans ses capsules de café, et \emph{vice versa}).
 
-\begin{figure}[h!]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-            axis lines = middle,
-            legend style={draw=none},
-            legend cell align=left,
-            xlabel ={},
-            ylabel = {},
-            xlabel near ticks, 
-            ylabel near ticks,
-            xmin=-1.75, xmax=7.5,
-            ymin=-0.5, ymax=5.5,
-            domain=0:5,
-            samples=100,
-            grid=none,
-            width=16cm, height=10cm,
-            xtick distance=1,
-            ytick distance=0.5,
-            xtick=\empty,
-            ytick=\empty,
-            ]
-            \addplot[thick, red,domain = 0:4] {4-x};
-            \addlegendentry{Droite budgétaire $x_2=-\frac{p_1}{p_2}x_1+\frac{R}{p_2}$}
-            \addplot[fill=red, fill opacity = 0.2, draw = none,area legend] coordinates {(0,0) (4,0) (0, 4)};
-            \addlegendentry{Ensemble des paniers de biens accessibles}
-            \addplot[thick, blue,domain = 0:6] {0.75*x};
-            \addlegendentry{Bissectrice d'équation $x_2=\frac{\alpha_1}{\alpha_2}x_1$}
-            \addplot[thick, black,domain = 2.286:7.5] {1.714};
-            \addlegendentry{Niveau d'utilité maximal atteignable $U^*=\frac{R\alpha_1\alpha_2}{p_1\alpha_2+p_2\alpha_1}$}
-            \addplot[thick, gray, dashed,domain = 1.143:7.5] {0.857};
-            \addlegendentry{Niveau d'utilité sous-optimal $U<U^*$}
-            \addplot[thick, gray, dotted,domain = 3.423:7.5] {2.571};
-            \addlegendentry{Niveau d'utilité inatteignable $U>U^*$}
-            \addplot[mark=*,only marks,black] coordinates {(4,0)} node[below] {$x_1^{\max}=\frac{R}{p_1}$};
-            \addplot[mark=*,only marks,black] coordinates {(0,4)} node[left] {$x_2^{\max}=\frac{R}{p_2}$};
-            \draw[thick, black] (axis cs:2.286,1.714) -- (axis cs:2.286,5);
-            \draw[red, dotted] (axis cs:2.286,1.714) -- (axis cs:2.286,0);
-            \addplot[mark=*,only marks,red] coordinates {(2.286,0)} node[below] {$x_1^{*}=\frac{R\alpha_2}{p_1\alpha_2+p_2\alpha_1}$};
-            \draw[red, dotted] (axis cs:2.286,1.714) -- (axis cs:0,1.714);
-            \addplot[mark=*,only marks,red] coordinates {(0,1.714)} node[left] {$x_2^{*}=\frac{R\alpha_1}{p_1\alpha_2+p_2\alpha_1}$};
-            \draw[thick, gray, dotted] (axis cs:3.423,2.571) -- (axis cs:3.423,5);
-            \draw[thick, gray, dashed] (axis cs:1.143,0.857) -- (axis cs:1.143,5); 
-\end{axis}
-\end{tikzpicture}
-\caption{Courbes d'iso-utilités de type Leontief et panier de biens optimal $(x^*_1,x^*_2)$ dans une économie à deux biens $X_1$ et $X_2$ vendus aux prix unitaires respectifs $p_1$ et $p_2$, avec un revenu disponible $R$: biens parfaitement complémentaires}\label{LEONTIEFF}
-\end{figure}
+@@GRAPHE-consommateur-leontief@@
+
+La théorie du consommateur fonde un résultat central pour la politique sociale: à coût égal pour l'État, un transfert monétaire procure au bénéficiaire au moins autant d'utilité qu'une aide affectée à un bien particulier.
+
+\begin{proposition}[Transfert monétaire et aide en nature]
+Un consommateur de revenu $R$, dont les préférences sont strictement convexes, reçoit soit une somme $T$, soit une aide de même valeur utilisable seulement pour acheter le bien $x$, au prix $p_x$. Son utilité est au moins aussi élevée avec la somme $T$; elle est strictement plus élevée si, disposant de la somme $T$, il aurait dépensé moins de $T$ en bien $x$.
+\end{proposition}
+
+\begin{proof}
+Avec le transfert monétaire, l'ensemble des paniers accessibles est $\{(x,y);\,p_xx+p_yy\leq R+T\}$. Avec l'aide affectée, ce sont les paniers qui vérifient $p_xx+p_yy\leq R+T$ et, en outre, $p_xx\geq T$, l'aide ne pouvant financer que le bien $x$. Le second ensemble est inclus dans le premier: le maximum de l'utilité sur le premier est donc au moins égal au maximum sur le second. Les deux maxima coïncident si le panier choisi avec le transfert monétaire, unique puisque les préférences sont strictement convexes, vérifie $p_xx\geq T$, c'est-à-dire si le consommateur aurait de toute façon dépensé au moins $T$ en bien $x$: l'aide affectée est alors équivalente à de la monnaie. Dans le cas contraire, ce panier n'appartient pas au second ensemble; le maximum sur le second ensemble est atteint en un autre panier, qui n'est pas optimal pour le premier, si bien que l'utilité obtenue avec l'aide affectée est strictement plus faible. Le consommateur est alors contraint de consommer davantage de bien $x$ qu'il ne le souhaiterait.
+\end{proof}
+
+L'aide en nature ne se justifie donc que si l'État poursuit un autre objectif que le bien-être du bénéficiaire tel que celui-ci l'évalue: corriger une externalité, comme la vaccination, protéger les enfants du ménage, ou lutter contre la fraude, puisqu'une aide affectée est moins attrayante pour ceux qui n'en ont pas besoin.
+
+\begin{focus}
+\textbf{Le chèque énergie, une aide affectée.} Le chèque énergie aide les ménages modestes à payer leurs factures d'énergie, quel que soit leur mode de chauffage, ou certains travaux de rénovation énergétique; d'après la \cite{DREES2024ChequeEnergie}, il est envoyé chaque printemps à ses bénéficiaires depuis sa généralisation en 2018, et son montant dépend du revenu fiscal de référence par unité de consommation et du nombre d'unités de consommation du ménage. En 2024, selon le rapport spécial présenté au Sénat par \cite{Lavarde2024}, la suppression de la taxe d'habitation sur les résidences principales, dont les données servaient à identifier les bénéficiaires, a conduit le Gouvernement à retenir les bénéficiaires de la campagne de 2023: 5.5~millions de ménages ont reçu automatiquement un chèque d'environ 150 euros en moyenne, compris entre 48 et 277 euros, mais près d'un million de ménages seraient devenus inéligibles sans cesser de le recevoir, tandis que les nouveaux éligibles devaient en faire la demande à un guichet ouvert en juillet 2024, dont l'administration estimait le taux de recours à seulement 40~\%. Le rapport d'évaluation présenté par \cite{AmblardRolland2026} au comité d'évaluation et de contrôle des politiques publiques de l'Assemblée nationale relève que seuls 15.5~\%{} des chèques émis en 2023 n'avaient pas été utilisés, contre un non-recours de 34~\%{} pour le RSA, que le chèque ne couvre qu'environ 10~\%{} de la facture de ses bénéficiaires et que son barème n'a pas été revalorisé depuis 2019. L'analyse économique éclaire ces constats. Une aide affectée dont le montant reste inférieur à la dépense d'énergie du ménage est, d'après la proposition précédente, équivalente à un transfert monétaire: elle ne modifie pas la consommation d'énergie à la marge et ne réduit donc pas les émissions, mais elle soutient le pouvoir d'achat sans fausser le prix de l'énergie, contrairement au bouclier tarifaire étudié dans la section suivante. Son efficacité dépend alors moins de son affectation que de son ciblage et de son taux de recours: l'envoi automatique, qui supprime le coût de la démarche, explique le faible non-recours observé jusqu'en 2023, alors que le recours des nouveaux éligibles, tenus d'en faire la demande, est estimé bien plus faible, ce qu'enseigne aussi l'économie comportementale étudiée plus haut.
+\end{focus}
 
 \paragraph{Points à retenir}
 
 \begin{retenir}
-\begin{itemize}
-\item Le consommateur maximise son utilité sous la contrainte $p_1x_1+\cdots+p_nx_n\leq R$; la monotonie des préférences implique la saturation de la contrainte, la théorie standard n'attribuant aucune utilité à l'épargne.
-\item À l'optimum intérieur, la courbe d'indifférence est tangente à la droite budgétaire: le TMS est égal au rapport des prix, ou encore les utilités marginales pondérées par les prix sont égales; le multiplicateur de Lagrange mesure l'utilité marginale du revenu.
-\item Les demandes marshalliennes sont homogènes de degré zéro en prix et revenu (absence d'illusion monétaire); avec une Cobb-Douglas, les parts budgétaires sont constantes ($x^*=\alpha R/p_x$).
-\item Avec des substituts parfaits, la solution est en coin: le consommateur n'achète que le bien dont le rapport utilité marginale sur prix est le plus élevé, et il est indifférent entre tous les paniers de la droite budgétaire en cas d'égalité.
-\item Avec des compléments parfaits, les biens sont consommés en proportions fixes ($\alpha_1x_1^*=\alpha_2x_2^*$), quels que soient les prix; avec une utilité quasi-linéaire, la demande du bien non linéaire ne dépend pas du revenu.
-\end{itemize}
+Le consommateur maximise son utilité sous la contrainte budgétaire; la monotonie des préférences implique la saturation de la contrainte, la théorie standard n'attribuant aucune utilité à l'épargne. À l'optimum intérieur, démontré sur cette page par substitution de la contrainte, la courbe d'indifférence est tangente à la droite budgétaire: le taux marginal de substitution égale le rapport des prix, condition suffisante lorsque les préférences sont convexes, et le traitement par les conditions de Kuhn et Tucker exposé par \cite{MasColellWhinstonGreen1995} couvre les solutions en coin. Les demandes marshalliennes sont homogènes de degré zéro en prix et revenu, et une fonction de Cobb-Douglas conduit à des parts budgétaires constantes, $x^*=\frac{\alpha R}{p_x}$.
+
+Avec des substituts parfaits, présentés par \cite{Mahin2011}, la solution est en coin: le consommateur n'achète que le bien dont le rapport entre utilité marginale et prix est le plus élevé; avec des compléments parfaits, les biens sont consommés en proportions fixes, $\alpha_1x_1^*=\alpha_2x_2^*$, quels que soient les prix, et avec une utilité quasi-linéaire la demande du bien non linéaire ne dépend pas du revenu. À coût égal pour l'État, un transfert monétaire procure au moins autant d'utilité qu'une aide affectée, et strictement plus lorsque l'aide oblige à consommer davantage du bien aidé que le bénéficiaire ne le souhaiterait. Le chèque énergie, dont le montant dépend du revenu fiscal de référence par unité de consommation selon la \cite{DREES2024ChequeEnergie}, ne couvre qu'environ 10~\%{} de la facture de ses bénéficiaires selon \cite{AmblardRolland2026}: il est donc équivalent à de la monnaie pour la plupart d'entre eux, et son efficacité dépend surtout du recours, que l'administration estime, selon \cite{Lavarde2024}, à seulement 40~\%{} lorsqu'il faut le demander, alors que près de 85~\%{} des chèques envoyés automatiquement en 2023 ont été utilisés.
 \end{retenir}
 
 \subsubsection{Demande, effets revenu et substitution, élasticités}
@@ -524,13 +351,24 @@ La formalisation repose sur la \textbf{dualité} du programme du consommateur. A
 $$\frac{\partial x_i^*}{\partial p_j}=\underbrace{\frac{\partial h_i}{\partial p_j}}_{\text{effet de substitution}}\;\underbrace{-\;x_j^*\,\frac{\partial x_i^*}{\partial R}}_{\text{effet de revenu}}.$$
 Pour $j=i$, l'effet de substitution $\frac{\partial h_i}{\partial p_i}$ est négatif, car la fonction de dépense est concave en prix. L'effet de revenu est d'autant plus important que le bien représente une part élevée du budget ($x_i^*$ élevé) et que la demande est sensible au revenu.
 
-\begin{exercice}
-\textbf{Décomposition de Hicks et de Slutsky.} Un consommateur a pour fonction d'utilité $U(x,y)=xy$ et dispose d'un revenu $R=100$; initialement, les prix sont $p_x=p_y=1$. Le prix du bien $x$ double et passe à $p_x=2$. Déterminer le panier initial et le panier final. Décomposer la variation de la demande de bien $x$ en effet de substitution et effet de revenu, au sens de Hicks puis au sens de Slutsky.
-\end{exercice}
+\begin{proposition}[Lemme de Shephard et équation de Slutsky]
+On suppose les préférences strictement convexes et les fonctions de demande dérivables. La fonction de dépense $e(p,u)$, dépense minimale permettant d'atteindre le niveau d'utilité $u$ aux prix $p$, vérifie $\frac{\partial e}{\partial p_j}(p,u)=h_j(p,u)$, et elle est concave en $p$. Il en résulte, pour tous biens $i$ et $j$, l'équation de Slutsky:
+\[
+\frac{\partial x_i^*}{\partial p_j}=\frac{\partial h_i}{\partial p_j}-x_j^*\,\frac{\partial x_i^*}{\partial R},\qquad\text{avec}\qquad\frac{\partial h_i}{\partial p_i}\leq 0.
+\]
+\end{proposition}
 
-\begin{proof}[Solution]
-La fonction $U(x,y)=xy$ représente les mêmes préférences qu'une Cobb-Douglas avec $\alpha=\frac{1}{2}$: le consommateur consacre la moitié de son revenu à chaque bien. Initialement, $x_0=\frac{100}{2\times 1}=50$ et $y_0=50$, pour une utilité $u_0=2\,500$. Après la hausse, $x_1=\frac{100}{2\times 2}=25$ et $y_1=50$: la demande de $x$ diminue de 25 unités. \emph{Décomposition de Hicks.} Le panier compensé minimise la dépense $2x+y$ sous la contrainte $xy=2\,500$; la condition de tangence $\frac{y}{x}=\frac{p_x}{p_y}=2$ donne $y=2x$, d'où $2x^2=2\,500$ et $x_H=\sqrt{1\,250}\approx 35.4$. L'effet de substitution vaut $x_H-x_0\approx-14.6$ et l'effet de revenu $x_1-x_H\approx-10.4$; le consommateur aurait besoin d'un revenu de $2\times 35.4+70.7\approx 141.4$ pour conserver son utilité initiale. \emph{Décomposition de Slutsky.} Le revenu qui permet de racheter le panier initial aux nouveaux prix vaut $2\times 50+1\times 50=150$; avec ce revenu, la demande de $x$ serait $\frac{150}{2\times 2}=37.5$. L'effet de substitution vaut alors $37.5-50=-12.5$ et l'effet de revenu $25-37.5=-12.5$. Les deux décompositions diffèrent légèrement, car la compensation de Slutsky est plus généreuse que celle de Hicks (150 contre environ 141.4): le panier initial redevient accessible, mais le consommateur peut faire mieux en recomposant sa consommation. Elles coïncident pour des variations de prix infinitésimales. Dans les deux cas, les deux effets sont négatifs, le bien étant normal.
+\begin{proof}
+\emph{Lemme de Shephard.} Fixons des prix $p^0$ et le panier compensé $h^0=h(p^0,u)$. Pour tous prix $p$, ce panier permet d'atteindre l'utilité $u$, donc la dépense minimale ne peut lui être supérieure: $e(p,u)\leq\sum_kp_kh^0_k$, avec égalité en $p=p^0$. La fonction $p\mapsto\sum_kp_kh^0_k-e(p,u)$ est donc positive et s'annule en $p^0$: elle y atteint un minimum, et sa dérivée par rapport à $p_j$ s'y annule, ce qui donne $\frac{\partial e}{\partial p_j}(p^0,u)=h^0_j$.
+
+\emph{Concavité.} Pour des prix $p$ et $p'$ et $t\in[0,1]$, notons $\bar p=tp+(1-t)p'$ et $\bar h=h(\bar p,u)$. Comme $\bar h$ permet d'atteindre $u$, $e(p,u)\leq p\cdot\bar h$ et $e(p',u)\leq p'\cdot\bar h$; en combinant, $te(p,u)+(1-t)e(p',u)\leq\bar p\cdot\bar h=e(\bar p,u)$: la fonction de dépense est concave en prix. Ses dérivées secondes directes sont donc négatives, et, d'après le lemme de Shephard, $\frac{\partial h_i}{\partial p_i}=\frac{\partial^2e}{\partial p_i^2}\leq 0$: l'effet de substitution est négatif.
+
+\emph{Équation de Slutsky.} Lorsque le revenu est égal à la dépense minimale, les demandes marshallienne et hicksienne coïncident: $h_i(p,u)=x_i^*(p,e(p,u))$ pour tous $p$. Dérivons cette identité par rapport à $p_j$: $\frac{\partial h_i}{\partial p_j}=\frac{\partial x_i^*}{\partial p_j}+\frac{\partial x_i^*}{\partial R}\,\frac{\partial e}{\partial p_j}=\frac{\partial x_i^*}{\partial p_j}+\frac{\partial x_i^*}{\partial R}\,x_j^*$, en utilisant le lemme de Shephard et l'égalité $h_j=x_j^*$. On obtient l'équation annoncée en réordonnant les termes.
 \end{proof}
+
+La figure interactive suivante décompose, pour une fonction de Cobb-Douglas, l'effet d'une variation du prix du bien $x$ en un effet de substitution, le long de la courbe d'indifférence initiale, et un effet de revenu, par déplacement parallèle de la droite de budget compensée.
+
+@@GRAPHE-slutsky@@
 
 \paragraph{Biens de Giffen et biens de Veblen}
 
@@ -548,21 +386,22 @@ L'élasticité-prix détermine l'effet d'une variation de prix sur la dépense d
 
 Ces ordres de grandeur éclairent de nombreux débats de politique publique. La fiscalité du tabac repose sur une demande peu élastique: selon le \cite{IARC2011}, l'élasticité-prix de la demande de cigarettes se situe le plus souvent entre $-0.2$ et $-0.6$ dans les pays à revenu élevé, ce qui implique qu'une hausse des prix de 10~\%{} réduit la consommation de 2 à 6~\%{} tout en accroissant les recettes fiscales. La tarification du carbone suppose au contraire une élasticité suffisante pour réduire les émissions, et la faiblesse des élasticités de court terme explique que la hausse de la taxe carbone ait pesé sur le pouvoir d'achat des ménages contraints, qui ne pouvaient pas réduire rapidement leur usage de la voiture, ce qui fut l'un des ressorts du mouvement des \og gilets jaunes\fg{} en 2018. Les élasticités-revenu, enfin, conditionnent l'effet redistributif des taxes: une taxe sur un bien de première nécessité est régressive, car elle pèse davantage, en proportion du revenu, sur les ménages modestes.
 
-\begin{exercice}
-\textbf{Élasticité et recette.} La demande d'un bien est donnée par $x(p)=100-2p$ pour $p\in[0,50]$. Calculer l'élasticité-prix de la demande en fonction du prix. Pour quelles valeurs du prix la demande est-elle élastique? Déterminer le prix qui maximise la dépense des consommateurs et vérifier qu'en ce point l'élasticité vaut $-1$. Montrer enfin que, pour une fonction de Cobb-Douglas, l'élasticité-prix est constante et égale à $-1$.
-\end{exercice}
+\begin{proposition}[Agrégation de Engel et dépense]
+Soit $s_i=\frac{p_ix_i^*}{R}$ la part du budget consacrée au bien $i$ et $\varepsilon_{R,i}$ l'élasticité-revenu de sa demande. Alors $\sum_is_i\,\varepsilon_{R,i}=1$: la moyenne des élasticités-revenu, pondérée par les parts budgétaires, vaut 1, si bien que tous les biens ne peuvent pas être des biens de luxe. Par ailleurs, la dépense consacrée au bien $i$ varie avec son prix selon $\frac{\partial(p_ix_i^*)}{\partial p_i}=x_i^*(1+\varepsilon_{p,i})$.
+\end{proposition}
 
-\begin{proof}[Solution]
-On a $\frac{\mathrm dx}{\mathrm dp}=-2$, d'où $\varepsilon_p=-2\times\frac{p}{100-2p}=\frac{-2p}{100-2p}=\frac{-p}{50-p}$. La demande est élastique lorsque $\frac{p}{50-p}>1$, c'est-à-dire lorsque $p>25$: le long d'une courbe de demande linéaire, l'élasticité n'est pas constante, mais croît en valeur absolue avec le prix, de 0 pour $p=0$ à $-\infty$ lorsque $p$ tend vers 50. La dépense vaut $D(p)=p(100-2p)=100p-2p^2$, dont la dérivée $100-4p$ s'annule pour $p=25$; la dépense est alors maximale et vaut $25\times 50=1\,250$. En ce point, $\varepsilon_p=\frac{-25}{25}=-1$, conformément à la relation $\frac{\mathrm dD}{\mathrm dp}=x(1+\varepsilon_p)$. Pour une fonction de Cobb-Douglas, $x^*=\frac{\alpha R}{p_x}$, d'où $\ln x^*=\ln(\alpha R)-\ln p_x$ et $\varepsilon_p=\frac{\partial\ln x^*}{\partial\ln p_x}=-1$: la dépense $p_xx^*=\alpha R$ est indépendante du prix, ce qui traduit la constance des parts budgétaires. L'élasticité-revenu vaut quant à elle 1 et l'élasticité croisée 0.
+\begin{proof}
+L'identité budgétaire $\sum_ip_ix_i^*(p,R)=R$ est vraie pour tout revenu; dérivons-la par rapport à $R$: $\sum_ip_i\frac{\partial x_i^*}{\partial R}=1$. Multiplions et divisons chaque terme par $\frac{x_i^*}{R}$: $\sum_i\frac{p_ix_i^*}{R}\cdot\frac{\partial x_i^*}{\partial R}\frac{R}{x_i^*}=1$, ce qui est l'égalité annoncée. Si toutes les élasticités-revenu dépassaient 1, la somme pondérée, dont les poids ont pour somme 1, dépasserait 1. La seconde formule résulte de la dérivée d'un produit: $\frac{\partial(p_ix_i^*)}{\partial p_i}=x_i^*+p_i\frac{\partial x_i^*}{\partial p_i}=x_i^*\left(1+\frac{p_i}{x_i^*}\frac{\partial x_i^*}{\partial p_i}\right)$.
 \end{proof}
+
+\begin{focus}
+\textbf{La fiscalité du tabac: rendement et santé publique.} La fiscalité du tabac illustre les deux faces d'une demande peu élastique. Selon \cite{SPF2025Tabac}, la politique de lutte contre le tabagisme a combiné des campagnes de prévention, comme le Mois sans tabac, et la hausse des prix, jusqu'à un prix moyen du paquet de cigarettes de 12.5 euros en 2023. Le coût social du tabac, qui additionne un coût externe -- valeur des vies humaines perdues, perte de qualité de vie, pertes de production -- et le coût pour les finances publiques, a été estimé par l'OFDT à 156~milliards d'euros pour 2019, comme le rapporte \cite{ViePublique2023CoutSocial}. D'après l'\cite{OFDT2025Tabac}, les volumes vendus dans le réseau des buralistes ont reculé de 11.5~\%{} en 2024, de 12.3~\%{} pour les cigarettes et de 13.2~\%{} pour le tabac à rouler, les départements frontaliers de la Belgique, où les prix avaient augmenté de 25~\%{} en janvier 2024, étant moins épargnés par cette baisse que les années précédentes; le chiffre d'affaires du tabac atteignait pourtant 19.3~milliards d'euros, porté par la hausse des prix. Dans une question écrite au Gouvernement, \cite{Lottiaux2024} relevait que les droits de consommation, estimés à 13.6~milliards d'euros pour 2024 hors TVA, pourraient être inférieurs de 600~millions d'euros aux recettes espérées; le Gouvernement a répondu que ces pertes sont consubstantielles à la baisse de la prévalence tabagique -- la part des fumeurs quotidiens de 18 à 75 ans étant passée de 28.6~\%{} à 18.2~\%{} en dix ans -- et qu'elles doivent être mises en regard des dépenses de santé évitées à long terme. L'analyse économique éclaire cet arbitrage. Avec une élasticité-prix comprise entre $-0.2$ et $-0.6$, selon le \cite{IARC2011}, une hausse de prix réduit la consommation moins que proportionnellement et accroît la dépense des fumeurs, d'après la proposition précédente, donc l'assiette fiscale en valeur; mais l'élasticité augmente avec le temps et avec la hausse du prix, si bien que le rendement finit par plafonner, et l'écart de prix avec les pays voisins accroît les achats transfrontaliers et la contrebande. Une taxe sur un bien à demande inélastique est un bon instrument de rendement et un instrument correctif d'autant plus efficace que la hausse est forte et durable, ce qui oppose, au sein même de l'État, l'objectif budgétaire et l'objectif sanitaire: comme le reconnaît la réponse ministérielle, le succès de la politique de santé publique se mesure à l'érosion de la recette.
+\end{focus}
 
 \paragraph{Points à retenir}
 
 \begin{retenir}
-\begin{itemize}
-\item Un bien est normal si sa demande croît avec le revenu, inférieur sinon; parmi les biens normaux, les biens de luxe ont une élasticité-revenu supérieure à 1. La loi d'Engel (baisse de la part de l'alimentation avec le revenu) se vérifie en France, où cette part est passée de 34.6~\%{} en 1960 à 20.4~\%{} en 2014.
-\item L'effet d'une hausse de prix se décompose en un effet de substitution, toujours négatif, et un effet de revenu, négatif pour un bien normal; l'équation de Slutsky formalise cette décomposition à l'aide des demandes compensées.
-\item Un bien de Giffen est un bien inférieur pesant lourd dans le budget, dont la demande augmente avec le prix; Jensen et Miller (2008) en ont donné une preuve expérimentale pour le riz dans le Hunan. Un bien de Veblen est désiré pour son prix, signe de statut.
-\item Une hausse de prix accroît la dépense si la demande est inélastique et la réduit si elle est élastique; les élasticités de long terme sont supérieures à celles de court terme (carburant: environ $-0.25$ à court terme, $-0.6$ à long terme).
-\end{itemize}
+Un bien est normal si sa demande croît avec le revenu et inférieur sinon; les biens de luxe ont une élasticité-revenu supérieure à 1, mais la moyenne des élasticités-revenu pondérée par les parts budgétaires vaut exactement 1, si bien que tous les biens ne peuvent être des biens de luxe. La loi d'\cite{Engel1857} se vérifie en France, où la part de l'alimentation dans la consommation est passée de 34.6~\%{} en 1960 à 20.4~\%{} en 2014 selon l'\cite{INSEE2015Alimentation}. L'effet d'une hausse de prix se décompose, selon \cite{Slutsky1915} et \cite{Hicks1939}, en un effet de substitution, toujours négatif parce que la fonction de dépense est concave en prix, et un effet de revenu; le lemme de Shephard, démontré sur cette page, identifie la dérivée de la fonction de dépense à la demande compensée et conduit à l'équation de Slutsky.
+
+Un bien de Giffen est un bien inférieur pesant lourd dans le budget, dont la demande augmente avec le prix: \cite{JensenMiller2008} en ont donné une preuve expérimentale pour le riz dans le Hunan; un bien de Veblen est désiré pour son prix, signe de statut selon \cite{Veblen1899}. Une hausse de prix accroît la dépense si la demande est inélastique et la réduit si elle est élastique, et les élasticités de long terme dépassent celles de court terme, d'environ $-0.25$ à environ $-0.6$ pour le carburant selon \cite{GoodwinDargayHanly2004}. La fiscalité du tabac en donne l'illustration: avec une élasticité-prix comprise entre $-0.2$ et $-0.6$ selon le \cite{IARC2011}, la hausse des prix jusqu'à 12.5 euros le paquet en 2023, rapportée par \cite{SPF2025Tabac}, a réduit les volumes vendus de 11.5~\%{} en 2024 selon l'\cite{OFDT2025Tabac} tout en maintenant des recettes élevées, dont l'érosion mesure le succès de la politique sanitaire.
 \end{retenir}

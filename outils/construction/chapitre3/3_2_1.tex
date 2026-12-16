@@ -36,49 +36,19 @@ Le nombre et la taille relative des offreurs et des demandeurs définissent la \
 
 On s'intéresse tout d'abord à la modélisation du marché d'un bien normal en concurrence pure et parfaite (CPP), dont les hypothèses sont détaillées dans la sous-section consacrée à l'équilibre général: on peut donc supposer que la fonction de demande $D:p\mapsto D(p)$ est une fonction décroissante du prix $p$ (ce n'est ni un bien de Giffen, ni un bien de Veblen) et que l'offre agrégée $S:p\mapsto S(p)$ est une fonction croissante du prix $p$ (si le prix augmente toutes choses égales par ailleurs, les profits des entreprises aussi, ce qui incite de nouveaux producteurs à entrer sur le marché, augmentant ainsi l'offre globale). Dans un tel marché, \cite{Marshall1890} montre que les actions des offreurs et des demandeurs ne dépendent que du prix sur ledit marché (par exemple, sur le marché immobilier, on peut supposer que les mouvements d'achat et de vente ne dépendent que du prix au mètre carré si l'immobilier constitue effectivement un marché de CPP). On peut alors déterminer le prix d'équilibre d'un marché en CPP en supposant que les prix des autres marchés sont invariants: c'est la \myind{théorie de l'équilibre partiel}, selon laquelle il existe un prix d'équilibre positif $p^*$ tel que l'offre globale soit égale à la demande globale, c'est-à-dire vérifie $S(p^*)=D(p^*)$. Comme l'expliquent \cite{Bien2014}, lorsque le prix d'un bien dépasse le prix d'équilibre $p^*$, l'offre excède alors la demande: une telle situation, qualifiée d'\myind{excédent}, se caractérise par une production des entreprises supérieure aux quantités que les consommateurs sont disposés à acheter; afin de résorber cet excédent de production, une diminution du prix s'avère nécessaire. À l'inverse, lorsque le prix se situe en deçà du prix d'équilibre $p^*$, l'offre se retrouve inférieure à la demande: ce déséquilibre génère une situation de pénurie, dans laquelle les consommateurs souhaitent acquérir plus de biens que les entreprises n'en produisent et, dans ce contexte de \myind{pénurie}, une hausse du prix est requise pour atténuer la pression exercée par la demande et encourager une augmentation de la production. Le prix $p^*$ représente ainsi une situation où la quantité produite par les entreprises correspond exactement à la quantité demandée par les consommateurs. Ainsi, en situation de CPP, le prix d'équilibre $p^*$ présente des propriétés particulières: aucun agent économique n'a intérêt à modifier son comportement; à ce prix, les entreprises ont la liberté de produire ou non, tandis que les consommateurs peuvent choisir d'acheter ou non. \cite{Bien2014} précisent que, si le prix d'équilibre excède les coûts de production, les entreprises trouvent un intérêt à produire le bien et à le commercialiser, réalisant ainsi un profit; de même, si le prix d'équilibre est inférieur à la disposition à payer des consommateurs, ces derniers achètent le bien, générant un gain de bien-être (utilité). Cependant, comme le soulignent \cite{Bien2014}, si le prix d'équilibre est trop bas et ne parvient pas à couvrir les coûts de production, les entreprises se retirent du marché, faute de rentabilité; de manière symétrique, si le prix est jugé trop élevé par les consommateurs, ceux-ci renoncent à l'achat et se retirent également du marché.
 
-\begin{figure}[h!]
-\centering
-\begin{tikzpicture}
-        \begin{axis}[
-            xlabel={Prix},
-            ylabel={Quantité},
-            xmin=-1.75, xmax=11,
-            ymin=-1.75, ymax=11,
-            xtick=\empty, ytick=\empty,
-            axis lines=middle,
-            xlabel style={at={(current axis.south east)}, anchor=south},
-            domain=0:11,
-            ylabel style={at={(current axis.above origin)}, anchor=south},
-            legend style={at={(1.05,1)},anchor=north west, draw=none},
-            legend cell align=left, 
-            grid=none,
-            width=10cm,
-            height=6cm
-        ]
-        \addplot[blue, thick, domain=0:10] {10 - x};
-        \addlegendentry{Demande agrégée}
-        \addplot[red, thick] {x};
-        \addlegendentry{Offre agrégée}
-        \draw[dotted, black] (axis cs:5,0) -- (axis cs:5,5);
-        \draw[dotted, black] (axis cs:0,5) -- (axis cs:5,5);
-        \draw[dotted, red] (axis cs:3.5,0) -- (axis cs:3.5,6.5);
-        \draw[dotted, red] (axis cs:3.5,6.5) -- (axis cs:0,6.5);
-        \draw[dotted, red] (axis cs:0,3.5) -- (axis cs:3.5,3.5);
-        \draw[dotted, blue] (axis cs:8,0) -- (axis cs:8,8);
-        \draw[dotted, blue] (axis cs:0,8) -- (axis cs:8,8);
-        \draw[dotted, blue] (axis cs:0,2) -- (axis cs:8,2);
-        \addplot[mark=*,only marks] coordinates {(5,0)} node[below] {$p^*$};
-        \addplot[mark=*,only marks] coordinates {(0,5)} node[left] {$Q^*$};
-        \addplot[mark=*,only marks,blue] coordinates {(8,0)} node[below] {$p_2$};
-        \addplot[mark=*,only marks,blue] coordinates {(0,8)} node[left] {$Q_2^s$};
-        \addplot[mark=*,only marks,blue] coordinates {(0,2)} node[left] {$Q_2^d$};
-        \addplot[mark=*,only marks,red] coordinates {(3.5,0)} node[below] {$p_1$};
-        \addplot[mark=*,only marks,red] coordinates {(0,6.5)} node[left] {$Q_1^d$};
-        \addplot[mark=*,only marks,red] coordinates {(0,3.5)} node[left] {$Q_1^s$};
-        \end{axis}
-\end{tikzpicture}
-\caption{Équilibre sur un marché en concurrence pure et parfaite $(p^*,Q^*)$, situation de pénurie (si le prix vaut $p_1<p^*$, les consommateurs demandent $Q_1^d$ mais les producteurs n'offrent que $Q_1^s<Q_1^d$) et situation d'excédent de production (si le prix vaut $p_2>p^*$, les producteurs offrent $Q_2^s$ mais les consommateurs ne sont prêts à acheter que $Q_2^d<Q_2^s$)}
-\end{figure}
+La figure interactive suivante représente un marché à offre et demande affines: on peut y déplacer les courbes, observer le nouvel équilibre, et suivre la dynamique du cobweb présentée dans la partie suivante.
+
+@@GRAPHE-marche@@
+
+L'existence et l'unicité de l'équilibre partiel reposent sur un argument de continuité.
+
+\begin{proposition}[Existence et unicité de l'équilibre partiel]
+Soit $D$ et $S$ deux fonctions continues sur un intervalle $[0,\overline p]$, la demande $D$ strictement décroissante et l'offre $S$ strictement croissante. Si $D(0)>S(0)$ et $D(\overline p)<S(\overline p)$, il existe un unique prix $p^*\in\,]0,\overline p[$ tel que $D(p^*)=S(p^*)$; pour $p<p^*$, le marché est en pénurie, et pour $p>p^*$, il est en excédent.
+\end{proposition}
+
+\begin{proof}
+La demande excédentaire $E(p)=D(p)-S(p)$ est continue, comme différence de deux fonctions continues, et strictement décroissante, comme différence d'une fonction strictement décroissante et d'une fonction strictement croissante. Elle vérifie $E(0)>0$ et $E(\overline p)<0$: d'après le théorème des valeurs intermédiaires, elle s'annule en un point $p^*$ de $]0,\overline p[$, et ce point est unique, puisqu'une fonction strictement décroissante ne prend qu'une fois chaque valeur. Enfin, $E(p)>E(p^*)=0$ pour $p<p^*$ et $E(p)<0$ pour $p>p^*$.
+\end{proof}
 
 \paragraph{Stabilité de l'équilibre: Walras, Marshall et le cobweb}
 
@@ -88,6 +58,24 @@ L'ajustement peut aussi prendre du temps, notamment lorsque la production doit �
 
 Le modèle du cobweb repose sur des anticipations naïves: les producteurs supposent que le prix de demain sera celui d'aujourd'hui, et ils se trompent systématiquement sans jamais apprendre. Il a servi de point de départ à la critique formulée par John Muth en 1961, qui a proposé l'hypothèse d'\textbf{anticipations rationnelles}, selon laquelle les agents utilisent toute l'information disponible et ne commettent pas d'erreurs systématiques; avec de telles anticipations, les oscillations disparaissent, et seuls subsistent les écarts dus aux chocs imprévisibles. Les fluctuations cycliques observées sur certains marchés agricoles, comme le \og cycle du porc\fg, s'expliquent néanmoins plus facilement par des délais de production incompressibles et par des anticipations imparfaites que par le modèle d'anticipations rationnelles, ce qui justifie des instruments de stabilisation comme les stocks publics ou les marchés à terme.
 
+Les deux mécanismes d'ajustement se prêtent à une analyse exacte dans le cas affine.
+
+\begin{proposition}[Stabilité walrasienne et convergence du cobweb]
+Soit $D(p)=\alpha-\beta p$ et $S(p)=\gamma+\delta p$, avec $\beta>0$ et $\delta>0$, et $p^*=\frac{\alpha-\gamma}{\beta+\delta}$ le prix d'équilibre.
+\begin{enumerate}
+\item Si le prix varie au cours du temps proportionnellement à la demande excédentaire, $p'(t)=k\left(D(p(t))-S(p(t))\right)$ avec $k>0$, alors $p(t)=p^*+(p(0)-p^*)\,e^{-k(\beta+\delta)t}$: le prix converge vers $p^*$, quelle que soit sa valeur initiale.
+\item Si les producteurs décident la quantité de la période $t$ au vu du prix de la période précédente, $q_t=S(p_{t-1})$, et que le prix de la période $t$ égalise la demande à cette quantité, alors $p_t-p^*=\left(-\frac{\delta}{\beta}\right)^t(p_0-p^*)$: le prix oscille autour de $p^*$, et il converge si et seulement si $\delta<\beta$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1. Posons $x(t)=p(t)-p^*$. Comme $D(p^*)=S(p^*)$, on a $D(p)-S(p)=-(\beta+\delta)(p-p^*)$, d'où $x'(t)=-k(\beta+\delta)x(t)$. Les solutions de cette équation différentielle linéaire sont les fonctions $x(t)=x(0)\,e^{-k(\beta+\delta)t}$, qui tendent vers 0 puisque $k(\beta+\delta)>0$.
+
+2. L'égalité $\alpha-\beta p_t=\gamma+\delta p_{t-1}$ et l'égalité $\alpha-\beta p^*=\gamma+\delta p^*$ donnent, par différence, $-\beta(p_t-p^*)=\delta(p_{t-1}-p^*)$, soit $p_t-p^*=-\frac{\delta}{\beta}(p_{t-1}-p^*)$. La suite $(p_t-p^*)$ est géométrique de raison $-\frac{\delta}{\beta}$, négative, d'où les oscillations; elle tend vers 0 si et seulement si la valeur absolue de la raison est strictement inférieure à 1, c'est-à-dire si $\delta<\beta$: l'offre doit être moins sensible au prix que la demande, résultat que \cite{Ezekiel1938} a formulé sous le nom de théorème du cobweb.
+\end{proof}
+
+Dans le cas général, la linéarisation de la dynamique walrasienne autour de $p^*$ montre que l'équilibre est localement stable dès que $S'(p^*)>D'(p^*)$, condition toujours vérifiée lorsque la demande décroît et que l'offre croît, mais qui peut être violée par un bien de Giffen ou par une offre décroissante.
+
 \paragraph{Statique comparative: chocs d'offre et de demande}
 
 La \textbf{statique comparative} compare l'équilibre avant et après la modification d'un paramètre, sans décrire le chemin qui mène de l'un à l'autre. Il faut d'abord distinguer un déplacement \emph{le long} d'une courbe, provoqué par une variation du prix du bien lui-même, d'un déplacement \emph{de} la courbe, provoqué par une variation de l'un des autres déterminants de l'offre ou de la demande. La demande se déplace vers la droite lorsque le revenu des consommateurs augmente (pour un bien normal), lorsque le prix d'un bien substituable augmente, lorsque celui d'un bien complémentaire baisse, ou lorsque les préférences évoluent en faveur du bien. L'offre se déplace vers la droite lorsque le coût des facteurs baisse, lorsque la technologie progresse ou lorsque de nouvelles entreprises entrent sur le marché; elle se déplace vers la gauche lorsque le prix de l'énergie augmente, qu'une mauvaise récolte survient ou qu'un impôt frappe la production.
@@ -96,23 +84,26 @@ Une hausse de la demande accroît à la fois le prix et la quantité d'équilibr
 
 Lorsque l'offre et la demande se déplacent simultanément, l'effet sur l'une des deux variables est indéterminé sans information sur l'ampleur des déplacements. Ce point a une portée méthodologique considérable: les couples de prix et de quantités observés au cours du temps sont des points d'équilibre successifs, et non des points d'une même courbe de demande ou d'offre. Régresser les quantités sur les prix ne permet donc d'estimer ni l'une ni l'autre: c'est le \textbf{problème de l'identification}, posé dès les années 1920 par l'économiste Philip Wright, qui proposa de le résoudre en utilisant des variables qui déplacent une seule des deux courbes -- les conditions météorologiques déplacent l'offre de produits agricoles sans affecter la demande --, méthode à l'origine de l'estimation par variables instrumentales, devenue l'un des outils centraux de l'économétrie appliquée.
 
-\begin{exercice}
-\textbf{Équilibre et chocs sur un marché linéaire.} Sur le marché d'un bien, la demande est $D(p)=200-4p$ et l'offre $S(p)=-40+6p$, pour les prix où ces quantités sont positives. Déterminer le prix et la quantité d'équilibre, puis les élasticités-prix de la demande et de l'offre à l'équilibre. À la suite d'une hausse des revenus, la demande devient $D_1(p)=250-4p$. Calculer le nouvel équilibre. Quelle part de la hausse de la demande se traduit par une hausse des quantités échangées? Commenter.
-\end{exercice}
+Le problème de l'identification a été posé par \cite{Working1927}: les couples de prix et de quantités observés sur un marché sont des équilibres successifs, et ils ne décrivent une courbe de demande que si l'offre s'est déplacée alors que la demande restait stable. La statique comparative du cas affine donne les ordres de grandeur.
 
-\begin{proof}[Solution]
-L'équilibre vérifie $200-4p=-40+6p$, soit $10p=240$ et $p^*=24$, d'où $q^*=200-4\times 24=104$. À l'équilibre, l'élasticité-prix de la demande vaut $-4\times\frac{24}{104}\approx-0.92$ et celle de l'offre $6\times\frac{24}{104}\approx 1.38$. Après le choc, l'équilibre vérifie $250-4p=-40+6p$, soit $p_1^*=29$ et $q_1^*=250-4\times 29=134$. Au prix initial de 24, la demande aurait augmenté de 50 unités; la quantité échangée n'augmente que de 30 unités, soit 60~\%{} du déplacement de la demande, et le prix monte de 5, soit d'environ 21~\%. La hausse du prix réduit la quantité demandée de $4\times 5=20$ unités par rapport au déplacement initial de la courbe et accroît la quantité offerte de $6\times 5=30$ unités. Plus la pente de l'offre est forte relativement à celle de la demande, plus le choc se traduit par des quantités plutôt que par des prix: avec des pentes $b=4$ et $d=6$, la part transmise aux quantités vaut $\frac{d}{b+d}=0.6$.
+\begin{proposition}[Partage d'un choc entre prix et quantité]
+Avec $D(p)=\alpha-\beta p$ et $S(p)=\gamma+\delta p$, un déplacement de la demande de $\Delta\alpha$ fait varier le prix d'équilibre de $\Delta p^*=\frac{\Delta\alpha}{\beta+\delta}$ et la quantité d'équilibre de $\Delta Q^*=\frac{\delta}{\beta+\delta}\Delta\alpha$. La part du déplacement transmise aux quantités, $\frac{\delta}{\beta+\delta}$, s'écrit aussi $\frac{\varepsilon_S}{\varepsilon_S-\varepsilon_D}$, où $\varepsilon_S$ et $\varepsilon_D$ sont les élasticités-prix de l'offre et de la demande à l'équilibre initial. Symétriquement, un déplacement de l'offre de $\Delta\gamma$ fait varier le prix de $-\frac{\Delta\gamma}{\beta+\delta}$ et la quantité de $\frac{\beta}{\beta+\delta}\Delta\gamma$.
+\end{proposition}
+
+\begin{proof}
+L'équilibre vérifie $p^*=\frac{\alpha-\gamma}{\beta+\delta}$ et $Q^*=\gamma+\delta p^*=\frac{\beta\gamma+\alpha\delta}{\beta+\delta}$; ces expressions sont affines en $\alpha$ et en $\gamma$, d'où les variations annoncées. Les élasticités à l'équilibre valent $\varepsilon_S=\delta\frac{p^*}{Q^*}$ et $\varepsilon_D=-\beta\frac{p^*}{Q^*}$; le facteur $\frac{p^*}{Q^*}$ se simplifie dans le rapport $\frac{\varepsilon_S}{\varepsilon_S-\varepsilon_D}=\frac{\delta}{\delta+\beta}$.
 \end{proof}
+
+\begin{focus}
+\textbf{Réduire l'offre pour soutenir les prix: la crise du lait de 2016.} Les quotas laitiers européens, institués en 1984, plafonnaient la production de chaque pays et rendaient l'offre presque verticale au niveau du quota; ils ont été supprimés en 2015. Dans un contexte de prix du lait très bas, l'Union a répondu en 2016 par une mesure inédite: le règlement délégué de la \cite{CE2016Lait} a institué une aide de 14 euros par 100 kilogrammes de lait non livré par rapport à la période de référence, dans la limite d'une enveloppe de 150 millions d'euros, pour inciter les producteurs à réduire volontairement leurs livraisons; à ce taux, l'enveloppe permettait de financer une réduction d'environ 1.07 million de tonnes. D'après les chiffres définitifs rapportés par \cite{AgenceEurope2017Lait}, 48~288 producteurs européens ont réduit leurs livraisons de 860~907 tonnes au total. La statique comparative éclaire la logique du dispositif. La demande de lait étant peu élastique, une petite baisse de l'offre suffit à faire remonter nettement le prix, au bénéfice de tous les producteurs, y compris ceux qui ne réduisent pas leur production: chacun a intérêt à laisser les autres réduire, et la réduction coordonnée ne peut être obtenue que par une incitation publique, ce qui explique aussi la tentation de revenir à une gestion administrée de l'offre. L'aide sélectionne les producteurs pour lesquels renoncer à un kilogramme coûte le moins, ce qui minimise le coût de la réduction, mais elle reste temporaire: dès que le prix remonte, l'incitation à produire revient, si bien qu'elle amortit le choc sans modifier l'équilibre de long terme, qui dépend des coûts et de la demande mondiale.
+\end{focus}
 
 \paragraph{Points à retenir}
 
 \begin{retenir}
-\begin{itemize}
-\item Un marché réunit les offreurs et les demandeurs de biens substituables; la demande et l'offre de marché sont les sommes horizontales des demandes et des offres individuelles. La typologie de Stackelberg croise le nombre d'offreurs et de demandeurs.
-\item À l'équilibre de concurrence, l'offre égale la demande; au-dessus du prix d'équilibre, l'excédent fait baisser le prix, en dessous, la pénurie le fait monter.
-\item Walras décrit un ajustement par les prix, Marshall par les quantités; le modèle du cobweb montre qu'avec des anticipations naïves et une production décidée à l'avance, les oscillations s'amortissent seulement si l'offre est moins sensible au prix que la demande.
-\item Un choc de demande se traduit d'autant plus par les prix que l'offre est inélastique, et un choc d'offre d'autant plus que la demande l'est; les couples prix-quantités observés sont des équilibres successifs, ce qui pose le problème de l'identification.
-\end{itemize}
+Un marché réunit les offreurs et les demandeurs de biens substituables; la typologie de \cite{Stackelberg1934} croise le nombre d'offreurs et de demandeurs, et la demande et l'offre de marché sont les sommes horizontales des demandes et des offres individuelles. Lorsque la demande est continue et décroissante et l'offre continue et croissante, le théorème des valeurs intermédiaires garantit l'existence et l'unicité du prix d'équilibre, conformément à la théorie de l'équilibre partiel de \cite{Marshall1890}; au-dessus de ce prix, l'excédent fait baisser le prix, en dessous, la pénurie le fait monter, comme l'expliquent \cite{Bien2014}.
+
+L'ajustement walrasien par les prix converge exponentiellement vers l'équilibre lorsque l'offre croît et la demande décroît; dans le modèle du cobweb, où la production est décidée au vu du prix précédent, l'écart à l'équilibre suit une suite géométrique de raison $-\frac{\delta}{\beta}$, et les oscillations ne s'amortissent que si l'offre est moins sensible au prix que la demande, selon le théorème de \cite{Ezekiel1938}. Un déplacement de la demande se partage entre prix et quantité selon les élasticités, la part transmise aux quantités valant $\frac{\varepsilon_S}{\varepsilon_S-\varepsilon_D}$; les couples prix-quantités observés étant des équilibres successifs, \cite{Working1927} a posé le problème de l'identification des courbes d'offre et de demande. La crise du lait de 2016 l'illustre: avec une demande peu élastique, la réduction volontaire des livraisons financée par le règlement de la \cite{CE2016Lait}, de 860~907 tonnes d'après les chiffres rapportés par \cite{AgenceEurope2017Lait}, visait à faire remonter les prix au bénéfice de tous les producteurs.
 \end{retenir}
 
 \subsubsection{Surplus, efficacité et incidence fiscale}
@@ -125,6 +116,14 @@ Pour analyser les effets économiques de l'échange à l'équilibre de concurren
 
 De la même façon, le \myind{surplus du producteur} quantifie le gain réalisé par le producteur lorsqu'il vend un bien à un prix supérieur à son coût marginal de production, c'est-à-dire le coût additionnel pour produire une unité supplémentaire d'un bien. En effet, comme on l'a vu dans la page consacrée aux coûts et à l'offre, l'entreprise cherche à maximiser son profit $\Pi:q\mapsto pq-C(q)$, où $C(q)$ désigne le coût de production de $q$ unités pour l'entreprise. Mais en concurrence pure et parfaite, comme le soulignent \cite{Bien2014}, l'entreprise est \emph{price taker}, c'est-à-dire qu'elle n'a aucun pouvoir d'altération des prix, si bien que $p$ peut être considéré aux yeux du producteur comme exogène et constant. Aussi, pour maximiser son profit, l'entreprise résout la condition du premier ordre $\Pi'(q)=0$, c'est-à-dire $p-C'(q)=0$ ou $p=C'(q)$: le prix est bien égal au coût marginal en concurrence pure et parfaite. En isolant $q$ dans la relation $p=C'(q)$, on trouve donc $q={C'}^{-1}(p)$ (réciproque de la fonction de coût marginal $C'$), définissant ainsi l'offre du producteur en CPP, sur la partie croissante du coût marginal située au-dessus du seuil de fermeture. Graphiquement, la courbe d'offre représente donc ce coût marginal pour chaque niveau de production: chaque point de la courbe d'offre indique le prix minimal auquel le producteur est prêt à vendre une unité additionnelle du bien. Le surplus du producteur est donc représenté par l'aire située entre la courbe de prix d'équilibre et la courbe d'offre, pour les quantités échangées à l'équilibre. Cette aire représente le bénéfice que les producteurs retirent de la vente à un prix supérieur à leur coût de production. Par exemple, si le coût marginal de production pour la $x$-ième unité est de 10~euros et que le bien est vendu à 15~euros, le producteur réalise un surplus de 5~euros sur cette unité. Cumulé sur toutes les unités produites et vendues de toutes les entreprises productrices, ce surplus prend la forme d'une aire sous la ligne de prix d'équilibre et au-dessus de la courbe d'offre.
 
+\begin{proposition}[L'équilibre concurrentiel maximise le surplus total]
+Soit $P_D$ la demande inverse, décroissante, et $P_S$ l'offre inverse, croissante, toutes deux continues, et $Q^*$ la quantité d'équilibre, où $P_D(Q^*)=P_S(Q^*)$. La fonction $W(Q)=\int_0^Q\left(P_D(q)-P_S(q)\right)\mathrm dq$, surplus total obtenu lorsque la quantité $Q$ est échangée entre les acheteurs qui l'évaluent le plus et les vendeurs dont le coût est le plus faible, atteint son maximum en $Q=Q^*$.
+\end{proposition}
+
+\begin{proof}
+D'après le théorème fondamental de l'analyse, $W$ est dérivable et $W'(Q)=P_D(Q)-P_S(Q)$. Cette dérivée est strictement positive pour $Q<Q^*$, puisque la demande inverse est alors au-dessus de l'offre inverse, et strictement négative pour $Q>Q^*$: $W$ croît jusqu'à $Q^*$ puis décroît. Une quantité inférieure à $Q^*$ laisse inexploités des échanges dont la valeur pour l'acheteur dépasse le coût du vendeur; une quantité supérieure réalise des échanges dont le coût dépasse la valeur.
+\end{proof}
+
 \paragraph{Mesurer le bien-être par les surplus}
 
 La représentation des surplus sous forme d'aires sous des courbes s'explique par la nature des courbes de demande et d'offre, qui traduisent respectivement la disposition à payer des consommateurs et les coûts marginaux de production des producteurs. En intégrant (au sens mathématique) ces courbes sur l'intervalle des quantités échangées à l'équilibre, on obtient la somme des différences entre la disposition à payer et le prix payé pour le consommateur, ou entre le prix reçu et le coût marginal pour le producteur. Plus précisément, on pose $P_D:q\mapsto P_D(q)$ la fonction de demande inverse du marché, supposée décroissante, et $P_S:q\mapsto P_S(q)$ la fonction d'offre inverse du marché, supposée croissante (on peut éventuellement supposer qu'il existe un prix de réserve $p_{\max}\geq 0$ pour les consommateurs au dessus duquel la demande est nulle, et un prix de réserve $p_{\min}\geq 0$ pour les producteurs en dessous duquel l'offre est nulle). La quantité d'équilibre $q^*$ de concurrence pure et parfaite est atteinte en croisant l'offre et la demande: on a alors $P_D(q^*)=P_S(q^*)$; cette valeur commune constitue alors le prix d'équilibre du marché de concurrence pure et parfaite, noté $p^*$. Comme l'expliquent \cite{Bien2014}, supposons que l'utilité des consommateurs soit de la forme $U:(M,q)\mapsto M+u(q)$, où $q$ est la quantité de bien consommée et $M$ la part résiduelle du revenu $R$ consacrée à la consommation d'autres biens et services que le bien d'intérêt. On suppose que $u$ est une fonction croissante et concave. La contrainte budgétaire des consommateurs s'écrit alors $R=M+p^*q$, c'est-à-dire $M=R-p^*q$. L'utilité des consommateurs peut donc se réécrire $v(q):=R-p^*q+u(q)$. Le surplus des consommateurs mesurant l'avantage net retiré de la consommation d'une quantité $q^*$ de bien, on a donc ${S_C=U(M,q^*)-U(M,0)=v(q^*)-v(0)}$, c'est-à-dire ${S_C=(R-p^*q^*+u(q^*))-(R+u(0))}$, soit encore ${S_C=u(q^*)-u(0)-p^*q^*}$. Par définition de l'intégrale, on a:
@@ -135,45 +134,11 @@ Mais on a vu qu'en concurrence pure et parfaite, le prix était égal au coût m
 $$S_C:=-p^*q^*+\displaystyle\int_{0}^{q^*}P_D(q)\dd q\quad\text{et}\quad S_P:=p^*q^*-\displaystyle\int_{0}^{q^*}P_S(q)\dd q$$
 Dès lors, le surplus total (somme des surplus des consommateurs et des producteurs) correspond à une mesure de l'efficacité de l'échange sur le marché: plus le surplus total est élevé, plus les gains issus de l'échange sont importants pour les agents économiques. Le surplus total $W$ en CPP correspond donc à une mesure du \myind{bien-être social} et vérifie:
 $$W:=S_C+S_P=\displaystyle\int_{0}^{q^*}\left(P_D(q)-P_S(q)\right)\dd q$$
-\noindent La représentation graphique de la figure~\ref{ZURPLUS} permet alors de saisir intuitivement comment les variations de prix, dues par exemple à un choc de demande ou d'offre, affectent les gains respectifs des consommateurs et des producteurs. 
+\noindent La figure interactive ci-dessous permet alors de saisir intuitivement comment les variations de prix, dues par exemple à un choc de demande ou d'offre, affectent les gains respectifs des consommateurs et des producteurs. 
 
-\begin{figure}[h!]
-\centering
-\begin{tikzpicture}
-        \begin{axis}[
-            xlabel={Quantité},
-            ylabel={Prix},
-            xmin=-3, xmax=11,
-            ymin=-2, ymax=11,
-            xtick=\empty, ytick=\empty,
-            axis lines=middle,
-            xlabel style={at={(current axis.south east)}, anchor=south},
-            domain=0:11,
-            ylabel style={at={(current axis.above origin)}, anchor=south},
-            legend style={at={(1.05,1)},anchor=north west, draw=none},
-            legend cell align=left, 
-            grid=none,
-            width=8cm,
-            height=6cm
-        ]
-        \addplot[blue, thick, domain=0:10] {10 -x};
-        \addlegendentry{Fonction de demande $P_D(q)$}
-        \addplot[red, thick, domain=0:10] {x+0.5};
-        \addlegendentry{Fonction d'offre $P_S(q)=C'(q)$}
-        \addplot[fill=blue, fill opacity = 0.2, draw = none,area legend] coordinates {(0,10) (0,5.25) (4.75,5.25)};
-        \addlegendentry{Surplus des consommateurs}
-        \addplot[fill=red, fill opacity = 0.2, draw = none,area legend] coordinates {(0,0.5) (0,5.25) (4.75,5.25)};
-        \addlegendentry{Surplus des producteurs}
-        \draw[dotted, black] (axis cs:4.75,0) -- (axis cs:4.75,5.25);
-        \draw[dotted, black] (axis cs:0,5.25) -- (axis cs:4.75,5.25);
-        \addplot[mark=*,only marks] coordinates {(4.75,0)} node[below] {$q^*$};
-        \addplot[mark=*,only marks] coordinates {(0,5.25)} node[left] {$p^*$};
-        \addplot[mark=*,only marks] coordinates {(0,10)} node[left] {$p_{\max}$};
-        \addplot[mark=*,only marks] coordinates {(0,0.5)} node[above left] {$p_{\min}$};
-        \end{axis}
-\end{tikzpicture}
-\caption{Surplus des consommateurs et surplus des producteurs en concurrence pure et parfaite}\label{ZURPLUS}
-\end{figure}
+La figure représente les surplus à l'équilibre; on peut y introduire un impôt unitaire, un prix plafond ou un prix plancher et lire les transferts et la perte sèche.
+
+@@GRAPHE-surplus@@
 
 L'additivité des surplus individuels se démontre simplement si l'on écrit le surplus du consommateur en intégrant la demande par rapport au prix plutôt que par rapport à la quantité. Pour un prix d'équilibre $p^*$, l'aire comprise entre la courbe de demande et la droite horizontale d'ordonnée $p^*$ vaut aussi $\int_{p^*}^{+\infty}D(t)\,\mathrm dt$: elle additionne, pour chaque prix supérieur à $p^*$, la quantité que les consommateurs auraient encore achetée à ce prix. Comme $D(t)=d_1(t)+\cdots+d_n(t)$, la linéarité de l'intégrale donne $\int_{p^*}^{+\infty}D(t)\,\mathrm dt=\sum_{i=1}^n\int_{p^*}^{+\infty}d_i(t)\,\mathrm dt$: le surplus des consommateurs est la somme des surplus individuels, et le même raisonnement s'applique au surplus des producteurs, égal à $\int_0^{p^*}S(t)\,\mathrm dt$. Il n'est pas nécessaire de supposer l'existence d'un consommateur représentatif.
 
@@ -189,29 +154,48 @@ où $\varepsilon_S$ et $\varepsilon_D$ sont les élasticités-prix de l'offre et
 
 L'expérience française de la baisse de la TVA dans la restauration illustre ce raisonnement. En juillet 2009, le taux applicable à la restauration sur place a été ramené de 19.6~\%{} à 5.5~\%, en contrepartie d'engagements de la profession sur les prix, l'emploi et les salaires, formalisés dans un \og contrat d'avenir\fg. Une répercussion intégrale aurait réduit les prix d'environ 12~\%; \cite{BenzartiCarloni2019} montrent qu'ils n'ont baissé que d'environ 2~\%, et que les propriétaires de restaurants ont capté plus de la moitié du gain, les consommateurs en recevant la part la plus faible, derrière les salariés et les fournisseurs. Ce résultat, qui s'explique en partie par l'asymétrie de la transmission des variations de TVA -- les hausses sont mieux répercutées que les baisses --, invite à la prudence face aux baisses ciblées de TVA présentées comme des mesures de pouvoir d'achat.
 
+\begin{proposition}[Incidence d'un impôt unitaire]
+Soit $D$ et $S$ dérivables, $D'<0<S'$. Un impôt de $t$ euros par unité conduit à des prix $p_c(t)$ payé par les consommateurs et $p_s(t)=p_c(t)-t$ reçu par les producteurs, définis par $D(p_c)=S(p_c-t)$, quel que soit l'agent qui verse l'impôt. Pour un impôt faible, la part de l'impôt supportée par les consommateurs vaut:
+\[
+\frac{\mathrm dp_c}{\mathrm dt}(0)=\frac{\varepsilon_S}{\varepsilon_S-\varepsilon_D},
+\]
+et la part supportée par les producteurs vaut $\frac{-\varepsilon_D}{\varepsilon_S-\varepsilon_D}$. Dans le cas affine, $D(p)=\alpha-\beta p$ et $S(p)=\gamma+\delta p$, ces parts valent exactement $\frac{\delta}{\beta+\delta}$ et $\frac{\beta}{\beta+\delta}$, quel que soit le montant de l'impôt.
+\end{proposition}
+
+\begin{proof}
+Si l'impôt est versé par les producteurs, ils offrent la quantité $S(p_c-t)$ lorsque les consommateurs paient $p_c$; s'il est versé par les consommateurs, ils demandent $D(p_s+t)$ lorsque les producteurs reçoivent $p_s$. Dans les deux cas, l'équilibre est caractérisé par le même couple de prix, liés par $p_c=p_s+t$ et $D(p_c)=S(p_s)$. Dérivons l'identité $D(p_c(t))=S(p_c(t)-t)$ par rapport à $t$: $D'\,p_c'=S'\,(p_c'-1)$, d'où $p_c'=\frac{S'}{S'-D'}$. En multipliant numérateur et dénominateur par $\frac{p}{Q}$ au point d'équilibre initial, on obtient $\frac{\varepsilon_S}{\varepsilon_S-\varepsilon_D}$; la part des producteurs est $1-p_c'=\frac{-D'}{S'-D'}$. Dans le cas affine, l'équation $\alpha-\beta p_c=\gamma+\delta(p_c-t)$ donne $p_c=p^*+\frac{\delta}{\beta+\delta}t$, exactement.
+\end{proof}
+
+\begin{focus}
+\textbf{Qui bénéficie des aides au logement?} Les aides personnelles au logement -- aide personnalisée au logement, allocation de logement familiale et allocation de logement sociale -- sont versées aux locataires, mais la théorie de l'incidence enseigne que leur bénéficiaire effectif dépend des élasticités. Elles représentent une dépense considérable: selon la \cite{DREES2025Logement}, les prestations du risque logement atteignaient 16.1~milliards d'euros en 2024, et le compte du logement du \cite{SDES2026Logement} évalue l'ensemble des aides au logement à 45.9~milliards d'euros en 2025, dont 16.4~milliards d'aides personnelles. \cite{Fack2005} a exploité une expérience naturelle, l'extension des aides au début des années 1990 à des ménages modestes qui n'y avaient pas droit jusque-là: d'après ses estimations, 50 à 80~\%{} des aides perçues ont été absorbées par des hausses de loyer, l'offre de logements locatifs étant très peu élastique, résultat dont \cite{Fack2006} présente l'analyse économétrique détaillée. Sur la période 2000-2016, \cite{Trevien2023} observe que les aides ont durablement accru les loyers des logements de trois pièces ou plus, dont l'offre est restée inélastique, mais non ceux des petits logements, dont l'offre s'est accrue grâce à la construction neuve: l'effet sur les loyers est moindre lorsque l'offre s'ajuste. L'analyse économique en tire deux enseignements. D'une part, une aide à la demande sur un marché à offre rigide se capitalise dans les prix: elle soutient le revenu des propriétaires plus que celui des locataires, et elle ne réduit le taux d'effort des bénéficiaires qu'en partie. D'autre part, l'efficacité d'une aide au logement dépend de la politique de l'offre -- construction, foncier, règles d'urbanisme --, qui détermine l'élasticité dont dépend l'incidence: les deux politiques sont complémentaires, et non substituables.
+\end{focus}
+
 \paragraph{Le coût d'efficacité de l'impôt}
 
 Un impôt sur un bien ne transfère pas seulement du surplus des agents privés vers l'État: il réduit la quantité échangée, et les échanges qui n'ont plus lieu -- ceux pour lesquels la disposition à payer des consommateurs excédait le coût marginal des producteurs, mais d'un montant inférieur à l'impôt -- représentent une perte nette pour la collectivité. Cette \myind{perte sèche}, ou charge excédentaire de l'impôt, est représentée par un triangle situé entre les courbes d'offre et de demande, entre la quantité d'équilibre initiale et la quantité après impôt, appelé \textbf{triangle de Harberger} en référence aux travaux de \cite{Harberger1954} sur le coût du monopole, qui repose sur la même géométrie. Pour un impôt de faible montant, son aire vaut approximativement $\frac{1}{2}\,t\,\Delta q$, où $\Delta q$ est la baisse de la quantité échangée.
 
 La perte sèche croît comme le carré du taux de l'impôt: doubler le taux quadruple approximativement la perte sèche, puisque la baisse de la quantité échangée est elle-même proportionnelle au taux. Il est donc moins coûteux de prélever une recette donnée par de nombreux impôts à taux faible que par un petit nombre d'impôts à taux élevé, ce qui justifie le principe des bases larges et des taux faibles. La perte sèche est d'autant plus importante que l'offre et la demande sont élastiques; un impôt sur un bien dont l'offre ou la demande est parfaitement inélastique ne crée aucune perte sèche, puisqu'il ne modifie pas la quantité échangée. Ce résultat fonde la règle de Ramsey, présentée dans la page consacrée à la fiscalité optimale, selon laquelle les taux doivent être d'autant plus élevés que les élasticités sont faibles -- règle d'efficacité qui entre en conflit avec l'équité, les biens à demande inélastique étant souvent des biens de première nécessité.
 
-\begin{exercice}
-\textbf{Incidence et perte sèche d'un impôt unitaire.} Sur un marché concurrentiel, la demande est $D(p)=120-2p$ et l'offre $S(p)=2p$. Déterminer l'équilibre et les surplus. L'État instaure un impôt de 10~euros par unité, prélevé auprès des producteurs. Déterminer le prix payé par les consommateurs, le prix reçu par les producteurs et la quantité échangée. Calculer la recette fiscale, les nouveaux surplus et la perte sèche. Qui supporte l'impôt?
-\end{exercice}
+\begin{proposition}[Le triangle de Harberger]
+Dans le cas affine, $D(p)=\alpha-\beta p$ et $S(p)=\gamma+\delta p$, un impôt unitaire $t$ réduit la quantité échangée de $\Delta Q=\frac{\beta\delta}{\beta+\delta}t$ et entraîne une perte sèche:
+\[
+PS=\frac{1}{2}\,\frac{\beta\delta}{\beta+\delta}\,t^2=\frac{1}{2}\left(\frac{t}{p^*}\right)^2p^*Q^*\,\frac{\varepsilon_S\,|\varepsilon_D|}{\varepsilon_S+|\varepsilon_D|},
+\]
+où les élasticités sont évaluées à l'équilibre initial. La perte sèche croît comme le carré du taux de l'impôt.
+\end{proposition}
 
-\begin{proof}[Solution]
-Sans impôt, $120-2p=2p$ donne $p^*=30$ et $q^*=60$. La demande inverse s'écrit $p=60-\frac{q}{2}$ et l'offre inverse $p=\frac{q}{2}$: le surplus des consommateurs vaut $\frac{1}{2}\times(60-30)\times 60=900$ et celui des producteurs $\frac{1}{2}\times 30\times 60=900$, soit un surplus total de 1\,800. Avec l'impôt, les producteurs reçoivent $p_s=p_c-10$, et l'équilibre vérifie $120-2p_c=2(p_c-10)$, soit $4p_c=140$, $p_c=35$, $p_s=25$ et $q=50$. La recette fiscale vaut $10\times 50=500$. Le surplus des consommateurs devient $\frac{1}{2}\times(60-35)\times 50=625$ et celui des producteurs $\frac{1}{2}\times 25\times 50=625$. Le total des surplus et de la recette vaut $625+625+500=1\,750$: la perte sèche s'élève à $1\,800-1\,750=50$, ce qui correspond bien à l'aire du triangle $\frac{1}{2}\times 10\times(60-50)$. Les consommateurs paient 5~euros de plus et les producteurs reçoivent 5~euros de moins: la charge est partagée à parts égales, car les pentes de l'offre et de la demande sont égales en valeur absolue, ce qui implique qu'à l'équilibre initial les élasticités le sont aussi ($\varepsilon_D=-1$, $\varepsilon_S=1$). Si l'impôt passait à 20~euros, la quantité tomberait à 40 et la perte sèche à $\frac{1}{2}\times 20\times 20=200$, soit quatre fois plus.
+\begin{proof}
+D'après la proposition précédente, $p_c=p^*+\frac{\delta}{\beta+\delta}t$, d'où $Q(t)=D(p_c)=Q^*-\frac{\beta\delta}{\beta+\delta}t$. La perte sèche est l'aire du triangle compris entre les deux courbes, entre $Q(t)$ et $Q^*$: sa base vaut $\Delta Q$ et sa hauteur $t$, d'où $PS=\frac{1}{2}t\,\Delta Q$. Avec $\beta=|\varepsilon_D|\frac{Q^*}{p^*}$ et $\delta=\varepsilon_S\frac{Q^*}{p^*}$, on a $\frac{\beta\delta}{\beta+\delta}=\frac{Q^*}{p^*}\,\frac{\varepsilon_S|\varepsilon_D|}{\varepsilon_S+|\varepsilon_D|}$, et l'on obtient la seconde expression en écrivant $t^2\frac{Q^*}{p^*}=\left(\frac{t}{p^*}\right)^2p^*Q^*$.
 \end{proof}
+
+Le rapport entre la perte sèche et la recette fiscale, $\frac{PS}{t\,Q(t)}$, croît avec le taux: c'est pourquoi \cite{Harberger1954} recommandait des assiettes larges et des taux faibles, et pourquoi la fiscalité optimale, étudiée dans la sous-section consacrée à l'État régulateur, taxe moins les biens dont l'offre ou la demande est élastique.
 
 \paragraph{Points à retenir}
 
 \begin{retenir}
-\begin{itemize}
-\item Le surplus du consommateur est l'aire entre la courbe de demande et le prix, le surplus du producteur l'aire entre le prix et la courbe d'offre; le surplus total, maximal à l'équilibre concurrentiel, mesure l'efficacité de l'échange, non l'équité.
-\item Les surplus individuels s'additionnent; le surplus du consommateur n'est une mesure exacte du bien-être qu'en l'absence d'effet de revenu, mais l'approximation est bonne pour les biens qui pèsent peu dans le budget (Willig).
-\item L'incidence effective d'un impôt ne dépend pas de l'agent qui le verse; la charge pèse davantage sur le côté le moins élastique du marché. La baisse de la TVA dans la restauration en 2009 a surtout profité aux propriétaires (Benzarti et Carloni).
-\item La perte sèche d'un impôt (triangle de Harberger) croît comme le carré du taux et avec les élasticités, d'où le principe des bases larges et des taux faibles et la règle de Ramsey.
-\end{itemize}
+Le surplus du consommateur mesure l'écart entre ce qu'il est prêt à payer et ce qu'il paie, celui du producteur l'écart entre le prix et son coût marginal; \cite{Willig1976} a établi les conditions dans lesquelles le surplus mesure correctement la variation de bien-être. La dérivée du surplus total par rapport à la quantité échangée est l'écart entre la demande inverse et l'offre inverse, si bien que le surplus total est maximal à la quantité d'équilibre concurrentiel.
+
+L'incidence d'un impôt ne dépend pas de l'agent qui le verse: la part supportée par les consommateurs vaut $\frac{\varepsilon_S}{\varepsilon_S-\varepsilon_D}$, et la charge pèse sur le côté le moins élastique du marché, comme le montrent \cite{BenzartiCarloni2019} pour la baisse de la TVA dans la restauration de 2009. Les aides au logement en donnent une illustration majeure: \cite{Fack2005} estime que 50 à 80~\%{} des aides perçues par les ménages modestes après leur extension du début des années 1990 ont été absorbées par des hausses de loyer, alors que les prestations du risque logement atteignaient 16.1~milliards d'euros en 2024 selon la \cite{DREES2025Logement}. La perte sèche d'un impôt, le triangle de \cite{Harberger1954}, vaut $\frac{1}{2}\frac{\beta\delta}{\beta+\delta}t^2$ dans le cas affine: elle croît comme le carré du taux, ce qui plaide pour des assiettes larges et des taux faibles.
 \end{retenir}
 
 \subsubsection{Prix administrés et rationnement}
@@ -225,6 +209,21 @@ Un \myind{prix plafond} est un prix maximal légal. S'il est fixé au-dessus du 
 Les prix plafonds ont aussi des effets de long terme, souvent plus importants que leurs effets immédiats. Les producteurs, privés d'une partie de leur rémunération, réduisent leurs investissements et la qualité de leurs produits, ce qui est moins visible que la baisse des quantités: un propriétaire dont le loyer est bloqué entretient moins son logement, un producteur dont le prix est plafonné réduit la qualité de ses intrants. Les économies administrées en ont fourni de nombreux exemples, du rationnement généralisé en France pendant la Seconde Guerre mondiale et jusqu'en 1949, accompagné d'un vaste marché noir, aux pénuries chroniques des économies socialistes, que János Kornai a analysées comme une propriété systémique de ces économies, ou plus récemment au Venezuela, où le contrôle des prix des produits de base dans les années 2010 s'est accompagné de rayons vides et d'une contrebande massive.
 
 Le prix plafond n'est pas pour autant toujours injustifié. Lorsque l'offre est le fait d'un monopole, un plafond fixé au niveau du coût moyen peut au contraire accroître la quantité échangée et le surplus total, comme on le verra dans la section consacrée à la concurrence imparfaite; c'est le principe de la régulation tarifaire des monopoles naturels. Lorsqu'un choc temporaire fait exploser le prix d'un bien essentiel dont l'offre ne peut pas réagir à court terme, un plafond peut limiter des transferts massifs et arbitraires vers les producteurs sans réduire beaucoup les quantités, puisque l'offre est de toute façon inélastique. Le diagnostic dépend donc de la structure du marché, des élasticités et de l'horizon considéré.
+
+\cite{GlaeserLuttmer2003} ont montré que l'analyse usuelle sous-estime le coût des prix plafonds: elle suppose que les biens rationnés vont aux acheteurs qui les valorisent le plus, alors qu'ils sont souvent attribués au hasard, ou selon des critères sans rapport avec leur valeur; selon leur étude des loyers réglementés de New York, ces coûts de mauvaise allocation sont du premier ordre, alors que la perte liée à la baisse de l'offre est du second ordre, et ils représentent environ 200 dollars par logement locatif et par an. La proposition suivante chiffre ce coût de mauvaise allocation.
+
+\begin{proposition}[Le coût du rationnement aléatoire]
+La demande inverse s'écrit $P_D(q)=a-q$, de sorte que les valorisations des acheteurs potentiels sont uniformément réparties. Un prix plafond $\overline p$ inférieur au prix d'équilibre limite la quantité échangée à $\overline Q=S(\overline p)$, inférieure à la demande $D(\overline p)=a-\overline p$. Si les $\overline Q$ unités sont attribuées au hasard parmi les acheteurs prêts à payer $\overline p$, plutôt qu'à ceux qui les valorisent le plus, le surplus diminue, en plus de la perte sèche usuelle, de:
+\[
+L=\frac{1}{2}\,\overline Q\,\left(D(\overline p)-\overline Q\right).
+\]
+\end{proposition}
+
+\begin{proof}
+L'acheteur de rang $q$ valorise le bien $a-q$. Si les unités vont aux $\overline Q$ acheteurs qui le valorisent le plus, leur valeur totale vaut $\int_0^{\overline Q}(a-q)\,\mathrm dq=\overline Q\left(a-\frac{\overline Q}{2}\right)$. Si elles sont tirées au hasard parmi les $D(\overline p)$ acheteurs prêts à payer $\overline p$, dont les valorisations sont uniformément réparties entre $\overline p$ et $a$, la valeur moyenne d'une unité attribuée est $\frac{a+\overline p}{2}$, et la valeur totale espérée vaut $\overline Q\,\frac{a+\overline p}{2}$. La différence vaut $\overline Q\left(a-\frac{\overline Q}{2}-\frac{a+\overline p}{2}\right)=\frac{\overline Q}{2}\left(a-\overline p-\overline Q\right)=\frac{\overline Q}{2}\left(D(\overline p)-\overline Q\right)$; les paiements, égaux à $\overline p\,\overline Q$ dans les deux cas, ne modifient pas cette différence.
+\end{proof}
+
+La perte $L$ est proportionnelle à la pénurie $D(\overline p)-\overline Q$, qui croît linéairement avec l'écart entre le prix d'équilibre et le prix plafond, alors que la perte sèche usuelle croît comme le carré de cet écart: pour un plafond proche du prix d'équilibre, le coût de la mauvaise allocation l'emporte, ce qui précise au sens mathématique la distinction entre premier et second ordre de Glaeser et Luttmer.
 
 \paragraph{Le contrôle des loyers}
 

@@ -55,23 +55,6 @@ Notons $B_t$ les actifs extérieurs nets au début de la période $t$. La contra
 
 Le solde courant ne réagit donc qu'aux écarts \emph{temporaires} des variables à leur niveau permanent. Une baisse temporaire de la production -- une mauvaise récolte, une catastrophe naturelle -- entraîne un déficit courant: le pays emprunte pour maintenir sa consommation. Un essor temporaire de l'investissement, par exemple pour exploiter un gisement découvert, se finance aussi par un déficit courant. En revanche, un choc permanent sur la production est absorbé par un ajustement de la consommation, sans effet sur le solde courant. Cette approche fonde la \textbf{doctrine Lawson}, du nom du chancelier de l'Échiquier britannique des années 1980, selon laquelle un déficit courant issu de décisions privées d'épargne et d'investissement ne doit pas inquiéter les pouvoirs publics. La crise de la zone euro a montré ses limites: les déficits des pays du Sud, financés par des capitaux privés et largement consacrés à l'immobilier, se sont révélés insoutenables quand ces financements se sont brutalement taris.
 
-\begin{exercice}
-\textbf{Lisser la consommation par le solde courant.} Une petite économie vit deux périodes. Elle reçoit les revenus $Y_1=100$ et $Y_2=121$, ne détient aucun actif initial, peut prêter et emprunter au taux mondial $r=10~\%$ et maximise $\ln C_1+\beta\ln C_2$ avec $\beta(1+r)=1$. Il n'y a ni investissement ni dépenses publiques.
-\begin{enumerate}
-\item Calculer la consommation de chaque période et le solde courant de la première période.
-\item Une sécheresse réduit le revenu de la première période à 79, sans affecter celui de la seconde. Calculer la nouvelle consommation et le nouveau solde courant.
-\item La sécheresse réduit maintenant le revenu de 21 aux deux périodes. Calculer le solde courant de la première période et conclure.
-\end{enumerate}
-\end{exercice}
-
-\begin{proof}[Solution]
-\begin{enumerate}
-\item La condition $\beta(1+r)=1$ impose $C_1=C_2=C$. La contrainte intertemporelle $C+\frac{C}{1.1}=100+\frac{121}{1.1}=210$ donne $C=\frac{210\times 1.1}{2.1}=110$. Le solde courant de la première période vaut $Y_1-C_1=-10$: le pays emprunte en anticipant la hausse de son revenu.
-\item La contrainte devient $C\times\frac{2.1}{1.1}=79+110=189$, d'où $C=99$ et $CC_1=79-99=-20$. Le pays absorbe la moitié environ du choc par l'emprunt: la consommation ne baisse que de 11 alors que le revenu baisse de 21.
-\item La contrainte devient $C\times\frac{2.1}{1.1}=79+\frac{100}{1.1}$, d'où $C=\frac{86.9+100}{2.1}=89$ et $CC_1=79-89=-10$: le solde courant est inchangé. Un choc permanent ne peut pas être lissé par l'emprunt; il est absorbé par une baisse équivalente de la consommation.
-\end{enumerate}
-\end{proof}
-
 \paragraph{La position extérieure et sa soutenabilité}
 
 \begin{definition}[Position extérieure nette]
@@ -171,23 +154,6 @@ L'intuition est la suivante. Les prix étant rigides, la hausse de la masse mon�
 @@GRAPHE-surreaction@@
 
 Le bilan empirique des modèles de change est pourtant décevant. \cite{MeeseRogoff1983} ont montré que les modèles structurels, y compris celui de Dornbusch, ne prévoient pas mieux les taux de change à des horizons de un à douze mois qu'une simple marche aléatoire, même lorsqu'on leur fournit les valeurs réalisées des fondamentaux. Ce résultat, très largement confirmé depuis, souligne le rôle des anticipations, des primes de risque et des flux financiers dans la dynamique de court terme, alors que les fondamentaux retrouvent un pouvoir explicatif à long terme.
-
-\begin{exercice}
-\textbf{La surréaction en chiffres.} Dans le modèle de Dornbusch, la semi-élasticité de la demande de monnaie au taux d'intérêt vaut $\lambda=2$ (le taux étant exprimé en fraction) et les anticipations sont régressives avec $\theta=0.5$ par an. La banque centrale accroît la masse monétaire de 10~\%{} de façon permanente.
-\begin{enumerate}
-\item Calculer la dépréciation immédiate et la dépréciation de long terme.
-\item De combien le taux d'intérêt national baisse-t-il au moment du choc?
-\item Si l'écart entre le change et sa valeur de long terme se résorbe au rythme $\theta$, au bout de combien de temps la moitié de la surréaction a-t-elle disparu?
-\end{enumerate}
-\end{exercice}
-
-\begin{proof}[Solution]
-\begin{enumerate}
-\item La dépréciation de long terme est de 10~\%. La dépréciation immédiate vaut $10\times\left(1+\frac{1}{2\times 0.5}\right)=20~\%$: le change surréagit du double.
-\item La parité non couverte donne $i-i^*=\theta(\bar{e}-e)=0.5\times(-0.10)=-0.05$: le taux national tombe 5~points sous le taux mondial, ce qui équilibre bien le marché de la monnaie puisque $\lambda\times 0.05=0.10=\Delta m$ à prix inchangés.
-\item L'écart décroît comme $e^{-\theta t}$: il est divisé par deux au bout de $\frac{\ln 2}{0.5}\approx 1.4$ an.
-\end{enumerate}
-\end{proof}
 
 \paragraph{Points à retenir}
 

@@ -1156,6 +1156,674 @@
     dessiner(); relancer(zone, dessiner);
   };
 
+  /* ---------- chapitre 3 : espérance d'utilité et aversion au risque ---------- */
+  G.risque = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'g', lab: 'Aversion relative au risque $γ', min: -1.5, max: 4, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } },
+      { k: 'q', lab: 'Probabilité du gain élevé $q', min: 0.05, max: 0.95, step: 0.05, val: 0.5, f: function (x) { return fr(x, 2); } },
+      { k: 'd', lab: 'Écart des deux issues autour de 50 $d', min: 5, max: 45, step: 1, val: 30, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var g = v.g, q = v.q, d = v.d, w1 = 50 - d, w2 = 50 + d;
+      var lg = Math.abs(g - 1) < 1e-9;
+      var U = function (w) { return lg ? Math.log(w) : (Math.pow(w, 1 - g) - 1) / (1 - g); };
+      var Uinv = function (u) { return lg ? Math.exp(u) : Math.pow(1 + (1 - g) * u, 1 / (1 - g)); };
+      var a = U(1), b = U(100), N = function (w) { return 100 * (U(w) - a) / (b - a); };
+      var Ew = q * w2 + (1 - q) * w1, EU = q * U(w2) + (1 - q) * U(w1), EC = Uinv(EU), pi = Ew - EC;
+      var s2 = q * (1 - q) * (w2 - w1) * (w2 - w1), approx = 0.5 * g / Ew * s2;
+      var R = Repere(cad.hote, { x0: 0, x1: 100, y0: 0, y1: 100, H: p.H || 400, yt: false, lx: 'richesse $w', ly: 'utilité $U(w)', aria: 'Fonction d’utilité, loterie à deux issues, équivalent certain et prime de risque' });
+      R.courbe(N, 1, 100, { stroke: C.encre, 'stroke-width': 2.6 }, 300);
+      R.segment(w1, N(w1), w2, N(w2), { stroke: C.s2, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' });
+      var yE = 100 * (EU - a) / (b - a);
+      R.guide(w1, N(w1), '$w_{1}', null); R.guide(w2, N(w2), '$w_{2}', null);
+      R.point(w1, N(w1), C.s2, 4.5); R.point(w2, N(w2), C.s2, 4.5);
+      R.guide(Ew, yE, null, null); R.guide(Ew, N(Ew), null, null);
+      R.point(Ew, N(Ew), C.encre, 5);
+      R.point(Ew, yE, C.s2, 5.5);
+      R.etiquette(Ew, yE, '$E[U(w)]', { dx: 8, dy: 16, col: C.s2, taille: 12.5 });
+      R.etiquette(Ew, N(Ew), '$U(E[w])', { anchor: 'end', dx: -8, dy: -8, taille: 12.5 });
+      if (Math.abs(pi) > 0.4) {
+        R.segment(Math.min(EC, Ew), yE, Math.max(EC, Ew), yE, { stroke: C.s1, 'stroke-width': 3.2 }, 'annot');
+        R.point(EC, yE, C.s1, 5.5);
+        R.etiquette((EC + Ew) / 2, yE, 'prime ' + (pi > 0 ? 'π' : '−π'), { anchor: 'middle', dy: -9, col: C.s1, taille: 12.5, gras: true });
+      }
+      R.guide(EC, yE, 'EC', null, C.s1);
+      var xE = el('text', { x: R.X(Ew), y: R.H - R.zone.b + 30, 'text-anchor': 'middle', 'font-size': 12.5, fill: C.encre }, R.svg); texte(xE, '$E[w]');
+      cad.legende([{ nom: 'utilité $U(w)$ (CRRA)', col: C.encre }, { nom: 'espérance d’utilité de la loterie (corde)', col: C.s2, tirets: true }, { nom: 'prime de risque', col: C.s1 }]);
+      var reg = g > 0.05 ? 'Fonction concave : l’espérance d’utilité de la loterie est inférieure à l’utilité de son espérance (inégalité de Jensen) ; l’individu accepte de renoncer à ' + fr(pi, 2) + ' en espérance pour obtenir une somme certaine.'
+        : (g < -0.05 ? 'Fonction convexe : l’individu préfère la loterie à son espérance certaine, et il faudrait lui verser ' + fr(-pi, 2) + ' pour qu’il y renonce (goût pour le risque, comportement observé dans le domaine des pertes par la théorie des perspectives).'
+          : 'Fonction linéaire : l’individu est neutre au risque et classe les loteries selon leur seule espérance ; l’équivalent certain est égal à l’espérance.');
+      cad.cotes('<span><em>Espérance</em> ' + htmlMath('$E[w]') + ' = ' + fr(Ew, 2) + ' ; <em>équivalent certain</em> EC = <b>' + fr(EC, 2) + '</b></span>'
+        + '<span><em>Prime de risque</em> π = ' + htmlMath('$E[w]') + ' − EC = <b>' + fr(pi, 2) + '</b> ; approximation d’Arrow-Pratt ½ (γ/' + htmlMath('$E[w]') + ') σ² = ' + fr(approx, 2) + ' (σ² = ' + fr(s2, 0) + ')</span>'
+        + '<span class="gc-regime">' + reg + ' L’approximation, exacte à l’ordre deux, est d’autant meilleure que le risque est petit devant la richesse.</span>');
+      R.survol([{ nom: 'utilité (échelle de 0 à 100)', f: function (w) { return w < 1 ? null : N(w); }, col: C.encre }], { fx: function (x) { return htmlMath('$w') + ' = ' + fr(x, 1); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- chapitre 3 : programme du consommateur pour quatre familles de préférences ---------- */
+  G.consommateur = function (zone, p) {
+    var cad = Cadre(zone), forme = p.forme || 'cobb';
+    var NOMS = { cobb: 'Cobb-Douglas', substituts: 'Substituts parfaits', leontief: 'Compléments parfaits (Leontief)', quasi: 'Quasi-linéaire' };
+    cad.choix('Préférences', [['cobb', NOMS.cobb], ['substituts', NOMS.substituts], ['leontief', NOMS.leontief], ['quasi', NOMS.quasi]], forme, function (x) { forme = x; dessiner(); });
+    var v = cad.curseurs([
+      { k: 'px', lab: 'Prix du bien $x$ : $p_{x}', min: 0.8, max: 4, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } },
+      { k: 'py', lab: 'Prix du bien $y$ : $p_{y}', min: 0.8, max: 4, step: 0.1, val: 1.5, f: function (x) { return fr(x, 1); } },
+      { k: 'R', lab: 'Revenu $R', min: 20, max: 60, step: 1, val: 40, f: function (x) { return fr(x, 0); } },
+      { k: 'al', lab: 'Paramètre des préférences $α', min: 0.1, max: 0.9, step: 0.05, val: 0.5, f: function (x) { return fr(x, 2); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var px = v.px, py = v.py, Rv = v.R, al = v.al, XM = 64, YM = 64;
+      var R = Repere(cad.hote, { x0: 0, x1: XM, y0: 0, y1: YM, H: p.H || 420, lx: 'quantité de bien $x', ly: 'quantité de bien $y', aria: 'Droite de budget, courbes d’indifférence et panier optimal' });
+      var budget = function (x) { var y = (Rv - px * x) / py; return y < -1e-9 ? null : y; };
+      var U, ic, xs, ys, seg = null, tms = null, reg;
+      var aq = 30 * al;                                  // quasi-linéaire : U = a ln x + y
+      if (forme === 'cobb') {
+        U = function (x, y) { return Math.pow(x, al) * Math.pow(y, 1 - al); };
+        ic = function (u) { return function (x) { return x <= 0 ? null : Math.pow(u / Math.pow(x, al), 1 / (1 - al)); }; };
+        xs = al * Rv / px; ys = (1 - al) * Rv / py; tms = al / (1 - al) * ys / xs;
+        reg = 'Optimum intérieur : la courbe d’indifférence est tangente à la droite de budget, le TMS égale le rapport des prix, et le consommateur consacre la part α = ' + fr(al, 2) + ' de son revenu au bien x, quels que soient les prix.';
+      } else if (forme === 'substituts') {
+        U = function (x, y) { return al * x + (1 - al) * y; };
+        ic = function (u) { return function (x) { var y = (u - al * x) / (1 - al); return y < 0 ? null : y; }; };
+        var rx = al / px, ry = (1 - al) / py;
+        if (Math.abs(rx - ry) < 1e-9) { xs = Rv / px / 2; ys = Rv / py / 2; seg = true; reg = 'Le rapport des utilités marginales égale le rapport des prix : tous les paniers de la droite de budget sont optimaux.'; }
+        else if (rx > ry) { xs = Rv / px; ys = 0; reg = 'Solution en coin : le bien x procure plus d’utilité par euro dépensé (α/$p_{x}$ > (1 − α)/$p_{y}$), et le consommateur ne consomme que lui.'; }
+        else { xs = 0; ys = Rv / py; reg = 'Solution en coin : le bien y procure plus d’utilité par euro dépensé, et le consommateur ne consomme que lui.'; }
+        tms = al / (1 - al);
+      } else if (forme === 'leontief') {
+        U = function (x, y) { return Math.min(al * x, (1 - al) * y); };
+        ic = function (u) { var xc = u / al, yc = u / (1 - al); return { coin: [xc, yc] }; };
+        xs = Rv / (px + py * al / (1 - al)); ys = al * xs / (1 - al);
+        reg = 'Les biens sont consommés dans la proportion fixe αx = (1 − α)y : une variation de prix ne modifie que le niveau de consommation, jamais la proportion (pas d’effet de substitution).';
+      } else {
+        U = function (x, y) { return x <= 0 ? -Infinity : aq * Math.log(x) + y; };
+        ic = function (u) { return function (x) { if (x <= 0) return null; var y = u - aq * Math.log(x); return y < 0 ? null : y; }; };
+        if (aq * py < Rv) { xs = aq * py / px; ys = Rv / py - aq; reg = 'La demande de x, égale à a $p_{y}$/$p_{x}$ = ' + fr(xs, 2) + ', ne dépend pas du revenu (a = 30α) : tout supplément de revenu est consacré au bien y. Il n’y a pas d’effet de revenu sur x.'; }
+        else { xs = Rv / px; ys = 0; reg = 'Le revenu est trop faible pour atteindre la demande intérieure a $p_{y}$/$p_{x}$ : solution en coin, tout le revenu est consacré au bien x.'; }
+        tms = aq / xs;
+      }
+      var Us = U(xs, ys);
+      // courbes d'indifférence : niveau optimal et deux niveaux voisins
+      [0.6, 1, 1.45].forEach(function (k, i) {
+        var u = forme === 'quasi' ? Us + (k - 1) * 14 : Us * k;
+        var st = { stroke: i === 1 ? C.s1 : C.pale, 'stroke-width': i === 1 ? 2.6 : 1.6 };
+        if (forme === 'leontief') {
+          var c = ic(u).coin;
+          R.segment(c[0], c[1], c[0], YM * 1.1, st); R.segment(c[0], c[1], XM * 1.1, c[1], st);
+        } else R.courbe(ic(u), 0.05, XM, st, 400);
+      });
+      if (forme === 'leontief') R.segment(0, 0, XM, al * XM / (1 - al), { stroke: C.gris, 'stroke-width': 1, 'stroke-dasharray': '3 4' });
+      R.courbe(budget, 0, Rv / px, { stroke: C.s2, 'stroke-width': 2.6 }, 2);
+      if (seg) R.segment(0, Rv / py, Rv / px, 0, { stroke: C.s1, 'stroke-width': 4.5, 'stroke-opacity': 0.55 });
+      R.point(xs, ys, C.s1, 6.5);
+      R.guide(xs, ys, '$x^{*}', '$y^{*}', C.s1);
+      R.etiquette(Rv / px, 0, '$R/p_{x}', { dx: 6, dy: -7, taille: 12, col: C.s2 });
+      R.etiquette(0, Rv / py, '$R/p_{y}', { dx: 8, dy: -6, taille: 12, col: C.s2 });
+      cad.legende([{ nom: 'droite de budget', col: C.s2 }, { nom: 'courbe d’indifférence optimale', col: C.s1 }, { nom: 'autres niveaux d’utilité', col: C.pale }]);
+      var dep = px * xs, part = dep / Rv;
+      cad.cotes('<span><em>' + NOMS[forme] + '</em> panier optimal (' + fr(xs, 2) + ' ; ' + fr(ys, 2) + ')' + (seg ? ' (un panier parmi d’autres)' : '') + '</span>'
+        + '<span><em>Part du revenu consacrée à x</em> ' + fr(100 * part, 1) + ' %</span>'
+        + (tms !== null && xs > 0 && ys > 0 ? '<span><em>TMS</em> ' + fr(tms, 3) + ' ; <em>rapport des prix</em> ' + htmlMath('$p_{x}/p_{y}') + ' = ' + fr(px / py, 3) + '</span>' : '')
+        + '<span class="gc-regime">' + htmlMath(reg) + '</span>');
+      var series = [{ nom: 'droite de budget', f: budget, col: C.s2 }];
+      if (forme !== 'leontief') series.push({ nom: 'courbe d’indifférence optimale', f: ic(Us), col: C.s1 });
+      R.survol(series, { fx: function (x) { return htmlMath('$x') + ' = ' + fr(x, 2); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- chapitre 3 : effet de substitution et effet de revenu (Cobb-Douglas) ---------- */
+  G.slutsky = function (zone, p) {
+    var cad = Cadre(zone), comp = 'hicks';
+    cad.choix('Compensation', [['hicks', 'Hicks (même utilité)'], ['slutsky', 'Slutsky (même panier accessible)']], comp, function (x) { comp = x; dessiner(); });
+    var v = cad.curseurs([
+      { k: 'p1', lab: 'Nouveau prix du bien $x$ (prix initial 2)', min: 0.8, max: 4, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } },
+      { k: 'al', lab: 'Part du revenu consacrée à $x$ : $α', min: 0.2, max: 0.8, step: 0.05, val: 0.5, f: function (x) { return fr(x, 2); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var Rv = 40, py = 1, p0 = 2, p1 = v.p1, al = v.al;
+      var dem = function (px, r) { return [al * r / px, (1 - al) * r / py]; };
+      var Uf = function (x, y) { return Math.pow(x, al) * Math.pow(y, 1 - al); };
+      var ic = function (u) { return function (x) { return x <= 0 ? null : Math.pow(u / Math.pow(x, al), 1 / (1 - al)); }; };
+      var A = dem(p0, Rv), CC = dem(p1, Rv), UA = Uf(A[0], A[1]), UC = Uf(CC[0], CC[1]);
+      var Rc = comp === 'hicks' ? UA * Math.pow(p1 / al, al) * Math.pow(py / (1 - al), 1 - al) : p1 * A[0] + py * A[1];
+      var B = dem(p1, Rc);
+      var XM = 54, YM = 48;
+      var R = Repere(cad.hote, { x0: 0, x1: XM, y0: 0, y1: YM, H: p.H || 420, lx: 'quantité de bien $x', ly: 'quantité de bien $y', aria: 'Décomposition de l’effet d’une variation de prix en effet de substitution et effet de revenu' });
+      var bud = function (px, r) { return function (x) { var y = (r - px * x) / py; return y < -1e-9 ? null : y; }; };
+      R.courbe(ic(UA), 0.3, XM, { stroke: C.pale, 'stroke-width': 2 }, 400);
+      R.courbe(ic(UC), 0.3, XM, { stroke: C.pale, 'stroke-width': 2, 'stroke-dasharray': '6 4' }, 400);
+      if (comp === 'slutsky') R.courbe(ic(Uf(B[0], B[1])), 0.3, XM, { stroke: C.pale, 'stroke-width': 1.2, 'stroke-dasharray': '2 4' }, 400);
+      R.courbe(bud(p0, Rv), 0, Rv / p0, { stroke: C.encre, 'stroke-width': 2.4 }, 2);
+      R.courbe(bud(p1, Rv), 0, Rv / p1, { stroke: C.s2, 'stroke-width': 2.4 }, 2);
+      R.courbe(bud(p1, Rc), 0, Rc / p1, { stroke: C.s3, 'stroke-width': 2.2, 'stroke-dasharray': '7 5' }, 2);
+      R.point(A[0], A[1], C.encre, 6); R.etiquette(A[0], A[1], 'A', { dx: 8, dy: -8, gras: true });
+      R.point(B[0], B[1], C.s3, 6); R.etiquette(B[0], B[1], 'B', { dx: 8, dy: -8, gras: true, col: C.s3 });
+      R.point(CC[0], CC[1], C.s2, 6); R.etiquette(CC[0], CC[1], 'C', { dx: 8, dy: -8, gras: true, col: C.s2 });
+      var ecart = XM / 22;
+      R.guide(A[0], A[1], '$x_{A}', null);
+      R.guide(B[0], B[1], Math.abs(B[0] - A[0]) > ecart ? '$x_{B}' : '', null, C.s3);
+      R.guide(CC[0], CC[1], Math.abs(CC[0] - B[0]) > ecart && Math.abs(CC[0] - A[0]) > ecart ? '$x_{C}' : '', null, C.s2);
+      var yS = YM * 0.06, yR = YM * 0.12;
+      if (Math.abs(B[0] - A[0]) > 0.6) { R.fleche(A[0], yS, B[0], yS, C.s3, 2.2); R.etiquette((A[0] + B[0]) / 2, yS, 'substitution', { anchor: 'middle', dy: -6, taille: 11.5, col: C.s3 }); }
+      if (Math.abs(CC[0] - B[0]) > 0.6) { R.fleche(B[0], yR, CC[0], yR, C.s2, 2.2); R.etiquette((B[0] + CC[0]) / 2, yR, 'revenu', { anchor: 'middle', dy: -6, taille: 11.5, col: C.s2 }); }
+      cad.legende([{ nom: 'budget initial ($p_{x}$ = 2)', col: C.encre }, { nom: 'nouveau budget', col: C.s2 }, { nom: 'budget compensé', col: C.s3, tirets: true }, { nom: 'courbes d’indifférence', col: C.pale }]);
+      var es = B[0] - A[0], er = CC[0] - B[0];
+      cad.cotes('<span><em>Effet total</em> ' + htmlMath('$x_{C}$ − $x_{A}') + ' = ' + fr(CC[0], 2) + ' − ' + fr(A[0], 2) + ' = <b>' + signe(CC[0] - A[0], 2) + '</b></span>'
+        + '<span><em>Effet de substitution</em> ' + signe(es, 2) + ' ; <em>effet de revenu</em> ' + signe(er, 2) + '</span>'
+        + '<span><em>Revenu compensé</em> ' + fr(Rc, 2) + ' (revenu effectif ' + fr(Rv, 0) + ')</span>'
+        + '<span class="gc-regime">' + (Math.abs(p1 - p0) < 1e-9 ? 'Le prix n’a pas changé.' : (comp === 'hicks'
+          ? 'Compensation de Hicks : le budget compensé est tangent à la courbe d’indifférence initiale ; l’effet de substitution, déplacement de A vers B le long de cette courbe, est toujours de sens opposé à la variation du prix, et l’effet de revenu est de même sens pour un bien normal.'
+          : 'Compensation de Slutsky : le budget compensé passe par le panier initial A, que le consommateur pourrait encore acheter ; il choisit pourtant B, sur une courbe d’indifférence plus élevée. Pour une petite variation de prix, les deux compensations donnent le même effet de substitution.')) + '</span>');
+      R.survol([{ nom: 'budget initial', f: bud(p0, Rv), col: C.encre }, { nom: 'nouveau budget', f: bud(p1, Rv), col: C.s2 }, { nom: 'budget compensé', f: bud(p1, Rc), col: C.s3 }], { fx: function (x) { return htmlMath('$x') + ' = ' + fr(x, 2); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- chapitre 3 : coûts, seuils et offre de l'entreprise preneuse de prix ---------- */
+  G.firme = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'P', lab: 'Prix de marché $p', min: 2, max: 28, step: 0.5, val: 18, f: function (x) { return fr(x, 1); } },
+      { k: 'F', lab: 'Coûts fixes $CF', min: 0, max: 40, step: 1, val: 32, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var P = v.P, F = v.F;
+      var CV = function (q) { return q * q * q - 6 * q * q + 15 * q; }, Cm = function (q) { return 3 * q * q - 12 * q + 15; };
+      var CVM = function (q) { return q * q - 6 * q + 15; }, CM = function (q) { return q > 0.05 ? CVM(q) + F / q : null; };
+      var qf = 3, pf = 6;                                         // seuil de fermeture : minimum du CVM
+      var qr = 3, lo = 3, hi = 8; for (var i = 0; i < 60; i++) { var m = (lo + hi) / 2; if (2 * m - 6 - F / (m * m) > 0) hi = m; else lo = m; } qr = F > 0 ? (lo + hi) / 2 : 3;
+      var pr = CVM(qr) + (F > 0 ? F / qr : 0);
+      var qs = P >= pf ? 2 + Math.sqrt((P - 3) / 3) : 0, pi = qs > 0 ? P * qs - CV(qs) - F : -F;
+      var XM = 6.5, YM = 32;
+      var R = Repere(cad.hote, { x0: 0, x1: XM, y0: 0, y1: YM, H: p.H || 420, lx: 'quantité $q', ly: 'coûts unitaires et prix', aria: 'Coût marginal, coût moyen, coût variable moyen, seuils de fermeture et de rentabilité et offre de l’entreprise' });
+      if (qs > 0 && CM(qs) !== null) R.aire(function () { return P; }, function () { return CM(qs); }, 0, qs, pi >= 0 ? C.s2 : C.s1, 0.18);
+      R.courbe(CVM, 0.05, XM, { stroke: C.s3, 'stroke-width': 2.2 }, 300);
+      if (F > 0) R.courbe(CM, 0.3, XM, { stroke: C.s2, 'stroke-width': 2.4 }, 300);
+      R.courbe(Cm, 0, XM, { stroke: C.encre, 'stroke-width': 2.4 }, 300);
+      // courbe d'offre : axe vertical sous le seuil de fermeture, puis coût marginal croissant
+      R.segment(0, 0, 0, pf, { stroke: C.s1, 'stroke-width': 5, 'stroke-opacity': 0.55 });
+      R.courbe(function (q) { return Cm(q); }, qf, XM, { stroke: C.s1, 'stroke-width': 5, 'stroke-opacity': 0.35 }, 200);
+      R.segment(0, P, XM, P, { stroke: C.gris, 'stroke-width': 1.6 });
+      R.etiquette(XM, P, '$p', { anchor: 'end', dy: -6, taille: 13, col: C.gris });
+      R.point(qf, pf, C.s3, 5.5); R.etiquette(qf, pf, 'seuil de fermeture', { dx: 8, dy: 16, taille: 11.5, col: C.s3 });
+      if (F > 0 && pr < YM) { R.point(qr, pr, C.s2, 5.5); R.etiquette(qr, pr, 'seuil de rentabilité', { dx: 8, dy: -9, taille: 11.5, col: C.s2 }); }
+      if (qs > 0) { R.point(qs, P, C.s1, 6.5); R.guide(qs, P, '$q^{*}', null, C.s1); }
+      R.etiquette(4.9, Cm(4.9), '$Cm', { dx: -26, dy: 2, taille: 13, gras: true });
+      R.etiquette(6.1, CVM(6.1), '$CVM', { dx: 4, dy: 16, taille: 12.5, col: C.s3, gras: true });
+      if (F > 0) R.etiquette(6.1, CM(6.1), '$CM', { dx: 4, dy: -6, taille: 12.5, col: C.s2, gras: true });
+      cad.legende([{ nom: 'coût marginal', col: C.encre }, { nom: 'coût moyen', col: C.s2 }, { nom: 'coût variable moyen', col: C.s3 }, { nom: 'courbe d’offre de court terme', col: C.s1 }]);
+      var reg = P < pf ? 'Le prix est inférieur au minimum du coût variable moyen : l’entreprise ferme, car chaque unité produite ne couvrirait même pas son coût variable ; sa perte se limite aux coûts fixes.'
+        : (pi < 0 ? 'Le prix couvre le coût variable moyen mais pas le coût moyen : l’entreprise produit à perte, car produire réduit sa perte par rapport à la fermeture ; à long terme, elle sortira du marché si le prix ne remonte pas.'
+          : 'Le prix dépasse le coût moyen : l’entreprise réalise un profit (rectangle bleu), qui attirera de nouveaux entrants à long terme et fera baisser le prix vers le seuil de rentabilité.');
+      cad.cotes('<span><em>Seuil de fermeture</em> min CVM = <b>' + fr(pf, 1) + '</b> en q = ' + fr(qf, 1) + ' ; <em>seuil de rentabilité</em> min CM = <b>' + fr(pr, 2) + '</b> en q = ' + fr(qr, 2) + '</span>'
+        + '<span><em>Quantité offerte</em> ' + htmlMath('$q^{*}') + ' = ' + fr(qs, 2) + (qs > 0 ? ' (prix = coût marginal croissant)' : ' (fermeture)') + ' ; <em>profit</em> <b>' + fr(pi, 2) + '</b> (fermeture : ' + fr(-F, 0) + ')</span>'
+        + '<span class="gc-regime">' + reg + ' Coût variable : ' + htmlMath('$CV(q)$ = $q$^{3} − 6$q$^{2} + 15$q') + '.</span>');
+      R.survol([{ nom: 'coût marginal', f: Cm, col: C.encre }, { nom: 'coût moyen', f: function (q) { return F > 0 ? CM(q) : null; }, col: C.s2 }, { nom: 'coût variable moyen', f: function (q) { return q > 0.05 ? CVM(q) : null; }, col: C.s3 }],
+        { fx: function (x) { return htmlMath('$q') + ' = ' + fr(x, 2); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- chapitre 3 : équilibre partiel, statique comparative et cobweb ---------- */
+  G.marche = function (zone, p) {
+    var cad = Cadre(zone), mode = p.mode || 'choc';
+    cad.choix('Analyse', [['choc', 'Chocs d’offre et de demande'], ['cobweb', 'Dynamique du cobweb']], mode, function (x) { G.marche(zone, Object.assign({}, p, { mode: x })); });
+    var defs = [
+      { k: 'da', lab: 'Choc de demande $Δα', min: -40, max: 40, step: 2, val: mode === 'choc' ? 24 : 0, f: function (x) { return signe(x, 0); } },
+      { k: 'dg', lab: 'Choc d’offre $Δγ', min: -40, max: 40, step: 2, val: 0, f: function (x) { return signe(x, 0); } },
+      { k: 'be', lab: 'Sensibilité de la demande au prix $β', min: 1, max: 8, step: 0.5, val: 4, f: function (x) { return fr(x, 1); } },
+      { k: 'de', lab: 'Sensibilité de l’offre au prix $δ', min: 1, max: 8, step: 0.5, val: mode === 'choc' ? 6 : 3, f: function (x) { return fr(x, 1); } }
+    ];
+    if (mode === 'cobweb') defs.push({ k: 'p0', lab: 'Prix de la période initiale $p_{0}', min: 4, max: 44, step: 1, val: 34, f: function (x) { return fr(x, 0); } });
+    var v = cad.curseurs(defs, dessiner);
+    function dessiner() {
+      cad.vider();
+      var b = v.be, d = v.de, Q0 = 104, P0 = 24;
+      var a0 = Q0 + b * P0, g0 = Q0 - d * P0, a1 = a0 + v.da, g1 = g0 + v.dg;
+      var PD = function (a) { return function (q) { return (a - q) / b; }; }, PS = function (g) { return function (q) { return (q - g) / d; }; };
+      var p1 = (a1 - g1) / (b + d), Q1 = a1 - b * p1;
+      var XM = 220, YM = 64;
+      var R = Repere(cad.hote, { x0: 0, x1: XM, y0: 0, y1: YM, H: p.H || 420, lx: 'quantité $Q', ly: 'prix $p', aria: mode === 'choc' ? 'Offre et demande affines, équilibre initial et nouvel équilibre après un choc' : 'Dynamique du cobweb sur un marché à offre et demande affines' });
+      var chocs = Math.abs(v.da) > 1e-9 || Math.abs(v.dg) > 1e-9;
+      if (mode === 'choc' && chocs) {
+        R.courbe(PD(a0), 0, XM, { stroke: C.s2, 'stroke-width': 1.6, 'stroke-dasharray': '6 5', 'stroke-opacity': 0.6 }, 2);
+        R.courbe(PS(g0), 0, XM, { stroke: C.s3, 'stroke-width': 1.6, 'stroke-dasharray': '6 5', 'stroke-opacity': 0.6 }, 2);
+      }
+      R.courbe(PD(a1), 0, XM, { stroke: C.s2, 'stroke-width': 2.6 }, 2);
+      R.courbe(PS(g1), 0, XM, { stroke: C.s3, 'stroke-width': 2.6 }, 2);
+      var qD = Math.min(XM - 8, Math.max(8, a1 - b * (YM * 0.88))), qS = Math.min(XM - 8, g1 + d * (YM * 0.88));
+      R.etiquette(qD, PD(a1)(qD), '$D', { dx: 6, dy: -4, taille: 14, gras: true, col: C.s2 });
+      if (qS > 4) R.etiquette(qS, PS(g1)(qS), '$S', { dx: 6, dy: 12, taille: 14, gras: true, col: C.s3 });
+      var cotes = '', reg = '';
+      if (mode === 'choc') {
+        if (chocs) { R.point(Q0, P0, C.gris, 5.5); R.etiquette(Q0, P0, '$E_{0}', { dx: 8, dy: 16, taille: 13, col: C.gris }); }
+        if (p1 > 0 && p1 < YM && Q1 > 0 && Q1 < XM) {
+          R.point(Q1, p1, C.s1, 6.5); R.guide(Q1, p1, '$Q^{*}', '$p^{*}', C.s1);
+          R.etiquette(Q1, p1, chocs ? '$E_{1}' : '$E', { dx: 8, dy: -9, taille: 13, gras: true, col: C.s1 });
+          if (chocs && Math.hypot((Q1 - Q0) / XM, (p1 - P0) / YM) > 0.05) R.fleche(Q0, P0, Q0 + 0.82 * (Q1 - Q0), P0 + 0.82 * (p1 - P0), C.gris, 1.6);
+        }
+        var eD = -b * P0 / Q0, eS = d * P0 / Q0;
+        cotes = '<span><em>Équilibre initial</em> ' + htmlMath('$p^{*}') + ' = 24, ' + htmlMath('$Q^{*}') + ' = 104 ; <em>nouvel équilibre</em> ' + htmlMath('$p^{*}') + ' = <b>' + fr(p1, 2) + '</b>, ' + htmlMath('$Q^{*}') + ' = <b>' + fr(Q1, 1) + '</b></span>'
+          + '<span><em>Variation du prix</em> ' + htmlMath('($Δα$ − $Δγ$) / ($β$ + $δ$)') + ' = <b>' + signe(p1 - P0, 2) + '</b> ; <em>de la quantité</em> ' + htmlMath('($δΔα$ + $βΔγ$) / ($β$ + $δ$)') + ' = <b>' + signe(Q1 - Q0, 1) + '</b></span>'
+          + '<span><em>Élasticités en</em> ' + htmlMath('$E_{0}') + ' : ' + htmlMath('$ε_{D}') + ' = ' + fr(eD, 2) + ', ' + htmlMath('$ε_{S}') + ' = ' + fr(eS, 2) + ' ; part d’un choc de demande transmise aux quantités ' + htmlMath('$δ$ / ($β$ + $δ$)') + ' = <b>' + fr(100 * d / (b + d), 0) + '\u00a0%</b></span>';
+        reg = !chocs ? 'Sans choc, le marché reste à l’équilibre initial ; déplacez une courbe pour observer le nouvel équilibre, ou modifiez les sensibilités, qui font pivoter les courbes autour de l’équilibre.'
+          : (Math.abs(v.dg) < 1e-9 ? 'Choc de demande : le prix et la quantité varient dans le même sens. Plus l’offre est sensible au prix (δ grand), plus le choc se traduit en quantités et moins en prix.'
+            : (Math.abs(v.da) < 1e-9 ? 'Choc d’offre : le prix et la quantité varient en sens contraire. Plus la demande est sensible au prix (β grand), plus le choc se traduit en quantités et moins en prix.'
+              : 'Chocs simultanés : le sens de la variation du prix dépend du signe de Δα − Δγ, celui de la quantité du signe de δΔα + βΔγ ; observer les seuls couples prix-quantité ne permet pas d’identifier les courbes, comme l’a montré Working.'));
+      } else {
+        var pt = v.p0, path = [], k, ok = true, suite = [fr(pt, 1)];
+        for (k = 0; k < 16; k++) {
+          var q = g1 + d * pt; if (q < 0 || q > XM) { ok = false; break; }
+          var pn = PD(a1)(q);
+          path.push([q, pt], [q, pn]);
+          if (pn < 0 || pn > YM) { ok = false; break; }
+          pt = pn; if (suite.length < 6) suite.push(fr(pt, 1));
+        }
+        R.chemin(path, { stroke: C.s1, 'stroke-width': 1.8 });
+        if (path.length) R.point(path[0][0], path[0][1], C.s1, 5);
+        if (p1 > 0 && p1 < YM) { R.point(Q1, p1, C.encre, 5.5, true); R.guide(Q1, p1, '$Q^{*}', '$p^{*}', C.pale); }
+        var r = d / b;
+        cotes = '<span><em>Raison de la suite</em> ' + htmlMath('$p_{t}$ − $p^{*}') + ' : ' + htmlMath('−$δ$/$β') + ' = <b>' + fr(-r, 2) + '</b> ; ' + htmlMath('$p^{*}') + ' = ' + fr(p1, 2) + '</span>'
+          + '<span><em>Prix successifs</em> ' + suite.join(' ; ') + (suite.length >= 6 ? ' ;…' : '') + '</span>';
+        reg = Math.abs(r - 1) < 1e-9 ? 'Offre et demande également sensibles au prix (δ = β) : le prix oscille indéfiniment entre deux valeurs, sans converger ni diverger.'
+          : (r < 1 ? 'L’offre est moins sensible au prix que la demande (δ < β) : les oscillations s’amortissent et le prix converge vers l’équilibre, conformément au théorème du cobweb.'
+            : 'L’offre est plus sensible au prix que la demande (δ > β) : les oscillations s’amplifient et le prix s’éloigne de l’équilibre' + (ok ? '.' : ', jusqu’à sortir du graphique.'));
+      }
+      cad.legende([{ nom: 'demande', col: C.s2 }, { nom: 'offre', col: C.s3 }].concat(mode === 'choc' && chocs ? [{ nom: 'courbes initiales', col: C.pale, tirets: true }] : (mode === 'cobweb' ? [{ nom: 'trajectoire du cobweb', col: C.s1 }] : [])));
+      cad.cotes(cotes + '<span class="gc-regime">' + reg + ' Demande ' + htmlMath('$D$($p$) = $α$ − $βp') + ', offre ' + htmlMath('$S$($p$) = $γ$ + $δp') + '.</span>');
+      R.survol([{ nom: 'prix de demande', f: PD(a1), col: C.s2 }, { nom: 'prix d’offre', f: PS(g1), col: C.s3 }], { fx: function (x) { return htmlMath('$Q') + ' = ' + fr(x, 0); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- chapitre 3 : surplus, impôt unitaire, prix plafond et prix plancher ---------- */
+  G.surplus = function (zone, p) {
+    var cad = Cadre(zone), mode = p.mode || 'taxe';
+    cad.choix('Situation', [['equilibre', 'Équilibre concurrentiel'], ['taxe', 'Impôt unitaire'], ['plafond', 'Prix plafond'], ['plancher', 'Prix plancher']], mode, function (x) { G.surplus(zone, Object.assign({}, p, { mode: x })); });
+    var defs = [];
+    if (mode === 'taxe') defs.push({ k: 't', lab: 'Impôt par unité $t', min: 0, max: 40, step: 1, val: 10, f: function (x) { return fr(x, 0); } });
+    if (mode === 'plafond') defs.push({ k: 'pb', lab: 'Prix plafond $p̄', min: 6, max: 30, step: 1, val: 20, f: function (x) { return fr(x, 0); } });
+    if (mode === 'plancher') defs.push({ k: 'pb', lab: 'Prix plancher $p̲', min: 30, max: 54, step: 1, val: 40, f: function (x) { return fr(x, 0); } });
+    defs.push({ k: 'pe', lab: 'Pente de l’offre inverse', min: 0.25, max: 2, step: 0.05, val: 0.5, f: function (x) { return fr(x, 2); } });
+    var v = cad.curseurs(defs, dessiner);
+    function dessiner() {
+      cad.vider();
+      var A = 60, bD = 0.5, s = v.pe;                       // demande inverse 60 − Q/2, offre inverse s·Q
+      var PD = function (q) { return A - bD * q; }, PS = function (q) { return s * q; };
+      var Qs = A / (bD + s), ps = s * Qs;
+      var XM = 120, YM = 64;
+      var R = Repere(cad.hote, { x0: 0, x1: XM, y0: 0, y1: YM, H: p.H || 420, lx: 'quantité $Q', ly: 'prix $p', aria: 'Surplus du consommateur, surplus du producteur, recettes fiscales et perte sèche' });
+      var Q, pc, pp, SC, SP, T = 0, PSe, L = null, extra = '';
+      if (mode === 'equilibre' || (mode === 'taxe' && v.t === 0)) { Q = Qs; pc = pp = ps; }
+      else if (mode === 'taxe') { Q = Math.max(0, (A - v.t) / (bD + s)); pc = PD(Q); pp = PS(Q); T = v.t * Q; }
+      else if (mode === 'plafond') {
+        var pb = v.pb; if (pb >= ps) { Q = Qs; pc = pp = ps; } else { Q = pb / s; pc = pp = pb; var dem = (A - pb) / bD; L = bD / 2 * Q * (dem - Q); extra = dem; }
+      } else {
+        var pb2 = v.pb; if (pb2 <= ps) { Q = Qs; pc = pp = ps; } else { Q = (A - pb2) / bD; pc = pp = pb2; extra = pb2 / s; }
+      }
+      SC = (A - pc) * Q - bD * Q * Q / 2;
+      SP = (pp) * Q - s * Q * Q / 2;
+      PSe = (PD(Q) - PS(Q)) * (Qs - Q) / 2;
+      var cst = function (c) { return function () { return c; }; };
+      R.aire(PD, cst(pc), 0, Q, C.s2, 0.2);
+      R.aire(cst(pp), PS, 0, Q, C.s3, 0.22);
+      if (T > 0) R.aire(cst(pc), cst(pp), 0, Q, C.pale, 0.32);
+      if (Qs - Q > 1e-6) R.aire(PD, PS, Q, Qs, C.s1, 0.3);
+      R.courbe(PD, 0, XM, { stroke: C.s2, 'stroke-width': 2.6 }, 2);
+      R.courbe(PS, 0, XM, { stroke: C.s3, 'stroke-width': 2.6 }, 2);
+      R.etiquette(XM * 0.9, PD(XM * 0.9), '$D', { dx: 4, dy: -6, taille: 14, gras: true, col: C.s2 });
+      var qlab = Math.min(XM * 0.9, (YM * 0.9) / s); R.etiquette(qlab, PS(qlab), '$S', { dx: 6, dy: 12, taille: 14, gras: true, col: C.s3 });
+      R.point(Qs, ps, C.encre, 5, Qs - Q > 1e-6);
+      if (mode === 'taxe' && T > 0) {
+        R.segment(0, pc, Q, pc, { stroke: C.encre, 'stroke-width': 1.4 }); R.segment(0, pp, Q, pp, { stroke: C.encre, 'stroke-width': 1.4 });
+        R.guide(Q, pc, '$Q_{t}', null, C.gris); R.etiquette(0, pc, '$p_{c}', { dx: 6, dy: -5, taille: 12.5 }); R.etiquette(0, pp, '$p_{s}', { dx: 6, dy: 14, taille: 12.5 });
+      } else if (mode === 'plafond' && L !== null) {
+        R.segment(0, pc, XM, pc, { stroke: C.encre, 'stroke-width': 1.6 }); R.etiquette(XM, pc, 'prix plafond', { anchor: 'end', dy: -6, taille: 12, col: C.gris });
+        if (extra - Q > 3) { R.fleche(Q, pc * 0.55, extra, pc * 0.55, C.s1, 2); R.etiquette((Q + extra) / 2, pc * 0.55, 'pénurie', { anchor: 'middle', dy: -6, taille: 11.5, col: C.s1 }); }
+        R.guide(Q, pc, '$Q̄', null, C.gris);
+      } else if (mode === 'plancher' && extra) {
+        R.segment(0, pc, XM, pc, { stroke: C.encre, 'stroke-width': 1.6 }); R.etiquette(XM, pc, 'prix plancher', { anchor: 'end', dy: -6, taille: 12, col: C.gris });
+        if (extra - Q > 3) { R.fleche(Q, Math.min(YM - 3, pc + 4), Math.min(XM, extra), Math.min(YM - 3, pc + 4), C.s1, 2); R.etiquette((Q + Math.min(XM, extra)) / 2, Math.min(YM - 3, pc + 4), 'excédent d’offre', { anchor: 'middle', dy: -6, taille: 11.5, col: C.s1 }); }
+        R.guide(Q, pc, '$Q', null, C.gris);
+      } else R.guide(Qs, ps, '$Q^{*}', '$p^{*}', C.gris);
+      cad.legende([{ nom: 'surplus du consommateur', col: C.s2 }, { nom: 'surplus du producteur', col: C.s3 }].concat(T > 0 ? [{ nom: 'recettes fiscales', col: C.pale }] : []).concat(Qs - Q > 1e-6 ? [{ nom: 'perte sèche', col: C.s1 }] : []));
+      var W0 = (A * Qs) / 2;
+      var tx = '<span><em>Équilibre sans intervention</em> ' + htmlMath('$p^{*}') + ' = ' + fr(ps, 2) + ', ' + htmlMath('$Q^{*}') + ' = ' + fr(Qs, 1) + ', surplus total ' + fr(W0, 0) + '</span>'
+        + '<span><em>Surplus du consommateur</em> <b>' + fr(SC, 1) + '</b> ; <em>du producteur</em> <b>' + fr(SP, 1) + '</b>' + (T > 0 ? ' ; <em>recettes</em> <b>' + fr(T, 1) + '</b>' : '') + ' ; <em>perte sèche</em> <b>' + fr(PSe, 1) + '</b></span>';
+      var reg;
+      if (mode === 'equilibre' || Qs - Q < 1e-6) reg = mode === 'equilibre' ? 'À l’équilibre concurrentiel, le surplus total est maximal : tous les échanges dont la valeur pour l’acheteur dépasse le coût du vendeur sont réalisés.' : 'L’intervention n’est pas contraignante : le prix d’équilibre reste accessible et aucun surplus n’est perdu.';
+      else if (mode === 'taxe') reg = 'Les consommateurs supportent ' + fr(100 * bD / (bD + s), 0) + '\u00a0% de l’impôt et les producteurs ' + fr(100 * s / (bD + s), 0) + '\u00a0% : ' + (Math.abs(bD - s) < 1e-9 ? 'la charge est partagée à parts égales, les deux courbes ayant des pentes égales en valeur absolue' : 'la charge pèse davantage sur le côté le moins élastique du marché') + '. La perte sèche, ' + fr(100 * PSe / Math.max(T, 1e-9), 0) + '\u00a0% des recettes, croît comme le carré de l’impôt.';
+      else if (mode === 'plafond') reg = 'Le prix plafond crée une pénurie de ' + fr(extra - Q, 1) + ' unités. Si les biens rationnés sont attribués au hasard parmi les acheteurs prêts à payer le prix plafond, le surplus diminue en outre de ' + fr(L, 1) + ', coût de mauvaise allocation proportionnel à la pénurie.';
+      else reg = 'Le prix plancher crée un excédent d’offre de ' + fr(Math.min(extra, 1e9) - Q, 1) + ' unités ; si la puissance publique achetait cet excédent pour soutenir le prix, comme la PAC avant ses réformes, il faudrait ajouter le coût de ces achats et du stockage.';
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Demande inverse ' + htmlMath('60 − $Q$/2') + ', offre inverse ' + htmlMath(fr(s, 2) + ' $Q') + '.</span>');
+      R.survol([{ nom: 'prix de demande', f: PD, col: C.s2 }, { nom: 'prix d’offre', f: PS, col: C.s3 }], { fx: function (x) { return htmlMath('$Q') + ' = ' + fr(x, 0); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- chapitre 3 : boîte d'Edgeworth, courbe des contrats et équilibre d'échange ---------- */
+  G.edgeworth = function (zone, p) {
+    var cad = Cadre(zone), mode = p.mode || 'equilibre';
+    cad.choix('Prix du bien x', [['equilibre', 'Prix d’équilibre'], ['libre', 'Prix choisi']], mode, function (x) { G.edgeworth(zone, Object.assign({}, p, { mode: x })); });
+    var defs = [
+      { k: 'a', lab: 'Préférence de A pour $x$ : $a', min: 0.1, max: 0.9, step: 0.05, val: 0.5, f: function (x) { return fr(x, 2); } },
+      { k: 'b', lab: 'Préférence de B pour $x$ : $b', min: 0.1, max: 0.9, step: 0.05, val: 0.25, f: function (x) { return fr(x, 2); } },
+      { k: 'wx', lab: 'Dotation de A en $x$', min: 0.5, max: 11.5, step: 0.5, val: 10, f: function (x) { return fr(x, 1); } },
+      { k: 'wy', lab: 'Dotation de A en $y$', min: 0.5, max: 11.5, step: 0.5, val: 2, f: function (x) { return fr(x, 1); } }
+    ];
+    if (mode === 'libre') defs.push({ k: 'pr', lab: 'Prix du bien $x$ (bien $y$ numéraire)', min: 0.1, max: 3, step: 0.05, val: 1, f: function (x) { return fr(x, 2); } });
+    var v = cad.curseurs(defs, dessiner);
+    function dessiner() {
+      cad.vider();
+      var TX = 12, TY = 12, a = v.a, b = v.b, wAx = v.wx, wAy = v.wy, wBx = TX - wAx, wBy = TY - wAy;
+      var pe = (a * wAy + b * wBy) / ((1 - a) * wAx + (1 - b) * wBx), pr = mode === 'libre' ? v.pr : pe;
+      var RA = pr * wAx + wAy, RB = pr * wBx + wBy;
+      var xA = a * RA / pr, yA = (1 - a) * RA, xB = b * RB / pr, yB = (1 - b) * RB;
+      var UA = Math.pow(wAx, a) * Math.pow(wAy, 1 - a), UB = Math.pow(wBx, b) * Math.pow(wBy, 1 - b);
+      var lim = function (y) { return Math.max(-2, Math.min(TY + 2, y)); };
+      var icA = function (u) { return function (x) { return x <= 0 ? null : lim(Math.pow(u / Math.pow(x, a), 1 / (1 - a))); }; };
+      var icB = function (u) { return function (x) { return x >= TX ? null : lim(TY - Math.pow(u / Math.pow(TX - x, b), 1 / (1 - b))); }; };
+      var ka = a / (1 - a), kb = b / (1 - b);
+      var contrat = function (x) { return TY * kb * x / (ka * (TX - x) + kb * x); };
+      var R = Repere(cad.hote, { x0: 0, x1: TX, y0: 0, y1: TY, H: p.H || 440, xt: [2, 4, 6, 8, 10, 12], yt: [2, 4, 6, 8, 10, 12], lx: 'bien $x$ de A (B : depuis la droite)', ly: 'bien $y$ de A', aria: 'Boîte d’Edgeworth : dotation, courbes d’indifférence, lentille des échanges mutuellement avantageux, courbe des contrats et équilibre concurrentiel' });
+      var hA = icA(UA), hB = icB(UB);
+      R.aire(function (x) { var u = hB(x), l = hA(x); return (u === null || l === null) ? 0 : Math.max(u, l); }, function (x) { var l = hA(x); return l === null ? 0 : l; }, 0.02, TX - 0.02, C.s1, 0.12);
+      R.segment(TX, 0, TX, TY, { stroke: C.axe, 'stroke-width': 1.2 }); R.segment(0, TY, TX, TY, { stroke: C.axe, 'stroke-width': 1.2 });
+      R.courbe(contrat, 0, TX, { stroke: C.encre, 'stroke-width': 2, 'stroke-dasharray': '2 5' }, 200);
+      R.courbe(hA, 0.02, TX, { stroke: C.s2, 'stroke-width': 1.8, 'stroke-opacity': 0.75 }, 400);
+      R.courbe(hB, 0, TX - 0.02, { stroke: C.s3, 'stroke-width': 1.8, 'stroke-opacity': 0.75 }, 400);
+      var bud = function (x) { return wAy - pr * (x - wAx); };
+      R.courbe(bud, 0, TX, { stroke: C.encre, 'stroke-width': 2.2 }, 2);
+      var eqA = [xA, yA], eqB = [TX - xB, TY - yB];
+      R.courbe(icA(Math.pow(xA, a) * Math.pow(Math.max(yA, 1e-9), 1 - a)), 0.02, TX, { stroke: C.s2, 'stroke-width': 2.4 }, 400);
+      R.courbe(icB(Math.pow(Math.max(xB, 1e-9), b) * Math.pow(Math.max(yB, 1e-9), 1 - b)), 0, TX - 0.02, { stroke: C.s3, 'stroke-width': 2.4 }, 400);
+      R.point(wAx, wAy, C.gris, 6); R.etiquette(wAx, wAy, '$ω', { dx: 8, dy: 14, taille: 14, gras: true, col: C.gris });
+      var dedans = function (q) { return q[0] >= 0 && q[0] <= TX && q[1] >= 0 && q[1] <= TY; };
+      var z = xA + xB - TX;
+      if (mode === 'equilibre' || Math.abs(z) < 0.02) { if (dedans(eqA)) { R.point(eqA[0], eqA[1], C.s1, 7); R.etiquette(eqA[0], eqA[1], '$E', { dx: 9, dy: -9, taille: 14, gras: true, col: C.s1 }); } }
+      else {
+        if (dedans(eqA)) { R.point(eqA[0], eqA[1], C.s2, 6.5); R.etiquette(eqA[0], eqA[1], 'choix de A', { dx: 8, dy: -8, taille: 12, col: C.s2 }); }
+        if (dedans(eqB)) { R.point(eqB[0], eqB[1], C.s3, 6.5); R.etiquette(eqB[0], eqB[1], 'choix de B', { dx: 8, dy: 15, taille: 12, col: C.s3 }); }
+      }
+      R.etiquette(0, 0, '$O_{A}', { dx: -22, dy: 18, taille: 13, gras: true });
+      R.etiquette(TX, TY, '$O_{B}', { dx: 4, dy: -6, taille: 13, gras: true });
+      cad.legende([{ nom: 'courbes d’indifférence de A', col: C.s2 }, { nom: 'courbes d’indifférence de B', col: C.s3 }, { nom: 'droite de budget', col: C.encre }, { nom: 'courbe des contrats', col: C.encre, tirets: true }, { nom: 'échanges mutuellement avantageux', col: C.s1 }]);
+      var tmsA = ka * yA / Math.max(xA, 1e-9), tmsB = kb * yB / Math.max(xB, 1e-9);
+      var tx = '<span><em>Prix d’équilibre</em> ' + htmlMath('$p^{*}') + ' = ' + htmlMath('($aω_{A}^{y}$ + $bω_{B}^{y}$) / ((1 − $a$)$ω_{A}^{x}$ + (1 − $b$)$ω_{B}^{x}$)') + ' = <b>' + fr(pe, 3) + '</b>' + (mode === 'libre' ? ' ; prix choisi <b>' + fr(pr, 2) + '</b>' : '') + '</span>'
+        + '<span><em>Demandes de A</em> (' + fr(xA, 2) + ' ; ' + fr(yA, 2) + ') ; <em>de B</em> (' + fr(xB, 2) + ' ; ' + fr(yB, 2) + ') ; <em>TMS</em> de A ' + fr(tmsA, 3) + ', de B ' + fr(tmsB, 3) + '</span>'
+        + '<span><em>Demande excédentaire de</em> ' + htmlMath('$x') + ' : <b>' + signe(z, 2) + '</b> ; de ' + htmlMath('$y') + ' : <b>' + signe(yA + yB - TY, 2) + '</b> (valeur totale ' + fr(pr * z + (yA + yB - TY), 2) + ', loi de Walras)</span>';
+      var reg = (mode === 'equilibre' || Math.abs(z) < 0.02) ? 'Au prix d’équilibre, les deux consommateurs choisissent le même point : la droite de budget y est tangente aux deux courbes d’indifférence, les TMS sont égaux au prix et l’allocation appartient à la courbe des contrats, dans la lentille des échanges avantageux.'
+        : (z > 0 ? 'Le bien x est en excès de demande et le bien y en excès d’offre de même valeur : un commissaire-priseur walrasien relèverait le prix du bien x.' : 'Le bien x est en excès d’offre et le bien y en excès de demande de même valeur : un commissaire-priseur walrasien abaisserait le prix du bien x.');
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Utilités ' + htmlMath('$U_{A}$ = $x^{a}y^{1−a}$, $U_{B}$ = $x^{b}y^{1−b}') + ', ressources totales (12 ; 12).</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- chapitre 3, section 3.3 : externalité négative et impôt pigouvien ---------- */
+  G.externalite = function (zone, p) {
+    var cad = Cadre(zone), mode = p.mode || 'taxe';
+    cad.choix('Situation', [['marche', 'Sans intervention'], ['taxe', 'Impôt unitaire sur la production']], mode, function (x) { G.externalite(zone, Object.assign({}, p, { mode: x })); });
+    var defs = [{ k: 'd', lab: 'Dommage marginal infligé aux tiers $d', min: 0, max: 30, step: 1, val: 15, f: function (x) { return fr(x, 0); } }];
+    if (mode === 'taxe') defs.push({ k: 't', lab: 'Impôt par unité $t', min: 0, max: 36, step: 1, val: 9, f: function (x) { return fr(x, 0); } });
+    var v = cad.curseurs(defs, dessiner);
+    function dessiner() {
+      cad.vider();
+      var A = 60, bD = 0.5, c0 = 6, s = 0.25, d = v.d, t = mode === 'taxe' ? v.t : 0;
+      var PD = function (q) { return A - bD * q; }, CP = function (q) { return c0 + s * q; }, CS = function (q) { return c0 + s * q + d; }, CT = function (q) { return c0 + s * q + t; };
+      var Qx = function (k) { return Math.max(0, (A - c0 - k) / (bD + s)); };
+      var Qm = Qx(0), Qo = Qx(d), Q = Qx(t);
+      var perte = (bD + s) / 2 * (Q - Qo) * (Q - Qo), recette = t * Q, dommage = d * Q;
+      var XM = 120, YM = 72;
+      var R = Repere(cad.hote, { x0: 0, x1: XM, y0: 0, y1: YM, H: p.H || 420, lx: 'quantité $Q', ly: 'prix, coût $p', aria: 'Externalité négative : demande, coût marginal privé, coût marginal social, impôt pigouvien et perte de bien-être' });
+      if (Math.abs(Q - Qo) > 1e-6) R.aire(Q > Qo ? CS : PD, Q > Qo ? PD : CS, Math.min(Q, Qo), Math.max(Q, Qo), C.s1, 0.32);
+      if (t > 0) R.aire(CT, CP, 0, Q, C.pale, 0.3);
+      R.courbe(PD, 0, XM, { stroke: C.s2, 'stroke-width': 2.6 }, 2);
+      R.courbe(CP, 0, XM, { stroke: C.s3, 'stroke-width': 2.6 }, 2);
+      if (d > 0) R.courbe(CS, 0, XM, { stroke: C.s1, 'stroke-width': 2.4, 'stroke-dasharray': '7 5' }, 2);
+      if (t > 0) R.courbe(CT, 0, XM, { stroke: C.encre, 'stroke-width': 1.6, 'stroke-dasharray': '2 4' }, 2);
+      R.etiquette(XM * 0.92, PD(XM * 0.92), '$D', { dx: 4, dy: -7, taille: 14, gras: true, col: C.s2 });
+      R.etiquette(XM, CP(XM), 'coût marginal privé', { anchor: 'end', dy: 16, taille: 12, col: C.s3 });
+      if (d > 0) R.etiquette(XM, Math.min(YM - 2, CS(XM)), 'coût marginal social', { anchor: 'end', dy: -7, taille: 12, col: C.s1 });
+      R.point(Qm, PD(Qm), C.encre, 5, Q < Qm - 1e-6);
+      R.etiquette(Qm, PD(Qm), '$M', { dx: 8, dy: 16, taille: 13, gras: true });
+      if (d > 0) { R.point(Qo, PD(Qo), C.s1, 6); R.etiquette(Qo, PD(Qo), '$O', { dx: -6, dy: -10, taille: 13, gras: true, col: C.s1 }); R.guide(Qo, PD(Qo), '$Q°', null, C.gris); }
+      if (t > 0 && Math.abs(Q - Qo) > 0.5) { R.point(Q, PD(Q), C.encre, 5.5); R.guide(Q, PD(Q), '$Q_{t}', null, C.gris); }
+      R.guide(Qm, PD(Qm), d > 0 ? null : '$Q_{m}', null, C.gris);
+      cad.legende([{ nom: 'demande', col: C.s2 }, { nom: 'coût marginal privé', col: C.s3 }].concat(d > 0 ? [{ nom: 'coût marginal social', col: C.s1, tirets: true }] : []).concat(t > 0 ? [{ nom: 'coût privé augmenté de l’impôt', col: C.encre, tirets: true }, { nom: 'recettes de l’impôt', col: C.pale }] : []).concat(Math.abs(Q - Qo) > 1e-6 ? [{ nom: 'perte de bien-être', col: C.s1 }] : []));
+      var tx = '<span><em>Équilibre sans intervention</em> ' + htmlMath('$Q_{m}') + ' = ' + fr(Qm, 1) + ' ; <em>optimum social</em> ' + htmlMath('$Q°') + ' = <b>' + fr(Qo, 1) + '</b>' + (mode === 'taxe' ? ' ; <em>avec l’impôt</em> ' + htmlMath('$Q_{t}') + ' = <b>' + fr(Q, 1) + '</b>' : '') + '</span>'
+        + '<span><em>Perte de bien-être</em> <b>' + fr(perte, 1) + '</b> ; <em>dommage total</em> ' + fr(dommage, 0) + (t > 0 ? ' ; <em>recettes</em> ' + fr(recette, 0) : '') + '</span>';
+      var reg;
+      if (d === 0) reg = 'Sans externalité, le coût privé est le coût social : l’équilibre concurrentiel est efficace' + (t > 0 ? ', et l’impôt ne fait que créer une perte sèche.' : '.');
+      else if (mode === 'marche') reg = 'Le marché ignore le dommage infligé aux tiers : il produit ' + fr(Qm - Qo, 1) + ' unités de trop, dont chacune coûte à la société plus qu’elle ne vaut pour ses acheteurs.';
+      else if (Math.abs(t - d) < 1e-9) reg = 'L’impôt égal au dommage marginal fait payer aux producteurs le coût qu’ils infligent aux tiers : l’équilibre rejoint l’optimum et la perte disparaît. Les recettes ne mesurent pas le dommage évité ; elles peuvent être redistribuées.';
+      else if (t < d) reg = 'L’impôt, inférieur au dommage marginal, ne corrige qu’une partie de l’externalité : la production reste excessive de ' + fr(Q - Qo, 1) + ' unités.';
+      else reg = 'L’impôt dépasse le dommage marginal : la production devient trop faible de ' + fr(Qo - Q, 1) + ' unités, et la perte change de sens.';
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Demande inverse ' + htmlMath('60 − $Q$/2') + ', coût marginal privé ' + htmlMath('6 + $Q$/4') + ', dommage marginal constant.</span>');
+      R.survol([{ nom: 'prix de demande', f: PD, col: C.s2 }, { nom: 'coût marginal privé', f: CP, col: C.s3 }].concat(d > 0 ? [{ nom: 'coût marginal social', f: CS, col: C.s1 }] : []), { fx: function (x) { return htmlMath('$Q') + ' = ' + fr(x, 0); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- chapitre 3, section 3.3 : sélection adverse en assurance (cadre d'Einav et Finkelstein) ---------- */
+  G.selectionAssurance = function (zone, p) {
+    var cad = Cadre(zone), mode = p.mode || 'marche';
+    cad.choix('Organisation', [['marche', 'Marché concurrentiel, contrat unique'], ['obligation', 'Assurance obligatoire']], mode, function (x) { G.selectionAssurance(zone, Object.assign({}, p, { mode: x })); });
+    var eur = function (x) { return fr(x, 0) + ' €'; };
+    var v = cad.curseurs([
+      { k: 'cb', lab: 'Coût espéré du plus mauvais risque $c̄ (€)', min: 1000, max: 4000, step: 100, val: 2000, f: function (x) { return fr(x, 0); } },
+      { k: 'm', lab: 'Prime de risque $m (€)', min: 0, max: 1500, step: 25, val: 400, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var cb = v.cb, m = v.m;
+      var D = function (s) { return cb * (1 - s) + m; }, CM = function (s) { return cb * (1 - s); }, AC = function (s) { return cb * (1 - s / 2); };
+      var se = Math.min(1, 2 * m / cb), pe = se < 1 ? cb - m : cb / 2;
+      var YM = Math.ceil((cb + m) * 1.08 / 500) * 500;
+      var R = Repere(cad.hote, { x0: 0, x1: 1, y0: 0, y1: YM, H: p.H || 420, xt: [0, 0.2, 0.4, 0.6, 0.8, 1], fx: function (x) { return fr(100 * x, 0) + ' %'; }, fy: function (y) { return fr(y, 0); }, lx: 'part de la population assurée', ly: 'euros par an', aria: 'Sélection adverse en assurance : demande, coût marginal et coût moyen des assurés, équilibre concurrentiel et perte de bien-être' });
+      var perte = mode === 'marche' ? m * (1 - se) : 0;
+      if (mode === 'marche' && se < 1) R.aire(D, CM, se, 1, C.s1, 0.3);
+      if (mode === 'obligation') { var sf = Math.max(0, Math.min(1, (cb / 2 + m) / cb)); if (sf < 1) R.aire(function () { return cb / 2; }, D, sf, 1, C.pale, 0.45); }
+      R.courbe(D, 0, 1, { stroke: C.s2, 'stroke-width': 2.6 }, 2);
+      R.courbe(CM, 0, 1, { stroke: C.s3, 'stroke-width': 2.4 }, 2);
+      R.courbe(AC, 0, 1, { stroke: C.encre, 'stroke-width': 2.2, 'stroke-dasharray': '7 5' }, 2);
+      R.etiquette(0.02, D(0.02), 'demande', { dx: 4, dy: -7, taille: 12, col: C.s2 });
+      R.etiquette(0.98, CM(0.98), 'coût marginal', { anchor: 'end', dy: -8, taille: 12, col: C.s3 });
+      R.etiquette(0.98, AC(0.98), 'coût moyen', { anchor: 'end', dy: -8, taille: 12, col: C.encre });
+      if (mode === 'marche') { R.point(se, pe, C.s1, 6.5); R.guide(se, pe, se < 1 ? '$s^{*}' : null, '$p^{*}', C.gris); R.point(1, CM(1) + m, C.s2, 5, true); }
+      else { R.segment(0, cb / 2, 1, cb / 2, { stroke: C.s1, 'stroke-width': 2 }); R.etiquette(0.03, cb / 2, 'prime obligatoire ' + eur(cb / 2), { dy: -7, taille: 12, col: C.s1 }); R.point(1, cb / 2, C.s1, 6); }
+      cad.legende([{ nom: 'disposition à payer', col: C.s2 }, { nom: 'coût marginal', col: C.s3 }, { nom: 'coût moyen des assurés', col: C.encre, tirets: true }].concat(perte > 0 ? [{ nom: 'perte de bien-être', col: C.s1 }] : []).concat(mode === 'obligation' && m < cb / 2 ? [{ nom: 'contribution nette des bons risques', col: C.pale }] : []));
+      var tx, reg;
+      if (mode === 'marche') {
+        tx = '<span><em>Prime d’équilibre</em> ' + htmlMath('$p^{*}') + ' = <b>' + eur(pe) + '</b> ; <em>part assurée</em> ' + htmlMath('$s^{*}') + ' = <b>' + fr(100 * se, 0) + ' %</b></span><span><em>Perte de bien-être par personne</em> <b>' + eur(perte) + '</b> par an, soit ' + fr(perte, 0) + ' millions d’euros pour un million de personnes</span>';
+        reg = se < 1 ? 'Au prix unique, seuls s’assurent ceux dont le coût espéré dépasse ' + eur(cb - 2 * m) + ' : la prime reflète leur coût moyen élevé et fait fuir les autres, alors que chacun valorise l’assurance ' + eur(m) + ' de plus qu’elle ne coûte. La prime d’équilibre est au croisement de la demande et du coût moyen, et non du coût marginal.'
+          : 'La prime de risque est assez élevée (au moins la moitié de ' + htmlMath('$c̄') + ') pour que même les meilleurs risques acceptent de payer le coût moyen : toute la population s’assure et la sélection adverse ne détruit aucun surplus.';
+      } else {
+        var part = Math.max(0, 0.5 - m / cb);
+        tx = '<span><em>Prime unique</em> <b>' + eur(cb / 2) + '</b> ; <em>part assurée</em> <b>100 %</b> ; <em>perte de bien-être</em> <b>0</b></span><span><em>Assurés qui ne se seraient pas couverts à ce prix</em> <b>' + fr(100 * part, 0) + ' %</b></span>';
+        reg = part > 0 ? 'L’obligation assure toute la population au coût moyen : le surplus est maximal, mais les ' + fr(100 * part, 0) + ' % de meilleurs risques paient plus que ce que l’assurance vaut pour eux, ce qui finance la couverture des mauvais risques : l’efficacité s’obtient par une redistribution.'
+          : 'Ici, tous s’assureraient déjà volontairement à ce prix : l’obligation ne change rien.';
+      }
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Coûts espérés répartis uniformément entre 0 et ' + eur(cb) + ', disposition à payer égale au coût espéré augmenté de ' + eur(m) + '.</span>');
+      R.survol([{ nom: 'disposition à payer', f: D, col: C.s2 }, { nom: 'coût marginal', f: CM, col: C.s3 }, { nom: 'coût moyen', f: AC, col: C.encre }], { fx: function (x) { return 'part assurée ' + fr(100 * x, 0) + ' %'; } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- chapitre 3, section 3.3 : taux marginal supérieur et recette (formule de Saez) ---------- */
+  G.saez = function (zone, p) {
+    var cad = Cadre(zone), mode = p.mode || 'recette';
+    cad.choix('Représentation', [['recette', 'Recette selon le taux'], ['effets', 'Effet mécanique et effet de comportement']], mode, function (x) { G.saez(zone, Object.assign({}, p, { mode: x })); });
+    var v = cad.curseurs([
+      { k: 'e', lab: 'Élasticité du revenu imposable $e', min: 0.05, max: 1.5, step: 0.05, val: 0.25, f: function (x) { return fr(x, 2); } },
+      { k: 'a', lab: 'Paramètre de Pareto $a', min: 1.2, max: 3.5, step: 0.05, val: 2, f: function (x) { return fr(x, 2); } },
+      { k: 'tau', lab: 'Taux marginal supérieur examiné (%)', min: 0, max: 95, step: 1, val: 45, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var e = v.e, a = v.a, zb = 200, K = zb / (a - 1);           // seuil 200 k€, z_m − z̄ = z̄/(a − 1)
+      var ts = 1 / (1 + a * e), t0 = v.tau / 100;
+      var Rf = function (x) { var t = x / 100; return t >= 0.999 ? null : K * (t + a * e * (t + Math.log(1 - t))); };
+      var Mf = function () { return 10 * K; }, Bf = function (x) { var t = x / 100; return t >= 0.999 ? null : 10 * K * a * e * t / (1 - t); };
+      var R, rmax = Rf(100 * ts);
+      if (mode === 'recette') {
+        var y1 = Math.max(10, rmax * 1.25), y0 = -0.45 * y1;
+        R = Repere(cad.hote, { x0: 0, x1: 100, y0: y0, y1: y1, H: p.H || 420, fx: function (x) { return fr(x, 0) + ' %'; }, lx: 'taux marginal supérieur', ly: 'recette par contribuable concerné (k€)', aria: 'Recette prélevée sur les hauts revenus en fonction du taux marginal supérieur : courbe de Laffer et taux de Saez' });
+        R.courbe(Rf, 0, 99.5, { stroke: C.s2, 'stroke-width': 2.6 }, 400);
+        R.point(100 * ts, rmax, C.s1, 7); R.guide(100 * ts, rmax, '$τ^{*}', null, C.gris);
+        R.etiquette(100 * ts, rmax, 'taux de Saez', { anchor: 'middle', dy: -12, taille: 12, col: C.s1 });
+        var r0 = Rf(v.tau); R.point(v.tau, Math.max(y0, r0), C.encre, 5.5, true);
+        cad.legende([{ nom: 'recette, en écart au taux nul', col: C.s2 }, { nom: 'taux maximisant la recette', col: C.s1 }]);
+      } else {
+        var y1b = 10 * K * 2.4;
+        R = Repere(cad.hote, { x0: 0, x1: 100, y0: 0, y1: y1b, H: p.H || 420, fx: function (x) { return fr(x, 0) + ' %'; }, lx: 'taux marginal supérieur', ly: 'euros par contribuable, pour un point de taux', aria: 'Effet mécanique et effet de comportement d’une hausse du taux marginal supérieur' });
+        R.aire(Mf, function (x) { var b = Bf(x); return b === null ? Mf() : Math.min(Mf(), b); }, 0, 100 * ts, C.s3, 0.18);
+        R.aire(function (x) { var b = Bf(x); return b === null ? y1b * 3 : b; }, Mf, 100 * ts, 99.5, C.s1, 0.18);
+        R.courbe(Mf, 0, 100, { stroke: C.s3, 'stroke-width': 2.6 }, 2);
+        R.courbe(Bf, 0, 99.5, { stroke: C.s1, 'stroke-width': 2.6 }, 400);
+        R.point(100 * ts, Mf(), C.encre, 6.5); R.guide(100 * ts, Mf(), '$τ^{*}', null, C.gris);
+        R.etiquette(2, Mf(), 'effet mécanique', { dy: -8, taille: 12, col: C.s3 });
+        R.point(v.tau, Bf(v.tau) === null ? y1b : Math.min(Bf(v.tau), y1b), C.encre, 5, true);
+        cad.legende([{ nom: 'effet mécanique (gain)', col: C.s3 }, { nom: 'effet de comportement (perte)', col: C.s1 }]);
+      }
+      var gain = Mf(), perteC = Bf(v.tau);
+      var tx = '<span><em>Taux de Saez</em> ' + htmlMath('$τ^{*}') + ' = ' + htmlMath('1 / (1 + $ae$)') + ' = <b>' + fr(100 * ts, 1) + ' %</b> ; <em>recette maximale</em> ' + fr(rmax, 1) + ' k€ par contribuable</span>'
+        + '<span>Au taux de ' + fr(v.tau, 0) + ' %, un point de plus rapporte ' + fr(gain, 0) + ' € par effet mécanique et en coûte ' + fr(perteC, 0) + ' € par effet de comportement</span>';
+      var reg = t0 < ts - 0.005 ? 'Au taux examiné, l’effet mécanique l’emporte : relever le taux accroît la recette. Un État qui accorde un poids nul au bien-être marginal des plus aisés devrait le relever jusqu’à ' + fr(100 * ts, 1) + ' %.'
+        : (t0 > ts + 0.005 ? 'Au taux examiné, l’effet de comportement l’emporte : le taux est du mauvais côté de la courbe de Laffer, et l’abaisser accroîtrait la recette.' : 'Le taux examiné est proche du taux de Saez : les deux effets se compensent.');
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Approximation locale à élasticité et paramètre de Pareto constants, seuil de la tranche supérieure fixé à 200 000 € ; plus la queue de distribution est épaisse (' + htmlMath('$a') + ' faible), plus le taux optimal est élevé.</span>');
+      R.survol(mode === 'recette' ? [{ nom: 'recette', f: Rf, col: C.s2 }] : [{ nom: 'effet mécanique', f: Mf, col: C.s3 }, { nom: 'effet de comportement', f: Bf, col: C.s1 }], { fx: function (x) { return 'taux ' + fr(x, 0) + ' %'; } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- chapitre 3, section 3.4 : meilleures réponses en stratégies mixtes d'un jeu 2 × 2 ---------- */
+  G.meilleuresReponses = function (zone, p) {
+    var cad = Cadre(zone), jeu = p.jeu || 'poule';
+    cad.choix('Jeu', [['prisonnier', 'Dilemme du prisonnier'], ['coordination', 'Choix technologique (coordination)'], ['poule', 'Lobbying (poule mouillée)'], ['pileface', 'Pile ou face']], jeu, function (x) { G.meilleuresReponses(zone, Object.assign({}, p, { jeu: x })); });
+    var D = {
+      prisonnier: { k: 'T', lab: 'Gain de la tentation $T', min: 3.5, max: 8, step: 0.5, val: 5, l1: ['Coopérer', 'Dénoncer'], l2: ['Coopérer', 'Dénoncer'], m: function (x) { return [[[3, 3], [0, x]], [[x, 0], [1, 1]]]; } },
+      coordination: { k: 'a', lab: 'Gain si les deux adoptent A : $a', min: 1, max: 5, step: 0.25, val: 2, l1: ['A', 'B'], l2: ['A', 'B'], m: function (x) { return [[[x, x], [0, 0]], [[0, 0], [1, 1]]]; } },
+      poule: { k: 'c', lab: 'Perte si les deux font pression : $c', min: 0.5, max: 20, step: 0.5, val: 5, l1: ['Influencer', 'Renoncer'], l2: ['Influencer', 'Renoncer'], m: function (x) { return [[[-x, -x], [15, 0]], [[0, 15], [10, 10]]]; } },
+      pileface: { k: 'k', lab: 'Gain du joueur 1 si les deux jouent pile : $k', min: 0.5, max: 6, step: 0.25, val: 1, l1: ['Pile', 'Face'], l2: ['Pile', 'Face'], m: function (x) { return [[[x, -x], [-1, 1]], [[-1, 1], [1, -1]]]; } }
+    }[jeu];
+    var v = cad.curseurs([{ k: D.k, lab: D.lab, min: D.min, max: D.max, step: D.step, val: D.val, f: function (x) { return fr(x, 2); } }], dessiner);
+    function dessiner() {
+      cad.vider();
+      var M = D.m(v[D.k]);                                   // M[ligne][colonne] = [gain 1, gain 2]
+      var a = function (i, j) { return M[i][j][0]; }, b = function (i, j) { return M[i][j][1]; };
+      var d1 = function (q) { return q * (a(0, 0) - a(1, 0)) + (1 - q) * (a(0, 1) - a(1, 1)); };   // avantage de la ligne 1
+      var d2 = function (pp) { return pp * (b(0, 0) - b(0, 1)) + (1 - pp) * (b(1, 0) - b(1, 1)); }; // avantage de la colonne 1
+      var R = Repere(cad.hote, { x0: 0, x1: 1, y0: 0, y1: 1, H: p.H || 400, xt: [0, 0.25, 0.5, 0.75, 1], yt: [0, 0.25, 0.5, 0.75, 1], fx: function (x) { return fr(x, 2); }, fy: function (y) { return fr(y, 2); },
+        lx: 'probabilité $p que le joueur 1 joue « ' + D.l1[0] + ' »', ly: 'probabilité $q que le joueur 2 joue « ' + D.l2[0] + ' »', aria: 'Correspondances de meilleure réponse en stratégies mixtes et équilibres de Nash' });
+      var seuil = function (f) { var f0 = f(0), f1 = f(1); if (f0 === f1) return null; var s = f0 / (f0 - f1); return (s > 0 && s < 1) ? s : null; };
+      var qs = seuil(d1), ps = seuil(d2);
+      var pts1 = qs === null ? [[d1(0.5) > 0 ? 1 : 0, 0], [d1(0.5) > 0 ? 1 : 0, 1]] : [[d1(0) > 0 ? 1 : 0, 0], [d1(0) > 0 ? 1 : 0, qs], [d1(1) > 0 ? 1 : 0, qs], [d1(1) > 0 ? 1 : 0, 1]];
+      var pts2 = ps === null ? [[0, d2(0.5) > 0 ? 1 : 0], [1, d2(0.5) > 0 ? 1 : 0]] : [[0, d2(0) > 0 ? 1 : 0], [ps, d2(0) > 0 ? 1 : 0], [ps, d2(1) > 0 ? 1 : 0], [1, d2(1) > 0 ? 1 : 0]];
+      R.chemin(pts1, { stroke: C.s2, 'stroke-width': 4, 'stroke-opacity': 0.85 });
+      R.chemin(pts2, { stroke: C.s3, 'stroke-width': 4, 'stroke-opacity': 0.85, 'stroke-dasharray': '9 5' });
+      var eqs = [];
+      [[1, 1, 0, 0], [1, 0, 0, 1], [0, 1, 1, 0], [0, 0, 1, 1]].forEach(function (c) {
+        var pp = c[0], q = c[1], i = c[2], j = c[3];
+        var ok1 = a(i, j) >= a(1 - i, j), ok2 = b(i, j) >= b(i, 1 - j);
+        if (ok1 && ok2) eqs.push({ p: pp, q: q, g: M[i][j], nom: '(' + D.l1[i] + ', ' + D.l2[j] + ')' });
+      });
+      if (qs !== null && ps !== null) {
+        var g1 = qs * a(0, 0) + (1 - qs) * a(0, 1), g2 = ps * b(0, 0) + (1 - ps) * b(1, 0);
+        eqs.push({ p: ps, q: qs, g: [g1, g2], nom: 'mixte' });
+      }
+      eqs.forEach(function (e) { R.point(e.p, e.q, C.s1, 7); });
+      cad.legende([{ nom: 'meilleure réponse du joueur 1', col: C.s2 }, { nom: 'meilleure réponse du joueur 2', col: C.s3, tirets: true }, { nom: 'équilibres de Nash', col: C.s1 }]);
+      var mat = '<span><em>Gains</em> ' + [0, 1].map(function (i) { return [0, 1].map(function (j) { return D.l1[i] + '/' + D.l2[j] + ' (' + fr(a(i, j), 2) + ' ; ' + fr(b(i, j), 2) + ')'; }).join(', '); }).join(' ; ') + '</span>';
+      var lst = '<span><em>Équilibres de Nash</em> ' + eqs.map(function (e) { return e.nom === 'mixte' ? 'mixte : ' + htmlMath('$p') + ' = <b>' + fr(e.p, 3) + '</b>, ' + htmlMath('$q') + ' = <b>' + fr(e.q, 3) + '</b>, gains espérés (' + fr(e.g[0], 2) + ' ; ' + fr(e.g[1], 2) + ')' : '<b>' + e.nom + '</b>'; }).join(' ; ') + '</span>';
+      var reg = { prisonnier: 'Dénoncer est strictement dominant pour chacun : l’unique équilibre est la défection mutuelle, moins favorable aux deux que la coopération.', coordination: 'Deux équilibres en stratégies pures, dont l’un est dominé au sens de Pareto, et un équilibre mixte dans lequel chacun hésite : la coordination exige une convention ou un point focal.', poule: 'Deux équilibres asymétriques et un équilibre mixte : plus la perte en cas de pression simultanée est forte, moins chaque entreprise fait pression.', pileface: 'Aucun équilibre en stratégies pures : à l’équilibre mixte, chaque joueur choisit la probabilité qui rend l’autre indifférent, et non celle qui lui est favorable.' }[jeu];
+      cad.cotes(mat + lst + '<span class="gc-regime">' + reg + '</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- chapitre 3, section 3.4 : le jeu d'entrée sous forme d'arbre et l'engagement ---------- */
+  G.jeuEntree = function (zone, p) {
+    var cad = Cadre(zone), mode = p.mode || 'sans';
+    cad.choix('Engagement préalable du monopoleur', [['sans', 'Sans engagement'], ['avec', 'Capacité installée à l’avance']], mode, function (x) { G.jeuEntree(zone, Object.assign({}, p, { mode: x })); });
+    var defs = [
+      { k: 'M', lab: 'Profit du monopole sans entrée $M', min: 6, max: 20, step: 1, val: 10, f: function (x) { return fr(x, 0); } },
+      { k: 'AI', lab: 'Profit du monopoleur s’il accommode $A_{I}', min: 1, max: 9, step: 1, val: 4, f: function (x) { return fr(x, 0); } },
+      { k: 'FI', lab: 'Profit du monopoleur s’il combat $F_{I}', min: -6, max: 3, step: 1, val: -1, f: function (x) { return fr(x, 0); } }
+    ];
+    if (mode === 'avec') defs.push({ k: 'k', lab: 'Coût de la capacité si elle ne sert pas à combattre $k', min: 0, max: 10, step: 1, val: 3, f: function (x) { return fr(x, 0); } });
+    var v = cad.curseurs(defs, dessiner);
+    function dessiner() {
+      cad.vider();
+      var AE = 3, FE = -2, k = mode === 'avec' ? v.k : 0;
+      var M = Math.max(v.M, v.AI + 1), AI = v.AI - k, FI = v.FI;
+      var combat = FI > AI, entre = combat ? FE > 0 : AE > 0;
+      var W = 640, H = 330, NS = 'http://www.w3.org/2000/svg';
+      var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', role: 'img', 'aria-label': 'Arbre du jeu d’entrée et induction à rebours', 'font-family': SANS });
+      svg.style.display = 'block'; cad.hote.appendChild(svg);
+      var ligne = function (x1, y1, x2, y2, actif) { el('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: actif ? C.s1 : C.pale, 'stroke-width': actif ? 4 : 2 }, svg); };
+      var noeud = function (x, y, t) { el('circle', { cx: x, cy: y, r: 22, fill: '#EFE6DA', stroke: C.encre, 'stroke-width': 1.5 }, svg); var e = el('text', { x: x, y: y + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: C.encre }, svg); e.textContent = t; };
+      var txt = function (x, y, t, o) { o = o || {}; var e = el('text', { x: x, y: y, 'text-anchor': o.a || 'middle', 'font-size': o.s || 13, fill: o.c || C.encre, 'font-weight': o.b ? 700 : 400 }, svg); e.textContent = t; };
+      var X0 = 320, Y0 = 50, XI = 470, YI = 165;
+      ligne(X0, Y0, 160, 165, !entre); ligne(X0, Y0, XI, YI, entre);
+      ligne(XI, YI, 380, 285, entre && !combat); ligne(XI, YI, 560, 285, entre && combat);
+      noeud(X0, Y0, 'E'); noeud(XI, YI, 'I');
+      txt(225, 100, 'Rester dehors', { a: 'end', c: C.gris }); txt(410, 100, 'Entrer', { a: 'start', c: C.gris });
+      txt(410, 232, 'Accommoder', { a: 'end', c: C.gris }); txt(530, 232, 'Combattre', { a: 'start', c: C.gris });
+      var gain = function (x, y, ge, gi, actif) { txt(x, y, '(' + fr(ge, 0) + ' ; ' + fr(gi, 0) + ')', { b: actif, c: actif ? C.s1 : C.encre, s: 14 }); };
+      gain(160, 192, 0, M, !entre); gain(380, 312, AE, AI, entre && !combat); gain(560, 312, FE, FI, entre && combat);
+      txt(12, 22, 'Gains : (entrant ; monopoleur)', { a: 'start', c: C.gris, s: 12 });
+      var tx = '<span><em>Au nœud du monopoleur</em> accommoder rapporte ' + fr(AI, 0) + (k ? ' (' + fr(v.AI, 0) + ' − ' + fr(k, 0) + ')' : '') + ', combattre ' + fr(FI, 0) + ' : il <b>' + (combat ? 'combat' : 'accommode') + '</b></span>'
+        + '<span><em>L’entrant</em> anticipe ce choix et <b>' + (entre ? 'entre' : 'reste dehors') + '</b> ; gains d’équilibre (' + fr(entre ? (combat ? FE : AE) : 0, 0) + ' ; ' + fr(entre ? (combat ? FI : AI) : M, 0) + ')</span>';
+      var reg = mode === 'sans' ? (combat ? 'Le combat rapporte ici plus que l’accommodement au monopoleur : la menace est crédible et l’entrée est dissuadée.' : 'La menace de guerre des prix n’est pas crédible : une fois l’entrée réalisée, le monopoleur préfère accommoder. Le profil où l’entrant reste dehors face à une menace de combat est un équilibre de Nash, mais il n’est pas parfait en sous-jeux.')
+        : (combat ? 'La capacité installée à l’avance rend l’accommodement coûteux (k > A_I − F_I) : la menace devient crédible, l’entrant reste dehors et le monopoleur garde le profit M sans supporter le coût de la capacité.' : 'Le coût de la capacité est trop faible pour rendre le combat préférable : l’engagement ne change rien, l’entrant entre et le monopoleur accommode en supportant ce coût.');
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Gains de l’entrant : 3 s’il est accommodé, −2 s’il est combattu.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- chapitre 3, section 3.4 : soutenabilité de la collusion dans un oligopole répété ---------- */
+  G.collusion = function (zone, p) {
+    var cad = Cadre(zone), mode = p.mode || 'cournot';
+    cad.choix('Concurrence', [['cournot', 'En quantités (Cournot)'], ['bertrand', 'En prix (Bertrand)']], mode, function (x) { G.collusion(zone, Object.assign({}, p, { mode: x })); });
+    var v = cad.curseurs([
+      { k: 'n', lab: 'Nombre d’entreprises $n', min: 2, max: 12, step: 1, val: 3, f: function (x) { return fr(x, 0); } },
+      { k: 'd', lab: 'Facteur d’actualisation $δ', min: 0.3, max: 0.99, step: 0.01, val: 0.6, f: function (x) { return fr(x, 2); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var sC = function (n) { return (n + 1) * (n + 1) / (n * n + 6 * n + 1); }, sB = function (n) { return 1 - 1 / n; };
+      var s = mode === 'cournot' ? sC : sB, n = v.n, d = v.d, seuil = s(n);
+      var R = Repere(cad.hote, { x0: 1.5, x1: 12.5, y0: 0.3, y1: 1, H: p.H || 380, xt: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], yt: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1], fy: function (y) { return fr(y, 1); }, lx: 'nombre d’entreprises $n', ly: 'facteur d’actualisation $δ', aria: 'Seuil du facteur d’actualisation au-delà duquel la collusion est soutenable' });
+      R.aire(function () { return 1; }, function (x) { return s(Math.round(x)); }, 1.5, 12.5, C.s2, 0.08);
+      var ptsC = [], ptsB = [];
+      for (var m = 2; m <= 12; m++) { ptsC.push([m, sC(m)]); ptsB.push([m, sB(m)]); }
+      R.chemin(ptsC, { stroke: C.s1, 'stroke-width': mode === 'cournot' ? 3 : 1.6, 'stroke-opacity': mode === 'cournot' ? 1 : 0.5 });
+      R.chemin(ptsB, { stroke: C.s3, 'stroke-width': mode === 'bertrand' ? 3 : 1.6, 'stroke-opacity': mode === 'bertrand' ? 1 : 0.5, 'stroke-dasharray': '7 5' });
+      ptsC.forEach(function (q) { R.point(q[0], q[1], C.s1, mode === 'cournot' ? 4.5 : 3); });
+      ptsB.forEach(function (q) { R.point(q[0], q[1], C.s3, mode === 'bertrand' ? 4.5 : 3); });
+      var ok = d >= seuil;
+      R.point(n, d, ok ? C.s2 : C.encre, 8, !ok);
+      R.etiquette(n, d, ok ? 'collusion soutenable' : 'collusion instable', { dx: 10, dy: -8, taille: 12, col: ok ? C.s2 : C.encre });
+      cad.legende([{ nom: 'seuil en Cournot', col: C.s1 }, { nom: 'seuil en Bertrand', col: C.s3, tirets: true }, { nom: 'situation choisie', col: C.s2 }]);
+      var A = 100, pc, pd, pn;
+      if (mode === 'cournot') { pc = A * A / (4 * n); pd = (n + 1) * (n + 1) * A * A / (16 * n * n); pn = A * A / ((n + 1) * (n + 1)); }
+      else { pc = A * A / (4 * n); pd = A * A / 4; pn = 0; }
+      var vc = pc / (1 - d), vd = pd + d * pn / (1 - d);
+      var tx = '<span><em>Profit par période</em> en collusion <b>' + fr(pc, 1) + '</b>, en déviation <b>' + fr(pd, 1) + '</b>, en punition <b>' + fr(pn, 1) + '</b> (demande ' + htmlMath('100 − $Q') + ', coût nul)</span>'
+        + '<span><em>Valeur actualisée</em> de la collusion ' + fr(vc, 0) + ', de la déviation ' + fr(vd, 0) + ' ; <em>seuil</em> ' + htmlMath('$δ^{*}') + ' = <b>' + fr(seuil, 3) + '</b></span>';
+      var reg = ok ? 'Le facteur d’actualisation dépasse le seuil : le gain immédiat de la déviation est inférieur à la perte actualisée des profits de collusion, et le cartel tient sans accord écrit.' : 'Le facteur d’actualisation est inférieur au seuil : chaque entreprise gagne à tricher, et la collusion ne peut pas être soutenue par la seule menace de représailles.';
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Le seuil croît avec le nombre d’entreprises : la concentration facilite la collusion tacite.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
   function lancer() {
     circuits();
     actifs();
