@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Analyse Financière - Retraitements et Valeur Ajoutée</title>
+<title>Retraitements et valeur ajoutée · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -657,13 +657,13 @@ const I18N = {
     // Corrigé Partie 2
     let commentRepart = "";
     if (part_perso_pct >= 0.50) {
-        commentRepart = `On constate que l'essentiel de la richesse créée (plus de $${texI(part_perso_pct*100)}\\,\\%$) est capté par le facteur travail. Cette forte intensité salariale est typique des secteurs de main-d'œuvre.`;
+        commentRepart = `Le facteur travail capte au moins la moitié de la richesse créée ($${texI(part_perso_pct*100)}\\,\\%$) : le personnel est, de loin, le premier bénéficiaire de la valeur ajoutée.`;
     } else {
-        commentRepart = `Le facteur travail absorbe environ $${texI(part_perso_pct*100)}\\,\\%$ de la valeur ajoutée, ce qui indique une entreprise potentiellement très capitalistique (fortement automatisée).`;
+        commentRepart = `Le facteur travail absorbe environ $${texI(part_perso_pct*100)}\\,\\%$ de la valeur ajoutée, une part relativement faible, qui peut traduire une activité capitalistique.`;
     }
     
     if (part_assoc_pct >= 0.20) {
-        commentRepart += ` La pression actionnariale est par ailleurs très forte, puisque les associés s'arrogent près d'un quart de la richesse sous forme de dividendes.`;
+        commentRepart += ` La rémunération des associés est par ailleurs élevée : ils perçoivent $${texI(part_assoc_pct*100)}\\,\\%$ de la richesse créée sous forme de dividendes.`;
     } else {
         commentRepart += ` La rémunération des actionnaires reste modérée ($${texI(part_assoc_pct*100)}\\,\\%$).`;
     }
@@ -693,7 +693,7 @@ const I18N = {
                 </tr>
                 <tr>
                     <td class="txt-left"><strong>État</strong></td>
-                    <td class="txt-left">Impôts et taxes + impôts sur les bénéfices<br>($${texI(IT)} + ${texI(IS)}$)</td>
+                    <td class="txt-left">Impôt sur les bénéfices (les impôts et taxes, reclassés en consommations, sont déjà déduits de la VA retraitée)</td>
                     <td class="amt">$${texI(amt_etat)}$</td>
                     <td class="amt"><strong>$${texI(part_etat_pct * 100)}$ %</strong></td>
                 </tr>
@@ -878,13 +878,13 @@ const I18N = {
     // Corrige Partie 2
     let commentRepart = "";
     if (part_perso_pct >= 0.50) {
-        commentRepart = `We observe that most of the wealth created (more than $${texI(part_perso_pct*100)}\\,\\%$) is captured by the labour factor. Such a high wage intensity is typical of labour-intensive sectors.`;
+        commentRepart = `The labour factor captures at least half of the wealth created ($${texI(part_perso_pct*100)}\\,\\%$): staff are by far the main beneficiaries of value added.`;
     } else {
-        commentRepart = `The labour factor absorbs about $${texI(part_perso_pct*100)}\\,\\%$ of the value added, which points to a potentially very capital-intensive (highly automated) company.`;
+        commentRepart = `The labour factor absorbs about $${texI(part_perso_pct*100)}\\,\\%$ of the value added, a relatively low share that may reflect a capital-intensive business.`;
     }
     
     if (part_assoc_pct >= 0.20) {
-        commentRepart += ` Shareholder pressure is moreover very strong, since the shareholders claim close to a quarter of the wealth in the form of dividends.`;
+        commentRepart += ` The shareholders' remuneration is moreover high: they receive $${texI(part_assoc_pct*100)}\\,\\%$ of the wealth created in the form of dividends.`;
     } else {
         commentRepart += ` The remuneration of the shareholders remains moderate ($${texI(part_assoc_pct*100)}\\,\\%$).`;
     }
@@ -914,7 +914,7 @@ const I18N = {
                 </tr>
                 <tr>
                     <td class="txt-left"><strong>State</strong></td>
-                    <td class="txt-left">Taxes and similar payments + corporate income tax<br>($${texI(IT)} + ${texI(IS)}$)</td>
+                    <td class="txt-left">Corporate income tax (taxes and similar payments, reclassified as external consumption, are already deducted from restated value added)</td>
                     <td class="amt">$${texI(amt_etat)}$</td>
                     <td class="amt"><strong>$${texI(part_etat_pct * 100)}$ %</strong></td>
                 </tr>
@@ -1074,6 +1074,8 @@ function generateExercise(forceNew = false) {
     let VA_pcg = VA_retr - Subv - PE - CB + IT;
     let CP_pcg = amt_perso - PE - Part;
     let IS = amt_etat - IT;
+    amt_etat = IS; amt_ent = amt_ent + IT;
+    part_etat_pct = amt_etat / VA_retr; part_ent_pct = amt_ent / VA_retr;
     let CF_pcg = amt_pret - Int_cb;
     let Dividendes = amt_assoc;
 
@@ -2149,7 +2151,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2197,7 +2199,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2212,10 +2214,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2769,9 +2771,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

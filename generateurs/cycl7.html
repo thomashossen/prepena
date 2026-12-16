@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Macroéconomie - Crédibilité de la politique monétaire</title>
+<title>Crédibilité de la politique monétaire · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -567,7 +567,7 @@ const I18N = {
         La fonction $L(\\pi, \\pi^a) = ${V.L}$ se compose de deux termes aux interprétations économiques distinctes.
         <p style="margin-top:.7rem;">Le premier terme, $${V.quad}$, est un coût quadratique de l'inflation : il est convexe, symétrique autour de ${V.targetWord}, et croissant en $|${V.Xin}|$. Le banquier central est donc pénalisé par tout écart de l'inflation par rapport à ${V.targetWord2}, quel qu'en soit le signe.</p>
         <p>Le second terme, $-${V.surp}$, représente le bénéfice retiré d'une <em>surprise inflationniste</em>. Via la courbe de Phillips augmentée des anticipations, un écart positif $\\pi - \\pi^a > 0$ réduit le chômage en dessous de son niveau naturel et stimule le produit, ce qui réduit la perte du banquier central.${V.phillipsRead}</p>
-        <p>La banque centrale fait donc face à un arbitrage : elle a intérêt à générer des surprises inflationnistes pour stimuler l'activité, mais supporte un coût croissant de l'inflation. Les paramètres $${V.a} > 0$ et $${V.b} > 0$ mesurent respectivement l'aversion à l'inflation et la valeur accordée à la stabilisation de l'activité. Notons enfin que $L$ est strictement convexe en $\\pi$, puisque $\\frac{\\partial^2 L}{\\partial \\pi^2} = ${V.d2} > 0$ : toute condition du premier ordre caractérisera bien un minimum.</p>
+        <p>La banque centrale fait donc face à un arbitrage : elle a intérêt à générer des surprises inflationnistes pour stimuler l'activité, mais supporte un coût croissant de l'inflation. Les paramètres $${V.a} > 0$ et $${V.b} > 0$ mesurent respectivement l'aversion à l'inflation et la valeur accordée au surcroît d'activité que procure une surprise inflationniste. Notons enfin que $L$ est strictement convexe en $\\pi$, puisque $\\frac{\\partial^2 L}{\\partial \\pi^2} = ${V.d2} > 0$ : toute condition du premier ordre caractérisera bien un minimum.</p>
       </div>`;
 
       /* ---------- Q2 ---------- */
@@ -592,7 +592,7 @@ const I18N = {
       /* ---------- Q4 ---------- */
       s += `<div class="calc-box">
         <span class="sol-sub">4. Politique discrétionnaire : $\\pi^d$ et $L^d$</span>
-        D'après la condition du premier ordre établie à la question précédente, on obtient, pour tout $\\pi^a$, une cible d'inflation idéale :
+        D'après la condition du premier ordre établie à la question précédente, on obtient, pour tout $\\pi^a$, le taux d'inflation choisi en discrétion :
         <div class="math-formula">\\[ \\pi^d = ${V.piD} \\]</div>
         Le taux d'inflation discrétionnaire est donc <em>indépendant des anticipations</em> : la banque centrale fixe toujours cette valeur, quelle que soit la croyance des agents. Dès lors, sous anticipations rationnelles, les agents anticipent ce comportement et forment $\\pi^a = \\pi^d$, de sorte qu'on ait $\\pi^d - \\pi^a = 0$. La perte associée vérifie donc :
         <div class="math-formula">\\[\\begin{aligned} ${V.LdSteps} \\end{aligned}\\]</div>
@@ -602,7 +602,7 @@ const I18N = {
       /* ---------- Q5 ---------- */
       s += `<div class="calc-box">
         <span class="sol-sub">5. Nature et durée de la punition</span>
-        Le mécanisme d'anticipation défini dans l'énoncé est une stratégie de <em>trigger</em> : les agents récompensent le respect de la règle en continuant à anticiper $\\pi^*$, et sanctionnent toute déviation en basculant vers $\\pi^d$ à la période suivante.
+        Le mécanisme d'anticipation défini dans l'énoncé est une stratégie de déclenchement (<em>trigger strategy</em>) : les agents récompensent le respect de la règle en continuant à anticiper $\\pi^*$, et sanctionnent toute déviation en basculant vers $\\pi^d$ à la période suivante.
         <p style="margin-top:.7rem;">Supposons que la banque centrale dévie en $t$ en fixant $\\pi_t \\neq \\pi^a_t = \\pi^*$. En $t+1$, les agents anticipent $\\pi^a_{t+1} = \\pi^d$. La banque centrale, prenant cette anticipation comme donnée, choisit alors $\\pi_{t+1} = \\pi^d$, car $\\pi^d$ est optimal pour tout $\\pi^a$ d'après la question précédente. On vérifie donc $\\pi_{t+1} = \\pi^d = \\pi^a_{t+1}$ : la condition $\\pi_{t+1} = \\pi^a_{t+1}$ est satisfaite.</p>
         <p>La punition consiste donc à imposer à la banque centrale un passage d'une période dans l'équilibre discrétionnaire $(\\pi^d, \\pi^d)$, associé à une perte $L^d = ${V.Ld} > 0$ au lieu de $L^* = 0$. Mais puisqu'on a $\\pi_{t+1} = \\pi^a_{t+1}$, le mécanisme d'anticipation donne $\\pi^a_{t+2} = \\pi^*$ : le système revient dès $t+2$ à l'équilibre de règle. La punition dure donc <em>exactement une période</em>.</p>
         <p>Évaluons si cette punition suffit à dissuader la déviation. Le gain immédiat de dévier en $t$, étant donné $\\pi^a_t = \\pi^*$, vaut :</p>
@@ -679,7 +679,7 @@ const I18N = {
         The function $L(\\pi, \\pi^a) = ${V.L}$ has two terms with distinct economic meanings.
         <p style="margin-top:.7rem;">The first, $${V.quad}$, is a quadratic cost of inflation: convex, symmetric around ${V.targetWord}, and increasing in $|${V.Xin}|$. The central banker is thus penalised by any deviation of inflation from ${V.targetWord2}, whatever its sign.</p>
         <p>The second, $-${V.surp}$, captures the benefit of an <em>inflation surprise</em>. Through the expectations-augmented Phillips curve, a positive gap $\\pi - \\pi^a > 0$ pushes unemployment below its natural rate and boosts output, reducing the banker's loss.${V.phillipsRead}</p>
-        <p>The central bank therefore faces a trade-off: it gains from engineering inflation surprises to stimulate activity, but bears a rising cost of inflation. The parameters $${V.a} > 0$ and $${V.b} > 0$ measure inflation aversion and the weight placed on stabilising activity respectively. Note finally that $L$ is strictly convex in $\\pi$, since $\\frac{\\partial^2 L}{\\partial \\pi^2} = ${V.d2} > 0$: any first-order condition will indeed characterise a minimum.</p>
+        <p>The central bank therefore faces a trade-off: it gains from engineering inflation surprises to stimulate activity, but bears a rising cost of inflation. The parameters $${V.a} > 0$ and $${V.b} > 0$ measure inflation aversion and the value placed on the extra activity generated by an inflation surprise respectively. Note finally that $L$ is strictly convex in $\\pi$, since $\\frac{\\partial^2 L}{\\partial \\pi^2} = ${V.d2} > 0$: any first-order condition will indeed characterise a minimum.</p>
       </div>`;
 
       s += `<div class="calc-box">
@@ -701,7 +701,7 @@ const I18N = {
 
       s += `<div class="calc-box">
         <span class="sol-sub">4. Discretionary policy: $\\pi^d$ and $L^d$</span>
-        From the first-order condition above, for any $\\pi^a$ the ideal inflation target is:
+        From the first-order condition above, for any $\\pi^a$ the inflation rate chosen under discretion is:
         <div class="math-formula">\\[ \\pi^d = ${V.piD} \\]</div>
         The discretionary inflation rate is thus <em>independent of expectations</em>: the bank always sets this value, whatever agents believe. Under rational expectations, agents anticipate this behaviour and form $\\pi^a = \\pi^d$, so that $\\pi^d - \\pi^a = 0$. The associated loss is therefore:
         <div class="math-formula">\\[\\begin{aligned} ${V.LdSteps} \\end{aligned}\\]</div>
@@ -1980,7 +1980,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2028,7 +2028,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2043,10 +2043,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2600,9 +2600,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

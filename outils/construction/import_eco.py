@@ -3,10 +3,12 @@
 Les pages construites d'econometrie sont lues telles quelles (texte, formules KaTeX déjà rendues, questions,
 exercices, entraînements, figures), renumérotées (1.2.k → 1.4.1.k, 1.3.k → 1.4.2.k, 1.4.k → 1.4.3.k) et
 débarrassées de ce qui ne concerne que l'économétrie (encadrés « En pratique », renvois aux chapitres d'économétrie,
-qui deviennent des liens vers le site d'économétrie)."""
+qui deviennent des liens vers le site d'économétrie). Les erreurs relevées à la relecture sont corrigées au passage
+(corrections_maths.py)."""
 import os, re, glob, shutil, html
 from bs4 import BeautifulSoup
 import cours
+import corrections_maths
 
 ECO = os.environ.get('PREPENA_ECO', '/home/claude/src/econometrie/econometrie-main')
 SITE_ECO = 'https://thomashossen.github.io/econometrie/econometrie/'
@@ -39,13 +41,16 @@ def pages(site_dir):
         m = re.match(r'1-(\d)-(\d+)-', nom)
         ancien = f'1.{m.group(1)}.{m.group(2)}'
         neuf = num_neuf(ancien)
-        b = BeautifulSoup(open(f, encoding='utf-8').read(), 'lxml')
+        b = BeautifulSoup(corrections_maths.appliquer(open(f, encoding='utf-8').read(), neuf), 'lxml')
+        corrections_maths.supprimer_questions(b, neuf)
         titre = b.find('h1').get_text(' ').strip()
         url = f"chapitre-1/{neuf.replace('.', '-')}-{cours.slug(titre, 55)}.html"
         urls[nom] = url
         res.append({'fichier': f, 'nom': nom, 'ancien': ancien, 'id': neuf, 'titre': titre, 'url': url, 'soup': b})
     for p in res:
         p.update(transformer(p, urls, site_dir))
+    for a in corrections_maths.AVERTISSEMENTS:
+        print('AVERTISSEMENT', a)
     return res
 
 

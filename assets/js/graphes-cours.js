@@ -598,6 +598,231 @@
     dessiner(); relancer(zone, dessiner);
   };
 
+  /* ---------- courbe des taux de l'État (TEC de la Banque de France) ---------- */
+  G.tauxEtat = function (zone, p) {
+    var cad = Cadre(zone), m = p.mat, r = p.taux, n = m.length, i, d = [], s = [];
+    // interpolation monotone (Fritsch-Butland) entre les maturités publiées : pas d'oscillation artificielle
+    for (i = 0; i < n - 1; i++) d.push((r[i + 1] - r[i]) / (m[i + 1] - m[i]));
+    s[0] = d[0]; s[n - 1] = d[n - 2];
+    for (i = 1; i < n - 1; i++) s[i] = d[i - 1] * d[i] <= 0 ? 0 : 3 * (m[i + 1] - m[i - 1]) / ((2 * m[i + 1] - m[i] - m[i - 1]) / d[i - 1] + (m[i + 1] + m[i] - 2 * m[i - 1]) / d[i]);
+    function F(x) {
+      if (x <= m[0]) return r[0];
+      if (x >= m[n - 1]) return r[n - 1];
+      var k = 0; while (x > m[k + 1]) k++;
+      var h = m[k + 1] - m[k], t = (x - m[k]) / h, t2 = t * t, t3 = t2 * t;
+      return (2 * t3 - 3 * t2 + 1) * r[k] + (t3 - 2 * t2 + t) * h * s[k] + (-2 * t3 + 3 * t2) * r[k + 1] + (t3 - t2) * h * s[k + 1];
+    }
+    function val(mm) { var k = m.indexOf(mm); return k >= 0 ? r[k] : F(mm); }
+    function dessiner() {
+      cad.vider();
+      var R = Repere(cad.hote, { x0: 0, x1: p.xmax || 30, y0: p.y0 || 1.5, y1: p.y1 || 5, H: p.H || 400, xt: [0, 5, 10, 15, 20, 25, 30],
+        fx: function (t) { return t ? t + ' ans' : '0'; }, fy: function (t) { return fr(t, 1) + ' %'; },
+        lx: 'maturité (années)', ly: 'taux actuariel (%)', aria: p.aria || 'Courbe des taux' });
+      R.courbe(F, m[0], m[n - 1], { stroke: C.s1, 'stroke-width': 2.5 }, 300);
+      for (i = 0; i < n; i++) R.point(m[i], r[i], C.s1, 4.5);
+      (p.etiq || []).forEach(function (mm) { R.etiquette(mm, val(mm), mm + ' ans : ' + fr(val(mm), 2) + ' %', { anchor: mm >= (p.xmax || 30) - 2 ? 'end' : 'middle', dy: -12, taille: 12 }); });
+      cad.cotes('<span><em>Écart 10 ans – 2 ans</em> <b>' + fr(100 * (val(10) - val(2)), 0) + ' points de base</b></span>' +
+        '<span><em>Écart 30 ans – 10 ans</em> <b>' + fr(100 * (val(30) - val(10)), 0) + ' points de base</b></span>' +
+        '<span class="gc-regime">' + (p.note || '') + '</span>');
+      R.survol([{ nom: 'taux', f: F, col: C.s1, fv: function (y) { return fr(y, 2) + ' %'; } }], {
+        snap: function (x) { return Math.max(m[0], Math.min(m[n - 1], Math.round(x))); },
+        fx: function (x) { return 'Maturité : ' + x + ' an' + (x > 1 ? 's' : '') + (m.indexOf(x) >= 0 ? ' (TEC ' + x + ', valeur publiée)' : ' (valeur interpolée)'); }
+      });
+    }
+    dessiner(); relancer(zone, dessiner);
+    var det = document.createElement('details'); det.className = 'gc-donnees';
+    det.innerHTML = '<summary>Données de la courbe</summary><table><thead><tr><th>Maturité</th><th>Taux (%)</th></tr></thead><tbody>' +
+      m.map(function (mm, k) { return '<tr><td>' + mm + ' an' + (mm > 1 ? 's' : '') + '</td><td>' + fr(r[k], 2) + '</td></tr>'; }).join('') + '</tbody></table>';
+    zone.appendChild(det);
+  };
+
+  /* ---------- cycle de la hype (Gartner) : phases et jalons ---------- */
+  G.hype = function (zone, p) {
+    var cad = Cadre(zone), ph = p.phases, jal = p.jalons, ymax = 1.16;
+    function f(t) { return 0.95 * Math.exp(-Math.pow(t - 2.5, 2) / (2 * 0.75 * 0.75)) + 0.62 / (1 + Math.exp(-(t - 5.8) / 0.7)) + 0.03; }
+    var ul = document.createElement('ol'); ul.className = 'gci-liste gh-liste';
+    jal.forEach(function (j, k) {
+      var li = document.createElement('li'); li.setAttribute('data-n', k + 1); li.tabIndex = 0;
+      li.innerHTML = '<span class="gci-num">' + (k + 1) + '</span><span>' + j[1] + '</span>'; ul.appendChild(li);
+    });
+    function marquer(k) {
+      zone.querySelectorAll('[data-n]').forEach(function (e) { e.classList.toggle('gci-actif', k !== null && +e.getAttribute('data-n') === k); });
+    }
+    function phaseDe(t) { for (var i = 0; i < ph.length; i++) if (t <= ph[i].fin) return i; return ph.length - 1; }
+    function dessiner() {
+      cad.vider();
+      var R = Repere(cad.hote, { x0: 0, x1: 10, y0: 0, y1: ymax, H: p.H || 440, xt: false, yt: false, g: 30, lx: 'temps', ly: 'attentes', aria: 'Cycle de la hype selon Gartner' });
+      var deb = 0, bandes = [];
+      ph.forEach(function (q, i) {
+        bandes.push(R.aire(function () { return ymax; }, function () { return 0; }, deb, q.fin, i % 2 ? '#E9E2D4' : '#FFFFFF', i % 2 ? 0.45 : 0));
+        if (i < ph.length - 1) R.segment(q.fin, 0, q.fin, ymax, { stroke: '#CFC6B6', 'stroke-width': 1, 'stroke-dasharray': '4 4' });
+        var mil = (deb + q.fin) / 2;
+        q.court.forEach(function (ligne, l) { R.etiquette(mil, ymax, ligne, { anchor: 'middle', dy: 14 + 13 * l, taille: R.etroit ? 10 : 11.5, col: C.gris, fond: false, gras: l === 0 }); });
+        deb = q.fin;
+      });
+      R.courbe(f, 0, 10, { stroke: C.s1, 'stroke-width': 3 }, 300);
+      if (p.ia) {
+        var xi = R.X(p.ia.t), yi = R.Y(f(p.ia.t));
+        el('path', { d: 'M' + xi + ' ' + (yi - 9) + ' L' + (xi + 9) + ' ' + yi + ' L' + xi + ' ' + (yi + 9) + ' L' + (xi - 9) + ' ' + yi + ' Z', fill: C.s2, stroke: C.fond, 'stroke-width': 2 }, R.svg);
+        R.etiquette(p.ia.t, f(p.ia.t), p.ia.texte, { anchor: 'middle', dy: 26, taille: 12, col: C.encre });
+      }
+      var bulle = div('gc-bulle', cad.hote); bulle.hidden = true;
+      function montrer(px, py, html) {
+        bulle.innerHTML = html; bulle.hidden = false;
+        var sw = R.svg.getBoundingClientRect(), hw = cad.hote.getBoundingClientRect(), e = sw.width / R.W;
+        var x = px * e + sw.left - hw.left, y = py * e + sw.top - hw.top, bw = bulle.offsetWidth;
+        bulle.style.left = Math.max(0, Math.min(hw.width - bw, x + 14 + bw > hw.width ? x - 14 - bw : x + 14)) + 'px';
+        bulle.style.top = Math.max(0, y - 10) + 'px';
+      }
+      function cacher() { bulle.hidden = true; marquer(null); }
+      // survol des phases (sous les jalons)
+      var cible = el('rect', { x: R.X(0), y: R.Y(ymax), width: R.X(10) - R.X(0), height: R.Y(0) - R.Y(ymax), fill: 'transparent' }, R.svg);
+      cible.addEventListener('pointermove', function (ev) {
+        var b = R.svg.getBoundingClientRect(), px = (ev.clientX - b.left) * R.W / b.width, py = (ev.clientY - b.top) * R.W / b.width, i = phaseDe(R.Xi(px));
+        marquer(null); montrer(px, py, '<div class="gc-b-t">Phase ' + (i + 1) + ' sur ' + ph.length + '</div><b>' + ph[i].nom + '</b><div class="gh-desc">' + ph[i].desc + '</div>');
+      });
+      cible.addEventListener('pointerleave', cacher);
+      jal.forEach(function (j, k) {
+        var x = R.X(j[0]), y = R.Y(f(j[0])), gN = el('g', { class: 'gci-n', 'data-n': k + 1, tabindex: 0, role: 'button', 'aria-label': (k + 1) + '. ' + j[1] }, R.svg);
+        el('circle', { cx: x, cy: y, r: R.etroit ? 8 : 9.5, fill: C.fond, stroke: C.s1, 'stroke-width': 2 }, gN);
+        var t = el('text', { x: x, y: y + 4, 'text-anchor': 'middle', 'font-size': R.etroit ? 9.5 : 11, 'font-weight': 700, fill: C.s1 }, gN); t.textContent = k + 1;
+        function on() { marquer(k + 1); montrer(x, y, '<div class="gc-b-t">' + ph[phaseDe(j[0])].nom + '</div><b>' + (k + 1) + '.</b> ' + j[1]); }
+        gN.addEventListener('pointerenter', on); gN.addEventListener('focus', on);
+        gN.addEventListener('pointerleave', cacher); gN.addEventListener('blur', cacher);
+      });
+      cad.zone.appendChild(ul);
+      ul.querySelectorAll('li').forEach(function (li) {
+        var k = +li.getAttribute('data-n');
+        function on() { marquer(k); var j = jal[k - 1]; montrer(R.X(j[0]), R.Y(f(j[0])), '<div class="gc-b-t">' + ph[phaseDe(j[0])].nom + '</div><b>' + k + '.</b> ' + j[1]); }
+        li.onpointerenter = on; li.onfocus = on; li.onpointerleave = cacher; li.onblur = cacher;
+      });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- chandeliers japonais : anatomie d'une bougie et série fictive ---------- */
+  G.bougies = function (zone, p) {
+    var cad = Cadre(zone), per = 'j';
+    var VERT = '#2F7A4A', ROUGE = C.s1;
+    var DUREE = { h: 'l’heure', j: 'la séance', s: 'la semaine', m: 'le mois' };
+    var OUV = { h: 'de l’heure (minute 00)', j: 'de la séance', s: 'de la première séance de la semaine', m: 'du premier jour de cotation du mois' };
+    var CLO = { h: 'de l’heure (minute 59)', j: 'de la séance', s: 'de la dernière séance de la semaine', m: 'du dernier jour de cotation du mois' };
+    var UNITE = { h: 'heures', j: 'séances', s: 'semaines', m: 'mois' };
+    // série fictive, identique à chaque affichage
+    var graine = 20261216; function alea() { graine = (graine * 1664525 + 1013904223) % 4294967296; return graine / 4294967296; }
+    function gauss() { var u = alea() || 1e-9, v = alea(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+    var D = [], prix = 100, tend = [0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, -0.009, -0.009, -0.009, -0.009, -0.009, -0.009, -0.009, -0.009, 0.004, 0.004, 0.004, 0.004, 0.004, 0.004, 0.004, 0.004, 0.004, 0.004];
+    tend.forEach(function (mu) {
+      var o = prix * (1 + 0.002 * gauss()), c = o * (1 + mu + 0.012 * gauss());
+      var hh = Math.max(o, c) * (1 + Math.abs(0.006 * gauss())), ll = Math.min(o, c) * (1 - Math.abs(0.006 * gauss()));
+      D.push({ o: o, h: hh, l: ll, c: c }); prix = c;
+    });
+    var anat = div('gb-anat', zone);
+    zone.insertBefore(anat, zone.firstChild);
+    function etiquettes() {
+      var modele = [
+        { hausse: false, lignes: [['h', 'Plus haut', 'cours le plus élevé atteint pendant ' + DUREE[per]], ['o', 'Ouverture', 'premier cours ' + OUV[per]], ['c', 'Clôture', 'dernier cours ' + CLO[per]], ['l', 'Plus bas', 'cours le plus bas atteint pendant ' + DUREE[per]]] },
+        { hausse: true, lignes: [['h', 'Plus haut', 'cours le plus élevé atteint pendant ' + DUREE[per]], ['c', 'Clôture', 'dernier cours ' + CLO[per]], ['o', 'Ouverture', 'premier cours ' + OUV[per]], ['l', 'Plus bas', 'cours le plus bas atteint pendant ' + DUREE[per]]] }];
+      anat.innerHTML = '';
+      modele.forEach(function (m) {
+        var bloc = div('gb-bloc', anat), Y = { h: 14, l: 236 }, haut = m.hausse ? 'c' : 'o', bas = m.hausse ? 'o' : 'c';
+        Y[haut] = 66; Y[bas] = 176;
+        var t = div('gb-titre', bloc); t.innerHTML = m.hausse ? '<b>Bougie haussière</b> : la clôture dépasse l’ouverture' : '<b>Bougie baissière</b> : la clôture est inférieure à l’ouverture';
+        var fig = div('gb-fig', bloc);
+        var sv = el('svg', { viewBox: '0 0 70 250', width: 70, height: 250, 'aria-hidden': 'true' }, fig);
+        var col = m.hausse ? VERT : ROUGE;
+        el('line', { x1: 28, y1: Y.h, x2: 28, y2: Y.l, stroke: col, 'stroke-width': 3 }, sv);
+        el('rect', { x: 10, y: 66, width: 36, height: 110, fill: m.hausse ? C.fond : col, stroke: col, 'stroke-width': 3, rx: 2 }, sv);
+        m.lignes.forEach(function (lg) { el('line', { x1: lg[0] === 'h' || lg[0] === 'l' ? 34 : 50, y1: Y[lg[0]], x2: 68, y2: Y[lg[0]], stroke: C.gris, 'stroke-width': 1, 'stroke-dasharray': '3 3' }, sv); });
+        m.lignes.forEach(function (lg) {
+          var e = div('gb-lab', fig); e.style.top = (Y[lg[0]] - 10) + 'px';
+          e.innerHTML = '<b>' + lg[1] + '</b> : ' + lg[2];
+        });
+      });
+      var n = div('gb-note', anat);
+      n.textContent = per === 'j' ? 'Sur les marchés de cryptoactifs, ouverts en continu, la bougie journalière s’ouvre et se clôt à minuit, selon le fuseau horaire retenu par la plateforme.' : '';
+      n.hidden = per !== 'j';
+    }
+    cad.choix('Durée de chaque bougie', [['h', 'une heure'], ['j', 'une séance (un jour)'], ['s', 'une semaine'], ['m', 'un mois']], 'j', function (v) { per = v; etiquettes(); dessiner(); });
+    var regl = zone.querySelector('.gc-reglages'); if (regl) zone.insertBefore(regl, zone.firstChild);
+    function dessiner() {
+      cad.vider();
+      var lo = Math.min.apply(null, D.map(function (d) { return d.l; })), hi = Math.max.apply(null, D.map(function (d) { return d.h; }));
+      var R = Repere(cad.hote, { x0: 0, x1: D.length + 1, y0: Math.floor(lo - 1), y1: Math.ceil(hi + 1), H: p.H || 340, xt: [5, 10, 15, 20, 25, 30],
+        lx: UNITE[per] + ' (série fictive)', ly: 'cours', aria: 'Série fictive de chandeliers japonais' });
+      var lw = Math.max(3, (R.X(1) - R.X(0)) * 0.62), corps = [];
+      D.forEach(function (d, i) {
+        var x = R.X(i + 1), hausse = d.c >= d.o, col = hausse ? VERT : ROUGE, g = el('g', {}, R.svg);
+        el('line', { x1: x, y1: R.Y(d.h), x2: x, y2: R.Y(d.l), stroke: col, 'stroke-width': 1.6 }, g);
+        var y1 = R.Y(Math.max(d.o, d.c)), y2 = R.Y(Math.min(d.o, d.c));
+        corps.push(el('rect', { x: x - lw / 2, y: y1, width: lw, height: Math.max(1.5, y2 - y1), fill: hausse ? C.fond : col, stroke: col, 'stroke-width': 1.6, rx: 1 }, g));
+      });
+      var bulle = div('gc-bulle', cad.hote); bulle.hidden = true;
+      var marque = el('rect', { fill: '#8A1E2C', 'fill-opacity': 0.07, visibility: 'hidden' }, R.svg);
+      R.svg.insertBefore(marque, R.svg.firstChild.nextSibling);
+      var cible = el('rect', { x: R.X(0), y: R.Y(R.o.y1), width: R.X(D.length + 1) - R.X(0), height: R.Y(R.o.y0) - R.Y(R.o.y1), fill: 'transparent', style: 'cursor:crosshair' }, R.svg);
+      var cour = null;
+      function montrer(i) {
+        i = Math.max(0, Math.min(D.length - 1, i)); cour = i;
+        var d = D[i], x = R.X(i + 1), v = (d.c - d.o) / d.o;
+        marque.setAttribute('x', x - lw); marque.setAttribute('width', 2 * lw); marque.setAttribute('y', R.Y(R.o.y1)); marque.setAttribute('height', R.Y(R.o.y0) - R.Y(R.o.y1)); marque.setAttribute('visibility', 'visible');
+        bulle.innerHTML = '<div class="gc-b-t">Bougie n<sup>o</sup> ' + (i + 1) + ' · ' + (d.c >= d.o ? 'haussière' : 'baissière') + '</div>' +
+          '<div class="gc-b-l">Ouverture <b>' + fr(d.o, 2) + '</b></div><div class="gc-b-l">Plus haut <b>' + fr(d.h, 2) + '</b></div>' +
+          '<div class="gc-b-l">Plus bas <b>' + fr(d.l, 2) + '</b></div><div class="gc-b-l">Clôture <b>' + fr(d.c, 2) + '</b> (' + (v >= 0 ? '+' : '') + fr(100 * v, 1) + ' %)</div>';
+        bulle.hidden = false;
+        var sw = R.svg.getBoundingClientRect(), hw = cad.hote.getBoundingClientRect(), e = sw.width / R.W, px = x * e + sw.left - hw.left, bw = bulle.offsetWidth;
+        bulle.style.left = Math.max(0, px + 16 + bw > hw.width ? px - 16 - bw : px + 16) + 'px';
+        bulle.style.top = (R.zone.h * e + sw.top - hw.top + 4) + 'px';
+      }
+      function cacher() { bulle.hidden = true; marque.setAttribute('visibility', 'hidden'); }
+      function idx(ev) { var b = R.svg.getBoundingClientRect(); return Math.round(R.Xi((ev.clientX - b.left) * R.W / b.width)) - 1; }
+      cible.addEventListener('pointermove', function (ev) { montrer(idx(ev)); });
+      cible.addEventListener('pointerdown', function (ev) { montrer(idx(ev)); });
+      cible.addEventListener('pointerleave', cacher);
+      R.svg.setAttribute('tabindex', '0');
+      R.svg.addEventListener('keydown', function (ev) {
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') { ev.preventDefault(); montrer((cour === null ? 0 : cour + (ev.key === 'ArrowRight' ? 1 : -1))); }
+        else if (ev.key === 'Escape') cacher();
+      });
+      R.svg.addEventListener('blur', cacher);
+      cad.legende([{ nom: 'haussière (corps creux)', col: VERT }, { nom: 'baissière (corps plein)', col: ROUGE }]);
+      var nb = D.filter(function (d) { return d.c >= d.o; }).length;
+      cad.cotes('<span><em>Sur la série</em> ' + nb + ' bougies haussières, ' + (D.length - nb) + ' baissières ; de ' + fr(D[0].o, 2) + ' à ' + fr(D[D.length - 1].c, 2) + ' (' + ((D[D.length - 1].c - D[0].o) >= 0 ? '+' : '') + fr(100 * (D[D.length - 1].c / D[0].o - 1), 1) + ' %).</span>');
+    }
+    etiquettes(); dessiner(); relancer(zone, dessiner);
+  };
+
+  /* tableau périodique des actifs financiers : survol d'une case, catégorie isolée au clic */
+  function actifs() {
+    document.querySelectorAll('.taf').forEach(function (t) {
+      if (t.dataset.pret) return; t.dataset.pret = '1';
+      var bulle = div('gc-bulle taf-bulle', t); bulle.hidden = true;
+      var sel = null;
+      function montrer(c) {
+        var r = c.getAttribute('data-r');
+        bulle.innerHTML = '<div class="gc-b-t">' + c.getAttribute('data-classe') + '</div><b>' + c.getAttribute('data-nom') + '</b>' +
+          '<div class="gc-b-l">Niveau de risque <b>' + (r ? r + ' sur 99' : 'non renseigné') + '</b></div>' +
+          '<div class="gc-b-l">Liquidité <b>' + c.getAttribute('data-liq') + '<sup>e</sup> colonne sur 9</b></div>';
+        bulle.hidden = false;
+        var a = c.getBoundingClientRect(), b = t.getBoundingClientRect(), bw = bulle.offsetWidth;
+        var x = a.right - b.left + 8; if (x + bw > b.width) x = a.left - b.left - bw - 8;
+        bulle.style.left = Math.max(0, x) + 'px'; bulle.style.top = (a.top - b.top) + 'px';
+      }
+      t.querySelectorAll('.taf-c').forEach(function (c) {
+        c.addEventListener('pointerenter', function () { montrer(c); }); c.addEventListener('focus', function () { montrer(c); });
+        c.addEventListener('pointerleave', function () { bulle.hidden = true; }); c.addEventListener('blur', function () { bulle.hidden = true; });
+      });
+      t.querySelectorAll('.taf-ent').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-c'); sel = sel === k ? null : k;
+          t.classList.toggle('taf-filtre', !!sel);
+          t.querySelectorAll('[data-c]').forEach(function (e) { e.classList.toggle('taf-sel', sel === e.getAttribute('data-c')); });
+          t.querySelectorAll('.taf-ent').forEach(function (e) { e.setAttribute('aria-pressed', sel === e.getAttribute('data-c') ? 'true' : 'false'); });
+        });
+      });
+    });
+  }
+
   /* schéma du circuit économique : survol d'un agent ou d'un flux */
   function circuits() {
     document.querySelectorAll('.gd-circuit').forEach(function (c) {
@@ -621,6 +846,7 @@
 
   function lancer() {
     circuits();
+    actifs();
     document.querySelectorAll('.graphe[data-graphe]').forEach(function (z) {
       if (z.dataset.pret) return;
       var f = G[z.dataset.graphe];

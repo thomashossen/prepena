@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Comptabilité - Choix de la structure juridique</title>
+<title>Le choix de la structure juridique · Prép’ENA</title>
 <style>
 :root {
   --navy:#0d1b2a; --navy-mid:#1a2e42; --cream:#faf7f0; --cream-dark:#f0ebe0;
@@ -483,7 +483,7 @@ html.kit-plein .context-block { background: transparent !important; border-left:
       <span class="ctrl-lbl" data-k="k-seed">N° de l’énoncé</span>
       <div class="seed-row"><input class="ctrl-inp w120" type="number" id="seed-input" placeholder="auto" min="1" max="99999999"><button type="button" class="btn-copy-seed" id="btn-copy-seed" onclick="copySeed(this)" title="Copier la seed active"><span data-kit="btnCopy">&#10697; Copier</span></button></div>
     </div>
-    <button type="button" class="btn-preset" onclick="loadPreset()"><span data-k="k-preset">Valeurs du cours</span></button>
+    <button type="button" class="btn-preset" onclick="loadPreset()"><span data-k="k-preset">Valeurs en vigueur (2026)</span></button>
     <button class="btn-gen" onclick="generateExercise(false)"><span data-k="k-gen">Générer</span></button>
 
     <div class="ctrl-sep"></div>
@@ -548,7 +548,7 @@ html.kit-plein .context-block { background: transparent !important; border-left:
       <div class="card-header"><span class="tag" data-k="k-tag-ex">Énoncé</span><h2 data-k="k-cardtitle">SASU contre micro-entreprise</h2></div>
       <div class="card-body">
         <div class="context-block" id="context-text"></div>
-        <p style="margin-bottom:.4rem; font-weight:600; color:var(--navy); text-align:left;" data-k="k-params">Paramètres fiscaux et sociaux applicables</p>
+        <p style="margin-bottom:.4rem; font-weight:600; color:var(--navy); text-align:left;" data-k="k-params">Paramètres fiscaux et sociaux retenus</p>
         <table class="exam-table" id="params-table"></table>
         <p style="margin-bottom:1rem; font-weight:600; color:var(--navy); text-align:left;" data-k="k-data">Situation de l'entrepreneur</p>
         <ul class="event-list" id="events-list"></ul>
@@ -582,7 +582,7 @@ const I18N = {
     "k-h1": "Choix de la structure juridique",
     "k-sub": "© Thomas Hossen – Version du 7 mars 2026",
     "k-seed": "N° de l’énoncé",
-    "k-preset": "Valeurs du cours",
+    "k-preset": "Valeurs en vigueur (2026)",
     "k-gen": "Générer",
     "k-paramnote": "PARAMÈTRES FISCAUX — LAISSER VIDE POUR UN TIRAGE ALÉATOIRE",
     "k-tis": "Taux d'IS (%)",
@@ -603,7 +603,7 @@ const I18N = {
     "k-cardtitle": "SASU contre micro-entreprise",
     "k-tag-sol": "Corrigé",
     "k-cardtitle2": "SASU contre micro-entreprise",
-    "k-params": "Paramètres fiscaux et sociaux applicables",
+    "k-params": "Paramètres fiscaux et sociaux retenus",
     "k-data": "Situation de l'entrepreneur",
     "k-work": "Travail à faire",
     "showSol": "Afficher le corrigé",
@@ -632,6 +632,7 @@ const I18N = {
       <tr><td class="txt-left">Versement libératoire de l'impôt sur le revenu (sur CA)</td><td class="pct">${fmtPct(D.tIR)}</td></tr>
       <tr><td class="txt-left">Taux de TVA applicable aux charges</td><td class="pct">${fmtPct(D.tTVA)}</td></tr>
       <tr><td class="txt-left">Seuil de chiffre d'affaires de la franchise en base de TVA</td><td class="pct">${formatMoney(D.seuilTVA)}</td></tr>
+      <tr><td class="txt-left" colspan="2" style="font-weight:400;">Sauf chargement des valeurs en vigueur, ces taux sont fictifs. En 2026 : impôt sur les sociétés au taux réduit de 15 % jusqu'à 42 500 € de bénéfice, prélèvement forfaitaire unique de 31,4 %, cotisations micro-sociales des prestations de services BNC de 25,6 %, versement libératoire de 2,2 %, TVA au taux normal de 20 %, franchise en base de 37 500 € pour les prestations de services.</td></tr>
       `;
     },
 
@@ -755,7 +756,7 @@ const I18N = {
     "k-h1": "Choice of Legal Structure",
     "k-sub": "© Thomas Hossen – Version of 7 March 2026",
     "k-seed": "Problem no.",
-    "k-preset": "Course values",
+    "k-preset": "Values in force (2026)",
     "k-gen": "Generate",
     "k-paramnote": "TAX PARAMETERS — LEAVE BLANK FOR A RANDOM DRAW",
     "k-tis": "Corporate tax (%)",
@@ -776,7 +777,7 @@ const I18N = {
     "k-cardtitle": "Single-shareholder company versus micro-enterprise",
     "k-tag-sol": "Solution",
     "k-cardtitle2": "Single-shareholder company versus micro-enterprise",
-    "k-params": "Applicable tax and social security parameters",
+    "k-params": "Tax and social security parameters used",
     "k-data": "The entrepreneur's situation",
     "k-work": "Required",
     "showSol": "Show solution",
@@ -805,6 +806,7 @@ const I18N = {
       <tr><td class="txt-left">Flat-rate settlement of income tax (on turnover)</td><td class="pct">${fmtPct(D.tIR)}</td></tr>
       <tr><td class="txt-left">VAT rate applicable to expenses</td><td class="pct">${fmtPct(D.tTVA)}</td></tr>
       <tr><td class="txt-left">Turnover threshold for the VAT basic exemption</td><td class="pct">${formatMoney(D.seuilTVA)}</td></tr>
+      <tr><td class="txt-left" colspan="2" style="font-weight:400;">Unless the values in force are loaded, these rates are fictitious. In 2026: corporate income tax at the reduced rate of 15% up to €42,500 of profit, single flat-rate levy of 31.4%, micro-social contributions on BNC services of 25.6%, flat-rate income tax settlement of 2.2%, standard VAT rate of 20%, VAT basic exemption threshold of €37,500 for services.</td></tr>
       `;
     },
 
@@ -992,7 +994,7 @@ function fmtPct(num) { return num.toLocaleString(I18N[LANG].locale, {minimumFrac
 function fmtDec(num) { return num.toLocaleString(I18N[LANG].locale, {minimumFractionDigits:0, maximumFractionDigits:4}); }
 
 /* Valeurs du cours (SASU vs micro-entreprise, prestations de services) */
-const PRESET = { is: 15, flat: 33, micro: 26.3, ir: 2.2, tva: 20, seuil: 37500 };
+const PRESET = { is: 15, flat: 31.4, micro: 25.6, ir: 2.2, tva: 20, seuil: 37500 };
 
 function loadPreset() {
     document.getElementById('p-is').value    = PRESET.is;
@@ -2139,7 +2141,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2187,7 +2189,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2202,10 +2204,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2759,9 +2761,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

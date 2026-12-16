@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Analyse Financière - Équilibre et Ratios</title>
+<title>Équilibre financier et ratios · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -603,7 +603,7 @@ Le montant total des ressources stables intègre des capitaux propres pour ${for
 
     // Commentaires des ratios
     let commentRatioCouv = ratio_couv > 1 ? "Ce ratio est supérieur à 1, confirmant la bonne orthodoxie financière de l'entreprise (les emplois longs sont financés par des capitaux longs)." : "Ce ratio est inférieur à 1, ce qui témoigne d'un grave déséquilibre structurel violant la règle de l'équilibre financier minimum.";
-    let commentRatioIndep = ratio_indep > 1 ? "L'entreprise possède une excellente autonomie financière puisque ses fonds propres sont supérieurs à son endettement externe. Elle conserve une capacité d'emprunt mobilisable." : "L'entreprise est fortement dépendante de ses créanciers bancaires, ses dettes surpassant ses capitaux propres. Cela l'expose à un fort risque de taux et limite ses futures levées de fonds.";
+    let commentRatioIndep = ratio_indep > 1 ? "L'entreprise possède une excellente autonomie financière puisque ses fonds propres sont supérieurs à son endettement externe. Elle conserve une capacité d'emprunt mobilisable." : "L'entreprise est fortement dépendante de ses créanciers bancaires, ses dettes surpassant ses capitaux propres. Cela réduit sa capacité d'endettement supplémentaire et la rend plus dépendante des conditions de crédit.";
 
     htmlSol += `<div class="calc-box">
         <span class="sol-sub">2. Analyse de la structure par les ratios</span>
@@ -726,7 +726,7 @@ The total amount of stable resources includes shareholders' equity of ${formatMo
 
     // Commentaires des ratios
     let commentRatioCouv = ratio_couv > 1 ? "This ratio is greater than 1, confirming the sound financial orthodoxy of the company (long-term uses are financed by long-term capital)." : "This ratio is lower than 1, which reveals a serious structural imbalance violating the rule of minimum financial equilibrium.";
-    let commentRatioIndep = ratio_indep > 1 ? "The company enjoys excellent financial autonomy since its equity exceeds its external debt. It retains a borrowing capacity it can still draw on." : "The company is heavily dependent on its banking creditors, its debt exceeding its equity. This exposes it to a high interest rate risk and limits its future fundraising.";
+    let commentRatioIndep = ratio_indep > 1 ? "The company enjoys excellent financial autonomy since its equity exceeds its external debt. It retains a borrowing capacity it can still draw on." : "The company is heavily dependent on its banking creditors, its debt exceeding its equity. This reduces its additional borrowing capacity and makes it more dependent on credit conditions.";
 
     htmlSol += `<div class="calc-box">
         <span class="sol-sub">2. Analysis of the structure through ratios</span>
@@ -880,7 +880,7 @@ function generateExercise(forceNew = false) {
     let total_passif = rs + pce + pche + tp; // Doit être égal à total_actif
 
     // Génération du CA pour le ratio en jours
-    let ca_ratio = randInt(50, 90) / 10; // BFRE représentera entre 50 et 90 jours
+    let ca_ratio = randInt(50, 90); // BFRE représentera entre 50 et 90 jours
     let ca = Math.round((bfre * 360) / ca_ratio / 1000) * 1000; 
     if (ca <= 0) ca = ace * 5; // Sécurité si BFRE négatif (rare mais possible)
 
@@ -1952,7 +1952,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2000,7 +2000,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2015,10 +2015,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2572,9 +2572,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

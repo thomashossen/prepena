@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Finance d'Entreprise - Coût du Capital</title>
+<title>Coût du capital et effet de levier · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -597,14 +597,14 @@ const I18N = {
         La formule de l'effet de levier relie cette rentabilité économique à la rentabilité financière — celle que perçoivent effectivement les actionnaires — par l'intermédiaire du ratio d'endettement $\\frac{D}{CP}$ et du coût de la dette net d'impôt $i$ calculé à la question 2 :
         <div class="math-formula">\\[R_f = R_e + (R_e - i) \\times \\frac{D}{CP}\\]</div>
         Avec $\\frac{D}{CP} = \\frac{${texI(dette)}}{${texI(E)}} = ${texBeta(DCP)}$, il vient $R_f = ${texM(RePct)}\\,\\% + (${texM(RePct)}\\,\\% - ${texM(iPct)}\\,\\%) \\times ${texBeta(DCP)} = ${texM(RfPct)}\\,\\%$.<br><br>
-        On vérifie ce résultat par un calcul direct. Les frais financiers de l'exercice s'élèvent à $k_d \\times D = ${texM(kdPct)}\\,\\% \\times ${texI(dette)} = ${texM(interestExpense)}$ millions d'euros, ce qui donne un résultat net de $(EBIT - \\text{frais financiers}) \\times (1-\\text{IS}) = (${texI(EBIT)} - ${texM(interestExpense)}) \\times (1-25\\,\\%) = ${texM(netIncome)}$ millions d'euros, soit une rentabilité financière directe de $\\frac{${texM(netIncome)}}{${texI(E)}} = ${texM(RfDirectPct)}\\,\\%$ : un résultat rigoureusement identique à celui obtenu par la formule de l'effet de levier, aux arrondis d'affichage près.
+        On vérifie ce résultat par un calcul direct. Les frais financiers de l'exercice s'élèvent à $k_d \\times D = ${texM(kdPct)}\\,\\% \\times ${texI(dette)} = ${texM(interestExpense)}$ million${interestExpense >= 2 ? 's' : ''} d'euros, ce qui donne un résultat net de $(EBIT - \\text{frais financiers}) \\times (1-\\text{IS}) = (${texI(EBIT)} - ${texM(interestExpense)}) \\times (1-25\\,\\%) = ${texM(netIncome)}$ millions d'euros, soit une rentabilité financière directe de $\\frac{${texM(netIncome)}}{${texI(E)}} = ${texM(RfDirectPct)}\\,\\%$ : un résultat rigoureusement identique à celui obtenu par la formule de l'effet de levier, aux arrondis d'affichage près.
       </div>`;
 
       s += `<div class="calc-box">
         <span class="sol-sub">5. Interprétation</span>
         ${levierPositif
-          ? `L'effet de levier est ici <strong>positif</strong>, puisque la rentabilité économique nette d'impôt (${fmtNb(RePct,2)} %) excède le coût de la dette net d'impôt (${fmtNb(iPct,2)} %) : chaque euro supplémentaire emprunté rapporte donc davantage qu'il ne coûte à l'entreprise. C'est cet écart favorable qui tire la rentabilité financière (${fmtNb(RfPct,2)} %) au-dessus de la rentabilité économique. L'endettement profite ainsi aux actionnaires de Héliode Énergie, et cet effet est d'autant plus marqué que le ratio d'endettement $D/CP=${texBeta(DCP)}$ est élevé.`
-          : `L'effet de levier est ici <strong>négatif</strong>, puisque la rentabilité économique nette d'impôt (${fmtNb(RePct,2)} %) est inférieure au coût de la dette net d'impôt (${fmtNb(iPct,2)} %) : chaque euro supplémentaire emprunté coûte alors plus qu'il ne rapporte à l'entreprise. C'est cet écart défavorable qui abaisse la rentabilité financière (${fmtNb(RfPct,2)} %) en dessous de la rentabilité économique. L'endettement nuit ainsi aux actionnaires de Héliode Énergie, et cette pénalisation est d'autant plus forte que le ratio d'endettement $D/CP=${texBeta(DCP)}$ est élevé : un désendettement partiel serait ici préférable.`}
+          ? `L'effet de levier est ici <strong>positif</strong>, puisque la rentabilité économique nette d'impôt (${fmtNb(RePct,2)} %) excède le coût de la dette net d'impôt (${fmtNb(iPct,2)} %) : chaque euro supplémentaire emprunté rapporte donc davantage qu'il ne coûte à l'entreprise. C'est cet écart favorable qui tire la rentabilité financière (${fmtNb(RfPct,2)} %) au-dessus de la rentabilité économique. L'endettement profite ainsi aux actionnaires de Héliode Énergie, et cet effet croît avec le ratio d'endettement (ici $D/CP=${texBeta(DCP)}$).`
+          : `L'effet de levier est ici <strong>négatif</strong>, puisque la rentabilité économique nette d'impôt (${fmtNb(RePct,2)} %) est inférieure au coût de la dette net d'impôt (${fmtNb(iPct,2)} %) : chaque euro supplémentaire emprunté coûte alors plus qu'il ne rapporte à l'entreprise. C'est cet écart défavorable qui abaisse la rentabilité financière (${fmtNb(RfPct,2)} %) en dessous de la rentabilité économique. L'endettement nuit ainsi aux actionnaires de Héliode Énergie, et cette pénalisation croît avec le ratio d'endettement (ici $D/CP=${texBeta(DCP)}$) : un désendettement partiel serait ici préférable.`}
       </div>`;
 
       s += `<div class="persp-box">
@@ -713,8 +713,8 @@ const I18N = {
       s += `<div class="calc-box">
         <span class="sol-sub">5. Interpretation</span>
         ${levierPositif
-          ? `Financial leverage is <strong>positive</strong> here, since the after-tax return on capital employed (${fmtNb(RePct,2)} %) exceeds the after-tax cost of debt (${fmtNb(iPct,2)} %): every additional euro borrowed earns more than it costs the firm. It is this favourable gap that pulls the return on equity (${fmtNb(RfPct,2)} %) above the return on capital employed. Debt therefore benefits Héliode Énergie's shareholders, and this effect is stronger the higher the debt-to-equity ratio $D/E=${texBeta(DCP)}$.`
-          : `Financial leverage is <strong>negative</strong> here, since the after-tax return on capital employed (${fmtNb(RePct,2)} %) is lower than the after-tax cost of debt (${fmtNb(iPct,2)} %): every additional euro borrowed costs more than it earns the firm. It is this unfavourable gap that pulls the return on equity (${fmtNb(RfPct,2)} %) below the return on capital employed. Debt therefore harms Héliode Énergie's shareholders here, and this penalty is stronger the higher the debt-to-equity ratio $D/E=${texBeta(DCP)}$: a partial deleveraging would be preferable in this case.`}
+          ? `Financial leverage is <strong>positive</strong> here, since the after-tax return on capital employed (${fmtNb(RePct,2)} %) exceeds the after-tax cost of debt (${fmtNb(iPct,2)} %): every additional euro borrowed earns more than it costs the firm. It is this favourable gap that pulls the return on equity (${fmtNb(RfPct,2)} %) above the return on capital employed. Debt therefore benefits Héliode Énergie's shareholders, and this effect grows with the debt-to-equity ratio (here $D/E=${texBeta(DCP)}$).`
+          : `Financial leverage is <strong>negative</strong> here, since the after-tax return on capital employed (${fmtNb(RePct,2)} %) is lower than the after-tax cost of debt (${fmtNb(iPct,2)} %): every additional euro borrowed costs more than it earns the firm. It is this unfavourable gap that pulls the return on equity (${fmtNb(RfPct,2)} %) below the return on capital employed. Debt therefore harms Héliode Énergie's shareholders here, and this penalty grows with the debt-to-equity ratio (here $D/E=${texBeta(DCP)}$): a partial deleveraging would be preferable in this case.`}
       </div>`;
 
       s += `<div class="persp-box">
@@ -1930,7 +1930,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -1978,7 +1978,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -1993,10 +1993,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2550,9 +2550,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

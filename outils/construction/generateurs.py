@@ -6,7 +6,8 @@ import os, re, shutil
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.abspath(os.path.join(ICI, '..', '..'))
-ECOGEST = os.environ.get('PREPENA_ECOGEST', '/home/claude/src/ecogest/ecogest-main')
+# sources des générateurs : copie d'ecogest relue et corrigée pour le site (16 décembre 2026)
+ECOGEST = os.environ.get('PREPENA_ECOGEST', os.path.join(ICI, 'generateurs_src'))
 ECONO = os.environ.get('PREPENA_ECO', '/home/claude/src/econometrie/econometrie-main')
 
 # générateur -> (titre court, pages du cours où il est proposé)
@@ -15,7 +16,8 @@ GENERATEURS = {
     'mcaf1': ('Choix d’investissement', ['inv-exo']),
     'mcaf6': ('Coût du capital et effet de levier', ['cmpc-exo']),
     'mcaf7': ('Valorisation par les flux de trésorerie actualisés', ['dcf-exo']),
-    'mcaf2': ('Prêts bancaires : amortissement, annuités, différé', ['amor-const-exo', 'ann-cons-exo', 'diff-exo']),
+    'mcaf2': ('Prêts bancaires : amortissement, annuités, différé', ['amor-const-exo', 'ann-cons-exo', 'diff-exo', 'liss-exo', 'pret-carte-exo']),
+    'mcaf4': ('Capacité d’emprunt et arbitrage immobilier', ['cap-empr-exo']),
     'mcaf8': ('Coût de la dette à court terme', ['fin-forme-exo']),
     'mcaf3': ('Évaluation des actifs financiers', ['obl-fix-exo', 'gor-sha-exo', 'capm-exo']),
     'mcaf5': ('Frontière efficiente et droite de marché des capitaux', ['fro-eff-exo']),
@@ -58,6 +60,11 @@ GENERATEURS = {
 # exercices statiques du LaTeX remplacés par le problème correspondant (chapitre 4 : finance ; chapitre 5 : croissance et cycles), pour éviter les doublons
 REMPLACES = {lab for code, (t, labs) in GENERATEURS.items() for lab in labs
              if code.startswith(('mcaf', 'der', 'cycl'))}
+# problèmes placés sur une autre page que celle de leurs exercices d'origine (générateur -> titre de page)
+PAGE_IMPOSEE = {
+    'der2': "Détermination du prix d'une option européenne",   # le modèle binomial y est exposé (demande de l'auteur, 16 décembre 2026)
+    'der5': "L'engagement directionnel ferme: \\emph{futures} et \\emph{forwards}",   # une seule fois, là où sont traités futures et forwards (il figurait aussi en 4.3.2.3)
+}
 # placement par page pour les générateurs sans exercice du LaTeX correspondant (titre de page -> générateurs)
 PAR_PAGE = {
     "Décision d'achats et coûts de stockage": ['gest5'],
@@ -118,6 +125,8 @@ def theme_css():
     for a, b in rep:
         src = src.replace(a, b)
     src = src + CORRIGE_CSS
+    # en-têtes de tableaux en capitales : la casse des formules ne doit pas changer (T_i ≠ T_I)
+    src = src + '\nmjx-container, mjx-container * { text-transform: none !important; letter-spacing: normal !important; }\n'
     # pleine page : même allègement qu'en page de cours (règles « kit-embed » dupliquées en « kit-plein »)
     regles = re.findall(r'([^{}]*html\.kit-embed[^{}]*)\{([^{}]*)\}', src)
     plein = ''.join(sel.replace('html.kit-embed', 'html.kit-plein') + '{' + corps + '}\n' for sel, corps in regles
@@ -301,9 +310,25 @@ CORRIGE_JS = r"""
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;
@@ -364,9 +389,20 @@ def copier():
         plein = '\n'.join(l.replace('html.kit-embed', 'html.kit-plein') for l in CSS_EMBED.strip().split('\n')
                           if l.startswith('html.kit-embed') and 'header .header-top' not in l and 'header {' not in l and 'body { min-height' not in l)
         s = s.replace('</head>', f'<style>{CSS_EMBED}\n{plein}</style>\n<link rel="stylesheet" href="../assets/css/generateur-theme.css">\n</head>', 1)
+        # module typographique d'ECOGEST : Literata n'a pas d'espace fine insécable (U+202F), rendue sans largeur ;
+        # on emploie l'espace insécable, comme dans le cours, et la regex des milliers traite tous les groupes (sans chevauchement)
+        for a, b in [("var NBSP = '\\u00a0', NNBSP = '\\u202f';", "var NBSP = '\\u00a0', NNBSP = '\\u00a0';"),
+                     ("L === 'fr' ? '$1\\u202f' : '$1,'", "L === 'fr' ? '$1\\u00a0' : '$1,'"),
+                     ("s = s.replace(/(\\d)[ \\u00a0\\u202f](\\d{3})(?![\\d])/g, '$1' + NNBSP + '$2');",
+                      "s = s.replace(/(?<=\\d)[ \\u00a0\\u202f](?=\\d{3}(?!\\d))/g, NNBSP);"),
+                     ("s = s.replace(/(\\d)[ \\u00a0\\u202f](\\d{3})(?![\\d])/g, '$1,$2');",
+                      "s = s.replace(/(?<=\\d)[ \\u00a0\\u202f](?=\\d{3}(?!\\d))/g, ',');")]:
+            s = s.replace(a, b)
         for a, b in [('Seed de reproductibilité', 'N° de l’énoncé'), ('Seed active :', 'N° :'), ('Seed active', 'N°'), ('>Seed<', '>N°<'),
                      ('Reproducibility seed', 'Problem no.'), ('Active seed:', 'No.:')]:
             s = s.replace(a, b)
+        # titre d'onglet : celui du générateur (certains fichiers d'origine portent un titre erroné, ex. mcaf4)
+        s = re.sub(r'<title>[^<]*</title>', lambda m: '<title>' + GENERATEURS[code][0] + ' · Prép’ENA</title>', s, count=1)
         open(os.path.join(out, code + '.html'), 'w', encoding='utf-8').write(s)
     return GENERATEURS, PAR_PAGE
 

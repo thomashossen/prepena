@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Macroéconomie - Arbitrage entre inflation et chômage</title>
+<title>Arbitrage entre inflation et chômage · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -1382,19 +1382,27 @@ function generateExercise(forceNew = false) {
     /* --- commentaire de la trajectoire --- */
     const above = u0 > ustar;
     const tPre = Math.max(1, tCross - 1);
+    const inverse = above ? us[1] > u0 : us[1] < u0;
+    const sensPi = pis[1] > pi0 ? 1 : -1;
+    let tPi = 1;
+    while (tPi < NT && sensPi * (pis[tPi + 1] - pis[tPi]) > 0) tPi++;
     let narrative;
     if (LANG === 'fr') {
         narrative = tCross === 1
             ? `Le chômage franchit sa valeur stationnaire dès le premier trimestre, en passant de ${sh2(u0)}&nbsp;% à ${sh2(us[1])}&nbsp;%. `
-            : `Le chômage ${above ? `reflue` : `progresse`} d'abord régulièrement, passant de ${sh2(u0)}&nbsp;% à ${sh2(us[tPre])}&nbsp;% en ${tPre} trimestre${tPre > 1 ? 's' : ''}, puis franchit sa valeur stationnaire au trimestre ${tCross}. `;
+            : (inverse
+              ? `Le chômage commence par ${above ? `augmenter` : `diminuer`}, à ${sh2(us[1])}&nbsp;% au premier trimestre, puis ${tPre > 1 ? `${above ? `reflue` : `remonte`} jusqu'à ${sh2(us[tPre])}&nbsp;% au trimestre ${tPre} et franchit` : `franchit`} sa valeur stationnaire au trimestre ${tCross}. `
+              : `Le chômage ${above ? `reflue` : `progresse`} d'abord régulièrement, passant de ${sh2(u0)}&nbsp;% à ${sh2(us[tPre])}&nbsp;% en ${tPre} trimestre${tPre > 1 ? 's' : ''}, puis franchit sa valeur stationnaire au trimestre ${tCross}. `);
         narrative += `L'ajustement dépasse donc la cible : le chômage ${above ? `descend jusqu'à` : `monte jusqu'à`} ${sh2(us[tExtr])}&nbsp;% au trimestre ${tExtr}, avant de revenir vers $u^*$. `;
-        narrative += `L'inflation suit un mouvement décalé d'un quart de cycle : elle ${pis[1] > pi0 ? `commence par s'accélérer` : `commence par ralentir`}, atteint ${sh2(pis[tExtr])}&nbsp;% au trimestre ${tExtr}, puis converge vers $\\pi^* = ${texN(pistar)}$&nbsp;%. Au trimestre ${NT}, le couple $(u_t, \\pi_t)$ vaut déjà $(${texM(us[NT], 2)}\\,;\\ ${texM(pis[NT], 2)})$, à comparer à $(${texN(ustar)}\\,;\\ ${texN(pistar)})$.`;
+        narrative += `L'inflation suit un mouvement décalé d'un quart de cycle : elle ${pis[1] > pi0 ? `commence par s'accélérer` : `commence par ralentir`}, atteint ${pis[1] > pi0 ? `un point haut` : `un point bas`} de ${sh2(pis[tPi])}&nbsp;% au trimestre ${tPi}, puis converge vers $\\pi^* = ${texN(pistar)}$&nbsp;%. Au trimestre ${NT}, le couple $(u_t, \\pi_t)$ vaut $(${texM(us[NT], 2)}\\,;\\ ${texM(pis[NT], 2)})$, à comparer à $(${texN(ustar)}\\,;\\ ${texN(pistar)})$.`;
     } else {
         narrative = tCross === 1
             ? `Unemployment crosses its steady-state value as early as the first quarter, moving from ${sh2(u0)}% to ${sh2(us[1])}%. `
-            : `Unemployment first ${above ? `declines` : `rises`} steadily, moving from ${sh2(u0)}% to ${sh2(us[tPre])}% over ${tPre} quarter${tPre > 1 ? 's' : ''}, then crosses its steady-state value in quarter ${tCross}. `;
+            : (inverse
+              ? `Unemployment first ${above ? `rises` : `falls`}, to ${sh2(us[1])}% in the first quarter, then ${tPre > 1 ? `${above ? `declines` : `rises`} to ${sh2(us[tPre])}% in quarter ${tPre} and crosses` : `crosses`} its steady-state value in quarter ${tCross}. `
+              : `Unemployment first ${above ? `declines` : `rises`} steadily, moving from ${sh2(u0)}% to ${sh2(us[tPre])}% over ${tPre} quarter${tPre > 1 ? 's' : ''}, then crosses its steady-state value in quarter ${tCross}. `);
         narrative += `The adjustment therefore overshoots: unemployment ${above ? `falls to` : `climbs to`} ${sh2(us[tExtr])}% in quarter ${tExtr} before drifting back towards $u^*$. `;
-        narrative += `Inflation follows one quarter-cycle behind: it ${pis[1] > pi0 ? `first accelerates` : `first slows down`}, reaching ${sh2(pis[tExtr])}% in quarter ${tExtr}, then converges to $\\pi^* = ${texN(pistar)}$%. By quarter ${NT} the pair $(u_t, \\pi_t)$ already stands at $(${texM(us[NT], 2)};\\ ${texM(pis[NT], 2)})$, to be compared with $(${texN(ustar)};\\ ${texN(pistar)})$.`;
+        narrative += `Inflation follows one quarter-cycle behind: it ${pis[1] > pi0 ? `first accelerates` : `first slows down`}, reaching a ${pis[1] > pi0 ? `peak` : `trough`} of ${sh2(pis[tPi])}% in quarter ${tPi}, then converges to $\\pi^* = ${texN(pistar)}$%. By quarter ${NT} the pair $(u_t, \\pi_t)$ stands at $(${texM(us[NT], 2)};\\ ${texM(pis[NT], 2)})$, to be compared with $(${texN(ustar)};\\ ${texN(pistar)})$.`;
     }
 
     const D = {
@@ -2461,7 +2469,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2509,7 +2517,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2524,10 +2532,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -3081,9 +3089,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

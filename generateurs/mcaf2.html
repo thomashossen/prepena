@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Finance - Prêts Bancaires</title>
+<title>Prêts bancaires : amortissement, annuités, différé · Prép’ENA</title>
 <script>window.MathJax=window.MathJax||{};window.MathJax.options=window.MathJax.options||{};window.MathJax.options.enableAssistiveMml=true;</script>
 <script id="MathJax-script" async src="../assets/vendor/mathjax/tex-mml-chtml.js"></script>
 <script>
@@ -546,8 +546,8 @@ const I18N = {
       function(P) { return `<li><strong>Dossier 1 — Amortissement constant.</strong> L'entreprise souscrit un emprunt de ${formatMoney(P.c1)} remboursable sur ${P.n1} ans au taux annuel de ${P.r1*100} %, avec la méthode des amortissements constants du capital. Établissez le tableau d'amortissement.</li>`; },
       function(P) { return `<li><strong>Dossier 2 — Annuités constantes.</strong> L'entreprise souscrit un emprunt de ${formatMoney(P.c2)} remboursable sur ${P.n2} ans au taux annuel de ${P.r2*100} %, avec la méthode des annuités constantes. Établissez le tableau d'amortissement.</li>`; },
       function(P) { return `<li><strong>Dossier 3 — Prêt à la carte.</strong> L'entreprise souscrit un emprunt de ${formatMoney(P.c3)} sur ${P.n3} ans au taux de ${P.r3*100} %. Le banquier autorise un amortissement flexible du capital. L'entreprise décide d'amortir ${P.amorts3_str}. Établissez le tableau de remboursement.</li>`; },
-      function(P) { return `<li><strong>Dossier 4 — Lissage de crédits.</strong> L'entreprise finance un projet immobilier avec une combinaison de deux prêts. Le premier est un prêt classique de ${formatMoney(P.c4_main)} sur ${P.n4_main} ans au taux de ${(P.r4*100).toLocaleString('fr-FR', {minimumFractionDigits:1, maximumFractionDigits:2})} %. Le second est un prêt aidé à taux zéro (PTZ) de ${formatMoney(P.c4_ptz)} remboursable sur ${P.n4_ptz} ans par annuités constantes avec un différé de remboursement de ${P.d4_ptz} an(s). La banque propose un lissage, c'est-à-dire une annuité globale (PTZ et prêt à annuités constantes) strictement constante sur les ${P.n4_main} années. Calculez le montant de cette annuité globale lissée.</li>`; },
-      function(P) { return `<li><strong>Dossier 5 — Différé de paiement total.</strong> L'entreprise souscrit un emprunt de ${formatMoney(P.c5)} au taux de ${P.r5*100} %. Le contrat prévoit un différé de paiement total (franchise totale) de ${P.n5_diff} an(s), suivi d'un remboursement par annuités constantes sur les ${P.n5_amort} années suivantes. Établissez le tableau d'amortissement complet sur la durée totale du contrat.</li>`; }
+      function(P) { return `<li><strong>Dossier 4 — Lissage de crédits.</strong> L'entreprise finance un projet immobilier avec une combinaison de deux prêts. Le premier est un prêt classique de ${formatMoney(P.c4_main)} sur ${P.n4_main} ans au taux de ${(P.r4*100).toLocaleString('fr-FR', {minimumFractionDigits:1, maximumFractionDigits:2})} %. Le second est un prêt aidé à taux zéro (PTZ) de ${formatMoney(P.c4_ptz)} remboursable sur ${P.n4_ptz} ans par annuités constantes avec un différé de remboursement de ${P.d4_ptz} an${P.d4_ptz > 1 ? 's' : ''}. La banque propose un lissage, c'est-à-dire une annuité globale (PTZ et prêt à annuités constantes) strictement constante sur les ${P.n4_main} années. Calculez le montant de cette annuité globale lissée.</li>`; },
+      function(P) { return `<li><strong>Dossier 5 — Différé de paiement total.</strong> L'entreprise souscrit un emprunt de ${formatMoney(P.c5)} au taux de ${P.r5*100} %. Le contrat prévoit un différé de paiement total (franchise totale) de ${P.n5_diff} an${P.n5_diff > 1 ? 's' : ''}, suivi d'un remboursement par annuités constantes sur les ${P.n5_amort} années suivantes. Établissez le tableau d'amortissement complet sur la durée totale du contrat.</li>`; }
     ],
 
     context: function(P) { return `
@@ -555,9 +555,9 @@ const I18N = {
     `; },
     sol1Head: function(P) { return `<div class="calc-box">
         <span class="sol-sub">Dossier 1 — Emprunt par amortissement constant</span>
-        Pour un prêt par amortissements constants, chaque année l'emprunteur rembourse une part strictement identique du capital initial. Cet amortissement constant $A$ est déterminé par la simple division du capital emprunté par la durée totale, soit $A = \\frac{E}{n} = \\frac{${texM(P.c1)}}{${P.n1}} = ${texM(P.amortC1)}\\text{ euros}$, où $E$ est le capital emprunté et $n$ la durée de l'emprunt. L'intérêt de chaque année est calculé sur le capital restant dû au début de l'année au taux effectif de $${P.r1*100}\\,\\%$. L'annuité versée à la banque est obtenue par addition ($A + \\text{intérêt}$). La valeur nette est mise à jour en fin d'année. Plus précisément :
+        Pour un prêt par amortissements constants, chaque année l'emprunteur rembourse une part strictement identique du capital initial. Cet amortissement constant $A$ est déterminé par la simple division du capital emprunté par la durée totale, soit $A = \\frac{E}{n} = \\frac{${texM(P.c1)}}{${P.n1}} = ${texM(P.amortC1)}\\text{ euros}$, où $E$ est le capital emprunté et $n$ la durée de l'emprunt. L'intérêt de chaque année est calculé sur le capital restant dû au début de l'année au taux effectif de $${P.r1*100}\\,\\%$. L'annuité versée à la banque est obtenue par addition ($A + \\text{intérêt}$). Le capital restant dû est mis à jour en fin d'année. Plus précisément :
         <ul class="event-list" style="margin-top:1rem; margin-bottom:1rem;">`; },
-    sol1Item: function(P, R) { return `<li><strong>Année ${R.y}.</strong> L'intérêt de l'année est obtenu en multipliant le capital restant dû au début de la période par le taux d'intérêt annuel, soit $${texM(R.capStart)}\\times ${texR(P.r1)}=${texM(R.int)}$ euros. L'amortissement fixe étant de $${texM(R.amort)}$ euros, l'annuité exigée s'élève à $${texM(R.amort)}+${texM(R.int)}=${texM(R.annuity)}$ euros. La valeur nette comptable en fin d'année, c'est-à-dire le capital restant dû, s'établit ainsi à $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
+    sol1Item: function(P, R) { return `<li><strong>Année ${R.y}.</strong> L'intérêt de l'année est obtenu en multipliant le capital restant dû au début de la période par le taux d'intérêt annuel, soit $${texM(R.capStart)}\\times ${texR(P.r1)}=${texM(R.int)}$ euros. L'amortissement fixe étant de $${texM(R.amort)}$ euros, l'annuité exigée s'élève à $${texM(R.amort)}+${texM(R.int)}=${texM(R.annuity)}$ euros. Le capital restant dû en fin d'année s'établit ainsi à $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
     sol1Tail: function(P) { return `</ul>
         Le total des intérêts versés sur ${P.n1} ans est donc de $${texM(P.sumInt1)}$ euros. Le tableau complet s'établit comme suit :
     </div>`; },
@@ -565,10 +565,10 @@ const I18N = {
         <span class="sol-sub">Dossier 2 — Emprunt par annuités constantes</span>
         Pour un prêt à annuités constantes, chaque année l'emprunteur rembourse la même somme fixe. Cette annuité $a$ est déterminée par la formule d'actualisation d'une rente :
         <div class="math-formula">\\[a = \\frac{iE}{1-(1+i)^{-n}} = \\frac{${texR(P.r2)}\\times ${texI(P.c2)}}{1-(1+${texR(P.r2)})^{-${P.n2}}} \\approx ${texM(P.annC2)}\\text{ euros}\\]</div>
-        où $E$ est le capital emprunté, $i$ le taux d'intérêt et $n$ la durée de l'emprunt. L'intérêt de chaque année est calculé sur le capital restant dû au début de l'année au taux effectif de $${P.r2*100}\\,\\%$. L'amortissement est obtenu par différence ($a - \\text{intérêt}$). La valeur nette est mise à jour en fin d'année. Plus précisément :
+        où $E$ est le capital emprunté, $i$ le taux d'intérêt et $n$ la durée de l'emprunt. L'intérêt de chaque année est calculé sur le capital restant dû au début de l'année au taux effectif de $${P.r2*100}\\,\\%$. L'amortissement est obtenu par différence ($a - \\text{intérêt}$). Le capital restant dû est mis à jour en fin d'année. Plus précisément :
         <ul class="event-list" style="margin-top:1rem; margin-bottom:1rem;">`; },
     sol2ItemLast: function(P, R) { return `<li><strong>Année ${R.y}.</strong> L'intérêt final de la dernière année est calculé sur le solde résiduel, soit $${texM(R.capStart)}\\times ${texR(P.r2)}=${texM(R.int)}$ euros. Le dernier amortissement de $${texM(R.annuity)}-${texM(R.int)}=${texM(R.amort)}$ euros clôture le prêt (cet amortissement peut être ajusté de quelques centimes du fait des arrondis successifs). Le capital restant dû est ainsi réduit à $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros, confirmant le remboursement intégral de l'emprunt.</li>`; },
-    sol2Item: function(P, R) { return `<li><strong>Année ${R.y}.</strong> L'intérêt de l'année est obtenu en multipliant le capital restant dû au début de la période par le taux, soit $${texM(R.capStart)}\\times ${texR(P.r2)}=${texM(R.int)}$ euros. L'annuité fixe étant de $${texM(P.annC2)}$ euros, l'amortissement s'élève à $${texM(P.annC2)}-${texM(R.int)}=${texM(R.amort)}$ euros. La valeur nette comptable en fin d'année s'établit ainsi à $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
+    sol2Item: function(P, R) { return `<li><strong>Année ${R.y}.</strong> L'intérêt de l'année est obtenu en multipliant le capital restant dû au début de la période par le taux, soit $${texM(R.capStart)}\\times ${texR(P.r2)}=${texM(R.int)}$ euros. L'annuité fixe étant de $${texM(P.annC2)}$ euros, l'amortissement s'élève à $${texM(P.annC2)}-${texM(R.int)}=${texM(R.amort)}$ euros. Le capital restant dû en fin d'année s'établit ainsi à $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
     sol2Tail: function(P) { return `</ul>
         Le total des intérêts versés sur ${P.n2} ans est donc de $${texM(P.sumInt2)}$ euros. Le tableau complet s'établit comme suit :
     </div>`; },
@@ -582,19 +582,19 @@ const I18N = {
     </div>`; },
     sol4: function(P) { return `<div class="calc-box">
         <span class="sol-sub">Dossier 4 — Lissage de crédits avec différé</span>
-        Le lissage consiste à rendre l'effort de remboursement global strictement constant pour l'entreprise sur toute la durée du financement le plus long (soit ${P.n4_main} ans). L'annuité du prêt à taux zéro $a_1$ est d'abord déterminée par la division du capital par la durée d'amortissement propre au PTZ, soit $a_1 = \\frac{${texI(P.c4_ptz)}}{${P.n4_ptz}} = ${texI(P.a4_ptz)}\\text{ euros}$.
+        Le lissage consiste à rendre l'effort de remboursement global strictement constant pour l'entreprise sur toute la durée du financement le plus long (soit ${P.n4_main} ans). L'annuité du prêt à taux zéro $a_1$ est d'abord déterminée par la division du capital par la durée d'amortissement propre au PTZ, soit $a_1 = \\frac{${texI(P.c4_ptz)}}{${P.n4_ptz}} = ${texM(P.a4_ptz)}\\text{ euros}$.
         L'annuité constante (ou lissée) $a^*$ pour le prêt principal ainsi que les prêts secondaires sur toute la durée du prêt principal vérifie l'équation générale :
         <div class="math-formula">\\[a^* := \\frac{1}{1-(1+i_0)^{-n_0}}\\left(i_0 E_0 + \\sum_{k=1}^{N} a_k (1+i_0)^{-d_k}\\left(1-(1+i_0)^{-n_k}\\right)\\right)\\]</div>
         où $E_0$ représente le capital du prêt principal, $i_0$ son taux d'intérêt, $n_0$ sa durée. Pour chaque prêt secondaire $k$, $a_k$ est son annuité, $d_k$ son différé, et $n_k$ sa durée de remboursement. L'application numérique précise avec nos paramètres s'établit au centime d'euro près de la façon suivante :
-        <div class="math-formula">\\[a^* := \\frac{1}{1-(1+${texR(P.r4)})^{-${P.n4_main}}}\\times \\left(${texI(P.c4_main)}\\times ${texR(P.r4)} + ${texI(P.a4_ptz)}\\times(1+${texR(P.r4)})^{-${P.d4_ptz}}\\times\\left(1-(1+${texR(P.r4)})^{-${P.n4_ptz}}\\right)\\right) \\approx ${texM(P.smoothedAnnuity)}\\]</div>
-        Pendant la période de remboursement croisé, l'entreprise paiera cette annuité globale lissée $a^*$ (qui couvrira intégralement l'échéance du PTZ et une part réduite du prêt principal), puis continuera de payer exactement cette même annuité au titre du prêt principal seul lors de la dernière phase de l'emprunt.
+        <div class="math-formula">\\[a^* := \\frac{1}{1-(1+${texR(P.r4)})^{-${P.n4_main}}}\\times \\left(${texI(P.c4_main)}\\times ${texR(P.r4)} + ${texM(P.a4_ptz)}\\times(1+${texR(P.r4)})^{-${P.d4_ptz}}\\times\\left(1-(1+${texR(P.r4)})^{-${P.n4_ptz}}\\right)\\right) \\approx ${texM(P.smoothedAnnuity)}\\]</div>
+        Pendant le différé du PTZ (${P.d4_ptz === 1 ? 'la première année' : 'les ' + P.d4_ptz + ' premières années'}), l'annuité lissée $a^*$ est entièrement consacrée au prêt principal ; ensuite, elle couvre intégralement l'échéance du PTZ, $a_1$, et le solde $a^* - a_1$ rembourse le prêt principal, jusqu'au terme commun des deux prêts.
     </div>`; },
     sol5Head: function(P) { return `<div class="calc-box">
         <span class="sol-sub">Dossier 5 — Emprunt avec différé de paiement total</span>
         Un différé de paiement total (franchise totale) signifie que l'emprunteur ne paie absolument rien à la banque durant les $n_d = ${P.n5_diff}$ premières années. Cependant, les intérêts courent toujours au taux souscrit $i = ${P.r5*100}\\,\\%$. Ne pouvant être payés, ils sont capitalisés et ajoutés à la dette principale (amortissement négatif), ce qui augmente le capital (phénomène d'anatocisme). À l'issue du différé, une annuité constante $A$ est calculée sur cette nouvelle base pour la durée d'amortissement restante $n_a = ${P.n5_amort}$. Plus précisément :
         <ul class="event-list" style="margin-top:1rem; margin-bottom:1rem;">`; },
     sol5ItemDiff: function(P, R) { return `<li><strong>Année ${R.y} (période de différé).</strong> L'intérêt dû est de $${texM(R.capStart)}\\times ${texR(P.r5)}=${texM(R.int)}$ euros. L'annuité versée étant nulle ($0{.}00$), l'amortissement est négatif et s'élève à $-${texM(R.int)}$ euros. Le capital restant dû en fin d'année s'alourdit à $${texM(R.capStart)}+${texM(R.int)}=${texM(R.capEnd)}$ euros.</li>`; },
-    sol5ItemAmort: function(P, R) { return `<li><strong>Année ${R.y} ${R.label}.</strong> La nouvelle base de calcul est de $${texM(P.capAmortStart)}$ euros. L'intérêt de l'année est de $${texM(R.capStart)}\\times ${texR(P.r5)}=${texM(R.int)}$ euros. L'annuité théorique calculée sur ${P.n5_amort} ans est de $${texM(P.annC5)}$ euros. L'amortissement est donc $${texM(P.annC5)}-${texM(R.int)}=${texM(R.amort)}$ euros. Le capital restant dû passe à $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
+    sol5ItemAmort: function(P, R) { return `<li><strong>Année ${R.y} ${R.label}.</strong> ${R.y === P.n5_diff + 1 ? `La nouvelle base de calcul est de $${texM(P.capAmortStart)}$ euros. ` : ''}L'intérêt de l'année est de $${texM(R.capStart)}\\times ${texR(P.r5)}=${texM(R.int)}$ euros. L'annuité théorique calculée sur ${P.n5_amort} ans est de $${texM(P.annC5)}$ euros. L'amortissement est donc $${texM(P.annC5)}-${texM(R.int)}=${texM(R.amort)}$ euros. Le capital restant dû passe à $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
     sol5Tail: function(P) { return `</ul>
         Le tableau décrivant rigoureusement les deux phases successives est présenté ci-dessous :
     </div>`; }
@@ -645,8 +645,8 @@ const I18N = {
       function(P) { return `<li><strong>Case 1 — Constant principal repayment.</strong> The company takes out a loan of ${formatMoney(P.c1)} repayable over ${P.n1} years at an annual rate of ${P.r1*100}%, using the constant principal repayment method. Draw up the amortisation schedule.</li>`; },
       function(P) { return `<li><strong>Case 2 — Constant annuities.</strong> The company takes out a loan of ${formatMoney(P.c2)} repayable over ${P.n2} years at an annual rate of ${P.r2*100}%, using the constant annuity method. Draw up the amortisation schedule.</li>`; },
       function(P) { return `<li><strong>Case 3 — Flexible loan.</strong> The company takes out a loan of ${formatMoney(P.c3)} over ${P.n3} years at a rate of ${P.r3*100}%. The banker allows flexible repayment of the principal. The company decides to repay ${P.amorts3_str}. Draw up the repayment schedule.</li>`; },
-      function(P) { return `<li><strong>Case 4 — Loan smoothing.</strong> The company finances a property project with a combination of two loans. The first is a conventional loan of ${formatMoney(P.c4_main)} over ${P.n4_main} years at a rate of ${(P.r4*100).toLocaleString('en-GB', {minimumFractionDigits:1, maximumFractionDigits:2})}%. The second is a subsidised zero-interest loan (ZIL) of ${formatMoney(P.c4_ptz)} repayable over ${P.n4_ptz} years by constant annuities with a repayment deferral of ${P.d4_ptz} year(s). The bank offers a smoothing arrangement, that is, an overall annuity (ZIL and constant-annuity loan) that is strictly constant over the ${P.n4_main} years. Compute the amount of this smoothed overall annuity.</li>`; },
-      function(P) { return `<li><strong>Case 5 — Total payment deferral.</strong> The company takes out a loan of ${formatMoney(P.c5)} at a rate of ${P.r5*100}%. The contract provides for a total payment deferral (full grace period) of ${P.n5_diff} year(s), followed by repayment by constant annuities over the following ${P.n5_amort} years. Draw up the complete amortisation schedule over the total term of the contract.</li>`; }
+      function(P) { return `<li><strong>Case 4 — Loan smoothing.</strong> The company finances a property project with a combination of two loans. The first is a conventional loan of ${formatMoney(P.c4_main)} over ${P.n4_main} years at a rate of ${(P.r4*100).toLocaleString('en-GB', {minimumFractionDigits:1, maximumFractionDigits:2})}%. The second is a subsidised zero-interest loan (ZIL) of ${formatMoney(P.c4_ptz)} repayable over ${P.n4_ptz} years by constant annuities with a repayment deferral of ${P.d4_ptz} year${P.d4_ptz > 1 ? 's' : ''}. The bank offers a smoothing arrangement, that is, an overall annuity (ZIL and constant-annuity loan) that is strictly constant over the ${P.n4_main} years. Compute the amount of this smoothed overall annuity.</li>`; },
+      function(P) { return `<li><strong>Case 5 — Total payment deferral.</strong> The company takes out a loan of ${formatMoney(P.c5)} at a rate of ${P.r5*100}%. The contract provides for a total payment deferral (full grace period) of ${P.n5_diff} year${P.n5_diff > 1 ? 's' : ''}, followed by repayment by constant annuities over the following ${P.n5_amort} years. Draw up the complete amortisation schedule over the total term of the contract.</li>`; }
     ],
 
     context: function(P) { return `
@@ -654,9 +654,9 @@ const I18N = {
     `; },
     sol1Head: function(P) { return `<div class="calc-box">
         <span class="sol-sub">Case 1 — Loan with constant principal repayment</span>
-        For a loan with constant principal repayments, each year the borrower repays a strictly identical share of the initial capital. This constant repayment $A$ is determined by simply dividing the capital borrowed by the total term, that is $A = \\frac{E}{n} = \\frac{${texM(P.c1)}}{${P.n1}} = ${texM(P.amortC1)}\\text{ euros}$, where $E$ is the capital borrowed and $n$ the term of the loan. The interest of each year is computed on the capital outstanding at the beginning of the year at the effective rate of $${P.r1*100}\\,\\%$. The annuity paid to the bank is obtained by addition ($A + \\text{interest}$). The net value is updated at the end of the year. More precisely:
+        For a loan with constant principal repayments, each year the borrower repays a strictly identical share of the initial capital. This constant repayment $A$ is determined by simply dividing the capital borrowed by the total term, that is $A = \\frac{E}{n} = \\frac{${texM(P.c1)}}{${P.n1}} = ${texM(P.amortC1)}\\text{ euros}$, where $E$ is the capital borrowed and $n$ the term of the loan. The interest of each year is computed on the capital outstanding at the beginning of the year at the effective rate of $${P.r1*100}\\,\\%$. The annuity paid to the bank is obtained by addition ($A + \\text{interest}$). The outstanding capital is updated at the end of the year. More precisely:
         <ul class="event-list" style="margin-top:1rem; margin-bottom:1rem;">`; },
-    sol1Item: function(P, R) { return `<li><strong>Year ${R.y}.</strong> The interest of the year is obtained by multiplying the capital outstanding at the beginning of the period by the annual interest rate, that is $${texM(R.capStart)}\\times ${texR(P.r1)}=${texM(R.int)}$ euros. The fixed principal repayment being $${texM(R.amort)}$ euros, the annuity due amounts to $${texM(R.amort)}+${texM(R.int)}=${texM(R.annuity)}$ euros. The net book value at the end of the year, that is to say the capital outstanding, therefore stands at $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
+    sol1Item: function(P, R) { return `<li><strong>Year ${R.y}.</strong> The interest of the year is obtained by multiplying the capital outstanding at the beginning of the period by the annual interest rate, that is $${texM(R.capStart)}\\times ${texR(P.r1)}=${texM(R.int)}$ euros. The fixed principal repayment being $${texM(R.amort)}$ euros, the annuity due amounts to $${texM(R.amort)}+${texM(R.int)}=${texM(R.annuity)}$ euros. The capital outstanding at the end of the year therefore stands at $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
     sol1Tail: function(P) { return `</ul>
         The total interest paid over ${P.n1} years therefore amounts to $${texM(P.sumInt1)}$ euros. The complete schedule is as follows:
     </div>`; },
@@ -664,10 +664,10 @@ const I18N = {
         <span class="sol-sub">Case 2 — Loan with constant annuities</span>
         For a constant-annuity loan, each year the borrower repays the same fixed sum. This annuity $a$ is determined by the present-value formula of an annuity:
         <div class="math-formula">\\[a = \\frac{iE}{1-(1+i)^{-n}} = \\frac{${texR(P.r2)}\\times ${texI(P.c2)}}{1-(1+${texR(P.r2)})^{-${P.n2}}} \\approx ${texM(P.annC2)}\\text{ euros}\\]</div>
-        where $E$ is the capital borrowed, $i$ the interest rate and $n$ the term of the loan. The interest of each year is computed on the capital outstanding at the beginning of the year at the effective rate of $${P.r2*100}\\,\\%$. The principal repayment is obtained by difference ($a - \\text{interest}$). The net value is updated at the end of the year. More precisely:
+        where $E$ is the capital borrowed, $i$ the interest rate and $n$ the term of the loan. The interest of each year is computed on the capital outstanding at the beginning of the year at the effective rate of $${P.r2*100}\\,\\%$. The principal repayment is obtained by difference ($a - \\text{interest}$). The outstanding capital is updated at the end of the year. More precisely:
         <ul class="event-list" style="margin-top:1rem; margin-bottom:1rem;">`; },
     sol2ItemLast: function(P, R) { return `<li><strong>Year ${R.y}.</strong> The final interest of the last year is computed on the residual balance, that is $${texM(R.capStart)}\\times ${texR(P.r2)}=${texM(R.int)}$ euros. The last principal repayment of $${texM(R.annuity)}-${texM(R.int)}=${texM(R.amort)}$ euros closes the loan (this repayment may be adjusted by a few cents because of the successive roundings). The capital outstanding is thus reduced to $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros, confirming the full repayment of the loan.</li>`; },
-    sol2Item: function(P, R) { return `<li><strong>Year ${R.y}.</strong> The interest of the year is obtained by multiplying the capital outstanding at the beginning of the period by the rate, that is $${texM(R.capStart)}\\times ${texR(P.r2)}=${texM(R.int)}$ euros. The fixed annuity being $${texM(P.annC2)}$ euros, the principal repayment amounts to $${texM(P.annC2)}-${texM(R.int)}=${texM(R.amort)}$ euros. The net book value at the end of the year therefore stands at $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
+    sol2Item: function(P, R) { return `<li><strong>Year ${R.y}.</strong> The interest of the year is obtained by multiplying the capital outstanding at the beginning of the period by the rate, that is $${texM(R.capStart)}\\times ${texR(P.r2)}=${texM(R.int)}$ euros. The fixed annuity being $${texM(P.annC2)}$ euros, the principal repayment amounts to $${texM(P.annC2)}-${texM(R.int)}=${texM(R.amort)}$ euros. The capital outstanding at the end of the year therefore stands at $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
     sol2Tail: function(P) { return `</ul>
         The total interest paid over ${P.n2} years therefore amounts to $${texM(P.sumInt2)}$ euros. The complete schedule is as follows:
     </div>`; },
@@ -681,19 +681,19 @@ const I18N = {
     </div>`; },
     sol4: function(P) { return `<div class="calc-box">
         <span class="sol-sub">Case 4 — Loan smoothing with deferral</span>
-        Smoothing consists in making the overall repayment effort strictly constant for the company over the whole term of the longest financing (that is ${P.n4_main} years). The annuity of the zero-interest loan $a_1$ is first determined by dividing its capital by the repayment term specific to the ZIL, that is $a_1 = \\frac{${texI(P.c4_ptz)}}{${P.n4_ptz}} = ${texI(P.a4_ptz)}\\text{ euros}$.
+        Smoothing consists in making the overall repayment effort strictly constant for the company over the whole term of the longest financing (that is ${P.n4_main} years). The annuity of the zero-interest loan $a_1$ is first determined by dividing its capital by the repayment term specific to the ZIL, that is $a_1 = \\frac{${texI(P.c4_ptz)}}{${P.n4_ptz}} = ${texM(P.a4_ptz)}\\text{ euros}$.
         The constant (or smoothed) annuity $a^*$ for the main loan together with the secondary loans over the whole term of the main loan satisfies the general equation:
         <div class="math-formula">\\[a^* := \\frac{1}{1-(1+i_0)^{-n_0}}\\left(i_0 E_0 + \\sum_{k=1}^{N} a_k (1+i_0)^{-d_k}\\left(1-(1+i_0)^{-n_k}\\right)\\right)\\]</div>
         where $E_0$ stands for the capital of the main loan, $i_0$ its interest rate, $n_0$ its term. For each secondary loan $k$, $a_k$ is its annuity, $d_k$ its deferral, and $n_k$ its repayment term. The precise numerical application with our parameters is established to the nearest cent as follows:
-        <div class="math-formula">\\[a^* := \\frac{1}{1-(1+${texR(P.r4)})^{-${P.n4_main}}}\\times \\left(${texI(P.c4_main)}\\times ${texR(P.r4)} + ${texI(P.a4_ptz)}\\times(1+${texR(P.r4)})^{-${P.d4_ptz}}\\times\\left(1-(1+${texR(P.r4)})^{-${P.n4_ptz}}\\right)\\right) \\approx ${texM(P.smoothedAnnuity)}\\]</div>
-        During the overlapping repayment period, the company will pay this smoothed overall annuity $a^*$ (which will fully cover the ZIL instalment and a reduced share of the main loan), then will keep paying exactly this same annuity for the main loan alone during the last phase of the borrowing.
+        <div class="math-formula">\\[a^* := \\frac{1}{1-(1+${texR(P.r4)})^{-${P.n4_main}}}\\times \\left(${texI(P.c4_main)}\\times ${texR(P.r4)} + ${texM(P.a4_ptz)}\\times(1+${texR(P.r4)})^{-${P.d4_ptz}}\\times\\left(1-(1+${texR(P.r4)})^{-${P.n4_ptz}}\\right)\\right) \\approx ${texM(P.smoothedAnnuity)}\\]</div>
+        During the deferral of the ZIL (${P.d4_ptz === 1 ? 'the first year' : 'the first ' + P.d4_ptz + ' years'}), the smoothed annuity $a^*$ goes entirely to the main loan; afterwards, it fully covers the ZIL instalment, $a_1$, and the balance $a^* - a_1$ repays the main loan, until the common maturity of both loans.
     </div>`; },
     sol5Head: function(P) { return `<div class="calc-box">
         <span class="sol-sub">Case 5 — Loan with total payment deferral</span>
         A total payment deferral (full grace period) means that the borrower pays absolutely nothing to the bank during the first $n_d = ${P.n5_diff}$ years. However, interest still accrues at the contractual rate $i = ${P.r5*100}\\,\\%$. As it cannot be paid, it is capitalised and added to the principal debt (negative repayment), which increases the capital (the phenomenon of anatocism, that is interest charged on interest). At the end of the deferral, a constant annuity $A$ is computed on this new basis for the remaining repayment term $n_a = ${P.n5_amort}$. More precisely:
         <ul class="event-list" style="margin-top:1rem; margin-bottom:1rem;">`; },
     sol5ItemDiff: function(P, R) { return `<li><strong>Year ${R.y} (deferral period).</strong> The interest due is $${texM(R.capStart)}\\times ${texR(P.r5)}=${texM(R.int)}$ euros. The annuity paid being nil ($0.00$), the principal repayment is negative and amounts to $-${texM(R.int)}$ euros. The capital outstanding at the end of the year rises to $${texM(R.capStart)}+${texM(R.int)}=${texM(R.capEnd)}$ euros.</li>`; },
-    sol5ItemAmort: function(P, R) { return `<li><strong>Year ${R.y} ${R.label}.</strong> The new basis of calculation is $${texM(P.capAmortStart)}$ euros. The interest of the year is $${texM(R.capStart)}\\times ${texR(P.r5)}=${texM(R.int)}$ euros. The theoretical annuity computed over ${P.n5_amort} years is $${texM(P.annC5)}$ euros. The principal repayment is therefore $${texM(P.annC5)}-${texM(R.int)}=${texM(R.amort)}$ euros. The capital outstanding falls to $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
+    sol5ItemAmort: function(P, R) { return `<li><strong>Year ${R.y} ${R.label}.</strong> ${R.y === P.n5_diff + 1 ? `The new basis of calculation is $${texM(P.capAmortStart)}$ euros. ` : ''}The interest of the year is $${texM(R.capStart)}\\times ${texR(P.r5)}=${texM(R.int)}$ euros. The theoretical annuity computed over ${P.n5_amort} years is $${texM(P.annC5)}$ euros. The principal repayment is therefore $${texM(P.annC5)}-${texM(R.int)}=${texM(R.amort)}$ euros. The capital outstanding falls to $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
     sol5Tail: function(P) { return `</ul>
         The table rigorously describing the two successive phases is presented below:
     </div>`; }
@@ -801,9 +801,9 @@ function texR(num) {
 /* ---------- Schéma : composition des annuités, amortissement constant contre annuités constantes ---------- */
 const LOANFIG = {
   fr: { aria: "Composition des annuités des dossiers 1 et 2",
-        cap: (P) => `Composition de chaque annuité en intérêts (doré) et amortissement du capital (bleu). À gauche, le dossier 1 (${fmtE(P.c1)} à ${(P.r1 * 100).toFixed(0)} % sur ${P.n1} ans) : l'amortissement est fixe, les intérêts diminuent avec le capital restant dû, donc les annuités décroissent. À droite, le dossier 2 (${fmtE(P.c2)} à ${(P.r2 * 100).toFixed(0)} % sur ${P.n2} ans) : l'annuité est fixe, la part d'intérêts se réduit et l'amortissement grandit en progression géométrique de raison \\(1+r\\). Les deux dossiers portent sur des montants différents ; seules les formes des profils sont à comparer.` },
+        cap: (P) => `Composition de chaque annuité en intérêts (doré) et amortissement du capital (bleu). À gauche, le dossier 1 (${fmtE(P.c1)} à ${(P.r1 * 100).toFixed(0)} % sur ${P.n1} ans) : l'amortissement est fixe, les intérêts diminuent avec le capital restant dû, donc les annuités décroissent. À droite, le dossier 2 (${fmtE(P.c2)} à ${(P.r2 * 100).toFixed(0)} % sur ${P.n2} ans) : l'annuité est fixe, la part d'intérêts se réduit et l'amortissement grandit en progression géométrique de raison \\(1+i\\). Les deux dossiers portent sur des montants différents ; seules les formes des profils sont à comparer.` },
   en: { aria: "Breakdown of the instalments of files 1 and 2",
-        cap: (P) => `Breakdown of each instalment into interest (gold) and principal repayment (blue). Left, file 1 (${fmtE(P.c1)} at ${(P.r1 * 100).toFixed(0)}% over ${P.n1} years): the repayment is fixed, interest falls with the outstanding principal, so the instalments decrease. Right, file 2 (${fmtE(P.c2)} at ${(P.r2 * 100).toFixed(0)}% over ${P.n2} years): the instalment is fixed, the interest share shrinks and the repayment grows geometrically with ratio \\(1+r\\). The two files involve different amounts; only the shapes of the profiles should be compared.` }
+        cap: (P) => `Breakdown of each instalment into interest (gold) and principal repayment (blue). Left, file 1 (${fmtE(P.c1)} at ${(P.r1 * 100).toFixed(0)}% over ${P.n1} years): the repayment is fixed, interest falls with the outstanding principal, so the instalments decrease. Right, file 2 (${fmtE(P.c2)} at ${(P.r2 * 100).toFixed(0)}% over ${P.n2} years): the instalment is fixed, the interest share shrinks and the repayment grows geometrically with ratio \\(1+i\\). The two files involve different amounts; only the shapes of the profiles should be compared.` }
 };
 function fmtE(v) { return Math.round(v).toLocaleString(LANG === 'fr' ? 'fr-FR' : 'en-GB') + '\u00a0€'; }
 function loanFigure(rows1, rows2, P) {
@@ -2118,7 +2118,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2166,7 +2166,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2181,10 +2181,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2738,9 +2738,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

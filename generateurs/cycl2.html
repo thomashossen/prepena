@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Macroéconomie - Modèle de Solow</title>
+<title>Le modèle de Solow · Prép’ENA</title>
 <script>window.MathJax=window.MathJax||{};window.MathJax.options=window.MathJax.options||{};window.MathJax.options.enableAssistiveMml=true;</script>
 <script id="MathJax-script" async src="../assets/vendor/mathjax/tex-mml-chtml.js"></script>
 <script>
@@ -599,7 +599,7 @@ const I18N = {
       function(P) { return `<li><ol class="sub-ol">
         <li>Si l'on a $C = (1-s)Y$, alors on a $\\frac{C}{L} = (1-s)\\frac{Y}{L}$, c'est-à-dire $c = (1-s)y$, soit ici $c = ${nt(1-P.s,4,0)}y$ : la consommation par tête représente donc ${nfp((1-P.s)*100,0)} % du PIB par tête, ce qui nous permet de compléter le tableau :
         ${P.table2}</li>
-        <li>L'épargne, c'est par définition ce qui n'est pas consommé : on a donc $S = sY$ et $C = (1-s)Y$. Par ailleurs, on est dans une économie fermée : l'épargne nationale est donc égale à $S = Y - C - G$. Or le modèle IS/LM en économie fermée stipule qu'on vérifie la relation $Y = C + I + G$. On a donc $S = I$ : l'investissement est égal à l'épargne en économie fermée. Il vient alors $I = sY$, d'où $\\frac{I}{L} = s\\frac{Y}{L}$. On a donc $i = sy$, soit ici $i = ${nt(P.s,4,0)}y$ : ${nfp(P.s*100,0)} % du PIB par tête sont donc consacrés à l'investissement, ce qui permet de compléter le tableau :
+        <li>L'épargne, c'est par définition ce qui n'est pas consommé : on a donc $S = sY$ et $C = (1-s)Y$. Par ailleurs, dans cette économie fermée et sans administrations publiques, l'épargne est égale à $S = Y - C$, et l'équilibre du marché des biens impose $Y = C + I$. On a donc $S = I$ : l'investissement est égal à l'épargne en économie fermée. Il vient alors $I = sY$, d'où $\\frac{I}{L} = s\\frac{Y}{L}$. On a donc $i = sy$, soit ici $i = ${nt(P.s,4,0)}y$ : ${nfp(P.s*100,0)} % du PIB par tête sont donc consacrés à l'investissement, ce qui permet de compléter le tableau :
         ${P.table3}
         Par suite, on peut ajouter à notre représentation graphique précédente l'investissement par tête $sf(k) = ${P.sfTex}$ et on obtient :
         ${P.chart2}</li>
@@ -629,7 +629,7 @@ const I18N = {
         la dernière équivalence étant licite puisque $k$ est positif. Ici, on trouve donc $k^{*} = \\left(\\frac{${nt(P.s,4,0)} \\times ${nt(P.A,2,0)}}{${nt(P.delta,4,0)}}\\right)^{${P.expTex}} = ${P.R}^{${P.expTex}} = ${nt(P.kStar,4,0)}$, comme attendu.</li>
       </ol></li>`; },
 
-      function(P) { return `<li>D'après la question précédente, on a $k^{*} = \\left(\\frac{sA}{\\delta}\\right)^{${P.expTex}}$ : si le taux d'épargne $s$ augmente, le capital par tête à l'équilibre $k^{*}$ augmente lui aussi. Par suite, lorsqu'on est à l'état stationnaire, le capital par tête ne varie plus : le taux de croissance du capital par tête est donc nul. En outre, le PIB par tête $y^{*}$ vérifie à l'équilibre $y^{*} = A(k^{*})^{${P.aTex}}$ comme démontré <em>supra</em> : si $k^{*}$ ne varie plus, alors $y^{*}$ non plus. Ainsi, à l'état stationnaire, le taux de croissance du PIB par tête est nul lui aussi. Mais ici, ce qui nous intéresse n'est pas le taux de croissance du PIB par tête mais celui du PIB. Or on a $y = \\frac{Y}{L}$, c'est-à-dire $Y = yL$. On a donc $\\ln(Y) = \\ln(yL) = \\ln(y) + \\ln(L)$. En dérivant cette relation par rapport au temps, on trouve $\\frac{Y'}{Y} = \\frac{y'}{y} + \\frac{L'}{L}$. Or $\\frac{Y'}{Y}$, $\\frac{y'}{y}$ et $\\frac{L'}{L}$ s'interprètent respectivement comme le taux de croissance du PIB, le taux de croissance du PIB par tête et le taux de croissance de la population (c'est-à-dire le taux de croissance démographique). Or, à l'équilibre, le taux de croissance du PIB par tête est nul. On vient donc de démontrer qu'à l'état stationnaire le taux de croissance du PIB est égal au taux de croissance démographique : plus la population est dynamique, plus l'économie le sera. On remarque alors que le taux de croissance du PIB à l'état stationnaire n'est aucunement lié au taux d'épargne : ce dernier ne fait que déterminer le niveau de capital par tête à l'état stationnaire, donc le PIB par tête à l'état stationnaire (pas la croissance de ces variables).</li>`; }
+      function(P) { return `<li>D'après la question précédente, on a $k^{*} = \\left(\\frac{sA}{\\delta}\\right)^{${P.expTex}}$ : si le taux d'épargne $s$ augmente, le capital par tête à l'équilibre $k^{*}$ augmente lui aussi. Par suite, lorsqu'on est à l'état stationnaire, le capital par tête ne varie plus : le taux de croissance du capital par tête est donc nul. En outre, le PIB par tête $y^{*}$ vérifie à l'équilibre $y^{*} = A(k^{*})^{${P.aTex}}$ comme démontré <em>supra</em> : si $k^{*}$ ne varie plus, alors $y^{*}$ non plus. Ainsi, à l'état stationnaire, le taux de croissance du PIB par tête est nul lui aussi. Mais ici, ce qui nous intéresse n'est pas le taux de croissance du PIB par tête mais celui du PIB. Or on a $y = \\frac{Y}{L}$, c'est-à-dire $Y = yL$. On a donc $\\ln(Y) = \\ln(yL) = \\ln(y) + \\ln(L)$. En dérivant cette relation par rapport au temps, on trouve $\\frac{Y'}{Y} = \\frac{y'}{y} + \\frac{L'}{L}$. Or $\\frac{Y'}{Y}$, $\\frac{y'}{y}$ et $\\frac{L'}{L}$ s'interprètent respectivement comme le taux de croissance du PIB, le taux de croissance du PIB par tête et le taux de croissance de la population (c'est-à-dire le taux de croissance démographique). Or, à l'équilibre, le taux de croissance du PIB par tête est nul. On vient donc de démontrer qu'à l'état stationnaire le taux de croissance du PIB est égal au taux de croissance démographique : plus la population est dynamique, plus l'économie le sera. On remarque alors que le taux de croissance du PIB à l'état stationnaire n'est aucunement lié au taux d'épargne : ce dernier ne fait que déterminer le niveau de capital par tête à l'état stationnaire, donc le PIB par tête à l'état stationnaire (pas la croissance de ces variables). Précisons enfin que l'équation d'accumulation retenue dans l'exercice, $\Delta k = sf(k) - \delta k$, suppose une population constante : si la population croît au taux $n$, l'arrivée de nouveaux travailleurs dilue le capital par tête et l'on a $\Delta k = sf(k) - (\delta + n)k$, d'où $k^{*} = \left(\frac{sA}{\delta + n}\right)^{2}$ et une croissance du PIB égale à $n$ à l'état stationnaire.</li>`; }
     ]
   },
 
@@ -721,7 +721,7 @@ const I18N = {
       function(P) { return `<li><ol class="sub-ol">
         <li>If $C = (1-s)Y$, then $\\frac{C}{L} = (1-s)\\frac{Y}{L}$, that is $c = (1-s)y$, here $c = ${nt(1-P.s,4,0)}y$: consumption per worker therefore represents ${nfp((1-P.s)*100,0)}% of GDP per worker, which allows us to complete the table:
         ${P.table2}</li>
-        <li>Saving is by definition what is not consumed: we therefore have $S = sY$ and $C = (1-s)Y$. Moreover, we are in a closed economy: national saving is thus equal to $S = Y - C - G$. Now the IS/LM model in a closed economy states that $Y = C + I + G$ holds. We therefore have $S = I$: investment equals saving in a closed economy. It then follows that $I = sY$, hence $\\frac{I}{L} = s\\frac{Y}{L}$. We therefore have $i = sy$, here $i = ${nt(P.s,4,0)}y$: ${nfp(P.s*100,0)}% of GDP per worker is thus devoted to investment, which allows us to complete the table:
+        <li>Saving is by definition what is not consumed: we therefore have $S = sY$ and $C = (1-s)Y$. Moreover, in this closed economy without government, saving equals $S = Y - C$, and equilibrium on the goods market requires $Y = C + I$. We therefore have $S = I$: investment equals saving in a closed economy. It then follows that $I = sY$, hence $\\frac{I}{L} = s\\frac{Y}{L}$. We therefore have $i = sy$, here $i = ${nt(P.s,4,0)}y$: ${nfp(P.s*100,0)}% of GDP per worker is thus devoted to investment, which allows us to complete the table:
         ${P.table3}
         Consequently, we can add investment per worker $sf(k) = ${P.sfTex}$ to our previous graph and we obtain:
         ${P.chart2}</li>
@@ -751,7 +751,7 @@ const I18N = {
         the last equivalence being valid since $k$ is positive. Here, we therefore find $k^{*} = \\left(\\frac{${nt(P.s,4,0)} \\times ${nt(P.A,2,0)}}{${nt(P.delta,4,0)}}\\right)^{${P.expTex}} = ${P.R}^{${P.expTex}} = ${nt(P.kStar,4,0)}$, as expected.</li>
       </ol></li>`; },
 
-      function(P) { return `<li>From the previous question, we have $k^{*} = \\left(\\frac{sA}{\\delta}\\right)^{${P.expTex}}$: if the saving rate $s$ increases, steady-state capital per worker $k^{*}$ increases as well. Consequently, once at the steady state, capital per worker no longer varies: the growth rate of capital per worker is therefore zero. Moreover, GDP per worker $y^{*}$ satisfies $y^{*} = A(k^{*})^{${P.aTex}}$ at the equilibrium as shown <em>supra</em>: if $k^{*}$ no longer varies, then neither does $y^{*}$. Thus, at the steady state, the growth rate of GDP per worker is zero as well. But what interests us here is not the growth rate of GDP per worker but that of GDP. Now we have $y = \\frac{Y}{L}$, that is $Y = yL$. We therefore have $\\ln(Y) = \\ln(yL) = \\ln(y) + \\ln(L)$. Differentiating this relation with respect to time, we find $\\frac{Y'}{Y} = \\frac{y'}{y} + \\frac{L'}{L}$. Now $\\frac{Y'}{Y}$, $\\frac{y'}{y}$ and $\\frac{L'}{L}$ are interpreted respectively as the growth rate of GDP, the growth rate of GDP per worker and the growth rate of the population (that is, the demographic growth rate). At the equilibrium, the growth rate of GDP per worker is zero. We have therefore just shown that, at the steady state, the growth rate of GDP equals the demographic growth rate: the more dynamic the population, the more dynamic the economy. We then note that the growth rate of GDP at the steady state is in no way related to the saving rate: the latter only determines the level of capital per worker at the steady state, hence GDP per worker at the steady state (not the growth of these variables).</li>`; }
+      function(P) { return `<li>From the previous question, we have $k^{*} = \\left(\\frac{sA}{\\delta}\\right)^{${P.expTex}}$: if the saving rate $s$ increases, steady-state capital per worker $k^{*}$ increases as well. Consequently, once at the steady state, capital per worker no longer varies: the growth rate of capital per worker is therefore zero. Moreover, GDP per worker $y^{*}$ satisfies $y^{*} = A(k^{*})^{${P.aTex}}$ at the equilibrium as shown <em>supra</em>: if $k^{*}$ no longer varies, then neither does $y^{*}$. Thus, at the steady state, the growth rate of GDP per worker is zero as well. But what interests us here is not the growth rate of GDP per worker but that of GDP. Now we have $y = \\frac{Y}{L}$, that is $Y = yL$. We therefore have $\\ln(Y) = \\ln(yL) = \\ln(y) + \\ln(L)$. Differentiating this relation with respect to time, we find $\\frac{Y'}{Y} = \\frac{y'}{y} + \\frac{L'}{L}$. Now $\\frac{Y'}{Y}$, $\\frac{y'}{y}$ and $\\frac{L'}{L}$ are interpreted respectively as the growth rate of GDP, the growth rate of GDP per worker and the growth rate of the population (that is, the demographic growth rate). At the equilibrium, the growth rate of GDP per worker is zero. We have therefore just shown that, at the steady state, the growth rate of GDP equals the demographic growth rate: the more dynamic the population, the more dynamic the economy. We then note that the growth rate of GDP at the steady state is in no way related to the saving rate: the latter only determines the level of capital per worker at the steady state, hence GDP per worker at the steady state (not the growth of these variables). Note finally that the accumulation equation used in the exercise, $\Delta k = sf(k) - \delta k$, assumes a constant population: if the population grows at rate $n$, new workers dilute capital per worker and $\Delta k = sf(k) - (\delta + n)k$, hence $k^{*} = \left(\frac{sA}{\delta + n}\right)^{2}$ and GDP growth equal to $n$ at the steady state.</li>`; }
     ]
   }
 };
@@ -2139,7 +2139,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2187,7 +2187,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2202,10 +2202,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2759,9 +2759,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

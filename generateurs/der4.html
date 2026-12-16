@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Finance - Stratégies de Couverture</title>
+<title>Stratégies de couverture optionnelle · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -566,7 +566,7 @@ const I18N = {
             <li>Le gain maximal est atteint en $S_T = K_2 = ${PAR.K2}$ euros et on a alors $\\Pi_{\\max} = ${PAR.K2} - ${PAR.pm1} = ${PAR.maxGain}$ euros. Inversement, la perte maximale est atteinte pour $S_T \\leq K_1$ ou $S_T \\geq K_3$ et on a alors $\\Pi_{\\min} = -${PAR.D}$ euros. Le rapport gain sur perte est donc de $${PAR.maxGain}/${PAR.D} = ${PAR.ratio}$, ce qui illustre l'attrait de la stratégie pour une anticipation de faible volatilité.</li>
             <li>Le <em>short straddle</em> consiste à vendre simultanément un <em>call</em> et un <em>put</em> de même <em>strike</em> $K_2 = ${PAR.K2}$ euros et même maturité. La prime totale encaissée vaut $C_2 + P_2 = ${PAR.C2} + ${PAR.P2} = ${PAR.P}$ euros, et le profit à maturité s'écrit :
             <div class="math-formula">\\[\\Pi_{\\text{straddle}}(S_T) = \\begin{cases} S_T - ${PAR.K2mP} & \\text{si } S_T \\leq ${PAR.K2} \\\\ ${PAR.K2pP} - S_T & \\text{si } S_T > ${PAR.K2} \\end{cases}\\]</div>
-            Les points morts sont $S_T^* = ${PAR.K2mP}$ euros et $S_T^{**} = ${PAR.K2pP}$ euros, symétriques autour de $K_2$. Le gain maximal de $${PAR.P}$ euros est atteint en $S_T = K_2 = ${PAR.K2}$ euros, tandis que la perte est illimitée des deux côtés. Ainsi, les deux stratégies partagent la même intuition directionnelle (parier sur une faible réalisation de la volatilité autour de $K_2$) mais diffèrent radicalement dans leur profil de risque. Du côté du <em>long butterfly</em>, la perte maximale est strictement bornée à la prime nette payée (${PAR.D} euros), quelles que soient les variations du sous-jacent, ce qui le distingue fondamentalement du <em>short straddle</em> dont les jambes vendues exposent à des pertes théoriquement illimitées en cas d'éloignement marqué de $S_T$. Le <em>short straddle</em> présente néanmoins des avantages propres qui justifient son utilisation par des opérateurs disposant de fonds propres suffisants. Son gain maximal de $${PAR.P}$ euros est supérieur à celui du <em>butterfly</em> ($${PAR.maxGain}$ euros), et sa zone de profit est plus étendue. Par ailleurs, l'encaissement immédiat d'une prime de $${PAR.P}$ euros à l'initiation constitue un avantage de trésorerie significatif car cette somme peut être placée sur la durée de la stratégie, ce que le <em>butterfly</em>, à débit net, ne permet pas.</li>
+            Les points morts sont $S_T^* = ${PAR.K2mP}$ euros et $S_T^{**} = ${PAR.K2pP}$ euros, symétriques autour de $K_2$. Le gain maximal de $${PAR.P}$ euros est atteint en $S_T = K_2 = ${PAR.K2}$ euros, tandis que la perte est illimitée des deux côtés. Ainsi, les deux stratégies partagent la même anticipation non directionnelle (parier sur une faible réalisation de la volatilité autour de $K_2$) mais diffèrent radicalement dans leur profil de risque. Du côté du <em>long butterfly</em>, la perte maximale est strictement bornée à la prime nette payée (${PAR.D} euros), quelles que soient les variations du sous-jacent, ce qui le distingue fondamentalement du <em>short straddle</em> dont les jambes vendues exposent à des pertes théoriquement illimitées en cas d'éloignement marqué de $S_T$. Le <em>short straddle</em> présente néanmoins des avantages propres qui justifient son utilisation par des opérateurs disposant de fonds propres suffisants. Son gain maximal de $${PAR.P}$ euros est supérieur à celui du <em>butterfly</em> ($${PAR.maxGain}$ euros), et sa zone de profit est plus étendue. Par ailleurs, l'encaissement immédiat d'une prime de $${PAR.P}$ euros à l'initiation constitue un avantage de trésorerie significatif car cette somme peut être placée sur la durée de la stratégie, ce que le <em>butterfly</em>, à débit net, ne permet pas.</li>
             <li>Le profil de profit des deux stratégies est superposé sur le graphique ci-dessous.</li>
         </ol>`; },
       short_butterfly: function(PAR) { return `
@@ -582,7 +582,7 @@ const I18N = {
             <li>La perte maximale est atteinte en $S_T = K_2 = ${PAR.K2}$ euros et on a alors $\\Pi_{\\min} = -${PAR.K2} + ${PAR.pm1} = ${PAR.maxLoss}$ euros. Inversement, le gain maximal est atteint pour $S_T \\leq K_1$ ou $S_T \\geq K_3$ et on a alors $\\Pi_{\\max} = +${PAR.C}$ euros. La perte est donc mathématiquement plafonnée.</li>
             <li>Le <em>long straddle</em> consiste à acheter simultanément un <em>call</em> et un <em>put</em> de <em>strike</em> $K_2 = ${PAR.K2}$ euros. La prime payée vaut $C_2 + P_2 = ${PAR.C2} + ${PAR.P2} = ${PAR.P}$ euros, et le profit à maturité s'écrit :
             <div class="math-formula">\\[\\Pi_{\\text{straddle}}(S_T) = \\begin{cases} ${PAR.K2mP} - S_T & \\text{si } S_T \\leq ${PAR.K2} \\\\ S_T - ${PAR.K2pP} & \\text{si } S_T > ${PAR.K2} \\end{cases}\\]</div>
-            Les points morts sont $S_T^* = ${PAR.K2mP}$ euros et $S_T^{**} = ${PAR.K2pP}$ euros. La perte maximale de $${PAR.P}$ euros est atteinte en $S_T = ${PAR.K2}$ euros, tandis que le gain est théoriquement illimité. Ainsi, les deux stratégies partagent la même intuition directionnelle longue volatilité. Le <em>short butterfly</em> est particulièrement attractif car il génère un crédit initial et limite la perte absolue en cas de stagnation du sous-jacent, mais il plafonne sévèrement le gain en cas de mouvement très violent, contrairement au <em>long straddle</em> qui tire pleinement profit des chocs extrêmes.</li>
+            Les points morts sont $S_T^* = ${PAR.K2mP}$ euros et $S_T^{**} = ${PAR.K2pP}$ euros. La perte maximale de $${PAR.P}$ euros est atteinte en $S_T = ${PAR.K2}$ euros, tandis que le gain est théoriquement illimité. Ainsi, les deux stratégies partagent la même anticipation non directionnelle longue volatilité. Le <em>short butterfly</em> est particulièrement attractif car il génère un crédit initial et limite la perte absolue en cas de stagnation du sous-jacent, mais il plafonne sévèrement le gain en cas de mouvement très violent, contrairement au <em>long straddle</em> qui tire pleinement profit des chocs extrêmes.</li>
             <li>Le profil de profit des deux stratégies est superposé sur le graphique ci-dessous.</li>
         </ol>`; },
       short_condor: function(PAR) { return `
@@ -599,12 +599,12 @@ const I18N = {
             <li>Le gain maximal vaut $\\Pi_{\\max} = +${PAR.C}$ euros et il est atteint pour $S_T \\leq ${PAR.K1}$ ou $S_T \\geq ${PAR.K4}$. À l'inverse, la perte maximale vaut $\\Pi_{\\min} = ${PAR.maxLoss}$ euros et elle est atteinte pour tout $S_T \\in [${PAR.K2}, ${PAR.K3}]$, c'est-à-dire lorsque le sous-jacent reste parfaitement stable. L'investisseur risque ${PAR.absMaxLoss} euros pour en gagner ${PAR.C}, ce qui est la contrepartie logique d'une stratégie à crédit net.</li>
             <li>Le <em>long strangle</em> consiste à acheter simultanément un <em>put</em> de <em>strike</em> $K_A = ${PAR.KA}$ euros et un <em>call</em> de <em>strike</em> $K_B = ${PAR.KB}$ euros. La prime totale payée vaut $P_A + C_B = ${PAR.PA} + ${PAR.CB} = ${PAR.P}$ euros, et le profit à maturité s'écrit :
             <div class="math-formula">\\[\\Pi_{\\text{strangle}}(S_T) = \\begin{cases} ${PAR.KAmP} - S_T & \\text{si } S_T < ${PAR.KA} \\\\ -${PAR.P} & \\text{si } ${PAR.KA} \\leq S_T \\leq ${PAR.KB} \\\\ S_T - ${PAR.KBpP} & \\text{si } S_T > ${PAR.KB} \\end{cases}\\]</div>
-            Les points morts sont $S_T^* = ${PAR.KAmP}$ euros et $S_T^{**} = ${PAR.KBpP}$ euros. La perte maximale de $${PAR.P}$ euros est atteinte sur toute la plage $[${PAR.KA}, ${PAR.KB}]$, tandis que le gain est illimité au-delà des points morts. Ainsi, les deux stratégies partagent la même intuition directionnelle (parier sur une forte réalisation de la volatilité) mais diffèrent fondamentalement dans leur profil de risque. Le <em>long strangle</em> génère un débit net de $${PAR.P}$ euros, alors que le <em>short condor</em> génère un crédit net de ${PAR.C} euros. Cependant, le gain du <em>long strangle</em> est théoriquement illimité dans les deux directions, tandis que celui du <em>short condor</em> est strictement plafonné. L'encaissement immédiat d'une prime à l'initiation du <em>short condor</em> constitue toutefois un avantage de trésorerie significatif.</li>
+            Les points morts sont $S_T^* = ${PAR.KAmP}$ euros et $S_T^{**} = ${PAR.KBpP}$ euros. La perte maximale de $${PAR.P}$ euros est atteinte sur toute la plage $[${PAR.KA}, ${PAR.KB}]$, tandis que le gain est illimité au-delà des points morts. Ainsi, les deux stratégies partagent la même anticipation non directionnelle (parier sur une forte réalisation de la volatilité) mais diffèrent fondamentalement dans leur profil de risque. Le <em>long strangle</em> génère un débit net de $${PAR.P}$ euros, alors que le <em>short condor</em> génère un crédit net de ${PAR.C} euros. Cependant, le gain du <em>long strangle</em> est théoriquement illimité dans les deux directions, tandis que celui du <em>short condor</em> est strictement plafonné. L'encaissement immédiat d'une prime à l'initiation du <em>short condor</em> constitue toutefois un avantage de trésorerie significatif.</li>
             <li>Le profil de profit des deux stratégies est superposé sur le graphique ci-dessous.</li>
         </ol>`; },
       long_condor: function(PAR) { return `
         <ol class="enum-list">
-            <li>Le coût net encaissé à l'initiation vaut $C_1 - C_2 - C_3 + C_4 = ${PAR.C1} - ${PAR.C2} - ${PAR.C3} + ${PAR.C4} = ${PAR.D}$ euros. La stratégie est un débit net et l'investisseur paie ${PAR.D} euros. Cette prime nette décaissée constitue la perte maximale de la stratégie.</li>
+            <li>Le coût net de mise en place vaut $C_1 - C_2 - C_3 + C_4 = ${PAR.C1} - ${PAR.C2} - ${PAR.C3} + ${PAR.C4} = ${PAR.D}$ euros. La stratégie est un débit net et l'investisseur paie ${PAR.D} euros. Cette prime nette décaissée constitue la perte maximale de la stratégie.</li>
             <li>Le profit à maturité s'écrit :
             \\[\\Pi(S_T) = \\max(S_T-K_1,0)-\\max(S_T-K_2,0)-\\max(S_T-K_3,0)+\\max(S_T-K_4,0)-${PAR.D}\\]
             — Si $S_T \\leq ${PAR.K1}$, aucun <em>call</em> n'est exercé et on a : \\[\\Pi = -${PAR.D}\\]
@@ -616,7 +616,7 @@ const I18N = {
             <li>Le gain maximal vaut $\\Pi_{\\max} = ${PAR.maxGain}$ euros et il est atteint pour tout $S_T \\in [${PAR.K2}, ${PAR.K3}]$, c'est-à-dire lorsque le sous-jacent reste parfaitement stable dans le corridor. À l'inverse, la perte maximale vaut $\\Pi_{\\min} = -${PAR.D}$ euros et elle est atteinte pour $S_T \\leq ${PAR.K1}$ ou $S_T \\geq ${PAR.K4}$. La perte est ainsi rigoureusement couverte.</li>
             <li>Le <em>short strangle</em> consiste à vendre simultanément un <em>put</em> de <em>strike</em> $K_A = ${PAR.KA}$ euros et un <em>call</em> de <em>strike</em> $K_B = ${PAR.KB}$ euros. La prime totale encaissée vaut $P_A + C_B = ${PAR.PA} + ${PAR.CB} = ${PAR.P}$ euros, et le profit à maturité s'écrit :
             <div class="math-formula">\\[\\Pi_{\\text{strangle}}(S_T) = \\begin{cases} S_T - ${PAR.KAmP} & \\text{si } S_T < ${PAR.KA} \\\\ ${PAR.P} & \\text{si } ${PAR.KA} \\leq S_T \\leq ${PAR.KB} \\\\ ${PAR.KBpP} - S_T & \\text{si } S_T > ${PAR.KB} \\end{cases}\\]</div>
-            Les points morts sont $S_T^* = ${PAR.KAmP}$ euros et $S_T^{**} = ${PAR.KBpP}$ euros. Le gain maximal de $${PAR.P}$ euros est atteint sur toute la plage $[${PAR.KA}, ${PAR.KB}]$, tandis que la perte est théoriquement illimitée au-delà des points morts. Ainsi, les deux stratégies partagent la même intuition directionnelle (parier sur une stagnation du cours). Le <em>long condor</em> nécessite de débourser un débit initial de ${PAR.D} euros mais offre une sécurité absolue grâce aux ailes protectrices (perte bornée à ${PAR.D}). Le <em>short strangle</em> procure un crédit initial de $${PAR.P}$ euros (avantage de trésorerie et rentabilité immédiate) mais expose l'investisseur à un risque de ruine en cas de décalage brutal du marché.</li>
+            Les points morts sont $S_T^* = ${PAR.KAmP}$ euros et $S_T^{**} = ${PAR.KBpP}$ euros. Le gain maximal de $${PAR.P}$ euros est atteint sur toute la plage $[${PAR.KA}, ${PAR.KB}]$, tandis que la perte est théoriquement illimitée au-delà des points morts. Ainsi, les deux stratégies partagent la même anticipation non directionnelle (parier sur une stagnation du cours). Le <em>long condor</em> nécessite de débourser un débit initial de ${PAR.D} euros mais offre une sécurité absolue grâce aux ailes protectrices (perte bornée à ${PAR.D}). Le <em>short strangle</em> procure un crédit initial de $${PAR.P}$ euros (avantage de trésorerie et rentabilité immédiate) mais expose l'investisseur à un risque de ruine en cas de décalage brutal du marché.</li>
             <li>Le profil de profit des deux stratégies est superposé sur le graphique ci-dessous.</li>
         </ol>`; }
     }
@@ -681,7 +681,7 @@ const I18N = {
             <li>The maximum gain is reached at $S_T = K_2 = ${PAR.K2}$ euros and we then have $\\Pi_{\\max} = ${PAR.K2} - ${PAR.pm1} = ${PAR.maxGain}$ euros. Conversely, the maximum loss is reached for $S_T \\leq K_1$ or $S_T \\geq K_3$ and we then have $\\Pi_{\\min} = -${PAR.D}$ euros. The gain-to-loss ratio is therefore $${PAR.maxGain}/${PAR.D} = ${PAR.ratio}$, which illustrates the appeal of the strategy under an expectation of low volatility.</li>
             <li>The <em>short straddle</em> consists in simultaneously selling a <em>call</em> and a <em>put</em> with the same <em>strike</em> $K_2 = ${PAR.K2}$ euros and the same maturity. The total premium received is $C_2 + P_2 = ${PAR.C2} + ${PAR.P2} = ${PAR.P}$ euros, and the profit at maturity is written:
             <div class="math-formula">\\[\\Pi_{\\text{straddle}}(S_T) = \\begin{cases} S_T - ${PAR.K2mP} & \\text{if } S_T \\leq ${PAR.K2} \\\\ ${PAR.K2pP} - S_T & \\text{if } S_T > ${PAR.K2} \\end{cases}\\]</div>
-            The break-even points are $S_T^* = ${PAR.K2mP}$ euros and $S_T^{**} = ${PAR.K2pP}$ euros, symmetric around $K_2$. The maximum gain of $${PAR.P}$ euros is reached at $S_T = K_2 = ${PAR.K2}$ euros, whereas the loss is unlimited on both sides. Thus, the two strategies share the same directional intuition (betting on a low realised volatility around $K_2$) but differ radically in their risk profile. For the <em>long butterfly</em>, the maximum loss is strictly bounded by the net premium paid (${PAR.D} euros), whatever the moves of the underlying, which fundamentally distinguishes it from the <em>short straddle</em>, whose sold legs expose the investor to theoretically unlimited losses should $S_T$ move far away. The <em>short straddle</em> nevertheless has advantages of its own which justify its use by operators with sufficient capital. Its maximum gain of $${PAR.P}$ euros exceeds that of the <em>butterfly</em> ($${PAR.maxGain}$ euros), and its profit zone is wider. Moreover, receiving a premium of $${PAR.P}$ euros immediately at inception is a significant cash-flow advantage, since that sum can be invested over the life of the strategy, which the <em>butterfly</em>, being a net debit, does not allow.</li>
+            The break-even points are $S_T^* = ${PAR.K2mP}$ euros and $S_T^{**} = ${PAR.K2pP}$ euros, symmetric around $K_2$. The maximum gain of $${PAR.P}$ euros is reached at $S_T = K_2 = ${PAR.K2}$ euros, whereas the loss is unlimited on both sides. Thus, the two strategies share the same non-directional view (betting on a low realised volatility around $K_2$) but differ radically in their risk profile. For the <em>long butterfly</em>, the maximum loss is strictly bounded by the net premium paid (${PAR.D} euros), whatever the moves of the underlying, which fundamentally distinguishes it from the <em>short straddle</em>, whose sold legs expose the investor to theoretically unlimited losses should $S_T$ move far away. The <em>short straddle</em> nevertheless has advantages of its own which justify its use by operators with sufficient capital. Its maximum gain of $${PAR.P}$ euros exceeds that of the <em>butterfly</em> ($${PAR.maxGain}$ euros), and its profit zone is wider. Moreover, receiving a premium of $${PAR.P}$ euros immediately at inception is a significant cash-flow advantage, since that sum can be invested over the life of the strategy, which the <em>butterfly</em>, being a net debit, does not allow.</li>
             <li>The profit profiles of the two strategies are superimposed on the graph below.</li>
         </ol>`; },
       short_butterfly: function(PAR) { return `
@@ -714,7 +714,7 @@ const I18N = {
             <li>The maximum gain is $\\Pi_{\\max} = +${PAR.C}$ euros and it is reached for $S_T \\leq ${PAR.K1}$ or $S_T \\geq ${PAR.K4}$. Conversely, the maximum loss is $\\Pi_{\\min} = ${PAR.maxLoss}$ euros and it is reached for every $S_T \\in [${PAR.K2}, ${PAR.K3}]$, that is when the underlying remains perfectly stable. The investor risks ${PAR.absMaxLoss} euros in order to gain ${PAR.C}, which is the logical counterpart of a net-credit strategy.</li>
             <li>The <em>long strangle</em> consists in simultaneously buying a <em>put</em> with <em>strike</em> $K_A = ${PAR.KA}$ euros and a <em>call</em> with <em>strike</em> $K_B = ${PAR.KB}$ euros. The total premium paid is $P_A + C_B = ${PAR.PA} + ${PAR.CB} = ${PAR.P}$ euros, and the profit at maturity is written:
             <div class="math-formula">\\[\\Pi_{\\text{strangle}}(S_T) = \\begin{cases} ${PAR.KAmP} - S_T & \\text{if } S_T < ${PAR.KA} \\\\ -${PAR.P} & \\text{if } ${PAR.KA} \\leq S_T \\leq ${PAR.KB} \\\\ S_T - ${PAR.KBpP} & \\text{if } S_T > ${PAR.KB} \\end{cases}\\]</div>
-            The break-even points are $S_T^* = ${PAR.KAmP}$ euros and $S_T^{**} = ${PAR.KBpP}$ euros. The maximum loss of $${PAR.P}$ euros is reached over the whole range $[${PAR.KA}, ${PAR.KB}]$, whereas the gain is unlimited beyond the break-even points. Thus, the two strategies share the same directional intuition (betting on a high realised volatility) but differ fundamentally in their risk profile. The <em>long strangle</em> generates a net debit of $${PAR.P}$ euros, whereas the <em>short condor</em> generates a net credit of ${PAR.C} euros. However, the gain of the <em>long strangle</em> is theoretically unlimited in both directions, while that of the <em>short condor</em> is strictly capped. Receiving a premium immediately at the inception of the <em>short condor</em> nevertheless constitutes a significant cash-flow advantage.</li>
+            The break-even points are $S_T^* = ${PAR.KAmP}$ euros and $S_T^{**} = ${PAR.KBpP}$ euros. The maximum loss of $${PAR.P}$ euros is reached over the whole range $[${PAR.KA}, ${PAR.KB}]$, whereas the gain is unlimited beyond the break-even points. Thus, the two strategies share the same non-directional view (betting on a high realised volatility) but differ fundamentally in their risk profile. The <em>long strangle</em> generates a net debit of $${PAR.P}$ euros, whereas the <em>short condor</em> generates a net credit of ${PAR.C} euros. However, the gain of the <em>long strangle</em> is theoretically unlimited in both directions, while that of the <em>short condor</em> is strictly capped. Receiving a premium immediately at the inception of the <em>short condor</em> nevertheless constitutes a significant cash-flow advantage.</li>
             <li>The profit profiles of the two strategies are superimposed on the graph below.</li>
         </ol>`; },
       long_condor: function(PAR) { return `
@@ -731,7 +731,7 @@ const I18N = {
             <li>The maximum gain is $\\Pi_{\\max} = ${PAR.maxGain}$ euros and it is reached for every $S_T \\in [${PAR.K2}, ${PAR.K3}]$, that is when the underlying remains perfectly stable within the corridor. Conversely, the maximum loss is $\\Pi_{\\min} = -${PAR.D}$ euros and it is reached for $S_T \\leq ${PAR.K1}$ or $S_T \\geq ${PAR.K4}$. The loss is thus rigorously covered.</li>
             <li>The <em>short strangle</em> consists in simultaneously selling a <em>put</em> with <em>strike</em> $K_A = ${PAR.KA}$ euros and a <em>call</em> with <em>strike</em> $K_B = ${PAR.KB}$ euros. The total premium received is $P_A + C_B = ${PAR.PA} + ${PAR.CB} = ${PAR.P}$ euros, and the profit at maturity is written:
             <div class="math-formula">\\[\\Pi_{\\text{strangle}}(S_T) = \\begin{cases} S_T - ${PAR.KAmP} & \\text{if } S_T < ${PAR.KA} \\\\ ${PAR.P} & \\text{if } ${PAR.KA} \\leq S_T \\leq ${PAR.KB} \\\\ ${PAR.KBpP} - S_T & \\text{if } S_T > ${PAR.KB} \\end{cases}\\]</div>
-            The break-even points are $S_T^* = ${PAR.KAmP}$ euros and $S_T^{**} = ${PAR.KBpP}$ euros. The maximum gain of $${PAR.P}$ euros is reached over the whole range $[${PAR.KA}, ${PAR.KB}]$, whereas the loss is theoretically unlimited beyond the break-even points. Thus, the two strategies share the same directional intuition (betting on a stagnating price). The <em>long condor</em> requires paying an initial debit of ${PAR.D} euros but offers absolute safety thanks to the protective wings (loss bounded by ${PAR.D}). The <em>short strangle</em> provides an initial credit of $${PAR.P}$ euros (a cash-flow advantage and immediate profitability) but exposes the investor to a risk of ruin should the market gap brutally.</li>
+            The break-even points are $S_T^* = ${PAR.KAmP}$ euros and $S_T^{**} = ${PAR.KBpP}$ euros. The maximum gain of $${PAR.P}$ euros is reached over the whole range $[${PAR.KA}, ${PAR.KB}]$, whereas the loss is theoretically unlimited beyond the break-even points. Thus, the two strategies share the same non-directional view (betting on a stagnating price). The <em>long condor</em> requires paying an initial debit of ${PAR.D} euros but offers absolute safety thanks to the protective wings (loss bounded by ${PAR.D}). The <em>short strangle</em> provides an initial credit of $${PAR.P}$ euros (a cash-flow advantage and immediate profitability) but exposes the investor to a risk of ruin should the market gap brutally.</li>
             <li>The profit profiles of the two strategies are superimposed on the graph below.</li>
         </ol>`; }
     }
@@ -860,9 +860,9 @@ function generateExercise(forceNew = false) {
         K1 = K2 - deltaK;
         K3 = K2 + deltaK;
         
-        C3 = randInt(1, 4);
-        C2 = C3 + randInt(3, 6);
-        C1 = C2 + (C2 - C3) + randInt(1, 3);
+        C3 = randInt(1, 3);
+        C2 = C3 + randInt(Math.max(1, Math.floor(deltaK / 4)), Math.floor((deltaK - 1) / 2));
+        C1 = deltaK + C3;
     } else {
         // Condor
         K2 = S0 - deltaK/2;
@@ -871,11 +871,9 @@ function generateExercise(forceNew = false) {
         K4 = K3 + deltaK;
 
         C4 = randInt(1, 3);
-        C3 = C4 + randInt(2, 4);
-        C2 = C3 + randInt(3, 5);
-        let diff1 = C3 - C4;
-        let diff2 = diff1 + randInt(1, 3);
-        C1 = C2 + diff2;
+        C3 = C4 + randInt(Math.max(1, Math.floor(deltaK / 4)), Math.floor((deltaK - 1) / 2));
+        C2 = C3 + Math.ceil(deltaK / 2);
+        C1 = Math.ceil(1.5 * deltaK) + C4;
     }
 
     if (stratType === "long_butterfly") {
@@ -884,7 +882,7 @@ function generateExercise(forceNew = false) {
         
         // Garantie de non arbitrage : Le gain max du Straddle (P) doit être > au gain max du Butterfly (deltaK - D)
         let minP2 = Math.max(1, deltaK - D - C2 + randInt(1, 3));
-        let P2 = minP2;
+        let P2 = C2 - 1;
         let P = C2 + P2;
         
 
@@ -914,7 +912,7 @@ function generateExercise(forceNew = false) {
         
         // Garantie de non arbitrage : La perte max du Straddle (-P) doit être < à la perte max du Butterfly (-(deltaK - C))
         let minP2 = Math.max(1, deltaK - C - C2 + randInt(1, 3));
-        let P2 = minP2;
+        let P2 = C2 - 1;
         let P = C2 + P2;
         
 
@@ -941,8 +939,8 @@ function generateExercise(forceNew = false) {
         let C = C1 - C2 - C3 + C4;
 
         
-        let PA = randInt(2, 5);
-        let CB = Math.max(1, deltaK - C - PA + randInt(1, 3));
+        let CB = C3;
+        let PA = C3 - 1;
         let P = PA + CB;
         let KA = K2;
         let KB = K3;
@@ -972,8 +970,8 @@ function generateExercise(forceNew = false) {
         let D = C1 - C2 - C3 + C4;
 
         
-        let PA = randInt(2, 5);
-        let CB = Math.max(1, deltaK - D - PA + randInt(1, 3));
+        let CB = C3;
+        let PA = C3 - 1;
         let P = PA + CB;
         let KA = K2;
         let KB = K3;
@@ -1005,6 +1003,8 @@ function generateExercise(forceNew = false) {
     document.getElementById('toggle-btn').innerText = DIC.showSol;
     document.getElementById('toggle-btn').classList.remove('shown');
 
+    const unEuro = (h) => (document.documentElement.lang === 'en' ? h : h.replace(/(^|[^\d.,}])1(\$?) euros/g, (m, a, b) => a + '1' + b + ' euro'));
+    enonceText = unEuro(enonceText);
     document.getElementById('context-text').innerHTML = enonceText;
 
     let htmlEnonce = "";
@@ -1015,7 +1015,7 @@ function generateExercise(forceNew = false) {
     htmlEnonce += `<li>${compText}</li>`;
     htmlEnonce += `<li>${DIC.q6}</li>`;
     
-    document.getElementById('events-list').innerHTML = htmlEnonce;
+    document.getElementById('events-list').innerHTML = unEuro(htmlEnonce);
 
     // --- GENERATION DU SVG ---
     let svgWidth = 800;
@@ -1092,7 +1092,7 @@ function generateExercise(forceNew = false) {
 
     svgHtml += `</svg></div>`;
 
-    document.getElementById('sol-content').innerHTML = solText + svgHtml;
+    document.getElementById('sol-content').innerHTML = unEuro(solText) + svgHtml;
     
     if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
         MathJax.typesetPromise().catch(function (err) {
@@ -2139,7 +2139,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2187,7 +2187,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2202,10 +2202,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2759,9 +2759,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

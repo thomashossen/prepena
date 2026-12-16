@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Macroéconomie - Le modèle AS/AD</title>
+<title>Le modèle AS/AD · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -697,7 +697,7 @@ const I18N = {
         <div class="math-formula">\\[ r^* = \\frac{1}{${T.k}\\left(${T.oneMinusC}\\times ${T.Ystar} + ${T.c}\\times ${T.T} - ${T.G}\\right)} = \\frac{1}{${T.k}\\times ${T.X}} = ${T.rstar} \\]</div>
         <p>Le taux d'intérêt d'équilibre de long terme s'établit donc à $r^* = ${T.rpct}\\,\\%$.</p>
         <p style="margin-top:.8rem;">Quatrième étape : le niveau des prix $P^*$, obtenu par la courbe LM. On a $r^* = \\frac{1}{${T.k}\\left(\\frac{\\overline{M}}{P} - ${T.lam}Y^*\\right)}$, soit $\\frac{1}{${T.k}\\times ${T.rstar}} = \\frac{${T.M}}{P} - ${T.lam}\\times ${T.Ystar}$, c'est-à-dire $${T.X} = \\frac{${T.M}}{P} - ${T.lamY}$, d'où $P^* = 1$. On en déduit enfin le salaire d'équilibre $W^* = \\frac{P^*}{${T.om}} = ${T.Wstar}$.</p></li>
-            <li>En concurrence pure et parfaite, il n'y aurait aucune friction sur les marchés et le salaire s'ajusterait jusqu'à égaliser offre et demande de travail. Or on constate ici que l'offre de travail diffère de la demande de travail : le chômage observé est donc involontaire, et il résulte de rigidités sur le marché du travail. Ces rigidités se matérialisent par l'écart entre le salaire désiré par les agents (ici $W = \\frac{P}{${T.om}}$, soit un salaire réel cible de $${T.Wstar}$) et le salaire « juste » du point de vue des entreprises, qui tarifent à la productivité marginale du travail augmentée du taux de marge $m$. Il existe en effet deux sources de rigidité : le marché du travail lui-même (écart entre le salaire revendiqué et la productivité marginale) et l'inflation (mauvaises anticipations des agents, qui peuvent résulter d'annonces ambiguës de la banque centrale par exemple).</li>
+            <li>En concurrence pure et parfaite, il n'y aurait aucune friction sur les marchés et le salaire s'ajusterait jusqu'à égaliser offre et demande de travail. Or on constate ici que l'offre de travail diffère de la demande de travail : le chômage observé est donc involontaire, et il résulte de rigidités sur le marché du travail. Ces rigidités se matérialisent par l'écart entre le salaire désiré par les agents (ici $W = \\frac{P}{${T.om}}$, soit un salaire réel cible de $${T.Wstar}$) et le salaire réel compatible avec la tarification des entreprises, qui fixent leur prix en appliquant le taux de marge $m$ à leur coût marginal. Il existe en effet deux sources de rigidité : le marché du travail lui-même (écart entre le salaire revendiqué et la productivité marginale) et l'inflation (mauvaises anticipations des agents, qui peuvent résulter d'annonces ambiguës de la banque centrale par exemple).</li>
           </ol>
         </li>
         <li><span class="qt">Un choc de policy mix.</span>
@@ -748,7 +748,7 @@ const I18N = {
         &\\iff \\mathrm{d}P = ${T.dPmt}\\left(\\mathrm{d}\\overline{M} + \\mathrm{d}\\overline{G}\\right)
         \\end{aligned} \\]</div>
         <p>On en déduit immédiatement l'impact sur la production, puisque $\\mathrm{d}Y = ${T.Ystar}\\,\\mathrm{d}P$, soit $\\mathrm{d}Y = ${T.dYmt}\\left(\\mathrm{d}\\overline{M} + \\mathrm{d}\\overline{G}\\right)$, puis sur l'emploi, avec $\\mathrm{d}N = \\frac{2Y^*}{${T.theta}}\\mathrm{d}Y = ${T.dNmt}\\left(\\mathrm{d}\\overline{M} + \\mathrm{d}\\overline{G}\\right)$.</p></li>
-                <li>L'équilibre de court terme n'était assurément pas un équilibre walrassien : il dissimulait un excès de demande de biens. Celui-ci provoque une tension sur les prix, qui se résout par une hausse du niveau général des prix à moyen terme, les entreprises pouvant désormais s'ajuster en prix et non plus seulement en quantités. Cette hausse des prix rétablit l'égalité entre offre et demande par deux canaux. D'une part, la demande baisse : l'encaisse réelle $\\frac{M}{P}$ diminue, ce qui élève le taux d'intérêt et comprime l'investissement. D'autre part, l'offre augmente : le salaire réel $\\frac{W}{P}$ diminue puisque $W$ est encore rigide, ce qui améliore la rentabilité des firmes et les incite à produire davantage. La production d'équilibre est donc plus faible qu'à court terme — $${T.dYmt}$ contre $${T.invS}$ par unité de choc — tout en restant supérieure à son niveau initial, et il en va de même pour l'emploi. L'effet expansionniste du <em>policy mix</em> se trouve ainsi considérablement réduit : c'est l'élévation des prix, puis du taux d'intérêt, qui en absorbe une part croissante.</li>
+                <li>L'équilibre de court terme n'était assurément pas un équilibre walrasien : il dissimulait un excès de demande de biens. Celui-ci provoque une tension sur les prix, qui se résout par une hausse du niveau général des prix à moyen terme, les entreprises pouvant désormais s'ajuster en prix et non plus seulement en quantités. Cette hausse des prix rétablit l'égalité entre offre et demande par deux canaux. D'une part, la demande baisse : l'encaisse réelle $\\frac{M}{P}$ diminue, ce qui élève le taux d'intérêt et comprime l'investissement. D'autre part, l'offre augmente : le salaire réel $\\frac{W}{P}$ diminue puisque $W$ est encore rigide, ce qui améliore la rentabilité des firmes et les incite à produire davantage. La production d'équilibre est donc plus faible qu'à court terme — $${T.dYmt}$ contre $${T.invS}$ par unité de choc — tout en restant supérieure à son niveau initial, et il en va de même pour l'emploi. L'effet expansionniste du <em>policy mix</em> se trouve ainsi considérablement réduit : c'est l'élévation des prix, puis du taux d'intérêt, qui en absorbe une part croissante.</li>
               </ol>
             </li>
             <li><span class="qt">Équilibre de long terme de la mesure.</span>
@@ -765,12 +765,12 @@ const I18N = {
             </li>
             <li><span class="qt">Application numérique.</span> On applique les formules précédentes à $\\mathrm{d}\\overline{G} = ${T.dG}$ et $\\mathrm{d}\\overline{M} = ${T.dM}$, soit un choc total de $${T.dSum}$ unité${D.dSumNum >= 2 ? 's' : ''}.
         ${D.tableNum}
-        <p>La production gagne d'abord $${T.dYctNum}$ à court terme, ne conserve que $${T.dYmtNum}$ à moyen terme — soit $${T.pctKept}\\,%$ du gain initial — puis revient exactement à son niveau de départ $Y^* = ${T.Ystar}$. Symétriquement, les prix, qui n'avaient pas bougé à court terme, progressent de $${T.dPmtNum}$ à moyen terme puis de $${T.dPltNum}$ à long terme, tandis que le salaire nominal ne s'ajuste qu'en toute fin de parcours, de $${T.dWltNum}$, exactement ce qu'il faut pour rétablir le salaire réel initial.</p>
+        <p>La production gagne d'abord $${T.dYctNum}$ à court terme, ne conserve que $${T.dYmtNum}$ à moyen terme — soit $${T.pctKept}\\,\\%$ du gain initial — puis revient exactement à son niveau de départ $Y^* = ${T.Ystar}$. Symétriquement, les prix, qui n'avaient pas bougé à court terme, progressent de $${T.dPmtNum}$ à moyen terme puis de $${T.dPltNum}$ à long terme, tandis que le salaire nominal ne s'ajuste qu'en toute fin de parcours, de $${T.dWltNum}$, exactement ce qu'il faut pour rétablir le salaire réel initial.</p>
         <div class="chart-wrap">${D.svg}<div class="table-caption">${P.chart.caption}</div></div>
         <p>Le graphique lit cet enchaînement d'un seul tenant. Le choc déplace la courbe de demande globale vers la droite, de AD à AD′. À court terme, l'offre est horizontale au prix rigide $P^* = 1$ : l'économie glisse de $E_0$ à $E_1$, tout l'ajustement se faisant en quantités. À moyen terme, l'offre devient croissante — les prix s'ajustent, mais le salaire nominal reste bloqué, donc le salaire réel baisse et les firmes acceptent de produire davantage : l'économie remonte le long de cette droite jusqu'en $E_2$. À long terme enfin, les salaires rattrapent les prix, l'offre redevient verticale en $Y^*$ et l'économie s'établit en $E_3$, à la même production qu'en $E_0$ mais à un niveau de prix strictement supérieur.</p></li>
           </ol>
         </li>
-        <li><span class="qt">Conclusion.</span> On part d'un équilibre de long terme supposé atteint (question 1). Le gouvernement et la banque centrale souhaitent alors décentraliser cet équilibre en proposant un <em>policy mix</em> : une politique budgétaire expansionniste couplée à une politique monétaire expansionniste (question 2). À court terme, salaires et prix sont rigides ; la quasi-offre s'ajuste donc nécessairement à la quasi-demande, et le choc génère une création de richesse qui permet aux ménages d'acheter davantage. Mais les entreprises ne sont pas satisfaites : elles voudraient ajuster leurs prix pour répondre à cet excès de demande. C'est précisément ce qui se produit à moyen terme, où l'on cherche le $\\mathrm{d}P$ tel que $\\mathrm{d}Y^S = \\mathrm{d}Y^D$. Les prix montent, ce qui érode le salaire réel $\\frac{W}{P}$. Les salariés sont alors mécontents à leur tour et exigent une revalorisation afin de ne pas perdre en pouvoir d'achat, ce que traduit la condition $\\mathrm{d}\\left(\\frac{W}{P}\\right) = 0$. Le salaire réel, donc le coût du travail, revient à sa valeur initiale ; la technologie n'ayant pas changé, la production retrouve son niveau de départ. Tous les ajustements sont alors réalisés et l'économie atteint son nouvel équilibre de long terme.
+        <li><span class="qt">Conclusion.</span> On part d'un équilibre de long terme supposé atteint (question 1). Le gouvernement et la banque centrale décident alors de relancer l'activité par un <em>policy mix</em> : une politique budgétaire expansionniste couplée à une politique monétaire expansionniste (question 2). À court terme, salaires et prix sont rigides ; la quasi-offre s'ajuste donc nécessairement à la quasi-demande, et le choc génère une création de richesse qui permet aux ménages d'acheter davantage. Mais les entreprises ne sont pas satisfaites : elles voudraient ajuster leurs prix pour répondre à cet excès de demande. C'est précisément ce qui se produit à moyen terme, où l'on cherche le $\\mathrm{d}P$ tel que $\\mathrm{d}Y^S = \\mathrm{d}Y^D$. Les prix montent, ce qui érode le salaire réel $\\frac{W}{P}$. Les salariés sont alors mécontents à leur tour et exigent une revalorisation afin de ne pas perdre en pouvoir d'achat, ce que traduit la condition $\\mathrm{d}\\left(\\frac{W}{P}\\right) = 0$. Le salaire réel, donc le coût du travail, revient à sa valeur initiale ; la technologie n'ayant pas changé, la production retrouve son niveau de départ. Tous les ajustements sont alors réalisés et l'économie atteint son nouvel équilibre de long terme.
         <p style="margin-top:.8rem;">L'exercice enseigne ainsi une chose simple et profonde : ce n'est pas la nature du choc qui détermine ses effets réels, mais la vitesse à laquelle chaque prix nominal peut se déplacer. Le même choc est intégralement réel à court terme, partiellement réel à moyen terme, et purement nominal à long terme. Toute la macroéconomie de la demande tient dans cette hiérarchie des rigidités.</p></li>
       </ol>`;
 
@@ -919,7 +919,7 @@ const I18N = {
         <div class="math-formula">\\[ r^* = \\frac{1}{${T.k}\\left(${T.oneMinusC}\\times ${T.Ystar} + ${T.c}\\times ${T.T} - ${T.G}\\right)} = \\frac{1}{${T.k}\\times ${T.X}} = ${T.rstar} \\]</div>
         <p>The long-run equilibrium interest rate therefore stands at $r^* = ${T.rpct}\\%$.</p>
         <p style="margin-top:.8rem;">Step four: the price level $P^*$, from the LM curve. We have $r^* = \\frac{1}{${T.k}\\left(\\frac{\\overline{M}}{P} - ${T.lam}Y^*\\right)}$, so $\\frac{1}{${T.k}\\times ${T.rstar}} = \\frac{${T.M}}{P} - ${T.lam}\\times ${T.Ystar}$, that is $${T.X} = \\frac{${T.M}}{P} - ${T.lamY}$, hence $P^* = 1$. The equilibrium wage follows: $W^* = \\frac{P^*}{${T.om}} = ${T.Wstar}$.</p></li>
-            <li>Under perfect competition there would be no friction on markets and the wage would adjust until labour supply equalled labour demand. Here labour supply differs from labour demand: the unemployment observed is therefore involuntary, and it stems from rigidities on the labour market. These rigidities materialise as the gap between the wage desired by workers (here $W = \\frac{P}{${T.om}}$, that is a target real wage of $${T.Wstar}$) and the wage firms regard as "fair", since they price at the marginal product of labour augmented by the mark-up $m$. There are indeed two sources of rigidity: the labour market itself (the gap between the claimed wage and marginal productivity) and inflation (mistaken expectations, which may follow from ambiguous central-bank announcements).</li>
+            <li>Under perfect competition there would be no friction on markets and the wage would adjust until labour supply equalled labour demand. Here labour supply differs from labour demand: the unemployment observed is therefore involuntary, and it stems from rigidities on the labour market. These rigidities materialise as the gap between the wage desired by workers (here $W = \\frac{P}{${T.om}}$, that is a target real wage of $${T.Wstar}$) and the real wage consistent with firms' pricing, since they set their price by applying the mark-up $m$ to their marginal cost. There are indeed two sources of rigidity: the labour market itself (the gap between the claimed wage and marginal productivity) and inflation (mistaken expectations, which may follow from ambiguous central-bank announcements).</li>
           </ol>
         </li>
         <li><span class="qt">A policy-mix shock.</span>
@@ -992,7 +992,7 @@ const I18N = {
         <p>The chart reads this sequence in one go. The shock shifts aggregate demand to the right, from AD to AD′. In the short run supply is horizontal at the rigid price $P^* = 1$: the economy slides from $E_0$ to $E_1$, with all the adjustment falling on quantities. In the medium run supply becomes upward-sloping — prices adjust, but the nominal wage is still stuck, so the real wage falls and firms agree to produce more: the economy climbs along that line up to $E_2$. In the long run, finally, wages catch up with prices, supply becomes vertical at $Y^*$ again, and the economy settles at $E_3$, at the same output as $E_0$ but at a strictly higher price level.</p></li>
           </ol>
         </li>
-        <li><span class="qt">Conclusion.</span> We start from a long-run equilibrium assumed to have been reached (question 1). The government and the central bank then wish to move away from it by proposing a policy mix: an expansionary fiscal policy coupled with an expansionary monetary policy (question 2). In the short run wages and prices are rigid; quasi-supply therefore necessarily adjusts to quasi-demand, and the shock generates additional income allowing households to buy more. But firms are not satisfied: they would like to reset their prices to face this excess demand. That is precisely what happens in the medium run, where we look for the $\\mathrm{d}P$ such that $\\mathrm{d}Y^S = \\mathrm{d}Y^D$. Prices rise, which erodes the real wage $\\frac{W}{P}$. Workers are then dissatisfied in their turn and demand a raise so as not to lose purchasing power, which the condition $\\mathrm{d}\\left(\\frac{W}{P}\\right) = 0$ captures. The real wage, hence the cost of labour, returns to its initial value; since technology has not changed, output returns to its starting level. All adjustments have then taken place and the economy reaches its new long-run equilibrium.
+        <li><span class="qt">Conclusion.</span> We start from a long-run equilibrium assumed to have been reached (question 1). The government and the central bank then decide to stimulate activity through a policy mix: an expansionary fiscal policy coupled with an expansionary monetary policy (question 2). In the short run wages and prices are rigid; quasi-supply therefore necessarily adjusts to quasi-demand, and the shock generates additional income allowing households to buy more. But firms are not satisfied: they would like to reset their prices to face this excess demand. That is precisely what happens in the medium run, where we look for the $\\mathrm{d}P$ such that $\\mathrm{d}Y^S = \\mathrm{d}Y^D$. Prices rise, which erodes the real wage $\\frac{W}{P}$. Workers are then dissatisfied in their turn and demand a raise so as not to lose purchasing power, which the condition $\\mathrm{d}\\left(\\frac{W}{P}\\right) = 0$ captures. The real wage, hence the cost of labour, returns to its initial value; since technology has not changed, output returns to its starting level. All adjustments have then taken place and the economy reaches its new long-run equilibrium.
         <p style="margin-top:.8rem;">The exercise thus teaches something simple and deep: it is not the nature of the shock that determines its real effects, but the speed at which each nominal price can move. The same shock is entirely real in the short run, partly real in the medium run and purely nominal in the long run. All of demand-side macroeconomics lies in that hierarchy of rigidities.</p></li>
       </ol>`;
 
@@ -2384,7 +2384,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2432,7 +2432,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2447,10 +2447,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -3004,9 +3004,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

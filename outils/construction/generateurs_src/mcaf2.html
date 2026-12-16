@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulateur Finance - Prêts Bancaires</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>window.MathJax=window.MathJax||{};window.MathJax.options=window.MathJax.options||{};window.MathJax.options.enableAssistiveMml=true;</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['\\[', '\\]']]
+    }
+  };
+</script>
+<style>
+:root {
+  --navy:#0d1b2a; --navy-mid:#1a2e42; --cream:#faf7f0; --cream-dark:#f0ebe0;
+  --gold:#c9952a; --gold-light:#e8b84b; --red:#b94040; --green:#2d6b4a;
+  --text:#1e1e1e; --text-muted:#5a5a5a; --border:#d4cfc4;
+  --shadow:0 4px 24px rgba(13,27,42,0.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Source Serif 4',serif;background:var(--cream);color:var(--text);min-height:100vh;font-size:16px;line-height:1.7;text-align:justify;}
+
+/* HEADER */
+header{background:var(--navy);color:var(--cream);padding:2rem 3rem 1.5rem;border-bottom:3px solid var(--gold);text-align:left;}
+.header-inner{max-width:960px;margin:0 auto}
+.header-badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-light);border:1px solid var(--gold);padding:3px 10px;border-radius:2px;margin-bottom:.5rem}
+header h1{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:700;color:#fff;margin-bottom:.15rem}
+header .subtitle{font-size:.85rem;color:rgba(250,247,240,.55);font-style:italic;margin-bottom:1.5rem}
+
+/* CONTROLS */
+.ctrls{display:flex;gap:1.4rem;flex-wrap:wrap;align-items:flex-end;background:rgba(255,255,255,.03);padding:1rem 1.5rem;border-radius:6px;border:1px solid rgba(255,255,255,.1)}
+.ctrl-g{display:flex;flex-direction:column;gap:4px}
+.ctrl-lbl{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,247,240,.6)}
+.ctrl-inp, .ctrl-sel{background:rgba(255,255,255,.07);border:1px solid rgba(201,149,42,.35);color:var(--cream);padding:.4rem .7rem;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:.85rem;outline:none;transition:border-color .2s}
+.ctrl-inp:focus, .ctrl-sel:focus{border-color:var(--gold-light)}
+.ctrl-inp.w120{width:120px}
+.btn-gen{background:var(--gold);border:none;color:var(--navy);padding:.5rem 1.5rem;border-radius:4px;cursor:pointer;font-family:'Source Serif 4',serif;font-size:.95rem;font-weight:600;transition:background .18s;margin-left:auto}
+.btn-gen:hover{background:var(--gold-light)}
+
+/* MAIN & CARDS */
+main{max-width:960px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.6rem}
+.seed-badge{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-muted);background:var(--cream-dark);border:1px solid var(--border);padding:.35rem .7rem;border-radius:3px}
+.seed-badge span{color:var(--navy);font-weight:700}
+
+.top-actions{display:flex;gap:.5rem;}
+.btn-action{background:#fff;border:1px solid var(--border);color:var(--navy);padding:.4rem .8rem;border-radius:4px;cursor:pointer;font-family:'Source Serif 4',serif;font-size:.85rem;font-weight:600;transition:all .2s;box-shadow:0 1px 3px rgba(0,0,0,0.05);}
+.btn-action:hover{border-color:var(--navy);background:var(--cream-dark);}
+
+.card{background:#fff;border-radius:6px;box-shadow:var(--shadow);border-top:4px solid var(--navy);overflow:hidden}
+.card-header{background:var(--navy-mid);color:var(--cream);padding:.9rem 1.8rem;display:flex;align-items:center;gap:.8rem;text-align:left;}
+.card-header .tag{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light);border:1px solid rgba(201,149,42,.4);padding:2px 8px;border-radius:2px}
+.card-header h2{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:#fff}
+.card-body{padding:1.8rem 2rem}
+
+.context-block{background:var(--cream-dark);border-left:3px solid var(--gold);padding:1.1rem 1.4rem;border-radius:0 4px 4px 0;margin-bottom:1.8rem;font-size:.93rem;line-height:1.75;text-align:justify}
+.event-list{list-style:none;}
+.event-list li{margin-bottom:0.8rem;padding-left:1.5rem;position:relative;font-size:.95rem;text-align:justify}
+.event-list li::before{content:"•";position:absolute;left:0;color:var(--gold);font-size:1.5rem;line-height:1}
+.highlight{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:600;background:var(--cream-dark);padding:2px 6px;border-radius:3px;color:var(--navy)}
+
+/* EXAM TABLE */
+.exam-table{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.85rem;font-family:'Source Serif 4',serif;}
+.exam-table th, .exam-table td{border:1px solid var(--border);padding:.5rem;text-align:center;vertical-align:middle;}
+.exam-table th{background:var(--navy);color:var(--cream);font-weight:600;}
+.exam-table .txt-left{text-align:left;font-weight:600;color:var(--navy);}
+.exam-table .amt{font-family:'JetBrains Mono',monospace;text-align:right;white-space:nowrap;}
+
+/* SOLUTION TOGGLE */
+.sol-toggle-wrap{text-align:left; margin: 1.5rem 0 0 0;}
+.btn-toggle{background:transparent;border:2px solid var(--green);border-bottom:none;color:var(--green);font-family:'Source Serif 4',serif;font-size:.95rem;font-weight:600;padding:.5rem 1.5rem;border-radius:4px 4px 0 0;cursor:pointer;transition:all .2s; position:relative; z-index:2; top:2px;}
+.btn-toggle:hover,.btn-toggle.shown{background:var(--green);color:var(--cream)}
+.sol-card{border-top:2px solid var(--green);display:none; border-radius: 0 6px 6px 6px; position:relative; z-index:1;}
+.sol-card.visible{display:block;animation:fi .4s ease}
+@keyframes fi{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.sol-card .card-header{background:var(--green)}
+.sol-card .card-header .tag{border-color:rgba(200,240,200,.4);color:#a8d8b0}
+
+.calc-box{background:#f9fcf9;border:1px solid #c8e6c9;padding:1.2rem;border-radius:4px;margin-bottom:1.5rem;font-size:.9rem;color:var(--text);line-height:1.6;text-align:justify;}
+.calc-box strong{color:var(--green);font-family:'JetBrains Mono',monospace;}
+
+.math-formula { text-align: center; margin: 1.5rem 0; overflow-x: auto; }
+
+@media print{
+  body{background:#fff;}
+  header, .ctrls, .sol-toggle-wrap, .top-actions {display:none !important;}
+  .card{box-shadow:none; border:1px solid var(--border); margin-bottom:2rem;}
+  .sol-card{display:block !important; border-top:2px solid var(--green);}
+  #ex-area {display:block !important;}
+}
+
+/* --- Selecteur de langue / Language switch --- */
+.header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.5rem}
+.header-top .header-badge{margin-bottom:0}
+.lang-switch{display:flex;gap:.45rem;flex-shrink:0}
+.flag-btn{background:rgba(255,255,255,.06);border:1px solid rgba(201,149,42,.35);border-radius:3px;padding:3px;cursor:pointer;line-height:0;opacity:.5;transition:opacity .2s,border-color .2s,transform .15s}
+.flag-btn:hover{opacity:1;transform:translateY(-1px)}
+.flag-btn.active{opacity:1;border-color:var(--gold-light);box-shadow:0 0 0 1px rgba(232,184,75,.35)}
+.flag-btn svg{display:block;width:30px;height:20px;border-radius:1px}
+@media print{ .lang-switch{display:none !important;} }
+</style>
+<!-- KIT:CSS:START v1 --><style id="kit-css">
+/* ============================================================
+   KIT D'UNIFORMISATION — bloc partagé, identique sur toutes les pages.
+   Ne rien modifier ici fichier par fichier : régénérer le kit.
+   ============================================================ */
+
+/* --- 1. Mathématiques : jamais de débordement --- */
+mjx-container[display="true"]{
+  overflow-x:auto; overflow-y:hidden; max-width:100%;
+  padding:.15rem 0; margin:1rem 0 !important;
+}
+mjx-container[display="true"]::-webkit-scrollbar{height:5px}
+mjx-container[display="true"]::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+mjx-container{ max-width:100%; }
+.math-formula{ text-align:center; margin:1.2rem 0; overflow-x:auto; max-width:100%; }
+@media (max-width:640px){
+  mjx-container[display="true"]{ font-size:88% }
+}
+
+/* --- 2. Listes à puces entourées (questions ET données de contexte) --- */
+.kit-list, .st > ol,
+.questions > ol,
+#events-list:not(.kit-simple):not(.kit-nobullet):not(.sub-ol):not(.sub-list):not(.alpha-list), .event-list:not(.kit-simple):not(.kit-nobullet):not(.sub-ol):not(.sub-list):not(.alpha-list),
+.question-list, .enum-list, .q-list{
+  counter-reset:kitq; list-style:none !important; padding-left:0 !important; margin-bottom:1.5rem;
+}
+.kit-list > li, .st > ol > li,
+.questions > ol > li,
+#events-list:not(.kit-simple):not(.kit-nobullet):not(.sub-ol):not(.sub-list):not(.alpha-list) > li, .event-list:not(.kit-simple):not(.kit-nobullet):not(.sub-ol):not(.sub-list):not(.alpha-list) > li,
+.question-list > li, .enum-list > li, .q-list > li{
+  counter-increment:kitq; position:relative;
+  padding-left:2.6rem; margin-bottom:1.3rem;
+  font-size:.95rem; line-height:1.7; text-align:justify;
+  font-weight:400; color:var(--text);
+  display:block;
+}
+.kit-list > li::before, .st > ol > li::before,
+.questions > ol > li::before,
+#events-list:not(.kit-simple):not(.kit-nobullet):not(.sub-ol):not(.sub-list):not(.alpha-list) > li::before, .event-list:not(.kit-simple):not(.kit-nobullet):not(.sub-ol):not(.sub-list):not(.alpha-list) > li::before,
+.question-list > li::before, .enum-list > li::before, .q-list > li::before{
+  content:counter(kitq);
+  position:absolute; left:0; top:.1rem;
+  width:28px; min-width:28px; height:28px;
+  background:var(--navy); color:var(--cream);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'JetBrains Mono',monospace; font-size:.72rem; font-weight:500;
+  flex-shrink:0;
+}
+.questions ol > li .q-text{ flex:1; font-size:.95rem; text-align:justify }
+/* sous-listes : cercle creux, plus discret */
+.enum-sublist, .kit-sublist, .sub-list, .sub-ol, .alpha-list, .enum-subsublist,
+.st ol.sub-ol, .questions ol ol, .st ol ol, .kit-list ol, .q-list ol, .question-list ol{
+  counter-reset:kitsq; list-style:none !important; padding-left:0 !important;
+  margin:.9rem 0 .9rem 0;
+}
+.enum-sublist > li, .kit-sublist > li, .sub-list > li, .sub-ol > li, .alpha-list > li, .enum-subsublist > li,
+.st ol.sub-ol > li, .questions ol ol > li, .st ol ol > li, .kit-list ol > li, .q-list ol > li, .question-list ol > li{
+  counter-increment:kitsq; position:relative;
+  padding-left:2.1rem; margin-bottom:.7rem; font-size:.92rem; text-align:justify;
+}
+.enum-sublist > li::before, .kit-sublist > li::before, .sub-list > li::before, .sub-ol > li::before, .alpha-list > li::before, .enum-subsublist > li::before,
+.st ol.sub-ol > li::before, .questions ol ol > li::before, .st ol ol > li::before, .kit-list ol > li::before, .q-list ol > li::before, .question-list ol > li::before{
+  content:counter(kitsq,lower-alpha);
+  min-width:22px;
+  position:absolute; left:0; top:.05rem;
+  width:22px; height:22px;
+  background:transparent; color:var(--navy);
+  border:1px solid var(--gold);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'JetBrains Mono',monospace; font-size:.65rem;
+}
+
+/* variante : puces simples non numérotées (listes de données) */
+.kit-simple{ list-style:none !important; padding-left:0 !important; margin-bottom:1.5rem }
+.kit-simple > li{
+  position:relative; padding-left:1.5rem; margin-bottom:1.1rem;
+  font-size:.95rem; line-height:1.7; text-align:justify;
+}
+.kit-simple > li::before{
+  content:"\2022"; position:absolute; left:0; top:-.15rem;
+  color:var(--gold); font-size:1.5rem; line-height:1; background:none;
+  width:auto; height:auto; border:none; border-radius:0;
+}
+/* variante : liste à un seul élément, sans puce */
+.kit-nobullet{ list-style:none !important; padding-left:0 !important; margin-bottom:1.5rem }
+.kit-nobullet > li{
+  padding-left:0; margin-bottom:1rem; font-size:.95rem; line-height:1.7; text-align:justify;
+}
+.kit-nobullet > li::before{ content:none !important; display:none !important }
+/* variante : titres de section numérotés (contenu intercalé entre les puces) */
+.kit-num-scope{ counter-reset:kitn }
+p.kit-num{
+  counter-increment:kitn; position:relative;
+  padding-left:2.6rem; margin:1.8rem 0 1rem;
+  font-weight:600; color:var(--navy); text-align:left;
+  min-height:28px; display:flex; align-items:center;
+}
+p.kit-num:first-of-type{ margin-top:0 }
+p.kit-num::before{
+  content:counter(kitn); position:absolute; left:0; top:0;
+  width:28px; height:28px; background:var(--navy); color:var(--cream);
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-family:'JetBrains Mono',monospace; font-size:.72rem; font-weight:500;
+}
+
+/* titres de dossier */
+.dossier-title{
+  margin:2rem 0 1rem; font-weight:600; color:var(--navy); font-size:1.02rem;
+  border-bottom:1px solid var(--border); padding-bottom:.4rem; text-align:left;
+}
+.dossier-title:first-of-type{ margin-top:0 }
+.dossier-body{ margin-bottom:.5rem }
+
+/* --- 3. Corrigé sobre : plus de multiplication de fonds verts --- */
+.sol-card .calc-box, .sol-card .concl{
+  background:transparent !important;
+  border:none !important;
+  border-left:none !important;
+  padding:0 !important;
+  border-radius:0 !important;
+  margin:0 0 1.6rem 0 !important;
+  font-size:.95rem;
+  line-height:1.7;
+  text-align:justify;
+}
+.sol-card .sol-sub{
+  color:var(--navy); font-weight:600; display:block;
+  margin:0 0 .5rem 0; font-size:1rem;
+}
+/* seuls encadrés conservés : les perspectives « Pour aller plus loin » */
+.sol-card .persp-box{
+  background:#f7f9fc !important;
+  border:1px solid #ccd8e6 !important;
+  border-left:3px solid var(--navy-mid) !important;
+  padding:1.2rem !important;
+  border-radius:4px !important;
+  margin:2rem 0 1rem 0 !important;
+  font-size:.9rem; line-height:1.7; text-align:justify;
+}
+
+.btn-toggle{
+  background:transparent; border:2px solid var(--green); border-bottom:none;
+  color:var(--green); font-family:'Source Serif 4',serif; font-size:.95rem;
+  font-weight:600; padding:.5rem 1.5rem; border-radius:4px 4px 0 0; cursor:pointer;
+  transition:all .2s; position:relative; z-index:2; top:2px;
+}
+.btn-toggle:hover{ background:var(--green); color:var(--cream) }
+
+/* --- 4. Bouton « Afficher le corrigé » (modèle der) --- */
+.sol-toggle-wrap{ text-align:left; margin:1.5rem 0 0 0; }
+.sol-card{
+  border-top:2px solid var(--green); display:none;
+  border-radius:0 6px 6px 6px; position:relative; z-index:1;
+}
+.sol-card.visible{ display:block; animation:kitfi .35s ease }
+.sol-card .card-header{ background:var(--green) }
+.sol-card .card-header .tag{ border-color:rgba(200,240,200,.4); color:#a8d8b0 }
+@keyframes kitfi{ from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+
+/* --- 5. Barre d'actions unifiée --- */
+.top-bar{ display:flex; flex-wrap:wrap; gap:.8rem; align-items:center; justify-content:space-between; margin-bottom:1.2rem }
+.top-bar-left{ display:flex; flex-wrap:wrap; gap:.55rem; order:1 }
+.top-bar .seed-badge{ order:2 }
+.btn-sm{ background:transparent; border:1px solid var(--gold); color:var(--gold); font-family:'JetBrains Mono',monospace; font-size:.67rem; letter-spacing:.08em; text-transform:uppercase; padding:.4rem 1rem; border-radius:3px; cursor:pointer; transition:all .18s; white-space:nowrap }
+.btn-sm:hover{ background:var(--gold); color:var(--navy) }
+.btn-sm.pdf{ border-color:#7bafd4; color:#7bafd4 }
+.btn-sm.pdf:hover{ background:#7bafd4; color:var(--navy) }
+.btn-sm.doc{ border-color:#8fa8c4; color:#8fa8c4 }
+.seed-row{ display:flex; gap:.4rem; align-items:center }
+.btn-copy-seed{
+  background:transparent; border:1px solid rgba(201,149,42,.4); color:rgba(250,247,240,.55);
+  padding:.38rem .55rem; border-radius:3px; cursor:pointer;
+  font-family:'JetBrains Mono',monospace; font-size:.65rem; transition:all .18s; white-space:nowrap;
+}
+.btn-copy-seed:hover{ border-color:var(--gold-light); color:var(--gold-light) }
+.btn-sm.doc:hover{ background:#8fa8c4; color:var(--navy) }
+
+/* --- 6. Modale d'export PDF --- */
+#pdf-ov{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:100; backdrop-filter:blur(2px) }
+#pdf-modal{ display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:101; background:#fff; border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,.25); width:390px; max-width:95vw; border-top:4px solid #7bafd4; overflow:hidden }
+#pdf-ov.open,#pdf-modal.open{ display:block }
+.mh{ background:var(--navy); color:var(--cream); padding:1rem 1.5rem; display:flex; align-items:center; justify-content:space-between }
+.mh h3{ font-family:'Playfair Display',serif; font-size:1rem; font-weight:600; margin:0 }
+.mclose{ background:none; border:none; color:rgba(255,255,255,.6); cursor:pointer; font-size:1.2rem; line-height:1; padding:2px 6px; border-radius:3px; transition:color .15s }
+.mclose:hover{ color:#fff }
+.mb2{ padding:1.5rem }
+.opt-row{ display:flex; align-items:flex-start; gap:.75rem; margin-bottom:1rem; cursor:pointer }
+.opt-row input[type=checkbox]{ width:16px; height:16px; cursor:pointer; accent-color:var(--navy); flex-shrink:0; margin-top:3px }
+.opt-txt{ display:block }
+.opt-lbl{ font-size:.93rem; display:block }
+.opt-desc{ font-size:.75rem; color:var(--text-muted); display:block }
+.seed-note{ font-family:'JetBrains Mono',monospace; font-size:.7rem; background:var(--cream-dark); border:1px solid var(--border); padding:.55rem .85rem; border-radius:3px; color:var(--text-muted); margin-bottom:1.2rem; line-height:1.5 }
+.mactions{ display:flex; gap:.6rem }
+.btn-print{ flex:1; background:var(--navy); color:var(--cream); border:none; padding:.7rem; border-radius:4px; font-family:'Source Serif 4',serif; font-size:.9rem; cursor:pointer; transition:background .2s }
+.btn-print:hover{ background:var(--navy-mid) }
+.btn-cancel{ background:transparent; border:1px solid var(--border); color:var(--text-muted); padding:.7rem 1rem; border-radius:4px; font-family:'Source Serif 4',serif; font-size:.9rem; cursor:pointer; transition:all .2s }
+.btn-cancel:hover{ border-color:var(--text); color:var(--text) }
+
+/* --- 7. Impression --- */
+@media print{
+  body{ background:#fff; font-size:11pt; -webkit-print-color-adjust:exact; print-color-adjust:exact }
+  header{ display:block !important; padding:1rem 1.5rem .8rem }
+  header .subtitle{ display:none }
+  .ctrls, #controls-bar, .top-actions, .top-bar-left, .sol-toggle-wrap,
+  .lang-switch, #pdf-ov, #pdf-modal{ display:none !important }
+  .top-bar{ display:block !important; margin-bottom:.8rem }
+  .top-bar .seed-badge{
+    display:inline-block !important; background:none; border:1px solid var(--border);
+    color:var(--text-muted); font-family:'JetBrains Mono',monospace; font-size:8.5pt;
+    padding:2pt 6pt; border-radius:2px;
+  }
+  body.print-no-header .top-bar{ display:none !important }
+  main{ padding:1rem 1.5rem; max-width:100% }
+  .card{ box-shadow:none; border-radius:0; page-break-inside:avoid; margin-bottom:1rem }
+  #ex-area{ display:block !important }
+  .sol-card{ display:block !important; border-top:2px solid var(--green) }
+  mjx-container[display="true"]{ overflow:visible !important }
+  body.print-no-header header{ display:none !important }
+  body.print-no-header .ctrls{ display:none !important }
+  body.print-no-solution .sol-card,
+  body.print-no-solution .sol-toggle-wrap{ display:none !important }
+  body.print-force-solution .sol-card{ display:block !important }
+}
+</style><!-- KIT:CSS:END -->
+<!-- KIT2:CSS:START -->
+<style id="kit2-css">
+/* ============================================================
+   KIT v2 — compléments d'uniformisation (identiques sur toutes les pages)
+   ============================================================ */
+
+/* --- 8. Lignes mathématiques : défilement horizontal, jamais de coupure --- */
+mjx-container[display="true"]{
+  display:block; overflow-x:auto; overflow-y:hidden; max-width:100%;
+  padding:.35rem 0 .45rem; margin:.9rem 0 1rem !important;
+  scrollbar-width:thin; -webkit-overflow-scrolling:touch;
+  text-align:center;
+}
+mjx-container[display="true"] > mjx-math{ display:inline-block; }
+mjx-container[display="true"]::-webkit-scrollbar{ height:5px }
+mjx-container[display="true"]::-webkit-scrollbar-thumb{ background:var(--border); border-radius:3px }
+.math-formula{ text-align:center; margin:1rem 0; overflow-x:auto; max-width:100%; }
+p + mjx-container[display="true"], li > mjx-container[display="true"]:first-child{ margin-top:.5rem !important }
+
+/* --- 9. Tableaux : toujours défilables --- */
+.kit-tw{ overflow-x:auto; max-width:100%; margin:1rem 0; -webkit-overflow-scrolling:touch; scrollbar-width:thin }
+.kit-tw > table{ margin:0; min-width:min(100%, 360px) }
+
+/* --- 10. Sous-questions a, b, c entourées dans les corrigés --- */
+.sq{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:22px; height:22px; min-width:22px; margin-right:.5rem;
+  border:1px solid var(--gold); border-radius:50%; background:transparent;
+  color:var(--navy); font-family:'JetBrains Mono',monospace; font-size:.65rem; font-weight:500;
+  vertical-align:middle; position:relative; top:-1px; line-height:1;
+}
+.sol-card p > .sq:first-child, .sol-card li > .sq:first-child, .sol-card div > .sq:first-child{ margin-left:0 }
+
+/* --- 11. Chiffres randomisés : plus de mise en exergue --- */
+.highlight{
+  background:none !important; padding:0 !important; border-radius:0 !important;
+  font-family:inherit !important; font-size:inherit !important; font-weight:inherit !important;
+  color:inherit !important;
+}
+
+/* --- 12. Rédaction : interlignes homogènes --- */
+.card-body p{ margin:0 0 .85rem 0 }
+.card-body p:last-child{ margin-bottom:0 }
+.card-body br + br{ display:block; content:""; margin-top:.5rem }
+.context-block p:last-child{ margin-bottom:0 }
+
+/* --- 13. Mobile --- */
+@media (max-width:640px){
+  header{ padding:1.4rem 1.1rem 1.2rem }
+  header h1{ font-size:1.45rem }
+  main{ padding:1.4rem .75rem 3rem }
+  .card-body{ padding:1.25rem .95rem }
+  .context-block{ padding:.9rem 1rem }
+  mjx-container[display="true"]{ font-size:96%; }
+  /* la justification creuse des trous autour des formules en ligne : alignement à gauche */
+  .card-body, .card-body p, .card-body li, .context-block, .calc-box, .q-text, .q-content, .cours p{ text-align:left !important }
+  .kit-list > li, .st > ol > li, .questions > ol > li, .event-list > li{ padding-left:2.2rem }
+  .top-bar{ gap:.5rem }
+  .btn-sm{ padding:.38rem .7rem; font-size:.62rem }
+}
+
+/* --- 14. Blocs de code : défilables, jamais coupés --- */
+pre, .code-block, .code, .pycode{ overflow-x:auto; max-width:100%; -webkit-overflow-scrolling:touch; scrollbar-width:thin }
+pre code{ white-space:pre }
+
+/* --- 15. Vérifications en fin de question (corrigés) --- */
+p.check{
+  margin:.6rem 0 1rem; padding:.55rem .9rem .55rem 2.2rem; position:relative;
+  background:#f6f9f6; border:1px solid #cfe3d3; border-left:3px solid var(--green); border-radius:0 4px 4px 0;
+  font-size:.9rem; line-height:1.65; color:var(--text); text-align:left;
+}
+p.check mjx-container[display="true"]{ margin:.4rem 0 .4rem !important }
+p.check::before{ content:"\2713"; position:absolute; left:.75rem; top:.5rem; color:var(--green); font-weight:700 }
+p.check .chk-lbl{ font-weight:600; color:var(--green); margin-right:.3rem }
+
+/* --- 16. Listes à tirets (remplacent les puces en étoile) --- */
+.kit-dash{ list-style:none; padding-left:1.5rem; margin:.8rem 0 }
+.kit-dash > li{ position:relative; margin:.4rem 0 }
+.kit-dash > li::before{ content:"—"; position:absolute; left:-1.5rem; color:var(--gold) }
+</style>
+<!-- KIT2:CSS:END -->
+</head>
+<body>
+
+<header>
+<div class="header-inner">
+  <div class="header-top">
+    <div class="header-badge" id="lbl-badge">MÉTHODE D'ÉVALUATION DES ACTIFS FINANCIERS</div>
+    <div class="lang-switch">
+      <button type="button" class="flag-btn active" id="flag-fr" onclick="setLang('fr')" title="Français" aria-label="Français"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="20" height="40" fill="#002654"/><rect x="20" width="20" height="40" fill="#ffffff"/><rect x="40" width="20" height="40" fill="#ED2939"/></svg></button>
+      <button type="button" class="flag-btn" id="flag-en" onclick="setLang('en')" title="English" aria-label="English"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#ffffff" stroke-width="8"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V40 M0 20 H60" stroke="#ffffff" stroke-width="12"/><path d="M30 0 V40 M0 20 H60" stroke="#C8102E" stroke-width="7"/></svg></button>
+    </div>
+  </div>
+  <h1 id="lbl-h1">Prêts bancaires</h1>
+  <p class="subtitle" id="lbl-subtitle">© Thomas Hossen – Version du 7 mars 2026</p>
+  
+  <div class="ctrls">
+    <div class="ctrl-g">
+      <span class="ctrl-lbl" id="lbl-seed">Seed de reproductibilité</span>
+      <div class="seed-row"><input class="ctrl-inp w120" type="number" id="seed-input" placeholder="auto" min="1" max="99999999"><button type="button" class="btn-copy-seed" id="btn-copy-seed" onclick="copySeed(this)" title="Copier la seed active"><span data-kit="btnCopy">&#10697; Copier</span></button></div>
+    </div>
+    <button class="btn-gen" id="lbl-gen" onclick="generateExercise(false)">Générer</button>
+  </div>
+</div>
+</header>
+
+<main>
+  <div id="welcome" style="text-align:center; padding:4rem; color:var(--text-muted); font-style:italic;">
+    Configurez les paramètres et cliquez sur Générer pour créer un nouvel exercice.
+  </div>
+
+  <div id="ex-area" style="display:none">
+    <div class="top-bar">
+      <div class="seed-badge"><span id="lbl-seed-active">Seed active :</span> <span id="seed-disp"></span></div>
+      <div class="top-bar-left">
+        <button type="button" class="btn-sm" onclick="generateExercise(true)"><span data-kit="btnNew">&#8634; Nouvel &eacute;nonc&eacute;</span></button>
+        <button type="button" class="btn-sm pdf" onclick="openPdfModal()"><span data-kit="btnPdf">&#11015; Exporter PDF</span></button>
+        <button type="button" class="btn-sm doc" onclick="exportWord()"><span data-kit="btnDoc">&#11015; Exporter Word</span></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="tag" id="lbl-tag-enonce">Énoncé</span><h2 id="lbl-title-enonce">Analyse des modes de financement</h2></div>
+      <div class="card-body">
+        <div class="context-block" id="context-text"></div>
+        <p style="margin-bottom:1rem; font-weight:600; color:var(--navy); text-align:left;" id="lbl-assignment">Dossiers indépendants à traiter</p>
+        <ul class="event-list" id="events-list"></ul>
+      </div>
+    </div>
+
+    <div class="sol-toggle-wrap">
+      <button class="btn-toggle" id="toggle-btn" onclick="toggleSol()">Afficher le corrigé</button>
+    </div>
+
+    <div id="sol-card" class="card sol-card">
+      <div class="card-header"><span class="tag" id="lbl-tag-sol">Corrigé</span><h2 id="lbl-title-sol">Analyse des modes de financement</h2></div>
+      <div class="card-body" id="sol-content"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+/* ============================================================
+   DICTIONNAIRE BILINGUE  /  BILINGUAL DICTIONARY
+   Tous les textes de la page sont regroupes ici.
+   ============================================================ */
+const I18N = {
+
+  fr: {
+    htmlLang: "fr",
+    title: "Simulateur Finance - Prêts Bancaires",
+    badge: "MÉTHODE D'ÉVALUATION DES ACTIFS FINANCIERS",
+    h1: "Prêts bancaires",
+    subtitle: "© Thomas Hossen – Version du 7 mars 2026",
+    seedLabel: "Seed de reproductibilité",
+    btnGen: "Générer",
+    welcome: "Configurez les paramètres et cliquez sur Générer pour créer un nouvel exercice.",
+    seedActive: "Seed active :",
+    btnNew: "↺ Nouvel énoncé",
+    btnPdf: "⬇ Exporter PDF",
+    btnDoc: "⬇ Exporter DOC",
+    tagEnonce: "Énoncé",
+    cardTitle: "Analyse des modes de financement",
+    assignment: "Dossiers indépendants à traiter",
+    tagSol: "Corrigé",
+    showSol: "Afficher le corrigé",
+    hideSol: "Masquer le corrigé",
+    docTitle: "Exercice Finance",
+    docFile: "Exercice_Mathematiques_Financieres.doc",
+    locale: "fr-FR",
+    labelStart: "(début de l'amortissement)",
+    labelCont: "(poursuite de l'amortissement)",
+    thousands: "\\,",
+    decimal: "{.}",
+
+    tbl: {
+      year: "Année",
+      capStart: "Capital restant dû (début)",
+      int: "Intérêts",
+      amort: "Amortissement",
+      annuity: "Annuité totale",
+      capEnd: "Capital restant dû (fin)"
+    },
+
+    amortsStr: function(pcts) {
+      const L = ["première", "deuxième", "troisième", "quatrième", "cinquième"];
+      return pcts.map(function(p, i) { return `${p} % la ${L[i]} année`; }).join(", ").replace(/, ([^,]*)$/, " et $1");
+    },
+
+    enonce: [
+      function(P) { return `<li><strong>Dossier 1 — Amortissement constant.</strong> L'entreprise souscrit un emprunt de ${formatMoney(P.c1)} remboursable sur ${P.n1} ans au taux annuel de ${P.r1*100} %, avec la méthode des amortissements constants du capital. Établissez le tableau d'amortissement.</li>`; },
+      function(P) { return `<li><strong>Dossier 2 — Annuités constantes.</strong> L'entreprise souscrit un emprunt de ${formatMoney(P.c2)} remboursable sur ${P.n2} ans au taux annuel de ${P.r2*100} %, avec la méthode des annuités constantes. Établissez le tableau d'amortissement.</li>`; },
+      function(P) { return `<li><strong>Dossier 3 — Prêt à la carte.</strong> L'entreprise souscrit un emprunt de ${formatMoney(P.c3)} sur ${P.n3} ans au taux de ${P.r3*100} %. Le banquier autorise un amortissement flexible du capital. L'entreprise décide d'amortir ${P.amorts3_str}. Établissez le tableau de remboursement.</li>`; },
+      function(P) { return `<li><strong>Dossier 4 — Lissage de crédits.</strong> L'entreprise finance un projet immobilier avec une combinaison de deux prêts. Le premier est un prêt classique de ${formatMoney(P.c4_main)} sur ${P.n4_main} ans au taux de ${(P.r4*100).toLocaleString('fr-FR', {minimumFractionDigits:1, maximumFractionDigits:2})} %. Le second est un prêt aidé à taux zéro (PTZ) de ${formatMoney(P.c4_ptz)} remboursable sur ${P.n4_ptz} ans par annuités constantes avec un différé de remboursement de ${P.d4_ptz} an${P.d4_ptz > 1 ? 's' : ''}. La banque propose un lissage, c'est-à-dire une annuité globale (PTZ et prêt à annuités constantes) strictement constante sur les ${P.n4_main} années. Calculez le montant de cette annuité globale lissée.</li>`; },
+      function(P) { return `<li><strong>Dossier 5 — Différé de paiement total.</strong> L'entreprise souscrit un emprunt de ${formatMoney(P.c5)} au taux de ${P.r5*100} %. Le contrat prévoit un différé de paiement total (franchise totale) de ${P.n5_diff} an${P.n5_diff > 1 ? 's' : ''}, suivi d'un remboursement par annuités constantes sur les ${P.n5_amort} années suivantes. Établissez le tableau d'amortissement complet sur la durée totale du contrat.</li>`; }
+    ],
+
+    context: function(P) { return `
+      Vous assistez le responsable financier du groupe <strong>${P.company}</strong> dans l'analyse de différentes offres de financement proposées par des partenaires bancaires. Le dirigeant souhaite comparer l'impact mathématique et financier de chaque option. Il vous confie cinq dossiers indépendants.
+    `; },
+    sol1Head: function(P) { return `<div class="calc-box">
+        <span class="sol-sub">Dossier 1 — Emprunt par amortissement constant</span>
+        Pour un prêt par amortissements constants, chaque année l'emprunteur rembourse une part strictement identique du capital initial. Cet amortissement constant $A$ est déterminé par la simple division du capital emprunté par la durée totale, soit $A = \\frac{E}{n} = \\frac{${texM(P.c1)}}{${P.n1}} = ${texM(P.amortC1)}\\text{ euros}$, où $E$ est le capital emprunté et $n$ la durée de l'emprunt. L'intérêt de chaque année est calculé sur le capital restant dû au début de l'année au taux effectif de $${P.r1*100}\\,\\%$. L'annuité versée à la banque est obtenue par addition ($A + \\text{intérêt}$). Le capital restant dû est mis à jour en fin d'année. Plus précisément :
+        <ul class="event-list" style="margin-top:1rem; margin-bottom:1rem;">`; },
+    sol1Item: function(P, R) { return `<li><strong>Année ${R.y}.</strong> L'intérêt de l'année est obtenu en multipliant le capital restant dû au début de la période par le taux d'intérêt annuel, soit $${texM(R.capStart)}\\times ${texR(P.r1)}=${texM(R.int)}$ euros. L'amortissement fixe étant de $${texM(R.amort)}$ euros, l'annuité exigée s'élève à $${texM(R.amort)}+${texM(R.int)}=${texM(R.annuity)}$ euros. Le capital restant dû en fin d'année s'établit ainsi à $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
+    sol1Tail: function(P) { return `</ul>
+        Le total des intérêts versés sur ${P.n1} ans est donc de $${texM(P.sumInt1)}$ euros. Le tableau complet s'établit comme suit :
+    </div>`; },
+    sol2Head: function(P) { return `<div class="calc-box">
+        <span class="sol-sub">Dossier 2 — Emprunt par annuités constantes</span>
+        Pour un prêt à annuités constantes, chaque année l'emprunteur rembourse la même somme fixe. Cette annuité $a$ est déterminée par la formule d'actualisation d'une rente :
+        <div class="math-formula">\\[a = \\frac{iE}{1-(1+i)^{-n}} = \\frac{${texR(P.r2)}\\times ${texI(P.c2)}}{1-(1+${texR(P.r2)})^{-${P.n2}}} \\approx ${texM(P.annC2)}\\text{ euros}\\]</div>
+        où $E$ est le capital emprunté, $i$ le taux d'intérêt et $n$ la durée de l'emprunt. L'intérêt de chaque année est calculé sur le capital restant dû au début de l'année au taux effectif de $${P.r2*100}\\,\\%$. L'amortissement est obtenu par différence ($a - \\text{intérêt}$). Le capital restant dû est mis à jour en fin d'année. Plus précisément :
+        <ul class="event-list" style="margin-top:1rem; margin-bottom:1rem;">`; },
+    sol2ItemLast: function(P, R) { return `<li><strong>Année ${R.y}.</strong> L'intérêt final de la dernière année est calculé sur le solde résiduel, soit $${texM(R.capStart)}\\times ${texR(P.r2)}=${texM(R.int)}$ euros. Le dernier amortissement de $${texM(R.annuity)}-${texM(R.int)}=${texM(R.amort)}$ euros clôture le prêt (cet amortissement peut être ajusté de quelques centimes du fait des arrondis successifs). Le capital restant dû est ainsi réduit à $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros, confirmant le remboursement intégral de l'emprunt.</li>`; },
+    sol2Item: function(P, R) { return `<li><strong>Année ${R.y}.</strong> L'intérêt de l'année est obtenu en multipliant le capital restant dû au début de la période par le taux, soit $${texM(R.capStart)}\\times ${texR(P.r2)}=${texM(R.int)}$ euros. L'annuité fixe étant de $${texM(P.annC2)}$ euros, l'amortissement s'élève à $${texM(P.annC2)}-${texM(R.int)}=${texM(R.amort)}$ euros. Le capital restant dû en fin d'année s'établit ainsi à $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
+    sol2Tail: function(P) { return `</ul>
+        Le total des intérêts versés sur ${P.n2} ans est donc de $${texM(P.sumInt2)}$ euros. Le tableau complet s'établit comme suit :
+    </div>`; },
+    sol3Head: function(P) { return `<div class="calc-box">
+        <span class="sol-sub">Dossier 3 — Emprunt avec amortissement modulable</span>
+        Dans le cadre d'un prêt à la carte, l'entreprise adapte le remboursement de son capital selon ses prévisions. L'amortissement de chaque année $A_k$ est calculé directement en appliquant le pourcentage contractuel $p_k$ au capital initial $E$, selon la formule $A_k = E \\times p_k$. Les intérêts sont systématiquement liquidés sur la base du capital restant dû à l'ouverture de la période, au taux de $${P.r3*100}\\,\\%$. L'annuité est la somme de l'amortissement choisi et des intérêts. Plus précisément :
+        <ul class="event-list" style="margin-top:1rem; margin-bottom:1rem;">`; },
+    sol3Item: function(P, R) { return `<li><strong>Année ${R.y}.</strong> L'amortissement du capital est défini à $${R.pct}\\,\\%$ de $${texM(P.c3)}$ euros, soit $${texM(R.amort)}$ euros. L'intérêt de l'année est de $${texM(R.capStart)}\\times ${texR(P.r3)}=${texM(R.int)}$ euros. L'annuité exigée s'élève à $${texM(R.amort)}+${texM(R.int)}=${texM(R.annuity)}$ euros. Le capital restant dû en fin d'année passe à $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
+    sol3Tail: function(P) { return `</ul>
+        Le tableau d'amortissement reflétant ces pondérations est présenté ci-dessous :
+    </div>`; },
+    sol4: function(P) { return `<div class="calc-box">
+        <span class="sol-sub">Dossier 4 — Lissage de crédits avec différé</span>
+        Le lissage consiste à rendre l'effort de remboursement global strictement constant pour l'entreprise sur toute la durée du financement le plus long (soit ${P.n4_main} ans). L'annuité du prêt à taux zéro $a_1$ est d'abord déterminée par la division du capital par la durée d'amortissement propre au PTZ, soit $a_1 = \\frac{${texI(P.c4_ptz)}}{${P.n4_ptz}} = ${texM(P.a4_ptz)}\\text{ euros}$.
+        L'annuité constante (ou lissée) $a^*$ pour le prêt principal ainsi que les prêts secondaires sur toute la durée du prêt principal vérifie l'équation générale :
+        <div class="math-formula">\\[a^* := \\frac{1}{1-(1+i_0)^{-n_0}}\\left(i_0 E_0 + \\sum_{k=1}^{N} a_k (1+i_0)^{-d_k}\\left(1-(1+i_0)^{-n_k}\\right)\\right)\\]</div>
+        où $E_0$ représente le capital du prêt principal, $i_0$ son taux d'intérêt, $n_0$ sa durée. Pour chaque prêt secondaire $k$, $a_k$ est son annuité, $d_k$ son différé, et $n_k$ sa durée de remboursement. L'application numérique précise avec nos paramètres s'établit au centime d'euro près de la façon suivante :
+        <div class="math-formula">\\[a^* := \\frac{1}{1-(1+${texR(P.r4)})^{-${P.n4_main}}}\\times \\left(${texI(P.c4_main)}\\times ${texR(P.r4)} + ${texM(P.a4_ptz)}\\times(1+${texR(P.r4)})^{-${P.d4_ptz}}\\times\\left(1-(1+${texR(P.r4)})^{-${P.n4_ptz}}\\right)\\right) \\approx ${texM(P.smoothedAnnuity)}\\]</div>
+        Pendant le différé du PTZ (${P.d4_ptz === 1 ? 'la première année' : 'les ' + P.d4_ptz + ' premières années'}), l'annuité lissée $a^*$ est entièrement consacrée au prêt principal ; ensuite, elle couvre intégralement l'échéance du PTZ, $a_1$, et le solde $a^* - a_1$ rembourse le prêt principal, jusqu'au terme commun des deux prêts.
+    </div>`; },
+    sol5Head: function(P) { return `<div class="calc-box">
+        <span class="sol-sub">Dossier 5 — Emprunt avec différé de paiement total</span>
+        Un différé de paiement total (franchise totale) signifie que l'emprunteur ne paie absolument rien à la banque durant les $n_d = ${P.n5_diff}$ premières années. Cependant, les intérêts courent toujours au taux souscrit $i = ${P.r5*100}\\,\\%$. Ne pouvant être payés, ils sont capitalisés et ajoutés à la dette principale (amortissement négatif), ce qui augmente le capital (phénomène d'anatocisme). À l'issue du différé, une annuité constante $A$ est calculée sur cette nouvelle base pour la durée d'amortissement restante $n_a = ${P.n5_amort}$. Plus précisément :
+        <ul class="event-list" style="margin-top:1rem; margin-bottom:1rem;">`; },
+    sol5ItemDiff: function(P, R) { return `<li><strong>Année ${R.y} (période de différé).</strong> L'intérêt dû est de $${texM(R.capStart)}\\times ${texR(P.r5)}=${texM(R.int)}$ euros. L'annuité versée étant nulle ($0{.}00$), l'amortissement est négatif et s'élève à $-${texM(R.int)}$ euros. Le capital restant dû en fin d'année s'alourdit à $${texM(R.capStart)}+${texM(R.int)}=${texM(R.capEnd)}$ euros.</li>`; },
+    sol5ItemAmort: function(P, R) { return `<li><strong>Année ${R.y} ${R.label}.</strong> ${R.y === P.n5_diff + 1 ? `La nouvelle base de calcul est de $${texM(P.capAmortStart)}$ euros. ` : ''}L'intérêt de l'année est de $${texM(R.capStart)}\\times ${texR(P.r5)}=${texM(R.int)}$ euros. L'annuité théorique calculée sur ${P.n5_amort} ans est de $${texM(P.annC5)}$ euros. L'amortissement est donc $${texM(P.annC5)}-${texM(R.int)}=${texM(R.amort)}$ euros. Le capital restant dû passe à $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
+    sol5Tail: function(P) { return `</ul>
+        Le tableau décrivant rigoureusement les deux phases successives est présenté ci-dessous :
+    </div>`; }
+  },
+
+  en: {
+    htmlLang: "en",
+    title: "Finance Simulator - Bank Loans",
+    badge: "FINANCIAL ASSET VALUATION METHODS",
+    h1: "Bank Loans",
+    subtitle: "© Thomas Hossen – March 7, 2026 Version",
+    seedLabel: "Reproducibility seed",
+    btnGen: "Generate",
+    welcome: "Configure the parameters and click Generate to create a new exercise.",
+    seedActive: "Active Seed:",
+    btnNew: "↺ New Statement",
+    btnPdf: "⬇ Export PDF",
+    btnDoc: "⬇ Export DOC",
+    tagEnonce: "Problem",
+    cardTitle: "Analysis of Financing Methods",
+    assignment: "Independent cases to be dealt with",
+    tagSol: "Solution",
+    showSol: "Show Solution",
+    hideSol: "Hide Solution",
+    docTitle: "Finance Exercise",
+    docFile: "Financial_Mathematics_Exercise.doc",
+    locale: "en-GB",
+    labelStart: "(start of repayment)",
+    labelCont: "(repayment continued)",
+    thousands: ",",
+    decimal: ".",
+
+    tbl: {
+      year: "Year",
+      capStart: "Outstanding capital (start)",
+      int: "Interest",
+      amort: "Principal repaid",
+      annuity: "Total annuity",
+      capEnd: "Outstanding capital (end)"
+    },
+
+    amortsStr: function(pcts) {
+      const L = ["first", "second", "third", "fourth", "fifth"];
+      return pcts.map(function(p, i) { return `${p}% in the ${L[i]} year`; }).join(", ").replace(/, ([^,]*)$/, " and $1");
+    },
+
+    enonce: [
+      function(P) { return `<li><strong>Case 1 — Constant principal repayment.</strong> The company takes out a loan of ${formatMoney(P.c1)} repayable over ${P.n1} years at an annual rate of ${P.r1*100}%, using the constant principal repayment method. Draw up the amortisation schedule.</li>`; },
+      function(P) { return `<li><strong>Case 2 — Constant annuities.</strong> The company takes out a loan of ${formatMoney(P.c2)} repayable over ${P.n2} years at an annual rate of ${P.r2*100}%, using the constant annuity method. Draw up the amortisation schedule.</li>`; },
+      function(P) { return `<li><strong>Case 3 — Flexible loan.</strong> The company takes out a loan of ${formatMoney(P.c3)} over ${P.n3} years at a rate of ${P.r3*100}%. The banker allows flexible repayment of the principal. The company decides to repay ${P.amorts3_str}. Draw up the repayment schedule.</li>`; },
+      function(P) { return `<li><strong>Case 4 — Loan smoothing.</strong> The company finances a property project with a combination of two loans. The first is a conventional loan of ${formatMoney(P.c4_main)} over ${P.n4_main} years at a rate of ${(P.r4*100).toLocaleString('en-GB', {minimumFractionDigits:1, maximumFractionDigits:2})}%. The second is a subsidised zero-interest loan (ZIL) of ${formatMoney(P.c4_ptz)} repayable over ${P.n4_ptz} years by constant annuities with a repayment deferral of ${P.d4_ptz} year${P.d4_ptz > 1 ? 's' : ''}. The bank offers a smoothing arrangement, that is, an overall annuity (ZIL and constant-annuity loan) that is strictly constant over the ${P.n4_main} years. Compute the amount of this smoothed overall annuity.</li>`; },
+      function(P) { return `<li><strong>Case 5 — Total payment deferral.</strong> The company takes out a loan of ${formatMoney(P.c5)} at a rate of ${P.r5*100}%. The contract provides for a total payment deferral (full grace period) of ${P.n5_diff} year${P.n5_diff > 1 ? 's' : ''}, followed by repayment by constant annuities over the following ${P.n5_amort} years. Draw up the complete amortisation schedule over the total term of the contract.</li>`; }
+    ],
+
+    context: function(P) { return `
+      You are assisting the finance manager of the <strong>${P.company}</strong> group in the analysis of various financing offers made by banking partners. The director wishes to compare the mathematical and financial impact of each option. He entrusts you with five independent cases.
+    `; },
+    sol1Head: function(P) { return `<div class="calc-box">
+        <span class="sol-sub">Case 1 — Loan with constant principal repayment</span>
+        For a loan with constant principal repayments, each year the borrower repays a strictly identical share of the initial capital. This constant repayment $A$ is determined by simply dividing the capital borrowed by the total term, that is $A = \\frac{E}{n} = \\frac{${texM(P.c1)}}{${P.n1}} = ${texM(P.amortC1)}\\text{ euros}$, where $E$ is the capital borrowed and $n$ the term of the loan. The interest of each year is computed on the capital outstanding at the beginning of the year at the effective rate of $${P.r1*100}\\,\\%$. The annuity paid to the bank is obtained by addition ($A + \\text{interest}$). The outstanding capital is updated at the end of the year. More precisely:
+        <ul class="event-list" style="margin-top:1rem; margin-bottom:1rem;">`; },
+    sol1Item: function(P, R) { return `<li><strong>Year ${R.y}.</strong> The interest of the year is obtained by multiplying the capital outstanding at the beginning of the period by the annual interest rate, that is $${texM(R.capStart)}\\times ${texR(P.r1)}=${texM(R.int)}$ euros. The fixed principal repayment being $${texM(R.amort)}$ euros, the annuity due amounts to $${texM(R.amort)}+${texM(R.int)}=${texM(R.annuity)}$ euros. The capital outstanding at the end of the year therefore stands at $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
+    sol1Tail: function(P) { return `</ul>
+        The total interest paid over ${P.n1} years therefore amounts to $${texM(P.sumInt1)}$ euros. The complete schedule is as follows:
+    </div>`; },
+    sol2Head: function(P) { return `<div class="calc-box">
+        <span class="sol-sub">Case 2 — Loan with constant annuities</span>
+        For a constant-annuity loan, each year the borrower repays the same fixed sum. This annuity $a$ is determined by the present-value formula of an annuity:
+        <div class="math-formula">\\[a = \\frac{iE}{1-(1+i)^{-n}} = \\frac{${texR(P.r2)}\\times ${texI(P.c2)}}{1-(1+${texR(P.r2)})^{-${P.n2}}} \\approx ${texM(P.annC2)}\\text{ euros}\\]</div>
+        where $E$ is the capital borrowed, $i$ the interest rate and $n$ the term of the loan. The interest of each year is computed on the capital outstanding at the beginning of the year at the effective rate of $${P.r2*100}\\,\\%$. The principal repayment is obtained by difference ($a - \\text{interest}$). The outstanding capital is updated at the end of the year. More precisely:
+        <ul class="event-list" style="margin-top:1rem; margin-bottom:1rem;">`; },
+    sol2ItemLast: function(P, R) { return `<li><strong>Year ${R.y}.</strong> The final interest of the last year is computed on the residual balance, that is $${texM(R.capStart)}\\times ${texR(P.r2)}=${texM(R.int)}$ euros. The last principal repayment of $${texM(R.annuity)}-${texM(R.int)}=${texM(R.amort)}$ euros closes the loan (this repayment may be adjusted by a few cents because of the successive roundings). The capital outstanding is thus reduced to $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros, confirming the full repayment of the loan.</li>`; },
+    sol2Item: function(P, R) { return `<li><strong>Year ${R.y}.</strong> The interest of the year is obtained by multiplying the capital outstanding at the beginning of the period by the rate, that is $${texM(R.capStart)}\\times ${texR(P.r2)}=${texM(R.int)}$ euros. The fixed annuity being $${texM(P.annC2)}$ euros, the principal repayment amounts to $${texM(P.annC2)}-${texM(R.int)}=${texM(R.amort)}$ euros. The capital outstanding at the end of the year therefore stands at $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
+    sol2Tail: function(P) { return `</ul>
+        The total interest paid over ${P.n2} years therefore amounts to $${texM(P.sumInt2)}$ euros. The complete schedule is as follows:
+    </div>`; },
+    sol3Head: function(P) { return `<div class="calc-box">
+        <span class="sol-sub">Case 3 — Loan with flexible principal repayment</span>
+        Under a flexible loan, the company adapts the repayment of its capital to its own forecasts. The repayment of each year $A_k$ is computed directly by applying the contractual percentage $p_k$ to the initial capital $E$, according to the formula $A_k = E \\times p_k$. Interest is systematically settled on the basis of the capital outstanding at the opening of the period, at the rate of $${P.r3*100}\\,\\%$. The annuity is the sum of the chosen repayment and of the interest. More precisely:
+        <ul class="event-list" style="margin-top:1rem; margin-bottom:1rem;">`; },
+    sol3Item: function(P, R) { return `<li><strong>Year ${R.y}.</strong> The principal repayment is set at $${R.pct}\\,\\%$ of $${texM(P.c3)}$ euros, that is $${texM(R.amort)}$ euros. The interest of the year is $${texM(R.capStart)}\\times ${texR(P.r3)}=${texM(R.int)}$ euros. The annuity due amounts to $${texM(R.amort)}+${texM(R.int)}=${texM(R.annuity)}$ euros. The capital outstanding at the end of the year falls to $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
+    sol3Tail: function(P) { return `</ul>
+        The amortisation schedule reflecting these weightings is presented below:
+    </div>`; },
+    sol4: function(P) { return `<div class="calc-box">
+        <span class="sol-sub">Case 4 — Loan smoothing with deferral</span>
+        Smoothing consists in making the overall repayment effort strictly constant for the company over the whole term of the longest financing (that is ${P.n4_main} years). The annuity of the zero-interest loan $a_1$ is first determined by dividing its capital by the repayment term specific to the ZIL, that is $a_1 = \\frac{${texI(P.c4_ptz)}}{${P.n4_ptz}} = ${texM(P.a4_ptz)}\\text{ euros}$.
+        The constant (or smoothed) annuity $a^*$ for the main loan together with the secondary loans over the whole term of the main loan satisfies the general equation:
+        <div class="math-formula">\\[a^* := \\frac{1}{1-(1+i_0)^{-n_0}}\\left(i_0 E_0 + \\sum_{k=1}^{N} a_k (1+i_0)^{-d_k}\\left(1-(1+i_0)^{-n_k}\\right)\\right)\\]</div>
+        where $E_0$ stands for the capital of the main loan, $i_0$ its interest rate, $n_0$ its term. For each secondary loan $k$, $a_k$ is its annuity, $d_k$ its deferral, and $n_k$ its repayment term. The precise numerical application with our parameters is established to the nearest cent as follows:
+        <div class="math-formula">\\[a^* := \\frac{1}{1-(1+${texR(P.r4)})^{-${P.n4_main}}}\\times \\left(${texI(P.c4_main)}\\times ${texR(P.r4)} + ${texM(P.a4_ptz)}\\times(1+${texR(P.r4)})^{-${P.d4_ptz}}\\times\\left(1-(1+${texR(P.r4)})^{-${P.n4_ptz}}\\right)\\right) \\approx ${texM(P.smoothedAnnuity)}\\]</div>
+        During the deferral of the ZIL (${P.d4_ptz === 1 ? 'the first year' : 'the first ' + P.d4_ptz + ' years'}), the smoothed annuity $a^*$ goes entirely to the main loan; afterwards, it fully covers the ZIL instalment, $a_1$, and the balance $a^* - a_1$ repays the main loan, until the common maturity of both loans.
+    </div>`; },
+    sol5Head: function(P) { return `<div class="calc-box">
+        <span class="sol-sub">Case 5 — Loan with total payment deferral</span>
+        A total payment deferral (full grace period) means that the borrower pays absolutely nothing to the bank during the first $n_d = ${P.n5_diff}$ years. However, interest still accrues at the contractual rate $i = ${P.r5*100}\\,\\%$. As it cannot be paid, it is capitalised and added to the principal debt (negative repayment), which increases the capital (the phenomenon of anatocism, that is interest charged on interest). At the end of the deferral, a constant annuity $A$ is computed on this new basis for the remaining repayment term $n_a = ${P.n5_amort}$. More precisely:
+        <ul class="event-list" style="margin-top:1rem; margin-bottom:1rem;">`; },
+    sol5ItemDiff: function(P, R) { return `<li><strong>Year ${R.y} (deferral period).</strong> The interest due is $${texM(R.capStart)}\\times ${texR(P.r5)}=${texM(R.int)}$ euros. The annuity paid being nil ($0.00$), the principal repayment is negative and amounts to $-${texM(R.int)}$ euros. The capital outstanding at the end of the year rises to $${texM(R.capStart)}+${texM(R.int)}=${texM(R.capEnd)}$ euros.</li>`; },
+    sol5ItemAmort: function(P, R) { return `<li><strong>Year ${R.y} ${R.label}.</strong> ${R.y === P.n5_diff + 1 ? `The new basis of calculation is $${texM(P.capAmortStart)}$ euros. ` : ''}The interest of the year is $${texM(R.capStart)}\\times ${texR(P.r5)}=${texM(R.int)}$ euros. The theoretical annuity computed over ${P.n5_amort} years is $${texM(P.annC5)}$ euros. The principal repayment is therefore $${texM(P.annC5)}-${texM(R.int)}=${texM(R.amort)}$ euros. The capital outstanding falls to $${texM(R.capStart)}-${texM(R.amort)}=${texM(R.capEnd)}$ euros.</li>`; },
+    sol5Tail: function(P) { return `</ul>
+        The table rigorously describing the two successive phases is presented below:
+    </div>`; }
+  }
+};
+
+/* ============================================================
+   GESTION DE LA LANGUE  /  LANGUAGE HANDLING
+   ============================================================ */
+let LANG = 'fr';
+
+function detectLang() {
+    try {
+        const q = new URLSearchParams(window.location.search).get('lang');
+        if (q && I18N[q.toLowerCase()]) return q.toLowerCase();
+    } catch (e) {}
+    const h = (window.location.hash || '').replace('#', '').toLowerCase();
+    if (I18N[h]) return h;
+    return 'fr';
+}
+
+function setText(id, txt) {
+    const el = document.getElementById(id);
+    if (el) el.innerText = txt;
+}
+
+function applyLang() {
+    const D = I18N[LANG];
+    document.documentElement.lang = D.htmlLang;
+    document.title = D.title;
+
+    setText('lbl-badge', D.badge);
+    setText('lbl-h1', D.h1);
+    setText('lbl-subtitle', D.subtitle);
+    setText('lbl-seed', D.seedLabel);
+    setText('lbl-gen', D.btnGen);
+    setText('welcome', D.welcome);
+    setText('lbl-seed-active', D.seedActive);
+    setText('lbl-new', D.btnNew);
+    setText('lbl-pdf', D.btnPdf);
+    setText('lbl-doc', D.btnDoc);
+    setText('lbl-tag-enonce', D.tagEnonce);
+    setText('lbl-title-enonce', D.cardTitle);
+    setText('lbl-assignment', D.assignment);
+    setText('lbl-tag-sol', D.tagSol);
+    setText('lbl-title-sol', D.cardTitle);
+
+    const btn = document.getElementById('toggle-btn');
+    btn.innerText = document.getElementById('sol-card').classList.contains('visible') ? D.hideSol : D.showSol;
+
+    document.getElementById('flag-fr').classList.toggle('active', LANG === 'fr');
+    document.getElementById('flag-en').classList.toggle('active', LANG === 'en');
+}
+
+function setLang(lang) {
+    if (!I18N[lang] || lang === LANG) return;
+    LANG = lang;
+
+    /* La langue est memorisee dans l'URL (partage / rechargement) */
+    try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('lang', lang);
+        history.replaceState(null, '', u.toString());
+    } catch (e) {}
+
+    applyLang();
+
+    /* Si un exercice est affiche, on le regenere a l'identique (meme seed) */
+    if (document.getElementById('ex-area').style.display !== 'none') {
+        const solWasVisible = document.getElementById('sol-card').classList.contains('visible');
+        generateExercise(false);
+        if (solWasVisible) toggleSol();
+    }
+}
+
+// --- PRNG (Mulberry32) ---
+let currentSeed = 0;
+function seedPRNG(seed) {
+    return function() {
+      let t = seed += 0x6D2B79F5;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    }
+}
+let random = Math.random;
+
+function randInt(min, max) { return Math.floor(random() * (max - min + 1)) + min; }
+function formatMoney(num) { return num.toLocaleString(I18N[LANG].locale, {minimumFractionDigits:2, maximumFractionDigits:2}) + ' €'; }
+
+// Formatting numbers for LaTeX display (e.g. 15\,000{.}00)
+function texM(num) {
+    let parts = num.toFixed(2).split('.');
+    let intPart = parts[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g, I18N[LANG].thousands);
+    return intPart + I18N[LANG].decimal + parts[1];
+}
+function texI(num) {
+    return num.toLocaleString(I18N[LANG].locale).replace(/\\s/g, I18N[LANG].thousands);
+}
+function texR(num) {
+    return num.toString().replace('.', I18N[LANG].decimal);
+}
+
+
+/* ---------- Schéma : composition des annuités, amortissement constant contre annuités constantes ---------- */
+const LOANFIG = {
+  fr: { aria: "Composition des annuités des dossiers 1 et 2",
+        cap: (P) => `Composition de chaque annuité en intérêts (doré) et amortissement du capital (bleu). À gauche, le dossier 1 (${fmtE(P.c1)} à ${(P.r1 * 100).toFixed(0)} % sur ${P.n1} ans) : l'amortissement est fixe, les intérêts diminuent avec le capital restant dû, donc les annuités décroissent. À droite, le dossier 2 (${fmtE(P.c2)} à ${(P.r2 * 100).toFixed(0)} % sur ${P.n2} ans) : l'annuité est fixe, la part d'intérêts se réduit et l'amortissement grandit en progression géométrique de raison \\(1+i\\). Les deux dossiers portent sur des montants différents ; seules les formes des profils sont à comparer.` },
+  en: { aria: "Breakdown of the instalments of files 1 and 2",
+        cap: (P) => `Breakdown of each instalment into interest (gold) and principal repayment (blue). Left, file 1 (${fmtE(P.c1)} at ${(P.r1 * 100).toFixed(0)}% over ${P.n1} years): the repayment is fixed, interest falls with the outstanding principal, so the instalments decrease. Right, file 2 (${fmtE(P.c2)} at ${(P.r2 * 100).toFixed(0)}% over ${P.n2} years): the instalment is fixed, the interest share shrinks and the repayment grows geometrically with ratio \\(1+i\\). The two files involve different amounts; only the shapes of the profiles should be compared.` }
+};
+function fmtE(v) { return Math.round(v).toLocaleString(LANG === 'fr' ? 'fr-FR' : 'en-GB') + '\u00a0€'; }
+function loanFigure(rows1, rows2, P) {
+  const L = LOANFIG[LANG], W = 680, H = 300, mt = 28, mb = 40, gap = 50, pw = (W - gap - 2 * 60) / 2;
+  const panel = (rows, x0, title) => {
+    const n = rows.length, ym0 = Math.max.apply(null, rows.map(r => r.annuity)) * 1.15, p10 = Math.pow(10, Math.floor(Math.log10(ym0))), ymax = Math.ceil(ym0 / (p10 / 4)) * (p10 / 4);
+    const bw = pw / n * 0.6, X = i => x0 + (i + 0.5) * pw / n, Y = v => mt + (ymax - v) / ymax * (H - mt - mb);
+    let s = `<text x="${x0 + pw / 2}" y="${mt - 10}" text-anchor="middle" font-family="Georgia,serif" font-size="11.5" font-weight="700" fill="#0d1b2a">${title}</text>`;
+    s += `<line x1="${x0}" y1="${Y(0)}" x2="${x0 + pw}" y2="${Y(0)}" stroke="#8a8a8a"/><line x1="${x0}" y1="${mt}" x2="${x0}" y2="${H - mb}" stroke="#8a8a8a"/>`;
+    for (let k = 1; k <= 4; k++) { const v = ymax * k / 4; s += `<line x1="${x0}" y1="${Y(v)}" x2="${x0 + pw}" y2="${Y(v)}" stroke="#eee"/><text x="${x0 - 6}" y="${Y(v) + 4}" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="9.5" fill="#5a5a5a">${Math.round(v).toLocaleString(LANG === 'fr' ? 'fr-FR' : 'en-GB')}</text>`; }
+    rows.forEach((r, i) => {
+      s += `<rect x="${X(i) - bw / 2}" y="${Y(r.amort)}" width="${bw}" height="${Y(0) - Y(r.amort)}" fill="#1f5fa6" fill-opacity="0.85"/>`;
+      s += `<rect x="${X(i) - bw / 2}" y="${Y(r.amort + r.int)}" width="${bw}" height="${Y(r.amort) - Y(r.amort + r.int)}" fill="#c9952a" fill-opacity="0.85"/>`;
+      s += `<text x="${X(i)}" y="${H - mb + 15}" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#5a5a5a">${r.y}</text>`;
+      s += `<text x="${X(i)}" y="${Y(r.annuity) - 5}" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#1e1e1e">${Math.round(r.annuity).toLocaleString(LANG === 'fr' ? 'fr-FR' : 'en-GB')}</text>`;
+    });
+    return s;
+  };
+  let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L.aria}" style="width:100%;max-width:${W}px;height:auto;display:block;margin:0 auto">`;
+  s += panel(rows1, 60, LANG === 'fr' ? 'Dossier 1 — amortissement constant' : 'File 1 — constant repayment');
+  s += panel(rows2, 60 + pw + gap + 60, LANG === 'fr' ? 'Dossier 2 — annuités constantes' : 'File 2 — constant instalments');
+  s += `<rect x="${W / 2 - 90}" y="${H - 16}" width="10" height="10" fill="#c9952a"/><text x="${W / 2 - 76}" y="${H - 7}" font-family="Georgia,serif" font-size="10.5" fill="#5a5a5a">${LANG === 'fr' ? 'intérêts' : 'interest'}</text>`;
+  s += `<rect x="${W / 2 + 10}" y="${H - 16}" width="10" height="10" fill="#1f5fa6"/><text x="${W / 2 + 24}" y="${H - 7}" font-family="Georgia,serif" font-size="10.5" fill="#5a5a5a">${LANG === 'fr' ? 'amortissement' : 'repayment'}</text></svg>`;
+  return `<div class="fig-wrap" style="margin:1.4rem 0 .6rem;padding:1rem .8rem .6rem;border:1px solid var(--border);border-radius:6px;background:#fff">${s}</div><p style="text-align:center;font-size:.86rem;color:var(--text-muted);font-style:italic;margin:0 0 1.2rem">${L.cap(P)}</p>`;
+}
+
+function generateExercise(forceNew = false) {
+    if(forceNew) {
+        document.getElementById('seed-input').value = "";
+    }
+    let seedVal = document.getElementById('seed-input').value;
+    currentSeed = seedVal ? parseInt(seedVal) : Math.floor(Math.random() * 99999999);
+    document.getElementById('seed-disp').innerText = currentSeed;
+    document.getElementById('seed-input').value = currentSeed;
+    random = seedPRNG(currentSeed);
+
+    const DIC = I18N[LANG];
+
+    // Context
+    const companies = ["TechSolutions", "BatiPro", "AgriNova", "EcoLogis"];
+    const company = companies[randInt(0, companies.length-1)];
+
+    // --- VARIABLES DES 5 PARTIES INDÉPENDANTES ---
+
+    // Q1 : Amortissement constant
+    let c1 = randInt(15, 45) * 10000;
+    let r1 = randInt(2, 6) / 100;
+    let n1 = randInt(3, 5);
+
+    // Q2 : Annuité constante
+    let c2 = randInt(20, 60) * 10000;
+    let r2 = randInt(2, 6) / 100;
+    let n2 = randInt(3, 5);
+
+    // Q3 : Prêt à la carte
+    let c3 = randInt(10, 30) * 10000;
+    let r3 = randInt(3, 7) / 100;
+    let n3 = randInt(3, 5);
+    
+    let amorts3_pct = [];
+    let remainingPct = 100;
+    for(let i=1; i<n3; i++) {
+        let maxPct = remainingPct - (n3 - i) * 10;
+        let p = randInt(1, Math.floor(maxPct/10)) * 10;
+        amorts3_pct.push(p);
+        remainingPct -= p;
+    }
+    amorts3_pct.push(remainingPct);
+    let amorts3_str = DIC.amortsStr(amorts3_pct);
+
+    // Q4 : Lissage
+    let c4_main = randInt(50, 150) * 1000;
+    let c4_ptz = randInt(10, 30) * 1000;
+    let r4 = randInt(20, 50) / 1000; 
+    let n4_main = randInt(4, 6);
+    let d4_ptz = randInt(1, 2);
+    let n4_ptz = n4_main - d4_ptz;
+    if(n4_ptz < 2) n4_ptz = 2; 
+    let a4_ptz = c4_ptz / n4_ptz;
+
+    // Q5 : Différé total
+    let c5 = randInt(8, 15) * 10000;
+    let r5 = randInt(4, 7) / 100;
+    let n5_diff = randInt(1, 2);
+    let n5_amort = randInt(3, 5);
+    let n5_total = n5_diff + n5_amort;
+
+    // Affichage Enoncé
+    document.getElementById('welcome').style.display = 'none';
+    document.getElementById('ex-area').style.display = 'block';
+    document.getElementById('sol-card').classList.remove('visible');
+    document.getElementById('toggle-btn').innerText = DIC.showSol;
+    document.getElementById('toggle-btn').classList.remove('shown');
+
+    const P = {
+        company: company,
+        c1: c1, r1: r1, n1: n1,
+        c2: c2, r2: r2, n2: n2,
+        c3: c3, r3: r3, n3: n3,
+        c4_main: c4_main, c4_ptz: c4_ptz, r4: r4, n4_main: n4_main,
+        d4_ptz: d4_ptz, n4_ptz: n4_ptz, a4_ptz: a4_ptz,
+        c5: c5, r5: r5, n5_diff: n5_diff, n5_amort: n5_amort, n5_total: n5_total,
+        amorts3_str: amorts3_str
+    };
+
+    document.getElementById('context-text').innerHTML = DIC.context(P);
+
+    let htmlEnonce = "";
+    for (let qi = 0; qi < DIC.enonce.length; qi++) {
+        htmlEnonce += DIC.enonce[qi](P);
+    }
+
+    document.getElementById('events-list').innerHTML = htmlEnonce;
+
+    // --- GENERATION CORRIGE ---
+    let htmlSol = "";
+
+    function createTable(rows) {
+        let t = `<table class="exam-table">
+        <tr>
+            <th>${DIC.tbl.year}</th>
+            <th>${DIC.tbl.capStart}</th>
+            <th>${DIC.tbl.int}</th>
+            <th>${DIC.tbl.amort}</th>
+            <th>${DIC.tbl.annuity}</th>
+            <th>${DIC.tbl.capEnd}</th>
+        </tr>`;
+        rows.forEach(r => {
+            t += `<tr>
+                <td>${r.y}</td>
+                <td class="amt">${formatMoney(r.capStart)}</td>
+                <td class="amt">${formatMoney(r.int)}</td>
+                <td class="amt">${formatMoney(r.amort)}</td>
+                <td class="amt"><strong>${formatMoney(r.annuity)}</strong></td>
+                <td class="amt">${formatMoney(Math.abs(r.capEnd))}</td>
+            </tr>`;
+        });
+        t += `</table>`;
+        return t;
+    }
+
+    // CORRIGÉ Q1 : Amortissement constant
+    let amortC1 = c1 / n1;
+    let rows1 = [];
+    let rem1 = c1;
+    for(let i=1; i<=n1; i++) {
+        let inter = rem1 * r1;
+        let end = rem1 - amortC1;
+        if(i===n1) end = 0;
+        rows1.push({y: i, capStart: rem1, int: inter, amort: amortC1, annuity: amortC1 + inter, capEnd: end});
+        rem1 = end;
+    }
+    
+    P.amortC1 = amortC1;
+    htmlSol += DIC.sol1Head(P);
+    
+    let sumInt1 = 0;
+    for(let i=0; i<rows1.length; i++) {
+        let r = rows1[i];
+        sumInt1 += r.int;
+        htmlSol += DIC.sol1Item(P, r);
+    }
+    P.sumInt1 = sumInt1;
+    htmlSol += DIC.sol1Tail(P);
+    htmlSol += createTable(rows1);
+
+    // CORRIGÉ Q2 : Annuité constante
+    let annC2 = c2 * (r2 / (1 - Math.pow(1 + r2, -n2)));
+    let rows2 = [];
+    let rem2 = c2;
+    for(let i=1; i<=n2; i++) {
+        let inter = rem2 * r2;
+        let amort = annC2 - inter;
+        let ann = annC2;
+        if(i===n2) { amort = rem2; ann = amort + inter; }
+        let end = rem2 - amort;
+        if(i===n2) end = 0;
+        rows2.push({y: i, capStart: rem2, int: inter, amort: amort, annuity: ann, capEnd: end});
+        rem2 = end;
+    }
+    
+    P.annC2 = annC2;
+    htmlSol += DIC.sol2Head(P);
+    
+    let sumInt2 = 0;
+    for(let i=0; i<rows2.length; i++) {
+        let r = rows2[i];
+        sumInt2 += r.int;
+        if(i === rows2.length - 1) {
+            htmlSol += DIC.sol2ItemLast(P, r);
+        } else {
+            htmlSol += DIC.sol2Item(P, r);
+        }
+    }
+    P.sumInt2 = sumInt2;
+    htmlSol += DIC.sol2Tail(P);
+    htmlSol += createTable(rows2);
+    htmlSol += loanFigure(rows1, rows2, P);
+
+    // CORRIGÉ Q3 : Prêt à la carte
+    let rows3 = [];
+    let rem3 = c3;
+    let amorts3_vals = amorts3_pct.map(p => c3 * (p/100));
+    for(let i=1; i<=n3; i++) {
+        let inter = rem3 * r3;
+        let amort = amorts3_vals[i-1];
+        let end = rem3 - amort;
+        if(i===n3) end = 0;
+        rows3.push({y: i, capStart: rem3, int: inter, amort: amort, annuity: amort + inter, capEnd: end});
+        rem3 = end;
+    }
+    
+    htmlSol += DIC.sol3Head(P);
+    
+    for(let i=0; i<rows3.length; i++) {
+        let r = rows3[i];
+        htmlSol += DIC.sol3Item(P, Object.assign({}, r, { pct: amorts3_pct[i] }));
+    }
+    htmlSol += DIC.sol3Tail(P);
+    htmlSol += createTable(rows3);
+
+    // CORRIGÉ Q4 : Lissage
+    let term1 = 1 / (1 - Math.pow(1 + r4, -n4_main));
+    let term2 = c4_main * r4;
+    let term3 = a4_ptz * Math.pow(1 + r4, -d4_ptz) * (1 - Math.pow(1 + r4, -n4_ptz));
+    let smoothedAnnuity = term1 * (term2 + term3);
+
+    P.smoothedAnnuity = smoothedAnnuity;
+    htmlSol += DIC.sol4(P);
+
+    // CORRIGÉ Q5 : Différé total
+    let rows5 = [];
+    let rem5 = c5;
+    for(let i=1; i<=n5_diff; i++) {
+        let inter = rem5 * r5;
+        let end = rem5 + inter; 
+        rows5.push({y: i, capStart: rem5, int: inter, amort: -inter, annuity: 0, capEnd: end});
+        rem5 = end;
+    }
+    let capAmortStart = rem5;
+    let annC5 = capAmortStart * (r5 / (1 - Math.pow(1 + r5, -n5_amort)));
+    for(let i=1; i<=n5_amort; i++) {
+        let inter = rem5 * r5;
+        let amort = annC5 - inter;
+        let ann = annC5;
+        if(i===n5_amort) { amort = rem5; ann = amort + inter; }
+        let end = rem5 - amort;
+        if(i===n5_amort) end = 0;
+        let yearLabel = n5_diff + i;
+        rows5.push({y: yearLabel, capStart: rem5, int: inter, amort: amort, annuity: ann, capEnd: end});
+        rem5 = end;
+    }
+    
+    P.capAmortStart = capAmortStart;
+    P.annC5 = annC5;
+    htmlSol += DIC.sol5Head(P);
+    
+    for(let i=0; i<rows5.length; i++) {
+        let r = rows5[i];
+        if(i < n5_diff) {
+            htmlSol += DIC.sol5ItemDiff(P, r);
+        } else {
+            let label = i === n5_diff ? DIC.labelStart : DIC.labelCont;
+            htmlSol += DIC.sol5ItemAmort(P, Object.assign({}, r, { label: label }));
+        }
+    }
+    htmlSol += DIC.sol5Tail(P);
+    htmlSol += createTable(rows5);
+
+    document.getElementById('sol-content').innerHTML = htmlSol;
+    
+    if (window.MathJax) {
+        MathJax.typesetPromise();
+    }
+}
+
+function toggleSol() {
+    let solCard = document.getElementById('sol-card');
+    let btn = document.getElementById('toggle-btn');
+    if(solCard.classList.contains('visible')) {
+        solCard.classList.remove('visible');
+        btn.innerText = I18N[LANG].showSol;
+        btn.classList.remove('shown');
+    } else {
+        solCard.classList.add('visible');
+        btn.innerText = I18N[LANG].hideSol;
+        btn.classList.add('shown');
+    }
+}
+
+
+/* Initialisation */
+LANG = detectLang();
+applyLang();
+</script>
+<!-- KIT:JS:START v1 -->
+<div id="pdf-ov" onclick="closePdfModal()"></div>
+<div id="pdf-modal">
+  <div class="mh">
+    <h3 data-kit="modalTitle">Exporter en PDF</h3>
+    <button type="button" class="mclose" onclick="closePdfModal()">&#10005;</button>
+  </div>
+  <div class="mb2">
+    <div class="seed-note"><span data-kit="seedPre">Seed&nbsp;:</span> <strong id="modal-seed">&mdash;</strong> <span data-kit="seedPost">&mdash; notez cette valeur pour reproduire exactement cet exercice.</span></div>
+    <label class="opt-row">
+      <input type="checkbox" id="opt-header" checked>
+      <span class="opt-txt"><span class="opt-lbl" data-kit="optHeader">Inclure l'en-t&ecirc;te de page</span>
+           <span class="opt-desc" data-kit="optHeaderD">Titre, badge de mati&egrave;re et intitul&eacute; de l'exercice</span></span>
+    </label>
+    <label class="opt-row">
+      <input type="checkbox" id="opt-sol">
+      <span class="opt-txt"><span class="opt-lbl" data-kit="optSol">Inclure le corrig&eacute; complet</span>
+           <span class="opt-desc" data-kit="optSolD">L'ensemble des d&eacute;veloppements et commentaires du corrig&eacute;</span></span>
+    </label>
+    <div class="mactions">
+      <button type="button" class="btn-print" onclick="doPrint()"><span data-kit="print">&#128424;&nbsp;Imprimer / Sauvegarder PDF</span></button>
+      <button type="button" class="btn-cancel" onclick="closePdfModal()"><span data-kit="cancel">Annuler</span></button>
+    </div>
+  </div>
+</div>
+
+<script id="kit-docx">
+/* =============================================================================
+   EXPORT WORD NATIF (.docx)
+   Trois briques, sans aucune dépendance externe :
+     1. mml2omml  — MathML -> OMML, le format d'équation natif de Word
+     2. zip       — écriture d'une archive ZIP (entrées « stored » + CRC32)
+     3. html2wml  — HTML de la page -> WordprocessingML
+   ============================================================================= */
+(function (root) {
+'use strict';
+
+/* --------------------------------------------------------------- utilitaires */
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                  .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function kids(n) {
+  var out = [], c = n.firstChild;
+  while (c) { if (c.nodeType === 1) out.push(c); c = c.nextSibling; }
+  return out;
+}
+function txt(n) { return (n.textContent || '').replace(/\u200b/g, '').trim(); }
+
+/* ============================================================================
+   1. MathML -> OMML
+   ========================================================================== */
+var OPEN = '([{\u27e8\u2308\u230a|\u2016';
+var CLOSE = ')]}\u27e9\u2309\u230b|\u2016';
+var BIGOPS = '\u2211\u220f\u222b\u222c\u222d\u222e\u22c3\u22c2\u2210';
+var ACCENTS = {
+  '\u005e': '\u0302', '\u02c6': '\u0302', '^': '\u0302',
+  '\u00af': '\u0304', '\u2015': '\u0304', '\u2212': '\u0304', '_': '\u0304',
+  '~': '\u0303', '\u02dc': '\u0303', '\u02d9': '\u0307',
+  '\u2192': '\u20d7', '\u21c0': '\u20d1', '\u02c7': '\u030c', '\u02d8': '\u0306'
+};
+
+function run(text, style) {
+  if (text === '') return '';
+  var rPr = '<w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr>';
+  var mPr = style ? '<m:rPr><m:sty m:val="' + style + '"/></m:rPr>' : '';
+  return '<m:r>' + mPr + rPr + '<m:t xml:space="preserve">' + esc(text) + '</m:t></m:r>';
+}
+
+/* Un grand opérateur (somme, intégrale…) absorbe la suite de la ligne comme
+   opérande : sans cela Word affiche un cadre vide à la place de l'argument. */
+function naryHere(n) {
+  if (!n || n.nodeType !== 1) return null;
+  var t = n.nodeName.toLowerCase().replace(/^.*:/, ''), k = kids(n);
+  if (t === 'munderover' || t === 'msubsup') return { base: k[0], sub: k[1], sup: k[2] };
+  if (t === 'munder' || t === 'msub') return { base: k[0], sub: k[1], sup: null };
+  if (t === 'mover' || t === 'msup') return { base: k[0], sub: null, sup: k[1] };
+  if (t === 'mo') return { base: n, sub: null, sup: null };
+  return null;
+}
+function isBigOp(n) {
+  if (!n || n.nodeType !== 1) return false;
+  var c = txt(n);
+  return n.nodeName.toLowerCase().replace(/^.*:/, '') === 'mo' &&
+         c.length === 1 && BIGOPS.indexOf(c) !== -1;
+}
+
+function seq(nodes) {
+  var s = '';
+  for (var i = 0; i < nodes.length; i++) {
+    var info = naryHere(nodes[i]);
+    if (info && isBigOp(info.base) && i + 1 < nodes.length) {
+      s += naryFull(info, nodes.slice(i + 1));
+      return s;
+    }
+    s += mml(nodes[i]);
+  }
+  return s;
+}
+
+function naryFull(info, rest) {
+  return '<m:nary><m:naryPr><m:chr m:val="' + esc(txt(info.base)) + '"/>' +
+         '<m:limLoc m:val="undOvr"/>' +
+         '<m:subHide m:val="' + (info.sub ? '0' : '1') + '"/>' +
+         '<m:supHide m:val="' + (info.sup ? '0' : '1') + '"/><m:ctrlPr/></m:naryPr>' +
+         '<m:sub>' + (info.sub ? mml(info.sub) : '') + '</m:sub>' +
+         '<m:sup>' + (info.sup ? mml(info.sup) : '') + '</m:sup>' +
+         '<m:e>' + seq(rest) + '</m:e></m:nary>';
+}
+
+/* mrow entouré de délimiteurs -> m:d, pour des parenthèses étirables natives */
+function fenced(ks) {
+  if (ks.length < 2) return null;
+  var a = ks[0], b = ks[ks.length - 1];
+  if (a.nodeName.toLowerCase() !== 'mo' || b.nodeName.toLowerCase() !== 'mo') return null;
+  var o = txt(a), c = txt(b);
+  if (o.length !== 1 || c.length !== 1) return null;
+  if (OPEN.indexOf(o) === -1 || CLOSE.indexOf(c) === -1) return null;
+  var inner = ks.slice(1, -1);
+  /* séparateurs de premier niveau -> plusieurs m:e */
+  var parts = [[]];
+  for (var i = 0; i < inner.length; i++) {
+    if (inner[i].nodeName.toLowerCase() === 'mo' && txt(inner[i]) === ',' && parts.length < 8) {
+      parts.push([]);
+    } else { parts[parts.length - 1].push(inner[i]); }
+  }
+  var sep = parts.length > 1 ? ',' : '';
+  var body = '';
+  for (var j = 0; j < parts.length; j++) body += '<m:e>' + seq(parts[j]) + '</m:e>';
+  return '<m:d><m:dPr><m:begChr m:val="' + esc(o) + '"/><m:sepChr m:val="' + esc(sep) +
+         '"/><m:endChr m:val="' + esc(c) + '"/><m:ctrlPr/></m:dPr>' + body + '</m:d>';
+}
+
+function naryOf(base, sub, sup) {
+  var ch = txt(base);
+  if (ch.length !== 1 || BIGOPS.indexOf(ch) === -1) return null;
+  return '<m:nary><m:naryPr><m:chr m:val="' + esc(ch) + '"/><m:limLoc m:val="undOvr"/>' +
+         '<m:subHide m:val="' + (sub ? '0' : '1') + '"/>' +
+         '<m:supHide m:val="' + (sup ? '0' : '1') + '"/><m:ctrlPr/></m:naryPr>' +
+         '<m:sub>' + (sub ? mml(sub) : '') + '</m:sub>' +
+         '<m:sup>' + (sup ? mml(sup) : '') + '</m:sup>' +
+         '<m:e></m:e></m:nary>';
+}
+
+function mml(n) {
+  if (!n) return '';
+  if (n.nodeType === 3) return run(n.nodeValue);
+  if (n.nodeType !== 1) return '';
+  var t = n.nodeName.toLowerCase().replace(/^.*:/, '');
+  var k = kids(n), s;
+
+  switch (t) {
+    case 'math':
+    case 'semantics':
+    case 'mstyle':
+    case 'mpadded':
+    case 'menclose':
+      return seq(k);
+
+    case 'annotation':
+    case 'annotation-xml':
+    case 'mphantom':
+      return '';
+
+    case 'mrow':
+      s = fenced(k);
+      return s !== null ? s : seq(k);
+
+    case 'mi':      return run(txt(n), txt(n).length === 1 ? 'i' : 'p');
+    case 'mn':      return run(txt(n), 'p');
+    case 'mo':      return run(txt(n), 'p');
+    case 'merror':  return run(txt(n), 'p');
+    case 'ms':      return run(txt(n), 'p');
+
+    case 'mtext':
+      var v = n.textContent || '';
+      return v === '' ? '' :
+        '<m:r><m:rPr><m:nor/></m:rPr><w:rPr><w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/></w:rPr>' +
+        '<m:t xml:space="preserve">' + esc(v) + '</m:t></m:r>';
+
+    case 'mspace':
+      return run(' ', 'p');
+
+    case 'mfrac':
+      return '<m:f><m:fPr><m:type m:val="' +
+             (n.getAttribute('linethickness') === '0' ? 'noBar' : 'bar') +
+             '"/><m:ctrlPr/></m:fPr><m:num>' + mml(k[0]) + '</m:num><m:den>' +
+             mml(k[1]) + '</m:den></m:f>';
+
+    case 'msup':
+      s = naryOf(k[0], null, k[1]); if (s) return s;
+      return '<m:sSup><m:sSupPr><m:ctrlPr/></m:sSupPr><m:e>' + mml(k[0]) +
+             '</m:e><m:sup>' + mml(k[1]) + '</m:sup></m:sSup>';
+
+    case 'msub':
+      s = naryOf(k[0], k[1], null); if (s) return s;
+      return '<m:sSub><m:sSubPr><m:ctrlPr/></m:sSubPr><m:e>' + mml(k[0]) +
+             '</m:e><m:sub>' + mml(k[1]) + '</m:sub></m:sSub>';
+
+    case 'msubsup':
+      s = naryOf(k[0], k[1], k[2]); if (s) return s;
+      return '<m:sSubSup><m:sSubSupPr><m:ctrlPr/></m:sSubSupPr><m:e>' + mml(k[0]) +
+             '</m:e><m:sub>' + mml(k[1]) + '</m:sub><m:sup>' + mml(k[2]) +
+             '</m:sup></m:sSubSup>';
+
+    case 'msqrt':
+      return '<m:rad><m:radPr><m:degHide m:val="1"/><m:ctrlPr/></m:radPr>' +
+             '<m:deg/><m:e>' + seq(k) + '</m:e></m:rad>';
+
+    case 'mroot':
+      return '<m:rad><m:radPr><m:degHide m:val="0"/><m:ctrlPr/></m:radPr><m:deg>' +
+             mml(k[1]) + '</m:deg><m:e>' + mml(k[0]) + '</m:e></m:rad>';
+
+    case 'mover':
+      var ao = txt(k[1]);
+      if (ACCENTS[ao]) {
+        return '<m:acc><m:accPr><m:chr m:val="' + esc(ACCENTS[ao]) +
+               '"/><m:ctrlPr/></m:accPr><m:e>' + mml(k[0]) + '</m:e></m:acc>';
+      }
+      s = naryOf(k[0], null, k[1]); if (s) return s;
+      return '<m:limUpp><m:limUppPr><m:ctrlPr/></m:limUppPr><m:e>' + mml(k[0]) +
+             '</m:e><m:lim>' + mml(k[1]) + '</m:lim></m:limUpp>';
+
+    case 'munder':
+      s = naryOf(k[0], k[1], null); if (s) return s;
+      return '<m:limLow><m:limLowPr><m:ctrlPr/></m:limLowPr><m:e>' + mml(k[0]) +
+             '</m:e><m:lim>' + mml(k[1]) + '</m:lim></m:limLow>';
+
+    case 'munderover':
+      s = naryOf(k[0], k[1], k[2]); if (s) return s;
+      return '<m:limUpp><m:limUppPr><m:ctrlPr/></m:limUppPr><m:e>' +
+             '<m:limLow><m:limLowPr><m:ctrlPr/></m:limLowPr><m:e>' + mml(k[0]) +
+             '</m:e><m:lim>' + mml(k[1]) + '</m:lim></m:limLow></m:e><m:lim>' +
+             mml(k[2]) + '</m:lim></m:limUpp>';
+
+    case 'mtable':
+      var rows = k.filter(function (r) { return /mtr$/.test(r.nodeName.toLowerCase()); });
+      var ncol = 0;
+      rows.forEach(function (r) { ncol = Math.max(ncol, kids(r).length); });
+      var props = '<m:mPr><m:baseJc m:val="center"/><m:plcHide m:val="1"/><m:mcs><m:mc><m:mcPr>' +
+                  '<m:count m:val="' + (ncol || 1) + '"/><m:mcJc m:val="center"/></m:mcPr></m:mc></m:mcs>' +
+                  '<m:ctrlPr/></m:mPr>';
+      var body = '';
+      rows.forEach(function (r) {
+        body += '<m:mr>';
+        var cells = kids(r);
+        for (var i = 0; i < (ncol || 1); i++) body += '<m:e>' + (cells[i] ? seq(kids(cells[i])) : '') + '</m:e>';
+        body += '</m:mr>';
+      });
+      return '<m:m>' + props + body + '</m:m>';
+
+    case 'mtr':
+    case 'mtd':
+      return seq(k);
+
+    default:
+      return k.length ? seq(k) : run(txt(n), 'p');
+  }
+}
+
+function mathmlToOmml(mathEl) { return mml(mathEl); }
+
+/* ============================================================================
+   2. Écriture ZIP (entrées non compressées + CRC32)
+   ========================================================================== */
+var CRCT = (function () {
+  var t = new Int32Array(256);
+  for (var i = 0; i < 256; i++) {
+    var c = i;
+    for (var j = 0; j < 8; j++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c;
+  }
+  return t;
+})();
+function crc32(buf) {
+  var c = -1;
+  for (var i = 0; i < buf.length; i++) c = CRCT[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ -1) >>> 0;
+}
+function utf8(str) {
+  if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str);
+  var b = unescape(encodeURIComponent(str)), a = new Uint8Array(b.length);
+  for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+  return a;
+}
+function zip(files) {
+  var parts = [], central = [], offset = 0;
+  function u16(v) { return [v & 0xFF, (v >>> 8) & 0xFF]; }
+  function u32(v) { return [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF]; }
+
+  files.forEach(function (f) {
+    var name = utf8(f.name), data = f.bin ? f.bin : utf8(f.data), c = crc32(data);
+    var local = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(0),
+                          u32(c), u32(data.length), u32(data.length),
+                          u16(name.length), u16(0));
+    parts.push(new Uint8Array(local), name, data);
+    central.push({ name: name, crc: c, size: data.length, off: offset });
+    offset += local.length + name.length + data.length;
+  });
+
+  var cd = [];
+  central.forEach(function (e) {
+    cd = cd.concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(0), u16(0),
+                   u32(e.crc), u32(e.size), u32(e.size),
+                   u16(e.name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(e.off));
+    cd = cd.concat(Array.prototype.slice.call(e.name));
+  });
+  var cdArr = new Uint8Array(cd);
+  var eocd = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0),
+                                      u16(files.length), u16(files.length),
+                                      u32(cdArr.length), u32(offset), u16(0)));
+  parts.push(cdArr, eocd);
+
+  var total = parts.reduce(function (n, p) { return n + p.length; }, 0);
+  var out = new Uint8Array(total), pos = 0;
+  parts.forEach(function (p) { out.set(p, pos); pos += p.length; });
+  return out;
+}
+
+/* ============================================================================
+   3. HTML -> WordprocessingML
+   ========================================================================== */
+var SKIP = { script: 1, style: 1, button: 1, input: 1, noscript: 1 };
+var IMAGES = [];           /* { bin, w, h } collectées pendant le parcours */
+var EMU = 9525;            /* EMU par pixel */
+var MAXW = 5760000;        /* largeur utile de la page, en EMU */
+
+function b64bin(b64) {
+  var raw = atob(b64), a = new Uint8Array(raw.length);
+  for (var i = 0; i < raw.length; i++) a[i] = raw.charCodeAt(i);
+  return a;
+}
+
+function imageXml(dataUrl, wpx, hpx) {
+  var m = /^data:image\/png;base64,(.*)$/.exec(dataUrl || '');
+  if (!m) return '';
+  var cx = Math.round(wpx * EMU), cy = Math.round(hpx * EMU);
+  if (cx > MAXW) { cy = Math.round(cy * MAXW / cx); cx = MAXW; }
+  IMAGES.push({ bin: b64bin(m[1]) });
+  var id = IMAGES.length, rid = 'rIdImg' + id;
+  return '<w:p><w:pPr><w:pStyle w:val="Figure"/><w:jc w:val="center"/></w:pPr><w:r><w:drawing>' +
+    '<wp:inline distT="0" distB="0" distL="0" distR="0">' +
+    '<wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
+    '<wp:effectExtent l="0" t="0" r="0" b="0"/>' +
+    '<wp:docPr id="' + id + '" name="Graphique ' + id + '"/>' +
+    '<wp:cNvGraphicFramePr><a:graphicFrameLocks ' +
+      'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>' +
+    '</wp:cNvGraphicFramePr>' +
+    '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">' +
+    '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+    '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+    '<pic:nvPicPr><pic:cNvPr id="' + id + '" name="Graphique ' + id + '"/><pic:cNvPicPr/></pic:nvPicPr>' +
+    '<pic:blipFill><a:blip r:embed="' + rid + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+    '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm>' +
+    '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
+    '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+}
+var BLOCK = { p: 1, div: 1, h1: 1, h2: 1, h3: 1, h4: 1, li: 1, tr: 1, td: 1, th: 1,
+              table: 1, ul: 1, ol: 1, section: 1, article: 1, header: 1, blockquote: 1 };
+
+function W() {
+  this.body = '';
+  this.para = null;      /* { style, runs, numId, ilvl } */
+}
+W.prototype.open = function (style, numId, ilvl) {
+  this.close();
+  this.para = { style: style || 'Corps', runs: '', numId: numId || 0, ilvl: ilvl || 0 };
+};
+W.prototype.close = function () {
+  var p = this.para;
+  this.para = null;
+  if (!p || (p.runs === '' && !p.numId)) return;
+  if (p.runs === '') return;
+  var pPr = '<w:pPr><w:pStyle w:val="' + p.style + '"/>';
+  if (p.numId) pPr += '<w:numPr><w:ilvl w:val="' + p.ilvl + '"/><w:numId w:val="' + p.numId + '"/></w:numPr>';
+  pPr += '</w:pPr>';
+  this.body += '<w:p>' + pPr + p.runs + '</w:p>';
+};
+W.prototype.add = function (xml) {
+  if (!this.para) this.open('Corps');
+  this.para.runs += xml;
+};
+W.prototype.raw = function (xml) { this.close(); this.body += xml; };
+
+function textRun(s, fmt) {
+  if (!s) return '';
+  var rPr = '';
+  if (fmt.b) rPr += '<w:b/>';
+  if (fmt.i) rPr += '<w:i/>';
+  if (fmt.sup) rPr += '<w:vertAlign w:val="superscript"/>';
+  if (fmt.sub) rPr += '<w:vertAlign w:val="subscript"/>';
+  if (fmt.mono) rPr += '<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/>';
+  return '<w:r>' + (rPr ? '<w:rPr>' + rPr + '</w:rPr>' : '') +
+         '<w:t xml:space="preserve">' + esc(s) + '</w:t></w:r>';
+}
+
+function walk(node, w, fmt, list) {
+  var i, cs = node.childNodes;
+  for (i = 0; i < cs.length; i++) {
+    var n = cs[i];
+
+    if (n.nodeType === 3) {
+      var s = n.nodeValue.replace(/\s+/g, ' ');
+      if (s.trim() === '' && !/\S/.test(s)) { if (w.para && w.para.runs) w.add(textRun(' ', fmt)); continue; }
+      w.add(textRun(s, fmt));
+      continue;
+    }
+    if (n.nodeType !== 1) continue;
+
+    var tag = n.nodeName.toLowerCase();
+    if (SKIP[tag]) continue;
+    if (n.classList && (n.classList.contains('top-bar') || n.classList.contains('top-actions') ||
+                        n.classList.contains('sol-toggle-wrap'))) continue;
+
+    /* --- équations --- */
+    if (tag === 'mjx-container') {
+      var math = n.querySelector('mjx-assistive-mml math, math');
+      var display = n.getAttribute('display') === 'true';
+      if (math) {
+        var omml = mathmlToOmml(math);
+        if (display) {
+          w.close();
+          w.body += '<w:p><w:pPr><w:pStyle w:val="Formule"/>' +
+                    '<w:jc w:val="center"/></w:pPr>' +
+                    '<m:oMath>' + omml + '</m:oMath></w:p>';
+        } else {
+          w.add('<m:oMath>' + omml + '</m:oMath>');
+        }
+      } else {
+        w.add(textRun(txt(n), fmt));
+      }
+      continue;
+    }
+    if (tag === 'mjx-assistive-mml' || tag === 'math') continue;
+
+    /* --- graphiques --- */
+    if (tag === 'svg' || tag === 'img') {
+      var png = n.getAttribute('data-kit-png');
+      if (png) {
+        w.close();
+        w.body += imageXml(png, +n.getAttribute('data-kit-w') || 600,
+                                +n.getAttribute('data-kit-h') || 380);
+      }
+      continue;
+    }
+
+    /* --- tableaux --- */
+    if (tag === 'table') { w.close(); w.body += table(n); continue; }
+
+    /* --- listes --- */
+    if (tag === 'ul' || tag === 'ol') {
+      w.close();
+      var nid = tag === 'ol' ? 2 : 1;
+      var lvl = list ? Math.min(list.ilvl + 1, 2) : 0;
+      var items = kids(n).filter(function (x) { return x.nodeName.toLowerCase() === 'li'; });
+      items.forEach(function (li) {
+        /* L'item est composé à part : son numéro doit se poser sur le premier
+           paragraphe produit, même si le <li> enveloppe son texte dans un <div>. */
+        var wb = new W();
+        walk(li, wb, fmt, { ilvl: lvl });
+        wb.close();
+        var xml = wb.body;
+        if (!xml) return;
+        var numPr = '<w:pStyle w:val="Liste"/><w:numPr><w:ilvl w:val="' + lvl +
+                    '"/><w:numId w:val="' + nid + '"/></w:numPr>';
+        if (xml.indexOf('<w:pStyle w:val="Corps"/>') !== -1) {
+          xml = xml.replace('<w:pStyle w:val="Corps"/>', numPr);
+        } else {
+          xml = '<w:p><w:pPr>' + numPr + '</w:pPr></w:p>' + xml;
+        }
+        w.body += xml;
+      });
+      continue;
+    }
+
+    /* --- titres --- */
+    if (tag === 'h1' || tag === 'h2') { w.close(); w.open('Titre1'); walk(n, w, fmt, list); w.close(); continue; }
+    if (tag === 'h3' || tag === 'h4') { w.close(); w.open('Titre2'); walk(n, w, fmt, list); w.close(); continue; }
+
+    /* --- titres internes du corrigé --- */
+    if (n.classList && (n.classList.contains('sol-sub') || n.classList.contains('sol-q') ||
+                        n.classList.contains('dossier-title'))) {
+      w.close(); w.open('Titre2'); walk(n, w, { b: true }, list); w.close(); continue;
+    }
+    if (n.classList && n.classList.contains('persp-box')) {
+      w.close();
+      var wb = new W();
+      walk(n, wb, fmt, list);
+      wb.close();
+      w.body += wb.body.replace(/w:val="Corps"/g, 'w:val="Encadre"')
+                       .replace(/w:val="Titre2"/g, 'w:val="EncadreTitre"');
+      continue;
+    }
+
+    /* --- mise en forme inline --- */
+    var f2 = { b: fmt.b, i: fmt.i, sup: fmt.sup, sub: fmt.sub, mono: fmt.mono };
+    if (tag === 'strong' || tag === 'b') f2.b = true;
+    if (tag === 'em' || tag === 'i') f2.i = true;
+    if (tag === 'sup') f2.sup = true;
+    if (tag === 'sub') f2.sub = true;
+    if (tag === 'code' || tag === 'kbd') f2.mono = true;
+
+    /* intertitre écrit en style en ligne (span display:block + gras) */
+    var st = n.getAttribute && n.getAttribute('style');
+    if (st && /display\s*:\s*block/.test(st) && /font-weight\s*:\s*(6|7|8|9|bold)/.test(st)) {
+      w.close(); w.open('Titre3');
+      walk(n, w, { b: true }, list);
+      w.close();
+      continue;
+    }
+
+    if ((tag === 'strong' || tag === 'b') &&
+        (!w.para || w.para.runs === '') &&
+        n.nextElementSibling && n.nextElementSibling.nodeName.toLowerCase() === 'br') {
+      w.close(); w.open('Titre3');
+      walk(n, w, { b: true }, list);
+      w.close();
+      i++;                       /* le <br> qui suit devient inutile */
+      continue;
+    }
+
+    if (tag === 'br') { w.add('<w:r><w:br/></w:r>'); continue; }
+    if (tag === 'hr') { w.close(); continue; }
+
+    if (BLOCK[tag]) { w.close(); w.open('Corps'); walk(n, w, f2, list); w.close(); }
+    else { walk(n, w, f2, list); }
+  }
+}
+
+function cellXml(td, isHead) {
+  var w2 = new W();
+  walk(td, w2, { b: !!isHead }, null);
+  w2.close();
+  var content = w2.body || '<w:p><w:pPr><w:pStyle w:val="Cellule"/></w:pPr></w:p>';
+  content = content.replace(/w:val="Corps"/g, 'w:val="Cellule"');
+  var span = parseInt(td.getAttribute('colspan') || '1', 10);
+  var shd = isHead ? '<w:shd w:val="clear" w:fill="EDE9DF"/>' : '';
+  return '<w:tc><w:tcPr>' + (span > 1 ? '<w:gridSpan w:val="' + span + '"/>' : '') +
+         shd + '<w:vAlign w:val="center"/></w:tcPr>' + content + '</w:tc>';
+}
+
+function table(tbl) {
+  var rows = tbl.querySelectorAll('tr'), out = '', ncol = 0, i, j;
+  for (i = 0; i < rows.length; i++) {
+    var c = rows[i].children, n = 0;
+    for (j = 0; j < c.length; j++) n += parseInt(c[j].getAttribute('colspan') || '1', 10);
+    ncol = Math.max(ncol, n);
+  }
+  if (!ncol) return '';
+  var grid = '<w:tblGrid>';
+  for (i = 0; i < ncol; i++) grid += '<w:gridCol w:w="' + Math.floor(9360 / ncol) + '"/>';
+  grid += '</w:tblGrid>';
+
+  for (i = 0; i < rows.length; i++) {
+    var cells = rows[i].children, xml = '';
+    var head = rows[i].parentNode.nodeName.toLowerCase() === 'thead' ||
+               (cells.length && cells[0].nodeName.toLowerCase() === 'th');
+    for (j = 0; j < cells.length; j++) xml += cellXml(cells[j], head);
+    out += '<w:tr>' + (head ? '<w:trPr><w:tblHeader/></w:trPr>' : '') + xml + '</w:tr>';
+  }
+  return '<w:tbl><w:tblPr><w:tblStyle w:val="Grille"/>' +
+         '<w:tblW w:w="5000" w:type="pct"/><w:tblLayout w:type="fixed"/></w:tblPr>' +
+         grid + out + '</w:tbl><w:p><w:pPr><w:pStyle w:val="Apres"/></w:pPr></w:p>';
+}
+
+/* ============================================================================
+   Assemblage du fichier
+   ========================================================================== */
+var NS =
+  'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" ' +
+  'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+  'xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" ' +
+  'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" ' +
+  'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
+  'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" ' +
+  'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
+  'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" ' +
+  'mc:Ignorable="w14"';
+
+function style(id, name, opts) {
+  var o = opts || {};
+  return '<w:style w:type="paragraph" w:styleId="' + id + '"><w:name w:val="' + name + '"/>' +
+         '<w:basedOn w:val="Corps"/><w:pPr>' +
+         (o.keep ? '<w:keepNext/>' : '') +
+         '<w:spacing w:before="' + (o.before || 0) + '" w:after="' + (o.after || 120) +
+         '" w:line="' + (o.line || 276) + '" w:lineRule="auto"/>' +
+         (o.jc ? '<w:jc w:val="' + o.jc + '"/>' : '') +
+         (o.ind ? '<w:ind w:left="' + o.ind + '"/>' : '') +
+         (o.border ? '<w:pBdr><w:left w:val="single" w:sz="18" w:space="8" w:color="1A2E42"/></w:pBdr>' : '') +
+         '</w:pPr><w:rPr>' +
+         (o.font ? '<w:rFonts w:ascii="' + o.font + '" w:hAnsi="' + o.font + '"/>' : '') +
+         (o.b ? '<w:b/>' : '') + (o.i ? '<w:i/>' : '') +
+         (o.sz ? '<w:sz w:val="' + o.sz + '"/>' : '') +
+         (o.color ? '<w:color w:val="' + o.color + '"/>' : '') +
+         '</w:rPr></w:style>';
+}
+
+function stylesXml() {
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ' + NS + '>' +
+    '<w:docDefaults><w:rPrDefault><w:rPr>' +
+      '<w:rFonts w:ascii="Cambria" w:hAnsi="Cambria" w:cs="Cambria"/>' +
+      '<w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="fr-FR"/>' +
+    '</w:rPr></w:rPrDefault><w:pPrDefault><w:pPr>' +
+      '<w:spacing w:after="120" w:line="276" w:lineRule="auto"/><w:jc w:val="both"/>' +
+    '</w:pPr></w:pPrDefault></w:docDefaults>' +
+    '<w:style w:type="paragraph" w:default="1" w:styleId="Corps"><w:name w:val="Normal"/>' +
+      '<w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/><w:jc w:val="both"/></w:pPr>' +
+      '<w:rPr><w:rFonts w:ascii="Cambria" w:hAnsi="Cambria"/><w:sz w:val="22"/></w:rPr></w:style>' +
+    style('TitreDoc', 'Title', { font: 'Cambria', b: true, sz: 40, color: '0D1B2A', jc: 'left', after: 60, line: 240 }) +
+    style('SousTitre', 'Subtitle', { i: true, sz: 20, color: '5A5A5A', jc: 'left', after: 280, line: 240 }) +
+    style('Titre1', 'heading 1', { b: true, sz: 28, color: '0D1B2A', before: 320, after: 140, jc: 'left', keep: true, line: 240 }) +
+    style('Titre2', 'heading 2', { b: true, sz: 23, color: '1A2E42', before: 240, after: 100, jc: 'left', keep: true, line: 240 }) +
+    style('Formule', 'Formula', { jc: 'center', before: 120, after: 120, line: 240 }) +
+    style('Liste', 'List Paragraph', { after: 100, ind: 360 }) +
+    style('Cellule', 'Table Text', { sz: 20, after: 40, jc: 'left', line: 240 }) +
+    style('Encadre', 'Aside', { ind: 240, border: true, sz: 21, before: 200, after: 200 }) +
+    style('Apres', 'After Table', { after: 200, sz: 12 }) +
+    style('Figure', 'Figure', { jc: 'center', before: 160, after: 200, line: 240 }) +
+    style('Titre3', 'heading 3', { b: true, sz: 22, color: '1A2E42', before: 200,
+                                   after: 60, jc: 'left', keep: true, line: 240 }) +
+    style('EncadreTitre', 'Aside Heading', { ind: 240, border: true, b: true, sz: 22,
+                                             color: '1A2E42', before: 200, after: 60, jc: 'left' }) +
+    '<w:style w:type="table" w:styleId="Grille"><w:name w:val="Table Grid"/><w:tblPr>' +
+      '<w:tblBorders>' +
+      ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(function (b) {
+        return '<w:' + b + ' w:val="single" w:sz="4" w:space="0" w:color="9A9A9A"/>';
+      }).join('') +
+      '</w:tblBorders><w:tblCellMar>' +
+      '<w:top w:w="60" w:type="dxa"/><w:left w:w="90" w:type="dxa"/>' +
+      '<w:bottom w:w="60" w:type="dxa"/><w:right w:w="90" w:type="dxa"/>' +
+      '</w:tblCellMar></w:tblPr></w:style>' +
+    '</w:styles>';
+}
+
+function numberingXml() {
+  function lvl(i, fmt, txtv, ind) {
+    return '<w:lvl w:ilvl="' + i + '"><w:start w:val="1"/><w:numFmt w:val="' + fmt + '"/>' +
+           '<w:lvlText w:val="' + txtv + '"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="' +
+           ind + '" w:hanging="360"/></w:pPr>' +
+           (fmt === 'bullet' ? '<w:rPr><w:rFonts w:ascii="Symbol" w:hAnsi="Symbol"/></w:rPr>' : '') +
+           '</w:lvl>';
+  }
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:numbering ' + NS + '>' +
+    '<w:abstractNum w:abstractNumId="1"><w:multiLevelType w:val="hybridMultilevel"/>' +
+      lvl(0, 'bullet', '\uF0B7', 360) + lvl(1, 'bullet', 'o', 720) + lvl(2, 'bullet', '\uF0A7', 1080) +
+    '</w:abstractNum>' +
+    '<w:abstractNum w:abstractNumId="2"><w:multiLevelType w:val="hybridMultilevel"/>' +
+      lvl(0, 'decimal', '%1.', 360) + lvl(1, 'lowerLetter', '%2.', 720) + lvl(2, 'lowerRoman', '%3.', 1080) +
+    '</w:abstractNum>' +
+    '<w:num w:numId="1"><w:abstractNumId w:val="1"/></w:num>' +
+    '<w:num w:numId="2"><w:abstractNumId w:val="2"/></w:num>' +
+    '</w:numbering>';
+}
+
+function buildDocx(opts) {
+  IMAGES = [];
+  var w = new W();
+
+  if (opts.title) {
+    w.body += '<w:p><w:pPr><w:pStyle w:val="TitreDoc"/></w:pPr>' +
+              textRun(opts.title, {}) + '</w:p>';
+  }
+  if (opts.subtitle) {
+    w.body += '<w:p><w:pPr><w:pStyle w:val="SousTitre"/></w:pPr>' +
+              textRun(opts.subtitle, {}) + '</w:p>';
+  }
+  opts.sections.forEach(function (sec) {
+    if (sec.heading) {
+      w.body += '<w:p><w:pPr><w:pStyle w:val="Titre1"/></w:pPr>' + textRun(sec.heading, {}) + '</w:p>';
+    }
+    walk(sec.node, w, {}, null);
+    w.close();
+  });
+  w.close();
+
+  var doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ' + NS + '><w:body>' +
+    w.body +
+    '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>' +
+    '<w:pgMar w:top="1247" w:right="1247" w:bottom="1247" w:left="1247" ' +
+    'w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>';
+
+  var media = [], rels = '', ctypes = '';
+  IMAGES.forEach(function (im, i) {
+    media.push({ name: 'word/media/image' + (i + 1) + '.png', bin: im.bin });
+    rels += '<Relationship Id="rIdImg' + (i + 1) + '" Type="http://schemas.openxmlformats.org/' +
+            'officeDocument/2006/relationships/image" Target="media/image' + (i + 1) + '.png"/>';
+  });
+  if (IMAGES.length) ctypes = '<Default Extension="png" ContentType="image/png"/>';
+
+  return zip([
+    { name: '[Content_Types].xml',
+      data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+        '<Default Extension="xml" ContentType="application/xml"/>' + ctypes +
+        '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+        '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+        '<Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>' +
+        '</Types>' },
+    { name: '_rels/.rels',
+      data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+        '</Relationships>' },
+    { name: 'word/_rels/document.xml.rels',
+      data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+        '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>' +
+        rels + '</Relationships>' },
+    { name: 'word/document.xml', data: doc },
+    { name: 'word/styles.xml', data: stylesXml() },
+    { name: 'word/numbering.xml', data: numberingXml() }
+  ].concat(media));
+}
+
+root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: W, _walk: walk };
+
+})(window);
+
+</script>
+<script id="kit-js">
+/* ============================================================
+   KIT D'UNIFORMISATION — logique partagée (modale PDF, export Word,
+   libellés de la barre d'actions). Autonome : ne dépend d'aucun
+   dictionnaire I18N propre à la page.
+   ============================================================ */
+(function(){
+  var T = {
+    fr:{ modalTitle:"Exporter en PDF", seedPre:"Seed\u00a0:",
+         seedPost:"\u2014 notez cette valeur pour reproduire exactement cet exercice.",
+         optHeader:"Inclure l'en-t\u00eate de page",
+         optHeaderD:"Titre, badge de mati\u00e8re et intitul\u00e9 de l'exercice",
+         optSol:"Inclure le corrig\u00e9 complet",
+         optSolD:"L'ensemble des d\u00e9veloppements et commentaires du corrig\u00e9",
+         print:"\uD83D\uDDA8\u00a0Imprimer / Sauvegarder PDF", cancel:"Annuler",
+         btnNew:"\u21ba Nouvel \u00e9nonc\u00e9", btnPdf:"\u2b07 Exporter PDF", btnDoc:"\u2b07 Exporter Word",
+         btnCopy:"\u29c9 Copier", copied:"\u2713 Copi\u00e9e", seedLabel:"Seed de reproductibilit\u00e9",
+         docFile:"exercice.doc" },
+    en:{ modalTitle:"Export to PDF", seedPre:"Seed:",
+         seedPost:"\u2014 note this value to reproduce this exact exercise.",
+         optHeader:"Include the page header",
+         optHeaderD:"Title, subject badge and exercise heading",
+         optSol:"Include the full solution",
+         optSolD:"All the workings and comments of the solution",
+         print:"\uD83D\uDDA8\u00a0Print / Save as PDF", cancel:"Cancel",
+         btnNew:"\u21ba New exercise", btnPdf:"\u2b07 Export PDF", btnDoc:"\u2b07 Export Word",
+         btnCopy:"\u29c9 Copy", copied:"\u2713 Copied", seedLabel:"Reproducibility seed",
+         docFile:"exercise.doc" }
+  };
+
+  function lang(){
+    var l = (window.LANG || document.documentElement.lang || 'fr').toLowerCase();
+    return (l.indexOf('en') === 0) ? 'en' : 'fr';
+  }
+  function t(k){ return T[lang()][k]; }
+
+  window.KIT = { T:T, lang:lang, t:t };
+
+  /* --- libellés du kit (modale + barre d'actions) --- */
+  function paint(){
+    var d = T[lang()];
+    document.querySelectorAll('[data-kit]').forEach(function(el){
+      var k = el.getAttribute('data-kit');
+      if (d[k] !== undefined) el.innerHTML = d[k];
+    });
+  }
+  window.KIT.paint = paint;
+
+  /* Se raccroche au changement de langue de la page sans la modifier. */
+  function hookLang(){
+    if (typeof window.setLang === 'function' && !window.setLang.__kit){
+      var orig = window.setLang;
+      var wrapped = function(){ var r = orig.apply(this, arguments); paint(); return r; };
+      wrapped.__kit = true;
+      window.setLang = wrapped;
+    }
+  }
+
+  /* --- Copie de la seed active --- */
+  window.copySeed = function(btn){
+    var el = document.getElementById('seed-disp');
+    if (!el) return;
+    var v = (el.textContent || '').trim();
+    if (!v || v === '\u2014') return;
+    var done = function(){
+      var b = btn || document.getElementById('btn-copy-seed');
+      if (!b) return;
+      var old = b.innerHTML;
+      b.innerHTML = t('copied');
+      setTimeout(function(){ b.innerHTML = old; paint(); }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(v).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = v; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  };
+
+  /* --- Modale PDF --- */
+  window.openPdfModal = function(){
+    var s = document.getElementById('modal-seed');
+    var src = document.getElementById('seed-disp');
+    if (s && src) s.textContent = (src.textContent || '\u2014').trim();
+    /* la case « corrigé » reflète l'état d'affichage courant */
+    var sol = document.getElementById('sol-card');
+    var box = document.getElementById('opt-sol');
+    if (box) box.checked = !!(window.solVisible ||
+        (sol && (sol.classList.contains('visible') || sol.style.display === 'block')));
+    paint();
+    document.getElementById('pdf-ov').classList.add('open');
+    document.getElementById('pdf-modal').classList.add('open');
+  };
+  window.closePdfModal = function(){
+    document.getElementById('pdf-ov').classList.remove('open');
+    document.getElementById('pdf-modal').classList.remove('open');
+  };
+  var PRINTCLS = ['print-no-header', 'print-force-solution', 'print-no-solution'];
+
+  function clearPrintClasses() {
+    var b = document.body;
+    for (var i = 0; i < PRINTCLS.length; i++) b.classList.remove(PRINTCLS[i]);
+  }
+
+  window.doPrint = function () {
+    var noHdr   = !document.getElementById('opt-header').checked;
+    var inclSol =  document.getElementById('opt-sol').checked;
+    var b = document.body;
+
+    clearPrintClasses();
+    if (noHdr) b.classList.add('print-no-header');
+    b.classList.add(inclSol ? 'print-force-solution' : 'print-no-solution');
+    closePdfModal();
+
+    /* Le nettoyage doit attendre la fin réelle de l'impression. Un simple
+       minuteur ne convient pas : selon le navigateur, window.print() rend la
+       main avant que l'aperçu ne soit composé, et les options seraient alors
+       déjà effacées au moment où le PDF est produit. */
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      clearPrintClasses();
+      window.removeEventListener('afterprint', finish);
+      if (mq && mq.removeListener) mq.removeListener(onMq);
+      if (mq && mq.removeEventListener) mq.removeEventListener('change', onMq);
+    }
+    function onMq(e) { if (!e.matches) finish(); }
+
+    var mq = window.matchMedia ? window.matchMedia('print') : null;
+    window.addEventListener('afterprint', finish);
+    if (mq && mq.addEventListener) mq.addEventListener('change', onMq);
+    else if (mq && mq.addListener) mq.addListener(onMq);
+    /* filet de sécurité si le navigateur n'émet aucun de ces signaux */
+    setTimeout(finish, 120000);
+
+    setTimeout(function () { window.print(); }, 120);
+  };
+
+  /* --- Rasterisation des graphiques SVG ---
+     Word ne sait pas lire le SVG. On le convertit en PNG en recopiant d'abord
+     les styles calculés, sinon les couleurs héritées de la feuille disparaissent. */
+  var SVGPROPS = ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap',
+                  'stroke-linejoin', 'opacity', 'fill-opacity', 'stroke-opacity',
+                  'font-family', 'font-size', 'font-weight', 'font-style',
+                  'text-anchor', 'dominant-baseline'];
+
+  function inlineStyles(src, dst) {
+    var a = src.querySelectorAll('*'), b = dst.querySelectorAll('*'), i, j;
+    for (i = 0; i < a.length && i < b.length; i++) {
+      var cs = window.getComputedStyle(a[i]);
+      for (j = 0; j < SVGPROPS.length; j++) {
+        var v = cs.getPropertyValue(SVGPROPS[j]);
+        if (v) b[i].setAttribute(SVGPROPS[j], v);
+      }
+    }
+  }
+
+  function svgSize(svg) {
+    var vb = svg.viewBox && svg.viewBox.baseVal;
+    if (vb && vb.width) return { w: vb.width, h: vb.height };
+    var r = svg.getBoundingClientRect();
+    if (r.width) return { w: r.width, h: r.height };
+    return { w: 600, h: 380 };
+  }
+
+  function svgToPng(svg) {
+    return new Promise(function (resolve) {
+      var done = false;
+      var res = function (v) { if (!done) { done = true; resolve(v); } };
+      /* garde-fou : un graphique qui ne se charge pas ne doit jamais
+         bloquer l'export, on l'omet et le reste du document part quand même */
+      setTimeout(function () { res(null); }, 5000);
+      try {
+        var d = svgSize(svg), SC = 2;
+        var c = svg.cloneNode(true);
+        c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+        c.setAttribute('width', d.w);
+        c.setAttribute('height', d.h);
+        inlineStyles(svg, c);
+        var bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        bg.setAttribute('x', 0); bg.setAttribute('y', 0);
+        bg.setAttribute('width', '100%'); bg.setAttribute('height', '100%');
+        bg.setAttribute('fill', '#ffffff');
+        c.insertBefore(bg, c.firstChild);
+        var xml = new XMLSerializer().serializeToString(c);
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var cv = document.createElement('canvas');
+            cv.width = Math.round(d.w * SC); cv.height = Math.round(d.h * SC);
+            var ctx = cv.getContext('2d');
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, cv.width, cv.height);
+            ctx.drawImage(img, 0, 0, cv.width, cv.height);
+            res({ png: cv.toDataURL('image/png'), w: d.w, h: d.h });
+          } catch (e) { res(null); }
+        };
+        img.onerror = function () { res(null); };
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+      } catch (e) { res(null); }
+    });
+  }
+
+  /* --- Export Word natif (.docx) ---
+     Les formules sont converties en OMML, le format d'équation natif de Word :
+     elles restent éditables et se composent avec Cambria Math. */
+  window.exportWord = function () {
+    var area = document.getElementById('ex-area');
+    if (!area || !window.DocxExport) { return; }
+
+    var btn = document.querySelector('.btn-sm.doc');
+    if (btn) { btn.disabled = true; btn.style.opacity = '.5'; }
+
+    var svgs = Array.prototype.slice.call(area.querySelectorAll('svg'));
+    Promise.all(svgs.map(svgToPng)).then(function (pngs) {
+      svgs.forEach(function (sv, i) {
+        if (!pngs[i]) return;
+        sv.setAttribute('data-kit-png', pngs[i].png);
+        sv.setAttribute('data-kit-w', pngs[i].w);
+        sv.setAttribute('data-kit-h', pngs[i].h);
+      });
+      try { writeDocx(area); } finally {
+        svgs.forEach(function (sv) {
+          sv.removeAttribute('data-kit-png');
+          sv.removeAttribute('data-kit-w');
+          sv.removeAttribute('data-kit-h');
+        });
+        if (btn) { btn.disabled = false; btn.style.opacity = ''; }
+      }
+    });
+  };
+
+  function writeDocx(area) {
+
+    var h1 = document.querySelector('header h1');
+    var badge = document.querySelector('.header-badge, #lbl-badge');
+    var seed = document.getElementById('seed-disp');
+    var bits = [];
+    if (badge && badge.textContent.trim()) bits.push(badge.textContent.trim());
+    if (seed && seed.textContent.trim() && seed.textContent.trim() !== '\u2014') {
+      bits.push('seed ' + seed.textContent.trim());
+    }
+    bits.push('Thomas Hossen');
+
+    var sections = [];
+    var cards = area.querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) {
+      var body = cards[i].querySelector('.card-body');
+      if (!body) continue;
+      var tag = cards[i].querySelector('.card-header .tag');
+      var h2 = cards[i].querySelector('.card-header h2');
+      var head = [tag ? tag.textContent.trim() : '', h2 ? h2.textContent.trim() : '']
+                   .filter(Boolean).join(' \u2014 ');
+      sections.push({ heading: head, node: body });
+    }
+    if (!sections.length) sections = [{ heading: '', node: area }];
+
+    var bytes = window.DocxExport.build({
+      title: h1 ? h1.textContent.trim() : document.title,
+      subtitle: bits.join(' \u00b7 '),
+      sections: sections
+    });
+
+    var name = (h1 ? h1.textContent : 'exercice').normalize('NFD')
+                 .replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_')
+                 .replace(/^_|_$/g, '').slice(0, 60) || 'exercice';
+    var blob = new Blob([bytes], {
+      type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name + '.docx';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){ hookLang(); paint(); });
+  if (document.readyState !== 'loading'){ hookLang(); paint(); }
+})();
+</script>
+<!-- KIT:JS:END -->
+<!-- KIT2:JS:START -->
+<script id="kit-polish">
+/* ============================================================
+   KIT v2 — FINITION AUTOMATIQUE DU CONTENU (identique sur toutes les pages)
+   À chaque rendu de l'énoncé, du cours ou du corrigé :
+     1. typographie française (espaces insécables devant : ; ? ! % €, guillemets) ;
+        en anglais, pas d'espace devant % ;
+     2. une ligne mathématique (\[ … \] ou $$ … $$) ne porte aucune ponctuation
+        finale, et la phrase qui la précède se termine par deux-points ;
+     3. les sous-questions a, b, c du corrigé sont entourées ;
+     4. tout tableau est défilable horizontalement.
+   Le texte TeX n'est jamais altéré, hormis la ponctuation finale.
+   ============================================================ */
+(function () {
+  'use strict';
+  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
+               KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
+  var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
+
+  function lang() {
+    var l = (window.LANG || (window.KIT && KIT.lang && KIT.lang()) || document.documentElement.lang || 'fr');
+    return String(l).toLowerCase().indexOf('en') === 0 ? 'en' : 'fr';
+  }
+  function skipEl(el) {
+    return !!(el && el.nodeType === 1 && (SKIP[el.nodeName.toUpperCase()] ||
+             (el.classList && (el.classList.contains('kit-raw') || el.classList.contains('sq')))));
+  }
+
+  /* ---------- découpage d'un texte en segments texte / TeX ---------- */
+  /* délimiteurs reconnus : \[ … \], $$ … $$, \( … \) et, si la page l'active dans MathJax, $ … $ */
+  function dollarInline() {
+    try {
+      var M = window.MathJax || {}, cfg = (M.config && M.config.tex) || M.tex || {};
+      return JSON.stringify(cfg.inlineMath || []).indexOf('"$"') >= 0;
+    } catch (e) { return false; }
+  }
+  var TEX_RE_STD = /(\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\\\([\s\S]*?\\\))/g;
+  var TEX_RE_DOL = /(\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|\\\([\s\S]*?\\\)|(?<![\\$])\$(?!\$)[^$]+?(?<![\\])\$(?!\$))/g;
+  function segments(s) {
+    var out = [], last = 0, m, RE = dollarInline() ? TEX_RE_DOL : TEX_RE_STD;
+    RE.lastIndex = 0;
+    while ((m = RE.exec(s))) {
+      if (m.index > last) out.push({ tex: 0, s: s.slice(last, m.index) });
+      var d = m[0].slice(0, 2);
+      out.push({ tex: (d === '\\[' || d === '$$') ? 2 : 1, s: m[0] });   /* 1 = en ligne, 2 = hors texte */
+      last = m.index + m[0].length;
+    }
+    if (last < s.length) out.push({ tex: 0, s: s.slice(last) });
+    return out;
+  }
+
+  /* ---------- 1. typographie ---------- */
+  /* séparateur décimal : virgule en français, point en anglais */
+  function decimalsText(s, L) {
+    return L === 'fr' ? s.replace(/(\d)\.(\d)/g, '$1,$2') : s.replace(/(\d),(\d{1,2})(?!\d)/g, '$1.$2');
+  }
+  function decimalsTex(t, L) {
+    if (L === 'fr') return t.replace(/(\d)\{\.\}(\d)/g, '$1{,}$2').replace(/(\d)\.(\d)/g, '$1{,}$2');
+    return t.replace(/(\d)\{[,.]\}(\d)/g, '$1.$2').replace(/(?<=\d),(?=\d{3}(?!\d))/g, '{,}');
+  }
+  /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
+  function texLeak(s, L) {
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
+    return s;
+  }
+  function typo(s, L) {
+    s = texLeak(s, L);
+    s = decimalsText(s, L);
+    if (L === 'fr') {
+      s = s.replace(/([A-Za-z\u00C0-\u017F\)\]\u00bb%\u20ac])[ \u00a0\u202f]*:(?!\/\/)/g, '$1' + NBSP + ':');
+      s = s.replace(/(\d)[ \u00a0\u202f]+:/g, '$1' + NBSP + ':');
+      s = s.replace(/([^\s;!?\u00a0\u202f])[ \u00a0\u202f]*([;!?])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(\d)[ \u00a0\u202f]*%/g, '$1' + NBSP + '%');
+      s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
+      s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
+      s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
+      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+    } else {
+      s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
+      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+    }
+    return s;
+  }
+
+  /* ---------- 2. ponctuation finale d'une ligne mathématique ---------- */
+  var SPACING = /(?:\s|~|\\[,;:!>]|\\quad|\\qquad|\{\})+$/;
+  function stripEnd(t) {
+    for (var guard = 0; guard < 12; guard++) {
+      t = t.replace(SPACING, '');
+      if (/\.\.\.$/.test(t)) return t;
+      var n = t.length, ch = t.charAt(n - 1);
+      /* délimiteur invisible « . » de \right. (ou \bigr., \middle.) : ce n'est pas une ponctuation */
+      if (ch === '.' && /\\(?:right|left|middle|[bB]igg?[lrm]?)\s*\.$/.test(t)) return t;
+      if ('.,;:!'.indexOf(ch) >= 0 && ch !== '' && t.charAt(n - 2) !== '\\') { t = t.slice(0, -1); continue; }
+      var m = /\\end\{([a-zA-Z*]+)\}$/.exec(t);
+      if (m) { return stripEnd(t.slice(0, m.index)) + m[0]; }
+      /* ponctuation cachée dans un \text{…} final */
+      var mt = /(\\(?:text|textit|textrm|textbf|mbox|mathrm|operatorname)\{)([^{}]*)\}$/.exec(t);
+      if (mt) {
+        var body = mt[2].replace(/[\s\u00a0\u202f]*[.,;:!]+[\s\u00a0\u202f]*$/, '');
+        if (body !== mt[2]) { t = t.slice(0, mt.index) + mt[1] + body + '}'; continue; }
+      }
+      return t;
+    }
+    return t;
+  }
+  function cleanDisplay(tex) {
+    var open = tex.slice(0, 2), close = tex.slice(-2), inner = tex.slice(2, -2);
+    /* fin de ligne dans un alignement : pas de virgule ni de point avant \\ */
+    inner = inner.replace(/([^\\])(?<!\\(?:right|left|middle|[bB]igg?[lrm]?))([.,;])((?:\s|~|\\[,;:!])*)\\\\/g, '$1$3\\\\');
+    inner = stripEnd(inner);
+    return open + inner + close;
+  }
+
+  /* ---------- 3. deux-points avant une ligne mathématique ---------- */
+  function endWithColon(text, L) {
+    var t = text.replace(/[\s\u00a0\u202f]+$/, '');
+    if (!t) return null;
+    var ch = t.charAt(t.length - 1);
+    var colon = (L === 'fr' ? NBSP : '') + ':';
+    if (ch === ':') return text;
+    if (ch === '?' || ch === '!' || ch === '\u2026') return text;
+    if (/[.,;]$/.test(t)) {
+      if (/\.\.\.$/.test(t)) return text;
+      return t.slice(0, -1).replace(/[\s\u00a0\u202f]+$/, '') + colon;
+    }
+    if (/[A-Za-z0-9\u00C0-\u017F\)\]\u00bb%\u20ac$]$/.test(t)) return t + colon;
+    return null;
+  }
+  /* `child` est-il le seul contenu visible de `el` (enveloppe d'une ligne mathématique) ? */
+  function onlyChild(el, child) {
+    if (/^(LI|TD|TH|TABLE|UL|OL|BODY|MAIN|SECTION|ARTICLE)$/.test(el.nodeName.toUpperCase())) return false;
+    var cs = el.childNodes;
+    for (var i = 0; i < cs.length; i++) {
+      var c = cs[i];
+      if (c === child) continue;
+      if (c.nodeType === 3 && !/\S/.test(c.nodeValue)) continue;
+      if (c.nodeType === 8) continue;
+      if (c.nodeType === 1 && c.nodeName.toUpperCase() === 'BR') continue;
+      return false;
+    }
+    return true;
+  }
+  /* dernier nœud texte non vide qui précède `node`, sans sortir d'un bloc, sans traverser un tableau */
+  function prevTextNode(node, root) {
+    var n = node;
+    for (var guard = 0; guard < 400; guard++) {
+      var p = n.previousSibling;
+      while (!p) {
+        var par = n.parentNode;
+        if (!par || par === root || par.nodeType !== 1) return null;
+        if (!INLINE[par.nodeName.toUpperCase()] && par.nodeName !== 'P' && !onlyChild(par, n)) return null;
+        n = par; p = n.previousSibling;
+      }
+      n = p;
+      if (n.nodeType === 8) continue;
+      if (n.nodeType === 3) {
+        if (/\S/.test(n.nodeValue)) return n;
+        continue;
+      }
+      if (n.nodeType !== 1) continue;
+      var tag = n.nodeName.toUpperCase();
+      if (tag === 'BR') continue;
+      if (skipEl(n) || /^(TABLE|SVG|FIGURE|OL|UL|HR|IMG|H[1-6]|CANVAS)$/.test(tag)) return null;
+      if (n.classList && /\b(kit-tw|journal-wrap|dtable-wrap|math-formula|dossier-title|fig|figure|plot)\b/.test(n.className)) return null;
+      /* descendre vers le dernier nœud texte */
+      var last = n.lastChild;
+      while (last && last.nodeType === 1 && !skipEl(last) && last.lastChild) last = last.lastChild;
+      if (!last) continue;
+      if (last.nodeType === 3) { if (/\S/.test(last.nodeValue)) return last; n = last; continue; }
+      if (skipEl(last) || (last.nodeType === 1 && /^(TABLE|SVG|BR|HR|IMG)$/.test(last.nodeName.toUpperCase()))) {
+        if (last.nodeName.toUpperCase() === 'BR') { n = last; continue; }
+        return null;
+      }
+      n = last;
+    }
+    return null;
+  }
+  function fixColonBefore(textNode, segIndex, segs, root, L) {
+    /* 1) texte précédent dans le même nœud */
+    for (var i = segIndex - 1; i >= 0; i--) {
+      var sg = segs[i];
+      if (sg.tex === 2) return;                   /* deux lignes math qui se suivent */
+      if (sg.tex === 1) {                         /* math en ligne juste avant : deux-points après elle */
+        var nxt = segs[i + 1];
+        if (nxt && !nxt.tex) {
+          if (/^[\s\u00a0\u202f]*$/.test(nxt.s)) nxt.s = (L === 'fr' ? NBSP : '') + ': ';
+          else { var r = endWithColon(nxt.s, L); if (r !== null) nxt.s = r + ' '; }
+        }
+        return;
+      }
+      if (/\S/.test(sg.s)) { var r2 = endWithColon(sg.s, L); if (r2 !== null) sg.s = r2 + ' '; return; }
+    }
+    /* 2) sinon, dernier texte des nœuds précédents */
+    var tn = prevTextNode(textNode, root);
+    if (!tn) return;
+    if (tn.parentNode && tn.parentNode.closest && tn.parentNode.closest('.sq')) return;
+    var sub = segments(tn.nodeValue), k;
+    for (k = sub.length - 1; k >= 0; k--) {
+      if (sub[k].tex === 2) return;
+      if (sub[k].tex === 1) {
+        var after = sub[k + 1];
+        if (after && !after.tex && /^[\s\u00a0\u202f]*$/.test(after.s)) { after.s = (L === 'fr' ? NBSP : '') + ':'; break; }
+        if (!after) { sub.push({ tex: 0, s: (L === 'fr' ? NBSP : '') + ':' }); break; }
+        var r3 = endWithColon(after.s, L); if (r3 !== null) after.s = r3; break;
+      }
+      if (/\S/.test(sub[k].s)) { var r4 = endWithColon(sub[k].s, L); if (r4 !== null) sub[k].s = r4; break; }
+    }
+    var joined = sub.map(function (x) { return x.s; }).join('');
+    if (joined !== tn.nodeValue) tn.nodeValue = joined;
+  }
+
+  /* ---------- traitement d'un nœud texte ---------- */
+  function processText(tn, root, L) {
+    var v = tn.nodeValue;
+    if (!v || !/\S/.test(v)) return;
+    /* délimiteurs sur-échappés (\\[ … \\] ou \\( … \\) ) : MathJax ne les reconnaît pas, on les normalise */
+    if (/\\{2,}[\[\]()]/.test(v)) {
+      var segs0 = segments(v);
+      v = segs0.map(function (sg) { return sg.tex ? sg.s : sg.s.replace(/\\{2,}(?=[\[\]()])/g, '\\'); }).join('');
+      if (v !== tn.nodeValue) tn.nodeValue = v;
+    }
+    var segs = segments(v), changed = false, i;
+    for (i = 0; i < segs.length; i++) {
+      var sg = segs[i], ns;
+      if (sg.tex === 1) {
+        ns = decimalsTex(sg.s, L);
+        if (ns !== sg.s) { sg.s = ns; changed = true; }
+      } else if (sg.tex === 2) {
+        ns = decimalsTex(cleanDisplay(sg.s), L);
+        if (ns !== sg.s) { sg.s = ns; changed = true; }
+        /* ponctuation juste après la ligne : supprimée */
+        var nx = segs[i + 1];
+        if (nx && !nx.tex) {
+          var ns2 = nx.s.replace(/^[\s\u00a0\u202f]*[.,;]+/, '');
+          if (ns2 !== nx.s) { nx.s = ns2; changed = true; }
+        }
+      } else if (!sg.tex) {
+        ns = typo(sg.s, L);
+        if (ns !== sg.s) { sg.s = ns; changed = true; }
+      }
+    }
+    for (i = 0; i < segs.length; i++) {
+      if (segs[i].tex === 2) {
+        var before = segs.map(function (x) { return x.s; }).join('');
+        fixColonBefore(tn, i, segs, root, L);
+        if (segs.map(function (x) { return x.s; }).join('') !== before) changed = true;
+      }
+    }
+    if (changed) {
+      var out = segs.map(function (x) { return x.s; }).join('');
+      if (out !== tn.nodeValue) tn.nodeValue = out;
+    }
+  }
+
+  /* ---------- 3. lettres de sous-questions ---------- */
+  function circleLetters(root) {
+    var scope = root.querySelectorAll ? root.querySelectorAll('.sol-card strong, .sol-card b, #sol-content strong, #sol-content b, .sol-sub, .sol-q') : [];
+    for (var i = 0; i < scope.length; i++) {
+      var el = scope[i];
+      if (el.classList.contains('sq') || el.querySelector('.sq')) continue;
+      var t = (el.textContent || '').replace(/[\s\u00a0\u202f]+/g, '');
+      var m = /^([a-h])[.)]?$/.exec(t);
+      if (!m) continue;
+      /* premier contenu visible de son bloc */
+      var prev = el.previousSibling, first = true;
+      while (prev) {
+        if (prev.nodeType === 3 && /\S/.test(prev.nodeValue)) { first = false; break; }
+        if (prev.nodeType === 1 && prev.nodeName !== 'BR') { first = false; break; }
+        prev = prev.previousSibling;
+      }
+      if (!first) continue;
+      var sp = document.createElement('span');
+      sp.className = 'sq'; sp.textContent = m[1];
+      el.parentNode.replaceChild(sp, el);
+      /* espace suivant superflu */
+      var nx = sp.nextSibling;
+      if (nx && nx.nodeType === 3) nx.nodeValue = nx.nodeValue.replace(/^[\s\u00a0\u202f]+/, '');
+    }
+  }
+
+  /* ---------- 4. tableaux défilables ---------- */
+  function wrapTables(root) {
+    var tabs = root.querySelectorAll ? root.querySelectorAll('table') : [];
+    for (var i = 0; i < tabs.length; i++) {
+      var t = tabs[i], p = t.parentNode;
+      if (!p || p.nodeType !== 1) continue;
+      if (p.closest && p.closest('table')) continue;
+      if (/\b(kit-tw|journal-wrap|dtable-wrap|table-wrap|tbl-wrap|scroll)\b/i.test(p.className || '')) continue;
+      var ov = window.getComputedStyle(p).overflowX;
+      if (ov === 'auto' || ov === 'scroll') continue;
+      var w = document.createElement('div'); w.className = 'kit-tw';
+      p.insertBefore(w, t); w.appendChild(t);
+    }
+  }
+
+  /* ---------- parcours ---------- */
+  function walk(root, L) {
+    var it = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode;
+        while (p && p !== root) { if (skipEl(p)) return NodeFilter.FILTER_REJECT; p = p.parentNode; }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = it.nextNode())) nodes.push(n);
+    for (var i = 0; i < nodes.length; i++) processText(nodes[i], root, L);
+    /* étiquettes des graphiques : seul le séparateur décimal est harmonisé */
+    var labels = root.querySelectorAll ? root.querySelectorAll('svg text, svg tspan') : [];
+    for (var k = 0; k < labels.length; k++) {
+      var cs = labels[k].childNodes;
+      for (var m = 0; m < cs.length; m++) if (cs[m].nodeType === 3) {
+        var nv = decimalsText(cs[m].nodeValue, L);
+        if (nv !== cs[m].nodeValue) cs[m].nodeValue = nv;
+      }
+    }
+  }
+
+  var busy = false, obs = null;
+  function polish(root) {
+    root = root || document.querySelector('main') || document.body;
+    if (!root || busy) return;
+    busy = true;
+    try {
+      var L = lang();
+      walk(root, L);
+      circleLetters(root);
+      wrapTables(root);
+    } catch (e) { if (window.console) console.warn('kit-polish :', e); }
+    finally { if (obs) obs.takeRecords(); busy = false; }
+  }
+  window.KIT = window.KIT || {};
+  window.KIT.polish = polish;
+
+  /* MathJax compose de façon synchrone dans typeset()/typesetPromise() : la finition
+     doit donc s'exécuter DANS sa chaîne de rendu, juste avant la recherche des formules. */
+  var mjBusy = false;
+  /* MathJax peut suspendre un rendu (chargement d'une extension) après avoir repéré les formules :
+     toute modification du texte pendant cette pause décalerait ses positions. On suit donc son état. */
+  function wrapTypeset() {
+    var MJ = window.MathJax;
+    if (!MJ || !MJ.typesetPromise || MJ.typesetPromise.__kit) return;
+    var orig = MJ.typesetPromise;
+    var wrapped = function () {
+      mjBusy = true;
+      var p;
+      try { p = orig.apply(this, arguments); }
+      catch (e) { mjBusy = false; throw e; }
+      var done = function () { mjBusy = false; polish(); };
+      if (p && p.then) p.then(done, done); else { mjBusy = false; }
+      return p;
+    };
+    wrapped.__kit = true;
+    MJ.typesetPromise = wrapped;
+    if (MJ.typeset && !MJ.typeset.__kit) {
+      var origT = MJ.typeset;
+      var wt = function () { mjBusy = true; try { return origT.apply(this, arguments); } finally { mjBusy = false; polish(); } };
+      wt.__kit = true; MJ.typeset = wt;
+    }
+  }
+  function hookMathJax() {
+    var MJ = window.MathJax;
+    if (!MJ) return;
+    mjBusy = true;                       /* jusqu'à la fin du premier rendu */
+    var ready = function () { mjBusy = false; wrapTypeset(); polish(); };
+    if (MJ.startup && MJ.startup.promise && MJ.startup.promise.then) MJ.startup.promise.then(ready, ready);
+    else {
+      MJ.startup = MJ.startup || {};
+      var prev = MJ.startup.pageReady;
+      MJ.startup.pageReady = function () {
+        var S = window.MathJax.startup;
+        var r = prev ? prev.call(S) : S.defaultPageReady();
+        if (r && r.then) r.then(ready, ready); else ready();
+        return r;
+      };
+    }
+    var fn = function (doc) {
+      /* reprise d'un rendu suspendu : les formules sont déjà repérées, on ne touche plus au texte */
+      try { if (doc && doc.processed && doc.processed.isSet && doc.processed.isSet('findMath')) return; } catch (e) {}
+      polish();
+    };
+    function addTo(doc) {
+      if (doc && doc.addRenderAction && !(doc.renderActions && doc.renderActions.findID && doc.renderActions.findID('kitPolish'))) {
+        doc.addRenderAction('kitPolish', 5, fn, '', false);
+      }
+    }
+    if (MJ.startup && MJ.startup.document) { addTo(MJ.startup.document); return; }
+    if (MJ.startup && MJ.startup.promise && MJ.startup.promise.then) {
+      MJ.startup.promise.then(function () { addTo(MJ.startup.document); });
+      return;
+    }
+    MJ.options = MJ.options || {};
+    MJ.options.renderActions = MJ.options.renderActions || {};
+    MJ.options.renderActions.kitPolish = [5, fn, '', false];
+  }
+
+  function install() {
+    var main = document.querySelector('main') || document.body;
+    hookMathJax();
+    polish(main);
+    if (!window.MutationObserver) return;
+    obs = new MutationObserver(function (recs) {
+      if (busy || mjBusy) return;
+      var touched = false;
+      for (var i = 0; i < recs.length; i++) {
+        var r = recs[i];
+        if (r.type !== 'childList' || !r.addedNodes.length) continue;
+        var t = r.target;
+        if (t && t.nodeType === 1 && (t.closest && t.closest('mjx-container'))) continue;
+        for (var j = 0; j < r.addedNodes.length; j++) {
+          var a = r.addedNodes[j];
+          if (a.nodeType === 1 && /^MJX-/i.test(a.nodeName)) continue;
+          if (a.nodeType === 1 && a.classList && (a.classList.contains('sq') || a.classList.contains('kit-tw'))) continue;
+          touched = true; break;
+        }
+        if (touched) break;
+      }
+      if (!touched) return;
+      polish(main);
+    });
+    obs.observe(main, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install);
+  else install();
+})();
+</script>
+<!-- KIT2:JS:END -->
+</body>
+</html>

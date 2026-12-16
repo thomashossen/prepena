@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Analyse Financière - Tableau de Financement</title>
+<title>Le tableau de financement · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -591,7 +591,7 @@ const I18N = {
         Les emplois représentent les utilisations de longue durée des fonds récoltés. Il s'agit des sommes immobilisées pour maintenir l'outil productif, rémunérer le capital ou se désendetter :
         <ul class="kit-dash">
             <li>On note des distributions de dividendes (rémunération des actionnaires constituant une fuite définitive de liquidités) pour $${texI(dividendes)}$ euros.</li>
-            <li>Les acquisitions d'immobilisations (investissements corporels ou incorporels destinés à rester durablement dans l'entreprises) s'élèvent à $${texI(acquisitions)}$ euros.</li>
+            <li>Les acquisitions d'immobilisations (investissements corporels ou incorporels destinés à rester durablement dans l'entreprise) s'élèvent à $${texI(acquisitions)}$ euros.</li>
             <li>Les remboursements d'emprunts (part en capital rendue aux banques sur l'exercice) s'établissent à $${texI(remboursements)}$ euros.</li>
         </ul>
         Le total des nouveaux emplois stables s'élève par conséquent à $${texI(total_emplois)}$ euros.<br><br>
@@ -610,11 +610,11 @@ const I18N = {
         } else if (var_frng > 0 && var_bfr <= 0) {
             explicationFinale = `L'entreprise bénéficie d'un double effet de levier très positif : ses opérations d'investissement et de financement dégagent un surplus (hausse du FRNG) et, de surcroît, son cycle d'exploitation dégage un flux de liquidités additionnel (baisse du BFR liée à un déstockage ou de meilleurs délais de règlement). La trésorerie explose donc à la hausse de $${texI(var_treso)}$ euros.`;
         } else {
-            explicationFinale = `Fait contre-intuitif à noter pour le dirigeant : l'entreprise a détruit son fonds de roulement (FRNG en baisse suite à de lourds investissements ou paiements de dividendes), mais elle parvient à sauver sa trésorerie globale grâce à une gestion drastique de son BFR (forte baisse des stocks ou accélération du recouvrement client). C'est ce rattrapage monétaire sur le court terme qui explique la hausse de trésorerie de $${texI(var_treso)}$ euros, ce qui masque une possible fragilisation à long terme.`;
+            explicationFinale = `Fait contre-intuitif à noter pour le dirigeant : l'entreprise a réduit son fonds de roulement (FRNG en baisse suite à de lourds investissements ou paiements de dividendes), mais elle parvient à sauver sa trésorerie globale grâce à une gestion drastique de son BFR (forte baisse des stocks ou accélération du recouvrement client). C'est ce rattrapage monétaire sur le court terme qui explique la hausse de trésorerie de $${texI(var_treso)}$ euros, ce qui masque une possible fragilisation à long terme.`;
         }
     } else {
         if (var_frng < 0 && var_bfr > 0) {
-            explicationFinale = `Le constat pour le dirigeant est sans appel. L'entreprise subit un dangereux effet de ciseaux : d'un côté sa politique de long terme (investissements massifs ou remboursements) a détruit son fonds de roulement, et de l'autre la croissance de son exploitation consomme du cash au quotidien (hausse du BFR). Conséquence mécanique de ces deux flux défavorables, la trésorerie s'effondre de $${texI(Math.abs(var_treso))}$ euros.`;
+            explicationFinale = `Le constat pour le dirigeant est sans appel. L'entreprise subit un dangereux effet de ciseaux : d'un côté sa politique de long terme (investissements massifs ou remboursements) a réduit son fonds de roulement, et de l'autre la croissance de son exploitation consomme du cash au quotidien (hausse du BFR). Conséquence mécanique de ces deux flux défavorables, la trésorerie s'effondre de $${texI(Math.abs(var_treso))}$ euros.`;
         } else if (var_frng > 0 && var_bfr > 0) {
             explicationFinale = `L'explication est la suivante : bien que l'entreprise ait réussi à lever de nouvelles ressources stables (hausse rassurante du FRNG), ce coussin de sécurité n'a pas été suffisant pour éponger l'énorme besoin de liquidité généré par le cycle d'exploitation (forte hausse des créances clients ou accumulation de stocks). La trésorerie subit donc une dégradation nette de $${texI(Math.abs(var_treso))}$ euros. Le problème n'est donc pas la rentabilité, mais la gestion du poste clients/fournisseurs.`;
         } else {
@@ -1966,7 +1966,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2014,7 +2014,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2029,10 +2029,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2586,9 +2586,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

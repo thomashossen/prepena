@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Macroéconomie - Contributions à la croissance</title>
+<title>Contributions à la croissance · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -587,9 +587,9 @@ const I18N = {
     context: function(D) {
       return `
       Le tableau ci-dessous retrace, pour une économie développée de la zone euro, l'évolution du produit intérieur brut <strong>en volume</strong> (en milliards d'euros constants de ${D.baseYear}) entre ${D.t0} et ${D.tN}, ainsi que sa décomposition selon l'<strong>approche par la demande</strong> : consommation effective des ménages, consommation collective des administrations publiques, formation brute de capital fixe (FBCF), variations de stocks et solde de la balance commerciale.
-      La fenêtre d'analyse retenue est marquée par ${D.gAB < 0
+      La période étudiée s'achève sur ${D.gAB < 0
         ? `un net retournement conjoncturel en ${D.tb}, année au cours de laquelle l'activité s'est contractée.`
-        : `une phase d'accélération marquée de l'activité en ${D.tb}.`}
+        : `une nette accélération de l'activité en ${D.tb}.`}
     `;
     },
 
@@ -626,7 +626,7 @@ const I18N = {
         <div class="math-formula">\\[
         \\text{Contribution de } X = \\underbrace{\\frac{X_{t}-X_{t-1}}{X_{t-1}}}_{\\text{taux de croissance}} \\times \\underbrace{\\frac{X_{t-1}}{\\text{PIB}_{t-1}}}_{\\text{poids en } t-1} \\times 100 \\;=\\; \\frac{X_{t}-X_{t-1}}{\\text{PIB}_{t-1}} \\times 100
         \\]</div>
-        Une contribution s'exprime en <strong>points de pourcentage</strong> (et non en pourcentage) : elle indique de combien de points la croissance du PIB aurait varié si cette seule composante avait bougé. Par construction, la somme des contributions restitue le taux de croissance du PIB.
+        Une contribution s'exprime en <strong>points de pourcentage</strong> (et non en pourcentage) : elle indique de combien de points la croissance du PIB aurait varié si cette seule composante avait bougé. Par construction, la somme des contributions restitue le taux de croissance du PIB, aux écarts d'arrondi près et pour autant que les composantes s'additionnent exactement au PIB, ce qui n'est pas toujours le cas des séries en volume publiées.
       </div>`;
 
       /* ---------- Q1 : TCAM ---------- */
@@ -669,7 +669,7 @@ const I18N = {
           const verb = (c.key==='stk') ? (c.taux>=0 ? P.grewP : P.fellP) : (c.taux>=0 ? P.grew : P.fell);
           tete = `${c.art}${c.short} ${verb} de ${pct(abs(c.taux),2)} %, alors qu'${c.key==='stk'?'elles représentaient':'elle représentait'}`;
         }
-        return `<p style="margin-bottom:.7rem;">Entre ${D.ta} et ${D.tb}, ${tete} $\\frac{${texM(c.a,1)}}{${texM(D.pibA,1)}} \\approx ${texM(c.poids,2)}~\\%$ du PIB. Sa contribution s'établit donc à $${texM(c.poids/100,4)} \\times ${texM(c.taux,2)} \\approx ${texM(c.contrib,2)}$ ${abs(c.contrib)<1?P.ptS:P.ptP}.</p>`;
+        return `<p style="margin-bottom:.7rem;">Entre ${D.ta} et ${D.tb}, ${tete} $\\frac{${texM(c.a,1)}}{${texM(D.pibA,1)}} \\approx ${texM(c.poids,2)}~\\%$ du PIB. ${c.key==='stk'?'Leur':'Sa'} contribution s'établit donc à $${texM(c.poids/100,4)} \\times ${texM(c.taux,2)} \\approx ${texM(c.contrib,2)}$ ${abs(c.contrib)<1?P.ptS:P.ptP}.</p>`;
       }).join('');
 
       let ctbHead = `<tr><th style="width:40%;">Composante</th><th>Poids en ${D.ta}</th><th>Taux de croissance</th><th>Contribution</th></tr>`;
@@ -821,7 +821,7 @@ const I18N = {
         <div class="math-formula">\\[
         \\text{Contribution of } X = \\underbrace{\\frac{X_{t}-X_{t-1}}{X_{t-1}}}_{\\text{growth rate}} \\times \\underbrace{\\frac{X_{t-1}}{\\text{GDP}_{t-1}}}_{\\text{weight in } t-1} \\times 100 \\;=\\; \\frac{X_{t}-X_{t-1}}{\\text{GDP}_{t-1}} \\times 100
         \\]</div>
-        A contribution is expressed in <strong>percentage points</strong>, not in percent: it says by how many points GDP growth would have moved had this component alone changed. By construction, contributions sum to the GDP growth rate.
+        A contribution is expressed in <strong>percentage points</strong>, not in percent: it says by how many points GDP growth would have moved had this component alone changed. By construction, contributions sum to the GDP growth rate, up to rounding and provided the components add up exactly to GDP, which is not always the case for published volume series.
       </div>`;
 
       let gRows = `<tr><th style="width:34%;">Year</th>` + D.wYears.slice(1).map(y=>`<th>${y-1}–${y}</th>`).join('') + `</tr>`;
@@ -2214,7 +2214,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2262,7 +2262,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2277,10 +2277,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2834,9 +2834,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

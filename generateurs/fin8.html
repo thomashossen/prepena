@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Comptabilité - Tableau de flux de trésorerie</title>
+<title>Le tableau des flux de trésorerie · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -641,7 +641,7 @@ const I18N = {
         Les variations d'exploitation de l'exercice s'établissent comme suit : les stocks ${D.dS >= 0 ? "augmentent" : "diminuent"} de ${M(Math.abs(D.dS))} (${texI(D.S1)} − ${texI(D.S0)}), les créances d'exploitation ${D.dC >= 0 ? "augmentent" : "diminuent"} de ${M(Math.abs(D.dC))} et les dettes d'exploitation ${D.dP >= 0 ? "augmentent" : "diminuent"} de ${M(Math.abs(D.dP))}. D'où
         <div class="math-formula">\\[\\Delta \\text{BFRE} = ${texSign(D.dS)} ${texSign2(D.dC)} ${texSign2(-D.dP)} = ${texI(D.dBFRE)}\\ \\text{euros}\\]</div>
         Le besoin en fonds de roulement d'exploitation ${D.dBFRE >= 0 ? "s'est donc alourdi" : "s'est donc allégé"} de ${M(Math.abs(D.dBFRE))}, passant de ${M(D.BFRE0)} à ${M(D.BFRE1)}, ce qui ${D.dBFRE >= 0 ? "ponctionne" : "libère"} d'autant la trésorerie. On rapprochera utilement cette évolution de celle de l'activité : le chiffre d'affaires a ${D.gCA >= 0 ? "progressé" : "reculé"} de ${fmtNb(Math.abs(D.gCA) * 100, 1)} % sur l'exercice, ${fillG(D.bfrVsCAFr, D)}.<br><br>
-        Hors exploitation, les créances ${D.dCH >= 0 ? "augmentent" : "diminuent"} de ${M(Math.abs(D.dCH))} et les dettes ${D.dPH >= 0 ? "augmentent" : "diminuent"} de ${M(Math.abs(D.dPH))} :
+        Hors exploitation, les créances ${D.dCH === 0 ? "sont stables" : (D.dCH > 0 ? "augmentent de " : "diminuent de ") + M(Math.abs(D.dCH))} et les dettes ${D.dPH === 0 ? "sont stables" : (D.dPH > 0 ? "augmentent de " : "diminuent de ") + M(Math.abs(D.dPH))} :
         <div class="math-formula">\\[\\Delta \\text{BFRHE} = \\Delta \\text{Créances HE} - \\Delta \\text{Dettes HE} = ${texSign(D.dCH)} ${texSign2(-D.dPH)} = ${texI(D.dBFRHE)}\\ \\text{euros}\\]</div>
         ${D.dBFRHE > 0
           ? `Le hors-exploitation constitue donc ici un <strong>emploi</strong> supplémentaire de ${M(D.dBFRHE)}, qui vient s'ajouter au besoin d'exploitation. Une telle évolution provient le plus souvent d'un alourdissement des créances diverses ou, symétriquement, d'un règlement de la dette d'impôt sur les sociétés constatée à la clôture précédente : elle est ponctuelle et ne présage pas de l'exercice suivant.`
@@ -667,7 +667,7 @@ const I18N = {
       s += `<div class="calc-box">
         <span class="sol-sub">4. Le flux net de trésorerie de financement</span>
         Le flux de financement regroupe les encaissements provenant des apporteurs de capitaux et les décaissements qui les rémunèrent ou les remboursent. On distingue les flux liés aux capitaux propres — augmentation de capital par apports nouveaux, subventions d'investissement reçues, dividendes versés — et les flux liés aux capitaux étrangers — emprunts nouveaux et remboursements.<br><br>
-        <strong>Le point de vigilance</strong> porte sur l'augmentation de capital. Celle-ci s'élève à ${M(D.AK + D.AKres)} au total, mais ${M(D.AKres)} proviennent d'une incorporation de réserves : cette opération est un simple jeu d'écritures au sein des capitaux propres, qui ne procure aucune trésorerie nouvelle à l'entreprise. Seuls les ${M(D.AK)} d'apports nouveaux constituent un flux de trésorerie.
+        <strong>Le point de vigilance</strong> porte sur l'augmentation de capital. ${D.AK > 0 ? `Celle-ci s'élève à ${M(D.AK + D.AKres)} au total, dont ${M(D.AKres)} par incorporation de réserves : cette opération est un simple jeu d'écritures au sein des capitaux propres, qui ne procure aucune trésorerie nouvelle à l'entreprise. Seuls les ${M(D.AK)} d'apports nouveaux constituent un flux de trésorerie.` : `Celle-ci, de ${M(D.AKres)}, procède en totalité d'une incorporation de réserves : cette opération est un simple jeu d'écritures au sein des capitaux propres, qui ne procure aucune trésorerie nouvelle à l'entreprise et ne figure donc pas dans le flux de financement.`}
         <div class="math-formula">\\[\\text{FNTF} = ${texI(D.AK)} + ${texI(D.SUB)} - ${texI(D.DIV)} + ${texI(D.EMPnew)} - ${texI(D.EMPrem)} = ${texI(D.FNTF)}\\ \\text{euros}\\]</div>
         Les flux issus des capitaux propres ressortent à ${M(D.FNTFcp)} et ceux issus des capitaux étrangers à ${M(D.FNTFce)}. On vérifie la cohérence avec le bilan : les dettes financières passent de ${M(D.DF0)} à ${M(D.DF1)}, soit une variation de ${M(D.DF1 - D.DF0)} qui correspond exactement aux nouveaux emprunts diminués des remboursements (${texI(D.EMPnew)} − ${texI(D.EMPrem)}).
       </div>`;
@@ -695,7 +695,7 @@ const I18N = {
 
       s += `<div class="persp-box">
         <span class="sol-sub">Pour aller plus loin — un état facultatif en France, obligatoire ailleurs</span>
-        Le tableau de flux de trésorerie n'appartient pas aux documents de synthèse obligatoires des comptes individuels français : le plan comptable général se borne à en autoriser la présentation en annexe, à titre facultatif. Il devient en revanche obligatoire pour les sociétés qui établissent des comptes consolidés — le règlement ANC n° 2020-01 le range, avec le tableau de variation des capitaux propres, parmi les informations que doit contenir l'annexe des comptes consolidés — et pour les sociétés cotées appliquant les normes internationales.
+        Le tableau de flux de trésorerie n'appartient pas aux documents de synthèse obligatoires des comptes individuels français : le plan comptable général se borne à en autoriser la présentation en annexe, à titre facultatif ; depuis le règlement ANC n° 2022-06, applicable aux exercices ouverts à compter du 1<sup>er</sup> janvier 2025, il est toutefois préconisé d'établir sous cette forme le tableau de financement que doivent produire les entreprises soumises au dispositif de prévention des difficultés. Il devient en revanche obligatoire pour les sociétés qui établissent des comptes consolidés — le règlement ANC n° 2020-01 le range, avec le tableau de variation des capitaux propres, parmi les informations que doit contenir l'annexe des comptes consolidés — et pour les sociétés cotées appliquant les normes internationales.
         <p style="margin-top:.8rem;">La différence de statut est significative. Sous IAS 7, le tableau des flux de trésorerie est un <em>état financier primaire</em>, présenté au même rang que le bilan et le compte de résultat ; en normes françaises, il demeure une information d'annexe. Cette hiérarchie reflète deux conceptions de l'information comptable : la tradition française, patrimoniale, fait du bilan le document central, tandis que la logique anglo-saxonne, orientée vers l'investisseur, privilégie la capacité de l'entité à générer de la trésorerie. La filiation historique du modèle français est d'ailleurs claire : l'avis n° 30 de l'Ordre des experts-comptables, publié en 1997, a servi de matrice aux textes ultérieurs.</p>
         <p style="margin-top:.8rem;">Deux méthodes de construction coexistent pour le flux d'activité. La <em>méthode directe</em> recense les encaissements et décaissements réels — encaissements clients, décaissements fournisseurs, salaires versés, impôts payés. La <em>méthode indirecte</em>, celle retenue dans cet exercice, part du résultat ou de la CAF et neutralise les éléments sans incidence sur la trésorerie ainsi que les décalages de règlement. IAS 7 encourage la méthode directe, plus lisible pour l'utilisateur, mais la méthode indirecte reste très largement dominante en pratique : elle se reconstitue à partir des seuls états de synthèse, sans retraiter la comptabilité auxiliaire. Les deux méthodes aboutissent naturellement au même flux d'activité.</p>
         <p style="margin-top:.8rem;">Un dernier point mérite attention : le classement des intérêts et des dividendes. IAS 7 laisse une latitude — les intérêts versés peuvent figurer en activité ou en financement, les dividendes reçus en activité ou en investissement — dès lors que le choix est appliqué de façon permanente. Cette souplesse nuit à la comparabilité entre émetteurs : deux entreprises identiques peuvent afficher des flux d'activité sensiblement différents. Dans la présentation française retenue ici, les intérêts versés sont inclus dans la CAF, donc dans le flux d'activité.</p>
@@ -821,7 +821,7 @@ const I18N = {
         The operating changes over the year are as follows: inventories ${D.dS >= 0 ? "rose" : "fell"} by ${M(Math.abs(D.dS))} (${texI(D.S1)} − ${texI(D.S0)}), operating receivables ${D.dC >= 0 ? "rose" : "fell"} by ${M(Math.abs(D.dC))} and operating payables ${D.dP >= 0 ? "rose" : "fell"} by ${M(Math.abs(D.dP))}. Hence
         <div class="math-formula">\\[\\Delta \\text{WCR}_{\\text{op}} = ${texSign(D.dS)} ${texSign2(D.dC)} ${texSign2(-D.dP)} = ${texI(D.dBFRE)}\\ \\text{euros}\\]</div>
         Operating working capital requirement therefore ${D.dBFRE >= 0 ? "increased" : "decreased"} by ${M(Math.abs(D.dBFRE))}, moving from ${M(D.BFRE0)} to ${M(D.BFRE1)}, which ${D.dBFRE >= 0 ? "drains" : "releases"} cash accordingly. It is worth relating this to the level of activity: revenue ${D.gCA >= 0 ? "grew" : "fell"} by ${fmtNb(Math.abs(D.gCA) * 100, 1)}% over the year, ${fillG(D.bfrVsCAEn, D)}.<br><br>
-        On the non-operating side, receivables ${D.dCH >= 0 ? "rose" : "fell"} by ${M(Math.abs(D.dCH))} and payables ${D.dPH >= 0 ? "rose" : "fell"} by ${M(Math.abs(D.dPH))}:
+        On the non-operating side, receivables ${D.dCH === 0 ? "were stable" : (D.dCH > 0 ? "rose by " : "fell by ") + M(Math.abs(D.dCH))} and payables ${D.dPH === 0 ? "were stable" : (D.dPH > 0 ? "rose by " : "fell by ") + M(Math.abs(D.dPH))}:
         <div class="math-formula">\\[\\Delta \\text{WCR}_{\\text{non-op}} = \\Delta \\text{Non-op. receivables} - \\Delta \\text{Non-op. payables} = ${texSign(D.dCH)} ${texSign2(-D.dPH)} = ${texI(D.dBFRHE)}\\ \\text{euros}\\]</div>
         ${D.dBFRHE > 0
           ? `The non-operating component is therefore an additional <strong>use</strong> of funds of ${M(D.dBFRHE)}, adding to the operating requirement. Such a move usually comes from a rise in sundry receivables or, symmetrically, from the settlement of the corporate income tax liability recognised at the previous year end: it is a one-off and says nothing about the following year.`
@@ -847,7 +847,7 @@ const I18N = {
       s += `<div class="calc-box">
         <span class="sol-sub">4. Net financing cash flow</span>
         The financing flow gathers the inflows provided by capital providers and the outflows that remunerate or repay them. A distinction is drawn between flows relating to equity — capital increases in cash, investment grants received, dividends paid — and flows relating to borrowed capital — new borrowings and repayments.<br><br>
-        <strong>The point to watch</strong> is the capital increase. It amounts to ${M(D.AK + D.AKres)} in total, but ${M(D.AKres)} arises from a capitalisation of reserves: that transaction is a mere reclassification within equity and brings no new cash into the company. Only the ${M(D.AK)} of fresh contributions constitutes a cash flow.
+        <strong>The point to watch</strong> is the capital increase. ${D.AK > 0 ? `It amounts to ${M(D.AK + D.AKres)} in total, of which ${M(D.AKres)} arises from a capitalisation of reserves: that transaction is a mere reclassification within equity and brings no new cash into the company. Only the ${M(D.AK)} of fresh contributions constitutes a cash flow.` : `It amounts to ${M(D.AKres)} and arises entirely from a capitalisation of reserves: that transaction is a mere reclassification within equity, brings no new cash into the company and therefore does not appear in the financing cash flow.`}
         <div class="math-formula">\\[\\text{FNTF} = ${texI(D.AK)} + ${texI(D.SUB)} - ${texI(D.DIV)} + ${texI(D.EMPnew)} - ${texI(D.EMPrem)} = ${texI(D.FNTF)}\\ \\text{euros}\\]</div>
         Flows from equity amount to ${M(D.FNTFcp)} and flows from borrowed capital to ${M(D.FNTFce)}. Consistency with the balance sheet can be checked: financial debt moves from ${M(D.DF0)} to ${M(D.DF1)}, a change of ${M(D.DF1 - D.DF0)} which exactly matches new borrowings less repayments (${texI(D.EMPnew)} − ${texI(D.EMPrem)}).
       </div>`;
@@ -875,7 +875,7 @@ const I18N = {
 
       s += `<div class="persp-box">
         <span class="sol-sub">Going further — an optional statement in France, mandatory elsewhere</span>
-        The cash flow statement is not one of the mandatory financial statements in French individual accounts: the general accounting plan merely permits its presentation in the notes, on an optional basis. It does become mandatory for companies preparing consolidated accounts — ANC regulation no. 2020-01 places it, together with the statement of changes in equity, among the information that the notes to the consolidated accounts must contain — and for listed companies applying international standards.
+        The cash flow statement is not one of the mandatory financial statements in French individual accounts: the general accounting plan merely permits its presentation in the notes, on an optional basis; since ANC regulation no. 2022-06, applicable to financial years beginning on or after 1 January 2025, it is however recommended that the statement of sources and applications of funds required from companies subject to the business-difficulty prevention rules be prepared in this form. It does become mandatory for companies preparing consolidated accounts — ANC regulation no. 2020-01 places it, together with the statement of changes in equity, among the information that the notes to the consolidated accounts must contain — and for listed companies applying international standards.
         <p style="margin-top:.8rem;">The difference in status is significant. Under IAS 7, the cash flow statement is a <em>primary financial statement</em>, presented on the same footing as the balance sheet and the income statement; under French standards it remains a note disclosure. That hierarchy reflects two conceptions of accounting information: the French tradition, focused on net worth, makes the balance sheet the central document, whereas the Anglo-Saxon logic, oriented towards the investor, gives priority to the entity's ability to generate cash. The historical lineage of the French model is clear enough: opinion no. 30 of the Ordre des experts-comptables, issued in 1997, served as the template for the later texts.</p>
         <p style="margin-top:.8rem;">Two construction methods coexist for the operating flow. The <em>direct method</em> lists actual receipts and payments — cash collected from customers, paid to suppliers, wages paid, taxes paid. The <em>indirect method</em>, used in this exercise, starts from profit or from the CAF and neutralises items with no cash impact as well as settlement lags. IAS 7 encourages the direct method, which is more readable for users, but the indirect method remains overwhelmingly dominant in practice: it can be reconstructed from the financial statements alone, without reworking the subsidiary ledgers. Both methods naturally lead to the same operating flow.</p>
         <p style="margin-top:.8rem;">One last point deserves attention: the classification of interest and dividends. IAS 7 allows latitude — interest paid may be shown under operating or financing activities, dividends received under operating or investing — provided the choice is applied consistently. That flexibility harms comparability across issuers: two otherwise identical companies may report appreciably different operating flows. In the French presentation used here, interest paid is included in the CAF and therefore in the operating flow.</p>
@@ -1129,6 +1129,9 @@ function drawModel(force) {
     if (sA && !sI && !sF)
         equilibre = { fr: "La configuration des trois flux est celle d'une entreprise mature et saine : l'activité dégage de la trésorerie, l'investissement en consomme et le financement également, puisque l'entreprise rembourse ses dettes et rémunère ses actionnaires plus qu'elle ne lève de ressources nouvelles. C'est le profil recherché, celui d'une entreprise qui s'autofinance.",
                       en: "The configuration of the three flows is that of a mature, healthy company: operations generate cash, investing consumes it, and so does financing, since the company repays debt and remunerates shareholders more than it raises new resources. This is the sought-after profile, that of a self-financing company." };
+    else if (sA && !sI && sF && FNTA + FNTI >= 0)
+        equilibre = { fr: "L'activité finance à elle seule les investissements de l'exercice, et l'entreprise lève néanmoins des ressources externes nettes : la trésorerie s'accroît d'autant. Ce renforcement de la liquidité est confortable mais a un coût ; il ne se justifie que par un investissement à venir ou par la volonté de constituer une réserve de sécurité.",
+                      en: "Operations alone finance the year's investment, and the company nevertheless raises net external resources: cash rises accordingly. This strengthening of liquidity is comfortable but costly; it is justified only by a forthcoming investment or by the wish to build a safety reserve." };
     else if (sA && !sI && sF)
         equilibre = { fr: "L'activité dégage de la trésorerie et l'entreprise lève par ailleurs des ressources externes pour financer un effort d'investissement supérieur à ce que son exploitation peut porter. C'est la configuration classique d'une phase de croissance financée : elle n'est soutenable qu'aussi longtemps que les investissements consentis se traduiront demain par un flux d'activité accru.",
                       en: "Operations generate cash and the company also raises external resources to finance an investment effort larger than operations can carry. This is the classic configuration of a funded growth phase: it is sustainable only as long as today's investment translates into higher operating flows tomorrow." };
@@ -2364,7 +2367,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2412,7 +2415,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2427,10 +2430,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2984,9 +2987,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

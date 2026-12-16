@@ -4,10 +4,10 @@ import re, os, unicodedata, json
 CHAPITRES = [
     ('1', '01_introduction', 'L’économie aux concours de la haute administration'),
     ('2', '02_entreprises', 'L’entreprise et ses enjeux'),
-    ('3', None, 'De la consommation au marché'),
+    ('3', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chapitre3'), 'De la consommation au marché'),
     ('4', '04_MBF', 'Monnaie, banques, finance'),
     ('5', '05_croissance', 'Croissance et cycles économiques'),
-    ('6', None, 'Économie internationale'),
+    ('6', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chapitre6'), 'Économie internationale'),
 ]
 
 PARA_ISP_ANCIEN = re.compile(r"\\noindent Une fois ce cours maîtrisé, vous devriez être prêt à aborder les concours blancs proposés par l'ISP\..*?sur votre espace réservé dès que vous aurez déposé votre copie\.", re.S)
@@ -25,6 +25,7 @@ def sans_accents(s):
 
 def slug(s, n=60):
     s = re.sub(r'<[^>]+>', '', s)
+    s = s.replace('œ', 'oe').replace('Œ', 'Oe')
     s = sans_accents(s).lower()
     s = re.sub(r"[’']", '', s)
     s = re.sub(r'[^a-z0-9]+', '-', s).strip('-')
@@ -62,7 +63,13 @@ def titre_tex(t):
 
 
 def lire_chapitre(src_dir, fichier, num):
-    s = open(os.path.join(src_dir, fichier + '.tex'), encoding='utf-8').read()
+    chemin = os.path.join(src_dir, fichier)
+    if os.path.isdir(chemin):
+        # chapitre rédigé pour le site : un fichier par section, lus dans l'ordre
+        s = '\n\n'.join(open(os.path.join(chemin, f), encoding='utf-8').read()
+                         for f in sorted(os.listdir(chemin)) if f.endswith('.tex'))
+    else:
+        s = open(chemin + '.tex', encoding='utf-8').read()
     s = sans_commentaires(s)
     from corriges_qrc import CORRIGES
     for tete, corps in CORRIGES.items():
@@ -90,8 +97,6 @@ def lire_chapitre(src_dir, fichier, num):
             r += '.' + m.group(5)
         return r
     s = re.sub(r'(questions?)(\s|~)\((i{1,3}|iv|vi{0,3}|v)\)(?:(?:\s|~|-)*\(([a-h])\)?(?:(?:\s|~)*(i{1,3}|iv|v)\b)?)?', renvoi, s)
-    if num == '5':
-        s = s[:s.index(r'\section{Financer la croissance de demain}')]
     if num == '1':
         a = s.index(r'\paragraph{Rédiger ses copies et les faire corriger}')
         b = s.index(r'\subsection{Méthodologie des épreuves aux concours administratifs}')

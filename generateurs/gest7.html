@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Comptabilité de Gestion - Budget de trésorerie</title>
+<title>Le budget de trésorerie · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -676,7 +676,7 @@ const I18N = {
         <span class="sol-sub">5. Commentaire</span>
         <strong>Le mois critique.</strong> Le point bas est atteint fin ${m[B.minIdx].toLowerCase()}, avec un solde de ${M(B.minVal)} : c'est le besoin de financement maximal à couvrir, et c'est sur ce montant que doit être calibrée toute solution de trésorerie. Retenir le solde du 30 juin (${M(B.fin[5])}) conduirait à sous-dimensionner gravement le concours nécessaire — l'erreur la plus fréquente sur ce type d'exercice.<br><br>
         <strong>Les causes.</strong> Deux effets se cumulent. Le premier est structurel et tient à la saisonnalité : l'entreprise achète avant de vendre et encaisse après avoir vendu. En ${m[B.minIdx].toLowerCase()}, elle règle ${M(B.decAchats[B.minIdx])} d'achats correspondant aux ventes des mois suivants, tandis qu'elle n'encaisse que ${M(B.encVentes[B.minIdx])} au titre de ventes déjà anciennes. Ce décalage est la traduction, en trésorerie, du besoin en fonds de roulement que le cycle d'exploitation engendre mécaniquement. Le second effet est ponctuel : l'investissement de ${M(D.INVttc)} toutes taxes comprises, décaissé d'un seul coup en ${m[D.mInv].toLowerCase()}${D.EMP > 0 ? `, n'est financé qu'à hauteur de ${M(D.EMP)} par l'emprunt, soit ${fmtNb(D.EMP / D.INVttc * 100, 0)} % du décaissement` : ` sans aucun financement externe adossé`}.<br><br>
-        <strong>La part de chacun.</strong> La comparaison des deux scénarios de la question suivante permet de les départager : en l'absence de l'investissement, le point bas ${D.sansInv.minVal >= 0 ? `disparaîtrait, le solde minimal remontant à ${M(D.sansInv.minVal)}` : `serait ramené à ${M(D.sansInv.minVal)}, soit ${M(Math.abs(D.sansInv.minVal - B.minVal))} de moins`}. L'investissement explique donc ${fmtNb(Math.min(100, Math.abs(D.sansInv.minVal - B.minVal) / Math.abs(B.minVal) * 100), 0)} % de la dégradation, le solde revenant au cycle d'exploitation lui-même.
+        <strong>La part de chacun.</strong> Un budget établi sans l'investissement permet de les départager : le point bas ${D.sansInv.minVal >= 0 ? `disparaîtrait, le solde minimal remontant à ${M(D.sansInv.minVal)}` : `serait ramené à ${M(D.sansInv.minVal)}, soit ${M(Math.abs(D.sansInv.minVal - B.minVal))} de moins`}. ${D.sansInv.minVal >= 0 ? `L'investissement explique donc à lui seul le passage en position débitrice : sans lui, le cycle d'exploitation, malgré sa saisonnalité, ne ferait pas descendre la trésorerie sous zéro.` : `L'investissement explique donc ${fmtNb(Math.abs(D.sansInv.minVal - B.minVal) / Math.abs(B.minVal) * 100, 0)} % de la dégradation, le reste revenant au cycle d'exploitation lui-même.`}
       </div>`;
 
       s += `<div class="calc-box">
@@ -830,7 +830,7 @@ const I18N = {
         <span class="sol-sub">5. Commentary</span>
         <strong>The critical month.</strong> The low point is reached at the end of ${m[B.minIdx]}, with a balance of ${M(B.minVal)}: this is the maximum funding requirement to be covered, and it is the figure on which any cash solution must be sized. Taking the 30 June balance (${M(B.fin[5])}) would seriously undersize the facility needed — the most frequent mistake on this type of exercise.<br><br>
         <strong>The causes.</strong> Two effects combine. The first is structural and stems from seasonality: the company buys before it sells and collects after it has sold. In ${m[B.minIdx]}, it pays ${M(B.decAchats[B.minIdx])} of purchases relating to the following months' sales, while collecting only ${M(B.encVentes[B.minIdx])} in respect of older sales. That lag is the cash translation of the working capital requirement which the operating cycle mechanically generates. The second effect is a one-off: the ${M(D.INVttc)} investment including tax, paid in a single instalment in ${m[D.mInv]}${D.EMP > 0 ? `, is funded only up to ${M(D.EMP)} by the loan, that is ${fmtNb(D.EMP / D.INVttc * 100, 0)}% of the payment` : ` with no matching external funding at all`}.<br><br>
-        <strong>How much each contributes.</strong> Comparing the two scenarios in the next question settles the point: without the investment, the low point ${D.sansInv.minVal >= 0 ? `would disappear, the minimum balance rising to ${M(D.sansInv.minVal)}` : `would be brought back to ${M(D.sansInv.minVal)}, that is ${M(Math.abs(D.sansInv.minVal - B.minVal))} less`}. The investment therefore explains ${fmtNb(Math.min(100, Math.abs(D.sansInv.minVal - B.minVal) / Math.abs(B.minVal) * 100), 0)}% of the deterioration, the remainder being attributable to the operating cycle itself.
+        <strong>How much each contributes.</strong> A budget drawn up without the investment settles the point: the low point ${D.sansInv.minVal >= 0 ? `would disappear, the minimum balance rising to ${M(D.sansInv.minVal)}` : `would be brought back to ${M(D.sansInv.minVal)}, that is ${M(Math.abs(D.sansInv.minVal - B.minVal))} less`}. ${D.sansInv.minVal >= 0 ? `The investment alone therefore explains why the account goes overdrawn: without it, the operating cycle, despite its seasonality, would not push cash below zero.` : `The investment therefore explains ${fmtNb(Math.abs(D.sansInv.minVal - B.minVal) / Math.abs(B.minVal) * 100, 0)}% of the deterioration, the remainder being attributable to the operating cycle itself.`}
       </div>`;
 
       s += `<div class="calc-box">
@@ -2370,7 +2370,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2418,7 +2418,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2433,10 +2433,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2990,9 +2990,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

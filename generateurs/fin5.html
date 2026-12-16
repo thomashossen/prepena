@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Analyse Financière - Ratios et Liquidité</title>
+<title>Ratios et liquidité · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -598,7 +598,7 @@ const I18N = {
                 <tr style="border-top:2px solid var(--navy);"><td class="txt-left"><strong>Besoin en fonds de roulement d'exploitation ($A-P$)</strong></td><td><strong>$${texI(bfre_N1/1000)}$</strong></td><td><strong>$${texI(bfre_N/1000)}$</strong></td></tr>
             </table>
         </div>
-        Le poids de ce BFRE en jours de chiffre d'affaires s'évalue par la formule $\\frac{\\text{BFRE}}{\\text{CAHT}} \\times 360$. En $N-1$, le BFRE représente donc $\\frac{${texI(bfre_N1)}}{${texI(ca_ht_N1)}} \\times 360 \\approx ${texI(jours_N1)}$ jours, tandis qu'il représente l'année suivante $\\frac{${texI(bfre_N)}}{${texI(ca_ht_N)}} \\times 360 \\approx ${texI(jours_N)}$ jours. Ainsi, le BFRE en valeur absolue ${bfre_N > bfre_N1 ? "a augmenté" : "a diminué"} entre N-1 et N. Toutefois, rapporté au niveau d'activité, le poids relatif du besoin représente ${texI(jours_N)} jours de chiffre d'affaires, ce qui traduit une ${jours_N < jours_N1 ? "amélioration de l'efficacité opérationnelle (les besoins progressent moins vite que le CA)" : "dégradation structurelle : l'entreprise consomme proportionnellement plus de ressources pour faire tourner son exploitation"}.
+        Le poids de ce BFRE en jours de chiffre d'affaires s'évalue par la formule $\\frac{\\text{BFRE}}{\\text{CAHT}} \\times 360$. En $N-1$, le BFRE représente donc $\\frac{${texI(bfre_N1)}}{${texI(ca_ht_N1)}} \\times 360 \\approx ${texI(jours_N1)}$ jours, tandis qu'il représente l'année suivante $\\frac{${texI(bfre_N)}}{${texI(ca_ht_N)}} \\times 360 \\approx ${texI(jours_N)}$ jours. Ainsi, le BFRE en valeur absolue ${bfre_N > bfre_N1 ? "a augmenté" : "a diminué"} entre N-1 et N. Rapporté au niveau d'activité, le besoin passe de ${texI(jours_N1)} à ${texI(jours_N)} jours de chiffre d'affaires, ce qui traduit une ${jours_N < jours_N1 ? "amélioration de l'efficacité opérationnelle (le besoin évolue moins vite que le chiffre d'affaires)" : "dégradation structurelle : l'entreprise consomme proportionnellement plus de ressources pour faire tourner son exploitation"}.
     </div>`;
 
     // Corrigé Dossier 2
@@ -637,11 +637,11 @@ const I18N = {
                 </tr>
             </table>
         </div>
-        En comparant les résultats de l'année N avec les normes du secteur, plusieurs points d'alerte et de satisfaction se dégagent. ${evalStock} ${evalCli} ${evalFourn} Afin de réduire son besoin en fonds de roulement, la société devra envisager une politique de relance clients plus ferme (par exemple une offre d'escomptes pour paiement comptant) et tenter d'allonger contractuellement ses conditions de règlement fournisseurs.
+        En comparant les résultats de l'année N avec les normes du secteur, plusieurs points d'alerte et de satisfaction se dégagent. ${evalStock} ${evalCli} ${evalFourn} ${(rot_cli_N > sect_cli_N || rot_fourn_N < sect_fourn_N) ? `Afin de réduire son besoin en fonds de roulement, la société pourra ${rot_cli_N > sect_cli_N ? "mener une politique de relance clients plus ferme (par exemple une offre d'escompte pour paiement comptant)" : ""}${(rot_cli_N > sect_cli_N && rot_fourn_N < sect_fourn_N) ? " et " : ""}${rot_fourn_N < sect_fourn_N ? "négocier des délais de règlement fournisseurs plus longs, dans la limite des délais légaux" : ""}.` : "Ses délais clients et fournisseurs se comparant favorablement au secteur, la société doit surtout préserver ces conditions."}
     </div>`;
 
     // Corrigé Dossier 3
-    let liqGenStatus = liq_gen_N > 1 ? "La liquidité générale est satisfaisante. L'ensemble des actifs à court terme suffit amplement à couvrir l'exigibilité des dettes à court terme." : "La liquidité générale est dangereusement inférieure à 1. Les dettes de court terme excèdent les actifs liquides ou facilement liquidables, exposant l'entreprise à une crise grave.";
+    let liqGenStatus = liq_gen_N > 1 ? "La liquidité générale est satisfaisante. L'ensemble des actifs à court terme suffit à couvrir l'exigibilité des dettes à court terme." : "La liquidité générale est dangereusement inférieure à 1. Les dettes de court terme excèdent les actifs liquides ou facilement liquidables, exposant l'entreprise à une crise grave.";
     let liqImmStatus = liq_imm_N > 1 ? "La trésorerie disponible seule permettrait de rembourser intégralement les concours bancaires. La solvabilité immédiate est totale." : "Si le banquier venait à exiger le remboursement immédiat de ses crédits de trésorerie et EENE, les liquidités actuelles ne suffiraient pas, l'entreprise serait en état de cessation de paiements théorique.";
 
     htmlSol += `<div class="calc-box">
@@ -758,7 +758,7 @@ const I18N = {
                 <tr style="border-top:2px solid var(--navy);"><td class="txt-left"><strong>Operating working capital requirement ($A-P$)</strong></td><td><strong>$${texI(bfre_N1/1000)}$</strong></td><td><strong>$${texI(bfre_N/1000)}$</strong></td></tr>
             </table>
         </div>
-        The weight of this OWCR in days of revenue is assessed through the formula $\\frac{\\text{OWCR}}{\\text{revenue}} \\times 360$. In $N-1$, the OWCR therefore represents $\\frac{${texI(bfre_N1)}}{${texI(ca_ht_N1)}} \\times 360 \\approx ${texI(jours_N1)}$ days, whereas the following year it represents $\\frac{${texI(bfre_N)}}{${texI(ca_ht_N)}} \\times 360 \\approx ${texI(jours_N)}$ days. Thus, the OWCR in absolute value ${bfre_N > bfre_N1 ? "has increased" : "has decreased"} between N-1 and N. However, related to the level of activity, the relative weight of the requirement represents ${texI(jours_N)} days of revenue, which reflects ${jours_N < jours_N1 ? "an improvement in operating efficiency (the requirements grow more slowly than revenue)" : "a structural deterioration: the company consumes proportionally more resources to run its operations"}.
+        The weight of this OWCR in days of revenue is assessed through the formula $\\frac{\\text{OWCR}}{\\text{revenue}} \\times 360$. In $N-1$, the OWCR therefore represents $\\frac{${texI(bfre_N1)}}{${texI(ca_ht_N1)}} \\times 360 \\approx ${texI(jours_N1)}$ days, whereas the following year it represents $\\frac{${texI(bfre_N)}}{${texI(ca_ht_N)}} \\times 360 \\approx ${texI(jours_N)}$ days. Thus, the OWCR in absolute value ${bfre_N > bfre_N1 ? "has increased" : "has decreased"} between N-1 and N. Related to the level of activity, the requirement moves from ${texI(jours_N1)} to ${texI(jours_N)} days of revenue, which reflects ${jours_N < jours_N1 ? "an improvement in operating efficiency (the requirement changes more slowly than revenue)" : "a structural deterioration: the company consumes proportionally more resources to run its operations"}.
     </div>`;
 
     // Corrige Dossier 2
@@ -797,11 +797,11 @@ const I18N = {
                 </tr>
             </table>
         </div>
-        Comparing the results for year N with the sector norms, several points of concern and of satisfaction emerge. ${evalStock} ${evalCli} ${evalFourn} In order to reduce its working capital requirement, the company will have to consider a firmer customer follow-up policy (for instance offering discounts for cash payment) and try to lengthen its supplier payment terms contractually.
+        Comparing the results for year N with the sector norms, several points of concern and of satisfaction emerge. ${evalStock} ${evalCli} ${evalFourn} ${(rot_cli_N > sect_cli_N || rot_fourn_N < sect_fourn_N) ? `In order to reduce its working capital requirement, the company may ${rot_cli_N > sect_cli_N ? "pursue a firmer customer follow-up policy (for instance offering a discount for cash payment)" : ""}${(rot_cli_N > sect_cli_N && rot_fourn_N < sect_fourn_N) ? " and " : ""}${rot_fourn_N < sect_fourn_N ? "negotiate longer supplier payment terms, within the statutory limits" : ""}.` : "As its customer and supplier payment periods compare favourably with the sector, the company should above all preserve these terms."}
     </div>`;
 
     // Corrige Dossier 3
-    let liqGenStatus = liq_gen_N > 1 ? "The current ratio is satisfactory. All the short-term assets amply suffice to cover the short-term liabilities as they fall due." : "The current ratio is dangerously below 1. The short-term liabilities exceed the liquid or easily liquidated assets, exposing the company to a serious crisis.";
+    let liqGenStatus = liq_gen_N > 1 ? "The current ratio is satisfactory. All the short-term assets suffice to cover the short-term liabilities as they fall due." : "The current ratio is dangerously below 1. The short-term liabilities exceed the liquid or easily liquidated assets, exposing the company to a serious crisis.";
     let liqImmStatus = liq_imm_N > 1 ? "The available cash alone would make it possible to repay the bank facilities in full. Immediate solvency is complete." : "Should the banker demand the immediate repayment of its cash facilities and DBND, the current liquid assets would not suffice, and the company would be in a state of theoretical insolvency.";
 
     htmlSol += `<div class="calc-box">
@@ -919,8 +919,8 @@ function generateExercise(forceNew = false) {
     let stock_fin_N1 = randInt(1200, 1800) * 1000;
     let ca_ht_N1 = randInt(22000, 28000) * 1000;
     let cout_march_N1 = randInt(18000, 24000) * 1000;
-    let achats_ttc_N1 = randInt(20000, 24000) * 1000;
-    let ventes_ttc_N1 = randInt(17000, 21000) * 1000;
+    let achats_ttc_N1 = Math.round((cout_march_N1 + stock_fin_N1 - stock_ini_N1) * 1.2 / 1000) * 1000;
+    let ventes_ttc_N1 = Math.round(ca_ht_N1 * 1.2 / 1000) * 1000;
     let clients_N1 = randInt(6000, 8000) * 1000;
     let fourn_N1 = randInt(4000, 6000) * 1000;
     let fiscales_N1 = randInt(1500, 2500) * 1000;
@@ -932,8 +932,8 @@ function generateExercise(forceNew = false) {
     let stock_fin_N = randInt(1400, 2000) * 1000;
     let ca_ht_N = Math.round(ca_ht_N1 * (randInt(110, 130)/100));
     let cout_march_N = Math.round(cout_march_N1 * (randInt(105, 115)/100));
-    let achats_ttc_N = Math.round(achats_ttc_N1 * (randInt(90, 110)/100));
-    let ventes_ttc_N = Math.round(ventes_ttc_N1 * (randInt(120, 150)/100));
+    let achats_ttc_N = Math.round((cout_march_N + stock_fin_N - stock_fin_N1) * 1.2 / 1000) * 1000;
+    let ventes_ttc_N = Math.round(ca_ht_N * 1.2 / 1000) * 1000;
     let clients_N = Math.round(clients_N1 * (randInt(110, 130)/100));
     let fourn_N = Math.round(fourn_N1 * (randInt(110, 130)/100));
     let fiscales_N = Math.round(fiscales_N1 * (randInt(105, 125)/100));
@@ -2053,7 +2053,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2101,7 +2101,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2116,10 +2116,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2673,9 +2673,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

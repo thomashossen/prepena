@@ -40,10 +40,10 @@ function sansGroupeExterieur(t) {
     t = s.slice(1, -1);
   }
 }
-for (let [tex, display] of items) {
+for (let [tex, display, mathml] of items) {
   if (!display) tex = sansGroupeExterieur(tex);
   try {
-    out.push(katex.renderToString(tex, { displayMode: display, throwOnError: true, macros: { ...macros }, strict: 'ignore', trust: false, output: 'html' }));
+    out.push(katex.renderToString(tex, { displayMode: display, throwOnError: true, macros: { ...macros }, strict: 'ignore', trust: false, output: mathml ? 'htmlAndMathml' : 'html' }));
   } catch (e) {
     err++;
     out.push({ erreur: String(e.message || e), tex });

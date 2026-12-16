@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Comptabilité - Imputation rationnelle</title>
+<title>L’imputation rationnelle des charges fixes · Prép’ENA</title>
 <style>
 :root {
   --navy:#0d1b2a; --navy-mid:#1a2e42; --cream:#faf7f0; --cream-dark:#f0ebe0;
@@ -1150,7 +1150,7 @@ function generateExercise(forceNew = false) {
 
         narr4 = `Le contraste est net. En coût complet classique, le coût unitaire va de ${formatMoney(Math.round(Math.min.apply(null, unitCl) * 100) / 100)} à ${formatMoney(Math.round(Math.max.apply(null, unitCl) * 100) / 100)}, soit un écart de ${formatMoney(Math.round((Math.max.apply(null, unitCl) - Math.min.apply(null, unitCl)) * 100) / 100)} par unité, alors même que ni les prix d'achat, ni les rendements, ni l'organisation de l'atelier n'ont changé. Ce n'est donc pas le coût qui varie, mais le dénominateur sur lequel on répartit les charges fixes. Le graphique montre cette mécanique : la courbe bleue décroît en hyperbole avec le volume et ne coupe la droite verte du coût imputé qu'en un seul point, celui de l'activité normale. Utiliser le coût complet classique pour piloter les prix reviendrait à facturer plus cher précisément lorsque les commandes se raréfient, ce qui est exactement l'inverse de ce que commande la situation commerciale.`;
 
-        narr5 = `La vérification est immédiate : ${resIR.map((r, i) => `${formatMoney(r)} − ${formatMoney(diff[i])} = ${formatMoney(resCG[i])}`).join(', ')}. On retrouve bien, période par période, le résultat que produirait la comptabilité générale, laquelle impute la totalité des charges fixes réelles. L'apport de la méthode n'est donc pas de modifier le résultat, mais de le scinder en deux composantes de nature différente : une marge d'exploitation strictement proportionnelle au volume vendu, et un coût de capacité indépendant de ce volume. ${negCG > 0 ? `On notera que ${negCG === 1 ? 'une période affiche' : negCG + ' périodes affichent'} un résultat comptable négatif alors que le résultat analytique reste positif : la perte ne vient pas de l'exploitation elle-même, mais du seul poids de la capacité inemployée.` : `Sur les trois périodes, le résultat comptable demeure positif : la marge dégagée sur les volumes vendus suffit à absorber le coût de la capacité inemployée.`}`;
+        narr5 = `La vérification est immédiate : ${resIR.map((r, i) => `${formatMoney(r)} − ${diff[i] < 0 ? '(' + formatMoney(diff[i]).replace('-', '−') + ')' : formatMoney(diff[i])} = ${formatMoney(resCG[i])}`).join(', ')}. On retrouve bien, période par période, le résultat que produirait la comptabilité générale, laquelle impute la totalité des charges fixes réelles. L'apport de la méthode n'est donc pas de modifier le résultat, mais de le scinder en deux composantes de nature différente : une marge d'exploitation strictement proportionnelle au volume vendu, et un coût de capacité indépendant de ce volume. ${negCG > 0 ? `On notera que ${negCG === 1 ? 'une période affiche' : negCG + ' périodes affichent'} un résultat comptable négatif alors que le résultat analytique reste positif : la perte ne vient pas de l'exploitation elle-même, mais du seul poids de la capacité inemployée.` : `Sur les trois périodes, le résultat comptable demeure positif : la marge dégagée sur les volumes vendus suffit à absorber le coût de la capacité inemployée.`}`;
     } else {
         narr2 = `For the ${labelsLong[iMin]} we read a coefficient of ${formatNum(cir[iMin], 2)}: only ${formatMoney(cfi[iMin])} of fixed costs is charged to costs, against ${formatMoney(CF)} actually borne. Conversely, the ${labelsLong[iMax]} shows a coefficient of ${formatNum(cir[iMax], 2)} and absorbs ${formatMoney(cfi[iMax])} of fixed costs. The striking result lies in the last row: the unit cost stays exactly equal to ${formatMoney(unitRef)} across all three periods. The volume effect has indeed been neutralised, and any variation in unit cost observed after rational allocation could now only come from a genuine productivity gain or loss.`;
 
@@ -1158,7 +1158,7 @@ function generateExercise(forceNew = false) {
 
         narr4 = `The contrast is stark. Under conventional full costing the unit cost ranges from ${formatMoney(Math.round(Math.min.apply(null, unitCl) * 100) / 100)} to ${formatMoney(Math.round(Math.max.apply(null, unitCl) * 100) / 100)}, a spread of ${formatMoney(Math.round((Math.max.apply(null, unitCl) - Math.min.apply(null, unitCl)) * 100) / 100)} per unit, even though neither purchase prices, nor yields, nor the organisation of the workshop have changed. It is not the cost that varies, but the denominator over which fixed costs are spread. The chart shows the mechanics: the blue curve falls hyperbolically with volume and meets the green allocated-cost line at a single point, that of normal activity. Using conventional full costing to set prices would mean charging more precisely when orders dry up, which is exactly the opposite of what the commercial situation calls for.`;
 
-        narr5 = `The check is immediate: ${resIR.map((r, i) => `${formatMoney(r)} − ${formatMoney(diff[i])} = ${formatMoney(resCG[i])}`).join(', ')}. Period by period we recover the profit that financial accounting would report, since it charges the whole of actual fixed costs. What the method adds is therefore not a change in profit, but its split into two components of different natures: an operating margin strictly proportional to the volume sold, and a capacity cost independent of that volume. ${negCG > 0 ? `Note that ${negCG === 1 ? 'one period shows' : negCG + ' periods show'} a negative accounting profit while the analytical profit remains positive: the loss does not come from operations themselves, but solely from the weight of idle capacity.` : `Over the three periods the accounting profit remains positive: the margin earned on the volumes sold is enough to absorb the cost of idle capacity.`}`;
+        narr5 = `The check is immediate: ${resIR.map((r, i) => `${formatMoney(r)} − ${diff[i] < 0 ? '(' + formatMoney(diff[i]).replace('-', '−') + ')' : formatMoney(diff[i])} = ${formatMoney(resCG[i])}`).join(', ')}. Period by period we recover the profit that financial accounting would report, since it charges the whole of actual fixed costs. What the method adds is therefore not a change in profit, but its split into two components of different natures: an operating margin strictly proportional to the volume sold, and a capacity cost independent of that volume. ${negCG > 0 ? `Note that ${negCG === 1 ? 'one period shows' : negCG + ' periods show'} a negative accounting profit while the analytical profit remains positive: the loss does not come from operations themselves, but solely from the weight of idle capacity.` : `Over the three periods the accounting profit remains positive: the margin earned on the volumes sold is enough to absorb the cost of idle capacity.`}`;
     }
 
     const D = {
@@ -2226,7 +2226,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2274,7 +2274,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2289,10 +2289,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2846,9 +2846,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

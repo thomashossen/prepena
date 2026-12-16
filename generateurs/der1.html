@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Finance - Options Barrières</title>
+<title>Options barrières · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -573,7 +573,7 @@ const I18N = {
         condPaieText = `cela signifie que ce produit ne paiera que si le cours de l'action ${p.company} ${p.breakCond} $B=${p.B}$ au cours de l'année qui suit l'acquisition du <em>${p.typeName}</em>`;
       }
 
-      let solText = `<div class="calc-box">On considère un <em>${p.typeName}</em> de maturité $T=1$ an, de <em>strike</em> $K=${p.K}$, de barrière $B=${p.B}$, sur l'action ${p.company}, dont le prix spot actuel est de $S_0=${p.S0}$. L'analyse contractuelle est la suivante. ${condPaieText.charAt(0).toUpperCase() + condPaieText.slice(1)}.<br><br>`;
+      let solText = `<div class="calc-box">On considère un <em>${p.typeName}</em> de maturité $T=1$ an, de <em>strike</em> $K=${p.K}$, de barrière $B=${p.B}$, sur l'action ${p.company}, dont le prix spot actuel est de $S_0=${p.S0}$. L'analyse contractuelle est la suivante : ${condPaieText.replace(/^cela signifie que /i, '')}.<br><br>`;
 
       if (!p.isIn) {
         solText += `Dès lors, la valeur intrinsèque du <em>${p.typeName}</em> vaudra $\\Psi_T^{${p.symbolOpt}}=0$ si le cours de ${p.company} ${p.breakCond} $B=${p.B}$ au cours de l'année. Le <em>payoff</em> du <em>${p.typeName}</em> s'établira alors à $\\Psi_T^{${p.symbolOpt}}-\\pi_B=-${p.piB}$ (perte sèche). En revanche, si le cours de l'action ${p.company} ${p.dirCond} $B=${p.B}$ au cours de l'année, alors la valeur intrinsèque de ce dernier vaudra $\\Psi_T^{${p.symbolOpt}}=${p.valIntrinsicEq}$, soit $\\Psi_T^{${p.symbolOpt}}=${p.valIntrinsicDev}$ (d'où un <em>payoff</em> de $\\Psi_T^{${p.symbolOpt}}-\\pi_B=${p.valIntrinsicDev}-${p.piB}$) si le prix spot à l'échéance ${p.payoffCond}, et $\\Psi_T^{${p.symbolOpt}}=0$ (d'où un <em>payoff</em> de $\\Psi_T^{${p.symbolOpt}}-\\pi_B=-${p.piB}$) s'il ${p.noPayoffCond}. `;
@@ -662,7 +662,7 @@ const I18N = {
       }
 
       const art = p.isUp ? "an" : "a";
-      let solText = `<div class="calc-box">Consider ${art} <em>${p.typeName}</em> with maturity $T=1$ year, <em>strike</em> $K=${p.K}$, barrier $B=${p.B}$, on the ${p.company} stock, whose current spot price is $S_0=${p.S0}$. The contractual analysis is as follows. ${condPaieText.charAt(0).toUpperCase() + condPaieText.slice(1)}.<br><br>`;
+      let solText = `<div class="calc-box">Consider ${art} <em>${p.typeName}</em> with maturity $T=1$ year, <em>strike</em> $K=${p.K}$, barrier $B=${p.B}$, on the ${p.company} stock, whose current spot price is $S_0=${p.S0}$. The contractual analysis is as follows: ${condPaieText.replace(/^this means that /i, '')}.<br><br>`;
 
       if (!p.isIn) {
         solText += `Consequently, the intrinsic value of the <em>${p.typeName}</em> will be $\\Psi_T^{${p.symbolOpt}}=0$ if the price of ${p.company} ${p.breakCond} $B=${p.B}$ during the year. The <em>payoff</em> of the <em>${p.typeName}</em> will then amount to $\\Psi_T^{${p.symbolOpt}}-\\pi_B=-${p.piB}$ (dead loss). Conversely, if the price of the ${p.company} stock ${p.dirCond} $B=${p.B}$ during the year, then its intrinsic value will be $\\Psi_T^{${p.symbolOpt}}=${p.valIntrinsicEq}$, that is $\\Psi_T^{${p.symbolOpt}}=${p.valIntrinsicDev}$ (hence a <em>payoff</em> of $\\Psi_T^{${p.symbolOpt}}-\\pi_B=${p.valIntrinsicDev}-${p.piB}$) if the spot price at maturity ${p.payoffCond}, and $\\Psi_T^{${p.symbolOpt}}=0$ (hence a <em>payoff</em> of $\\Psi_T^{${p.symbolOpt}}-\\pi_B=-${p.piB}$) if it ${p.noPayoffCond}. `;
@@ -2054,7 +2054,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2102,7 +2102,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2117,10 +2117,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2674,9 +2674,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

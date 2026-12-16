@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Macroéconomie - Modèle IS/LM</title>
+<title>Le modèle IS/LM · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -542,7 +542,7 @@ const I18N = {
     <ol class="enum-list">
         <li><span>Détermination de l'équilibre de court terme</span>
             <ol class="enum-sublist">
-                <li>La courbe (IS) est une identité comptable : les entrées dans le pays, c'est-à-dire le revenu ou PIB $Y$, doivent être égales aux usages, c'est-à-dire la consommation $C$, les dépenses publiques $G$ et l'investissement $I$. On suppose $G$ exogène, égal à $\\overline{G}$. L'équation de la courbe IS s'écrit donc $Y = C + I + G$. On procède à la substitution :
+                <li>La courbe (IS) traduit l'équilibre du marché des biens et services : les ressources, c'est-à-dire le revenu ou PIB $Y$, doivent être égales aux emplois, c'est-à-dire la consommation $C$, les dépenses publiques $G$ et l'investissement $I$. On suppose $G$ exogène, égal à $\\overline{G}$. L'équation de la courbe IS s'écrit donc $Y = C + I + G$. On procède à la substitution :
                 <div class="math-formula">\\[\\begin{aligned}
                 Y = C + I + G
                 &\\iff Y = C_0 + ${p.c}(Y - T) + I_0 - ${p.b}(r - \\pi) + \\overline{G} \\\\\\\\
@@ -560,10 +560,10 @@ const I18N = {
                 &\\iff ${p.b}r = 0{,}5Y - \\frac{M^D}{P} \\\\\\\\
                 &\\iff r = \\frac{Y}{${p.b2}} - \\frac{M^D}{${p.b}P}
                 \\end{aligned}\\]</div>
-                La courbe (LM) est bien une fonction croissante du revenu national. En effet, si le revenu augmente, alors les agents économiques ont par conséquent davantage d'argent à investir et réalisent plus de transactions (demande de monnaie de transaction). Par conséquent, le coût de l'argent, c'est-à-dire le taux d'intérêt, s'ajuste inévitablement à la hausse pour absorber cette demande excédentaire : c'est la pure loi de l'offre et de la demande appliquée au marché monétaire.
+                La courbe (LM) est bien une fonction croissante du revenu national (à l'équilibre, la demande d'encaisses réelles égale l'offre de monnaie réelle, fixée par la banque centrale : $\frac{M^D}{P}$ désigne donc ici une quantité exogène). En effet, si le revenu augmente, alors les agents économiques ont par conséquent davantage d'argent à investir et réalisent plus de transactions (demande de monnaie de transaction). Par conséquent, le coût de l'argent, c'est-à-dire le taux d'intérêt, s'ajuste inévitablement à la hausse pour absorber cette demande excédentaire : c'est la pure loi de l'offre et de la demande appliquée au marché monétaire.
                 </li>
 
-                <li>L'équilibre du modèle IS/LM désigne l'ensemble des couples $(Y,r)$ qui égalisent simultanément la demande globale et l'offre globale. Il s'agit donc de résoudre le système linéaire suivant :
+                <li>L'équilibre du modèle IS/LM désigne le couple $(Y,r)$ qui assure simultanément l'équilibre du marché des biens et services (IS) et celui du marché de la monnaie (LM). Il s'agit donc de résoudre le système linéaire suivant :
                 <div class="math-formula">\\[(S):\\begin{cases}
                 r = \\frac{C_0}{${p.b}} - \\frac{Y}{${p.b2}} + \\frac{I_0}{${p.b}} + \\pi + \\frac{\\overline{G}}{${p.b}} & (\\text{IS}) \\\\\\\\
                 r = \\frac{Y}{${p.b2}} - \\frac{M^D}{${p.b}P} & (\\text{LM})
@@ -588,7 +588,7 @@ const I18N = {
                 r = \\frac{C_0}{${p.b2}} + \\frac{I_0}{${p.b2}} + \\frac{\\pi}{2} + \\frac{\\overline{G}}{${p.b2}} - \\frac{M^D}{${p.b2}P}
                 \\end{cases}
                 \\end{aligned}\\]</div>
-                On a ainsi déterminé le revenu d'équilibre de l'économie $Y^* = C_0 + I_0 + ${p.b}\\pi + \\overline{G} + \\frac{M^D}{P}$ ainsi que le taux d'intérêt nominal $r^*$ associé qui permet d'égaliser l'offre et la demande dans cette économie fermée. On constate bel et bien que $Y^*$ diminue si le prix $P$ augmente. En effet, $Y^*$ désigne le volume d'équilibre. Donc, si les prix augmentent, une même quantité d'argent permet d'acheter un volume plus faible, ce qui est parfaitement cohérent. De la même façon, le taux d'intérêt nominal est une fonction croissante du niveau des prix $P$.
+                On a ainsi déterminé le revenu d'équilibre de l'économie $Y^* = C_0 + I_0 + ${p.b}\\pi + \\overline{G} + \\frac{M^D}{P}$ ainsi que le taux d'intérêt nominal $r^*$ associé qui permet d'égaliser l'offre et la demande dans cette économie fermée. On constate bel et bien que $Y^*$ diminue si le prix $P$ augmente. En effet, une hausse des prix réduit l'offre de monnaie réelle : à demande de monnaie inchangée, le taux d'intérêt s'élève, ce qui freine l'investissement et, par le multiplicateur, le revenu. De la même façon, le taux d'intérêt nominal est une fonction croissante du niveau des prix $P$.
                 </li>
 
                 <li>On suppose $A = ${p.A}$. Sachant que la fonction de production $Y = A\\sqrt{N}$ est une fonction de type Cobb-Douglas à un seul facteur (le facteur travail) avec progrès technique, alors l'hypothèse fixe le niveau de la technologie. Soit $Y_0$ le revenu d'équilibre de plein emploi. D'après la fonction de production, on a d'une part $Y_0 = ${p.A}\\sqrt{N}$. D'autre part, comme il y a plein emploi, le marché du travail est saturé et $N = N^s = ${p.Ns}$. D'où $Y_0 = ${p.A}\\sqrt{${p.Ns}} = ${p.Y0}$.
@@ -604,7 +604,7 @@ const I18N = {
                 <li>Estimons l'impact relatif d'un choc sur l'investissement autonome $I_0$. L'équation de l'équilibre donne $\\frac{\\text{d}Y}{\\text{d}I_0} = 1$. L'effet multiplicateur est identique à celui de la consommation. Une hausse de l'investissement autonome d'une unité engendre une hausse du PIB d'une unité. En termes de politique publique, si un gouvernement soutient l'investissement par des mesures incitatives, le revenu augmentera, générant un retour fiscal additionnel de $${p.t_str}$. Une telle mesure ne sera donc véritablement rentable pour l'État que si le coût initial du dispositif d'incitation est strictement inférieur à $${p.t_str}$ par unité d'investissement supplémentaire générée.
                 </li>
 
-                <li>Estimons l'impact d'un choc sur l'inflation anticipée $\\pi$. En dérivant $Y^*$, on obtient $\\frac{\\text{d}Y}{\\text{d}\\pi} = ${p.b}$. Cela signifie que, si les agents anticipent une hausse de l'inflation d'un point de pourcentage (soit 0,01) toutes choses égales par ailleurs, alors le revenu va s'accroître de $0{,}01 \\times ${p.b} = ${texM(p.b * 0.01)}$ (choc positif poussant à la consommation immédiate). À l'inverse, une anticipation déflationniste freine violemment la demande. Ainsi, les effets d'annonce de la Banque centrale concernant ses cibles d'inflation auront un effet hautement procyclique et autoréalisateur sur l'économie réelle.
+                <li>Estimons l'impact d'un choc sur l'inflation anticipée $\\pi$. En dérivant $Y^*$, on obtient $\\frac{\\text{d}Y}{\\text{d}\\pi} = ${p.b}$. Cela signifie que, si les agents anticipent une hausse de l'inflation d'un point de pourcentage (soit 0,01) toutes choses égales par ailleurs, alors le revenu va s'accroître de $0{,}01 \\times ${p.b} = ${texM(p.b * 0.01)}$ (la baisse du taux d'intérêt réel stimule l'investissement). À l'inverse, une anticipation déflationniste freine violemment la demande. Ainsi, les annonces de la banque centrale sur sa cible d'inflation ont des effets réels : en ancrant les anticipations, elles agissent sur le taux d'intérêt réel, donc sur l'investissement et l'activité.
                 </li>
 
                 <li>On suppose qu'il existe un triple choc négatif, de nature à provoquer une récession. Le choc total sur le revenu $Y$ sera déterminé par la différentielle totale exacte :
@@ -671,7 +671,7 @@ const I18N = {
     <ol class="enum-list">
         <li><span>Determination of the short-run equilibrium</span>
             <ol class="enum-sublist">
-                <li>The (IS) curve is an accounting identity: inflows into the country, i.e., income or GDP $Y$, must equal uses, i.e., consumption $C$, government spending $G$, and investment $I$. Assume $G$ is exogenous, equal to $\\overline{G}$. The equation of the IS curve is therefore $Y = C + I + G$. We proceed with the substitution:
+                <li>The (IS) curve expresses equilibrium on the goods and services market: resources, i.e., income or GDP $Y$, must equal uses, i.e., consumption $C$, government spending $G$, and investment $I$. Assume $G$ is exogenous, equal to $\\overline{G}$. The equation of the IS curve is therefore $Y = C + I + G$. We proceed with the substitution:
                 <div class="math-formula">\\[\\begin{aligned}
                 Y = C + I + G
                 &\\iff Y = C_0 + ${p.c}(Y - T) + I_0 - ${p.b}(r - \\pi) + \\overline{G} \\\\\\\\
@@ -689,10 +689,10 @@ const I18N = {
                 &\\iff ${p.b}r = 0.5Y - \\frac{M^D}{P} \\\\\\\\
                 &\\iff r = \\frac{Y}{${p.b2}} - \\frac{M^D}{${p.b}P}
                 \\end{aligned}\\]</div>
-                The (LM) curve is indeed an increasing function of national income. If income increases, economic agents consequently have more money to invest and carry out more transactions (transaction demand for money). Consequently, the cost of money, i.e., the interest rate, inevitably adjusts upwards to absorb this excess demand: this is the pure law of supply and demand applied to the money market.
+                The (LM) curve is indeed an increasing function of national income (in equilibrium, real money demand equals the real money supply set by the central bank: $\frac{M^D}{P}$ thus denotes an exogenous quantity here). If income increases, economic agents consequently have more money to invest and carry out more transactions (transaction demand for money). Consequently, the cost of money, i.e., the interest rate, inevitably adjusts upwards to absorb this excess demand: this is the pure law of supply and demand applied to the money market.
                 </li>
 
-                <li>The equilibrium of the IS/LM model designates the set of pairs $(Y,r)$ that simultaneously equalize aggregate demand and aggregate supply. We must therefore solve the following linear system:
+                <li>The equilibrium of the IS/LM model designates the pair $(Y,r)$ that simultaneously ensures equilibrium on the goods and services market (IS) and on the money market (LM). We must therefore solve the following linear system:
                 <div class="math-formula">\\[(S):\\begin{cases}
                 r = \\frac{C_0}{${p.b}} - \\frac{Y}{${p.b2}} + \\frac{I_0}{${p.b}} + \\pi + \\frac{\\overline{G}}{${p.b}} & (\\text{IS}) \\\\\\\\
                 r = \\frac{Y}{${p.b2}} - \\frac{M^D}{${p.b}P} & (\\text{LM})
@@ -717,7 +717,7 @@ const I18N = {
                 r = \\frac{C_0}{${p.b2}} + \\frac{I_0}{${p.b2}} + \\frac{\\pi}{2} + \\frac{\\overline{G}}{${p.b2}} - \\frac{M^D}{${p.b2}P}
                 \\end{cases}
                 \\end{aligned}\\]</div>
-                We have thus determined the equilibrium income of the economy $Y^* = C_0 + I_0 + ${p.b}\\pi + \\overline{G} + \\frac{M^D}{P}$ as well as the associated nominal interest rate $r^*$ which equalizes supply and demand in this closed economy. We can indeed see that $Y^*$ decreases if the price $P$ increases. Indeed, $Y^*$ designates the equilibrium volume. Therefore, if prices increase, the same amount of money allows buying a smaller volume, which is perfectly consistent. Similarly, the nominal interest rate is an increasing function of the price level $P$.
+                We have thus determined the equilibrium income of the economy $Y^* = C_0 + I_0 + ${p.b}\\pi + \\overline{G} + \\frac{M^D}{P}$ as well as the associated nominal interest rate $r^*$ which equalizes supply and demand in this closed economy. We can indeed see that $Y^*$ decreases if the price $P$ increases. Indeed, a rise in prices reduces the real money supply: with unchanged money demand, the interest rate rises, which curbs investment and, through the multiplier, income. Similarly, the nominal interest rate is an increasing function of the price level $P$.
                 </li>
 
                 <li>Assume $A = ${p.A}$. Knowing that the production function $Y = A\\sqrt{N}$ is a one-factor Cobb-Douglas type function (the labor factor) with technical progress, the assumption fixes the technology level. Let $Y_0$ be the full-employment equilibrium income. According to the production function, we have on the one hand $Y_0 = ${p.A}\\sqrt{N}$. On the other hand, since there is full employment, the labor market is saturated and $N = N^s = ${p.Ns}$. Hence $Y_0 = ${p.A}\\sqrt{${p.Ns}} = ${p.Y0}$.
@@ -733,7 +733,7 @@ const I18N = {
                 <li>Let's estimate the relative impact of a shock to autonomous investment $I_0$. The equilibrium equation gives $\\frac{\\text{d}Y}{\\text{d}I_0} = 1$. The multiplier effect is identical to that of consumption. A one-unit increase in autonomous investment generates a one-unit increase in GDP. In terms of public policy, if a government supports investment through incentives, income will increase, generating an additional tax return of $${p.t_str}$. Such a measure will therefore only be truly profitable for the State if the initial cost of the incentive scheme is strictly less than $${p.t_str}$ per additional unit of investment generated.
                 </li>
 
-                <li>Let's estimate the impact of a shock to expected inflation $\\pi$. Differentiating $Y^*$, we obtain $\\frac{\\text{d}Y}{\\text{d}\\pi} = ${p.b}$. This means that, if agents expect a one percentage point (i.e., 0.01) increase in inflation, all else being equal, then income will increase by $0.01 \\times ${p.b} = ${texM(p.b * 0.01)}$ (a positive shock driving immediate consumption). Conversely, deflationary expectations violently curb demand. Thus, the announcement effects of the Central Bank regarding its inflation targets will have a highly procyclical and self-fulfilling effect on the real economy.
+                <li>Let's estimate the impact of a shock to expected inflation $\\pi$. Differentiating $Y^*$, we obtain $\\frac{\\text{d}Y}{\\text{d}\\pi} = ${p.b}$. This means that, if agents expect a one percentage point (i.e., 0.01) increase in inflation, all else being equal, then income will increase by $0.01 \\times ${p.b} = ${texM(p.b * 0.01)}$ (the fall in the real interest rate stimulates investment). Conversely, deflationary expectations violently curb demand. Thus, the central bank's announcements about its inflation target have real effects: by anchoring expectations, they act on the real interest rate, hence on investment and activity.
                 </li>
 
                 <li>Assume there is a triple negative shock, likely to cause a recession. The total shock on income $Y$ will be determined by the exact total differential:
@@ -1951,7 +1951,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -1999,7 +1999,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2014,10 +2014,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2571,9 +2571,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

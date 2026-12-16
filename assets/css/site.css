@@ -802,3 +802,37 @@ figcaption{line-height:1.5}
 .pg-choix-lien{font-size:14px;font-weight:600;color:var(--bordeaux)}
 .pg-choix[open] summary{border-bottom:1px solid var(--filet)}
 .pg-choix .pg-concours{padding:12px}
+/* cellule d'en-tête coupée en diagonale (\diagbox) : en-tête des lignes en bas à gauche, des colonnes en haut à droite */
+.tableau th:has(> .diagbox),.tableau td:has(> .diagbox){background-image:linear-gradient(to top right,transparent calc(50% - .7px),#B9AFA0 calc(50% - .35px),#B9AFA0 calc(50% + .35px),transparent calc(50% + .7px));padding:3px 7px}
+.diagbox{display:block;position:relative;min-width:3.6em;height:2.5em;font-style:italic;font-family:var(--serif)}
+.diagbox .db-bas{position:absolute;left:0;bottom:0}
+.diagbox .db-haut{position:absolute;right:0;top:0}
+/* cycle de la hype */
+.gh-liste{counter-reset:none;margin-top:14px}
+.gc-bulle .gh-desc{margin-top:3px;white-space:normal;color:#3B3732}
+/* chandeliers japonais */
+.gb-anat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px 28px;margin:10px 0 18px}
+.gb-titre{font-size:13.5px;line-height:1.45;color:#3B3732;margin:0 0 6px}
+.gb-fig{position:relative;height:252px}
+.gb-fig svg{position:absolute;left:0;top:0}
+.gb-lab{position:absolute;left:76px;right:0;font-size:13px;line-height:1.35;color:#3B3732;text-align:left;hyphens:manual}
+.gb-note{grid-column:1/-1;font-size:13px;line-height:1.45;color:var(--gris);margin:0}
+/* tableau périodique des actifs financiers */
+.taf{position:relative;margin:8px 0 4px}
+.taf-defil{overflow-x:auto;padding:4px 2px 6px}
+.taf-cadre{display:flex;gap:10px;min-width:760px}
+.taf-risque{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:52px 0 8px;font:italic 12px/1.2 var(--sans);color:var(--gris)}
+.taf-risque span:not(.taf-fl){writing-mode:vertical-lr;transform:rotate(180deg)}
+.taf-fl{font-style:normal;font-size:18px;color:#8A8377}
+.taf-grille{flex:1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-auto-rows:auto;gap:7px}
+.taf-ent{align-self:end;justify-self:stretch;border:0;background:none;padding:0 0 3px;font:600 11.5px/1.15 var(--sans);color:var(--gris);text-align:center;cursor:pointer;border-radius:4px}
+.taf-ent:hover,.taf-ent[aria-pressed="true"]{color:var(--bordeaux)}
+.taf-c{position:relative;min-height:92px;border-style:solid;border-color:#3B3732;border-radius:8px;padding:19px 4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;color:#1D1B18;font-family:var(--sans);cursor:default;transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease;outline:none}
+.taf-c:hover,.taf-c:focus-visible{transform:translateY(-3px);box-shadow:0 6px 16px rgba(29,27,24,.18);z-index:2}
+.taf-n{position:absolute;top:4px;left:7px;font-size:10.5px;font-weight:700;line-height:1}
+.taf-s{font-size:20px;font-weight:700;line-height:1.1}
+.taf-nm{font-size:10.5px;line-height:1.2;margin-top:4px;color:#2B2925;hyphens:manual}
+.taf-liq{display:flex;justify-content:space-between;align-items:center;min-width:760px;padding:6px 6px 0 46px;font:italic 12px/1.2 var(--sans);color:var(--gris)}
+.taf-note{font-size:13px;line-height:1.5!important;color:#3B3732;margin:8px 0 0;text-align:left!important;hyphens:manual!important;-webkit-hyphens:manual!important}
+.taf-filtre .taf-c:not(.taf-sel){opacity:.22}
+.taf-bulle{min-width:190px;font-family:var(--sans)}

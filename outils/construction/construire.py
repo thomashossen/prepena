@@ -30,6 +30,9 @@ def main():
     corrections_bib.appliquer(bib)
     arbres, niveaux = cours.charger(os.path.join(LATEX, '02_chapitres'))
     arbres = retouches.appliquer(arbres)
+    # compléments rédigés pour le site (parties et pages ajoutées, 16 décembre 2026)
+    import ajouts_cours
+    arbres = ajouts_cours.appliquer(arbres)
     # accord du verbe avec le nombre d'auteurs cités (« comme le rappellent Smith (1776) » → « rappelle »)
     import accords_cites
     n_acc = []
@@ -120,10 +123,14 @@ def main():
     par_label = {lab: code for code, (t, labs) in GEN.items() for lab in labs}
     for p in pages:
         codes = []
+        norm = lambda t: t.replace("'", '’')
+        for code, titre in generateurs.PAGE_IMPOSEE.items():
+            if norm(titre) == norm(p['titre']):
+                codes.append(code)
         for ex in p.get('exercices', []):
-            if ex['id'] in par_label and par_label[ex['id']] not in codes:
+            if ex['id'] in par_label and par_label[ex['id']] not in codes and par_label[ex['id']] not in generateurs.PAGE_IMPOSEE:
                 codes.append(par_label[ex['id']])
-        for code in PAR_PAGE.get(p['titre'], []):
+        for code in next((v for k, v in PAR_PAGE.items() if norm(k) == norm(p['titre'])), []):
             if code not in codes:
                 codes.append(code)
         p['problemes'] = [(c, GEN[c][0]) for c in codes]

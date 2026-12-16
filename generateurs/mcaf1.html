@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Finance - Choix d'Investissement</title>
+<title>Choix d’investissement · Prép’ENA</title>
 <script>window.MathJax=window.MathJax||{};window.MathJax.options=window.MathJax.options||{};window.MathJax.options.enableAssistiveMml=true;</script>
 <script id="MathJax-script" async src="../assets/vendor/mathjax/tex-mml-chtml.js"></script>
 <script>
@@ -547,7 +547,7 @@ const I18N = {
     `; },
 
     enonce: [
-      function(P) { return `<li>Etablir le tableau des flux nets de trésorerie de l'entreprise de l'année $N$ à l'année $N+${P.n-1}$.</li>`; },
+      function(P) { return `<li>Établir le tableau des flux nets de trésorerie de l'entreprise de l'année $N$ à l'année $N+${P.n-1}$.</li>`; },
       function(P) { return `<li>Compléter le tableau précédent en ajoutant les flux nets actualisés au taux de $${Math.round(P.k1*100)}\\,\\%$.</li>`; },
       function(P) { return `<li>Calculer la valeur actuelle nette (VAN) du projet. L'entreprise doit-elle investir ?</li>`; },
       function(P) { return `<li>Retrouver le résultat de la question précédente en utilisant le critère de l'indice de profitabilité (IP).</li>`; },
@@ -556,13 +556,13 @@ const I18N = {
     ],
 
     sol: [
-      function(P) { return `<li>En reprenant les données de l'énoncé, on constate que le chiffre d'affaires débute à $${texI(P.ca_base)}$ euros et croît de $${Math.round(P.g_ca*100)}\\,\\%$ par an. Les charges suivent une logique similaire avec une croissance de $${Math.round(P.g_ch*100)}\\,\\%$ à partir de $${texI(P.ch_base)}$ euros. L'amortissement linéaire se calcule en divisant $${texI(P.i0)}$ euros par ${P.n}, soit $${texI(P.amort)}$ euros par an. Le résultat courant avant impôt est égal aux encaissements moins les décaissements. Pour l'année $N$, cela donne $${texI(P.ca[0])} - ${texI(P.ch[0])} - ${texI(P.amort)} = ${texI(P.ebt[0])}$ euros. L'impôt sur les sociétés correspond à $${texI(P.ebt[0])} \\times ${texR(P.taxRate)}\\,\\% = ${texM(P.is[0])}$ euros. Le résultat net après impôt vaut $${texI(P.ebt[0])} - ${texM(P.is[0])} = ${texM(P.net[0])}$ euros. On réintègre ensuite l'amortissement, qui est une charge non décaissée, de $${texI(P.amort)}$ euros. Le flux net de trésorerie annuel pour l'année $N$ est alors de $${texM(P.net[0])} + ${texI(P.amort)} = ${texM(P.fnt[0])}$ euros. Le tableau des flux nets de trésorerie (FNT) rempli reprend ces calculs pour chaque exercice de $N$ à $N+${P.n-1}$ :
+      function(P) { return `<li>En reprenant les données de l'énoncé, on constate que le chiffre d'affaires débute à $${texI(P.ca_base)}$ euros et croît de $${Math.round(P.g_ca*100)}\\,\\%$ par an. Les charges suivent une logique similaire avec une croissance de $${Math.round(P.g_ch*100)}\\,\\%$ à partir de $${texI(P.ch_base)}$ euros. L'amortissement linéaire se calcule en divisant $${texI(P.i0)}$ euros par ${P.n}, soit $${texI(P.amort)}$ euros par an. Le résultat avant impôt est égal au chiffre d'affaires diminué des charges et de l'amortissement. Pour l'année $N$, cela donne $${texI(P.ca[0])} - ${texI(P.ch[0])} - ${texI(P.amort)} = ${texI(P.ebt[0])}$ euros. L'impôt sur les sociétés correspond à $${texI(P.ebt[0])} \\times ${texR(P.taxRate)}\\,\\% = ${texM(P.is[0])}$ euros. Le résultat net après impôt vaut $${texI(P.ebt[0])} - ${texM(P.is[0])} = ${texM(P.net[0])}$ euros. On réintègre ensuite l'amortissement, qui est une charge non décaissée, de $${texI(P.amort)}$ euros. Le flux net de trésorerie annuel pour l'année $N$ est alors de $${texM(P.net[0])} + ${texI(P.amort)} = ${texM(P.fnt[0])}$ euros. Le tableau des flux nets de trésorerie (FNT) rempli reprend ces calculs pour chaque exercice de $N$ à $N+${P.n-1}$ :
     ${P.table0}</li>`; },
       function(P) { return `<li>Pour chaque période $N+i$, le flux net actualisé se calcule à partir du flux net de trésorerie annuel à l'aide de la formule $\\text{FNT actualisé} = \\text{FNT annuel} \\times (1 + \\text{taux})^{-(i+1)}$. En appliquant un taux d'actualisation de $${Math.round(P.k1*100)}\\,\\%$ et en reprenant par exemple le FNT de la première année de $${texM(P.fnt[0])}$ euros, on obtient pour la période 1 (année $N$) le calcul suivant : $${texM(P.fnt[0])} \\times (1 + ${texR(P.k1*100)}\\,\\%)^{-1} = ${texM(P.fnta[0])}$ euros. On procède de la même manière pour chaque année afin de compléter la ligne des FNT actualisés :
     ${P.table1}</li>`; },
       function(P) { return `<li>La valeur actuelle nette se détermine en retranchant le montant de l'investissement à la somme des FNT actualisés, soit $\\text{VAN} = \\sum \\text{FNT actualisés} - \\text{Investissement}$. En additionnant les FNT actualisés successifs ($${texM(P.fnta[0])}$ euros, $${texM(P.fnta[1])}$ euros, etc.), la somme atteint $${texM(P.van1 + P.i0)}$ euros. La VAN vaut donc $${texM(P.van1 + P.i0)} - ${texI(P.i0)} = ${texM(P.van1)}$ euros. Par conséquent, ${P.decisionVan}.</li>`; },
       function(P) { return `<li>L'indice de profitabilité est égal au rapport entre la somme des FNT actualisés et le montant de l'investissement, soit $\\text{IP} = \\frac{\\sum \\text{FNT actualisés}}{\\text{Investissement}}$. En retenant la somme de $${texM(P.van1 + P.i0)}$ euros et un investissement de $${texI(P.i0)}$ euros, on obtient $\\text{IP} = ${texM(P.van1 + P.i0)} \\div ${texI(P.i0)} = ${texM(P.ip)}$. Ainsi, ${P.decisionIp}.</li>`; },
-      function(P) { return `<li>Le DRCI s'obtient en cumulant les FNT actualisés année après année jusqu'à atteindre ou dépasser le montant investi. On reporte pour $N$ le FNT actualisé de l'année, puis on additionne successivement pour les années suivantes, par exemple $${texM(P.fnta[0])} + ${texM(P.fnta[1])} = ${texM(P.cumul[1])}$ euros pour $N+1$, et l'on poursuit jusqu'à constater par simple lecture que le cumul dépasse $${texI(P.i0)}$ euros (il atteint $${texM(P.cumulCurrent)}$ euros) dès la fin de l'année ${P.yearLabelCurrent}. Pour connaître précisément le DRCI, on procède par interpolation linéaire. Au dernier jour de l'année ${P.yearLabelMinus1}, on a $${texM(P.cumulMinus1)}$ euros cumulés, au dernier jour de l'année ${P.yearLabelCurrent}, on a $${texM(P.cumulCurrent)}$ euros cumulés. À partir de quand a-t-on récupéré $${texI(P.i0)}$ euros exactement ? En un an, la somme des FNT actualisés a crû de $${texM(P.cumulCurrent)} - ${texM(P.cumulMinus1)} = ${texM(P.fntaCurrent)}$ euros, soit environ $${texM(P.fntaCurrent)} \\div 360 \\approx ${texM(P.dailyCurrent)}$ euros par jour en moyenne (on rappelle qu'en analyse financière, tous les mois ont 30 jours). Pour aller de $${texM(P.cumulMinus1)}$ à $${texI(P.i0)}$ euros, on a besoin de $${texM(P.drciDiff)}$ euros, soit $${texM(P.drciDiff)} \\div ${texM(P.dailyCurrent)} \\approx ${P.drciDays}$ jours. C'est donc au bout de ${P.drciDays} jours, soit ${P.drciMonths} mois et ${P.drciRemDays} jours, après la fin de l'année ${P.yearLabelMinus1} que le DRCI est atteint. Ainsi, le DRCI est de ${P.drciYear} an(s), ${P.drciMonths} mois et ${P.drciRemDays} jour(s). Le délai de récupération étant inférieur à la durée du projet (${P.n} ans), l'investissement peut être retenu.</li>`; },
+      function(P) { return `<li>Le DRCI s'obtient en cumulant les FNT actualisés année après année jusqu'à atteindre ou dépasser le montant investi. On reporte pour $N$ le FNT actualisé de l'année, puis on additionne successivement pour les années suivantes, par exemple $${texM(P.fnta[0])} + ${texM(P.fnta[1])} = ${texM(P.cumul[1])}$ euros pour $N+1$, et l'on poursuit jusqu'à constater par simple lecture que le cumul dépasse $${texI(P.i0)}$ euros (il atteint $${texM(P.cumulCurrent)}$ euros) dès la fin de l'année ${P.yearLabelCurrent}. Pour connaître précisément le DRCI, on procède par interpolation linéaire. Au dernier jour de l'année ${P.yearLabelMinus1}, on a $${texM(P.cumulMinus1)}$ euros cumulés, au dernier jour de l'année ${P.yearLabelCurrent}, on a $${texM(P.cumulCurrent)}$ euros cumulés. À partir de quand a-t-on récupéré $${texI(P.i0)}$ euros exactement ? En un an, la somme des FNT actualisés a crû de $${texM(P.cumulCurrent)} - ${texM(P.cumulMinus1)} = ${texM(P.fntaCurrent)}$ euros, soit environ $${texM(P.fntaCurrent)} \\div 360 \\approx ${texM(P.dailyCurrent)}$ euros par jour en moyenne (on rappelle qu'en analyse financière, tous les mois ont 30 jours). Pour aller de $${texM(P.cumulMinus1)}$ à $${texI(P.i0)}$ euros, on a besoin de $${texM(P.drciDiff)}$ euros, soit $${texM(P.drciDiff)} \\div ${texM(P.dailyCurrent)} \\approx ${P.drciDays}$ jours. C'est donc au bout de ${P.drciDays} jours, soit ${P.drciMonths} mois et ${P.drciRemDays} jours, après la fin de l'année ${P.yearLabelMinus1} que le DRCI est atteint. Ainsi, le DRCI est de ${P.drciYear} an${P.drciYear > 1 ? 's' : ''}, ${P.drciMonths} mois et ${P.drciRemDays} jour${P.drciRemDays > 1 ? 's' : ''}. Le délai de récupération étant inférieur à la durée du projet (${P.n} ans), l'investissement peut être retenu.</li>`; },
       function(P) { return `<li>Le TRI est le taux qui annule la VAN et se déduit par interpolation linéaire entre deux taux encadrant le zéro. On a deux points : pour un taux de $${P.k1_pct}\\,\\%$, la VAN vaut $${texM(P.van1)}$ euros ; pour un taux de $${P.k2_pct}\\,\\%$, elle vaut $${texM(P.van2)}$ euros. On suppose qu'on a $\\text{VAN} = a + b \\times \\text{Taux}$. On est donc amené à résoudre le système suivant, à deux inconnues réelles $a$ et $b$ :
         <div class="math-formula">\\[(S):\\begin{cases}
         ${texM(P.van1)} &= a + b \\times ${P.k1_pct}\\,\\% \\\\\\\\
@@ -613,9 +613,9 @@ const I18N = {
     thousands: ",",
     decimal: ".",
 
-    decVanPos: "the NPV being positive, the retail unit can consider investing in these new machines",
+    decVanPos: "the NPV being positive, the business unit can consider investing in these new machines",
     decVanNeg: "the NPV being negative, the project destroys value and must be rejected",
-    decIpPos: "as the index is greater than 1, the retail unit can consider investing in the solution",
+    decIpPos: "as the index is greater than 1, the business unit can consider investing in the solution",
     decIpNeg: "the index being lower than 1, the project is not deemed profitable",
 
     tbl: {
@@ -631,7 +631,7 @@ const I18N = {
     },
 
     context: function(P) { return `
-      The retail unit <strong>${P.company}</strong>, specialised in manufacturing machines for bars and restaurants, wishes to invest in new machine tools. The manager provides you with the following parameters for this forecast profitability study: acquisition of $${texI(P.i0)}$ euros excluding tax at the beginning of year $N$, straight-line depreciation over ${P.n} years, additional revenue of $${texI(P.ca_base)}$ euros in the first year with an annual growth of $${Math.round(P.g_ca*100)}\\,\\%$, annual expenses of $${texI(P.ch_base)}$ euros in the first year with an inflation of $${Math.round(P.g_ch*100)}\\,\\%$, zero residual value, tax rate of $${texR(P.taxRate)}\\,\\%$.
+      The business unit <strong>${P.company}</strong>, specialised in manufacturing machines for bars and restaurants, wishes to invest in new machine tools. The manager provides you with the following parameters for this forecast profitability study: acquisition of $${texI(P.i0)}$ euros excluding tax at the beginning of year $N$, straight-line depreciation over ${P.n} years, additional revenue of $${texI(P.ca_base)}$ euros in the first year with an annual growth of $${Math.round(P.g_ca*100)}\\,\\%$, annual expenses of $${texI(P.ch_base)}$ euros in the first year with an inflation of $${Math.round(P.g_ch*100)}\\,\\%$, zero residual value, tax rate of $${texR(P.taxRate)}\\,\\%$.
     `; },
 
     enonce: [
@@ -644,13 +644,13 @@ const I18N = {
     ],
 
     sol: [
-      function(P) { return `<li>Taking the data of the problem, we observe that revenue starts at $${texI(P.ca_base)}$ euros and grows by $${Math.round(P.g_ca*100)}\\,\\%$ per year. Expenses follow a similar logic with a growth of $${Math.round(P.g_ch*100)}\\,\\%$ from $${texI(P.ch_base)}$ euros. Straight-line depreciation is computed by dividing $${texI(P.i0)}$ euros by ${P.n}, that is $${texI(P.amort)}$ euros per year. The pre-tax operating profit equals cash receipts minus cash payments. For year $N$, this gives $${texI(P.ca[0])} - ${texI(P.ch[0])} - ${texI(P.amort)} = ${texI(P.ebt[0])}$ euros. Corporate income tax amounts to $${texI(P.ebt[0])} \\times ${texR(P.taxRate)}\\,\\% = ${texM(P.is[0])}$ euros. The net profit after tax is $${texI(P.ebt[0])} - ${texM(P.is[0])} = ${texM(P.net[0])}$ euros. We then add back depreciation, which is a non-cash expense, of $${texI(P.amort)}$ euros. The annual net cash flow for year $N$ is then $${texM(P.net[0])} + ${texI(P.amort)} = ${texM(P.fnt[0])}$ euros. The completed net cash flow (NCF) table reproduces these computations for each financial year from $N$ to $N+${P.n-1}$:
+      function(P) { return `<li>Taking the data of the problem, we observe that revenue starts at $${texI(P.ca_base)}$ euros and grows by $${Math.round(P.g_ca*100)}\\,\\%$ per year. Expenses follow a similar logic with a growth of $${Math.round(P.g_ch*100)}\\,\\%$ from $${texI(P.ch_base)}$ euros. Straight-line depreciation is computed by dividing $${texI(P.i0)}$ euros by ${P.n}, that is $${texI(P.amort)}$ euros per year. Pre-tax profit equals revenue less expenses and depreciation. For year $N$, this gives $${texI(P.ca[0])} - ${texI(P.ch[0])} - ${texI(P.amort)} = ${texI(P.ebt[0])}$ euros. Corporate income tax amounts to $${texI(P.ebt[0])} \\times ${texR(P.taxRate)}\\,\\% = ${texM(P.is[0])}$ euros. The net profit after tax is $${texI(P.ebt[0])} - ${texM(P.is[0])} = ${texM(P.net[0])}$ euros. We then add back depreciation, which is a non-cash expense, of $${texI(P.amort)}$ euros. The annual net cash flow for year $N$ is then $${texM(P.net[0])} + ${texI(P.amort)} = ${texM(P.fnt[0])}$ euros. The completed net cash flow (NCF) table reproduces these computations for each financial year from $N$ to $N+${P.n-1}$:
     ${P.table0}</li>`; },
       function(P) { return `<li>For each period $N+i$, the discounted cash flow is computed from the annual net cash flow using the formula $\\text{Discounted NCF} = \\text{Annual NCF} \\times (1 + \\text{rate})^{-(i+1)}$. Applying a discount rate of $${Math.round(P.k1*100)}\\,\\%$ and taking for instance the first-year NCF of $${texM(P.fnt[0])}$ euros, we obtain for period 1 (year $N$) the following computation: $${texM(P.fnt[0])} \\times (1 + ${texR(P.k1*100)}\\,\\%)^{-1} = ${texM(P.fnta[0])}$ euros. We proceed in the same way for each year in order to complete the row of discounted NCFs:
     ${P.table1}</li>`; },
       function(P) { return `<li>The net present value is determined by subtracting the amount of the investment from the sum of the discounted NCFs, that is $\\text{NPV} = \\sum \\text{Discounted NCF} - \\text{Investment}$. Adding the successive discounted NCFs ($${texM(P.fnta[0])}$ euros, $${texM(P.fnta[1])}$ euros, and so on), the sum reaches $${texM(P.van1 + P.i0)}$ euros. The NPV is therefore $${texM(P.van1 + P.i0)} - ${texI(P.i0)} = ${texM(P.van1)}$ euros. Consequently, ${P.decisionVan}.</li>`; },
       function(P) { return `<li>The profitability index is the ratio of the sum of the discounted NCFs to the amount of the investment, that is $\\text{PI} = \\frac{\\sum \\text{Discounted NCF}}{\\text{Investment}}$. Taking the sum of $${texM(P.van1 + P.i0)}$ euros and an investment of $${texI(P.i0)}$ euros, we obtain $\\text{PI} = ${texM(P.van1 + P.i0)} \\div ${texI(P.i0)} = ${texM(P.ip)}$. Thus, ${P.decisionIp}.</li>`; },
-      function(P) { return `<li>The discounted payback period is obtained by cumulating the discounted NCFs year after year until the invested amount is reached or exceeded. For $N$ we carry over the discounted NCF of the year, then we add successively for the following years, for example $${texM(P.fnta[0])} + ${texM(P.fnta[1])} = ${texM(P.cumul[1])}$ euros for $N+1$, and we continue until we observe by simple reading that the cumulative total exceeds $${texI(P.i0)}$ euros (it reaches $${texM(P.cumulCurrent)}$ euros) by the end of year ${P.yearLabelCurrent}. To know the payback period precisely, we proceed by linear interpolation. On the last day of year ${P.yearLabelMinus1}, the cumulative total is $${texM(P.cumulMinus1)}$ euros; on the last day of year ${P.yearLabelCurrent}, it is $${texM(P.cumulCurrent)}$ euros. From when exactly has $${texI(P.i0)}$ euros been recovered? Over one year, the sum of the discounted NCFs grew by $${texM(P.cumulCurrent)} - ${texM(P.cumulMinus1)} = ${texM(P.fntaCurrent)}$ euros, that is roughly $${texM(P.fntaCurrent)} \\div 360 \\approx ${texM(P.dailyCurrent)}$ euros per day on average (recall that in financial analysis every month has 30 days). To go from $${texM(P.cumulMinus1)}$ to $${texI(P.i0)}$ euros, we need $${texM(P.drciDiff)}$ euros, that is $${texM(P.drciDiff)} \\div ${texM(P.dailyCurrent)} \\approx ${P.drciDays}$ days. It is therefore after ${P.drciDays} days, that is ${P.drciMonths} months and ${P.drciRemDays} days, following the end of year ${P.yearLabelMinus1} that the payback is reached. Thus, the payback period is ${P.drciYear} year(s), ${P.drciMonths} month(s) and ${P.drciRemDays} day(s). Since the payback period is shorter than the duration of the project (${P.n} years), the investment can be accepted.</li>`; },
+      function(P) { return `<li>The discounted payback period is obtained by cumulating the discounted NCFs year after year until the invested amount is reached or exceeded. For $N$ we carry over the discounted NCF of the year, then we add successively for the following years, for example $${texM(P.fnta[0])} + ${texM(P.fnta[1])} = ${texM(P.cumul[1])}$ euros for $N+1$, and we continue until we observe by simple reading that the cumulative total exceeds $${texI(P.i0)}$ euros (it reaches $${texM(P.cumulCurrent)}$ euros) by the end of year ${P.yearLabelCurrent}. To know the payback period precisely, we proceed by linear interpolation. On the last day of year ${P.yearLabelMinus1}, the cumulative total is $${texM(P.cumulMinus1)}$ euros; on the last day of year ${P.yearLabelCurrent}, it is $${texM(P.cumulCurrent)}$ euros. From when exactly has $${texI(P.i0)}$ euros been recovered? Over one year, the sum of the discounted NCFs grew by $${texM(P.cumulCurrent)} - ${texM(P.cumulMinus1)} = ${texM(P.fntaCurrent)}$ euros, that is roughly $${texM(P.fntaCurrent)} \\div 360 \\approx ${texM(P.dailyCurrent)}$ euros per day on average (recall that in financial analysis every month has 30 days). To go from $${texM(P.cumulMinus1)}$ to $${texI(P.i0)}$ euros, we need $${texM(P.drciDiff)}$ euros, that is $${texM(P.drciDiff)} \\div ${texM(P.dailyCurrent)} \\approx ${P.drciDays}$ days. It is therefore after ${P.drciDays} days, that is ${P.drciMonths} months and ${P.drciRemDays} days, following the end of year ${P.yearLabelMinus1} that the payback is reached. Thus, the payback period is ${P.drciYear} year${P.drciYear === 1 ? '' : 's'}, ${P.drciMonths} month${P.drciMonths === 1 ? '' : 's'} and ${P.drciRemDays} day${P.drciRemDays === 1 ? '' : 's'}. Since the payback period is shorter than the duration of the project (${P.n} years), the investment can be accepted.</li>`; },
       function(P) { return `<li>The IRR is the rate that sets the NPV to zero and is derived by linear interpolation between two rates bracketing zero. We have two points: for a rate of $${P.k1_pct}\\,\\%$, the NPV is $${texM(P.van1)}$ euros; for a rate of $${P.k2_pct}\\,\\%$, it is $${texM(P.van2)}$ euros. We assume that $\\text{NPV} = a + b \\times \\text{Rate}$. We are therefore led to solve the following system, with two real unknowns $a$ and $b$:
         <div class="math-formula">\\[(S):\\begin{cases}
         ${texM(P.van1)} &= a + b \\times ${P.k1_pct}\\,\\% \\\\\\\\
@@ -2067,7 +2067,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2115,7 +2115,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2130,10 +2130,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2687,9 +2687,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

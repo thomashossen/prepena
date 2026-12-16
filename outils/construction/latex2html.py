@@ -449,7 +449,8 @@ class Conv:
                 if name in ('diagbox',):
                     o, a, j = args(s, j, 1, 2)
                     flush()
-                    out.append(self.inline(a[0]) + ' / ' + self.inline(a[1]))
+                    # cellule coupée en diagonale : en-tête des lignes en bas à gauche, des colonnes en haut à droite
+                    out.append('<span class="diagbox"><span class="db-bas">' + self.inline(a[0]) + '</span><span class="db-haut">' + self.inline(a[1]) + '</span></span>')
                     i = j
                     continue
                 if name in ('star',):

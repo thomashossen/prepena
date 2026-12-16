@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Finance - Agrégats monétaires</title>
+<title>Agrégats monétaires et création monétaire · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -577,9 +577,9 @@ const I18N = {
         <ul class="enum-list" style="margin-top:1rem; margin-bottom:0;">
             <li>L'<strong>agrégat M1</strong> englobe les formes de monnaie les plus liquides, notamment la monnaie fiduciaire (billets et pièces en circulation) et la monnaie scripturale (monnaie enregistrée sous forme de chiffres sur un compte de dépôt à vue) utilisable immédiatement grâce à divers moyens de paiement. En décembre ${annee}, l'agrégat M1 correspond donc à la somme des billets et pièces en circulation (${fmt(fid)} GEUR) et des dépôts à vue (${fmt(vue)} GEUR), soit $${texI(fid)} + ${texI(vue)} = ${texI(M1)}$ GEUR.</li>
 
-            <li>L'<strong>agrégat M2</strong> englobe M1 et y ajoute des dépôts rémunérés (comme les livrets A, les comptes d'épargne-logement, les livrets de développement durable et solidaire, et les dépôts à terme de jusqu'à deux ans, par exemple) considérés comme liquides, c'est-à-dire facilement transférables sur un compte de dépôt à vue pour une utilisation dans l'économie. En décembre ${annee}, l'agrégat M2 totalise donc la somme de M1 (${fmt(M1)} GEUR), des dépôts remboursables avec préavis de trois mois (${fmt(notice)} GEUR) et des dépôts à terme de deux ans (${fmt(terme)} GEUR), soit $${texI(M1)} + ${texI(notice)} + ${texI(terme)} = ${texI(M2)}$ GEUR.</li>
+            <li>L'<strong>agrégat M2</strong> englobe M1 et y ajoute des dépôts rémunérés (comme les livrets A, les comptes d'épargne-logement, les livrets de développement durable et solidaire, et les dépôts à terme d'une durée inférieure ou égale à deux ans, par exemple) considérés comme liquides, c'est-à-dire facilement transférables sur un compte de dépôt à vue pour une utilisation dans l'économie. En décembre ${annee}, l'agrégat M2 totalise donc la somme de M1 (${fmt(M1)} GEUR), des dépôts remboursables avec préavis de trois mois (${fmt(notice)} GEUR) et des dépôts à terme de deux ans (${fmt(terme)} GEUR), soit $${texI(M1)} + ${texI(notice)} + ${texI(terme)} = ${texI(M2)}$ GEUR.</li>
 
-            <li>Quant à l'<strong>agrégat M3</strong>, il représente l'agrégat le plus large, englobant M2 et des instruments financiers émis par des établissements financiers et souscrits par des épargnants et investisseurs pour des durées inférieures à deux ans. Ces actifs sont considérés comme relativement disponibles et transférables sur un compte de dépôt à vue pour être utilisés par les acteurs économiques. En décembre ${annee}, l'agrégat M3 agrège donc la somme de M2 (${fmt(M2)} GEUR), des titres d'OPC monétaires (${fmt(opc)} GEUR), des titres donnés en pension livrée (${fmt(pension)} GEUR) et des titres de créance à deux ans (${fmt(titres)} GEUR), soit $${texI(M2)} + ${texI(opc)} + ${texI(pension)} + ${texI(titres)} = ${texI(M3)}$ GEUR.</li>
+            <li>Quant à l'<strong>agrégat M3</strong>, il représente l'agrégat le plus large, englobant M2 et des instruments financiers émis par des établissements financiers et souscrits par des épargnants et investisseurs pour des durées inférieures ou égales à deux ans. Ces actifs sont considérés comme relativement disponibles et transférables sur un compte de dépôt à vue pour être utilisés par les acteurs économiques. En décembre ${annee}, l'agrégat M3 agrège donc la somme de M2 (${fmt(M2)} GEUR), des titres d'OPC monétaires (${fmt(opc)} GEUR), des titres donnés en pension livrée (${fmt(pension)} GEUR) et des titres de créance à deux ans (${fmt(titres)} GEUR), soit $${texI(M2)} + ${texI(opc)} + ${texI(pension)} + ${texI(titres)} = ${texI(M3)}$ GEUR.</li>
 
             <li>En parallèle de cette monnaie détenue par les acteurs économiques, il existe également la base monétaire, également connue sous le nom d'<strong>agrégat M0</strong> ou monnaie de banque centrale. Cette base monétaire est composée de la monnaie fiduciaire (${fmt(fid)} GEUR), à laquelle s'ajoutent les réserves obligatoires et excédentaires que les banques commerciales déposent auprès de la banque centrale (${fmt(reserves)} GEUR), ainsi que les facilités de dépôt (${fmt(facilite)} GEUR). La base monétaire, qui représente donc $${texI(fid)} + ${texI(reserves)} + ${texI(facilite)} = ${texI(M0)}$ GEUR en décembre ${annee}, alimente la masse monétaire par l'intermédiaire de la monnaie fiduciaire et influence la création de monnaie scripturale par les banques commerciales.</li>
         </ul>
@@ -596,7 +596,7 @@ const I18N = {
                 <tr style="background:var(--cream-dark); border-top:2px solid var(--navy);"><td class="txt-left"><strong>M3 — monnaie au sens large</strong></td><td class="amt"><strong>${fmt(M3)}</strong></td></tr>
             </table>
         </div>
-        On notera que les agrégats sont emboîtés ($M1 \\subset M2 \\subset M3$) et que la base monétaire n'en fait pas partie : M0 est un passif de la banque centrale, tandis que M1, M2 et M3 mesurent des engagements du système bancaire vis-à-vis des agents non financiers. En décembre ${annee}, le rapport $M3/M0 \\approx ${texM(M3 / M0, 2)}$ donne une image grossière du multiplicateur monétaire.
+        On notera que les agrégats sont emboîtés ($M1 \\subset M2 \\subset M3$) et que la base monétaire n'entre pas dans cet emboîtement, même si les billets et pièces figurent dans les deux : M0 regroupe des engagements de la seule banque centrale, y compris envers les banques (réserves, facilités de dépôt), tandis que M1, M2 et M3 mesurent la monnaie détenue par les agents non financiers résidents, c'est-à-dire des engagements de l'ensemble des institutions financières monétaires, banque centrale comprise. En décembre ${annee}, le rapport $M3/M0 \\approx ${texM(M3 / M0, 2)}$ donne une image grossière du multiplicateur monétaire.
     </div>`;
 
       return htmlSol;
@@ -674,7 +674,7 @@ const I18N = {
 
             <li>The <strong>M2 aggregate</strong> covers M1 and adds interest-bearing deposits (such as regulated savings accounts, home savings accounts and deposits with an agreed maturity of up to two years) regarded as liquid, that is to say easily transferable to an overnight deposit account for use in the economy. In December ${annee}, the M2 aggregate therefore totals the sum of M1 (${fmt(M1)} EURbn), deposits redeemable at three months' notice (${fmt(notice)} EURbn) and deposits with an agreed maturity of two years (${fmt(terme)} EURbn), that is $${texI(M1)} + ${texI(notice)} + ${texI(terme)} = ${texI(M2)}$ EURbn.</li>
 
-            <li>As for the <strong>M3 aggregate</strong>, it is the broadest aggregate, covering M2 together with financial instruments issued by financial institutions and subscribed by savers and investors for maturities of less than two years. These assets are regarded as relatively available and transferable to an overnight deposit account so as to be used by economic agents. In December ${annee}, the M3 aggregate therefore adds up M2 (${fmt(M2)} EURbn), money market fund shares/units (${fmt(opc)} EURbn), repurchase agreements (${fmt(pension)} EURbn) and debt securities with a maturity of two years (${fmt(titres)} EURbn), that is $${texI(M2)} + ${texI(opc)} + ${texI(pension)} + ${texI(titres)} = ${texI(M3)}$ EURbn.</li>
+            <li>As for the <strong>M3 aggregate</strong>, it is the broadest aggregate, covering M2 together with financial instruments issued by financial institutions and subscribed by savers and investors for maturities of up to two years. These assets are regarded as relatively available and transferable to an overnight deposit account so as to be used by economic agents. In December ${annee}, the M3 aggregate therefore adds up M2 (${fmt(M2)} EURbn), money market fund shares/units (${fmt(opc)} EURbn), repurchase agreements (${fmt(pension)} EURbn) and debt securities with a maturity of two years (${fmt(titres)} EURbn), that is $${texI(M2)} + ${texI(opc)} + ${texI(pension)} + ${texI(titres)} = ${texI(M3)}$ EURbn.</li>
 
             <li>Alongside this money held by economic agents, there is also the monetary base, also known as the <strong>M0 aggregate</strong> or central bank money. This monetary base is composed of currency (${fmt(fid)} EURbn), to which are added the required and excess reserves that commercial banks place with the central bank (${fmt(reserves)} EURbn), as well as the deposit facility (${fmt(facilite)} EURbn). The monetary base, which therefore amounts to $${texI(fid)} + ${texI(reserves)} + ${texI(facilite)} = ${texI(M0)}$ EURbn in December ${annee}, feeds the money supply through currency in circulation and influences the creation of scriptural money by commercial banks.</li>
         </ul>
@@ -691,7 +691,7 @@ const I18N = {
                 <tr style="background:var(--cream-dark); border-top:2px solid var(--navy);"><td class="txt-left"><strong>M3 — broad money</strong></td><td class="amt"><strong>${fmt(M3)}</strong></td></tr>
             </table>
         </div>
-        Note that the aggregates are nested ($M1 \\subset M2 \\subset M3$) and that the monetary base is not part of them: M0 is a liability of the central bank, whereas M1, M2 and M3 measure the liabilities of the banking system towards non-financial agents. In December ${annee}, the ratio $M3/M0 \\approx ${texM(M3 / M0, 2)}$ gives a rough picture of the money multiplier.
+        Note that the aggregates are nested ($M1 \\subset M2 \\subset M3$) and that the monetary base lies outside this nesting, even though banknotes and coins appear in both: M0 gathers liabilities of the central bank alone, including those towards banks (reserves, deposit facility), whereas M1, M2 and M3 measure the money held by resident non-financial agents, that is, liabilities of all monetary financial institutions, the central bank included. In December ${annee}, the ratio $M3/M0 \\approx ${texM(M3 / M0, 2)}$ gives a rough picture of the money multiplier.
     </div>`;
 
       return htmlSol;
@@ -1885,7 +1885,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -1933,7 +1933,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -1948,10 +1948,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2505,9 +2505,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

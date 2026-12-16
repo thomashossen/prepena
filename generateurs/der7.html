@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Finance - Swaps</title>
+<title>Les swaps · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -794,7 +794,7 @@ const I18N = {
     /* ==================== 1. IRS ==================== */
     IRS: {
       context: function(d) {
-        return `Le 1<sup>er</sup> janvier N, une entreprise a contracté un emprunt de ${fN(d.N,0)} euros à taux variable (€STR annuel majoré de ${d.spread} points de base), remboursable <em>in fine</em> dans trois ans, avec paiement annuel des intérêts. À cette même date, l'€STR s'établit à ${fPN(d.estr0,2)}. Afin de se couvrir contre une hausse des taux, l'entreprise conclut simultanément un IRS de maturité trois ans sur un notionnel de ${fN(d.N,0)} euros, en position <em>payeur fixe / receveur variable</em> (€STR annuel). La courbe des taux zéro-coupon OIS observée à la date de mise en place est donnée ci-dessous.`;
+        return `Le 1<sup>er</sup> janvier N, une entreprise a contracté un emprunt de ${fN(d.N,0)} euros à taux variable (€STR annuel majoré de ${d.spread} points de base), remboursable <em>in fine</em> dans trois ans, avec paiement annuel des intérêts. Afin de se couvrir contre une hausse des taux, l'entreprise conclut simultanément un IRS de maturité trois ans sur un notionnel de ${fN(d.N,0)} euros, en position <em>payeur fixe / receveur variable</em> (€STR annuel). La courbe des taux zéro-coupon OIS observée à la date de mise en place est donnée ci-dessous.`;
       },
       table: function(d) {
         return tbl("Courbe zéro-coupon OIS au 1er janvier N",
@@ -805,7 +805,7 @@ const I18N = {
       questions: function(d) {
         return [
           `Calculer le <em>taux par</em> de l'IRS trois ans (<em>swap rate</em> $S$). Vérifier que la valeur de l'IRS est nulle à l'initiation.`,
-          `À la fin de l'année N (un an après la mise en place), l'€STR constaté le 1<sup>er</sup> janvier N était de ${fPN(d.estr0,2)}. Calculer le <em>flux net</em> échangé entre l'entreprise et la banque le 1<sup>er</sup> janvier N+1.`,
+          `À la fin de l'année N (un an après la mise en place), l'€STR composé sur l'année N ressort à ${fPN(d.estr0,2)}. Calculer le <em>flux net</em> échangé entre l'entreprise et la banque le 1<sup>er</sup> janvier N+1.`,
           `La courbe des taux s'est parallèlement déplacée de ${sgn(d.shiftBp)}${Math.abs(d.shiftBp)} points de base un an après la mise en place. Calculer la <em>valeur de marché</em> du <em>swap</em> résiduel (deux ans) pour l'entreprise à cette date.`
         ];
       },
@@ -820,7 +820,7 @@ const I18N = {
 
         /* --- Question 2 --- */
         s += `<div class="calc-box"><div class="sol-q">2. Flux net échangé au 1<sup>er</sup> janvier N+1</div>`;
-        s += `Le taux variable de la première période a été fixé à la mise en place, au niveau de l'€STR constaté le 1<sup>er</sup> janvier N, soit ${fPN(d.estr0,2)}. L'entreprise <em>paie fixe</em> : elle verse $${fT(d.N,0)} \\times ${fPT(d.S,3)} = ${fT(d.fixPay,0)}$ euros. Elle <em>reçoit variable</em> : elle perçoit $${fT(d.N,0)} \\times ${fPT(d.estr0,2)} = ${fT(d.fltRec,0)}$ euros. Le flux net échangé est donc la différence entre les deux, à savoir $${fT(d.fixPay,0)} - ${fT(d.fltRec,0)} = ${fT(Math.abs(d.net),0)}$ euros. `;
+        s += `Le taux variable de la première période est l'€STR composé sur l'année N, connu en fin de période, soit ${fPN(d.estr0,2)} ; c'est cette convention (paiement en fin de période d'un taux constaté sur la période) qui permet de valoriser la jambe variable par $N\\,(1 - P(0,3))$ à la question précédente. L'entreprise <em>paie fixe</em> : elle verse $${fT(d.N,0)} \\times ${fPT(d.S,3)} = ${fT(d.fixPay,0)}$ euros. Elle <em>reçoit variable</em> : elle perçoit $${fT(d.N,0)} \\times ${fPT(d.estr0,2)} = ${fT(d.fltRec,0)}$ euros. Le flux net échangé est donc la différence entre les deux, à savoir $${fT(d.fixPay,0)} - ${fT(d.fltRec,0)} = ${fT(Math.abs(d.net),0)}$ euros. `;
         if (d.net > 0) {
           s += `Ce flux est <span class="neg">versé par l'entreprise</span> à la banque : il représente le coût immédiat de la couverture, l'entreprise servant un taux fixe supérieur au taux variable, lequel n'a pas (encore) monté. `;
         } else {
@@ -894,7 +894,7 @@ const I18N = {
         s += (d.S1 < d.S0)
           ? `l'appréciation du dollar ($S$ passe de ${fT(d.S0,2)} à ${fT(d.S1,2)} USD/EUR, soit moins de dollars par euro) <span class="pos">augmente</span>, une fois convertie en euros, la valeur de la jambe USD reçue. `
           : `la dépréciation du dollar ($S$ passe de ${fT(d.S0,2)} à ${fT(d.S1,2)} USD/EUR, soit davantage de dollars par euro) <span class="neg">diminue</span>, une fois convertie en euros, la valeur de la jambe USD reçue. `;
-        s += `Au net, le <em>swap</em> affiche une ${d.V>0?'plus-value':'moins-value'} latente de ${fN(Math.abs(d.V),0)} EUR. Cela illustre le risque résiduel de change que porte le <em>mark-to-market</em> du <em>swap</em>, alors même que les notionnels sont contractuellement figés au taux initial $S_0$ : la couverture est parfaite en flux, mais non en valeur instantanée.</div>`;
+        s += `Au net, le <em>swap</em> affiche une ${d.V>0?'plus-value':'moins-value'} latente de ${fN(Math.abs(d.V),0)} EUR. Cette variation n'est pas un défaut de couverture : l'effet de change sur le <em>swap</em> est exactement compensé par la variation, en euros, de la valeur de la dette en dollars, dont la jambe USD reproduit les flux ; seul subsiste, pour la position globale, l'effet des taux EUR, propre à toute dette à taux fixe en euros.</div>`;
         return s;
       }
     },
@@ -947,7 +947,7 @@ const I18N = {
         s += `L'<em>upfront</em> est la valeur actuelle de l'écart entre la jambe de défaut et la jambe prime évaluée au coupon contractuel :`;
         s += `<div class="math-formula">\\[ \\mathrm{Upfront} = \\mathrm{DL} - \\mathrm{PL}(${d.cpn}\\,\\text{pb}) = ${fT(d.DL,0)} - ${fT(d.PL,0)} \\approx ${d.upf>0?'+':'-'}${fT(Math.abs(d.upf),0)}~\\text{EUR} \\]</div>`;
         if (d.upf > 0) {
-          s += `Le <em>fair spread</em> est de ${d.s} points de base alors que le coupon standardisé n'est que de ${d.cpn} points de base. Le vendeur de protection reçoit donc un coupon trop faible au regard du risque pris : il exige en compensation un paiement initial de la part de l'acheteur. L'<em>upfront</em> est positif : <span class="neg">l'acheteur de protection verse ${fN(Math.abs(d.upf),0)} EUR au vendeur</span> lors de la mise en place du contrat, puis ${d.cpn} points de base annuels pendant ${fW(d.M)} ans. Ce montant compense exactement le fait que le vendeur accepte un coupon de ${d.cpn} points de base alors que le risque de l'entité en justifierait ${d.s} : sans cet <em>upfront</em>, le vendeur subirait une perte certaine en valeur présente de ${fN(Math.abs(d.upf),0)} EUR.`;
+          s += `Le <em>fair spread</em> est de ${d.s} points de base alors que le coupon standardisé n'est que de ${d.cpn} points de base. Le vendeur de protection reçoit donc un coupon trop faible au regard du risque pris : il exige en compensation un paiement initial de la part de l'acheteur. L'<em>upfront</em> est positif : <span class="neg">l'acheteur de protection verse ${fN(Math.abs(d.upf),0)} EUR au vendeur</span> lors de la mise en place du contrat, puis ${d.cpn} points de base annuels pendant ${fW(d.M)} ans. Ce montant compense exactement le fait que le vendeur accepte un coupon de ${d.cpn} points de base alors que le risque de l'entité en justifierait ${d.s} : sans cet <em>upfront</em>, le vendeur subirait une perte espérée, en valeur présente, de ${fN(Math.abs(d.upf),0)} EUR.`;
         } else {
           s += `Le <em>fair spread</em> n'est que de ${d.s} points de base alors que le coupon standardisé s'élève à ${d.cpn} points de base. Le vendeur de protection reçoit donc un coupon supérieur au risque effectivement porté : c'est lui qui doit compenser l'acheteur à l'entrée. L'<em>upfront</em> est négatif : <span class="pos">le vendeur de protection verse ${fN(Math.abs(d.upf),0)} EUR à l'acheteur</span> lors de la mise en place du contrat, l'acheteur payant ensuite ${d.cpn} points de base annuels pendant ${fW(d.M)} ans. Ce montant compense exactement le fait que l'acheteur s'engage à servir un coupon de ${d.cpn} points de base alors que le risque de l'entité n'en justifierait que ${d.s}.`;
         }
@@ -986,8 +986,8 @@ const I18N = {
         s += `<div class="math-formula">\\[ \\begin{aligned} K^{*} &= \\frac{F(0,T_1)P(0,T_1) + F(0,T_2)P(0,T_2) + F(0,T_3)P(0,T_3)}{P(0,T_1) + P(0,T_2) + P(0,T_3)}\\\\ &= \\frac{${fT(d.FP[0],3)} + ${fT(d.FP[1],3)} + ${fT(d.FP[2],3)}}{${fT(d.P[0],5)} + ${fT(d.P[1],5)} + ${fT(d.P[2],5)}} = \\frac{${fT(d.sumFP,3)}}{${fT(d.sumP,5)}} \\approx ${fT(d.K,2)} \\end{aligned} \\]</div>`;
         s += `Le raffineur paiera donc un prix fixe de ${fN(d.K,2)} dollars le baril, `;
         s += d.back
-          ? `légèrement inférieur au prix spot actuel de ${fN(d.S0,2)} dollars, ce qui reflète la structure en <em>backwardation</em> de la courbe : le marché anticipe une baisse des prix <em>forward</em> sur les neuf prochains mois.`
-          : `supérieur au prix spot actuel de ${fN(d.S0,2)} dollars, ce qui reflète la structure en <em>contango</em> de la courbe : le marché anticipe une hausse des prix <em>forward</em> sur les neuf prochains mois, laquelle intègre notamment les coûts de portage et de stockage.`;
+          ? `légèrement inférieur au prix spot actuel de ${fN(d.S0,2)} dollars, ce qui reflète la structure en <em>backwardation</em> de la courbe : les prix à terme décroissent avec l'échéance, le rendement d'opportunité (<em>convenience yield</em>) de la détention physique l'emportant sur les coûts de portage et de stockage.`
+          : `supérieur au prix spot actuel de ${fN(d.S0,2)} dollars, ce qui reflète la structure en <em>contango</em> de la courbe : les prix à terme croissent avec l'échéance, sous l'effet des coûts de portage et de stockage.`;
         s += `</div>`;
 
         /* --- Question 2 --- */
@@ -1073,7 +1073,7 @@ const I18N = {
     /* ==================== 1. IRS ==================== */
     IRS: {
       context: function(d) {
-        return `On January 1, N, a company took out a ${fN(d.N,0)} euro floating-rate loan (annual €STR plus ${d.spread} basis points), repayable <em>in fine</em> in three years, with annual interest payments. On that same date, €STR stands at ${fPN(d.estr0,2)}. In order to hedge against a rise in interest rates, the company simultaneously enters into a three-year IRS on a notional of ${fN(d.N,0)} euros, as a <em>fixed-rate payer / floating-rate receiver</em> (annual €STR). The OIS zero-coupon yield curve observed at inception is given below.`;
+        return `On January 1, N, a company took out a ${fN(d.N,0)} euro floating-rate loan (annual €STR plus ${d.spread} basis points), repayable <em>in fine</em> in three years, with annual interest payments. In order to hedge against a rise in interest rates, the company simultaneously enters into a three-year IRS on a notional of ${fN(d.N,0)} euros, as a <em>fixed-rate payer / floating-rate receiver</em> (annual €STR). The OIS zero-coupon yield curve observed at inception is given below.`;
       },
       table: function(d) {
         return tbl("OIS zero-coupon curve on January 1, N",
@@ -1085,7 +1085,7 @@ const I18N = {
       questions: function(d) {
         return [
           `Compute the <em>par rate</em> of the three-year IRS (<em>swap rate</em> $S$). Verify that the value of the IRS is zero at inception.`,
-          `At the end of year N (one year after inception), the €STR observed on January 1, N was ${fPN(d.estr0,2)}. Compute the <em>net cash flow</em> exchanged between the company and the bank on January 1, N+1.`,
+          `At the end of year N (one year after inception), €STR compounded over year N comes out at ${fPN(d.estr0,2)}. Compute the <em>net cash flow</em> exchanged between the company and the bank on January 1, N+1.`,
           `The yield curve has shifted in parallel by ${sgn(d.shiftBp)}${Math.abs(d.shiftBp)} basis points one year after inception. Compute the <em>market value</em> of the residual (two-year) <em>swap</em> for the company at that date.`
         ];
       },
@@ -1098,7 +1098,7 @@ const I18N = {
         s += `We then verify that the value of the fixed leg is $V_{\\mathrm{fix}}(0) = ${fT(d.N,0)} \\times ${fPT(d.S,3)}\\times ${fT(d.A,5)} \\approx ${fT(d.Vfix,0)}$ euros. Likewise, the value of the floating leg is $V_{\\mathrm{flt}}(0) = ${fT(d.N,0)} \\times(1 - ${fT(d.P[2],5)}) = ${fT(d.N,0)} \\times ${fT(1-d.P[2],5)} \\approx ${fT(d.Vflt,0)}$ euros. The residual difference of ${fN(d.gap,0)} euros stems solely from rounding the par rate to three decimals: the value of the <em>swap</em> is indeed zero at inception.</div>`;
 
         s += `<div class="calc-box"><div class="sol-q">2. Net cash flow exchanged on January 1, N+1</div>`;
-        s += `The floating rate for the first period was set at inception, at the €STR observed on January 1, N, that is ${fPN(d.estr0,2)}. The company <em>pays fixed</em>: it pays $${fT(d.N,0)} \\times ${fPT(d.S,3)} = ${fT(d.fixPay,0)}$ euros. It <em>receives floating</em>: it collects $${fT(d.N,0)} \\times ${fPT(d.estr0,2)} = ${fT(d.fltRec,0)}$ euros. The net cash flow exchanged is therefore the difference between the two, namely $${fT(d.fixPay,0)} - ${fT(d.fltRec,0)} = ${fT(Math.abs(d.net),0)}$ euros. `;
+        s += `The floating rate for the first period is €STR compounded over year N, known at the end of the period, that is ${fPN(d.estr0,2)}; this convention (payment at the end of the period of a rate observed over the period) is what allows the floating leg to be valued at $N\\,(1 - P(0,3))$ in the previous question. The company <em>pays fixed</em>: it pays $${fT(d.N,0)} \\times ${fPT(d.S,3)} = ${fT(d.fixPay,0)}$ euros. It <em>receives floating</em>: it collects $${fT(d.N,0)} \\times ${fPT(d.estr0,2)} = ${fT(d.fltRec,0)}$ euros. The net cash flow exchanged is therefore the difference between the two, namely $${fT(d.fixPay,0)} - ${fT(d.fltRec,0)} = ${fT(Math.abs(d.net),0)}$ euros. `;
         if (d.net > 0) {
           s += `This flow is <span class="neg">paid by the company</span> to the bank: it represents the immediate cost of the hedge, the company servicing a fixed rate above the floating rate, which has not (yet) risen. `;
         } else {
@@ -1168,7 +1168,7 @@ const I18N = {
         s += (d.S1 < d.S0)
           ? `the appreciation of the dollar ($S$ moving from ${fT(d.S0,2)} to ${fT(d.S1,2)} USD/EUR, that is fewer dollars per euro) <span class="pos">increases</span>, once converted into euros, the value of the USD leg received. `
           : `the depreciation of the dollar ($S$ moving from ${fT(d.S0,2)} to ${fT(d.S1,2)} USD/EUR, that is more dollars per euro) <span class="neg">reduces</span>, once converted into euros, the value of the USD leg received. `;
-        s += `On a net basis, the <em>swap</em> shows an unrealised ${d.V>0?'gain':'loss'} of ${fN(Math.abs(d.V),0)} EUR. This illustrates the residual currency risk carried by the <em>mark-to-market</em> of the <em>swap</em>, even though the notionals are contractually fixed at the initial rate $S_0$: the hedge is perfect in cash-flow terms, but not in instantaneous value.</div>`;
+        s += `On a net basis, the <em>swap</em> shows an unrealised ${d.V>0?'gain':'loss'} of ${fN(Math.abs(d.V),0)} EUR. This change is not a hedging failure: the currency effect on the <em>swap</em> is exactly offset by the change, in euros, in the value of the dollar debt, whose flows the USD leg replicates; for the overall position, only the effect of EUR rates remains, as for any fixed-rate euro debt.</div>`;
         return s;
       }
     },
@@ -1217,7 +1217,7 @@ const I18N = {
         s += `The <em>upfront</em> is the present value of the gap between the default leg and the premium leg valued at the contractual coupon:`;
         s += `<div class="math-formula">\\[ \\mathrm{Upfront} = \\mathrm{DL} - \\mathrm{PL}(${d.cpn}\\,\\text{bp}) = ${fT(d.DL,0)} - ${fT(d.PL,0)} \\approx ${d.upf>0?'+':'-'}${fT(Math.abs(d.upf),0)}~\\text{EUR} \\]</div>`;
         if (d.upf > 0) {
-          s += `The <em>fair spread</em> is ${d.s} basis points whereas the standardised coupon is only ${d.cpn} basis points. The protection seller therefore receives a coupon that is too low relative to the risk taken: in compensation, he demands an upfront payment from the buyer. The <em>upfront</em> is positive: <span class="neg">the protection buyer pays ${fN(Math.abs(d.upf),0)} EUR to the seller</span> when the contract is struck, then ${d.cpn} basis points annually for ${fW(d.M)} years. This amount exactly compensates the fact that the seller accepts a coupon of ${d.cpn} basis points when the entity's risk would warrant ${d.s}: without this <em>upfront</em>, the seller would incur a certain present-value loss of ${fN(Math.abs(d.upf),0)} EUR.`;
+          s += `The <em>fair spread</em> is ${d.s} basis points whereas the standardised coupon is only ${d.cpn} basis points. The protection seller therefore receives a coupon that is too low relative to the risk taken: in compensation, he demands an upfront payment from the buyer. The <em>upfront</em> is positive: <span class="neg">the protection buyer pays ${fN(Math.abs(d.upf),0)} EUR to the seller</span> when the contract is struck, then ${d.cpn} basis points annually for ${fW(d.M)} years. This amount exactly compensates the fact that the seller accepts a coupon of ${d.cpn} basis points when the entity's risk would warrant ${d.s}: without this <em>upfront</em>, the seller would incur an expected present-value loss of ${fN(Math.abs(d.upf),0)} EUR.`;
         } else {
           s += `The <em>fair spread</em> is only ${d.s} basis points whereas the standardised coupon amounts to ${d.cpn} basis points. The protection seller therefore receives a coupon above the risk actually borne: it is he who must compensate the buyer at inception. The <em>upfront</em> is negative: <span class="pos">the protection seller pays ${fN(Math.abs(d.upf),0)} EUR to the buyer</span> when the contract is struck, the buyer then paying ${d.cpn} basis points annually for ${fW(d.M)} years. This amount exactly compensates the fact that the buyer undertakes to service a coupon of ${d.cpn} basis points when the entity's risk would warrant only ${d.s}.`;
         }
@@ -1255,8 +1255,8 @@ const I18N = {
         s += `<div class="math-formula">\\[ \\begin{aligned} K^{*} &= \\frac{F(0,T_1)P(0,T_1) + F(0,T_2)P(0,T_2) + F(0,T_3)P(0,T_3)}{P(0,T_1) + P(0,T_2) + P(0,T_3)}\\\\ &= \\frac{${fT(d.FP[0],3)} + ${fT(d.FP[1],3)} + ${fT(d.FP[2],3)}}{${fT(d.P[0],5)} + ${fT(d.P[1],5)} + ${fT(d.P[2],5)}} = \\frac{${fT(d.sumFP,3)}}{${fT(d.sumP,5)}} \\approx ${fT(d.K,2)} \\end{aligned} \\]</div>`;
         s += `The refiner will therefore pay a fixed price of ${fN(d.K,2)} dollars per barrel, `;
         s += d.back
-          ? `slightly below the current spot price of ${fN(d.S0,2)} dollars, which reflects the <em>backwardation</em> structure of the curve: the market anticipates a decline in <em>forward</em> prices over the next nine months.`
-          : `above the current spot price of ${fN(d.S0,2)} dollars, which reflects the <em>contango</em> structure of the curve: the market anticipates a rise in <em>forward</em> prices over the next nine months, which notably incorporates carry and storage costs.`;
+          ? `slightly below the current spot price of ${fN(d.S0,2)} dollars, which reflects the <em>backwardation</em> structure of the curve: forward prices decline with maturity, as the convenience yield of physical holdings outweighs carry and storage costs.`
+          : `above the current spot price of ${fN(d.S0,2)} dollars, which reflects the <em>contango</em> structure of the curve: forward prices rise with maturity, reflecting carry and storage costs.`;
         s += `</div>`;
 
         s += `<div class="calc-box"><div class="sol-q">2. Net cash flow at settlement $T_1$ and effective price</div>`;
@@ -2592,7 +2592,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2640,7 +2640,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2655,10 +2655,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -3212,9 +3212,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

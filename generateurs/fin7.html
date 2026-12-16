@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Analyse Financière - Plan de financement</title>
+<title>Le plan de financement · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -663,7 +663,7 @@ const I18N = {
         <div class="math-formula">\\[a = ${texI(D.E1)} \\times \\frac{${texD(D.i,4)}}{1 - (1 + ${texD(D.i,4)})^{-2}} = ${texI(D.annu)}\\ \\text{euros}\\]</div>
         ${loanTable(D, 'fr')}
         La lecture ligne à ligne mérite d'être détaillée. La première année, les intérêts de ${M(D.int[0])} ne sont pas versés mais capitalisés : le capital dû passe de ${M(D.E)} à ${M(D.E1)}. La deuxième année, les intérêts s'élèvent à ${M(D.int[1])} et l'amortissement du capital au solde de l'annuité, soit $${texI(D.annu)} - ${texI(D.int[1])} = ${texI(D.amort[1])}$ euros ; il reste alors ${M(D.crdFin[1])} à rembourser. La troisième année liquide le prêt : les intérêts ressortent à ${M(D.int[2])} et l'amortissement à ${M(D.amort[2])}, la valeur nette devenant nulle.<br><br>
-        <em>Une précision de méthode.</em> Les intérêts capitalisés de la première année ne sont pas décaissés ; conformément à la convention retenue dans cet exercice, ils ne sont pas non plus retenus dans le calcul du résultat de N + 1 — en toute rigueur comptable, ils constitueraient une charge financière à rattacher à l'exercice, ce qui minorerait légèrement la CAF de N + 1 sans modifier la trésorerie.
+        <em>Une précision de méthode.</em> Les intérêts capitalisés de la première année ne sont pas décaissés ; conformément à la convention retenue dans cet exercice, ils ne sont pas non plus retenus dans le calcul du résultat de N + 1 — en toute rigueur comptable, ils constitueraient une charge financière à rattacher à l'exercice, ce qui minorerait légèrement la CAF de N + 1, la trésorerie n'étant affectée que par l'économie d'impôt correspondante.
       </div>`;
 
       s += `<div class="calc-box">
@@ -678,7 +678,7 @@ const I18N = {
 
       s += `<div class="calc-box">
         <span class="sol-sub">6. Commentaire</span>
-        <strong>L'équilibre.</strong> Le plan définitif est équilibré au sens strict, puisque la trésorerie prévisionnelle est positive à la clôture de chacun des trois exercices, et il améliore la position de chaque année par rapport au plan initial. Le montage combine deux leviers de nature différente : l'emprunt apporte une ressource durable de ${M(D.E)}, tandis que le crédit-bail réduit l'emploi de ${M(D.INV1 - D.INV2)} en transformant un investissement en charge étalée. Le second levier est souvent le plus efficace, parce qu'il agit sur le haut du plan sans alourdir l'endettement affiché.<br><br>
+        <strong>L'équilibre.</strong> Le plan définitif est équilibré au sens strict, puisque la trésorerie prévisionnelle est positive à la clôture de chacun des trois exercices, et il améliore la position de chaque année par rapport au plan initial. Le montage combine deux leviers de nature différente : l'emprunt apporte une ressource durable de ${M(D.E)}, tandis que le crédit-bail réduit l'emploi de ${M(D.INV1 - D.INV2)} en transformant un investissement en charge étalée. Le second levier est souvent le plus efficace, parce qu'il agit sur le haut du plan sans alourdir l'endettement affiché dans les comptes sociaux (les normes IFRS inscrivent en revanche ce contrat au bilan).<br><br>
         <strong>La marge de sécurité.</strong> Un plan tout juste équilibré reste fragile, car il repose sur des prévisions. Les banquiers attendent pour cette raison que l'excédent des ressources sur les emplois représente au moins 15 à 20 % de la capacité d'autofinancement de la première année, cet excédent devant croître les années suivantes. Ici :
         <div class="math-formula">\\[\\frac{${texI(D.planDef.ecart[0])}}{${texI(D.CAF2[0])}} = ${texD(D.ratio1*100,2)}\\,\\%\\]</div>
         ${D.ratio1 >= 0.15
@@ -691,7 +691,7 @@ const I18N = {
 
       s += `<div class="persp-box">
         <span class="sol-sub">Pour aller plus loin — un document de négociation avant d'être un document comptable</span>
-        Le plan de financement n'est pas un état de synthèse : il ne figure dans aucun référentiel comptable et n'obéit à aucun format normalisé. Il n'en est pas moins, dans certains cas, obligatoire : dans le cadre de la prévention des difficultés des entreprises, les sociétés dépassant trois cents salariés ou dix-huit millions d'euros de chiffre d'affaires hors taxes doivent établir chaque année un plan de financement prévisionnel, aux côtés d'un compte de résultat prévisionnel, d'une situation de l'actif réalisable et disponible et d'un tableau de financement. Le législateur y voit un instrument d'alerte : une entreprise qui construit sérieusement son plan voit venir ses difficultés avant son banquier.
+        Le plan de financement n'est pas un état de synthèse : il ne figure dans aucun référentiel comptable et n'obéit à aucun format normalisé. Il n'en est pas moins, dans certains cas, obligatoire : dans le cadre de la prévention des difficultés des entreprises, les sociétés comptant au moins trois cents salariés ou réalisant au moins dix-huit millions d'euros de chiffre d'affaires hors taxes doivent établir chaque année un plan de financement prévisionnel, aux côtés d'un compte de résultat prévisionnel, d'une situation de l'actif réalisable et disponible et d'un tableau de financement. Le législateur y voit un instrument d'alerte : une entreprise qui construit sérieusement son plan voit venir ses difficultés avant son banquier.
         <p style="margin-top:.8rem;">Sa fonction première reste toutefois la négociation. Présenter simultanément un plan initial déséquilibré et un plan définitif équilibré n'est pas un artifice de présentation : c'est la démonstration la plus directe de l'utilité du concours sollicité. Le prêteur voit exactement ce que son financement change, et il vérifie du même coup que les remboursements qu'il attend sont couverts par les ressources du plan. C'est aussi pourquoi le plan doit intégrer <em>toutes</em> les conséquences du financement demandé — les intérêts nets d'impôt dans la CAF, le remboursement du capital en emplois, et, le cas échéant, les distributions supplémentaires que la croissance attendue rendra possibles.</p>
         <p style="margin-top:.8rem;">Deux pièges reviennent systématiquement. Le premier est de faire figurer les intérêts à la fois dans les emplois et dans la capacité d'autofinancement : ils sont déjà déduits du résultat, et seul le remboursement du capital constitue un emploi. Le second est de confondre le niveau et la variation du besoin en fonds de roulement : le plan ne finance que l'accroissement du besoin, un besoin constant d'une année sur l'autre n'appelant aucune ressource nouvelle. Une erreur sur l'un ou l'autre point fausse l'ensemble du document, et c'est précisément sur ces deux points que porte le regard d'un correcteur — comme celui d'un analyste crédit.</p>
       </div>`;
@@ -830,7 +830,7 @@ const I18N = {
         <div class="math-formula">\\[a = ${texI(D.E1)} \\times \\frac{${texD(D.i,4)}}{1 - (1 + ${texD(D.i,4)})^{-2}} = ${texI(D.annu)}\\ \\text{euros}\\]</div>
         ${loanTable(D, 'en')}
         The interest total, ${M(D.int[0] + D.int[1] + D.int[2])}, includes the ${M(D.int[0])} capitalised in the first year: it is the true cost of the loan, equal to the sum of the instalments less the amount borrowed. The line-by-line reading is worth setting out. In the first year, interest of ${M(D.int[0])} is not paid but capitalised: the capital owed rises from ${M(D.E)} to ${M(D.E1)}. In the second year, interest amounts to ${M(D.int[1])} and the principal repayment to the balance of the instalment, that is $${texI(D.annu)} - ${texI(D.int[1])} = ${texI(D.amort[1])}$ euros; ${M(D.crdFin[1])} then remains outstanding. The third year clears the loan: interest comes to ${M(D.int[2])} and the principal repayment to ${M(D.amort[2])}, leaving a nil balance.<br><br>
-        <em>A methodological note.</em> The capitalised interest of the first year is not paid out; in line with the convention adopted in this exercise, it is not included in the computation of the N + 1 result either — in strict accounting terms it would be a financial expense to be allocated to that year, which would slightly reduce the N + 1 cash flow capacity without changing the cash position.
+        <em>A methodological note.</em> The capitalised interest of the first year is not paid out; in line with the convention adopted in this exercise, it is not included in the computation of the N + 1 result either — in strict accounting terms it would be a financial expense to be allocated to that year, which would slightly reduce the N + 1 cash flow capacity, the cash position being affected only by the corresponding tax saving.
       </div>`;
 
       s += `<div class="calc-box">
@@ -845,7 +845,7 @@ const I18N = {
 
       s += `<div class="calc-box">
         <span class="sol-sub">6. Commentary</span>
-        <strong>Balance.</strong> The final plan is balanced in the strict sense, since forecast cash is positive at the close of each of the three years, and it improves every year's position relative to the initial plan. The arrangement combines two levers of different natures: the loan brings in a long-term resource of ${M(D.E)}, while the finance lease cuts the use of funds by ${M(D.INV1 - D.INV2)} by turning an investment into a spread charge. The second lever is often the more effective, because it acts on the top of the plan without increasing reported debt.<br><br>
+        <strong>Balance.</strong> The final plan is balanced in the strict sense, since forecast cash is positive at the close of each of the three years, and it improves every year's position relative to the initial plan. The arrangement combines two levers of different natures: the loan brings in a long-term resource of ${M(D.E)}, while the finance lease cuts the use of funds by ${M(D.INV1 - D.INV2)} by turning an investment into a spread charge. The second lever is often the more effective, because it acts on the top of the plan without increasing the debt reported in the statutory accounts (IFRS, by contrast, brings the lease onto the balance sheet).<br><br>
         <strong>The safety margin.</strong> A plan that is only just balanced remains fragile, since it rests on forecasts. Bankers therefore expect the excess of resources over uses to represent at least 15 to 20% of the first year's cash flow capacity, that excess being expected to grow in later years. Here:
         <div class="math-formula">\\[\\frac{${texI(D.planDef.ecart[0])}}{${texI(D.CAF2[0])}} = ${texD(D.ratio1*100,2)}\\,\\%\\]</div>
         ${D.ratio1 >= 0.15
@@ -858,7 +858,7 @@ const I18N = {
 
       s += `<div class="persp-box">
         <span class="sol-sub">Going further — a negotiating document before it is an accounting one</span>
-        The financing plan is not a financial statement: it appears in no accounting framework and follows no standardised format. It is nonetheless mandatory in some cases: under the rules on the prevention of business difficulties, companies exceeding three hundred employees or eighteen million euros of revenue excluding tax must draw up a forecast financing plan each year, alongside a forecast income statement, a statement of realisable and available assets, and a statement of sources and applications of funds. The legislator sees it as an early-warning instrument: a company that builds its plan seriously sees its difficulties coming before its banker does.
+        The financing plan is not a financial statement: it appears in no accounting framework and follows no standardised format. It is nonetheless mandatory in some cases: under the rules on the prevention of business difficulties, companies with at least three hundred employees or at least eighteen million euros of revenue excluding tax must draw up a forecast financing plan each year, alongside a forecast income statement, a statement of realisable and available assets, and a statement of sources and applications of funds. The legislator sees it as an early-warning instrument: a company that builds its plan seriously sees its difficulties coming before its banker does.
         <p style="margin-top:.8rem;">Its primary function, however, remains negotiation. Presenting an unbalanced initial plan and a balanced final plan side by side is no presentational trick: it is the most direct demonstration of the usefulness of the facility applied for. The lender sees exactly what its funding changes, and checks at the same time that the repayments it expects are covered by the plan's resources. This is also why the plan must reflect <em>all</em> the consequences of the funding requested — after-tax interest within cash flow capacity, principal repayment among uses, and, where applicable, the additional distributions that the expected growth will make possible.</p>
         <p style="margin-top:.8rem;">Two pitfalls recur without fail. The first is to show interest both among uses and within cash flow capacity: it has already been deducted from profit, and only the principal repayment is a use of funds. The second is to confuse the level and the change of working capital requirement: the plan funds only the increase in the requirement, a requirement that is constant from one year to the next calling for no new resource. An error on either point distorts the whole document, and it is precisely on those two points that a marker's eye — like a credit analyst's — will fall.</p>
       </div>`;
@@ -2328,7 +2328,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2376,7 +2376,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2391,10 +2391,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2948,9 +2948,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

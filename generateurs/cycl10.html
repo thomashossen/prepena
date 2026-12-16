@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Macroéconomie - Le rôle des anticipations</title>
+<title>Le rôle des anticipations · Prép’ENA</title>
 <script>window.MathJax=window.MathJax||{};window.MathJax.options=window.MathJax.options||{};window.MathJax.options.enableAssistiveMml=true;</script>
 <script id="MathJax-script" async src="../assets/vendor/mathjax/tex-mml-chtml.js"></script>
 <script>
@@ -602,7 +602,7 @@ const I18N = {
           \\end{aligned}\\]</div>
           Comme $y_{t-1} = \\overline{y}$, on obtient donc $y_t - y_{t-1} = ${fcoef(P.kappa, "(\\mu_2 - \\mu_1)")} > 0$. Autrement dit, sous anticipations myopes, le choc monétaire a un effet réel positif : comme les agents n'anticipent pas l'accélération de l'inflation, la hausse des prix surprend les offreurs de travail, ce qui stimule l'emploi et la production au-delà de leur niveau naturel.</li>
           <li><strong>Anticipations rationnelles</strong> ($p^a_t = \\mathbb{E}_{t-1}[p_t]$). La banque centrale a annoncé en $t-1$ le passage à $\\mu_2$, de sorte que $m_t = m_{t-1} + \\mu_2$ est parfaitement connu des agents dès $t-1$. En prenant l'espérance conditionnelle en $t-1$ de l'équation de prix d'équilibre $p_t = ${fcoef(P.c1, "m_t")} - ${fcoef(P.invApg, "\\overline{y}")} + ${fcoef(P.lam, "p^a_t")}$, il vient donc $\\mathbb{E}_{t-1}[p_t] = ${fcoef(P.c1, "\\mathbb{E}_{t-1}[m_t]")} - ${fcoef(P.invApg, "\\overline{y}")} + ${fcoef(P.lam, "p^a_t")}$. Comme $m_t$ est connu avec certitude en $t-1$, on a $\\mathbb{E}_{t-1}[m_t] = m_t$. En posant $p^a_t = \\mathbb{E}_{t-1}[p_t]$ et en substituant, on obtient $p^a_t = ${fcoef(P.c1, "m_t")} - ${fcoef(P.invApg, "\\overline{y}")} + ${fcoef(P.lam, "p^a_t")}$, c'est-à-dire $${fcoef(P.c1, "p^a_t")} = ${fcoef(P.c1, "m_t")} - ${fcoef(P.invApg, "\\overline{y}")}$, soit encore $p^a_t = m_t - ${P.ybarOverG}$. En substituant dans l'expression du produit d'équilibre, on obtient par suite $y_t = ${fcoef(P.c1, "\\overline{y}")} + ${fcoef(P.kappa, "(m_t - p^a_t)")} = ${fcoef(P.c1, "\\overline{y}")} + ${fcoef(P.lam, "\\overline{y}")} = \\overline{y}$. Comme $y_{t-1} = \\overline{y}$, on obtient donc $y_t - y_{t-1} = 0$. Autrement dit, sous anticipations rationnelles, le choc monétaire est sans effet réel : les agents, parfaitement informés de l'annonce, anticipent exactement la hausse des prix, ce qui neutralise toute surprise inflationniste et maintient le produit à son niveau naturel.</li>
-          <li>Les deux résultats illustrent la proposition d'inefficacité de la politique monétaire de Sargent et Wallace (1981). Sous anticipations myopes, les agents forment leurs anticipations à partir de l'information passée ($\\pi^a_t = \\pi_{t-1} = \\mu_1$) sans tenir compte de l'annonce de la banque centrale : l'accélération monétaire génère alors une surprise inflationniste $\\pi_t - \\pi^a_t = \\mu_2 - \\mu_1 > 0$, qui stimule transitoirement l'emploi et le produit au-delà de leurs niveaux naturels d'un montant $${fcoef(P.kappa, "(\\mu_2 - \\mu_1)")}$. Sous anticipations rationnelles en revanche, les agents exploitent toute l'information disponible en $t-1$, incluant l'annonce de la banque centrale : ils anticipent correctement le nouveau niveau des prix dès $t$, de sorte que $p_t = p^a_t$ et que l'emploi reste à $\\overline{n}$. La politique monétaire anticipée est ainsi totalement neutre sur le plan réel. Ce résultat met en évidence le rôle central de la crédibilité de la banque centrale : si les agents croient et comprennent l'annonce, la politique monétaire ne peut exploiter d'arbitrage entre inflation et chômage.</li>
+          <li>Les deux résultats illustrent la proposition d'inefficacité de la politique monétaire de Sargent et Wallace (1975). Sous anticipations myopes, les agents forment leurs anticipations à partir de l'information passée ($\\pi^a_t = \\pi_{t-1} = \\mu_1$) sans tenir compte de l'annonce de la banque centrale : l'accélération monétaire génère alors une surprise inflationniste $\\pi_t - \\pi^a_t = ${fcoef(fsub(fr(1, 1), P.kappa), "(\\mu_2 - \\mu_1)")} > 0$, qui porte transitoirement l'emploi et le produit au-delà de leurs niveaux naturels, le produit de $${fcoef(P.kappa, "(\\mu_2 - \\mu_1)")}$. Sous anticipations rationnelles en revanche, les agents exploitent toute l'information disponible en $t-1$, incluant l'annonce de la banque centrale : ils anticipent correctement le nouveau niveau des prix dès $t$, de sorte que $p_t = p^a_t$ et que l'emploi reste à $\\overline{n}$. La politique monétaire anticipée est ainsi totalement neutre sur le plan réel. Ce résultat met en évidence le rôle central de la crédibilité de la banque centrale : si les agents croient et comprennent l'annonce, la politique monétaire ne peut exploiter d'arbitrage entre inflation et chômage.</li>
         </ol></li>`; }
     ]
   },
@@ -699,7 +699,7 @@ const I18N = {
           \\end{aligned}\\]</div>
           Since $y_{t-1} = \\overline{y}$, we therefore obtain $y_t - y_{t-1} = ${fcoef(P.kappa, "(\\mu_2 - \\mu_1)")} > 0$. In other words, under myopic expectations, the monetary shock has a positive real effect: since agents do not anticipate the acceleration of inflation, the price increase surprises labour suppliers, which stimulates employment and output beyond their natural levels.</li>
           <li><strong>Rational expectations</strong> ($p^a_t = \\mathbb{E}_{t-1}[p_t]$). The central bank announced at $t-1$ the move to $\\mu_2$, so that $m_t = m_{t-1} + \\mu_2$ is perfectly known to agents from $t-1$ onwards. Taking the conditional expectation at $t-1$ of the equilibrium price equation $p_t = ${fcoef(P.c1, "m_t")} - ${fcoef(P.invApg, "\\overline{y}")} + ${fcoef(P.lam, "p^a_t")}$, we therefore obtain $\\mathbb{E}_{t-1}[p_t] = ${fcoef(P.c1, "\\mathbb{E}_{t-1}[m_t]")} - ${fcoef(P.invApg, "\\overline{y}")} + ${fcoef(P.lam, "p^a_t")}$. Since $m_t$ is known with certainty at $t-1$, we have $\\mathbb{E}_{t-1}[m_t] = m_t$. Setting $p^a_t = \\mathbb{E}_{t-1}[p_t]$ and substituting, we obtain $p^a_t = ${fcoef(P.c1, "m_t")} - ${fcoef(P.invApg, "\\overline{y}")} + ${fcoef(P.lam, "p^a_t")}$, that is $${fcoef(P.c1, "p^a_t")} = ${fcoef(P.c1, "m_t")} - ${fcoef(P.invApg, "\\overline{y}")}$, hence $p^a_t = m_t - ${P.ybarOverG}$. Substituting into the expression of equilibrium output, we then obtain $y_t = ${fcoef(P.c1, "\\overline{y}")} + ${fcoef(P.kappa, "(m_t - p^a_t)")} = ${fcoef(P.c1, "\\overline{y}")} + ${fcoef(P.lam, "\\overline{y}")} = \\overline{y}$. Since $y_{t-1} = \\overline{y}$, we therefore obtain $y_t - y_{t-1} = 0$. In other words, under rational expectations, the monetary shock has no real effect: agents, perfectly informed of the announcement, expect the price increase exactly, which neutralises any inflationary surprise and keeps output at its natural level.</li>
-          <li>The two results illustrate the monetary policy ineffectiveness proposition of Sargent and Wallace (1981). Under myopic expectations, agents form their expectations from past information ($\\pi^a_t = \\pi_{t-1} = \\mu_1$) without taking the central bank's announcement into account: the monetary acceleration then generates an inflationary surprise $\\pi_t - \\pi^a_t = \\mu_2 - \\mu_1 > 0$, which temporarily stimulates employment and output beyond their natural levels by an amount $${fcoef(P.kappa, "(\\mu_2 - \\mu_1)")}$. Under rational expectations, by contrast, agents exploit all the information available at $t-1$, including the central bank's announcement: they correctly anticipate the new price level from $t$ onwards, so that $p_t = p^a_t$ and employment remains at $\\overline{n}$. Anticipated monetary policy is thus completely neutral in real terms. This result highlights the central role of the credibility of the central bank: if agents believe and understand the announcement, monetary policy cannot exploit any trade-off between inflation and unemployment.</li>
+          <li>The two results illustrate the monetary policy ineffectiveness proposition of Sargent and Wallace (1975). Under myopic expectations, agents form their expectations from past information ($\\pi^a_t = \\pi_{t-1} = \\mu_1$) without taking the central bank's announcement into account: the monetary acceleration then generates an inflationary surprise $\\pi_t - \\pi^a_t = ${fcoef(fsub(fr(1, 1), P.kappa), "(\\mu_2 - \\mu_1)")} > 0$, which temporarily lifts employment and output beyond their natural levels, output by $${fcoef(P.kappa, "(\\mu_2 - \\mu_1)")}$. Under rational expectations, by contrast, agents exploit all the information available at $t-1$, including the central bank's announcement: they correctly anticipate the new price level from $t$ onwards, so that $p_t = p^a_t$ and employment remains at $\\overline{n}$. Anticipated monetary policy is thus completely neutral in real terms. This result highlights the central role of the credibility of the central bank: if agents believe and understand the announcement, monetary policy cannot exploit any trade-off between inflation and unemployment.</li>
         </ol></li>`; }
     ]
   }
@@ -1944,7 +1944,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -1992,7 +1992,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2007,10 +2007,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2564,9 +2564,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Finance d'Entreprise - Coût de la dette à court terme</title>
+<title>Coût de la dette à court terme · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -631,7 +631,7 @@ const I18N = {
         Les intérêts sont calculés sur ce seul montant financé, pour ${D.T} jours : $I_B = M_B \\times t_B \\times \\frac{T}{360} = ${texM(D.MB)} \\times ${texD(D.tB,2)}\\,\\% \\times \\frac{${D.T}}{360} = ${texM(D.IB)}$ euros. La commission de service, en revanche, porte sur le nominal cédé et non sur le montant financé : $C_B = ${texD(D.cB,2)}\\,\\% \\times ${texI(D.N)} = ${texM(D.CB)}$ euros. Cette asymétrie d'assiette est caractéristique du Dailly et pèse mécaniquement sur le coût effectif.<br><br>
         Le coût total sur la période vaut $\\text{Coût}_B = I_B + C_B = ${texM(D.IB)} + ${texM(D.CB)} = ${texM(D.costB)}$ euros, pour une ressource nette de $R_B = M_B - I_B - C_B = ${texM(D.MB)} - ${texM(D.IB)} - ${texM(D.CB)} = ${texM(D.RB)}$ euros. D'où
         <div class="math-formula">\\[i_{B,${D.T}} = \\frac{${texM(D.costB)}}{${texM(D.RB)}} = ${texD(D.iB*100,3)}\\,\\%\\ \\text{sur ${D.T} jours},\\qquad i_B = ${texD(D.iB*100,3)}\\,\\% \\times \\frac{360}{${D.T}} = ${texD(D.aB*100,2)}\\,\\%\\ \\text{l'an}\\]</div>
-        Le taux facial de ${fmtNb(D.tB,2)} % est pourtant ${D.tB <= Math.min(D.tA,D.tC,D.tD) ? "le plus bas des quatre" : "modéré"} : c'est la quotité de financement de ${fmtNb(D.q,0)} %, bien davantage que le taux, qui renchérit ici la ressource.
+        Le taux facial de ${fmtNb(D.tB,2)} % est pourtant ${D.tB <= Math.min(D.tA,D.tC,D.tD) ? "le plus bas des quatre" : "modéré"} : c'est la commission de service, assise sur le nominal cédé et non sur le seul montant financé (${fmtNb(D.q,0)} % du nominal), bien davantage que le taux, qui renchérit ici la ressource.
       </div>`;
 
       s += `<div class="calc-box">
@@ -687,7 +687,7 @@ const I18N = {
 
       s += `<div class="persp-box">
         <span class="sol-sub">Pour aller plus loin — se financer par émission de titres</span>
-        Le billet de trésorerie de la solution C est ici mobilisé par la banque, comme un simple effet. Dans sa forme de marché, il s'agit d'un titre de créance négociable placé directement auprès d'investisseurs, rebaptisé <em>NEU CP</em> (<em>Negotiable European Commercial Paper</em>) lors de la réforme du 1<sup>er</sup> juin 2016 et régi par les articles L. 213-1 A et suivants du code monétaire et financier. Les conditions d'accès sont exigeantes : durée inférieure ou égale à un an, montant unitaire minimal de 150&nbsp;000 euros, documentation financière déposée auprès de la Banque de France qui en assure la publicité et la surveillance, notation du programme ou garantie équivalente, et ligne bancaire de substitution (<em>back-up</em>) destinée à sécuriser le remboursement en cas de fermeture du marché. C'est un financement de grande signature : la désintermédiation n'est pas gratuite, elle se paie en transparence et en discipline de marché.
+        Le billet de trésorerie de la solution C est ici mobilisé par la banque, comme un simple effet. Dans sa forme de marché, il s'agit d'un titre de créance négociable placé directement auprès d'investisseurs, rebaptisé <em>NEU CP</em> (<em>Negotiable European Commercial Paper</em>) lors de la réforme du 1<sup>er</sup> juin 2016 et régi par les articles L. 213-1 A et suivants du code monétaire et financier. Les conditions d'accès sont exigeantes : durée inférieure ou égale à un an, montant unitaire minimal de 150&nbsp;000 euros, documentation financière déposée auprès de la Banque de France qui en assure la publicité et la surveillance, notation du programme ou garantie (depuis la réforme annoncée par la Banque de France le 19 novembre 2026, un émetteur déjà noté n'a plus à faire noter son programme), et, en pratique, ligne bancaire de substitution (<em>back-up</em>) destinée à sécuriser le remboursement en cas de fermeture du marché. C'est un financement de grande signature : la désintermédiation n'est pas gratuite, elle se paie en transparence et en discipline de marché.
         <p style="margin-top:.8rem;"><strong>Le passage au financement obligataire.</strong> Pour un besoin durable et non plus ponctuel, l'entreprise peut émettre des obligations, titres négociables conférant des droits de créance identiques pour une même valeur nominale. La faculté d'émettre est ouverte aux sociétés par actions — SA, SCA, SAS — et, sous conditions, aux SARL. L'article L. 228-39 du code de commerce subordonne l'émission d'une société par actions n'ayant pas établi deux bilans régulièrement approuvés par les actionnaires à une vérification préalable de l'actif et du passif par un ou plusieurs commissaires désignés à cet effet, sauf lorsque les obligations bénéficient de la garantie d'une société remplissant, elle, cette condition — dérogation pensée pour les filiales de groupes.</p>
         <p style="margin-top:.8rem;"><strong>Les régimes particuliers.</strong> La SARL ne peut émettre que des obligations nominatives, sans offre au public, à condition d'être tenue de désigner un commissaire aux comptes et d'avoir fait approuver les comptes de ses trois derniers exercices de douze mois (article L. 223-11 du code de commerce). La SAS, quant à elle, ne peut procéder à une offre au public de titres financiers (article L. 227-2) : ses émissions obligataires doivent être réservées à des investisseurs qualifiés ou à un cercle restreint d'investisseurs, ou porter sur des titres de forte valeur nominale unitaire. L'offre au public proprement dite suppose un prospectus approuvé par l'Autorité des marchés financiers, dans le cadre du règlement européen dit Prospectus.</p>
         <p style="margin-top:.8rem;"><strong>La logique économique.</strong> Ces conditions dessinent une frontière nette. Le crédit bancaire à court terme — escompte, Dailly, découvert — est accessible à toutes les entreprises et se négocie de gré à gré avec un banquier qui connaît le dossier. Le financement par titres, billet de trésorerie comme obligation, suppose une taille critique, une notation, des coûts fixes d'émission et une exposition permanente au jugement du marché ; en contrepartie, il affranchit l'entreprise de la relation bancaire et procure, pour les bonnes signatures, des conditions sensiblement meilleures. Le choix entre les deux n'est donc pas seulement un arbitrage de taux : c'est un arbitrage entre l'intermédiation et l'exposition au marché.</p>
@@ -796,7 +796,7 @@ const I18N = {
         Interest is computed on that funded amount alone, for ${D.T} days: $I_B = M_B \\times t_B \\times \\frac{T}{360} = ${texM(D.MB)} \\times ${texD(D.tB,2)}\\,\\% \\times \\frac{${D.T}}{360} = ${texM(D.IB)}$ euros. The servicing commission, by contrast, is levied on the assigned face value rather than on the funded amount: $C_B = ${texD(D.cB,2)}\\,\\% \\times ${texI(D.N)} = ${texM(D.CB)}$ euros. This mismatch of bases is characteristic of the Dailly technique and mechanically weighs on the effective cost.<br><br>
         The total cost over the period is $\\text{Cost}_B = I_B + C_B = ${texM(D.IB)} + ${texM(D.CB)} = ${texM(D.costB)}$ euros, for a net resource of $R_B = M_B - I_B - C_B = ${texM(D.MB)} - ${texM(D.IB)} - ${texM(D.CB)} = ${texM(D.RB)}$ euros. Hence
         <div class="math-formula">\\[i_{B,${D.T}} = \\frac{${texM(D.costB)}}{${texM(D.RB)}} = ${texD(D.iB*100,3)}\\,\\%\\ \\text{over ${D.T} days},\\qquad i_B = ${texD(D.iB*100,3)}\\,\\% \\times \\frac{360}{${D.T}} = ${texD(D.aB*100,2)}\\,\\%\\ \\text{p.a.}\\]</div>
-        Yet the headline rate of ${fmtNb(D.tB,2)}% is ${D.tB <= Math.min(D.tA,D.tC,D.tD) ? "the lowest of the four" : "a moderate one"}: it is the ${fmtNb(D.q,0)}% funding ratio, far more than the rate, that makes this resource expensive here.
+        Yet the headline rate of ${fmtNb(D.tB,2)}% is ${D.tB <= Math.min(D.tA,D.tC,D.tD) ? "the lowest of the four" : "a moderate one"}: it is the service fee, charged on the assigned face value rather than on the amount actually financed (${fmtNb(D.q,0)}% of face value), far more than the rate, that makes this resource expensive here.
       </div>`;
 
       s += `<div class="calc-box">
@@ -852,7 +852,7 @@ const I18N = {
 
       s += `<div class="persp-box">
         <span class="sol-sub">Going further — financing through the issuance of securities</span>
-        The commercial paper of option C is discounted here by the bank, like an ordinary bill. In its market form, it is a negotiable debt security placed directly with investors, renamed <em>NEU CP</em> (<em>Negotiable European Commercial Paper</em>) in the reform of 1 June 2016 and governed by articles L. 213-1 A et seq. of the French Monetary and Financial Code. Access conditions are demanding: a maturity of one year or less, a minimum unit amount of 150,000 euros, financial documentation filed with the Banque de France, which publishes it and oversees the market, a rating for the programme or an equivalent guarantee, and a bank back-up line intended to secure repayment should the market close. This is financing for strong names: disintermediation is not free, it is paid for in transparency and market discipline.
+        The commercial paper of option C is discounted here by the bank, like an ordinary bill. In its market form, it is a negotiable debt security placed directly with investors, renamed <em>NEU CP</em> (<em>Negotiable European Commercial Paper</em>) in the reform of 1 June 2016 and governed by articles L. 213-1 A et seq. of the French Monetary and Financial Code. Access conditions are demanding: a maturity of one year or less, a minimum unit amount of 150,000 euros, financial documentation filed with the Banque de France, which publishes it and oversees the market, a rating for the programme or a guarantee (since the reform announced by the Banque de France on 19 November 2026, an issuer that is already rated no longer needs a programme rating), and, in practice, a bank back-up line intended to secure repayment should the market close. This is financing for strong names: disintermediation is not free, it is paid for in transparency and market discipline.
         <p style="margin-top:.8rem;"><strong>Moving on to bond financing.</strong> For a lasting rather than a one-off need, a company may issue bonds, negotiable securities conferring identical creditor rights for a given face value. The power to issue is open to joint-stock companies — SA, SCA, SAS — and, under conditions, to limited liability companies (SARL). Article L. 228-39 of the French Commercial Code makes an issue by a joint-stock company that has not drawn up two duly approved balance sheets conditional on a prior verification of its assets and liabilities by one or more specially appointed commissioners, save where the bonds benefit from the guarantee of a company that does meet that condition — a derogation designed for group subsidiaries.</p>
         <p style="margin-top:.8rem;"><strong>Specific regimes.</strong> An SARL may only issue registered bonds, without any public offering, provided it is required to appoint a statutory auditor and has had the accounts of its last three twelve-month financial years duly approved (article L. 223-11 of the Commercial Code). An SAS, for its part, may not make a public offering of financial securities (article L. 227-2): its bond issues must be reserved for qualified investors or a restricted circle of investors, or bear on securities of high unit face value. A public offering proper requires a prospectus approved by the Autorité des marchés financiers, under the European Prospectus Regulation.</p>
         <p style="margin-top:.8rem;"><strong>The economic logic.</strong> These conditions draw a clear boundary. Short-term bank credit — discounting, Dailly, overdraft — is open to every company and negotiated over the counter with a banker who knows the file. Financing through securities, whether commercial paper or bonds, presupposes critical size, a rating, fixed issuance costs and permanent exposure to the market's judgement; in return, it frees the company from the banking relationship and secures, for strong names, appreciably better terms. The choice between the two is therefore not merely an arbitrage on rates: it is an arbitrage between intermediation and exposure to the market.</p>
@@ -2164,7 +2164,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2212,7 +2212,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2227,10 +2227,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2784,9 +2784,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Comptabilité - Gestion des stocks</title>
+<title>La gestion des stocks · Prép’ENA</title>
 <style>
 :root {
   --navy:#0d1b2a; --navy-mid:#1a2e42; --cream:#faf7f0; --cream-dark:#f0ebe0;
@@ -683,7 +683,7 @@ const I18N = {
         En inventaire intermittent, les achats de la période ont été enregistrés au fur et à mesure au débit du compte 607 « Achats de marchandises », sans que le compte de stock ne bouge : le compte 37 « Stocks de marchandises » est resté figé à sa valeur d'ouverture, soit ${formatMoney(D.si)}. À la clôture, deux écritures sont donc nécessaires : la première annule le stock initial, la seconde constate le stock final déterminé par l'inventaire physique. On retient ici l'évaluation au coût moyen pondéré de fin de période, soit ${formatMoney(D.cumpI.sf)}.
         ${D.journal}
         <p>Le compte 6037 présente ainsi un solde ${D.cumpI.varStock >= 0 ? 'débiteur' : 'créditeur'} de ${formatMoney(Math.abs(D.cumpI.varStock))}, qui figure ${D.cumpI.varStock >= 0 ? 'en charge' : 'en diminution des charges'} au compte de résultat sous l'intitulé « variation des stocks de marchandises ». ${D.cumpI.varStock >= 0 ? `Le stock ayant diminué sur la période, l'entreprise a vendu davantage qu'elle n'a acheté : la consommation de la période excède les achats, et la variation vient majorer les charges.` : `Le stock ayant augmenté sur la période, l'entreprise a acheté davantage qu'elle n'a vendu : une fraction des achats reste en magasin, et la variation vient en diminution des charges.`} Le coût d'achat des marchandises vendues se lit alors directement : ${formatMoney(D.buys)} d'achats ${D.cumpI.varStock >= 0 ? '+' : '−'} ${formatMoney(Math.abs(D.cumpI.varStock))} de variation = ${formatMoney(D.cumpI.camv)}.</p>
-        <p style="margin-top:.9rem;">En inventaire permanent, la logique est différente : le compte 37 est mouvementé à chaque entrée et à chaque sortie, par le débit ou le crédit du compte 6037, de sorte que le solde du compte de stock reflète à tout moment l'état réel du magasin. Les deux systèmes conduisent au même résultat comptable ; ils diffèrent par la fréquence de l'information disponible, et donc par le coût de sa production.</p>
+        <p style="margin-top:.9rem;">En inventaire permanent, la logique est différente : le compte 37 est mouvementé à chaque entrée et à chaque sortie, par le débit ou le crédit du compte 6037, de sorte que le solde du compte de stock reflète à tout moment l'état réel du magasin. À valorisation des stocks identique, les deux systèmes conduisent au même résultat comptable ; ils diffèrent par la fréquence de l'information disponible, et donc par le coût de sa production.</p>
         <p style="margin-top:.9rem;">Sur le plan réglementaire, la méthode DEPS n'est admise ni par le Plan comptable général ni par la norme IAS 2 : seules la méthode du coût moyen pondéré et la méthode PEPS peuvent être retenues pour l'évaluation des biens fongibles. La méthode DEPS n'a donc été présentée ici qu'à titre de comparaison — elle reste en revanche autorisée par les principes comptables américains, ce qui complique les comparaisons internationales.</p>
       </div>`;
 
@@ -828,7 +828,7 @@ const I18N = {
         Under a periodic system, purchases have been recorded as they occurred in the debit of account 607 "Purchases of goods", without the inventory account moving: account 37 "Inventories of goods" stayed frozen at its opening value of ${formatMoney(D.si)}. Two entries are therefore required at the closing: the first cancels the opening inventory, the second records the closing inventory established by the physical count. We retain here the period-end weighted average valuation, that is ${formatMoney(D.cumpI.sf)}.
         ${D.journal}
         <p>Account 6037 thus shows a ${D.cumpI.varStock >= 0 ? 'debit' : 'credit'} balance of ${formatMoney(Math.abs(D.cumpI.varStock))}, which appears in the income statement ${D.cumpI.varStock >= 0 ? 'as an expense' : 'as a reduction of expenses'} under "change in inventories of goods". ${D.cumpI.varStock >= 0 ? `Since inventory fell over the period, the company sold more than it bought: consumption exceeds purchases, and the change increases expenses.` : `Since inventory rose over the period, the company bought more than it sold: part of the purchases remains in the warehouse, and the change reduces expenses.`} The cost of goods sold can then be read directly: ${formatMoney(D.buys)} of purchases ${D.cumpI.varStock >= 0 ? '+' : '−'} ${formatMoney(Math.abs(D.cumpI.varStock))} of change = ${formatMoney(D.cumpI.camv)}.</p>
-        <p style="margin-top:.9rem;">Under a perpetual system the logic differs: account 37 is moved at every receipt and every issue, against account 6037, so that the balance of the inventory account reflects the actual state of the warehouse at all times. Both systems lead to the same accounting profit; they differ in how frequently the information is available, and therefore in the cost of producing it.</p>
+        <p style="margin-top:.9rem;">Under a perpetual system the logic differs: account 37 is moved at every receipt and every issue, against account 6037, so that the balance of the inventory account reflects the actual state of the warehouse at all times. For the same inventory valuation, both systems lead to the same accounting profit; they differ in how frequently the information is available, and therefore in the cost of producing it.</p>
         <p style="margin-top:.9rem;">As regards regulation, LIFO is permitted neither by the French Plan comptable général nor by IAS 2: only the weighted average cost method and FIFO may be used for fungible goods. LIFO has therefore been presented here for comparison only — it does remain permitted under US GAAP, which complicates international comparisons.</p>
       </div>`;
 
@@ -2306,7 +2306,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2354,7 +2354,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2369,10 +2369,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2926,9 +2926,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

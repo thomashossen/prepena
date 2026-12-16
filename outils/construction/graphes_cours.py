@@ -272,6 +272,110 @@ def _sources():
     return _SOURCES
 
 
+# ---------------------------------------------------------------- tableau périodique des actifs financiers (d'après le tableau HTML de l'auteur)
+
+_AF_CLASSES = [  # (clé, libellé d'en-tête, libellé long, couleur de base, première ligne occupée)
+    ('dev', 'Devises', 'Devises et liquidités', '#E6D5E6', 0),
+    ('rf', 'Revenu fixe', 'Revenu fixe', '#B8B8D6', 1),
+    ('act', 'Actions', 'Actions', '#6BA3C4', 2),
+    ('ps', 'Produits<br>structurés', 'Produits structurés', '#8CB8D6', 2),
+    ('ci', 'Capital-<br>investissement', 'Capital-investissement', '#7BAF8F', 2),
+    ('imm', 'Immobilier', 'Immobilier', '#8FA877', 2),
+    ('inf', 'Infrastructure', 'Infrastructure', '#D4D47A', 2),
+    ('mp', 'Matières<br>premières', 'Matières premières', '#C4A864', 1),
+    ('col', 'Objets de<br>collection', 'Objets de collection', '#C89696', 0),
+]
+# (colonne, ligne, symbole, nom, niveau de risque ou None)
+_AF = [
+    (0, 0, 'Cash', 'Dépôts', 1), (8, 0, 'Art', 'Art', None),
+    (0, 1, 'ÉHR', 'Épargne haut rendement', 1), (1, 1, 'OÉ', 'Obligations d’épargne', 5), (7, 1, 'Au', 'Or', 75), (8, 1, 'Coin', 'Pièces rares', None),
+    (0, 2, 'CeD', 'Certificat de dépôt', 1), (1, 2, 'BT', 'Bons du Trésor', 5), (2, 2, 'AO', 'Actions ordinaires', 74), (3, 2, 'DStr', 'Dépôts structurés', None),
+    (4, 2, 'Imm', 'Fonds immobiliers', 91), (5, 2, 'Ind', 'Industriel', 67), (6, 2, 'Eau', 'Eau', 86), (7, 2, 'Ag', 'Argent', 96), (8, 2, 'Tmb', 'Timbres', None),
+    (0, 3, 'MM', 'Marché monétaire', 1), (1, 3, 'OM', 'Obligations municipales', 29), (2, 3, 'FA', 'Fonds actions', 74), (3, 3, 'PLT', 'Produits liés au taux', None),
+    (4, 3, 'LBO', 'Fonds LBO', 94), (5, 3, 'Res', 'Résidentiel', 90), (6, 3, 'Enr', 'Énergie', 93), (7, 3, 'Oil', 'Pétrole brut', 98), (8, 3, 'Mtr', 'Montres', None),
+    (0, 4, 'BTCT', 'Bons du Trésor CT', 5), (1, 4, 'OE', 'Obligations d’entreprise', 37), (2, 4, 'AD', 'Actions à dividendes', 80), (3, 4, 'PLA', 'Produits liés aux actions', None),
+    (4, 4, 'VC', 'Capital-risque', None), (5, 4, 'Com', 'Commercial', 91), (6, 4, 'Rte', 'Routes', None), (7, 4, 'Gaz', 'Gaz naturel', 99), (8, 4, 'Vin', 'Vins rares', None),
+    (0, 5, 'FX', 'Devises étrangères', None), (1, 5, 'RF', 'Rentes fixes', None), (2, 5, 'APr', 'Actions privilégiées', 88), (3, 5, 'PLC', 'Produits liés au crédit', None),
+    (4, 5, 'FdF', 'Fonds de fonds', None), (5, 5, 'REIT', 'SIIC', 91), (6, 5, 'Air', 'Aéroports', None), (7, 5, 'Blé', 'Blé', 99), (8, 5, 'Auto', 'Voitures de collection', None),
+    (0, 6, 'Cry', 'Crypto­monnaies', 99), (1, 6, 'Junk', 'Obligations pourries', 57), (2, 6, 'ATr', 'Actions de trésorerie', None), (3, 6, 'PLM', 'Produits liés au marché', None),
+    (4, 6, 'Mezz', 'Capital mezzanine', None), (5, 6, 'Terr', 'Terrain nu', None), (6, 6, 'Rail', 'Chemins de fer', None), (7, 6, 'Maïs', 'Maïs', 99), (8, 6, 'Uma', 'Chevaux de course', None),
+]
+
+
+def _teinte(hexa, r):
+    """Teinte de la ligne r (0 à 6) : plus claire en haut, plus foncée en bas, comme le dégradé de luminosité du tableau d'origine."""
+    c = [int(hexa[i:i + 2], 16) for i in (1, 3, 5)]
+    f = 1.15 - 0.05 * r
+    if f >= 1:
+        c = [round(x + (255 - x) * (f - 1) / 0.6) for x in c]
+    else:
+        c = [round(x * (1 - (1 - f) * 0.9)) for x in c]
+    return '#%02X%02X%02X' % tuple(max(0, min(255, x)) for x in c)
+
+
+def _actifs():
+    h = ['<div class="taf" role="group" aria-label="Tableau périodique des actifs financiers">',
+         '<div class="taf-defil"><div class="taf-cadre"><div class="taf-risque" aria-hidden="true"><span>Moins risqué</span><span class="taf-fl">↓</span><span>Plus risqué</span></div>',
+         '<div class="taf-grille">']
+    for k, (cle, ent, long_, coul, r0) in enumerate(_AF_CLASSES):
+        h.append(f'<button type="button" class="taf-ent" data-c="{cle}" style="grid-column:{k + 1};grid-row:{r0 + 1}" aria-pressed="false">{ent}</button>')
+    for col, lig, sym, nom, risque in _AF:
+        cle, ent, long_, coul, r0 = _AF_CLASSES[col]
+        rq = f'<span class="taf-n">{risque}</span>' if risque is not None else ''
+        nom_ = nom.replace('­', '')
+        lab = f'{nom_} ({long_}) : ' + (f'niveau de risque {risque} sur 99' if risque is not None else 'niveau de risque non renseigné')
+        h.append(f'<div class="taf-c" tabindex="0" role="img" aria-label="{lab}" data-c="{cle}" data-nom="{nom_}" data-classe="{long_}" data-r="{"" if risque is None else risque}" data-liq="{col + 1}" '
+                 f'style="grid-column:{col + 1};grid-row:{lig + 2};background:{_teinte(coul, lig)};border-width:{1.5 + 0.375 * col:.2f}px">{rq}<span class="taf-s">{sym}</span><span class="taf-nm">{nom}</span></div>')
+    h.append('</div></div>')
+    h.append('<div class="taf-liq" aria-hidden="true"><span>Liquidité élevée</span><span class="taf-fl">→</span><span>Illiquidité croissante</span></div></div>')
+    h.append('<p class="taf-note">Le nombre indique le niveau de risque, de 1 à 99 ; la teinte fonce à mesure que le risque augmente, de haut en bas, et la bordure s’épaissit à mesure que la liquidité diminue, de gauche à droite. Survolez une case pour la détailler, cliquez sur une catégorie pour l’isoler.</p>')
+    h.append('</div>')
+    return ''.join(h)
+
+
+# figures du cours fournies en image (captures de graphiques) redessinées en graphiques interactifs : nom du fichier -> graphique
+IMAGES = {
+    'taux_20251231': ('tauxEtat', {
+        'mat': [1, 2, 3, 5, 7, 10, 15, 20, 25, 30],
+        'taux': [2.14, 2.29, 2.46, 2.81, 3.14, 3.56, 3.96, 4.17, 4.36, 4.46],
+        'etiq': [2, 10, 30], 'y0': 1.5, 'y1': 5,
+        'aria': 'Courbe des taux de l’État français au 31 décembre 2025',
+        'note': 'Taux de l’échéance constante (TEC) publiés par la Banque de France pour le 31 décembre 2025 ; entre deux maturités publiées, la courbe est interpolée.'}),
+    'actifs_financiers': ('__html__', None),
+    'candle': ('bougies', {}),
+    'gartner': ('hype', {
+        'phases': [
+            {'nom': 'Lancement technologique', 'court': ['Lancement', 'technologique'], 'fin': 1.6,
+             'desc': 'Une percée technique ou une démonstration attire l’attention ; il n’existe encore ni produit utilisable ni preuve de rentabilité.'},
+            {'nom': 'Pic des attentes exagérées', 'court': ['Pic des attentes', 'exagérées'], 'fin': 3.4,
+             'desc': 'La publicité des premiers succès suscite un emballement : les attentes dépassent largement ce que la technologie peut livrer à court terme.'},
+            {'nom': 'Creux de la désillusion', 'court': ['Creux de la', 'désillusion'], 'fin': 5.0,
+             'desc': 'Les expériences déçoivent, l’intérêt retombe, les fournisseurs se concentrent ou disparaissent ; l’investissement ne se poursuit que si les survivants améliorent leur offre.'},
+            {'nom': 'Pente de l’illumination', 'court': ['Pente de', 'l’illumination'], 'fin': 7.3,
+             'desc': 'Les usages rentables se précisent, des produits de deuxième et de troisième génération apparaissent et les entreprises prudentes lancent des projets pilotes.'},
+            {'nom': 'Plateau de productivité', 'court': ['Plateau de', 'productivité'], 'fin': 10,
+             'desc': 'L’adoption se généralise : les critères de viabilité sont clairs et la technologie s’intègre aux pratiques courantes.'}],
+        'jalons': [
+            [0.15, 'Recherche et développement'],
+            [0.55, 'Première levée de fonds des jeunes pousses'],
+            [0.95, 'Produits de première génération, chers et demandant beaucoup de personnalisation'],
+            [1.3, 'Les premiers adoptants commencent à investir'],
+            [1.65, 'Le battage médiatique commence'],
+            [2.05, 'Prolifération des fournisseurs'],
+            [2.8, 'L’activité dépasse le cercle des premiers adoptants'],
+            [3.2, 'La presse négative apparaît'],
+            [3.6, 'Consolidation des fournisseurs et faillites'],
+            [3.95, 'Deuxième et troisième tours de financement en capital-risque'],
+            [4.2, 'Produits de deuxième génération, premiers services associés'],
+            [4.85, 'Moins de 5 % du public potentiel a pleinement adopté l’innovation'],
+            [5.6, 'Produits de troisième génération, prêts à l’emploi, suites de produits'],
+            [6.4, 'Les méthodes et les bonnes pratiques se diffusent'],
+            [7.6, 'Début de la forte croissance : 20 à 30 % du public potentiel a adopté l’innovation']],
+        'ia': {'t': 4.5, 'texte': 'IA générative (Gartner, juin 2025)'}}),
+}
+IMG_COURS = re.compile(r'<img\b[^>]*\bsrc="[^"]*assets/img/cours/([^"/]+)\.webp"[^>]*/?>')
+
+
 IMG = re.compile(r'<img\b[^>]*\bsrc="[^"]*assets/img/dessins/([0-9a-f]{12})\.svg"[^>]*/?>')
 
 
@@ -295,4 +399,17 @@ def remplacer(h):
             return mini
         return m.group(0)
     h = IMG.sub(rempl, h)
+
+    def rempl_img(m):
+        nonlocal js
+        if m.group(1) in IMAGES:
+            js = True
+            nom, params = IMAGES[m.group(1)]
+            if nom == '__html__':
+                return {'actifs_financiers': _actifs}[m.group(1)]()
+            return bloc_graphe(nom, params)
+        return m.group(0)
+    noms = '|'.join(re.escape(k) for k in IMAGES)
+    h = re.sub(r'<p>\s*(<img\b[^>]*assets/img/cours/(?:' + noms + r')\.webp"[^>]*/?>)\s*</p>', r'\1', h)
+    h = IMG_COURS.sub(rempl_img, h)
     return h, js

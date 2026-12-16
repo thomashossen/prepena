@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Finance d'Entreprise - Valorisation par les DCF</title>
+<title>Valorisation par les flux de trésorerie actualisés · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -621,7 +621,7 @@ const I18N = {
         <div class="math-formula">\\[FCFF_t = NOPAT_t + DA_t - CAPEX_t - \\Delta BFR_t\\]</div>
         où les dotations aux amortissements et les investissements sont proportionnels au chiffre d'affaires de l'année, et où la variation du BFR est proportionnelle à la hausse du chiffre d'affaires. Année après année, ces calculs donnent :
         ${forecastTable(D)}
-        Les investissements excédant les dotations aux amortissements, cohérence avec une entreprise en phase de croissance, le flux de trésorerie disponible croît moins vite que le chiffre d'affaires sur l'horizon explicite.
+        Les investissements excédant les dotations aux amortissements, comme il est cohérent pour une entreprise en croissance, le flux de trésorerie disponible reste inférieur au NOPAT ; tous les postes étant proportionnels au chiffre d'affaires ou à sa hausse, il croît au même taux que le chiffre d'affaires sur l'horizon explicite.
       </div>`;
 
       /* ---------- 3. Valeur terminale ---------- */
@@ -646,7 +646,7 @@ const I18N = {
         <span class="sol-sub">5. Valeur des capitaux propres et valeur par action</span>
         La valeur d'entreprise rémunère l'ensemble des bailleurs de fonds, actionnaires et créanciers financiers confondus. La valeur des capitaux propres s'obtient donc en retranchant la dette financière nette :
         ${bridgeTable(D)}
-        La valeur par action ainsi obtenue, de ${fmtNb(D.PxShare,2)} € par titre, ${D.undervalued ? "est supérieure" : "est inférieure"} au cours de bourse actuel de ${fmtNb(D.MktPx,2)} €, soit un écart de ${ecart>=0?"+":""}${fmtNb(ecart,1)} %. Sur la base de cette valorisation, le titre Ondaris Industries apparaît donc ${D.undervalued ? "<strong>sous-évalué</strong> par le marché" : "<strong>sur-évalué</strong> par le marché"} : ${D.undervalued ? "un investisseur qui partage les hypothèses retenues aurait intérêt à acquérir le titre, dans l'attente d'une convergence du cours vers sa valeur fondamentale" : "un investisseur qui partage les hypothèses retenues devrait se montrer prudent, le cours actuel intégrant déjà des perspectives plus favorables que celles retenues ici, voire les dépassant"}.
+        La valeur par action ainsi obtenue, de ${fmtNb(D.PxShare,2)} € par titre, ${D.undervalued ? "est supérieure" : "est inférieure"} au cours de bourse actuel de ${fmtNb(D.MktPx,2)} €, soit un écart de ${ecart>=0?"+":""}${fmtNb(ecart,1)} %. Sur la base de cette valorisation, le titre Ondaris Industries apparaît donc ${D.undervalued ? "<strong>sous-évalué</strong> par le marché" : "<strong>surévalué</strong> par le marché"} : ${D.undervalued ? "un investisseur qui partage les hypothèses retenues aurait intérêt à acquérir le titre, dans l'attente d'une convergence du cours vers sa valeur fondamentale" : "un investisseur qui partage les hypothèses retenues devrait se montrer prudent, le cours actuel intégrant des perspectives plus favorables que celles retenues ici"}.
       </div>`;
 
       /* ---------- 6. Sensibilite ---------- */
@@ -770,7 +770,7 @@ const I18N = {
         <div class="math-formula">\\[FCFF_t = NOPAT_t + DA_t - CAPEX_t - \\Delta WC_t\\]</div>
         where depreciation and capital expenditure are proportional to the year's revenue, and the change in working capital is proportional to the increase in revenue. Year by year, this gives:
         ${forecastTable(D)}
-        Since capital expenditure exceeds depreciation, consistent with a growing company, free cash flow grows more slowly than revenue over the explicit horizon.
+        Since capital expenditure exceeds depreciation, as is consistent with a growing company, free cash flow remains below NOPAT; as every item is proportional to revenue or to its increase, it grows at the same rate as revenue over the explicit horizon.
       </div>`;
 
       const yN = D.years[D.n-1];
@@ -792,7 +792,7 @@ const I18N = {
         <span class="sol-sub">5. Equity value and value per share</span>
         The enterprise value rewards all capital providers, shareholders and financial creditors alike. Equity value therefore follows from subtracting net financial debt:
         ${bridgeTable(D)}
-        The resulting value per share, €${fmtNb(D.PxShare,2)}, is ${D.undervalued ? "higher" : "lower"} than the current share price of €${fmtNb(D.MktPx,2)}, a gap of ${ecart>=0?"+":""}${fmtNb(ecart,1)}%. Based on this valuation, Ondaris Industries therefore appears ${D.undervalued ? "<strong>undervalued</strong> by the market" : "<strong>overvalued</strong> by the market"}: ${D.undervalued ? "an investor who shares the assumptions used here would have an interest in buying the stock, pending a convergence of the price towards its fundamental value" : "an investor who shares the assumptions used here should be cautious, as the current price already prices in more favourable prospects than those assumed here, or even exceeds them"}.
+        The resulting value per share, €${fmtNb(D.PxShare,2)}, is ${D.undervalued ? "higher" : "lower"} than the current share price of €${fmtNb(D.MktPx,2)}, a gap of ${ecart>=0?"+":""}${fmtNb(ecart,1)}%. Based on this valuation, Ondaris Industries therefore appears ${D.undervalued ? "<strong>undervalued</strong> by the market" : "<strong>overvalued</strong> by the market"}: ${D.undervalued ? "an investor who shares the assumptions used here would have an interest in buying the stock, pending a convergence of the price towards its fundamental value" : "an investor who shares the assumptions used here should be cautious, as the current price reflects more favourable prospects than those assumed here"}.
       </div>`;
 
       s += `<div class="calc-box">
@@ -2163,7 +2163,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2211,7 +2211,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2226,10 +2226,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2783,9 +2783,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

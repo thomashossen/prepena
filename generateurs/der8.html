@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Dérivés - Couverture en delta et P&amp;L par les grecques</title>
+<title>Couverture en delta et résultat par les grecques · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -705,7 +705,7 @@ const I18N = {
       s += `<div class="persp-box">
         <span class="sol-sub">Pour aller plus loin</span>
         Trois prolongements méritent d'être signalés. D'abord, la couverture retenue ici est rééquilibrée une fois par jour ; à la limite d'un rééquilibrage continu, l'erreur de réplication tendrait vers zéro dans le cadre de Black-Scholes, mais les coûts de transaction croîtraient sans borne. La fréquence optimale résulte donc d'un arbitrage entre le risque de gamma laissé ouvert entre deux ajustements et le coût des allers-retours, question traitée notamment par les modèles de couverture sous coûts de transaction de Leland.
-        <p style="margin-top:.8rem;">Ensuite, la stratégie décrite est le mécanisme du <em>gamma scalping</em> : un opérateur acheteur de gamma qui rééquilibre sa couverture achète mécaniquement le sous-jacent quand il baisse et le vend quand il monte, et monétise ainsi la volatilité réalisée. Son résultat est, au premier ordre, proportionnel à l'écart entre variance réalisée et variance implicite, ce qui fait de la position d'options delta-neutre un pur pari sur la volatilité.</p>
+        <p style="margin-top:.8rem;">Ensuite, la couverture dynamique décrite ici est, vue du côté acheteur, le mécanisme du <em>gamma scalping</em> : un opérateur acheteur de gamma qui rééquilibre sa couverture achète mécaniquement le sous-jacent quand il baisse et le vend quand il monte, et monétise ainsi la volatilité réalisée ; un vendeur de gamma fait l'inverse, vend quand le sous-jacent baisse et rachète quand il monte, et paie ainsi la volatilité réalisée. Son résultat est, au premier ordre, proportionnel à l'écart entre variance réalisée et variance implicite, ce qui fait de la position d'options delta-neutre un pur pari sur la volatilité.</p>
         <p style="margin-top:.8rem;">Enfin, l'exercice suppose une volatilité implicite unique pour les deux jambes. En pratique, le marché des options sur indice présente un <em>skew</em> marqué : les puts hors de la monnaie s'échangent à des volatilités implicites nettement supérieures à celles des calls. La position devrait alors être valorisée prix d'exercice par prix d'exercice, et sa sensibilité à une déformation de la surface de volatilité — et non à son seul déplacement parallèle — devrait être suivie séparément.</p>
       </div>`;
 
@@ -889,7 +889,7 @@ const I18N = {
       s += `<div class="persp-box">
         <span class="sol-sub">Going further</span>
         Three extensions are worth flagging. First, the hedge used here is rebalanced once a day; in the limit of continuous rebalancing, the replication error would tend to zero within the Black-Scholes framework, but transaction costs would grow without bound. The optimal frequency therefore results from a trade-off between the gamma risk left open between two adjustments and the cost of the round trips, a question addressed in particular by Leland's hedging models under transaction costs.
-        <p style="margin-top:.8rem;">Second, the strategy described is the mechanism of <em>gamma scalping</em>: a trader long gamma who rebalances the hedge mechanically buys the underlying when it falls and sells it when it rises, thereby monetising realised volatility. To first order the result is proportional to the gap between realised and implied variance, which makes a delta-neutral option position a pure bet on volatility.</p>
+        <p style="margin-top:.8rem;">Second, the dynamic hedge described here is, seen from the buyer's side, the mechanism of <em>gamma scalping</em>: a trader long gamma who rebalances the hedge mechanically buys the underlying when it falls and sells it when it rises, thereby monetising realised volatility; a trader short gamma does the opposite, selling when the underlying falls and buying back when it rises, thereby paying realised volatility. To first order the result is proportional to the gap between realised and implied variance, which makes a delta-neutral option position a pure bet on volatility.</p>
         <p style="margin-top:.8rem;">Third, the exercise assumes a single implied volatility for both legs. In practice the index option market displays a marked <em>skew</em>: out-of-the-money puts trade at implied volatilities well above those of calls. The position would then have to be valued strike by strike, and its sensitivity to a deformation of the volatility surface — not merely to a parallel shift — would have to be monitored separately.</p>
       </div>`;
 
@@ -965,11 +965,12 @@ function randInt(min, max) { return Math.floor(random() * (max - min + 1)) + min
 /* fmtNb : formatage LISIBLE, pour la prose et les tableaux (jamais de LaTeX) */
 function fmtNb(num, dec) {
     if (!isFinite(num)) return "—";
+    if (Number(num.toFixed(dec)) === 0) num = 0;
     return num.toLocaleString(I18N[LANG].locale, { minimumFractionDigits: dec, maximumFractionDigits: dec });
 }
 /* texN : formatage LaTeX, a n'employer QU'A L'INTERIEUR d'un mode mathematique */
 function texN(num, dec) {
-    const sign = num < 0 ? "-" : "";
+    const sign = (num < 0 && Number(num.toFixed(dec)) !== 0) ? "-" : "";
     const parts = Math.abs(num).toFixed(dec).split('.');
     const intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, I18N[LANG].thousands);
     return dec > 0 ? sign + intPart + I18N[LANG].decimal + parts[1] : sign + intPart;
@@ -2718,7 +2719,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2766,7 +2767,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2781,10 +2782,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -3338,9 +3339,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;

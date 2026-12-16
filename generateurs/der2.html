@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulateur Finance - Modèle Binomial</title>
+<title>Options : le modèle binomial · Prép’ENA</title>
 
 <script>
   window.MathJax = {
@@ -492,7 +492,7 @@ html.kit-plein .context-block { background: transparent !important; border-left:
         <p style="margin-bottom:1rem; font-weight:600; color:var(--red); text-align:left;" id="lbl-assignment">Travail à faire</p>
         <ol class="kit-list">
 
-            <li id="lbl-q1">Déterminer la probabilité risque-neutre et vérifiez l'absence d'opportunité d'arbitrage.</li>
+            <li id="lbl-q1">Déterminer la probabilité risque-neutre et vérifier l'absence d'opportunité d'arbitrage.</li>
 
             <li id="lbl-q2">Déterminer la valeur du <em>call</em> européen à la date $t=0$ en utilisant la méthode de l'arbre binomial.</li>
 
@@ -539,7 +539,7 @@ const I18N = {
     tagEnonce: "Énoncé",
     cardTitle: "Évaluation d'options européennes",
     assignment: "Travail à faire",
-    q1: "Déterminer la probabilité risque-neutre et vérifiez l'absence d'opportunité d'arbitrage.",
+    q1: "Déterminer la probabilité risque-neutre et vérifier l'absence d'opportunité d'arbitrage.",
     q2: "Déterminer la valeur du <em>call</em> européen à la date $t=0$ en utilisant la méthode de l'arbre binomial.",
     q3: "Déduire la valeur du <em>put</em> européen de mêmes caractéristiques par la relation de parité <em>call-put</em>. Commenter.",
     tagSol: "Corrigé",
@@ -558,14 +558,14 @@ const I18N = {
 
     context: function(p) {
       return `
-      On considère deux actifs : l'un non risqué qui donne un rendement continu de $${p.r_ann_pct}~\\%$ par an, et l'autre risqué (une action), proposé au prix unitaire $S_0=${p.S0}$ euros à la date $t=0$. L'échéance totale de l'option est fixée à ${p.T_months} mois. L'évolution du prix de l'action est modélisée par un arbre binomial à ${p.n} pas d'évolution indépendants (chaque pas correspondant à ${p.dt_months} mois). À chaque période, le prix de l'action peut soit augmenter de $${p.u_pct}~\\%$ (facteur de hausse $u=${p.u}$), soit diminuer de $${p.d_pct}~\\%$ (facteur de baisse $d=${p.d}$). Vous devez évaluer un <em>call</em> et un <em>put</em> européens portant sur cette action, de prix d'exercice $K=${p.K}$ euros.
+      On considère deux actifs : l'un non risqué qui donne un rendement continu de $${p.r_ann_pct}~\\%$ par an, et l'autre risqué (une action), proposé au prix unitaire $S_0=${p.S0}$ euros à la date $t=0$. L'échéance totale de l'option est fixée à ${p.T_months} mois. L'évolution du prix de l'action est modélisée par un arbre binomial à ${p.n} pas d'évolution${p.n > 1 ? ' indépendants' : ''} (chaque pas correspondant à ${p.dt_months} mois). À chaque période, le prix de l'action peut soit augmenter de $${p.u_pct}~\\%$ (facteur de hausse $u=${p.u}$), soit diminuer de $${p.d_pct}~\\%$ (facteur de baisse $d=${p.d}$). Vous devez évaluer un <em>call</em> et un <em>put</em> européens portant sur cette action, de prix d'exercice $K=${p.K}$ euros.
     `;
     },
 
     sol1: function(p) {
       return `<div class="calc-box">
         <span class="sol-sub">1. Probabilité risque-neutre et absence d'opportunité d'arbitrage</span>
-        Notons tout d'abord que le rendement sur chaque sous-période de ${p.dt_months} mois pour l'actif non risqué vérifie $\\ee^{${p.r_ann_pct}\\,\\% \\times ${p.dt_months}/12}$, soit un taux périodique $r \\approx ${texM(p.r_ann * p.dt * 100)}\\,\\%$. Le facteur de capitalisation périodique est donc $R = \\ee^{${texM4(p.r_ann * p.dt)}} \\approx ${texM4(p.R_exact)}$.
+        Notons tout d'abord que le facteur de capitalisation de l'actif non risqué sur chaque sous-période de ${p.dt_months} mois vaut $\\ee^{${p.r_ann_pct}\\,\\% \\times ${p.dt_months}/12}$, soit un taux périodique $r \\approx ${texM(p.r_ann * p.dt * 100)}\\,\\%$. Le facteur de capitalisation périodique est donc $R = \\ee^{${texM4(p.r_ann * p.dt)}} \\approx ${texM4(p.R_exact)}$.
         Comme on vérifie strictement la condition $d < R < u$ (soit $${p.d} < ${texM4(p.R_exact)} < ${p.u}$), alors il n'y a pas d'opportunité d'arbitrage sur ce marché. Il est donc possible de déterminer le prix unique de l'option en utilisant l'approche risque-neutre. La probabilité risque-neutre $q$ d'un mouvement haussier s'obtient par la relation :
         <div class="math-formula">\\[q = \\frac{\\ee^{r \\Delta t} - d}{u - d} = \\frac{${texM4(p.R_exact)} - ${p.d}}{${p.u} - ${p.d}} \\approx ${texM4(p.q)}\\]</div>
         La probabilité d'un mouvement baissier est logiquement $1-q \\approx ${texM4(1-p.q)}$.
@@ -597,7 +597,7 @@ const I18N = {
     sol3: function(p) {
       return `<div class="calc-box">
         <span class="sol-sub">3. Déduction de la valeur du <em>put</em> par parité</span>
-        La relation de parité call-put constitue un principe d'absence d'arbitrage liant de manière déterministe les prix d'un call et d'un put européens ayant les mêmes paramètres (sous-jacent $S_0$, prix d'exercice $K$, et échéance $T$). Elle s'écrit formellement \\(C_0 - P_0 = S_0 - K\\ee^{-rT}\\). On en déduit immédiatement l'équation de valorisation du <em>put</em> initial : $P_0 = C_0 - S_0 + K\\ee^{-rT}$, c'est-à-dire $P_0= ${texM(p.C0)} - ${p.S0} + ${p.K}\\ee^{-${p.r_ann_pct}\\% \\times ${p.T_months}/12} \\approx ${texM(p.P0)}\\text{ euros}$. Ainsi, l'investisseur souhaitant se couvrir contre une baisse de l'action en deçà de $${p.K}$ euros dans ${p.T_months} mois devra acquérir ce <em>put</em> pour une prime de $${texM(p.P0)}$ euros. Si le sous-jacent chute à l'échéance comme dans le scénario baissier extrême ($S_{${p.pathLabel0}} = ${texM(p.S_down)}$), la valeur intrinsèque du <em>put</em> explosera, compensant ainsi la dépréciation de l'action détenue en portefeuille.
+        La relation de parité call-put constitue un principe d'absence d'arbitrage liant de manière déterministe les prix d'un call et d'un put européens ayant les mêmes paramètres (sous-jacent $S_0$, prix d'exercice $K$, et échéance $T$). Elle s'écrit formellement \\(C_0 - P_0 = S_0 - K\\ee^{-rT}\\). On en déduit immédiatement l'équation de valorisation du <em>put</em> initial : $P_0 = C_0 - S_0 + K\\ee^{-rT}$, c'est-à-dire $P_0= ${texM(p.C0)} - ${p.S0} + ${p.K}\\ee^{-${p.r_ann_pct}\\% \\times ${p.T_months}/12} \\approx ${texM(p.P0)}\\text{ euros}$. Ainsi, l'investisseur souhaitant se couvrir contre une baisse de l'action en deçà de $${p.K}$ euros dans ${p.T_months} mois devra acquérir ce <em>put</em> pour une prime de $${texM(p.P0)}$ euros. Si le sous-jacent chute à l'échéance comme dans le scénario baissier extrême ($S_{${p.pathLabel0}} = ${texM(p.S_down)}$), la valeur intrinsèque du <em>put</em>, $K - S_T$, compense euro pour euro la baisse de l'action détenue en portefeuille sous le prix d'exercice.
     </div>`;
     }
   },
@@ -641,14 +641,14 @@ const I18N = {
 
     context: function(p) {
       return `
-      Consider two assets: a risk-free one yielding a continuous return of $${p.r_ann_pct}~\\%$ per year, and a risky one (a stock), offered at the unit price $S_0=${p.S0}$ euros at date $t=0$. The total maturity of the option is set at ${p.T_months} months. The evolution of the stock price is modelled by a binomial tree with ${p.n} independent evolution steps (each step corresponding to ${p.dt_months} months). At each period, the stock price can either rise by $${p.u_pct}~\\%$ (up factor $u=${p.u}$), or fall by $${p.d_pct}~\\%$ (down factor $d=${p.d}$). You must price a European <em>call</em> and a European <em>put</em> written on this stock, with exercise price $K=${p.K}$ euros.
+      Consider two assets: a risk-free one yielding a continuous return of $${p.r_ann_pct}~\\%$ per year, and a risky one (a stock), offered at the unit price $S_0=${p.S0}$ euros at date $t=0$. The total maturity of the option is set at ${p.T_months} months. The evolution of the stock price is modelled by a binomial tree with ${p.n} ${p.n > 1 ? 'independent evolution steps' : 'evolution step'} (each step corresponding to ${p.dt_months} months). At each period, the stock price can either rise by $${p.u_pct}~\\%$ (up factor $u=${p.u}$), or fall by $${p.d_pct}~\\%$ (down factor $d=${p.d}$). You must price a European <em>call</em> and a European <em>put</em> written on this stock, with exercise price $K=${p.K}$ euros.
     `;
     },
 
     sol1: function(p) {
       return `<div class="calc-box">
         <span class="sol-sub">1. Risk-neutral probability and absence of arbitrage opportunity</span>
-        Let us first note that the return over each sub-period of ${p.dt_months} months for the risk-free asset satisfies $\\ee^{${p.r_ann_pct}\\,\\% \\times ${p.dt_months}/12}$, that is a periodic rate $r \\approx ${texM(p.r_ann * p.dt * 100)}\\,\\%$. The periodic capitalisation factor is therefore $R = \\ee^{${texM4(p.r_ann * p.dt)}} \\approx ${texM4(p.R_exact)}$.
+        Let us first note that the capitalisation factor of the risk-free asset over each sub-period of ${p.dt_months} months is $\\ee^{${p.r_ann_pct}\\,\\% \\times ${p.dt_months}/12}$, that is a periodic rate $r \\approx ${texM(p.r_ann * p.dt * 100)}\\,\\%$. The periodic capitalisation factor is therefore $R = \\ee^{${texM4(p.r_ann * p.dt)}} \\approx ${texM4(p.R_exact)}$.
         Since the condition $d < R < u$ is strictly satisfied (that is $${p.d} < ${texM4(p.R_exact)} < ${p.u}$), there is no arbitrage opportunity in this market. It is therefore possible to determine the unique price of the option using the risk-neutral approach. The risk-neutral probability $q$ of an upward movement is obtained through the relation:
         <div class="math-formula">\\[q = \\frac{\\ee^{r \\Delta t} - d}{u - d} = \\frac{${texM4(p.R_exact)} - ${p.d}}{${p.u} - ${p.d}} \\approx ${texM4(p.q)}\\]</div>
         The probability of a downward movement is logically $1-q \\approx ${texM4(1-p.q)}$.
@@ -680,7 +680,7 @@ const I18N = {
     sol3: function(p) {
       return `<div class="calc-box">
         <span class="sol-sub">3. Deducing the value of the <em>put</em> by parity</span>
-        The call-put parity relationship is a no-arbitrage principle which deterministically links the prices of a European call and a European put sharing the same parameters (underlying $S_0$, exercise price $K$, and maturity $T$). It is formally written \\(C_0 - P_0 = S_0 - K\\ee^{-rT}\\). We immediately deduce the pricing equation of the initial <em>put</em>: $P_0 = C_0 - S_0 + K\\ee^{-rT}$, that is $P_0= ${texM(p.C0)} - ${p.S0} + ${p.K}\\ee^{-${p.r_ann_pct}\\% \\times ${p.T_months}/12} \\approx ${texM(p.P0)}\\text{ euros}$. Thus, an investor wishing to hedge against a fall in the stock below $${p.K}$ euros in ${p.T_months} months will have to acquire this <em>put</em> for a premium of $${texM(p.P0)}$ euros. If the underlying collapses at maturity as in the extreme bearish scenario ($S_{${p.pathLabel0}} = ${texM(p.S_down)}$), the intrinsic value of the <em>put</em> will surge, thereby offsetting the depreciation of the stock held in the portfolio.
+        The call-put parity relationship is a no-arbitrage principle which deterministically links the prices of a European call and a European put sharing the same parameters (underlying $S_0$, exercise price $K$, and maturity $T$). It is formally written \\(C_0 - P_0 = S_0 - K\\ee^{-rT}\\). We immediately deduce the pricing equation of the initial <em>put</em>: $P_0 = C_0 - S_0 + K\\ee^{-rT}$, that is $P_0= ${texM(p.C0)} - ${p.S0} + ${p.K}\\ee^{-${p.r_ann_pct}\\% \\times ${p.T_months}/12} \\approx ${texM(p.P0)}\\text{ euros}$. Thus, an investor wishing to hedge against a fall in the stock below $${p.K}$ euros in ${p.T_months} months will have to acquire this <em>put</em> for a premium of $${texM(p.P0)}$ euros. If the underlying collapses at maturity as in the extreme bearish scenario ($S_{${p.pathLabel0}} = ${texM(p.S_down)}$), the intrinsic value of the <em>put</em>, $K - S_T$, offsets euro for euro the fall of the stock held in the portfolio below the strike.
     </div>`;
     }
   }
@@ -2047,7 +2047,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
    ============================================================ */
 (function () {
   'use strict';
-  var NBSP = '\u00a0', NNBSP = '\u202f';
+  var NBSP = '\u00a0', NNBSP = '\u00a0';
   var SKIP = { SCRIPT: 1, STYLE: 1, PRE: 1, CODE: 1, TEXTAREA: 1, INPUT: 1, BUTTON: 1, SELECT: 1,
                KBD: 1, SVG: 1, 'MJX-CONTAINER': 1, 'MJX-ASSISTIVE-MML': 1, MATH: 1 };
   var INLINE = { SPAN: 1, STRONG: 1, EM: 1, B: 1, I: 1, A: 1, SUB: 1, SUP: 1, U: 1, SMALL: 1, ABBR: 1 };
@@ -2095,7 +2095,7 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   /* nombres formatés pour TeX mais placés hors formule : 82\,500, 0{,}8, 10{.}0 */
   function texLeak(s, L) {
-    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u202f' : '$1,');
+    s = s.replace(/(\d)\\[,;:!](?=\d)/g, L === 'fr' ? '$1\u00a0' : '$1,');
     s = s.replace(/(\d)\{[,.]\}(?=\d)/g, L === 'fr' ? '$1,' : '$1.');
     return s;
   }
@@ -2110,10 +2110,10 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       s = s.replace(/(\d)[ \u00a0\u202f]*([\u20ac$\u00a3])/g, '$1' + NBSP + '$2');
       s = s.replace(/\u00ab[ \u00a0\u202f]*/g, '\u00ab' + NBSP);
       s = s.replace(/[ \u00a0\u202f]*\u00bb/g, NBSP + '\u00bb');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1' + NNBSP + '$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, NNBSP);
     } else {
       s = s.replace(/(\d)[ \u00a0\u202f]+%/g, '$1%');
-      s = s.replace(/(\d)[ \u00a0\u202f](\d{3})(?![\d])/g, '$1,$2');
+      s = s.replace(/(?<=\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, ',');
     }
     return s;
   }
@@ -2667,9 +2667,25 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       });
     });
   }
+  /* encadrés « Pour aller plus loin » : titre cliquable, contenu (nœuds texte compris) replié dans un conteneur */
+  function perspectives(racine) {
+    racine.querySelectorAll('.persp-box:not([data-persp])').forEach(function (bx) {
+      var t = bx.querySelector(':scope > .sol-sub') || bx.firstElementChild;
+      if (!t) return;
+      bx.setAttribute('data-persp', '1');
+      t.classList.add('persp-titre'); t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-expanded', 'false');
+      var corps = document.createElement('div'); corps.className = 'persp-corps';
+      Array.prototype.slice.call(bx.childNodes).forEach(function (n) { if (n !== t) corps.appendChild(n); });
+      bx.appendChild(corps);
+      function basculer() { var o = bx.classList.toggle('ouvert'); t.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+      t.addEventListener('click', basculer);
+      t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
+    perspectives(document);
     var mm = document.querySelector('main') || document.body;
     if (mm) harmoniser(mm);
     var m = document.querySelector('main') || document.body;
