@@ -836,3 +836,12 @@ figcaption{line-height:1.5}
 .taf-note{font-size:13px;line-height:1.5!important;color:#3B3732;margin:8px 0 0;text-align:left!important;hyphens:manual!important;-webkit-hyphens:manual!important}
 .taf-filtre .taf-c:not(.taf-sel){opacity:.22}
 .taf-bulle{min-width:190px;font-family:var(--sans)}
+/* énoncés mathématiques (définition, proposition, théorème…) et démonstrations repliables */
+.bloc.enonce-math{border:0;border-left:3px solid var(--bordeaux);background:var(--papier);padding:12px 18px 12px;margin:24px 0}
+.bloc.enonce-math.definition,.bloc.enonce-math.hypothese{border-left-color:var(--gris)}
+.bloc.enonce-math .bloc-lab{margin-bottom:6px}
+.bloc.enonce-math .em-titre{font-family:var(--sans);text-transform:none;letter-spacing:0;font-weight:600;font-size:14.5px;color:var(--encre);margin-left:8px}
+.bloc.enonce-math>p:last-child,.bloc.enonce-math>ul:last-child,.bloc.enonce-math>ol:last-child{margin-bottom:0}
+.bloc.enonce-math+details.demo{margin:-12px 0 24px;padding:8px 0 0 21px;border-top:0}
+details.demo>*:not(summary){margin-left:0}
+details.demo[open]{padding-bottom:6px;border-bottom:1px solid var(--filet)}

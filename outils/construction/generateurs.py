@@ -56,6 +56,17 @@ GENERATEURS = {
     'gest6': ('Le choix de la structure juridique', []),
     'gest7': ('Le budget de trésorerie', []),
     'gest8': ('Les centres d’analyse', []),
+    # générateurs écrits pour le site (gen_socle.py, gen_js/), chapitre 6
+    'int1': ('Balance des paiements et position extérieure', []),
+    'int2': ('Parités de pouvoir d’achat et de taux d’intérêt', []),
+    'int3': ('Dévaluation, condition de Marshall-Lerner et courbe en J', []),
+    'int4': ('Le modèle de Mundell-Fleming', []),
+    'int5': ('Crise de change de première génération', []),
+    'int6': ('Soutenabilité de la dette extérieure', []),
+    'com1': ('Le modèle ricardien', []),
+    'com2': ('Le modèle d’Heckscher-Ohlin-Samuelson', []),
+    'com3': ('Droit de douane et protection effective', []),
+    'com4': ('Union douanière : création et détournement de commerce', []),
 }
 # exercices statiques du LaTeX remplacés par le problème correspondant (chapitre 4 : finance ; chapitre 5 : croissance et cycles), pour éviter les doublons
 REMPLACES = {lab for code, (t, labs) in GENERATEURS.items() for lab in labs
@@ -78,6 +89,16 @@ PAR_PAGE = {
     "Stratégies de couverture optionnelle": ['der4'],
     "L'engagement directionnel ferme: \\emph{futures} et \\emph{forwards}": ['der5'],
     "L'échange de flux continus: les \\emph{swaps}": ['der7'],
+    "La balance des paiements et la position extérieure": ['int1'],
+    "La détermination du taux de change": ['int2'],
+    "Taux de change et compétitivité": ['int3'],
+    "Changes flexibles et triangle d'incompatibilité": ['int4'],
+    "Les crises de change": ['int5'],
+    "Dette extérieure et soutenabilité": ['int6'],
+    "Le modèle ricardien: autarcie, échange et gains": ['com1'],
+    "Le modèle d'Heckscher, Ohlin et Samuelson": ['com2'],
+    "Les instruments de la protection et leurs effets": ['com3'],
+    "Création et détournement de commerce": ['com4'],
 }
 
 
@@ -372,6 +393,10 @@ def mathjax():
 
 
 def copier():
+    import gen_socle
+    faits = set(gen_socle.tout())
+    for code in [c for c in GENERATEURS if c in gen_socle.GENERATEURS_SITE and c not in faits]:
+        del GENERATEURS[code]          # générateur annoncé mais pas encore écrit
     mathjax()
     out = os.path.join(SITE, 'generateurs')
     os.makedirs(out, exist_ok=True)

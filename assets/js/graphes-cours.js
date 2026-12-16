@@ -844,6 +844,318 @@
     });
   }
 
+  /* ================= graphiques ajoutés pour les chapitres rédigés pour le site (16 décembre 2026) ================= */
+  function signe(x, d) { return (x > 0 ? '+' : '') + fr(x, d); }
+
+  /* ---------- surréaction du change (Dornbusch) ---------- */
+  G.surreaction = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'dm', lab: 'Hausse permanente de la masse monétaire $Δm$ (%)', min: 1, max: 20, step: 1, val: 10, f: function (x) { return fr(x, 0) + ' %'; } },
+      { k: 'lam', lab: 'Semi-élasticité de la demande de monnaie au taux $λ$', min: 0.5, max: 5, step: 0.1, val: 2, f: function (x) { return fr(x, 1); } },
+      { k: 'nu', lab: 'Vitesse d’ajustement des prix $ν$ (par an)', min: 0.1, max: 2, step: 0.05, val: 0.5, f: function (x) { return fr(x, 2); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var dm = v.dm, sur = dm / (v.lam * v.nu), emax = dm + sur;
+      var e = function (t) { return t < 0 ? 0 : dm + sur * Math.exp(-v.nu * t); };
+      var pr = function (t) { return t < 0 ? 0 : dm * (1 - Math.exp(-v.nu * t)); };
+      var ymax = Math.max(dm * 1.2, emax * 1.1);
+      var R = Repere(cad.hote, { x0: -1, x1: 8, y0: 0, y1: ymax, H: 380, lx: 'temps $t$ (années)', ly: 'écart au niveau initial (%)', aria: 'Surréaction du taux de change' });
+      R.segment(-1, dm, 8, dm, { stroke: C.pale, 'stroke-width': 1.2, 'stroke-dasharray': '5 5' });
+      R.etiquette(7.9, dm, 'niveau de long terme $ē$ et $p̄$', { anchor: 'end', dy: -8, taille: 11.5, col: C.gris });
+      R.chemin([[-1, 0], [0, 0]], { stroke: C.s1, 'stroke-width': 3 });
+      R.courbe(function (t) { return dm + sur * Math.exp(-v.nu * t); }, 0, 8, { stroke: C.s1, 'stroke-width': 3 });
+      R.segment(0, 0, 0, emax, { stroke: C.s1, 'stroke-width': 1.5, 'stroke-dasharray': '2 3' });
+      R.courbe(pr, -1, 8, { stroke: C.s2, 'stroke-width': 3 });
+      R.point(0, emax, C.s1, 5);
+      R.etiquette(0, emax, 'saut initial', { dx: 8, dy: 4, taille: 12, col: C.s1 });
+      cad.legende([{ nom: 'taux de change $e$ (prix de la devise, en log)', col: C.s1 }, { nom: 'niveau des prix $p$ (en log)', col: C.s2 }]);
+      cad.cotes('<span><em>Dépréciation immédiate</em> <b>' + fr(emax, 1) + ' %</b>, pour une dépréciation de long terme de ' + fr(dm, 0) + ' %</span>'
+        + '<span><em>Surréaction</em> ' + fr(sur, 1) + ' point(s), soit ' + fr(emax / dm, 2) + ' fois l’ajustement de long terme ' + htmlMath('(1 + 1/$λν$)') + '</span>'
+        + '<span><em>Demi-vie de l’écart</em> ' + fr(Math.log(2) / v.nu, 1) + ' an(s)</span>'
+        + '<span class="gc-regime">Les prix étant rigides à court terme, le taux d’intérêt baisse pour équilibrer le marché de la monnaie ; la parité des taux impose alors une appréciation anticipée de la monnaie nationale, ce qui exige que le change se déprécie d’abord au-delà de sa valeur de long terme.</span>');
+      R.survol([{ nom: 'taux de change $e$', f: e, col: C.s1 }, { nom: 'prix $p$', f: pr, col: C.s2 }], { fx: function (x) { return 't = ' + fr(x, 1) + ' an'; }, pas: 0.05 });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- courbe en J ---------- */
+  G.courbeJ = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'd', lab: 'Dévaluation $d$ (%)', min: 1, max: 30, step: 1, val: 10, f: function (x) { return fr(x, 0) + ' %'; } },
+      { k: 'ex', lab: 'Élasticité-prix des exportations $ε_{X}', min: 0, max: 2, step: 0.05, val: 0.8, f: function (x) { return fr(x, 2); } },
+      { k: 'em', lab: 'Élasticité-prix des importations $ε_{M}', min: 0, max: 2, step: 0.05, val: 0.4, f: function (x) { return fr(x, 2); } },
+      { k: 'tc', lab: 'Taux de couverture initial $X/M', min: 0.7, max: 1.3, step: 0.01, val: 1, f: function (x) { return fr(x, 2); } },
+      { k: 'tau', lab: 'Délai d’ajustement des volumes $τ$ (années)', min: 0.3, max: 3, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var d = v.d / 100, M0 = 100, X0 = 100 * v.tc, B0 = X0 - M0;
+      var a = function (t) { return t < 0 ? 0 : 1 - Math.exp(-t / v.tau); };
+      var B = function (t) { if (t < 0) return B0; var k = a(t); return X0 * (1 + v.ex * d * k) - (1 + d) * M0 * (1 - v.em * d * k); };
+      var Bf = X0 * (1 + v.ex * d) - (1 + d) * M0 * (1 - v.em * d), Bmin = B(0);
+      var lo = Math.min(Bmin, Bf, B0) - 4, hi = Math.max(Bmin, Bf, B0) + 4;
+      var R = Repere(cad.hote, { x0: -1, x1: 8, y0: lo, y1: hi, H: 380, lx: 'temps $t$ (années)', ly: 'balance commerciale (monnaie nationale)', aria: 'Courbe en J' });
+      R.segment(-1, B0, 8, B0, { stroke: C.pale, 'stroke-width': 1.2, 'stroke-dasharray': '5 5' });
+      R.chemin([[-1, B0], [0, B0]], { stroke: C.s1, 'stroke-width': 3 });
+      R.segment(0, B0, 0, Bmin, { stroke: C.s1, 'stroke-width': 1.5, 'stroke-dasharray': '2 3' });
+      R.courbe(B, 0, 8, { stroke: C.s1, 'stroke-width': 3 });
+      R.point(0, Bmin, C.s1, 5);
+      R.etiquette(0, Bmin, 'effet prix immédiat', { dx: 8, dy: 14, taille: 12, col: C.s1 });
+      var retour = null;
+      for (var t = 0; t <= 30; t += 0.01) { if ((B(t) - B0) * (Bmin - B0) <= 0) { retour = t; break; } }
+      var ml = v.tc * v.ex + v.em;
+      var t2 = '<span><em>Solde initial</em> ' + fr(B0, 1) + '</span><span><em>Après la dévaluation (volumes inchangés)</em> <b>' + fr(Bmin, 1) + '</b></span><span><em>Solde final</em> <b>' + fr(Bf, 1) + '</b> (' + signe(Bf - B0, 1) + ')</span>';
+      if (retour !== null && Bf > B0) t2 += '<span><em>Retour au solde initial</em> après ' + fr(retour, 1) + ' an(s)</span>';
+      t2 += '<span class="gc-regime">' + htmlMath('Condition de Marshall-Lerner (TC·$ε_{X}$ + $ε_{M}$ > 1)') + ' : ' + fr(ml, 2) + (ml > 1 ? ' > 1, la dévaluation améliore la balance à terme' : ' ≤ 1, la dévaluation ne l’améliore pas, même à terme') + ' (au premier ordre ; pour une dévaluation forte, le terme du second ordre compte aussi).</span>';
+      cad.cotes(t2);
+      R.survol([{ nom: 'balance commerciale', f: B, col: C.s1 }], { fx: function (x) { return 't = ' + fr(x, 1) + ' an'; }, pas: 0.05 });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- Mundell-Fleming (parfaite mobilité des capitaux) ---------- */
+  G.mundell = function (zone, p) {
+    var cad = Cadre(zone), regime = p.regime || 'flexible';
+    var A = 60, b = 4, h = 10, G0 = 20, k = 0.5, l = 5, rs = 4, q0 = 1, M0 = k * (A + G0 - b * rs + h * q0) - l * rs;
+    cad.choix('Régime de change', [['flexible', 'Changes flexibles'], ['fixe', 'Changes fixes']], regime, function (x) { regime = x; dessiner(); });
+    var v = cad.curseurs([
+      { k: 'dG', lab: 'Politique budgétaire $ΔG', min: -10, max: 10, step: 1, val: 6, f: function (x) { return signe(x, 0); } },
+      { k: 'dM', lab: 'Politique monétaire $ΔM', min: -6, max: 6, step: 0.5, val: 0, f: function (x) { return signe(x, 1); } },
+      { k: 'dr', lab: 'Taux d’intérêt mondial $Δr^{*}', min: -2, max: 2, step: 0.25, val: 0, f: function (x) { return signe(x, 2); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var r1 = rs + v.dr, Y0 = A + G0 - b * rs + h * q0, Y1, q1, M1;
+      if (regime === 'fixe') { q1 = q0; Y1 = A + G0 + v.dG - b * r1 + h * q1; M1 = k * Y1 - l * r1; }
+      else { M1 = M0 + v.dM; Y1 = (M1 + l * r1) / k; q1 = (Y1 - A - G0 - v.dG + b * r1) / h; }
+      var IS = function (G, q) { return function (Y) { return (A + G - Y + h * q) / b; }; };
+      var LM = function (M) { return function (Y) { return (k * Y - M) / l; }; };
+      var R = Repere(cad.hote, { x0: 40, x1: 110, y0: 0, y1: 10, H: 400, lx: 'production $Y', ly: 'taux d’intérêt $r', aria: 'Modèle de Mundell-Fleming' });
+      R.segment(40, rs, 110, rs, { stroke: C.s3, 'stroke-width': 2, 'stroke-dasharray': v.dr ? '6 5' : null });
+      if (v.dr) R.segment(40, r1, 110, r1, { stroke: C.s3, 'stroke-width': 2.5 });
+      R.etiquette(109, r1, 'BP ($r$ = $r^{*}$)', { anchor: 'end', dy: -8, col: C.s3, gras: true, taille: 12 });
+      var change = Math.abs(Y1 - Y0) > 0.01 || Math.abs(q1 - q0) > 0.001 || Math.abs(M1 - M0) > 0.01 || v.dr;
+      if (change) {
+        R.courbe(IS(G0, q0), 40, 110, { stroke: C.s2, 'stroke-width': 2, 'stroke-dasharray': '7 5', 'stroke-opacity': 0.6 });
+        R.courbe(LM(M0), 40, 110, { stroke: C.s1, 'stroke-width': 2, 'stroke-dasharray': '7 5', 'stroke-opacity': 0.6 });
+      }
+      var Gf = G0 + v.dG;
+      R.courbe(IS(Gf, q1), 40, 110, { stroke: C.s2, 'stroke-width': 3 });
+      R.courbe(LM(M1), 40, 110, { stroke: C.s1, 'stroke-width': 3 });
+      R.etiquette(44, IS(Gf, q1)(44), change ? 'IS′' : 'IS', { dy: -6, col: C.s2, gras: true });
+      R.etiquette(108, LM(M1)(108), change ? 'LM′' : 'LM', { anchor: 'end', dx: -4, dy: 14, col: C.s1, gras: true });
+      R.point(Y0, rs, C.pale, 5);
+      R.point(Y1, r1, C.s1, 6);
+      R.guide(Y1, r1, Math.abs(Y1 - Y0) > 0.5 ? '$Y_{1}' : null, null);
+      if (Math.abs(Y1 - Y0) > 0.5) R.guide(Y0, rs, '$Y_{0}', null);
+      cad.legende([{ nom: 'IS', col: C.s2 }, { nom: 'LM', col: C.s1 }, { nom: 'BP (parfaite mobilité)', col: C.s3 }].concat(change ? [{ nom: 'courbes initiales', col: C.pale, tirets: true }] : []));
+      var dq = (q1 / q0 - 1) * 100, t = '<span><em>Production</em> ' + fr(Y0, 1) + ' → <b>' + fr(Y1, 1) + '</b> (' + signe(Y1 - Y0, 1) + ')</span>';
+      if (regime === 'flexible') {
+        t += '<span><em>Taux de change réel</em> ' + (Math.abs(dq) < 0.05 ? 'inchangé' : (dq > 0 ? 'dépréciation de ' : 'appréciation de ') + fr(Math.abs(dq), 1) + ' %') + '</span>';
+        t += '<span class="gc-regime">En changes flexibles, la masse monétaire est contrôlée par la banque centrale : la production est fixée par l’équilibre monétaire au taux mondial, ' + htmlMath('$Y$ = ($M$ + $l$·$r^{*}$)/$k$') + '. La politique monétaire est efficace ; la politique budgétaire est neutralisée par l’appréciation de la monnaie, qui évince les exportations nettes.</span>';
+      } else {
+        var dM = M1 - M0;
+        t += '<span><em>Masse monétaire (endogène)</em> ' + fr(M0, 1) + ' → <b>' + fr(M1, 1) + '</b>' + (v.dM ? ' (la hausse de ' + fr(v.dM, 1) + ' décidée par la banque centrale est annulée par les sorties de capitaux)' : '') + '</span>';
+        t += '<span><em>Réserves de change</em> ' + (Math.abs(dM) < 0.05 ? 'inchangées' : (dM > 0 ? 'en hausse de ' : 'en baisse de ') + fr(Math.abs(dM), 1)) + '</span>';
+        t += '<span class="gc-regime">En changes fixes, la banque centrale doit défendre la parité : la masse monétaire s’ajuste pour maintenir le taux au niveau mondial. La politique budgétaire est pleinement efficace ; la politique monétaire autonome est impossible.</span>';
+      }
+      cad.cotes(t);
+      R.survol([{ nom: 'IS', f: IS(Gf, q1), col: C.s2 }, { nom: 'LM', f: LM(M1), col: C.s1 }], { fx: function (x) { return htmlMath('$Y') + ' = ' + fr(x, 1); }, pas: 0.5 });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- modèle dualiste de Lewis ---------- */
+  G.lewis = function (zone, p) {
+    var cad = Cadre(zone);
+    var al = 0.4, wb = 1, Lb = 100, kap = 0.025, K0 = 54;
+    var v = cad.curseurs([
+      { k: 's', lab: 'Part des profits réinvestie $s', min: 0.1, max: 1, step: 0.05, val: 0.5, f: function (x) { return fr(x, 2); } },
+      { k: 't', lab: 'Période $t', min: 0, max: 40, step: 1, val: 10, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function pml(K, L) { return (1 - al) * Math.pow(K / L, al); }
+    function offre(L) { return L <= Lb ? wb : wb + kap * (L - Lb); }
+    function equilibre(K) {
+      var L = K * Math.pow((1 - al) / wb, 1 / al);
+      if (L <= Lb) return { L: L, w: wb };
+      var a = Lb, b = 2000;
+      for (var i = 0; i < 80; i++) { var m = (a + b) / 2; if (pml(K, m) > offre(m)) a = m; else b = m; }
+      return { L: a, w: offre(a) };
+    }
+    function trajectoire(s, T) {
+      var K = K0, res = [];
+      for (var t = 0; t <= T; t++) {
+        var e = equilibre(K), Y = Math.pow(K, al) * Math.pow(e.L, 1 - al), Pi = Y - e.w * e.L;
+        res.push({ K: K, L: e.L, w: e.w, Y: Y, Pi: Pi });
+        K += s * Pi;
+      }
+      return res;
+    }
+    function dessiner() {
+      cad.vider();
+      var tr = trajectoire(v.s, v.t), cur = tr[tr.length - 1], ini = tr[0];
+      var R = Repere(cad.hote, { x0: 0, x1: 180, y0: 0, y1: 3, H: 400, lx: 'emploi du secteur moderne $L', ly: 'salaire réel $w', aria: 'Modèle de Lewis' });
+      var D = function (K) { return function (L) { return L < 1 ? null : pml(K, L); }; };
+      R.aire(function (L) { return Math.min(3, pml(cur.K, Math.max(L, 0.5))); }, function () { return cur.w; }, 0.5, cur.L, C.s1, 0.12);
+      if (v.t > 0) R.courbe(D(ini.K), 1, 180, { stroke: C.s1, 'stroke-width': 2, 'stroke-dasharray': '7 5', 'stroke-opacity': 0.55 });
+      R.courbe(D(cur.K), 1, 180, { stroke: C.s1, 'stroke-width': 3 });
+      R.courbe(offre, 0, 180, { stroke: C.s2, 'stroke-width': 3 });
+      R.segment(Lb, 0, Lb, 3, { stroke: C.pale, 'stroke-width': 1.2, 'stroke-dasharray': '3 4' });
+      R.etiquette(Lb, 2.85, 'épuisement du surplus de main-d’œuvre', { anchor: 'middle', taille: 11.5, col: C.gris });
+      R.etiquette(Math.max(cur.L + 8, 45), wb, 'salaire de subsistance $w̄$', { dy: 18, taille: 12, col: C.s2 });
+      R.point(cur.L, cur.w, C.s1, 6);
+      R.guide(cur.L, cur.w, '$L_{' + v.t + '}$', null);
+      R.etiquette(Math.max(2, cur.L * 0.35), Math.min(2.6, (pml(cur.K, Math.max(cur.L * 0.35, 1)) + cur.w) / 2), 'profits', { anchor: 'middle', taille: 12, col: C.s1, gras: true });
+      cad.legende([{ nom: 'demande de travail (productivité marginale)', col: C.s1 }, { nom: 'offre de travail', col: C.s2 }].concat(v.t > 0 ? [{ nom: 'demande initiale', col: C.pale, tirets: true }] : []));
+      var retour = null;
+      var longue = trajectoire(v.s, 400);
+      for (var i = 0; i < longue.length; i++) if (longue[i].L > Lb + 1e-6) { retour = i; break; }
+      cad.cotes('<span><em>Emploi moderne</em> ' + fr(ini.L, 1) + ' → <b>' + fr(cur.L, 1) + '</b></span>'
+        + '<span><em>Salaire</em> <b>' + fr(cur.w, 2) + '</b></span>'
+        + '<span><em>Profits</em> ' + fr(cur.Pi, 1) + ' (' + fr(100 * cur.Pi / cur.Y, 0) + ' % du revenu moderne)</span>'
+        + '<span><em>Croissance du secteur moderne</em> ' + (cur.L <= Lb ? fr(100 * v.s * cur.Pi / cur.K, 1) + ' % par période' : 'en ralentissement') + '</span>'
+        + '<span class="gc-regime">' + (cur.L <= Lb ? 'Tant que le surplus de main-d’œuvre n’est pas épuisé, le salaire reste au niveau de subsistance : les profits réinvestis élargissent le secteur moderne à rythme constant. ' + (retour !== null ? 'Le point de retournement de Lewis est atteint à la période ' + retour + '.' : '') : 'Le point de retournement de Lewis est franchi (période ' + retour + ') : le secteur moderne doit relever les salaires pour attirer de nouveaux travailleurs, et la part des profits diminue.') + '</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- modèle ricardien : équilibre de libre-échange à deux pays ---------- */
+  G.ricardo = function (zone, p) {
+    var cad = Cadre(zone), vue = p.pays || 'A';
+    var LA = 100, a1A = 2, a2A = 1, a1B = 3, a2B = 6;
+    var bas = a2A / a1A, haut = a2B / a1B;            // bornes des termes de l'échange (prix relatif du bien 2)
+    cad.choix('Pays représenté', [['A', 'Pays A'], ['B', 'Pays B']], vue, function (x) { vue = x; dessiner(); });
+    var v = cad.curseurs([
+      { k: 'beta', lab: 'Part du revenu consacrée au bien 1 $β', min: 0.2, max: 0.8, step: 0.05, val: 0.5, f: function (x) { return fr(x, 2); } },
+      { k: 'LB', lab: 'Taille du pays B $L^{B}$ (heures)', min: 30, max: 1500, step: 10, val: 300, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function equilibre(beta, LB) {
+      // prix relatif qui équilibre le marché mondial si chacun se spécialise : p2·QA2 = (1−β)(QB1 + p2·QA2)
+      var QA2 = LA / a2A, QB1 = LB / a1B, pc = (1 - beta) / beta * QB1 / QA2;
+      var pi, regime, qA1 = 0, qA2 = QA2, qB1 = QB1, qB2 = 0;
+      if (pc <= bas) {            // A, grand pays, produit les deux biens
+        pi = bas; regime = 'A';
+        var Y = LA / a1A + LB / a1B;                  // revenu mondial en bien 1
+        qA1 = beta * Y - QB1; qA2 = (LA - a1A * qA1) / a2A;
+      } else if (pc >= haut) {    // B, grand pays, produit les deux biens
+        pi = haut; regime = 'B';
+        var Y2 = LA / a2A + LB / a2B;                 // revenu mondial en bien 2
+        qB2 = (1 - beta) * Y2 - QA2; qB1 = (LB - a2B * qB2) / a1B;
+      } else { pi = pc; regime = 'complet'; }
+      var IA = qA1 + pi * qA2, IB = qB1 + pi * qB2;   // revenus en bien 1
+      return { pi: pi, regime: regime, prodA: [qA1, qA2], prodB: [qB1, qB2],
+        consA: [beta * IA, (1 - beta) * IA / pi], consB: [beta * IB, (1 - beta) * IB / pi],
+        autA: [beta * LA / a1A, (1 - beta) * LA / a2A], autB: [beta * LB / a1B, (1 - beta) * LB / a2B] };
+    }
+    function dessiner() {
+      cad.vider();
+      var e = equilibre(v.beta, v.LB);
+      var L = vue === 'A' ? LA : v.LB, a1 = vue === 'A' ? a1A : a1B, a2 = vue === 'A' ? a2A : a2B;
+      var prod = vue === 'A' ? e.prodA : e.prodB, cons = vue === 'A' ? e.consA : e.consB, aut = vue === 'A' ? e.autA : e.autB;
+      var I = prod[0] + e.pi * prod[1];               // revenu en bien 1
+      var cpp = function (q2) { return q2 < 0 || q2 > L / a2 + 1e-9 ? null : (L - a2 * q2) / a1; };
+      var dc = function (q2) { return q2 < 0 || q2 > I / e.pi + 1e-9 ? null : I - e.pi * q2; };
+      var xm = Math.max(L / a2, I / e.pi) * 1.08, ym = Math.max(L / a1, I) * 1.12;
+      var R = Repere(cad.hote, { x0: 0, x1: xm, y0: 0, y1: ym, H: 400, lx: 'quantité de bien 2 $q_{2}', ly: 'quantité de bien 1 $q_{1}', aria: 'Modèle ricardien : frontière des possibilités de production et consommations accessibles du pays ' + vue });
+      R.aire(function (x) { return Math.max(dc(x) || 0, cpp(x) || 0); }, function (x) { return cpp(x) || 0; }, 0, xm, C.s1, 0.1);
+      R.courbe(cpp, 0, L / a2, { stroke: C.encre, 'stroke-width': 3 });
+      R.courbe(dc, 0, I / e.pi, { stroke: C.s1, 'stroke-width': 3 });
+      R.point(prod[1], prod[0], C.encre, 5.5);
+      R.etiquette(prod[1], prod[0], 'production', { dx: prod[1] > xm * 0.6 ? -8 : 8, dy: -10, anchor: prod[1] > xm * 0.6 ? 'end' : 'start', taille: 12 });
+      R.point(aut[1], aut[0], C.pale, 5, true);
+      R.etiquette(aut[1], aut[0], 'autarcie', { dx: -8, dy: 16, anchor: 'end', taille: 12, col: C.gris });
+      R.point(cons[1], cons[0], C.s1, 6);
+      R.etiquette(cons[1], cons[0], 'consommation', { dx: 8, dy: -10, taille: 12, col: C.s1, gras: true });
+      cad.legende([{ nom: 'frontière des possibilités de production', col: C.encre }, { nom: 'consommations accessibles au prix mondial', col: C.s1 }]);
+      var gain1 = 100 * (cons[0] / aut[0] - 1), gain2 = 100 * (cons[1] / aut[1] - 1);
+      var gA1 = 100 * (e.consA[0] / e.autA[0] - 1), gB1 = 100 * (e.consB[0] / e.autB[0] - 1), gA2 = 100 * (e.consA[1] / e.autA[1] - 1), gB2 = 100 * (e.consB[1] / e.autB[1] - 1);
+      var wr = e.pi * a1B / a2A;
+      var reg = e.regime === 'complet' ? 'Spécialisation complète : le pays A ne produit que le bien 2, le pays B que le bien 1, et le prix mondial est strictement compris entre les prix d’autarcie (0,5 et 2).'
+        : (e.regime === 'A' ? 'Le pays A, trop grand pour que la production du pays B satisfasse la demande mondiale de bien 1, produit les deux biens : le prix mondial est son prix d’autarcie (0,5), il ne gagne rien et le pays B capte tous les gains.'
+          : 'Le pays B, trop grand pour que la production du pays A satisfasse la demande mondiale de bien 2, produit les deux biens : le prix mondial est son prix d’autarcie (2), il ne gagne rien et le pays A capte tous les gains (« avantage d’être petit »).');
+      cad.cotes('<span><em>Prix relatif mondial du bien 2</em> <b>' + fr(e.pi, 2) + '</b> (bornes 0,5 et 2)</span>'
+        + '<span><em>Pays ' + vue + ', consommation</em> bien 1 : ' + fr(aut[0], 1) + ' → <b>' + fr(cons[0], 1) + '</b> (' + signe(gain1, 1) + ' %) ; bien 2 : ' + fr(aut[1], 1) + ' → <b>' + fr(cons[1], 1) + '</b> (' + signe(gain2, 1) + ' %)</span>'
+        + '<span><em>Gains (bien 1 ; bien 2)</em> pays A ' + signe(gA1, 1) + ' % ; ' + signe(gA2, 1) + ' %, pays B ' + signe(gB1, 1) + ' % ; ' + signe(gB2, 1) + ' %</span>'
+        + '<span><em>Salaire relatif</em> ' + htmlMath('$w^{A}$/$w^{B}$') + ' = <b>' + fr(wr, 2) + '</b> (entre 1,5 et 6, rapports des productivités)</span>'
+        + '<span class="gc-regime">' + reg + '</span>');
+      R.survol([{ nom: 'frontière des possibilités de production', f: cpp, col: C.encre }, { nom: 'consommations accessibles', f: dc, col: C.s1 }],
+        { fx: function (x) { return htmlMath('$q_{2}$') + ' = ' + fr(x, 1); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  G.droitDouane = function (zone, p) {
+    var cad = Cadre(zone), inst = p.instrument || 'droit';
+    var Pw = 40, Pmax = 100, P0 = 10;                      // prix mondial, prix maximal de la demande, prix minimal de l'offre
+    cad.choix('Instrument', [['droit', 'Droit de douane'], ['contingent', 'Contingent, licences aux importateurs'], ['autolimitation', 'Autolimitation des exportations']], inst, function (x) { inst = x; dessiner(); });
+    var v = cad.curseurs([
+      { k: 't', lab: 'Droit de douane ou équivalent tarifaire $t', min: 0, max: 30, step: 0.5, val: 8, f: function (x) { return fr(x, 1); } },
+      { k: 'beta', lab: 'Sensibilité de la demande au prix $β', min: 0.5, max: 2, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } },
+      { k: 'delta', lab: 'Sensibilité de l’offre au prix $δ', min: 0.5, max: 2, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var be = v.beta, de = v.delta;
+      var D = function (P) { return Math.max(0, be * (Pmax - P)); }, S = function (P) { return Math.max(0, de * (P - P0)); };
+      var Dinv = function (q) { return q < 0 || q > be * Pmax ? null : Pmax - q / be; };
+      var Sinv = function (q) { return q < 0 ? null : P0 + q / de; };
+      var Pa = (be * Pmax + de * P0) / (be + de), tmax = Pa - Pw;   // prix d'autarcie et droit prohibitif
+      var te = Math.min(v.t, tmax), prohib = v.t >= tmax - 1e-9, Pt = Pw + te;
+      var Qs = S(Pw), Qd = D(Pw), Qs1 = S(Pt), Qd1 = D(Pt);
+      var a = te * (Qs + Qs1) / 2, b = (Qs1 - Qs) * te / 2, c = te * (Qd1 - Qs1), d = (Qd - Qd1) * te / 2;
+      var rng = Pa - Pw, y0 = Math.max(0, Pw - 1.3 * rng), xm = Qd * 1.28, ym = Pa + 1.3 * rng;
+      var R = Repere(cad.hote, { x0: 0, x1: xm, y0: y0, y1: ym, H: 400, xt: [], yt: [], g: 64, lx: 'quantité $Q', ly: 'prix $P', aria: 'Droit de douane dans un petit pays : offre et demande intérieures, prix mondial et décomposition des surplus' });
+      var colC = inst === 'autolimitation' ? C.pale : C.s3;
+      if (te > 0.05) {
+        R.aire(function () { return Pt; }, function (x) { return Math.max(Pw, Sinv(x)); }, 0, Qs1, C.s2, 0.22);
+        if (Qs1 - Qs > 0.05) R.aire(function (x) { return Sinv(x); }, function () { return Pw; }, Qs, Qs1, C.s1, 0.32);
+        if (Qd1 - Qs1 > 0.05) R.aire(function () { return Pt; }, function () { return Pw; }, Qs1, Qd1, colC, 0.3);
+        if (Qd - Qd1 > 0.05) R.aire(function (x) { return Dinv(x); }, function () { return Pw; }, Qd1, Qd, C.s1, 0.32);
+      }
+      var qD0 = Math.max(0, be * (Pmax - ym)), qD1 = Math.min(xm, be * (Pmax - y0)), qS0 = Math.max(0, de * (y0 - P0)), qS1 = Math.min(xm, de * (ym - P0));
+      R.courbe(Dinv, qD0, qD1, { stroke: C.encre, 'stroke-width': 2.6 });
+      R.courbe(Sinv, qS0, qS1, { stroke: C.encre, 'stroke-width': 2.6, 'stroke-dasharray': '7 5' });
+      R.segment(0, Pw, xm, Pw, { stroke: C.gris, 'stroke-width': 1.6 });
+      if (te > 0.05) R.segment(0, Pt, xm, Pt, { stroke: C.s1, 'stroke-width': 1.6 });
+      var qD = Math.min(xm * 0.97, be * (Pmax - (y0 + 0.08 * (ym - y0))));
+      R.etiquette(qD, Dinv(qD), '$D', { dx: 6, dy: -6, taille: 14, gras: true });
+      var qS = Math.min(xm * 0.9, de * (ym - 0.06 * (ym - y0) - P0));
+      R.etiquette(qS, Sinv(qS), '$S', { dx: 8, dy: 4, taille: 14, gras: true });
+      R.guide(Qs, Pw, '$Q_{s}', null); R.guide(Qd, Pw, '$Q_{d}', '$P_{w}');
+      if (te > 0.05) {
+        if (prohib) R.guide(Qs1, Pt, '$Q_{a}', '$P_{a}');
+        else { R.guide(Qs1, Pt, '$Q\'_{s}', null); R.guide(Qd1, Pt, '$Q\'_{d}', '$P_{w}+t'); }
+        var h = (Pt - Pw);
+        if (h * 400 / (ym - y0) > 14) {
+          R.etiquette(Qs1 * 0.38, Pw + h * 0.5, '$a', { anchor: 'middle', dy: 5, taille: 14, gras: true, col: C.s2, fond: false });
+          if (Qs1 - Qs > 2) R.etiquette(Qs + (Qs1 - Qs) * 0.68, Pw + h * 0.3, '$b', { anchor: 'middle', dy: 5, taille: 14, gras: true, col: C.s1, fond: false });
+          if (Qd1 - Qs1 > 2) R.etiquette((Qs1 + Qd1) / 2, Pw + h * 0.5, '$c', { anchor: 'middle', dy: 5, taille: 14, gras: true, col: inst === 'autolimitation' ? C.gris : C.s3, fond: false });
+          if (Qd - Qd1 > 2) R.etiquette(Qd1 + (Qd - Qd1) * 0.32, Pw + h * 0.3, '$d', { anchor: 'middle', dy: 5, taille: 14, gras: true, col: C.s1, fond: false });
+        }
+      }
+      var nomC = inst === 'droit' ? 'recettes douanières (État)' : (inst === 'contingent' ? 'rente des détenteurs de licences' : 'rente des exportateurs étrangers');
+      cad.legende([{ nom: 'gain des producteurs $a', col: C.s2 }, { nom: 'pertes sèches $b et $d', col: C.s1 }, { nom: nomC + ' $c', col: colC }]);
+      var perte = b + d + (inst === 'autolimitation' ? c : 0), formule = (be + de) * te * te / 2;
+      var reg;
+      if (te <= 0.05) reg = 'Libre-échange : le prix intérieur est le prix mondial et le bien-être national est maximal, comme l’établit la proposition qui suit la figure.';
+      else if (prohib) reg = 'Droit prohibitif : à partir de t = ' + fr(tmax, 1) + ', les importations cessent et le prix intérieur est le prix d’autarcie ; tout relèvement supplémentaire du droit est sans effet (« eau dans le tarif »), et la recette ' + htmlMath('$c') + ' disparaît.';
+      else if (inst === 'droit') reg = 'Le droit transfère ' + htmlMath('$a') + ' des consommateurs aux producteurs et ' + htmlMath('$c') + ' à l’État ; la perte nationale se limite aux triangles ' + htmlMath('$b') + ' (distorsion de production) et ' + htmlMath('$d') + ' (distorsion de consommation), et elle croît comme le carré du droit.';
+      else if (inst === 'contingent') reg = 'Un contingent fixé au niveau des importations ' + fr(Qd1 - Qs1, 1) + ' produit les mêmes prix et les mêmes quantités ; l’aire ' + htmlMath('$c') + ' devient une rente captée par les importateurs qui détiennent les licences, et la perte nationale reste ' + htmlMath('$b+d') + '. Mais une hausse de la demande ferait monter le prix intérieur au lieu d’accroître les importations.';
+      else reg = 'Avec une autolimitation, ce sont les exportateurs étrangers qui vendent plus cher : la rente ' + htmlMath('$c') + ' quitte le pays, et la perte nationale s’élève à ' + htmlMath('$b+c+d') + ', comme lors de l’autolimitation japonaise de 1981.';
+      cad.cotes('<span><em>Prix intérieur</em> ' + fr(Pw, 0) + ' → <b>' + fr(Pt, 1) + '</b>' + (prohib && v.t > tmax ? ' (droit effectif ' + fr(tmax, 1) + ')' : '') + '</span>'
+        + '<span><em>Production</em> ' + fr(Qs, 1) + ' → <b>' + fr(Qs1, 1) + '</b> ; <em>consommation</em> ' + fr(Qd, 1) + ' → <b>' + fr(Qd1, 1) + '</b> ; <em>importations</em> ' + fr(Qd - Qs, 1) + ' → <b>' + fr(Qd1 - Qs1, 1) + '</b></span>'
+        + '<span><em>Surplus</em> consommateurs ' + signe(-(a + b + c + d), 1) + ' ; producteurs ' + signe(a, 1) + ' ; ' + nomC + ' ' + signe(c, 1) + '</span>'
+        + '<span><em>Perte nationale</em> <b>' + fr(perte, 1) + '</b>' + (inst !== 'autolimitation' && !prohib && te > 0.05 ? ' = ' + htmlMath('($β$+$δ$)$t$^{2}/2') + ' = ' + fr(formule, 1) : '') + '</span>'
+        + '<span class="gc-regime">' + reg + '</span>');
+      R.survol([{ nom: 'demande', f: Dinv, col: C.encre }, { nom: 'offre', f: Sinv, col: C.gris }],
+        { fx: function (x) { return htmlMath('$Q') + ' = ' + fr(x, 1); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
   function lancer() {
     circuits();
     actifs();

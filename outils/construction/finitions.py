@@ -75,13 +75,62 @@ def coller(soup):
     return n
 
 
+FIN_PONCT = set(':;,.!?…')
+
+
+def _visible(el):
+    """Texte visible d'un élément (sans la MathML de KaTeX)."""
+    morceaux = []
+    for t in el.find_all(string=True):
+        if t.find_parent(class_='katex-mathml') is None:
+            morceaux.append(str(t))
+    return ''.join(morceaux)
+
+
+def deux_points(soup):
+    """Une ligne mathématique annoncée par le texte qui la précède est toujours introduite par deux points
+    (demande de l'auteur, 16 décembre 2026) : on les ajoute quand le texte s'arrête sans ponctuation."""
+    n = 0
+    for d in soup.select('span.katex-display'):
+        if d.find_parent(['td', 'th', 'figure']) is not None:
+            continue
+        cont = d.find_parent('div', class_='formule') or d
+        # texte qui précède dans le même paragraphe, sinon paragraphe immédiatement précédent
+        prec = d.previous_sibling
+        while isinstance(prec, NavigableString) and not str(prec).strip():
+            prec = prec.previous_sibling
+        if isinstance(prec, NavigableString):
+            hote, texte = None, str(prec)
+        else:
+            sib = cont.previous_sibling
+            while isinstance(sib, NavigableString) and not str(sib).strip():
+                sib = sib.previous_sibling
+            if sib is None or isinstance(sib, NavigableString) or sib.name != 'p':
+                continue
+            hote, texte = sib, _visible(sib)
+        t = texte.rstrip(' \u00a0\u202f\u200b\n\t')
+        if not t or t[-1] in FIN_PONCT:
+            continue
+        if hote is None:
+            prec.replace_with(NavigableString(str(prec).rstrip() + '\u00a0:'))
+        else:
+            dernier = hote.contents[-1] if hote.contents else None
+            if isinstance(dernier, NavigableString):
+                dernier.replace_with(NavigableString(str(dernier).rstrip() + '\u00a0:'))
+            else:
+                hote.append(NavigableString('\u00a0:'))
+        n += 1
+    return n
+
+
 def traiter_fichier(f):
     h = open(f, encoding='utf-8').read()
     if 'class="katex' not in h:
         return 0
     soup = BeautifulSoup(h, 'html.parser')
+    dp = deux_points(soup)
     n = coller(soup)
-    if n or 'class="colle"' in h:
+    if n or dp or 'class="colle"' in h:
         open(f, 'w', encoding='utf-8').write(str(soup))
     return n
 

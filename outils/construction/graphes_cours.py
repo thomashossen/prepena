@@ -409,6 +409,19 @@ def remplacer(h):
                 return {'actifs_financiers': _actifs}[m.group(1)]()
             return bloc_graphe(nom, params)
         return m.group(0)
+    # figures placées par un marqueur @@GRAPHE-cle@@ (chapitres rédigés pour le site)
+    from graphes_marques import MARQUES
+
+    def rempl_marque(m):
+        nonlocal js
+        cle = m.group(1)
+        if cle not in MARQUES:
+            return m.group(0)
+        js = True
+        nom, params, legende = MARQUES[cle]
+        return (f'<figure class="fig figure"><div class="figure-seule">{bloc_graphe(nom, params)}</div>'
+                f'<figcaption><span class="fig-num">Figure interactive</span> {_h.escape(legende)}</figcaption></figure>')
+    h = re.sub(r'<p[^>]*>\s*@@GRAPHE-([a-z0-9-]+)@@\s*</p>', rempl_marque, h)
     noms = '|'.join(re.escape(k) for k in IMAGES)
     h = re.sub(r'<p>\s*(<img\b[^>]*assets/img/cours/(?:' + noms + r')\.webp"[^>]*/?>)\s*</p>', r'\1', h)
     h = IMG_COURS.sub(rempl_img, h)

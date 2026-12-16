@@ -21,6 +21,8 @@ ACCENTS = {"'": {'e': 'é', 'E': 'É', 'a': 'á', 'o': 'ó', 'i': 'í', 'u': 'ú
            '"': {'e': 'ë', 'i': 'ï', 'u': 'ü', 'o': 'ö', 'a': 'ä', 'y': 'ÿ', 'U': 'Ü', 'O': 'Ö', 'A': 'Ä'},
            'c': {'c': 'ç', 'C': 'Ç'}, '~': {'n': 'ñ', 'a': 'ã', 'o': 'õ'}, 'v': {'s': 'š', 'c': 'č', 'z': 'ž', 'r': 'ř', 'e': 'ě'}}
 BLOCS_TITRES = {'focus': 'Focus', 'retenir': 'À retenir', 'debat': 'Débat', 'exercice': 'Exercice', 'qrc': 'Question à réponse courte'}
+# énoncés mathématiques (ajout du 16 décembre 2026) : \begin{proposition}[Titre] … \end{proposition}, suivi en général d'une démonstration
+ENONCES_MATH = {'definition': 'Définition', 'proposition': 'Proposition', 'theoreme': 'Théorème', 'lemme': 'Lemme', 'corollaire': 'Corollaire', 'propriete': 'Propriété', 'hypothese': 'Hypothèses'}
 
 
 def esc(s):
@@ -148,6 +150,26 @@ def typo_fr(t):
     t = re.sub(r'\bClé(s?)\b', r'Clef\1', t)
     t = t.replace('Insee', 'INSEE')
     return t
+
+
+_MIN = 'abcdefghijklmnopqrstuvwxyzàâäéèêëîïôöùûüçœæ'
+def item_majuscule(h):
+    """Élément de liste : commence par une majuscule (demande de l'auteur, 16 décembre 2026) ; un
+    point-virgule final, qui suppose une énumération en minuscules, devient un point."""
+    m = re.match(r'((?:\s|<(?:p|em|strong|i|b|u)(?:\s[^>]*)?>|«(?:\s|&nbsp;|\u00a0|\u202f)*)*)([a-zàâäéèêëîïôöùûüçœæ])', h)
+    if m:
+        h = h[:m.start(2)] + m.group(2).upper() + h[m.end(2):]
+    h = re.sub(r'\s*;((?:\s*</(?:p|em|strong|i|b|u)>)*)\s*(?:\b(?:et|ou)\b\s*)?$', r'.\1', h)
+    return h
+
+
+def niveau_html(niv):
+    """Pastille de difficulté, identique à celle des exercices de la section 1.4."""
+    noms = {1: ('Facile', '●○○'), 2: ('Intermédiaire', '●●○'), 3: ('Approfondi', '●●●')}
+    if niv not in noms:
+        return ''
+    nom, pts = noms[niv]
+    return (f' <span class="niveau niveau-{niv}" title="Niveau : {nom}"><span aria-hidden="true" class="niveau-pts">{pts}</span>{nom}</span>')
 
 
 class Contexte:
@@ -597,6 +619,7 @@ class Conv:
                     it = it[j:]
                 contenu = self.blocs(it)
                 contenu = re.sub(r'^<p>(.*?)</p>', r'\1', contenu, count=1, flags=re.S) if contenu.count('<p>') == 1 and contenu.startswith('<p>') else contenu
+                contenu = item_majuscule(contenu)
                 lis.append(f'<li>{lab}{contenu}</li>')
             tag = 'ol' if base == 'enumerate' else 'ul'
             return f'<{tag}>' + ''.join(lis) + f'</{tag}>', fin
@@ -629,6 +652,19 @@ class Conv:
             lab = BLOCS_TITRES[base]
             th = f'<h4 class="bloc-titre">{titre}</h4>' if titre else ''
             return f'<section class="bloc {base}"{ident}><div class="bloc-lab">{lab}</div>{th}{self.blocs(reste)}</section>', fin
+        if base in ENONCES_MATH:
+            titre = ''
+            m = re.match(r'\s*\[', corps)
+            if m:
+                t, j = groupe(corps, m.end() - 1, '[', ']')
+                titre, corps = self.inline(t).strip(), corps[j:]
+            else:
+                titre, corps, _l = self.titre_tete(corps)
+            labs = re.findall(r'\\label\{([^}]*)\}', corps[:200])
+            corps = re.sub(r'^\s*(\\label\{[^}]*\}\s*)+', '', corps)
+            ident = f' id="{esc(labs[0])}"' if labs else ''
+            lab = ENONCES_MATH[base] + (f' <span class="em-titre">{titre}</span>' if titre else '')
+            return f'<section class="bloc enonce-math {base}"{ident}><div class="bloc-lab">{lab}</div>{self.blocs(corps)}</section>', fin
         if base == 'qrc':
             titre, reste, labs = self.titre_tete(corps)
             ident = esc(labs[0]) if labs else 'qrc-' + hashlib.sha1(titre.encode()).hexdigest()[:8]
@@ -638,6 +674,8 @@ class Conv:
                 self.ctx.avert.append(f'{self.page} : QRC vide « {titre} »')
             return {'qrc': True, 'id': ident, 'titre': titre, 'html': contenu, 'vide': vide}, fin
         if base == 'exercice':
+            mniv = re.search(r'\\niveau\{(\d)\}', corps)
+            corps = re.sub(r'\\niveau\{\d\}\s*', '', corps)
             titre, reste, labs = self.titre_tete(corps)
             enonce = self.blocs(reste)
             corrige = ''
@@ -648,7 +686,11 @@ class Conv:
                 pc = re.sub(r'^\s*\[[^\]]*\]', '', pc)
                 corrige = self.blocs(pc)
                 fin = fin2
-            return {'exercice': True, 'id': esc(labs[0]) if labs else '', 'titre': titre, 'enonce': enonce, 'corrige': corrige}, fin
+            niv = int(mniv.group(1)) if mniv else 0
+            if not niv:
+                from niveaux_exercices import niveau_de
+                niv = niveau_de(titre)
+            return {'exercice': True, 'id': esc(labs[0]) if labs else '', 'titre': titre, 'enonce': enonce, 'corrige': corrige, 'niveau': niv}, fin
         if base == 'proof':
             m = re.match(r'\s*\[([^\]]*)\]', corps)
             lab = 'Démonstration'
@@ -682,9 +724,10 @@ class Conv:
                 self.exercices.append(d)
                 return ''
             self.exercices.append(d)
-            niv = self.ctx.niveaux.get(d['id'], 0)
-            pastille = {1: ' <span class="niveau">●○○ Facile</span>', 2: ' <span class="niveau">●●○ Intermédiaire</span>',
-                        3: ' <span class="niveau">●●● Approfondi</span>'}.get(niv, '')
+            niv = d.get('niveau') or self.ctx.niveaux.get(d['id'], 0)
+            pastille = niveau_html(niv)
+            if not niv:
+                self.ctx.avert.append(f'{self.page} : exercice sans niveau « {re.sub("<[^>]+>", "", d["titre"])[:60]} »')
             ident = f' id="{d["id"]}"' if d['id'] else ''
             corr = f'<details class="corrige"><summary>Corrigé</summary>{d["corrige"]}</details>' if d['corrige'] else ''
             return (f'<section class="exercice"{ident}><div class="bloc-lab">Exercice{pastille}</div>'

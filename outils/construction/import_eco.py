@@ -61,11 +61,38 @@ def renumeroter_texte(t):
     return re.sub(r'((?:sous-section|section|page)\s|\(|^)(1\.[234](?:\.\d+)*)(?=[\s).,;:]|$)', rep, t)
 
 
+def listes_majuscules(art):
+    """Éléments de liste commençant par une majuscule, point-virgule final changé en point (demande de
+    l'auteur, 16 décembre 2026, 18 h 10), comme latex2html.item_majuscule pour le reste du cours."""
+    from bs4 import NavigableString
+    def hors_maths(s):
+        return not any(par.name in ('math', 'annotation', 'script', 'style') or 'katex' in (par.get('class') or []) for par in s.parents)
+    n = 0
+    for li in art.find_all('li'):
+        textes = [s for s in li.find_all(string=True) if hors_maths(s) and s.strip()]
+        textes = [s for s in textes if s.find_parent('li') is li]
+        if not textes:
+            continue
+        s = textes[0]
+        m = re.match(r'(\s*(?:«[\s\u00a0\u202f]*)?)([a-zàâäéèêëîïôöùûüçœæ])', str(s))
+        if m and s is li.find_all(string=True)[[x for x in li.find_all(string=True)].index(s)] and not str(li).split(str(s))[0].count('<math'):
+            s.replace_with(NavigableString(str(s)[:m.start(2)] + m.group(2).upper() + str(s)[m.end(2):]))
+            n += 1
+        d = [x for x in li.find_all(string=True) if hors_maths(x) and x.strip() and x.find_parent('li') is li]
+        if d:
+            z = d[-1]
+            nv = re.sub(r'\s*;\s*(?:\b(?:et|ou)\b\s*)?$', '.', str(z))
+            if nv != str(z):
+                z.replace_with(NavigableString(nv))
+    return n
+
+
 def transformer(p, urls, site_dir):
     b = p['soup']
     art = b.find('article')
     for s in art.select('.fil, .voisins, .en-pratique'):
         s.decompose()
+    listes_majuscules(art)
     # liens
     for a in art.find_all('a', href=True):
         h = a['href']

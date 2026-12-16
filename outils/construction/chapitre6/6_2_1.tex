@@ -22,37 +22,71 @@ Enfin, les \textbf{instruments de défense commerciale}, autorisés par l'OMC so
 
 Considérons le marché d'un bien importé par un petit pays, qui achète au prix mondial $P_w$ autant qu'il le souhaite. Au prix mondial, la production nationale est $Q_s$, la consommation $Q_d$, et les importations $Q_d-Q_s$. Un droit de douane spécifique $t$ porte le prix intérieur à $P_w+t$, puisque le pays ne peut influencer le prix mondial: la production nationale augmente, la consommation diminue et les importations se contractent. La figure suivante décompose les effets sur le bien-être.
 
-\begin{figure}[h!]
-\centering
-\begin{tikzpicture}[scale=0.9]
-\fill[red!15] (0,2.2) -- (1.5,2.2) -- (3.5,3.8) -- (0,3.8) -- cycle;
-\fill[orange!35] (1.5,2.2) -- (3.5,2.2) -- (3.5,3.8) -- cycle;
-\fill[blue!15] (3.5,2.2) rectangle (5.25,3.8);
-\fill[orange!35] (5.25,2.2) -- (7.25,2.2) -- (5.25,3.8) -- cycle;
-\draw[<->,thick] (0,8.5) node[left]{$P$} -- (0,0) -- (10.5,0) node[below]{$Q$};
-\draw[thick] (0,8) -- (10,0) node[above right]{$D$};
-\draw[thick] (0,1) -- (8.75,8) node[right]{$S$};
-\draw (0,2.2) node[left]{$P_w$} -- (9.5,2.2);
-\draw (0,3.8) node[left]{$P_w+t$} -- (9.5,3.8);
-\draw[dashed] (1.5,2.2) -- (1.5,0) node[below]{$Q_s$};
-\draw[dashed] (3.5,3.8) -- (3.5,0) node[below]{$Q'_s$};
-\draw[dashed] (5.25,3.8) -- (5.25,0) node[below]{$Q'_d$};
-\draw[dashed] (7.25,2.2) -- (7.25,0) node[below]{$Q_d$};
-\node at (1.4,3.2) {$a$};
-\node at (2.95,2.65) {$b$};
-\node at (4.37,3.0) {$c$};
-\node at (5.85,2.65) {$d$};
-\end{tikzpicture}
-\caption{Effets d'un droit de douane $t$ dans un petit pays: les consommateurs perdent $a+b+c+d$, les producteurs gagnent $a$, l'État perçoit $c$; la perte sèche est $b+d$, où $b$ mesure la distorsion de production et $d$ la distorsion de consommation.}
-\end{figure}
+@@GRAPHE-droit-douane@@
 
 Les consommateurs perdent le surplus correspondant à la hausse du prix sur les quantités qu'ils achètent encore et aux quantités auxquelles ils renoncent: l'aire $a+b+c+d$. Les producteurs nationaux gagnent l'aire $a$, et l'État perçoit des recettes égales au droit multiplié par les importations, l'aire $c$. Le bilan net est une \textbf{perte sèche} égale aux deux triangles $b+d$: le triangle $b$ mesure la \textbf{distorsion de production}, c'est-à-dire le coût des unités produites dans le pays à un coût supérieur au prix mondial, et le triangle $d$ la \textbf{distorsion de consommation}, c'est-à-dire la perte des consommateurs qui renoncent à des unités qu'ils valorisent au-dessus de leur coût mondial.
+
+Ce bilan se démontre en toute généralité, et la démonstration indique comment la perte varie avec le droit.
+
+\begin{proposition}[Coût d'un droit de douane dans un petit pays]
+On note $D$ et $S$ les fonctions de demande et d'offre intérieures, dérivables, avec $D'<0$ et $S'>0$, et $M=D-S$ la demande d'importations. Un droit spécifique $t\geq 0$, inférieur au droit prohibitif, porte le prix intérieur à $P_w+t$. Le bien-être national, somme des surplus des consommateurs et des producteurs et des recettes douanières, est une fonction $W(t)$ qui vérifie:
+\[
+W'(t)=t\,M'(P_w+t)\leq 0,
+\]
+si bien que le libre-échange, $t=0$, maximise le bien-être. Si l'offre et la demande sont affines, de pentes $S'=\delta$ et $D'=-\beta$, la perte sèche vaut exactement:
+\[
+W(0)-W(t)=\frac{(\beta+\delta)\,t^2}{2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Au prix $P$, le surplus des consommateurs vaut $\int_P^{+\infty}D(x)\,\mathrm{d}x$ et celui des producteurs $\int_0^{P}S(x)\,\mathrm{d}x$; on suppose la demande nulle au-delà d'un prix maximal, de sorte que la première intégrale a un sens. Avec $P=P_w+t$, et en ajoutant les recettes $t\,M(P_w+t)$:
+\[
+W(t)=\int_{P_w+t}^{+\infty}D(x)\,\mathrm{d}x+\int_0^{P_w+t}S(x)\,\mathrm{d}x+t\,M(P_w+t).
+\]
+D'après le théorème fondamental de l'analyse, la dérivée de $t\mapsto\int_{P_w+t}^{+\infty}D$ est $-D(P_w+t)$ et celle de $t\mapsto\int_0^{P_w+t}S$ est $S(P_w+t)$; la dérivée du produit $t\,M(P_w+t)$ est $M(P_w+t)+t\,M'(P_w+t)$. En sommant, et comme $M=D-S$:
+\[
+W'(t)=-D+S+M+t\,M'=t\,M'(P_w+t).
+\]
+Or $M'=D'-S'<0$: la dérivée est nulle en $t=0$ et strictement négative pour $t>0$, donc $W$ est strictement décroissante et maximale en $t=0$. Dans le cas affine, $M'=-(\beta+\delta)$ est constant, et:
+\[
+W(0)-W(t)=-\int_0^t W'(s)\,\mathrm{d}s=\int_0^t(\beta+\delta)\,s\,\mathrm{d}s=\frac{(\beta+\delta)\,t^2}{2}.
+\]
+Cette expression est la somme des aires des triangles $b=\frac{\delta t\times t}{2}$ et $d=\frac{\beta t\times t}{2}$ de la figure: la production augmente de $\delta t$ et la consommation baisse de $\beta t$.
+\end{proof}
+
+La perte croît comme le carré du droit: doubler un droit quadruple la perte sèche, alors que les recettes augmentent d'abord moins que proportionnellement, puis diminuent à mesure que les importations se contractent, jusqu'à s'annuler au niveau du droit prohibitif.
 
 Pour un petit pays, le libre-échange est donc optimal: tout droit de douane réduit le bien-être national. La protection opère surtout un transfert des consommateurs vers les producteurs et l'État, mais ce transfert a un coût. Ce coût est diffus -- chaque consommateur paie un peu plus cher --, alors que les gains sont concentrés sur quelques producteurs, ce qui explique, comme on le verra, que la protection soit politiquement attrayante malgré son inefficacité.
 
 \paragraph{Le grand pays et le droit de douane optimal}
 
 Un grand pays, dont les importations pèsent sur le marché mondial, peut améliorer ses termes de l'échange par un droit de douane: en réduisant sa demande, il fait baisser le prix mondial du bien importé, si bien qu'une partie du droit est supportée par les exportateurs étrangers. Le gain de termes de l'échange peut l'emporter sur la perte sèche pour un droit modéré: il existe un \myind{droit de douane optimal}, positif, qui maximise le bien-être national; il est d'autant plus élevé que l'offre étrangère d'exportations est inélastique, et vaut, pour un droit ad valorem, l'inverse de l'élasticité de cette offre. \cite{BrodaLimaoWeinstein2008} montrent que les pays qui n'étaient pas encore soumis aux disciplines de l'OMC fixaient effectivement des droits plus élevés sur les biens dont l'offre étrangère était peu élastique.
+
+\begin{proposition}[Droit de douane optimal d'un grand pays]
+Le pays importe un bien dont l'offre d'exportation étrangère $X^*(p^*)$ est croissante au prix mondial $p^*$, d'élasticité $\varepsilon^*=\frac{p^*}{X^*}\,\frac{\mathrm{d}X^*}{\mathrm{d}p^*}>0$, et impose un droit \emph{ad valorem} $\tau$, de sorte que le prix intérieur vaut $p=(1+\tau)p^*$. À l'équilibre, la demande d'importations $M(p)$, décroissante, égale l'offre étrangère. Alors un droit faible accroît le bien-être national, et le droit qui le maximise vérifie:
+\[
+\tau^\star=\frac{1}{\varepsilon^*}.
+\]
+\end{proposition}
+
+\begin{proof}
+L'équilibre $M\bigl((1+\tau)p^*\bigr)=X^*(p^*)$ détermine $p^*$ en fonction de $\tau$. En le différenciant, $M'\cdot\bigl(p^*\,\mathrm{d}\tau+(1+\tau)\,\mathrm{d}p^*\bigr)=X^{*\prime}\,\mathrm{d}p^*$, d'où:
+\[
+\frac{\mathrm{d}p^*}{\mathrm{d}\tau}=\frac{-M'\,p^*}{(1+\tau)M'-X^{*\prime}}<0,
+\]
+puisque le numérateur est positif et le dénominateur négatif: le droit fait baisser le prix mondial. Comme dans la démonstration précédente, la variation de la somme des surplus intérieurs est $-M\,\mathrm{d}p$, et les recettes $R=(p-p^*)M$ varient de $\mathrm{d}R=(\mathrm{d}p-\mathrm{d}p^*)M+(p-p^*)\,\mathrm{d}M$. En sommant, les termes en $\mathrm{d}p$ se compensent:
+\[
+\mathrm{d}W=-M\,\mathrm{d}p^*+(p-p^*)\,\mathrm{d}M.
+\]
+À l'équilibre, $\mathrm{d}M=X^{*\prime}\,\mathrm{d}p^*$, et $p-p^*=\tau p^*$, d'où:
+\[
+\mathrm{d}W=M\,\mathrm{d}p^*\left(-1+\tau\,\frac{p^*X^{*\prime}}{X^*}\right)=M\,(\tau\varepsilon^*-1)\,\mathrm{d}p^*.
+\]
+Le terme $-M\,\mathrm{d}p^*$ est le gain de termes de l'échange, positif puisque $\mathrm{d}p^*<0$; le terme $\tau\varepsilon^*M\,\mathrm{d}p^*$ mesure la perte liée à la contraction des importations. Pour $\tau<\frac{1}{\varepsilon^*}$, la parenthèse est négative et $\mathrm{d}p^*<0$, donc $\mathrm{d}W>0$: relever le droit accroît le bien-être. Pour $\tau>\frac{1}{\varepsilon^*}$, c'est l'inverse. Le maximum est donc atteint en $\tau^\star=\frac{1}{\varepsilon^*}$, l'élasticité étant évaluée à l'équilibre.
+\end{proof}
+
+Un petit pays fait face à une offre infiniment élastique: son droit optimal est nul, ce qui redonne la proposition précédente. Si l'offre étrangère a une élasticité de 4, le droit optimal est de 25~\%.
 
 Ce gain national a pour contrepartie une perte au moins aussi grande pour le reste du monde: le droit optimal est une politique de \og chacun pour soi\fg{} qui transfère du revenu des partenaires vers le pays qui l'applique et réduit le bien-être mondial. Il appelle donc des représailles. \cite{Johnson1953} a montré qu'une guerre tarifaire, dans laquelle chaque pays fixe son droit optimal compte tenu de celui de l'autre, conduit en général à un équilibre où tous les pays perdent par rapport au libre-échange: c'est un dilemme du prisonnier, dont la coopération internationale permet de sortir.
 
@@ -66,32 +100,44 @@ Une subvention à la production nationale accroît la production comme un droit 
 
 La protection d'une branche dépend aussi des droits sur ses intrants. Le \myind{taux de protection effective} de \cite{Corden1966} mesure la variation relative de la valeur ajoutée qu'une branche peut dégager grâce à la structure des droits: si $a$ désigne la part des intrants dans la valeur du produit aux prix mondiaux, $t$ le droit sur le produit et $t_m$ le droit sur les intrants, il vaut $\frac{t-a\,t_m}{1-a}$. Un droit modeste sur le produit final combiné à des droits faibles sur les intrants peut assurer une protection effective très élevée. La progressivité des droits selon le degré d'élaboration des produits, fréquente dans les pays avancés, protège ainsi fortement les industries de transformation et décourage la montée en gamme des pays exportateurs de matières premières.
 
-\begin{exercice}
-\textbf{Les effets d'un droit de douane.} Sur le marché d'un bien, la demande intérieure est $Q_d=100-10P$ et l'offre intérieure $Q_s=10P-20$. Le pays est petit et peut importer autant qu'il le souhaite au prix mondial $P_w=4$.
-\begin{enumerate}
-\item Calculer la production, la consommation et les importations en libre-échange.
-\item Le gouvernement instaure un droit spécifique de 1 par unité. Calculer les nouvelles quantités, la variation du surplus des consommateurs et des producteurs, les recettes douanières et la perte sèche.
-\item Un constructeur automobile vend ses véhicules 20~000 euros au prix mondial; ses intrants importés coûtent 12~000 euros. Le pays impose un droit de 10~\%{} sur les voitures et de 5~\%{} sur les intrants. Calculer le taux de protection effective.
-\end{enumerate}
-\end{exercice}
+\begin{proposition}[Taux de protection effective]
+Une branche produit un bien de prix mondial $P$ à partir d'intrants importés qui représentent la part $a\in\,]0,1[$ de ce prix. Avec un droit $t$ sur le produit et un droit $t_m$ sur les intrants, la valeur ajoutée par unité passe de $V=(1-a)P$ à $V'=(1+t)P-(1+t_m)aP$, et le taux de protection effective vaut:
+\[
+e=\frac{V'-V}{V}=\frac{t-a\,t_m}{1-a}.
+\]
+Il dépasse le droit nominal si et seulement si $t>t_m$, et il est négatif si $a\,t_m>t$.
+\end{proposition}
 
-\begin{proof}[Solution]
-\begin{enumerate}
-\item Au prix 4, $Q_d=60$, $Q_s=20$, et les importations valent 40.
-\item Au prix 5, $Q_d=50$, $Q_s=30$, et les importations tombent à 20. Les consommateurs perdent $\frac{60+50}{2}\times 1=55$; les producteurs gagnent $\frac{20+30}{2}\times 1=25$; les recettes valent $1\times 20=20$. La perte sèche vaut $55-25-20=10$, soit la somme des deux triangles de distorsion de production ($\frac{1}{2}\times 10\times 1=5$) et de consommation ($\frac{1}{2}\times 10\times 1=5$).
-\item Aux prix mondiaux, la valeur ajoutée vaut $20~000-12~000=8~000$ euros. Avec la protection, le prix intérieur du véhicule atteint 22~000 euros et le coût des intrants 12~600 euros, si bien que la valeur ajoutée atteint 9~400 euros: le taux de protection effective vaut $\frac{9~400-8~000}{8~000}=17.5~\%$, soit, avec la formule, $\frac{0.10-0.6\times 0.05}{1-0.6}=17.5~\%$. Il est bien supérieur au droit nominal de 10~\%.
-\end{enumerate}
+\begin{proof}
+On calcule $V'-V=(1+t)P-(1+t_m)aP-(1-a)P=tP-a\,t_mP$; en divisant par $V=(1-a)P$, on obtient la formule. Ensuite, $e-t=\frac{t-a\,t_m-t(1-a)}{1-a}=\frac{a\,(t-t_m)}{1-a}$, du signe de $t-t_m$ puisque $0<a<1$. Enfin, $e<0$ équivaut à $t-a\,t_m<0$.
 \end{proof}
+
+Avec un droit de 10~\%{} sur le produit, des intrants en franchise et une part des intrants de 60~\%, la protection effective atteint $\frac{0.10}{0.4}=25~\%$: la branche peut dégager une valeur ajoutée supérieure de 25~\%{} à celle qu'elle obtiendrait en libre-échange. Si l'on taxe au contraire les intrants à 20~\%{} en laissant le produit en franchise, la protection effective vaut $\frac{-0.6\times 0.20}{0.4}=-30~\%$: la structure tarifaire pénalise la branche qu'elle semble ne pas concerner.
+
+La théorie des instruments réserve une dernière surprise, établie par \cite{Lerner1936}: taxer les importations ou taxer les exportations revient au même.
+
+\begin{proposition}[Symétrie de Lerner]
+Dans une économie qui exporte un bien $X$ et importe un bien $Y$, dont les ménages reçoivent sous forme forfaitaire les recettes fiscales et dont le commerce est équilibré, un droit \emph{ad valorem} de taux $\tau$ sur les importations et une taxe de même taux sur les exportations ont les mêmes effets réels: mêmes prix relatifs intérieurs, mêmes productions, mêmes consommations et mêmes échanges.
+\end{proposition}
+
+\begin{proof}
+Notons $p_X^*$ et $p_Y^*$ les prix mondiaux, $E$ les exportations et $M$ les importations. Avec un droit sur les importations, les prix intérieurs sont $p_X=p_X^*$ et $p_Y=(1+\tau)p_Y^*$. Avec une taxe sur les exportations, les exportateurs reçoivent $\frac{p_X^*}{1+\tau}$ par unité vendue à l'étranger, la concurrence aligne le prix intérieur du bien $X$ sur cette recette nette, et $p_Y=p_Y^*$. Dans les deux cas, le prix relatif intérieur est le même:
+\[
+\frac{p_Y}{p_X}=(1+\tau)\,\frac{p_Y^*}{p_X^*}.
+\]
+Les décisions des producteurs et des consommateurs ne dépendent que des prix relatifs et du revenu réel, puisque multiplier tous les prix et tous les revenus par une même constante ne modifie aucun choix. Le revenu des ménages, mesuré en bien $X$ au prix intérieur, est la valeur de la production, qui est la même dans les deux cas puisque les prix relatifs le sont, augmentée de la recette fiscale. Avec le droit sur les importations, cette recette vaut $\frac{\tau p_Y^*M}{p_X^*}$ unités de bien $X$. Avec la taxe sur les exportations, elle vaut $\frac{\tau}{1+\tau}\,p_X^*E$ en monnaie, soit, au prix intérieur $\frac{p_X^*}{1+\tau}$, $\tau E$ unités de bien $X$; or l'équilibre du commerce, $p_X^*E=p_Y^*M$, donne $\tau E=\frac{\tau p_Y^*M}{p_X^*}$. Les deux situations reposent ainsi sur les mêmes prix relatifs et le même revenu réel: les conditions d'équilibre sont identiques, et les équilibres coïncident.
+\end{proof}
+
+Le résultat a une portée pratique: un droit de douane généralisé pénalise les exportateurs autant que les importateurs, par le jeu des prix relatifs, ce que les promoteurs du protectionnisme oublient souvent. Sa validité dans des économies plus riches, avec des chaînes de valeur et des déséquilibres commerciaux, a été réexaminée par \cite{CostinotWerning2017}, qui montrent notamment que l'absence de déficit commercial n'est ni nécessaire ni suffisante pour que la symétrie tienne.
+
+\begin{focus}
+\textbf{Contingent tarifaire et droit hors contingent: le nouveau régime européen de l'acier.} L'acier offre un exemple récent de combinaison des instruments étudiés sur cette page. Instituée en 2018, la mesure de sauvegarde européenne prenait la forme de contingents tarifaires: des volumes importés en franchise, au-delà desquels s'appliquait un droit de 25~\%. Elle a expiré le 30 juin 2026: comme le rappelait la \cite{CE2024Acier} lors de sa dernière prolongation, huit années constituent la durée maximale d'application d'une sauvegarde selon les règles de l'Union et de l'OMC. Pour la remplacer, le règlement (UE) 2026/1384, applicable depuis le 1\textsuperscript{er} juillet 2026, ouvre selon la \cite{CE2026Acier} des contingents en franchise de 18.3~millions de tonnes par an pour 30 catégories de produits sidérurgiques, assortis d'un droit hors contingent de 50~\%, et exclut les produits originaires des pays de l'Espace économique européen. D'après \cite{SPGlobal2026Acier}, ce volume est inférieur de 47~\%{} aux contingents de 2024, et le droit hors contingent double par rapport à celui de la sauvegarde. Le cabinet \cite{CMS2026Acier} souligne que ce règlement relève de la politique commerciale commune, fondée sur l'article 207 du traité sur le fonctionnement de l'Union, et non de l'accord de l'OMC sur les sauvegardes, dont la durée maximale était atteinte. L'analyse économique éclaire les enjeux de ce choix. Un contingent tarifaire est un hybride: tant que le contingent n'est pas rempli, le prix intérieur reste proche du prix mondial et la rente revient aux importateurs qui obtiennent les volumes en franchise; une fois le contingent rempli, c'est le droit hors contingent qui fixe le prix marginal, et l'instrument se comporte comme un droit de douane de 50~\%. Réduire le contingent de près de moitié rend donc le droit hors contingent effectivement contraignant: les producteurs européens sont davantage protégés, au prix d'une hausse du coût de l'acier pour les industries utilisatrices, automobile, construction ou mécanique, dont la protection effective diminue d'autant. C'est le dilemme de toute protection d'un bien intermédiaire: elle renchérit les intrants des branches situées en aval, qui emploient et exportent souvent davantage que la branche protégée.
+\end{focus}
 
 \paragraph{Points à retenir}
 
 \begin{retenir}
-\begin{itemize}
-\item Les instruments de la protection comprennent les droits ad valorem ou spécifiques, les contingents et autolimitations, les barrières non tarifaires (normes, marchés publics, contenu local) et les instruments de défense commerciale (antidumping, droits compensateurs, sauvegardes).
-\item Dans un petit pays, un droit de douane transfère du surplus des consommateurs vers les producteurs et l'État, avec une perte sèche égale aux distorsions de production et de consommation: le libre-échange est optimal.
-\item Un grand pays peut améliorer ses termes de l'échange par un droit optimal égal à l'inverse de l'élasticité de l'offre étrangère, mais les représailles conduisent à une guerre tarifaire où tous perdent (Johnson, 1953).
-\item Un contingent transfère la rente aux détenteurs de licences ou aux exportateurs; le principe de ciblage privilégie les subventions à la production; le taux de protection effective $\frac{t-a\,t_m}{1-a}$ peut dépasser largement le droit nominal.
-\end{itemize}
+Les instruments de la protection comprennent les droits de douane ad valorem ou spécifiques, les contingents et les autolimitations des exportations, les barrières non tarifaires -- normes, préférence nationale dans les marchés publics, exigences de contenu local -- et les instruments de défense commerciale autorisés par l'OMC sous conditions: droits antidumping, droits compensateurs et sauvegardes. Dans un petit pays, un droit de douane transfère du surplus des consommateurs vers les producteurs nationaux et l'État, avec une perte sèche égale à la somme des distorsions de production et de consommation: le libre-échange y est optimal. Un grand pays peut en revanche améliorer ses termes de l'échange, puisque sa demande pèse sur le prix mondial: le droit optimal est égal à l'inverse de l'élasticité de l'offre étrangère, et \cite{BrodaLimaoWeinstein2008} constatent que les pays non membres de l'OMC fixent effectivement des droits plus élevés sur les biens dont l'offre est inélastique. Mais \cite{Johnson1953} a montré que les représailles conduisent à une guerre tarifaire où tous perdent par rapport au libre-échange, et \cite{GopinathNeiman2025} observent que les droits américains de 2025 ont été presque entièrement répercutés sur les prix payés par les importateurs, sans gain de termes de l'échange. Un contingent transfère la rente aux détenteurs de licences ou, en cas d'autolimitation, aux exportateurs étrangers, comme l'a montré \cite{Feenstra1988} pour les automobiles japonaises; le principe de ciblage de \cite{BhagwatiRamaswami1963} privilégie la subvention à la production pour soutenir une branche, et le taux de protection effective de \cite{Corden1966}, $\frac{t-a\,t_m}{1-a}$, peut dépasser largement le droit nominal.
 \end{retenir}
 
 \subsubsection{Les arguments en faveur de la protection}
@@ -109,6 +155,28 @@ Les études historiques livrent des résultats nuancés. \cite{Juhasz2018} montr
 \paragraph{La politique commerciale stratégique}
 
 Les nouvelles théories du commerce ont fourni un argument nouveau. Dans un secteur oligopolistique où les entreprises réalisent des profits supérieurs au rendement normal du capital, \cite{BranderSpencer1985} montrent qu'une subvention à l'exportation peut transférer des rentes de l'entreprise étrangère vers l'entreprise nationale: en rendant crédible la décision de l'entreprise nationale de produire beaucoup, la subvention dissuade sa concurrente, et le gain de profit national dépasse le coût de la subvention. \cite{Krugman1987} l'illustre par la concurrence entre Airbus et Boeing dans les avions de ligne, un marché qui ne peut faire vivre de façon rentable qu'un nombre très limité de constructeurs.
+
+\begin{proposition}[Subvention stratégique à l'exportation]
+Une entreprise nationale et une entreprise étrangère, de coûts marginaux constants $c$ et $c^*$, se font concurrence à la Cournot sur un marché tiers de demande inverse $P=A-q-q^*$, avec $K=A-2c+c^*>0$. L'État national accorde à son entreprise une subvention $s$ par unité exportée et maximise le profit de son entreprise, diminué de la subvention versée. Alors la subvention optimale est:
+\[
+s^\star=\frac{A-2c+c^*}{4}>0;
+\]
+elle porte la production nationale au niveau qu'atteindrait un leader de Stackelberg, et elle élève le bien-être national de $\frac{K^2}{9}$ à $\frac{K^2}{8}$.
+\end{proposition}
+
+\begin{proof}
+Avec la subvention, le coût marginal de l'entreprise nationale devient $c-s$. Son profit $\bigl(A-q-q^*-(c-s)\bigr)q$ est maximal lorsque sa dérivée par rapport à $q$ s'annule: $A-2q-q^*-c+s=0$; de même pour l'entreprise étrangère, $A-q-2q^*-c^*=0$. En résolvant ce système, l'équilibre de Cournot est:
+\[
+q=\frac{A-2(c-s)+c^*}{3}=\frac{K+2s}{3},\qquad q^*=\frac{A-2c^*+c-s}{3}.
+\]
+La première condition donne aussi $P-(c-s)=q$: le profit de l'entreprise nationale, subvention comprise, vaut $q^2$. Le bien-être national est ce profit diminué de la subvention versée, $s\,q$:
+\[
+W(s)=q^2-s\,q=q\,(q-s)=\frac{(K+2s)(K-s)}{9}.
+\]
+Sa dérivée, $W'(s)=\frac{2(K-s)-(K+2s)}{9}=\frac{K-4s}{9}$, est positive puis négative et s'annule en $s^\star=\frac{K}{4}$: c'est le maximum. On obtient alors $q=\frac{K+K/2}{3}=\frac{K}{2}$, qui est la production du leader dans le duopole de Stackelberg, et $W(s^\star)=\frac{(3K/2)(3K/4)}{9}=\frac{K^2}{8}$, contre $W(0)=\frac{K^2}{9}$.
+\end{proof}
+
+La subvention agit comme un engagement crédible: elle convainc l'entreprise étrangère que l'entreprise nationale produira davantage, ce qui la conduit à réduire sa propre production et transfère une partie de la rente d'oligopole. Le gain national a cependant pour contrepartie une perte étrangère, et, si les deux États subventionnent, ils se retrouvent dans un dilemme du prisonnier dont les consommateurs du marché tiers sont les seuls gagnants.
 
 L'argument est cependant fragile. \cite{EatonGrossman1986} montrent que la politique optimale dépend de la nature de la concurrence: si les entreprises se font concurrence en prix plutôt qu'en quantités, c'est une taxe à l'exportation, et non une subvention, qui accroît le bien-être national. L'information nécessaire pour calibrer la politique -- coûts, demande, comportement stratégique des concurrents -- est rarement disponible; les entreprises ont intérêt à exagérer leurs besoins; et le partenaire peut répliquer par ses propres subventions, ce qui annule les gains et transfère des rentes aux clients étrangers. Le différend entre l'Union européenne et les États-Unis sur les aides à Airbus et à Boeing, porté devant l'OMC en 2004, a duré dix-sept ans avant une trêve conclue en 2021.
 
@@ -130,6 +198,10 @@ L'analyse économique est réservée sur l'antidumping. Comme le montre le modè
 
 Les instruments de défense commerciale prennent cependant tout leur sens face à des subventions massives, comme celles dont bénéficient de nombreuses industries chinoises. À la suite de la suppression des quotas textiles le 1er janvier 2005, la flambée des exportations chinoises de vêtements a conduit l'Union européenne et la Chine à conclure en juin 2005 un accord limitant temporairement la croissance de certaines catégories d'exportations. Plus récemment, après une enquête ouverte en 2023, l'Union a imposé à partir d'octobre 2024 des droits compensateurs définitifs sur les véhicules électriques importés de Chine, qui s'ajoutent au droit de douane de 10~\%: ils vont de 7.8~\%{} pour Tesla à 17~\%{} pour BYD, 18.8~\%{} pour Geely et 35.3~\%{} pour SAIC, selon le degré de subvention constaté pour chaque constructeur.
 
+\begin{focus}
+\textbf{Les véhicules électriques chinois: droits compensateurs, représailles et engagements de prix.} L'affaire des véhicules électriques illustre le fonctionnement et les limites de la défense commerciale européenne. Les droits définitifs institués par le règlement d'exécution (UE) 2024/2754, que présente la \cite{CE2024VE}, s'appliquent pour cinq ans depuis le 30 octobre 2024, au taux de 20.7~\%{} pour les autres producteurs ayant coopéré à l'enquête et de 35.3~\%{} pour ceux qui ne l'ont pas fait, les droits provisoires institués le 4 juillet 2024 n'étant pas perçus. La procédure a révélé les divisions des États membres: lors du vote du 4 octobre 2024, dix États ont soutenu les droits, dont la France, l'Italie et la Pologne, cinq s'y sont opposés, dont l'Allemagne et la Hongrie, et douze se sont abstenus; comme l'explique \cite{Euronews2024VE}, aucune majorité qualifiée ne s'étant dégagée ni pour ni contre, la Commission a pu adopter sa proposition, si bien que les abstentions ont valu soutien de fait. La Chine a riposté sur un produit européen à forte valeur symbolique: selon \cite{Reuters2025Cognac}, elle applique depuis le 5 juillet 2025, pour cinq ans, des droits antidumping pouvant atteindre 34.9~\%{} sur les eaux-de-vie de vin européennes, essentiellement du cognac, mais en exempte 34 producteurs qui se sont engagés à respecter des prix minimaux. La sortie de crise passe par le même instrument du côté européen: le 10 février 2026, la \cite{CE2026EngagementVE} a accepté un premier engagement de prix, par lequel Volkswagen (Anhui) exporte un modèle produit en Chine à un prix au moins égal à un prix minimal, dans la limite d'un volume annuel, en échange de l'exemption des droits. L'analyse économique invite à comparer ces solutions. Un droit compensateur fait percevoir la rente par l'État importateur; un engagement de prix minimal la laisse à l'exportateur, comme l'autolimitation japonaise étudiée à la page précédente, tout en relevant le prix payé par les consommateurs. Le choix entre les deux tient donc moins à l'efficacité qu'à la négociation: l'engagement de prix limite l'escalade, mais il transfère à l'étranger une partie du coût de la protection.
+\end{focus}
+
 \begin{exercice}
 \textbf{La politique commerciale stratégique.} Deux constructeurs, l'un européen ($E$) et l'autre américain ($A$), envisagent de produire un nouvel avion. Le marché ne permet à un seul d'entre eux d'être rentable. Les profits (en milliards de dollars) sont les suivants: si les deux produisent, chacun perd 5; si un seul produit, il gagne 100 et l'autre 0; si aucun ne produit, les deux gagnent 0.
 \begin{enumerate}
@@ -150,12 +222,7 @@ Les instruments de défense commerciale prennent cependant tout leur sens face �
 \paragraph{Points à retenir}
 
 \begin{retenir}
-\begin{itemize}
-\item L'argument des industries naissantes (Hamilton, List) suppose une protection temporaire, des effets externes d'apprentissage et des gains futurs supérieurs aux coûts (critères de Mill et Bastable); il n'a réussi que lorsque la protection était conditionnée à des résultats et combinée à la concurrence.
-\item La politique commerciale stratégique (Brander et Spencer, 1985) peut transférer des rentes oligopolistiques, mais elle dépend du mode de concurrence (Eaton et Grossman, 1986) et appelle des représailles (Airbus et Boeing).
-\item Les objectifs d'emploi, de répartition, de sécurité ou d'environnement sont mieux servis par des instruments ciblés que par des droits de douane, mais la sécurité économique et les fuites de carbone (MACF) légitiment de nouvelles mesures.
-\item L'antidumping, devenu l'instrument de protection le plus utilisé, sert souvent de protection déguisée; les droits compensateurs répondent aux subventions, comme ceux que l'Union impose depuis 2024 aux véhicules électriques chinois (de 7.8~\%{} à 35.3~\%).
-\end{itemize}
+L'argument des industries naissantes, défendu par Hamilton puis par \cite{List1841}, justifie une protection temporaire lorsque l'apprentissage engendre des effets externes et que les gains futurs dépassent les coûts présents, conformément aux critères de Mill et Bastable formalisés par \cite{Kemp1960}. \cite{Juhasz2018} en donne une illustration convaincante avec le blocus continental, qui a favorisé durablement l'industrie cotonnière dans les régions françaises les plus protégées de la concurrence britannique, mais \cite{HarrisonRodriguezClare2010} rappellent que la protection n'a réussi que lorsqu'elle était conditionnée à des résultats et combinée à la concurrence. La politique commerciale stratégique de \cite{BranderSpencer1985} montre qu'une subvention peut transférer des rentes oligopolistiques au profit des entreprises nationales, mais \cite{EatonGrossman1986} établissent que la politique optimale change de signe si la concurrence porte sur les prix, et le conflit entre Airbus et Boeing illustre le risque de représailles. Les objectifs d'emploi, de répartition, de sécurité ou d'environnement sont généralement mieux servis par des instruments ciblés que par des droits de douane, même si la sécurité économique et les fuites de carbone, auxquelles répond le mécanisme d'ajustement carbone aux frontières de l'Union, légitiment de nouvelles mesures. L'antidumping est devenu l'instrument de protection le plus utilisé et sert souvent de protection déguisée, comme le montrent \cite{BlonigenPrusa2016}; les droits compensateurs répondent aux subventions, à l'image de ceux que l'Union impose depuis 2024 aux véhicules électriques chinois, de 7.8 à 35.3~\%.
 \end{retenir}
 
 \subsubsection{Ouverture et croissance: le bilan empirique}
@@ -186,6 +253,10 @@ Les effets sur l'emploi ont été décevants. Pour les lave-linge, protégés pa
 
 La hausse des droits américains de 2025 confirme ces enseignements. \cite{GopinathNeiman2025} montrent que les droits effectivement acquittés n'ont représenté qu'environ la moitié des droits annoncés -- 14.1~\%{} contre 27~\%{} en septembre 2025 --, du fait des délais d'application, des exemptions et d'un recours accru aux préférences de l'accord nord-américain, et qu'ils ont été presque entièrement répercutés sur les prix des importations; la part de la Chine dans les importations américaines est tombée à 8~\%{} en septembre 2025, contre 22~\%{} à la fin de 2017. L'incertitude sur la politique commerciale, que mesure l'indice construit par \cite{CaldaraEtAl2020} à partir de la presse, a atteint en 2025 des niveaux sans précédent: elle est en elle-même coûteuse, car elle retarde les décisions d'investissement des entreprises. Ces effets plaident pour la prévisibilité des règles commerciales, que le système multilatéral, étudié dans la sous-section suivante, cherche à garantir.
 
+\begin{focus}
+\textbf{Indemniser les victimes des représailles: les aides aux agriculteurs américains de 2018-2019.} Une guerre commerciale a aussi un coût budgétaire. Les représailles des partenaires des États-Unis ayant frappé les exportations agricoles américaines en 2018, le département de l'Agriculture a créé un programme d'aides directes, le \emph{Market Facilitation Program}. Selon le \cite{GAO2021MFP}, ses éditions de 2018 et de 2019 ont versé au total 23~milliards de dollars aux producteurs; la tranche de 2019, 14.4~milliards de dollars, a bénéficié à quelque 644~000 exploitations, d'après un précédent rapport du \cite{GAO2020MFP}. Le contrôle du Congrès a mis en évidence les défauts d'une indemnisation conçue dans l'urgence: le \cite{GAO2021MFP} estime que les versements de 2019 aux producteurs de maïs ont dépassé d'environ 3~milliards de dollars le dommage commercial estimé par le ministère lui-même, alors que les producteurs de soja, de sorgho et de coton ont reçu moins que le leur, parce que la méthode de 2019 dissociait les paiements du dommage subi par chaque culture. L'épisode livre trois enseignements. Le premier est budgétaire: une guerre commerciale entraîne des dépenses de compensation qui viennent en déduction des recettes douanières, si bien que son coût net pour le contribuable dépasse ce que suggèrent ces seules recettes. Le deuxième relève de l'économie politique: une compensation ciblée sur des groupes organisés et géographiquement concentrés rend une guerre commerciale politiquement soutenable, alors même que ses coûts pour les consommateurs et pour les industries qui utilisent des intrants importés, mis en évidence par \cite{AmitiReddingWeinstein2019} et par \cite{FajgelbaumEtAl2020}, restent diffus. Le troisième est institutionnel: une indemnisation forfaitaire, versée sans évaluation préalable fiable du préjudice, crée des effets d'aubaine et des inégalités de traitement que seul un contrôle a posteriori permet de révéler.
+\end{focus}
+
 \begin{exercice}
 \textbf{Le coût d'un emploi protégé.} Un droit de douane de 20~\%{} est imposé sur les lave-linge importés. Les ventes annuelles du pays s'élèvent à 10 millions d'appareils, dont le prix moyen passe de 600 à 672 dollars, y compris pour les appareils produits dans le pays. La mesure permet la création de 1~800 emplois.
 \begin{enumerate}
@@ -206,10 +277,5 @@ La hausse des droits américains de 2025 confirme ces enseignements. \cite{Gopin
 \paragraph{Points à retenir}
 
 \begin{retenir}
-\begin{itemize}
-\item Les études des années 1990 (Sachs et Warner, 1995) associaient ouverture et croissance; Rodríguez et Rodrik (2000) en ont montré la fragilité; Frankel et Romer (1999) et Wacziarg et Welch (2008) confirment un effet positif, variable selon le contexte.
-\item Le paradoxe de Bairoch (protectionnisme et croissance au XIXe siècle) reflète largement des facteurs tiers (Irwin, 2002); la promotion des exportations en Asie de l'Est a mieux réussi que la substitution aux importations, mais elle s'est accompagnée de politiques industrielles actives.
-\item La guerre commerciale de 2018 a été entièrement répercutée sur les prix américains (Amiti, Redding et Weinstein; Fajgelbaum et al.), sans gain d'emploi dans les secteurs protégés (Autor et al., 2024); un emploi créé dans les lave-linge a coûté environ 815~000 dollars.
-\item Les droits de 2025 effectivement acquittés n'ont atteint qu'environ la moitié des droits annoncés et ont été presque entièrement répercutés sur les prix des importations (Gopinath et Neiman); l'incertitude sur la politique commerciale est en elle-même coûteuse pour l'investissement.
-\end{itemize}
+Les études des années 1990, comme celle de \cite{SachsWarner1995}, associaient ouverture et croissance, mais \cite{RodriguezRodrik2000} en ont montré la fragilité, les indicateurs d'ouverture mêlant politique commerciale et qualité des institutions; en instrumentant le commerce par la géographie, \cite{FrankelRomer1999} trouvent néanmoins un effet positif, et \cite{WacziargWelch2008} constatent que les libéralisations ont accru en moyenne la croissance d'environ 1.5~point par an, avec une forte hétérogénéité selon les pays. Le paradoxe de \cite{Bairoch1993}, qui associe protection et croissance au \textsc{xix}\textsuperscript{e} siècle, reflète largement des facteurs tiers selon \cite{Irwin2002}, et la promotion des exportations en Asie de l'Est a mieux réussi que la substitution aux importations, comme le souligne \cite{Krueger1997}, même si elle s'est accompagnée de politiques industrielles actives. Les guerres commerciales récentes confirment le coût de la protection: \cite{AmitiReddingWeinstein2019} et \cite{FajgelbaumEtAl2020} montrent que les droits de 2018 ont été entièrement répercutés sur les prix américains, \cite{AutorEtAl2024} ne trouvent aucun gain d'emploi dans les secteurs protégés, et \cite{FlaaenHortacsuTintelnot2020} évaluent le coût de chaque emploi créé dans les lave-linge à environ 815\,000 dollars par an. En 2025, d'après \cite{GopinathNeiman2025}, les droits effectivement acquittés n'ont atteint qu'environ la moitié des taux annoncés et ont été presque entièrement supportés par les importateurs américains, tandis que l'incertitude sur la politique commerciale, mesurée par \cite{CaldaraEtAl2020}, pèse en elle-même sur l'investissement.
 \end{retenir}

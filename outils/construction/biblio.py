@@ -54,7 +54,10 @@ def lire(path):
                 val, k = mv.group(0).strip(), mv.end()
             champs[name] = val
         if key not in ent:
+            tr = champs.pop('type', None)
             ent[key] = {'type': typ, 'key': key, **champs}
+            if tr:
+                ent[key]['type_rapport'] = tr
     return ent
 
 
@@ -155,7 +158,8 @@ class Biblio:
     def annee(self, key):
         e = self.ent.get(key, {})
         y = texte(e.get('year', '')) or 's. d.'
-        return y + self.suffixe.get(key, '')
+        suf = self.suffixe.get(key, '')
+        return y + ('-' + suf if suf and y == 's. d.' else suf)
 
     def preparer_suffixes(self, keys):
         groupes = {}
@@ -223,7 +227,12 @@ class Biblio:
         elif typ in ('phdthesis', 'mastersthesis'):
             corps = f'<i>{titre}</i> [{"Thèse de doctorat" if typ == "phdthesis" else "Mémoire"}{", " + pub if pub else ""}].'
         elif typ == 'techreport':
-            corps = f'<i>{titre}</i>' + (f' ({esc(texte(e.get("type", "")))} {esc(num)})' if num else '') + '.' + (f' {pub}.' if pub else '')
+            lab = texte(e.get('type_rapport', ''))
+            lab = f'{esc(lab)} ' if lab else ''
+            if num:
+                corps = f'<i>{titre}</i> ({lab}{esc(num)}).' + (f' {pub}.' if pub else '')
+            else:
+                corps = f'<i>{titre}</i>' + (f' [{lab.strip()}]' if lab else '') + '.' + (f' {pub}.' if pub else '')
         else:
             corps = f'<i>{titre}</i>.' + (f' {pub}.' if pub else '') + (f' {hp}.' if hp else '')
         if not aut:

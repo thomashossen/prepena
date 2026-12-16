@@ -88,7 +88,14 @@ def page_cours(p, prec, suiv, bib, maths):
     ch, se, su = p['chap'], p['sec'], p['sub']
     corps = [f'<div class="prose">{p["intro_h"]}']
     sur = []
-    for i, (t, h) in enumerate(p['parties_h'], 1):
+    i = 0
+    for t, h in p['parties_h']:
+        if re.sub(r'<[^>]+>', '', t).strip().lower() == 'points à retenir':
+            # les points à retenir ne sont jamais numérotés (demande de l'auteur, 16 décembre 2026)
+            corps.append(f'<h2 id="retenir">{t}</h2>{h}')
+            sur.append(f'<a href="#retenir">{t}</a>')
+            continue
+        i += 1
         n = f'{p["id"]}.{i}'
         corps.append(f'<h2 id="p{i}"><span class="n">{n}</span> {t}</h2>{h}')
         sur.append(f'<a href="#p{i}"><span class="n">{n}</span>{t}</a>')
