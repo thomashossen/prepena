@@ -315,8 +315,54 @@ def _cle_nom(t):
     return re.sub(r'[^a-z]', '', t)
 
 
+def _initiales(x):
+    """« J. », « J.-C », « M. K. A. » : des capitales isolées, avec ou sans point."""
+    r = re.sub(r'[\s.\-]', '', x)
+    return bool(r) and r.isupper() and len(r) <= 5 and (len(r) == 1 or '.' in x or '-' in x or ' ' in x)
+
+
+
+
+def libelles(notice):
+    """Libellés sous lesquels une notice peut être citée dans le texte : « Musgrave », « Rieg et Rousset »,
+    « Eguienta et al. », « Vie publique », « Direction générale des finances publiques »… et son année."""
+    t = BeautifulSoup(notice, 'html.parser').get_text(' ')
+    an = re.search(r'\((\d{4}[a-z]{0,2})[,)]', t)
+    if not an:
+        return [], None
+    auteurs = re.sub(r'\s+', ' ', t[:an.start()]).strip().rstrip('.').strip()
+    jetons = [x.strip() for x in re.split(r',\s*|\s+et\s+|\s*&(?:amp;)?\s*', auteurs) if x.strip()]
+    etal = any(x.lower().rstrip('.') in ('al', 'et al') for x in jetons)
+    jetons = [x for x in jetons if x.lower().rstrip('.') not in ('al', 'et al')]
+    noms = [x for x in jetons if not _initiales(x)]
+    personnes = len(jetons) >= 2 and any(_initiales(x) for x in jetons)
+    labs = []
+    if personnes and noms:
+        if len(noms) >= 3 or etal:
+            labs.append(noms[0] + ' et al.')
+        elif len(noms) == 2:
+            labs += [noms[0] + ' et ' + noms[1], noms[0] + ' & ' + noms[1]]
+        labs.append(noms[0])
+    else:
+        labs.append(auteurs)
+        if ' – ' in auteurs:
+            labs.append(auteurs.split(' – ')[0])
+    return labs, an.group(1)
+
+
 def lier_citations(corps, bib, n):
-    """Relie chaque citation auteur-date du corrigé (« Piketty (2013) », « (André et Guillot, 2014) ») à son entrée de bibliographie."""
+    """Relie chaque citation auteur-date du corrigé (« Piketty (2013) », « Vie publique (2026) »,
+    « (André et Guillot, 2014) ») à son entrée de bibliographie."""
+    motifs = []                      # (expression, rang de la notice)
+    for i, b in enumerate(bib, 1):
+        labs, an = libelles(b)
+        if not an:
+            continue
+        for lab in labs:
+            l = re.escape(lab).replace(r'\ et\ ', r'\s+et\s+(?:l[ae]\s+|l’)?').replace(r'\ ', r'\s+')
+            motifs.append((re.compile(r'(?<![\wÀ-ÿ])' + l + r'\s*\(' + re.escape(an) + r'\)', re.I), i))
+            motifs.append((re.compile(r'(?<![\wÀ-ÿ])' + l + r',\s*' + re.escape(an) + r'(?=\s*[;),])', re.I), i))
+    # repli : correspondance sur le seul nom de famille, comme auparavant
     index = {}
     for i, b in enumerate(bib, 1):
         t = BeautifulSoup(b, 'html.parser').get_text(' ')
@@ -328,26 +374,31 @@ def lier_citations(corps, bib, n):
         for nom in noms[:1] + [auteurs.strip()]:
             for variante in (nom, nom.split()[-1] if nom.split() else nom):
                 index.setdefault((_cle_nom(variante), an.group(1)), i)
-    if not index:
+    if not motifs and not index:
         return corps
     soup = BeautifulSoup(corps, 'html.parser')
     NOM = r'[A-ZÀ-Ý][\wÀ-ÿ’\'\-]+(?:\s+(?:de|von|van|d’)\s*[A-ZÀ-Ý][\wÀ-ÿ’\'\-]+)?'
     narratif = re.compile(r'(' + NOM + r')((?:\s+et\s+al\.)|(?:\s*(?:&|et)\s*' + NOM + r'))?\s*\((\d{4}[a-z]?)\)')
     entre = re.compile(r'(' + NOM + r')((?:\s+et\s+al\.)|(?:\s*(?:&|et)\s*' + NOM + r'))?,\s*(\d{4}[a-z]?)(?=\s*[;),])')
     def remplacer(texte):
-        morceaux, pos = [], 0
-        trouves = sorted([m for m in narratif.finditer(texte)] + [m for m in entre.finditer(texte)], key=lambda m: m.start())
-        for m in trouves:
-            if m.start() < pos:
-                continue
+        cands = []
+        for rx, i in motifs:
+            for m in rx.finditer(texte):
+                cands.append((m.start(), m.end(), i))
+        for m in list(narratif.finditer(texte)) + list(entre.finditer(texte)):
             i = index.get((_cle_nom(m.group(1)), m.group(3)))
-            if not i:
-                continue
-            morceaux.append(esc_txt(texte[pos:m.start()]))
-            morceaux.append(f'<a class="cite" href="#bib-{n}-{i}">{esc_txt(re.sub(r" &amp; | & ", " et ", m.group(0)))}</a>')
-            pos = m.end()
-        if not morceaux:
+            if i:
+                cands.append((m.start(), m.end(), i))
+        if not cands:
             return None
+        cands.sort(key=lambda c: (c[0], -(c[1] - c[0])))
+        morceaux, pos = [], 0
+        for a, z, i in cands:
+            if a < pos:
+                continue
+            morceaux.append(esc_txt(texte[pos:a]))
+            morceaux.append(f'<a class="cite" href="#bib-{n}-{i}">{esc_txt(re.sub(r" &amp; | & ", " et ", texte[a:z]))}</a>')
+            pos = z
         morceaux.append(esc_txt(texte[pos:]))
         return ''.join(morceaux)
     for noeud in list(soup.find_all(string=True)):
@@ -357,6 +408,15 @@ def lier_citations(corps, bib, n):
         if h is not None:
             noeud.replace_with(BeautifulSoup(h, 'html.parser'))
     return str(soup)
+
+
+def garder_citees(corps, bib, n):
+    """Une référence de la bibliographie du corrigé doit être citée (et cliquable) dans le texte : les autres
+    sont retirées, et les renvois renumérotés (demande de l'auteur, 17 décembre 2026, 17 h 06)."""
+    utiles = sorted({int(x) for x in re.findall(rf'href="#bib-{n}-(\d+)"', corps)})
+    nouveau = {old: k for k, old in enumerate(utiles, 1)}
+    corps = re.sub(rf'href="#bib-{n}-(\d+)"', lambda m: f'href="#bib-{n}-{nouveau[int(m.group(1))]}"', corps)
+    return corps, [bib[i - 1] for i in utiles]
 
 
 def esc_txt(t):
@@ -370,6 +430,7 @@ def _apa_strict(h):
                r'\1INSEE', h)
     h = re.sub(r'\((\d{4}[a-z]{0,2}),\s*[^()]{1,40}?\)', r'(\1)', h, count=1)
     h = re.sub(r'\bVie Publique\b', 'Vie publique', h)
+    h = re.sub(r'\s+·\s*\.?(?=\s*(?:<a\b|$))', '', h)       # séparateur de liens resté seul (« ·. pdf doi »)
     # « Eurostat. (2025) » : pas de point entre un auteur institutionnel et l'année, comme dans le cours
     h = re.sub(r'^((?:\s*<[^>]+>)*[^()]{0,200}?[A-Za-zÀ-ÿ’)]{2,})\.\s+\((\d{4})', r'\1 (\2', h, count=1)
     return h
@@ -544,11 +605,13 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
         corps = s.get('timbre', '') + numeroter(re.sub(r'<p class="proposition">(?:<strong>)?(Proposition\s*\d+\s*\.?)(?:</strong>)?',
                                               r'<p class="proposition"><strong>\1</strong>', s['corrige']))
         bib = bibliographie(s['refs'])
+        if bib:
+            corps = lier_citations(corps, bib, s['n'])
+            corps, bib = garder_citees(corps, bib, s['n'])
         for b in bib:
             BIB_ANNALES.append({'h': b, 'u': f'annales/{ep["id"]}.html#{ancre}',
                                 'l': f'{court} {ann_court(ep)}' + (f', sujet {s["n"]}' if plusieurs else '')})
         if bib:
-            corps = lier_citations(corps, bib, s['n'])
             corps += ('<section class="biblio ann-biblio"><h3 class="biblio-titre">Bibliographie du corrigé</h3>'
                       + ''.join(f'<p id="bib-{s["n"]}-{i}">{b}</p>' for i, b in enumerate(bib, 1)) + '</section>')
         h.append(f'<section class="ann-corrige" id="{ancre}"><h2>{t2}</h2>'

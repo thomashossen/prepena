@@ -135,7 +135,7 @@ def _noms(auth):
         elif c == '}':
             prof -= 1
         if prof == 0:
-            m = re.match(r'\s+and\s+', auth[i:])
+            m = re.match(r'\s+[Aa]nd\s+', auth[i:])  # « And » : coquille de saisie dans quelques entrées
             if m:
                 parts.append(cur)
                 cur = ''
@@ -153,7 +153,10 @@ def _noms(auth):
         if p in ('others',):
             res.append(('et al.', '', True))
             continue
-        if ',' in p:
+        jr = ''
+        if p.count(',') >= 2:  # forme BibTeX « Nom, Jr, Prénom » (ex. « Ray, III, John J. »)
+            last, jr, first = (x.strip() for x in p.split(',', 2))
+        elif ',' in p:
             last, first = p.split(',', 1)
         else:
             w = p.split()
@@ -169,6 +172,8 @@ def _noms(auth):
         ini = re.sub(r'(\w)\.-(\w)', r'\1.-\2.', ini)
         if '-' in first and ini:
             ini = '-'.join(y[0] + '.' for y in first.split('-') if y)
+        if jr:
+            ini = ini + ', ' + texte(jr)
         res.append((last, ini, False))
     return res
 

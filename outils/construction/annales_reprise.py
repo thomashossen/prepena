@@ -114,3 +114,7 @@ import annales_reprise_ifp  # noqa: E402,F401  (remplit REPRISE)
 import annales_reprise_cfp  # noqa: E402,F401
 import annales_reprise_police  # noqa: E402,F401
 import annales_reprise_an  # noqa: E402,F401
+import annales_reprise_dgccrf  # noqa: E402,F401
+import annales_reprise_gestion  # noqa: E402,F401
+import annales_reprise_dgddi  # noqa: E402,F401
+import annales_reprise_dh  # noqa: E402,F401

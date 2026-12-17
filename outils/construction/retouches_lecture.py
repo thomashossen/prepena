@@ -1580,3 +1580,5 @@ R = [
     ("l’âge d'ouverture à la retraite sera ainsi porté à 63~ans et trois mois d'ici 2027 (génération~1965) pour atteindre 64~ans en 2030 (générations~1968 et suivantes). Parallèlement, la \\textbf{durée de cotisation} pour bénéficier d'une retraite à taux plein sera portée à 43~ans en 2027, dès la génération née en 1965. L'application de loi dite Touraine",
      "le calendrier initial portait l’âge d'ouverture à 64~ans pour les générations nées à partir de 1968 et la \\textbf{durée de cotisation} requise pour le taux plein à 43~ans (172~trimestres) dès la génération née en 1965, avant que la loi de financement de la sécurité sociale pour 2026 ne suspende ce relèvement jusqu'au 1\\up{er}~janvier~2028 (voir la dernière partie de cette page). L'application de la loi dite Touraine", 1),
 ]
+# coauteurs de Krugman2016 (Wells) désormais affichés : accord du verbe
+R.append(("comme l'illustre \\cite{Krugman2016}", "comme l'illustrent \\cite{Krugman2016}", 1))

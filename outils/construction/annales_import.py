@@ -40,6 +40,12 @@ def existe(rel):
 # ----------------------------------------------------------------------------- concours
 # concours dont les épreuves ne relèvent pas du propos du site (mathématiques, comptabilité, QCM)
 RETIRES = {'ifp-compta', 'ifp-maths', 'ifp-qcm', 'cfp-compta'}
+# épreuves retirées à la demande de l'auteur (17 décembre 2026, 17 h 03) : concours blancs de gestion de la DGCCRF
+# sans énoncé (CB5 et CB6 2027) ou de droit commercial (CB7 2027) ; concours blancs IFP 2025, le format de l'épreuve
+# ayant changé ; concours blancs de police 2025 n° 1 à 4, qui ne comptent pas assez de questions
+EPREUVES_RETIREES = {'dgccrf-gea-cb5-2027', 'dgccrf-gea-cb6-2027', 'dgccrf-gea-cb7-2027',
+                     'ifp-cb1-2025', 'ifp-cb2-2025', 'ifp-cb3-2025', 'ifp-cb4-2025', 'ifp-cb5-2025', 'ifp-cb6-2025',
+                     'police-cb1-2025', 'police-cb2-2025', 'police-cb3-2025', 'police-cb4-2025'}
 CONCOURS = [
     ('insp', 'INSP', 'Institut national du service public',
      'Deuxième épreuve d’admissibilité : note opérationnelle d’économie à partir d’un dossier.'),
@@ -1638,6 +1644,8 @@ TITRES = {
     'insp-cb5-2027#1': 'Immigration, démographie et marché du travail\u00a0: les défis économiques de l’intégration',
     'insp-cb3-2026#1': 'Les défis du marché du travail dans le contexte d’après Covid',
     'insp-cb4-2026#1': 'Le rôle de l’État dans la transformation du modèle agricole français',
+    # flèches du schéma rétablies (demande de l'auteur, 17 décembre 2026, 17 h 04)
+    'ifp-officiel-2026#1': 'Identifiez et expliquez le principe illustré par le schéma «\xa0Relance par la demande → Augmentation des dépenses publiques → Augmentation des revenus disponibles → Hausse des dépenses d’investissement et de consommation → Augmentation de la production → Nouveaux revenus (dont augmentation des recettes publiques)\xa0». Quelle en est sa limite en économie ouverte\xa0?',
 }
 
 
@@ -1802,7 +1810,8 @@ def principal():
         if nom not in USAGES:
             os.remove(os.path.join(MEDIA, nom))
     os.makedirs(SORTIE, exist_ok=True)
-    garde = [e for e in garde if e['concours'] not in RETIRES and e['type'] not in ('maths', 'compta', 'qcm')]
+    garde = [e for e in garde if e['concours'] not in RETIRES and e['type'] not in ('maths', 'compta', 'qcm')
+             and e['id'] not in EPREUVES_RETIREES]
     # corrections de fond (erreurs avérées)
     import annales_corrections
     n_corr = 0

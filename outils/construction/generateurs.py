@@ -478,6 +478,26 @@ html main .method-box > :last-child, html main [id="sol-content"] .method-box > 
 }
 """
 
+# Sur téléphone, le corps du texte du site passe à 17 px / 29 px (site.css, max-width 900 px) : les générateurs,
+# affichés dans un cadre, suivent la même règle d’après la largeur de la page qui les contient (demande de l’auteur,
+# 17 décembre 2026, 17 h 32). Le cadre empêche aussi l’agrandissement automatique du texte par Safari sur iOS.
+ETROIT_JS = r"""(function(){var h=document.documentElement;function maj(){var w;try{w=(window.top===window.self)?window.innerWidth:window.parent.innerWidth;}catch(e){w=window.innerWidth<=640?0:2000;}h.classList.toggle('kit-etroit',w<=900);}maj();window.addEventListener('resize',maj);try{if(window.parent!==window)window.parent.addEventListener('resize',maj);}catch(e){}})();"""
+
+
+def etroit_css():
+    """Règles 17 px / 29 px pour les sélecteurs que les feuilles des générateurs mettent à 18 px / 31 px."""
+    regles = []
+    for feuille in (CSS_EMBED, BARRE_CSS, SOBRE_CSS, CORRIGE_CSS):
+        sans_comm = re.sub(r'/\*.*?\*/', '', feuille, flags=re.S)
+        for m in re.finditer(r'([^{}]+)\{([^{}]*)\}', sans_comm):
+            corps = m.group(2)
+            if re.search(r'font-size:\s*18px\s*!important', corps) and re.search(r'line-height:\s*31px', corps):
+                sel = ' '.join(m.group(1).split())
+                regles.append('html.kit-etroit :is(' + sel + ')')
+    return ('html{-webkit-text-size-adjust:100%;text-size-adjust:100%}\n'
+            + (',\n'.join(regles) + '{font-size:17px !important;line-height:29px !important}' if regles else ''))
+
+
 CORRIGE_JS = r"""
 (function () {
   if (!/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('kit-plein');
@@ -689,7 +709,7 @@ def copier():
         s = s.replace('</body>', '<script>' + BARRE_JS + '</script>\n</body>', 1)
         plein = '\n'.join(l.replace('html.kit-embed', 'html.kit-plein') for l in CSS_EMBED.strip().split('\n')
                           if l.startswith('html.kit-embed') and 'header .header-top' not in l and 'header {' not in l and 'body { min-height' not in l)
-        s = s.replace('</head>', f'<style>{CSS_EMBED}\n{plein}</style>\n<link rel="stylesheet" href="../assets/css/generateur-theme.css">\n<style>{BARRE_CSS}</style>\n</head>', 1)
+        s = s.replace('</head>', f'<style>{CSS_EMBED}\n{plein}</style>\n<link rel="stylesheet" href="../assets/css/generateur-theme.css">\n<style>{BARRE_CSS}</style>\n<style>{etroit_css()}</style>\n<script>{ETROIT_JS}</script>\n</head>', 1)
         # module typographique d'ECOGEST : Literata n'a pas d'espace fine insécable (U+202F), rendue sans largeur ;
         # on emploie l'espace insécable, comme dans le cours, et la regex des milliers traite tous les groupes (sans chevauchement)
         for a, b in [("var NBSP = '\\u00a0', NNBSP = '\\u202f';", "var NBSP = '\\u00a0', NNBSP = '\\u00a0';"),

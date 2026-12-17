@@ -35,6 +35,25 @@ FIXES = [
 ]
 
 
+# Particule en début de ligne ou de phrase : capitale (« Van der Ploeg, F. (2011) », « De Montgolfier (2026) montre… »),
+# demande de l’auteur du 17 décembre 2026, 17 h 28 ; elle reste en minuscule dans le corps de la phrase.
+PARTIC = r"(?:van|von|de|der|den|da|di|del|della|ter|ten)"
+SUITE = r"(?=(?: | |&nbsp;)(?:(?:van|von|der|den|de|da|di|del|della|ter|ten|la|le) )*[A-ZÀ-Ý])"
+R_BLOC = re.compile(r"(<(?:p|li|dd|dt|h[1-6]|figcaption)\b[^>]*>(?:<(?:a|span|i|em|b|strong)\b[^>]*>)*)(" + PARTIC + r")" + SUITE)
+R_BLOC_D = re.compile(r"(<(?:p|li|dd|dt|h[1-6]|figcaption)\b[^>]*>(?:<(?:a|span|i|em|b|strong)\b[^>]*>)*)d(?=[’'][A-ZÀ-Ý])")
+R_PHRASE = re.compile(r"((?<=[a-zà-ÿ0-9)»”%\]])[.!?](?:</[a-z]+>)*(?: | |&nbsp;)+(?:<(?:a|span|i|em|b|strong)\b[^>]*>)*)(" + PARTIC + r")" + SUITE)
+ABREV = {'cf', 'al', 'p', 'pp', 'vol', 'éd', 'ed', 'fig', 'chap', 'art', 'coll', 'dir', 'trad', 'env', 'av', 'apr', 'n', 'no', 'op', 'cit', 'ibid', 'ss', 'sq', 'resp'}
+
+
+def _phrase(s):
+    def rep(m):
+        avant = re.search(r"([A-Za-zÀ-ÿ]+)$", s[max(0, m.start() - 12):m.start()])
+        if avant and avant.group(1).lower() in ABREV:
+            return m.group(0)
+        return m.group(1) + m.group(2)[0].upper() + m.group(2)[1:]
+    return R_PHRASE.sub(rep, s)
+
+
 def corriger(s, compte=None):
     n0 = s
     for r, rep in FIXES:
@@ -49,6 +68,9 @@ def corriger(s, compte=None):
         return m.group(1) + ' ' + m.group(2) + m.group(3) + m.group(4).upper() + m.group(5)
     s = R_DOM.sub(dom, s)
     s = R_PART.sub(lambda m: m.group(1) + 'de ', s)
+    s = R_BLOC.sub(lambda m: m.group(1) + m.group(2)[0].upper() + m.group(2)[1:], s)
+    s = R_BLOC_D.sub(lambda m: m.group(1) + 'D', s)
+    s = _phrase(s)
     if compte is not None and s != n0:
         compte.append(1)
     return s
