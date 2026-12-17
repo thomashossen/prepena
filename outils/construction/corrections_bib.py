@@ -3,6 +3,9 @@ Chaque correction est notée dans le journal des corrections."""
 import re
 
 CORRECTIONS = {
+    # actes de l'Union cités dans des phrases françaises (corrigés d'annales repris)
+    'CSRD2022': {'author': '{Parlement européen et Conseil}'},
+    'EUAIAct2024': {'author': '{Parlement européen et Conseil}'},
     'Frederick2020': {'author': 'Frederick, Donald E. and VanderWeele, Tyler J.'},
     'WHO2022Guidelines': {'author': '{Organisation mondiale de la santé}'},
     'rauch2016': {'author': 'Rauch, Andreas and Hatak, Isabella', 'journal': 'Journal of Business Venturing', 'volume': '31', 'number': '5', 'pages': '485--504', 'doi': '10.1016/j.jbusvent.2016.05.005', 'note': ''},
@@ -2735,3 +2738,9 @@ def appliquer(bib):
     for k, ch in list(LIENS_AJOUTES.items()) + list(CORRECTIONS_LIENS.items()):
         if k in bib.ent:
             bib.ent[k].update(ch)
+    # INSEE toujours en capitales (demande de l'auteur, 17 décembre 2026, 16 h 44)
+    for e in bib.ent.values():
+        a = (e.get('author') or '').strip()
+        if a.strip('{} ').lower() in ('insee', 'institut national de la statistique et des études économiques',
+                                      'insee – institut national de la statistique et des études économiques'):
+            e['author'] = '{INSEE}'

@@ -173,6 +173,15 @@ def _noms(auth):
     return res
 
 
+def lettre_apa(i):
+    """Lettre distinguant les références d'un même auteur et d'une même année : a, b, …, z, puis aa, ab…"""
+    s, i = '', i + 1
+    while i:
+        i, r = divmod(i - 1, 26)
+        s = chr(97 + r) + s
+    return s
+
+
 class Biblio:
     def __init__(self, path):
         self.ent = lire(path)
@@ -206,13 +215,14 @@ class Biblio:
             if len(ks) > 1:
                 ks.sort(key=lambda k: texte(self.ent[k].get('title', '')).lower())
                 for i, k in enumerate(ks):
-                    self.suffixe[k] = 'abcdefghijklmnopqrstuvwxyz'[i] if i < 26 else str(i)
+                    self.suffixe[k] = lettre_apa(i)
 
     def cle_tri(self, key):
         e = self.ent.get(key, {})
         b = self.libelle_base(key)
         b = unicodedata.normalize('NFKD', b).encode('ascii', 'ignore').decode().lower()
-        return (b, self.annee(key))
+        suf = self.suffixe.get(key, '')
+        return (b, texte(e.get('year', '')) or '2027', len(suf), suf)
 
     def notice(self, key):
         """Notice HTML au format APA (adapté), avec liens doi / pdf."""
@@ -230,10 +240,7 @@ class Biblio:
             return ', '.join(f[:-1]) + ' et ' + f[-1]
         aut = liste(noms) if noms else ''
         y = self.annee(key)
-        date = y
-        if e['type'] in ('misc', 'online') and e.get('month'):
-            mo = MOIS.get(texte(e['month']).lower().strip('.'), texte(e['month']))
-            date = f"{y}, {texte(e.get('day', '')) + ' ' if e.get('day') else ''}{mo}"
+        date = y   # APA strict, à la demande de l'auteur (17 décembre 2026) : l'année seule, sans mois ni jour
         titre = texte(e.get('title', ''), sup=True)
         if re.search(r"[éèàùâêîôûçœ]|\b(le|la|les|des|du|une|un|et|pour|dans|sur|en)\b", titre.lower()) and not re.search(r"\b(the|of|and|in|for)\b", titre.lower()):
             titre = re.sub(r"\s*([:;!?])", "\u00a0\\1", titre)

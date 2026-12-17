@@ -363,6 +363,18 @@ def esc_txt(t):
     return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
 
+def _apa_strict(h):
+    """Année seule entre parenthèses (sans mois ni jour) et INSEE en capitales, comme dans la bibliographie
+    du cours (demandes de l'auteur du 17 décembre 2026, 16 h 44)."""
+    h = re.sub(r'^(\s*(?:<[^>]+>)*\s*)(?:Insee|INSEE)(?:\s*[–-]\s*Institut national de la statistique et des études économiques)?\.?(?=\s*\()',
+               r'\1INSEE', h)
+    h = re.sub(r'\((\d{4}[a-z]{0,2}),\s*[^()]{1,40}?\)', r'(\1)', h, count=1)
+    h = re.sub(r'\bVie Publique\b', 'Vie publique', h)
+    # « Eurostat. (2025) » : pas de point entre un auteur institutionnel et l'année, comme dans le cours
+    h = re.sub(r'^((?:\s*<[^>]+>)*[^()]{0,200}?[A-Za-zÀ-ÿ’)]{2,})\.\s+\((\d{4})', r'\1 (\2', h, count=1)
+    return h
+
+
 def bibliographie(refs):
     morceaux = []
     for r in refs:
@@ -409,7 +421,7 @@ def bibliographie(refs):
         t = annales_dois.completer(t)
         if not t:
             continue
-        h = _une_ref(t)
+        h = _apa_strict(_une_ref(t))
         k = _cle_tri(h)[:80]
         if k in vus:
             continue
@@ -461,6 +473,14 @@ def page_qcm(ep, conc):
     h.append('<div class="qcm-fin"><button type="button" class="b-plein" data-qcm-corriger>Corriger</button>'
              '<button type="button" class="b-filet" data-qcm-raz>Recommencer</button><span class="qcm-score" aria-live="polite"></span></div></form>')
     return f"{court} · {ep['label']}", ''.join(h)
+
+
+BIB_ANNALES = []   # références de tous les corrigés, reprises dans la bibliographie générale
+
+
+def ann_court(ep):
+    """Étiquette courte d'une épreuve pour la bibliographie générale : « CB1 2027 », « 2026 »."""
+    return (f"CB{ep['cb']} " if ep.get('cb') else '') + str(ep['annee'])
 
 
 def page_epreuve(ep, conc, glos_aff, ident, auteurs):
@@ -524,6 +544,9 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
         corps = s.get('timbre', '') + numeroter(re.sub(r'<p class="proposition">(?:<strong>)?(Proposition\s*\d+\s*\.?)(?:</strong>)?',
                                               r'<p class="proposition"><strong>\1</strong>', s['corrige']))
         bib = bibliographie(s['refs'])
+        for b in bib:
+            BIB_ANNALES.append({'h': b, 'u': f'annales/{ep["id"]}.html#{ancre}',
+                                'l': f'{court} {ann_court(ep)}' + (f', sujet {s["n"]}' if plusieurs else '')})
         if bib:
             corps = lier_citations(corps, bib, s['n'])
             corps += ('<section class="biblio ann-biblio"><h3 class="biblio-titre">Bibliographie du corrigé</h3>'
@@ -531,7 +554,7 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
         h.append(f'<section class="ann-corrige" id="{ancre}"><h2>{t2}</h2>'
                  + (f'<p class="ann-titre-rappel">{esc(s["titre"])}</p>' if plusieurs else '') +
                  f'<details class="ann-det"><summary>Afficher le corrigé</summary>'
-                 + ('<p class="ann-avert">Ce corrigé a la longueur d’une copie que l’on peut rédiger dans le temps de l’épreuve.</p>' if s.get('repris') else
+                 + ('' if s.get('repris') else
                     '<p class="ann-avert">Rédigé hors des conditions de l’épreuve, ce corrigé est plus développé qu’une copie en temps limité : il montre ce vers quoi tendre.</p>') +
                  f'<div class="corrige-texte{" note-admin" if typ == "note" else ""}">{corps}</div></details>'
                  f'<details class="ann-det"><summary>Grille d’autoévaluation</summary>{grille_html(ep, s, typ, glos_aff, ident, auteurs)}</details>'
@@ -562,6 +585,7 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
     pages = {}
     titres = {}
     recherche = []
+    BIB_ANNALES.clear()
     for ep in d['epreuves']:
         c = conc[ep['concours']]
         if ep['type'] == 'qcm':
@@ -607,4 +631,5 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
     n_s = sum(len(e['sujets']) for e in d['epreuves'])
     n_q = sum(len(e.get('qcm') or []) for e in d['epreuves'])
     print(len(d['epreuves']), 'épreuves d’annales,', n_s, 'sujets corrigés,', n_q, 'questions de QCM,', err, 'erreurs KaTeX')
+    json.dump(BIB_ANNALES, open(os.path.join(ICI, 'travail', 'annales_biblio.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     return recherche

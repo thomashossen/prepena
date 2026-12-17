@@ -204,7 +204,7 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
              f'<div class="carte-grille">{"".join(cartes)}</div>')
     ecrire_fichier(base, 'auteurs.html', page_simple('auteurs.html', 'Auteurs', corps, 'auteurs'))
 
-    # ---------- bibliographie générale ----------
+    # ---------- bibliographie générale (écrite après les annales, dont elle reprend les références) ----------
     par_cle = {}
     for p in pages:
         for k in p['cites']:
@@ -214,23 +214,10 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
     for ch in chapitres:
         for k in ch.get('cites', []):
             par_cle.setdefault(k, [])
-    cles = sorted(par_cle, key=bib.cle_tri)
-    gb = {}
-    for k in cles:
-        if k in bib.ent:
-            l0 = (bib.cle_tri(k)[0][:1] or '#').upper()
-            gb.setdefault(l0 if l0.isalpha() else '#', []).append(k)
-    def ligne(k):
-        return (f'<p id="ref-{esc(k)}" class="ref-gen">{bib.notice(k)} <span style="font-family:var(--sans);font-size:13px;color:var(--gris)">— '
-                + ', '.join(f'<a href="{{{{RACINE}}}}{u}">{i}</a>' for u, i in par_cle[k][:8]) + '</span></p>')
-    ordre = sorted(gb, key=lambda l: (l == '#', l))
-    items = ''.join(f'<div class="groupe-lettre"><h2 id="b-{"autres" if l == "#" else l}">{l}</h2>' + ''.join(ligne(k) for k in gb[l]) + '</div>' for l in ordre)
-    lettres_b = ''.join(f'<a href="#b-{"autres" if l == "#" else l}">{l}</a>' for l in ordre)
-    corps = (f'<h1 class="titre">Bibliographie générale</h1>'
-             f'<label class="saut" for="filtre-bib">Filtrer</label><input id="filtre-bib" class="filtre" type="search" placeholder="Filtrer par auteur, titre ou année" data-filtre=".ref-gen">'
-             f'<nav class="lettres" aria-label="Lettres">{lettres_b}</nav>'
-             f'<section class="biblio biblio-generale" style="margin-top:12px">{items}</section>')
-    ecrire_fichier(base, 'bibliographie.html', page_simple('bibliographie.html', 'Bibliographie générale', corps, ''))
+    import biblio_generale
+    entrees_bib = [{'k': k, 'tri': bib.cle_tri(k), 'h': bib.notice(k), 'liens': par_cle[k]}
+                   for k in sorted(par_cle, key=bib.cle_tri) if k in bib.ent]
+    biblio_generale.sauver_cours(entrees_bib)
 
     # ---------- accueil ----------
     cartes = []
@@ -280,6 +267,7 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
     pickle.dump(({k: {'aff': f['aff'], 'cles': f['cles']} for k, f in fiches.items()}, aut_ann),
                 open(os.path.join(base, 'outils', 'construction', 'travail', 'annales_ctx.pkl'), 'wb'))
     rech_annales = annales.ecrire(base, ecrire_fichier, page_simple, fiches, ident, aut_ann)
+    biblio_generale.ecrire(base, ecrire_fichier, page_simple, entrees_bib, annales.BIB_ANNALES)
 
     # ---------- problèmes ----------
     gen = getattr(ctx, 'generateurs', {})

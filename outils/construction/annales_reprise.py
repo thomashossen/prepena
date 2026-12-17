@@ -38,9 +38,15 @@ def typo(t):
 
 
 def _ref(r):
+    """Notice d'une clef de ref.bib ; « clef@a » ajoute la lettre a à l'année (deux références d'un même
+    auteur et de la même année dans un corrigé : 2026a, 2026b, comme le veut l'APA)."""
     b = _bib()
-    if r in b.ent:
-        return b.notice(r)
+    cle, _, lettre = r.partition('@')
+    if cle in b.ent:
+        h = b.notice(cle)
+        if lettre:
+            h = re.sub(r'\((\d{4})', lambda m: f'({m.group(1)}{lettre}', h, count=1)
+        return h
     return r
 
 
@@ -65,6 +71,30 @@ def _resoudre(x, anciennes):
     return _ref(x)
 
 
+ROMAINS = ['I', 'II', 'III', 'IV']
+
+
+def rendre(blocs):
+    """Paragraphes (chaînes) et titres ((1, « titre de partie ») ou (2, « titre de sous-partie »)),
+    numérotés I, II puis A, B ; renvoie le HTML du corrigé et son plan."""
+    h, plan, n1, n2 = [], [], 0, 0
+    for b in blocs:
+        if isinstance(b, tuple):
+            niv, t = b
+            if niv == 1:
+                n1, n2 = n1 + 1, 0
+                lab = ROMAINS[n1 - 1]
+            else:
+                n2 += 1
+                lab = 'AB'[n2 - 1] if n2 <= 2 else chr(64 + n2)
+            t = typo(t)
+            h.append(f'<h{niv + 2} class="c-titre">{lab}. {t}</h{niv + 2}>')
+            plan.append([niv, f'{lab}. {t}'])
+        else:
+            h.append(f'<p>{typo(b)}</p>')
+    return ''.join(h), plan
+
+
 def appliquer(d):
     n = 0
     anciennes = _anciennes_refs(d)
@@ -73,9 +103,8 @@ def appliquer(d):
             r = REPRISE.get(f"{e['id']}#{s['n']}") or REPRISE.get(f"{e['concours']}|{norm(s['titre'])}")
             if not r:
                 continue
-            s['corrige'] = ''.join(f'<p>{typo(p)}</p>' for p in r['p'])
+            s['corrige'], s['plan'] = rendre(r['p'])
             s['refs'] = [_resoudre(x, anciennes) for x in r['refs']]
-            s['plan'] = []
             s['repris'] = True
             n += 1
     return n
@@ -84,3 +113,4 @@ def appliquer(d):
 import annales_reprise_ifp  # noqa: E402,F401  (remplit REPRISE)
 import annales_reprise_cfp  # noqa: E402,F401
 import annales_reprise_police  # noqa: E402,F401
+import annales_reprise_an  # noqa: E402,F401
