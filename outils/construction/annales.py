@@ -320,7 +320,7 @@ def lier_citations(corps, bib, n):
     index = {}
     for i, b in enumerate(bib, 1):
         t = BeautifulSoup(b, 'html.parser').get_text(' ')
-        an = re.search(r'\((\d{4})[a-z]?[,)]', t)
+        an = re.search(r'\((\d{4}[a-z]?)[,)]', t)
         if not an:
             continue
         auteurs = t[:an.start()]
@@ -332,8 +332,8 @@ def lier_citations(corps, bib, n):
         return corps
     soup = BeautifulSoup(corps, 'html.parser')
     NOM = r'[A-ZÀ-Ý][\wÀ-ÿ’\'\-]+(?:\s+(?:de|von|van|d’)\s*[A-ZÀ-Ý][\wÀ-ÿ’\'\-]+)?'
-    narratif = re.compile(r'(' + NOM + r')((?:\s+et\s+al\.)|(?:\s*(?:&|et)\s*' + NOM + r'))?\s*\((\d{4})[a-z]?\)')
-    entre = re.compile(r'(' + NOM + r')((?:\s+et\s+al\.)|(?:\s*(?:&|et)\s*' + NOM + r'))?,\s*(\d{4})[a-z]?(?=\s*[;),])')
+    narratif = re.compile(r'(' + NOM + r')((?:\s+et\s+al\.)|(?:\s*(?:&|et)\s*' + NOM + r'))?\s*\((\d{4}[a-z]?)\)')
+    entre = re.compile(r'(' + NOM + r')((?:\s+et\s+al\.)|(?:\s*(?:&|et)\s*' + NOM + r'))?,\s*(\d{4}[a-z]?)(?=\s*[;),])')
     def remplacer(texte):
         morceaux, pos = [], 0
         trouves = sorted([m for m in narratif.finditer(texte)] + [m for m in entre.finditer(texte)], key=lambda m: m.start())
@@ -531,7 +531,8 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
         h.append(f'<section class="ann-corrige" id="{ancre}"><h2>{t2}</h2>'
                  + (f'<p class="ann-titre-rappel">{esc(s["titre"])}</p>' if plusieurs else '') +
                  f'<details class="ann-det"><summary>Afficher le corrigé</summary>'
-                 f'<p class="ann-avert">Rédigé hors des conditions de l’épreuve, ce corrigé est plus développé qu’une copie en temps limité : il montre ce vers quoi tendre.</p>'
+                 + ('<p class="ann-avert">Ce corrigé a la longueur d’une copie que l’on peut rédiger dans le temps de l’épreuve.</p>' if s.get('repris') else
+                    '<p class="ann-avert">Rédigé hors des conditions de l’épreuve, ce corrigé est plus développé qu’une copie en temps limité : il montre ce vers quoi tendre.</p>') +
                  f'<div class="corrige-texte{" note-admin" if typ == "note" else ""}">{corps}</div></details>'
                  f'<details class="ann-det"><summary>Grille d’autoévaluation</summary>{grille_html(ep, s, typ, glos_aff, ident, auteurs)}</details>'
                  f'</section>')
@@ -544,6 +545,8 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
 def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
     """Écrit annales.html et annales/*.html ; renvoie les entrées pour la recherche."""
     d = json.load(open(os.path.join(ICI, 'annales_donnees', 'epreuves.json'), encoding='utf-8'))
+    import annales_reprise
+    print(annales_reprise.appliquer(d), 'corrigés d’annales repris (étape 4 ter)')
     conc = {c[0]: c for c in d['concours']}
     # termes du glossaire : intitulé et clefs du cours, en minuscules
     glos = []
