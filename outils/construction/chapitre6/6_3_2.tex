@@ -163,8 +163,18 @@ La coordination a connu quelques épisodes marquants. L'accord du Plaza, conclu 
 
 \begin{proof}[Solution]
 \begin{enumerate}
-\item Pour chaque pays, E est une stratégie dominante: face à N, elle rapporte 3 au lieu de 2; face à E, 0 au lieu de $-1$. L'équilibre de Nash (E,E) rapporte (0,0), alors que (N,N) rapporterait (2,2): c'est un dilemme du prisonnier. Chaque pays a intérêt à déprécier sa monnaie quoi que fasse l'autre, mais les dépréciations compétitives s'annulent: c'est la logique de la guerre des monnaies, dont seul un accord crédible, ou la répétition du jeu, permet de sortir.
-\item Face à R, A rapporte 4 au lieu de 3; face à A, R rapporte 1 au lieu de 0. Il n'y a pas de stratégie dominante, et les équilibres en stratégies pures sont (R,A) et (A,R): un seul pays joue la locomotive. En stratégies mixtes, chaque pays relance avec la probabilité $p$ qui rend l'autre indifférent: $3p+1\cdot(1-p)=4p+0\cdot(1-p)$, soit $p=\frac{1}{2}$; l'absence totale de relance survient alors avec la probabilité $\frac{1}{4}$, et le gain espéré de chaque pays vaut 2. La relance simultanée (R,R), qui maximise la somme des gains (6), n'est pas un équilibre: chacun préférerait laisser l'autre relancer. Un engagement coordonné, comme les relances concertées du G20 en 2009, permet de l'atteindre.
+\item Cherchons la meilleure réponse du pays 1 à chaque stratégie du pays 2. Si le pays 2 choisit N, le pays 1 obtient 2 avec N et 3 avec E: il préfère E. Si le pays 2 choisit E, le pays 1 obtient $-1$ avec N et 0 avec E: il préfère encore E. Quelle que soit la politique de son partenaire, le pays 1 a donc intérêt à choisir E: c'est une stratégie dominante. Le jeu étant symétrique, il en va de même pour le pays 2.
+
+L'unique équilibre de Nash est donc (E,E), qui rapporte (0,0), alors que (N,N) rapporterait (2,2) à chacun. Les deux pays seraient mieux lotis s'ils renonçaient tous deux à déprécier leur monnaie, mais chacun, pris isolément, a intérêt à le faire: c'est un dilemme du prisonnier. Les dépréciations compétitives s'annulent, et il ne reste que l'inflation qu'elles ont provoquée. Pour sortir de ce piège, il faut un accord crédible entre les deux pays ou la répétition du jeu, qui permet de sanctionner celui qui dévie.
+\item Cherchons à nouveau les meilleures réponses. Si le pays 2 relance (R), le pays 1 obtient 3 en relançant aussi et 4 en attendant: il préfère attendre, car il profite de la relance de son partenaire sans alourdir sa dette. Si le pays 2 attend (A), le pays 1 obtient 1 en relançant et 0 en attendant: il préfère relancer. Aucune stratégie n'est dominante: la meilleure réponse consiste à faire l'inverse de son partenaire. Les deux équilibres en stratégies pures sont donc (R,A) et (A,R): un seul pays joue la locomotive, et l'autre en profite.
+
+Cherchons l'équilibre en stratégies mixtes. Si le pays 2 relance avec la probabilité $p$, le gain espéré du pays 1 vaut $3p+1\times(1-p)=1+2p$ s'il relance, et $4p+0\times(1-p)=4p$ s'il attend. Le pays 1 n'accepte de tirer au sort que si ces deux gains sont égaux:
+\[
+1+2p=4p\iff p=\frac{1}{2}
+\]
+Par symétrie, chaque pays relance avec la probabilité $\frac{1}{2}$. Les deux pays attendent alors en même temps avec la probabilité $\frac{1}{2}\times\frac{1}{2}=\frac{1}{4}$: une fois sur quatre, la récession n'est combattue par personne. Le gain espéré de chaque pays vaut $1+2\times\frac{1}{2}=2$.
+
+La relance simultanée (R,R) rapporte 3 à chacun, plus que le gain espéré de l'équilibre mixte, et maximise la somme des gains (6). Elle n'est pourtant pas un équilibre, puisque chaque pays préférerait laisser l'autre relancer. Un engagement coordonné, comme les relances concertées décidées par le G20 en 2009, permet d'atteindre cette issue que le jeu non coopératif n'atteint pas.
 \end{enumerate}
 \end{proof}
 

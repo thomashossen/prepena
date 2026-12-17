@@ -143,11 +143,24 @@ Le résultat illustre la condition établie par \cite{Schmalensee1981}: la discr
 \end{exercice}
 
 \begin{proof}
-1. Le profit $(p-k)L(1-2p)$ est concave en $p$, de dérivée $L(1-2p)-2L(p-k)=L(1-4p+2k)$, nulle pour $p=\frac{1+2k}{4}$. La quantité vaut $L\frac{1-2k}{2}$ et la marge unitaire $\frac{1-2k}{4}$, d'où la marge totale $\frac{L(1-2k)^2}{8}$.
+1. Sur un marché de demande $L(1-2p)$ servi au coût marginal $k$, le profit d'exploitation vaut $(p-k)L(1-2p)$: la marge unitaire multipliée par la quantité vendue. C'est une fonction du second degré en $p$, de coefficient dominant négatif ($-2L$), donc concave. Sa dérivée se calcule comme celle d'un produit: $L(1-2p)-2L(p-k)=L(1-4p+2k)$. Elle s'annule pour le prix optimal:
+$$p=\frac{1+2k}{4}$$
+À ce prix, la quantité vendue vaut $L\left(1-\frac{1+2k}{2}\right)=L\,\frac{1-2k}{2}$ et la marge unitaire $\frac{1+2k}{4}-k=\frac{1-2k}{4}$. La marge sur coûts variables est leur produit, $\frac{L(1-2k)^2}{8}$, positive dès que $k<\frac{1}{2}$.
 
-2. Les marchés étant séparés, le monopole fixe un prix par pays, avec le coût marginal effectif de chaque marché. Stratégie 1: coûts $c_M$ en métropole et $c_M+t$ à l'étranger, d'où $\Pi_1=\frac{L_M(1-2c_M)^2+L_F(1-2c_M-2t)^2}{8}-f_M$. L'énoncé d'origine affectait à tort le coût $c_F+t$ aux exportations, alors que les unités exportées sont produites en métropole. Stratégie 2: $\Pi_2=\frac{L_F(1-2c_F)^2+L_M(1-2c_F-2t)^2}{8}-f_F$, pourvu que $1-2c_F-2t>0$. Stratégie 3: chaque marché est servi localement, $\Pi_3=\frac{L_M(1-2c_M)^2+L_F(1-2c_F)^2}{8}-f_M-f_F$.
+2. Les deux marchés étant séparés, le monopole fixe un prix dans chaque pays, et la question 1 s'applique à chaque marché avec son propre coût marginal effectif, c'est-à-dire le coût de production de l'usine qui le sert, augmenté du coût de transport si les unités traversent la frontière.
 
-3. $\Pi_3>\Pi_1$ si et seulement si $\frac{L_F}{8}\left[(1-2c_F)^2-(1-2c_M-2t)^2\right]>f_F$. Le terme entre crochets est positif, puisque $c_F<c_M+t$: implanter une usine à l'étranger est rentable si le marché étranger est assez grand pour que l'économie de coût de transport et de production amortisse le coût fixe de la seconde usine. C'est l'arbitrage entre proximité et concentration de \cite{Brainard1997}, présenté au chapitre 6: les grands marchés lointains sont servis par des filiales, les petits par l'exportation.
+Stratégie 1: toute la production a lieu en métropole. Le marché métropolitain est servi au coût $c_M$, le marché étranger au coût $c_M+t$, et seule l'usine métropolitaine est construite:
+$$\Pi_1=\frac{L_M(1-2c_M)^2+L_F(1-2c_M-2t)^2}{8}-f_M$$
+L'énoncé d'origine affectait à tort le coût $c_F+t$ aux exportations, alors que les unités exportées sont produites en métropole.
+
+Stratégie 2: toute la production a lieu à l'étranger. Le marché étranger est servi au coût $c_F$, la métropole au coût $c_F+t$, et seule l'usine étrangère est construite: $\Pi_2=\frac{L_F(1-2c_F)^2+L_M(1-2c_F-2t)^2}{8}-f_F$, à condition que $1-2c_F-2t>0$, sans quoi la métropole n'est pas servie.
+
+Stratégie 3: chaque marché est servi par une usine locale, sans coût de transport, mais il faut payer les deux coûts fixes:
+$$\Pi_3=\frac{L_M(1-2c_M)^2+L_F(1-2c_F)^2}{8}-f_M-f_F$$
+
+3. La stratégie 3 et la stratégie 1 servent la métropole de la même façon: elles ne diffèrent que par la manière de servir l'étranger. En retranchant $\Pi_1$ de $\Pi_3$, les termes métropolitains et le coût fixe $f_M$ disparaissent, et la stratégie 3 l'emporte si et seulement si:
+$$\frac{L_F}{8}\left[(1-2c_F)^2-(1-2c_M-2t)^2\right]>f_F$$
+Le terme entre crochets est positif, puisque $c_F<c_M<c_M+t$: servir l'étranger depuis une usine locale coûte moins cher que l'exporter, à la fois parce que la production y est moins coûteuse et parce qu'on économise le transport. L'implantation est donc rentable si le marché étranger, mesuré par $L_F$, est assez grand pour que ce gain de marge amortisse le coût fixe de la seconde usine. C'est l'arbitrage entre proximité et concentration étudié par \cite{Brainard1997} et présenté au chapitre 6: les grands marchés lointains sont servis par des filiales, les petits par l'exportation.
 \end{proof}
 
 \paragraph{Tarifs non linéaires et tarification personnalisée}
@@ -353,14 +366,16 @@ qui diminue avec $\gamma$ et tend vers zéro lorsque $\gamma$ tend vers l'infini
 \end{exercice}
 
 \begin{proof}
-1. L'entreprise 1 maximise $p_1(150-2p_1+p_2)$, d'où $150-4p_1+p_2=0$, soit $p_1=\frac{75}{2}+\frac{p_2}{4}$, et symétriquement $p_2=\frac{75}{2}+\frac{p_1}{4}$. À l'équilibre symétrique, $p=\frac{75}{2}+\frac{p}{4}$, d'où $p_1=p_2=50$, $q_1=q_2=100$ et des profits de 5\,000.
+1. Les entreprises n'ont pas de coût de production: le profit de l'entreprise 1 est sa recette, $p_1(150-2p_1+p_2)$, fonction concave de $p_1$. Sa dérivée, $150-4p_1+p_2$, s'annule pour la meilleure réponse $p_1=\frac{75}{2}+\frac{p_2}{4}$; symétriquement, $p_2=\frac{75}{2}+\frac{p_1}{4}$. Chaque entreprise relève son prix quand l'autre relève le sien: les prix sont des compléments stratégiques. Le jeu étant symétrique, cherchons un équilibre où $p_1=p_2=p$: l'équation $p=\frac{75}{2}+\frac{p}{4}$ donne $\frac{3p}{4}=\frac{75}{2}$, soit $p=50$. Chaque entreprise vend alors $150-100+50=100$ unités et gagne $50\times 100=5\,000$.
 
-2. L'entreprise 1 anticipe la réponse $p_2=\frac{75}{2}+\frac{p_1}{4}$ et maximise $p_1\left(150-2p_1+\frac{75}{2}+\frac{p_1}{4}\right)=\frac{375}{2}p_1-\frac{7}{4}p_1^2$, d'où $p_1=\frac{375}{7}\approx53.57$. L'entreprise 2 fixe $p_2=\frac{75}{2}+\frac{375}{28}=\frac{1425}{28}\approx50.89$. Les quantités valent $q_1=\frac{2625}{28}=93.75$ et $q_2=\frac{2850}{28}\approx101.79$, et les profits:
-\[
-\Pi_1=\frac{375}{7}\times\frac{2625}{28}\approx5\,022.32,\qquad \Pi_2=\frac{1425}{28}\times\frac{2850}{28}\approx5\,180.17.
-\]
+2. L'entreprise 1 joue la première et anticipe la réponse $p_2=\frac{75}{2}+\frac{p_1}{4}$ de l'entreprise 2. En la reportant dans sa demande, sa quantité devient $150-2p_1+\frac{75}{2}+\frac{p_1}{4}=\frac{375}{2}-\frac{7}{4}p_1$, et son profit:
+$$p_1\left(\frac{375}{2}-\frac{7}{4}p_1\right)=\frac{375}{2}p_1-\frac{7}{4}p_1^2$$
+Cette fonction concave a pour dérivée $\frac{375}{2}-\frac{7}{2}p_1$, nulle pour $p_1=\frac{375}{7}\approx53.57$. L'entreprise 2 répond par $p_2=\frac{75}{2}+\frac{1}{4}\times\frac{375}{7}=\frac{1050}{28}+\frac{375}{28}=\frac{1425}{28}\approx50.89$. Les quantités se déduisent des demandes: $q_1=150-2\times\frac{375}{7}+\frac{1425}{28}=\frac{2625}{28}=93.75$ et $q_2=150-2\times\frac{1425}{28}+\frac{375}{7}=\frac{2850}{28}\approx101.79$. Les profits valent:
+$$\Pi_1=\frac{375}{7}\times\frac{2625}{28}\approx5\,022.32,\qquad \Pi_2=\frac{1425}{28}\times\frac{2850}{28}\approx5\,180.17$$
 
-3. Les deux entreprises gagnent plus qu'en jeu simultané, mais le suiveur gagne davantage que le meneur: chacune préfère jouer la seconde. Le meneur relève son prix pour inciter le suiveur à relever le sien, puisque les prix sont des compléments stratégiques; le suiveur en profite en fixant un prix un peu plus bas, qui lui attire plus de clients. En quantités, au contraire, les choix sont des substituts stratégiques et le meneur gagne à s'engager sur une production élevée: l'avantage du premier joueur dépend de la nature de la concurrence, ce qu'ont formalisé \cite{GalOr1985}. La correction d'origine écrivait la demande de l'entreprise 2 avec $-2p_1+p_2$, avant de développer correctement son profit, et donnait $\Pi_2\approx5\,180.26$.
+3. Les deux entreprises gagnent plus qu'en jeu simultané (5\,000 chacune), mais le suiveur gagne davantage que le meneur: chacune préfère jouer la seconde. Le meneur sait que le suiveur alignera en partie son prix sur le sien; il relève donc son prix pour inciter le suiveur à relever le sien. Le suiveur en profite en fixant un prix un peu plus bas que celui du meneur, ce qui lui attire davantage de clients.
+
+En quantités, la logique s'inverse: les quantités sont des substituts stratégiques, et le meneur gagne à s'engager sur une production élevée, qui contraint le suiveur à réduire la sienne. L'avantage du premier joueur dépend donc de la nature de la concurrence, comme l'a montré \cite{GalOr1985}. La correction d'origine écrivait la demande de l'entreprise 2 avec $-2p_1+p_2$, avant de développer correctement son profit, et donnait $\Pi_2\approx5\,180.26$.
 \end{proof}
 
 \paragraph{Points à retenir}

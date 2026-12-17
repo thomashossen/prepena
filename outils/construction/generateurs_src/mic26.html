@@ -652,7 +652,7 @@ const GEN = {
     const S = [];
     const qmin = Math.sqrt(2 * F);
     S.push(boite('1. Les rendements d’échelle',
-      `<p>Le coût moyen $CM(q) = \\frac{q}{2} + \\frac{${F}}{q}$ décroît jusqu’à $q = \\sqrt{2F} = ${texN(qmin, 2)}$, où il égale le coût marginal $C_{m}(q) = q$, puis croît : les rendements d’échelle sont croissants en deçà de cette taille, sous l’effet du coût fixe, et décroissants au-delà, sous l’effet du coût variable convexe. Sans coût fixe, ils seraient décroissants partout.</p>`));
+      `<p>Le coût moyen $CM(q) = \\frac{q}{2} + \\frac{${F}}{q}$ a pour dérivée $\\frac{1}{2} - \\frac{${F}}{q^{2}}$, négative tant que $q^{2} < 2\\times ${F}$. Il décroît donc jusqu’à $q = \\sqrt{2F} = ${texN(qmin, 2)}$, où il égale le coût marginal $C_{m}(q) = q$, puis croît : les rendements d’échelle sont croissants en deçà de cette taille, sous l’effet du coût fixe, et décroissants au-delà, sous l’effet du coût variable convexe. Sans coût fixe, ils seraient décroissants partout.</p>`));
     const Qc = n * qc, CSc = Qc * Qc / 2, pic = qc * qc / 2 - F, Wc = CSc + n * pic;
     S.push(boite('2. L’équilibre concurrentiel',
       `<p>Chaque entreprise égalise le prix et son coût marginal, $p = q_{i}$ : l’offre totale est $${n}p$, et l’équilibre $${n}p = ${al} - p$ donne :</p>`
@@ -661,7 +661,7 @@ const GEN = {
       + `<p>Le profit concurrentiel est positif tant que $F \\leq \\widehat{F} = \\frac{1}{2}\\left(\\frac{${al}}{${n + 1}}\\right)^{2} = ${texN(d.Ch, 2)}$. ${F > d.Ch ? `Ici $F = ${F} > \\widehat{F}$ : vendre au coût marginal ne couvre pas le coût fixe, et les entreprises sortiraient du marché. C’est la situation du monopole naturel, où la tarification au coût marginal exige une compensation des coûts fixes.` : `Ici $F = ${F} \\leq \\widehat{F}$ : la tarification concurrentielle est viable, le coût marginal étant au-dessus du coût moyen à cette échelle.`}</p>`));
     const Qk = n * qk, pk = al - Qk, CSk = Qk * Qk / 2, pik = pk * qk - qk * qk / 2 - F, Wk = CSk + n * pik, DWL = Wc - Wk;
     S.push(boite('3. L’équilibre de Cournot',
-      `<p>L’entreprise $i$ maximise $\\left(${al} - q_{i} - Q_{-i}\\right)q_{i} - \\frac{1}{2}q_{i}^{2} - F$. La condition du premier ordre, $${al} - Q_{-i} - 3q_{i} = 0$, donne la fonction de réaction $q_{i} = \\frac{${al} - Q_{-i}}{3}$ ; à l’équilibre symétrique, $Q_{-i} = ${n - 1 === 1 ? '' : n - 1}q$ et :</p>`
+      `<p>L’entreprise $i$ maximise $\\left(${al} - q_{i} - Q_{-i}\\right)q_{i} - \\frac{1}{2}q_{i}^{2} - F$. Sa dérivée par rapport à $q_{i}$ comprend trois termes : le prix, $${al} - q_{i} - Q_{-i}$, la baisse du prix sur les unités vendues, $-q_{i}$, et le coût marginal, $-q_{i}$. La condition du premier ordre, $${al} - Q_{-i} - 3q_{i} = 0$, donne la fonction de réaction $q_{i} = \\frac{${al} - Q_{-i}}{3}$. À l’équilibre symétrique, toutes les entreprises produisent la même quantité $q$, si bien que $Q_{-i} = ${n - 1 === 1 ? '' : n - 1}q$ ; l’équation $3q = ${al} - ${n - 1 === 1 ? '' : n - 1}q$ donne $${n + 2}q = ${al}$ :</p>`
       + formule(`q^{k} = \\frac{${al}}{${n + 2}} = ${qk}, \\qquad Q^{k} = ${Qk}, \\qquad p^{k} = ${pk}, \\qquad \\pi^{k} = ${pk}\\times ${qk} - \\frac{1}{2}\\times ${qk}^{2} - ${F} = ${texS(pik, 2)}`)
       + `<p>Le surplus des consommateurs tombe à ${numN(CSk, 2)} et le surplus total à ${numN(Wk, 2)}. La perte sèche, qui ne dépend pas du coût fixe, vaut :</p>`
       + formule(`PS = W^{c} - W^{k} = ${texN(Wc, 2)} - ${texN(Wk, 2)} = ${texN(DWL, 2)}`)

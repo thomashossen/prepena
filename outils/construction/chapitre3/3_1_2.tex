@@ -125,11 +125,17 @@ Plusieurs de ces formes viennent de la théorie de la production: la fonction de
 \end{exercice}
 
 \begin{proof}[Solution]
-Posons $S=\alpha x^{\rho}+(1-\alpha)y^{\rho}$, de sorte que $U=S^{1/\rho}$. On a $U'_x=\frac{1}{\rho}S^{\frac{1}{\rho}-1}\times\alpha\rho x^{\rho-1}=\alpha x^{\rho-1}S^{\frac{1}{\rho}-1}$ et, de même, $U'_y=(1-\alpha)y^{\rho-1}S^{\frac{1}{\rho}-1}$. Il vient
-$$TMS_{x,y}=\frac{U'_x}{U'_y}=\frac{\alpha}{1-\alpha}\left(\frac{y}{x}\right)^{1-\rho}.$$
-En passant au logarithme, on obtient $\ln TMS_{x,y}=\ln\frac{\alpha}{1-\alpha}+(1-\rho)\ln\frac{y}{x}$, d'où $\ln\frac{y}{x}=\frac{1}{1-\rho}\ln TMS_{x,y}-\frac{1}{1-\rho}\ln\frac{\alpha}{1-\alpha}$, et donc
-$$\sigma=\frac{\mathrm d\ln(y/x)}{\mathrm d\ln TMS_{x,y}}=\frac{1}{1-\rho}.$$
-L'élasticité de substitution est constante, ce qui justifie le nom de la fonction. Lorsque $\rho\to 1$, $\sigma\to+\infty$ et $U$ tend vers la fonction linéaire $\alpha x+(1-\alpha)y$: les biens deviennent des substituts parfaits. Lorsque $\rho\to 0$, $\sigma\to 1$; on peut montrer, en écrivant $\ln U=\frac{1}{\rho}\ln\left(\alpha x^{\rho}+(1-\alpha)y^{\rho}\right)$ et en utilisant le développement $x^{\rho}=1+\rho\ln x+o(\rho)$, que $\ln U$ tend vers $\alpha\ln x+(1-\alpha)\ln y$, c'est-à-dire que $U$ tend vers la fonction de Cobb-Douglas $x^{\alpha}y^{1-\alpha}$. Lorsque $\rho\to-\infty$, $\sigma\to 0$ et $U$ tend vers $\min(x,y)$: les biens deviennent des compléments parfaits. La fonction CES offre ainsi un paramétrage continu entre ces cas polaires.
+Posons $S=\alpha x^{\rho}+(1-\alpha)y^{\rho}$, de sorte que $U=S^{1/\rho}$. Pour dériver $U$ par rapport à $x$, on dérive d'abord la puissance, puis l'intérieur: la dérivée de $S^{1/\rho}$ par rapport à $S$ vaut $\frac{1}{\rho}S^{\frac{1}{\rho}-1}$, et celle de $S$ par rapport à $x$ vaut $\alpha\rho x^{\rho-1}$. Le facteur $\rho$ se simplifie, et il vient $U'_x=\alpha x^{\rho-1}S^{\frac{1}{\rho}-1}$; le même calcul donne $U'_y=(1-\alpha)y^{\rho-1}S^{\frac{1}{\rho}-1}$. Dans le rapport des deux utilités marginales, le facteur commun $S^{\frac{1}{\rho}-1}$ disparaît:
+$$TMS_{x,y}=\frac{U'_x}{U'_y}=\frac{\alpha}{1-\alpha}\,\frac{x^{\rho-1}}{y^{\rho-1}}=\frac{\alpha}{1-\alpha}\left(\frac{y}{x}\right)^{1-\rho}$$
+L'élasticité de substitution mesure de combien varie le rapport des quantités $\frac{y}{x}$, en pourcentage, quand le TMS varie de 1~\%: elle s'écrit $\sigma=\frac{\mathrm d\ln(y/x)}{\mathrm d\ln TMS_{x,y}}$. Passons donc au logarithme: $\ln TMS_{x,y}=\ln\frac{\alpha}{1-\alpha}+(1-\rho)\ln\frac{y}{x}$. Le logarithme du TMS est une fonction affine de $\ln\frac{y}{x}$, de pente $1-\rho$; réciproquement, $\ln\frac{y}{x}$ est une fonction affine de $\ln TMS_{x,y}$, de pente $\frac{1}{1-\rho}$:
+$$\sigma=\frac{\mathrm d\ln(y/x)}{\mathrm d\ln TMS_{x,y}}=\frac{1}{1-\rho}$$
+L'élasticité de substitution ne dépend ni de $x$ ni de $y$: elle est constante, ce qui justifie le nom de la fonction (\emph{constant elasticity of substitution}).
+
+Étudions maintenant les cas limites. Lorsque $\rho\to 1$, $\sigma=\frac{1}{1-\rho}\to+\infty$, et $U$ tend vers la fonction linéaire $\alpha x+(1-\alpha)y$, puisque $S$ tend vers cette fonction et que l'exposant $\frac{1}{\rho}$ tend vers 1: les deux biens deviennent des substituts parfaits, que le consommateur échange à taux constant.
+
+Lorsque $\rho\to 0$, $\sigma\to 1$. Pour trouver la limite de $U$, on écrit $\ln U=\frac{1}{\rho}\ln\left(\alpha x^{\rho}+(1-\alpha)y^{\rho}\right)$. Comme $x^{\rho}=e^{\rho\ln x}=1+\rho\ln x+o(\rho)$, et de même pour $y$, la parenthèse vaut $1+\rho\left(\alpha\ln x+(1-\alpha)\ln y\right)+o(\rho)$, et son logarithme $\rho\left(\alpha\ln x+(1-\alpha)\ln y\right)+o(\rho)$, puisque $\ln(1+u)=u+o(u)$. En divisant par $\rho$, $\ln U$ tend vers $\alpha\ln x+(1-\alpha)\ln y$: $U$ tend vers la fonction de Cobb-Douglas $x^{\alpha}y^{1-\alpha}$, dont l'élasticité de substitution vaut bien 1.
+
+Lorsque $\rho\to-\infty$, $\sigma\to 0$: le consommateur refuse toute substitution, et $U$ tend vers $\min(x,y)$, la fonction des compléments parfaits. Pour le voir, supposons $x<y$: dans $S$, le terme $x^{\rho}$ devient infiniment plus grand que $y^{\rho}$ quand $\rho$ tend vers $-\infty$, si bien que $U\approx(\alpha x^{\rho})^{1/\rho}=\alpha^{1/\rho}x$, qui tend vers $x$ puisque $\alpha^{1/\rho}\to 1$. La fonction CES offre ainsi un paramétrage continu entre les substituts parfaits, la fonction de Cobb-Douglas et les compléments parfaits.
 \end{proof}
 
 \paragraph{Points à retenir}

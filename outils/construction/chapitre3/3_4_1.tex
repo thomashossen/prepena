@@ -354,11 +354,16 @@ En combinant, $M_1\leq1-\delta_2m_2\leq1-\delta_2(1-\delta_1M_1)$, d'où $M_1(1-
 \end{exercice}
 
 \begin{proof}
-1. Pour $w$ donné, le profit est une fonction concave de $h$, maximale pour $1-h-w=0$: l'entreprise embauche $h(w)=1-w$, et la demande de travail décroît avec le salaire.
+1. Pour un salaire $w$ donné, le profit $\pi=h-\frac{h^2}{2}-wh$ est une fonction du second degré en $h$, de coefficient dominant négatif, donc concave: il est maximal là où sa dérivée s'annule. Cette dérivée vaut $1-h-w$: embaucher une heure de plus rapporte la productivité marginale $1-h$ et coûte le salaire $w$. Elle s'annule pour $h(w)=1-w$. La demande de travail de l'entreprise décroît donc avec le salaire.
 
-2. Le syndicat anticipe cette réponse et maximise $w(1-w)$, d'où $w^*=\frac{1}{2}$, $h^*=\frac{1}{2}$, $U^*=\frac{1}{4}$ et $\pi^*=\frac{1}{2}-\frac{1}{8}-\frac{1}{4}=\frac{1}{8}$.
+2. Le syndicat joue le premier et anticipe la réponse de l'entreprise: s'il fixe le salaire $w$, l'emploi sera $1-w$, et la masse salariale $U=w(1-w)$. Cette fonction concave de $w$ a pour dérivée $1-2w$, nulle pour $w^*=\frac{1}{2}$. À l'équilibre parfait en sous-jeux, l'emploi vaut $h^*=1-\frac{1}{2}=\frac{1}{2}$, l'utilité du syndicat $U^*=\frac{1}{2}\times\frac{1}{2}=\frac{1}{4}$, et le profit:
+$$\pi^*=\frac{1}{2}-\frac{1}{2}\times\left(\frac{1}{2}\right)^2-\frac{1}{2}\times\frac{1}{2}=\frac{1}{2}-\frac{1}{8}-\frac{1}{4}=\frac{1}{8}$$
 
-3. Le surplus total, $\pi+U=h-\frac{h^2}{2}$, ne dépend pas du salaire, qui n'est qu'un transfert; il est maximal pour $h=1$, où il vaut $\frac{1}{2}$, contre $\frac{3}{8}$ à l'équilibre. Avec $h=1$ et un salaire $w'$, le syndicat obtient $w'$ et l'entreprise $\frac{1}{2}-w'$: tout salaire compris entre $\frac{1}{4}$ et $\frac{3}{8}$ améliore strictement la situation des deux parties. Lorsque l'entreprise garde le droit de fixer l'emploi, elle se place sur sa demande de travail, et le salaire négocié réduit l'emploi au-dessous du niveau efficace; \cite{McDonaldSolow1981} montrent que des contrats efficaces, portant sur le salaire et l'emploi, se situent hors de la courbe de demande de travail, avec un emploi plus élevé.
+3. Additionnons le profit et l'utilité du syndicat: $\pi+U=h-\frac{h^2}{2}-wh+wh=h-\frac{h^2}{2}$. Le salaire disparaît, parce qu'il n'est qu'un transfert de l'entreprise vers les salariés: le surplus total ne dépend que de l'emploi. Cette fonction concave de $h$ est maximale pour $1-h=0$, soit $h=1$, où elle vaut $\frac{1}{2}$, contre $\frac{1}{8}+\frac{1}{4}=\frac{3}{8}$ à l'équilibre. L'équilibre laisse donc perdre $\frac{1}{8}$ de surplus.
+
+Un accord qui fixe $h=1$ et un salaire $w'$ donne au syndicat $w'\times 1=w'$ et à l'entreprise $1-\frac{1}{2}-w'=\frac{1}{2}-w'$. Le syndicat y gagne si $w'>\frac{1}{4}$, son utilité d'équilibre, et l'entreprise si $\frac{1}{2}-w'>\frac{1}{8}$, c'est-à-dire si $w'<\frac{3}{8}$. Tout salaire compris strictement entre $\frac{1}{4}$ et $\frac{3}{8}$ améliore donc la situation des deux parties.
+
+L'inefficacité vient de ce que l'entreprise, qui garde le droit de fixer l'emploi, se place sur sa demande de travail: le salaire élevé obtenu par le syndicat réduit l'emploi au-dessous du niveau efficace. \cite{McDonaldSolow1981} montrent que les contrats efficaces, qui portent à la fois sur le salaire et sur l'emploi, se situent hors de la courbe de demande de travail, avec un emploi plus élevé.
 \end{proof}
 
 \begin{exercice}

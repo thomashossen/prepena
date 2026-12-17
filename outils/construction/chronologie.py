@@ -361,7 +361,7 @@ ev(2022.15, 'crises', 'L’invasion de l’Ukraine et le choc sur les matières 
    r"Selon \cite{FarmdocDaily2022}, la Russie et l'Ukraine représentaient ensemble près de 30~\%{} des exportations mondiales de blé entre 2017 et 2021. L'invasion de février 2022 provoque une flambée des prix agricoles et énergétiques.",
    '4.2.3.2', '', True, '24 février 2022')
 ev(2026.3, 'crises', 'Le conflit au Moyen-Orient et le retour de l’inflation',
-   r"Le conflit au Moyen-Orient fait peser des tensions sur l'inflation, selon la \cite{BCE2026Declaration0910}, qui relève ses taux en juin et en septembre 2026. L'inflation de la zone euro atteint 4.0~\%{} en octobre 2026, selon \cite{Eurostat2026IPCHOct}.",
+   r"Le conflit au Moyen-Orient fait peser des tensions sur l'inflation, selon la \cite{BCE2026Declaration0910}, qui relève ses taux en juin et en septembre 2026. L'inflation de la zone euro atteint 4.0~\%{} en octobre 2026, selon \cite{Eurostat2026IPCHOct}, et la BCE porte son taux de dépôt à 2.75~\%{} le 17 décembre, selon la \cite{BCE2026Decisions1217}.",
    '4.1.2.2', '', True, '2026')
 
 # ====================================================================== monnaie et finance internationales

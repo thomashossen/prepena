@@ -93,9 +93,9 @@ const GEN = {
     let t3;
     if (qv > 0 && qv < 1 && pv > 0 && pv < 1) {
       const g1n = A[r0][c0] * nq + A[r0][c1] * (dq - nq), g2n = B[r0][c0] * np + B[r1][c0] * (dp - np);
-      t3 = `<p>Soit $p$ la probabilité que le joueur ${h.n1} joue « ${S1[r0]} » et $q$ celle que le joueur ${h.n2} joue « ${S2[c0]} ». D’après le principe d’indifférence, $q$ rend le joueur ${h.n1} indifférent entre ses deux stratégies :</p>`
+      t3 = `<p>Soit $p$ la probabilité que le joueur ${h.n1} joue « ${S1[r0]} » et $q$ celle que le joueur ${h.n2} joue « ${S2[c0]} ». Un joueur n’accepte de tirer au sort entre deux stratégies que si elles lui rapportent le même gain espéré : s’il en préférait strictement une, il la jouerait avec certitude. C’est le principe d’indifférence. Si le joueur ${h.n2} joue « ${S2[c0]} » avec la probabilité $q$, le gain espéré du joueur ${h.n1} vaut, lorsqu’il joue « ${S1[r0]} », $${tx(A[r0][c0])}\\,q + ${tx(A[r0][c1])}\\,(1 - q)$, et lorsqu’il joue « ${S1[r1]} », $${tx(A[r1][c0])}\\,q + ${tx(A[r1][c1])}\\,(1 - q)$. La probabilité $q$ doit égaliser ces deux gains :</p>`
         + formule(`${lin(A[r0][c0], A[r0][c1], 'q')} = ${lin(A[r1][c0], A[r1][c1], 'q')} \\iff q^{*} = ${frac(nq, dq)}`)
-        + `<p>et $p$ rend le joueur ${h.n2} indifférent :</p>`
+        + `<p>De même, la probabilité $p$ avec laquelle le joueur ${h.n1} joue « ${S1[r0]} » doit rendre le joueur ${h.n2} indifférent entre « ${S2[c0]} » et « ${S2[c1]} », dont les gains espérés valent $${tx(B[r0][c0])}\\,p + ${tx(B[r1][c0])}\\,(1 - p)$ et $${tx(B[r0][c1])}\\,p + ${tx(B[r1][c1])}\\,(1 - p)$ :</p>`
         + formule(`${lin(B[r0][c0], B[r1][c0], 'p')} = ${lin(B[r0][c1], B[r1][c1], 'p')} \\iff p^{*} = ${frac(np, dp)}`)
         + `<p>L’équilibre en stratégies mixtes fait jouer « ${S1[r0]} » au joueur ${h.n1} avec la probabilité ${numN(pv, 3)} et « ${S2[c0]} » au joueur ${h.n2} avec la probabilité ${numN(qv, 3)} ; les gains espérés valent $${frac(g1n, dq)}$ et $${frac(g2n, dp)}$. Chaque probabilité est déterminée par les gains de l’adversaire, et non par ceux du joueur lui-même.</p>`;
     } else {

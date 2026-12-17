@@ -692,7 +692,9 @@ const GEN = {
       `<p>L’indice de Grubel et Lloyd d’une branche vaut $GL_i = 1 - \\frac{|X_i - M_i|}{X_i + M_i}$ : il est nul si le commerce est entièrement interbranche (le pays exporte ou importe seulement) et égal à 1 si les exportations égalent les importations.</p>`
       + tab(['Branche', 'Exportations', 'Importations', 'Indice'], br.map(b => [cap(b.n), String(b.X), String(b.M), `$1 - \\frac{${Math.abs(b.X - b.M)}}{${b.T}} = ${texN(b.gl, 3)}$`]), 'Indices de Grubel et Lloyd')));
     S.push(boite('2. Indice agrégé',
-      `<p>L’indice agrégé est la moyenne des indices pondérée par le commerce de chaque branche ; il s’écrit aussi :</p>`
+      `<p>L’indice agrégé est la moyenne des indices de branche, chacun pondéré par la part de la branche dans le commerce total, $\\frac{X_i+M_i}{\\sum_j(X_j+M_j)}$. En remplaçant $GL_i$ par son expression, le facteur $X_i+M_i$ se simplifie dans chaque terme, et la somme des poids valant 1, il vient :</p>`
+      + formule(`GL=\\sum_i\\frac{X_i+M_i}{\\sum_j(X_j+M_j)}\\left(1-\\frac{|X_i-M_i|}{X_i+M_i}\\right)=1-\\frac{\\sum_i|X_i-M_i|}{\\sum_i(X_i+M_i)}`)
+      + `<p>Avec les données de l’exercice :</p>`
       + formule(`GL = 1 - \\frac{\\sum_i |X_i - M_i|}{\\sum_i (X_i + M_i)} = 1 - \\frac{${D}}{${T}} = ${texN(agg, 3)}`)
       + `<p>${agg > 0.5 ? 'Plus de la moitié du commerce du pays est intra-branche, ce qui est typique des échanges entre pays développés de niveaux de revenu comparables.' : 'Moins de la moitié du commerce du pays est intra-branche : la spécialisation interbranche, fondée sur les avantages comparatifs, domine.'}</p>`));
     S.push(boite('3. Commerce intra-branche vertical',

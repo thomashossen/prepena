@@ -391,6 +391,8 @@ NOUVELLES.update({
         'howpublished': 'Statistiques, dernière décision du Conseil des gouverneurs : 29 octobre 2026', 'note': '\\url{https://www.banque-france.fr/fr/les-taux-monetaires-directeurs}. Consulté le 16/12/2026'},
     'BCE2026Decisions0910': {'type': 'misc', 'author': '{Banque centrale européenne}', 'year': '2026', 'title': 'Décisions de politique monétaire, 10 septembre 2026',
         'howpublished': 'Communiqué de presse', 'note': '\\url{https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.fr.html}'},
+    'BCE2026Decisions1217': {'type': 'misc', 'author': '{Banque centrale européenne}', 'year': '2026', 'title': 'Décisions de politique monétaire, 17 décembre 2026',
+        'howpublished': 'Communiqué de presse', 'note': '\\url{https://www.ecb.europa.eu/press/govcdec/mopo/html/index.fr.html}'},
     'BCE2026Declaration0910': {'type': 'misc', 'author': '{Banque centrale européenne}', 'year': '2026', 'title': 'Déclaration de politique monétaire, Berlin, 10 septembre 2026',
         'howpublished': 'Conférence de presse de Christine Lagarde et Boris Vujčić', 'note': '\\url{https://www.banque-france.fr/system/files/2026-09/ecb.is260910.fr_.pdf}'},
     'Eurostat2026IPCHAout': {'type': 'misc', 'author': '{Eurostat}', 'year': '2026', 'title': 'Annual inflation up to 3.2\\% in the euro area',

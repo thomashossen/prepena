@@ -720,11 +720,11 @@ const GEN = {
       + formule(`CVM(q) = q^2 - ${s}q + ${m}, \\quad CM(q) = q^2 - ${s}q + ${m} + \\frac{${F}}{q}, \\quad Cm(q) = 3q^2 - ${2 * s}q + ${m}`)));
     S.push(boite('2. Les deux seuils',
       `<p>Le coût variable moyen est minimal lorsque sa dérivée $2q - ${s}$ s’annule, soit en $q = ${texN(qf, 0)}$, où il vaut $CVM(${texN(qf, 0)}) = ${texN(pf, 2)}$ ; on vérifie que $Cm(${texN(qf, 0)}) = ${texN(3 * qf * qf - 2 * s * qf + m, 2)}$. Le <b>seuil de fermeture</b> est donc un prix de ${numN(pf, 2)}.</p>`
-      + `<p>Le coût moyen est minimal lorsqu’il est égal au coût marginal :</p>`
+      + `<p>Le coût moyen est minimal lorsqu’il est égal au coût marginal. En effet, la dérivée de $CM(q) = \\frac{C(q)}{q}$ vaut $\\frac{q\\,Cm(q) - C(q)}{q^{2}} = \\frac{Cm(q) - CM(q)}{q}$ : le coût moyen baisse tant que le coût marginal lui est inférieur, puisque chaque unité supplémentaire coûte moins que la moyenne et la fait baisser, et il augmente dès que le coût marginal le dépasse. On résout donc :</p>`
       + formule(`3q^2 - ${2 * s}q + ${m} = q^2 - ${s}q + ${m} + \\frac{${F}}{q} \\iff 2q^3 - ${s}q^2 - ${F} = 0`)
       + `<p>équation dont $q = ${texN(qr, 0)}$ est racine ($2\\times ${texN(qr * qr * qr, 0)} - ${s}\\times ${texN(qr * qr, 0)} - ${F} = 0$) ; c’est la seule racine positive, car la fonction $q \\mapsto 2q^3 - ${s}q^2$ est négative avant $q = ${texN(s / 2, 1)}$, puis strictement croissante. On a alors $CM(${texN(qr, 0)}) = ${texN(pr, 2)}$ : le <b>seuil de rentabilité</b> est un prix de ${numN(pr, 2)}.</p>`));
     S.push(boite('3. La courbe d’offre',
-      `<p>Pour un prix supérieur au seuil de fermeture, l’entreprise produit la quantité qui égalise le prix et le coût marginal, sur la partie croissante de celui-ci, c’est-à-dire la plus grande racine de $3q^2 - ${2 * s}q + ${m} - p = 0$ :</p>`
+      `<p>Pour un prix supérieur au seuil de fermeture, l’entreprise produit la quantité qui égalise le prix et le coût marginal, sur la partie croissante de celui-ci, c’est-à-dire la plus grande racine de $3q^2 - ${2 * s}q + ${m} - p = 0$. Le discriminant de cette équation du second degré vaut $${2 * s}^{2} - 12(${m} - p) = 4\\left[${s * s} - 3(${m} - p)\\right]$, et la plus grande racine s’obtient en ajoutant sa racine carrée à $${2 * s}$, puis en divisant par $2\\times 3$ ; après simplification par 2 :</p>`
       + formule(`q(p) = \\frac{${s} + \\sqrt{${s * s} - 3(${m} - p)}}{3} \\;\\text{ si } p \\geq ${texN(pf, 2)}, \\qquad q(p) = 0 \\;\\text{ si } p < ${texN(pf, 2)}`)
       + `<p>La courbe d’offre est discontinue au seuil de fermeture : l’entreprise passe d’une production nulle à $${texN(qf, 0)}$ milliers d’unités, quantité qui minimise le coût variable moyen.</p>`));
     S.push(boite('4. Trois prix, trois situations',

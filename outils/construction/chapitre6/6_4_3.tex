@@ -113,9 +113,11 @@ Ils ont aussi leurs limites. Ils peuvent provoquer une appréciation du change r
 
 \begin{proof}[Solution]
 \begin{enumerate}
-\item Avec des préférences de Cobb-Douglas, le gouvernement consacre 30~\%{} de ses ressources à l'éducation: $G_E=30$ et $G_O=70$.
-\item Les ressources passent à 120. Sans condition, il choisirait $G_E=36$ et $G_O=84$. Comme $36>20$, la contrainte d'affectation ne joue pas: l'allocation est $(36,84)$. La dépense d'éducation n'augmente que de 6, alors que l'aide affectée est de 20: 14 des 20 unités d'aide financent en réalité d'autres dépenses.
-\item Les ressources passent à 150 et le choix libre serait $G_E=45<50$: la contrainte joue, et le gouvernement dépense exactement 50 pour l'éducation et 100 pour le reste. L'éducation augmente de 20; l'affectation n'est efficace que si l'aide est grande relativement à la dépense que le gouvernement choisirait librement.
+\item Le gouvernement maximise $U=0.3\ln G_E+0.7\ln G_O$ sous la contrainte $G_E+G_O=100$. Avec ces préférences de Cobb-Douglas, la condition d'optimalité $\frac{0.3}{G_E}=\frac{0.7}{G_O}$ implique que chaque dépense reçoit une part fixe des ressources, égale à son coefficient: 30~\%{} pour l'éducation et 70~\%{} pour le reste. On obtient $G_E=0.3\times 100=30$ et $G_O=0.7\times 100=70$.
+\item L'aide porte les ressources totales à $100+20=120$. Si le gouvernement pouvait en disposer librement, il consacrerait 30~\%{} de ce total à l'éducation, soit $G_E=36$, et 84 au reste. L'aide est affectée à l'éducation, ce qui impose $G_E\geq 20$; or le choix libre, $G_E=36$, respecte déjà cette contrainte. Elle ne modifie donc pas la décision, et l'allocation est $(36,84)$.
+
+La dépense d'éducation n'augmente ainsi que de $36-30=6$, alors que l'aide affectée à l'éducation vaut 20. Le gouvernement a utilisé l'aide pour financer une partie de la dépense d'éducation qu'il aurait faite de toute façon, et a redéployé les recettes fiscales ainsi libérées vers les autres dépenses, qui passent de 70 à 84: 14 des 20 unités d'aide financent en réalité d'autres dépenses. C'est la fongibilité de l'aide.
+\item L'aide porte les ressources à 150, et le choix libre serait $G_E=0.3\times 150=45$. Cette fois, la contrainte $G_E\geq 50$ n'est pas respectée par le choix libre: elle joue. Le gouvernement, qui voudrait dépenser moins pour l'éducation, dépense le minimum imposé, soit 50, et consacre le reste, 100, aux autres dépenses. La dépense d'éducation augmente de $50-30=20$: bien moins que l'aide, qui vaut 50, mais plus qu'avec un choix libre ($45-30=15$), parce que la contrainte oblige le gouvernement à dépenser pour l'éducation davantage qu'il ne l'aurait voulu. L'affectation n'est donc efficace que lorsque l'aide est grande relativement à la dépense que le gouvernement choisirait librement; sinon, elle ne fait que se substituer aux ressources propres.
 \end{enumerate}
 \end{proof}
 
@@ -180,9 +182,13 @@ La gouvernance du développement s'organise depuis 2015 autour des dix-sept \tex
 
 \begin{proof}[Solution]
 \begin{enumerate}
-\item L'égalité des salaires donne $\frac{P_N}{P_T}=\frac{a}{b}=2$. L'emploi industriel vaut $L_M=(1-0.5)\times 100=50$, l'emploi dans les services 50; la production industrielle est de 100 et celle de services de 50.
-\item $L_M=50-\frac{0.5\times 40}{2}=40$: l'industrie perd 10 emplois au profit des services, qui en comptent 60. La production industrielle tombe à 80; la consommation de biens échangeables atteint $80+40=120$, et celle de services 60. Les ménages sont plus riches, mais le pays s'est désindustrialisé.
-\item $L_M=50-\frac{0.5\times 2}{2}=49.5$: l'effet sur l'industrie est minime. Le fonds souverain lisse la dépense de la rente dans le temps, préserve l'industrie et partage la richesse avec les générations futures, comme en Norvège.
+\item Les travailleurs étant mobiles entre les secteurs, le salaire est le même partout. Un travailleur produit 2 unités dans l'industrie et 1 unité de services: pour que le salaire soit le même, la valeur de sa production doit être la même dans les deux secteurs, $2P_T=1\times P_N$, d'où un prix relatif des services $\frac{P_N}{P_T}=2$.
+
+Les ménages consacrent la moitié de leurs dépenses aux services. Sans ressources naturelles, le revenu provient du seul travail, et la dépense en services est égale à la valeur de la production de services: la moitié des travailleurs produit des services. On obtient $L_N=50$ et $L_M=50$, une production industrielle de $2\times 50=100$ et une production de services de $1\times 50=50$.
+\item La rente de 40 accroît le revenu des ménages, mesuré en biens échangeables. La moitié de ce surcroît, 20, est dépensée en services, qui ne peuvent pas être importés: il faut les produire sur place. Au prix relatif de 2, 20 unités de biens échangeables achètent 10 unités de services, qui demandent 10 travailleurs. Ces travailleurs quittent l'industrie: $L_M=50-\frac{0.5\times 40}{2}=40$ et $L_N=60$.
+
+La production industrielle tombe à $2\times 40=80$, et la production de services passe à 60. La consommation de biens échangeables atteint $80+40=120$, la rente servant à importer ce que l'industrie ne produit plus, et celle de services 60. Les ménages sont plus riches, puisqu'ils consomment davantage des deux biens, mais le pays s'est désindustrialisé: c'est le syndrome hollandais, qui devient un problème si l'industrie porte des gains de productivité ou des savoir-faire que les services n'offrent pas, ou si la rente vient à se tarir.
+\item Si le pays ne dépense que le rendement du fonds, soit 2 par an, le même raisonnement donne $L_M=50-\frac{0.5\times 2}{2}=49.5$: l'industrie ne perd qu'un demi-emploi. En plaçant la rente dans un fonds souverain, le pays étale sa dépense dans le temps: il préserve son industrie, évite les à-coups d'une dépense qui suivrait les cours des matières premières, et partage la richesse tirée de la ressource avec les générations futures. C'est la logique du fonds souverain norvégien, dont la règle budgétaire limite les prélèvements au rendement attendu du fonds.
 \end{enumerate}
 \end{proof}
 

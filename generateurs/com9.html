@@ -685,11 +685,11 @@ const GEN = {
     ];
     const S = [];
     S.push(boite('1. Les gains à l’échange',
-      `<p>Le gain est le rapport du revenu réel avec commerce au revenu réel d’autarcie, diminué de 1. Pour le grand pays :</p>`
+      `<p>D’après la formule d’Arkolakis, Costinot et Rodríguez-Clare, le revenu réel avec commerce, rapporté au revenu réel d’autarcie, vaut $\\lambda^{-1/\\varepsilon}$, où $\\lambda$ est la part de la dépense consacrée aux biens nationaux. En autarcie, $\\lambda = 1$ et le rapport vaut 1 ; plus le pays importe, plus $\\lambda$ est faible et plus le rapport est élevé, puisque l’exposant $-\\frac{1}{\\varepsilon}$ est négatif. Le gain à l’échange est ce rapport diminué de 1. Pour le grand pays, on calcule la puissance à l’aide de l’exponentielle et du logarithme :</p>`
       + formule(`${texN(lg, 2)}^{-1/${eps}} = e^{-\\frac{\\ln ${texN(lg, 2)}}{${eps}}} = ${texN(G(lg), 4)}`)
       + `<p>soit un gain de ${pc(gG, 2)} du revenu réel. Pour la petite économie, $${texN(lp, 2)}^{-1/${eps}} = ${texN(G(lp), 4)}$, soit un gain de ${pc(gP, 1)}. Les gains sont d’autant plus élevés que le pays est ouvert, c’est-à-dire que la part de ses dépenses consacrée aux biens étrangers, $1-\\lambda$, est grande.</p>`));
     S.push(boite('2. Le coût d’une guerre commerciale',
-      `<p>Le revenu réel étant proportionnel à $\\lambda^{-1/\\varepsilon}$, il est multiplié par :</p>`
+      `<p>Le revenu réel étant proportionnel à $\\lambda^{-1/\\varepsilon}$, le passage de $\\lambda = ${texN(lg, 2)}$ à $\\lambda = ${texN(lg2, 2)}$ le multiplie par le rapport des deux puissances, c’est-à-dire par la puissance du rapport :</p>`
       + formule(`\\left(\\frac{${texN(lg2, 2)}}{${texN(lg, 2)}}\\right)^{-1/${eps}} = ${texN(1 - perte / 100, 4)}`)
       + `<p>La perte est d’environ ${pc(perte, 2)} du revenu réel. La formule a l’avantage de ne demander que deux statistiques observables, la part de la production nationale dans la dépense et l’élasticité du commerce : elle vaut dans une large classe de modèles, d’Armington à Melitz avec une distribution de Pareto.</p>`));
     S.push(boite('3. Le rôle de l’élasticité',

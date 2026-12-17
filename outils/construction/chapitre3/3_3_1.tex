@@ -233,9 +233,13 @@ r=\rho+\eta\,g.
 \end{proposition}
 
 \begin{proof}
-1. Un euro de consommation à la date $t$ procure l'utilité marginale $u'(c_t)=c_t^{-\eta}$, actualisée au taux de préférence pure $\rho$; rapporté à l'utilité marginale d'un euro aujourd'hui, il vaut $\frac{e^{-\rho t}c_t^{-\eta}}{c_0^{-\eta}}$. Avec $c_t=c_0e^{gt}$, ce facteur vaut $e^{-\rho t}e^{-\eta gt}=e^{-(\rho+\eta g)t}$, ce qui définit le taux $r=\rho+\eta g$. Le premier terme traduit la préférence pure pour le présent; le second, le fait qu'un euro supplémentaire vaut moins pour des générations plus riches, d'autant moins que l'utilité marginale décroît vite.
+1. Comparons un euro de consommation à la date $t$ et un euro aujourd'hui, du point de vue du planificateur. Un euro supplémentaire à la date $t$ procure l'utilité marginale $u'(c_t)=c_t^{-\eta}$, que le planificateur actualise au taux de préférence pure $\rho$; un euro aujourd'hui procure $u'(c_0)=c_0^{-\eta}$. Le rapport de ces deux valeurs est le facteur d'actualisation des flux de consommation:
+$$\frac{e^{-\rho t}\,c_t^{-\eta}}{c_0^{-\eta}}=e^{-\rho t}\left(\frac{c_t}{c_0}\right)^{-\eta}=e^{-\rho t}\,e^{-\eta gt}=e^{-(\rho+\eta g)t}$$
+puisque $c_t=c_0e^{gt}$. Ce facteur est celui d'une actualisation au taux $r=\rho+\eta g$. Le premier terme traduit la préférence pure pour le présent; le second traduit le fait qu'un euro supplémentaire vaut moins pour des générations plus riches, d'autant moins que l'utilité marginale décroît vite, c'est-à-dire que $\eta$ est grand.
 
-2. Le coût social vaut $\int_0^\infty D_0e^{\gamma t}e^{-rt}\,\mathrm dt=\left[-\frac{D_0}{r-\gamma}e^{-(r-\gamma)t}\right]_0^{+\infty}=\frac{D_0}{r-\gamma}$, l'intégrale convergeant parce que $r-\gamma>0$.
+2. Le coût social d'une tonne émise aujourd'hui est la valeur actualisée de tous les dommages futurs qu'elle provoque. En actualisant le dommage de la date $t$ au taux $r$ et en sommant sur toutes les dates:
+$$\int_0^{+\infty}D_0e^{\gamma t}e^{-rt}\,\mathrm dt=D_0\int_0^{+\infty}e^{-(r-\gamma)t}\,\mathrm dt=D_0\left[-\frac{e^{-(r-\gamma)t}}{r-\gamma}\right]_0^{+\infty}=\frac{D_0}{r-\gamma}$$
+l'intégrale convergeant parce que $r-\gamma>0$, si bien que l'exponentielle tend vers zéro en $+\infty$. Le coût social est d'autant plus élevé que le taux d'actualisation est proche du taux de croissance des dommages: le choix de $\rho$ et de $\eta$ pèse donc fortement sur la valeur du carbone.
 \end{proof}
 
 Avec un taux de préférence pure de 0.1~\%, une élasticité $\eta=1$ et une croissance de 1.3~\%, valeurs associées au rapport de \cite{Stern2006}, le taux d'actualisation vaut 1.4~\%; avec $\rho=1.5~\%$ et $\eta=2$, valeurs proches de celles que retient \cite{Nordhaus2007}, il atteint 4.1~\%. Pour un dommage annuel constant ($\gamma=0$), le coût social vaut alors environ 71 fois le dommage annuel dans le premier cas et 24 fois dans le second: le désaccord sur le coût social du carbone est d'abord un désaccord sur l'actualisation, c'est-à-dire sur l'éthique intergénérationnelle et sur la croissance future.

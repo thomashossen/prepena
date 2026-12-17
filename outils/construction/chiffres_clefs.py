@@ -215,8 +215,8 @@ ch('commerce', 'Part du dollar dans les réserves de change mondiales', r'57~\%'
 ch('europe', 'Inflation de la zone euro', r'4.0~\%', r'octobre 2026, après 3.8~\%{} en septembre et 3.2~\%{} en août ; estimation rapide de novembre : 3.7~\%',
    r"L'inflation de la zone euro atteint 4.0~\%{} en octobre 2026, sous l'effet du renchérissement de l'énergie, selon \cite{Eurostat2026IPCHOct}.", '4.1.2.2', True,
    r"L'estimation rapide publiée par \cite{Eurostat2026FlashNov} la ramène à 3.7~\%{} en novembre 2026, contre 2.1~\%{} un an plus tôt.")
-ch('europe', 'Taux de la facilité de dépôt de la BCE', r'2.5~\%', r'depuis le 16 septembre 2026, après 2.25~\%{} le 17 juin 2026 et 2~\%{} de juin 2025 à juin 2026',
-   r"La BCE a relevé son taux de dépôt à 2.25~\%{} en juin 2026 puis à 2.5~\%{} en septembre 2026 et l'a maintenu en octobre, d'après la \cite{BDF2026TauxDirecteurs}.",
+ch('europe', 'Taux de la facilité de dépôt de la BCE', r'2.75~\%', r'à compter du 23 décembre 2026 (décision du 17 décembre), après 2.5~\%{} le 16 septembre et 2.25~\%{} le 17 juin 2026',
+   r"La BCE a relevé son taux de dépôt à 2.25~\%{} en juin 2026 puis à 2.5~\%{} en septembre, d'après la \cite{BDF2026TauxDirecteurs}. De plus, elle l'a porté à 2.75~\%{} le 17 décembre 2026, à compter du 23 décembre, en raison de la persistance du choc énergétique, selon la \cite{BCE2026Decisions1217}.",
    '4.1.2.2', True, r"Huit baisses, entre juin 2024 et juin 2025, avaient auparavant ramené ce taux de 4~\%{} à 2~\%, d'après la \cite{BDF2026TauxDirecteurs}.")
 ch('europe', 'Membres de la zone euro', r'21', r'depuis l’entrée de la Bulgarie le 1\textsuperscript{er} janvier 2026',
    r"La zone euro compte vingt-et-un membres depuis l'entrée de la Bulgarie le 1\textsuperscript{er} janvier 2026, selon la \cite{BCE2026Bulgarie}.", '6.2.3.3', True)

@@ -711,17 +711,18 @@ const GEN = {
     const S = [];
     const p1 = (P1 + c) / 2, p2 = (P2 + c) / 2, q1 = (a1 - b1 * c) / 2, q2 = (a2 - b2 * c) / 2, pid = (p1 - c) * q1 + (p2 - c) * q2;
     S.push(boite('1. La discrimination',
-      `<p>Les marchés étant séparés et le coût marginal constant, le monopole maximise séparément le profit de chaque marché. Sur le marché $i$, le profit $(p_{i} - ${c})\\,q_{i}(p_{i})$ est maximal lorsque sa dérivée s’annule :</p>`
+      `<p>Les marchés étant séparés et le coût marginal constant, le monopole maximise séparément le profit de chaque marché. Sur le marché $i$, de demande $q_{i} = a_{i} - b_{i}p_{i}$, le profit vaut $(p_{i} - ${c})(a_{i} - b_{i}p_{i})$. C’est une fonction du second degré en $p_{i}$, concave, dont la dérivée, $a_{i} - 2b_{i}p_{i} + ${c}\\,b_{i}$, s’annule pour $p_{i} = \\frac{1}{2}\\left(\\frac{a_{i}}{b_{i}} + ${c}\\right)$. Le rapport $\\frac{a_{i}}{b_{i}}$ est le prix au-delà duquel la clientèle $i$ n’achète plus rien : le prix optimal est donc la demi-somme de ce prix maximal et du coût marginal. Ici, les prix maximaux valent ${P1} et ${P2}, et les quantités se déduisent des demandes :</p>`
       + formule(`p_{1} = \\frac{1}{2}\\left(${P1} + ${c}\\right) = ${texN(p1, 2)}, \\quad q_{1} = ${texN(q1, 2)} ; \\qquad p_{2} = \\frac{1}{2}\\left(${P2} + ${c}\\right) = ${texN(p2, 2)}, \\quad q_{2} = ${texN(q2, 2)}`)
       + `<p>Le profit vaut $${texN(p1 - c, 2)}\\times ${texN(q1, 2)} + ${texN(p2 - c, 2)}\\times ${texN(q2, 2)} = ${texN(pid, 2)}$.</p>`));
     const e1 = b1 * p1 / q1, e2 = b2 * p2 / q2;
     S.push(boite('2. La règle de l’inverse de l’élasticité',
-      `<p>L’élasticité vaut $\\varepsilon_{i} = -b_{i}\\,\\frac{p_{i}}{q_{i}}$ : $\\varepsilon_{1} = -${texN(e1, 3)}$ et $\\varepsilon_{2} = -${texN(e2, 3)}$. On vérifie $\\frac{p_{1} - c}{p_{1}} = ${texN((p1 - c) / p1, 3)} = \\frac{1}{|\\varepsilon_{1}|}$ et $\\frac{p_{2} - c}{p_{2}} = ${texN((p2 - c) / p2, 3)} = \\frac{1}{|\\varepsilon_{2}|}$ : le prix est plus élevé sur le marché ${e1 < e2 ? '1' : '2'}, où la demande est la moins élastique.</p>`));
+      `<p>L’élasticité-prix de la demande du marché $i$ vaut $\\varepsilon_{i} = \\frac{\\mathrm{d}q_{i}}{\\mathrm{d}p_{i}}\\,\\frac{p_{i}}{q_{i}} = -b_{i}\\,\\frac{p_{i}}{q_{i}}$. Au point retenu : $\\varepsilon_{1} = -${texN(e1, 3)}$ et $\\varepsilon_{2} = -${texN(e2, 3)}$. On vérifie $\\frac{p_{1} - c}{p_{1}} = ${texN((p1 - c) / p1, 3)} = \\frac{1}{|\\varepsilon_{1}|}$ et $\\frac{p_{2} - c}{p_{2}} = ${texN((p2 - c) / p2, 3)} = \\frac{1}{|\\varepsilon_{2}|}$ : le prix est plus élevé sur le marché ${e1 < e2 ? '1' : '2'}, où la demande est la moins élastique.</p>`
+      + `<p>La règle se comprend ainsi : une clientèle peu sensible au prix perd peu d’achats lorsque le prix monte, si bien que le monopole a intérêt à lui faire payer une marge élevée ; une clientèle très sensible au prix fuirait au contraire, et le monopole modère sa marge pour la conserver.</p>`));
     const sc = (q, b) => q * q / (2 * b);
     let tx3, pu, qu1, qu2, piu;
     if (niv === '1') {
       pu = d.pA; qu1 = a1 - b1 * pu; qu2 = a2 - b2 * pu; piu = d.piA;
-      tx3 = `<p>Si le prix unique $p$ est inférieur à ${P2}, les deux marchés achètent, et la demande totale vaut $${a1 + a2} - ${b1 + b2}p$. Le profit $(p - ${c})(${a1 + a2} - ${b1 + b2}p)$ est maximal pour :</p>`
+      tx3 = `<p>Si le prix unique $p$ est inférieur à ${P2}, les deux marchés achètent, et la demande totale vaut $${a1 + a2} - ${b1 + b2}p$. Le profit $(p - ${c})(${a1 + a2} - ${b1 + b2}p)$ se traite comme à la question 1, avec une seule demande dont le prix maximal vaut $\\frac{${a1 + a2}}{${b1 + b2}}$ ; il est maximal pour :</p>`
         + formule(`p^{u} = \\frac{1}{2}\\left(\\frac{${a1 + a2}}{${b1 + b2}} + ${c}\\right) = ${texN(pu, 2)}`)
         + `<p>Ce prix est bien inférieur à ${P2} : les deux marchés sont servis, avec $q_{1} = ${texN(qu1, 2)}$ et $q_{2} = ${texN(qu2, 2)}$, pour un profit de ${numN(piu, 2)}. Il faut aussi vérifier que servir le seul marché 1, au prix ${numN(d.pB, 2)}, rapporterait moins : ${numN(d.piB, 2)}.</p>`;
     } else {

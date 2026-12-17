@@ -53,9 +53,15 @@ Le résultat explique que des pays exportateurs de matières premières, soumis 
 
 \begin{proof}[Solution]
 \begin{enumerate}
-\item En changes fixes, $Y-\bar{Y}=\frac{u}{0.4}$: l'écart type vaut $2.5\,\sigma_u$. En changes flexibles, $Y-\bar{Y}=-\frac{v}{0.5}$: il vaut $2\,\sigma_v$.
-\item Le flottement stabilise mieux si $2\sigma_v<2.5\sigma_u$, soit $\frac{\sigma_u}{\sigma_v}>0.8$.
-\item Le rapport vaut 2.5, supérieur à 0.8: le change flexible est préférable, avec un écart type de la production de 8 contre 25 en changes fixes. Un pays fortement endetté en devises, ou dont la banque centrale manque de crédibilité, pourrait néanmoins préférer un ancrage, au prix d'une production plus volatile.
+\item En changes fixes, la banque centrale maintient $e$ constant: elle laisse la masse monétaire s'ajuster à la demande de monnaie, si bien que l'équation monétaire ne contraint pas la production. Celle-ci est déterminée par le marché des biens, où $e$ et $r^*$ sont fixés. En retranchant la valeur de la production sans choc, $\bar{Y}$, il vient $0.4\,(Y-\bar{Y})=u$, d'où $Y-\bar{Y}=\frac{u}{0.4}=2.5\,u$. Le choc monétaire $v$ est absorbé par la variation de la masse monétaire et n'affecte pas la production. L'écart type de la production vaut donc $2.5\,\sigma_u$.
+
+En changes flexibles avec parfaite mobilité des capitaux, la masse monétaire est fixée et le taux d'intérêt reste égal à $r^*$: l'équation monétaire détermine seule la production, le change s'ajustant pour équilibrer le marché des biens. En retranchant la valeur sans choc, $0=0.5\,(Y-\bar{Y})+v$, d'où $Y-\bar{Y}=-\frac{v}{0.5}=-2\,v$. Le choc réel $u$ est absorbé par le change et n'affecte plus la production. L'écart type de la production vaut donc $2\,\sigma_v$.
+\item Le change flexible stabilise mieux la production lorsque l'écart type de celle-ci y est plus faible qu'en changes fixes:
+\[
+2\,\sigma_v<2.5\,\sigma_u\iff\frac{\sigma_u}{\sigma_v}>\frac{2}{2.5}=0.8
+\]
+C'est le critère de Poole transposé à l'économie ouverte: le flottement convient aux économies exposées surtout à des chocs réels, qu'il amortit, et l'ancrage à celles qui subissent surtout des chocs monétaires, qu'il neutralise.
+\item Le rapport vaut $\frac{10}{4}=2.5$, supérieur au seuil de 0.8: le change flexible est préférable. L'écart type de la production y vaut $2\times 4=8$, contre $2.5\times 10=25$ en changes fixes. D'autres considérations peuvent cependant conduire à préférer un ancrage, au prix d'une production plus volatile: un pays fortement endetté en devises, dont la dette s'alourdit à chaque dépréciation; un pays dont la banque centrale manque de crédibilité et qui importe celle d'une monnaie d'ancrage; un pays très intégré commercialement à une zone monétaire, pour qui la stabilité du change réduit les coûts de transaction.
 \end{enumerate}
 \end{proof}
 
@@ -124,9 +130,15 @@ Le régime qui s'installe est souvent qualifié de \og non-système\fg. Les gran
 
 \begin{proof}[Solution]
 \begin{enumerate}
-\item $BC=0$ si $P=P^*$, soit $\frac{M}{Y}=\frac{M^*}{Y^*}$: chaque pays détient une part du stock d'or égale à sa part de la production mondiale, $\frac{M}{\overline{M}}=\frac{Y}{Y+Y^*}$.
-\item Avec $M=\frac{1}{4}\overline{M}$ et $M^*=\frac{3}{4}\overline{M}$ pour des productions égales, $\frac{P^*}{P}=3$: les prix nationaux sont trois fois plus faibles, et le pays dégage un excédent $BC=2\gamma$. Il reçoit de l'or, sa masse monétaire et ses prix augmentent, tandis que ceux de l'étranger baissent, jusqu'à ce que chacun détienne la moitié du stock d'or. L'ajustement est automatique, sans intervention des autorités.
-\item Les banques centrales stérilisaient souvent les flux d'or (Bloomfield), si bien que la masse monétaire ne suivait pas les réserves; les prix et les salaires étaient rigides à la baisse, si bien que l'ajustement passait par la baisse de la production et de l'emploi plutôt que par celle des prix; enfin, les mouvements de capitaux, attirés par les variations des taux d'escompte, finançaient les déséquilibres et accéléraient l'ajustement de la balance des paiements sans passer par les prix.
+\item La balance commerciale s'annule lorsque $\frac{P^*}{P}=1$, c'est-à-dire lorsque les niveaux des prix sont égaux. D'après la théorie quantitative, cette égalité s'écrit $\frac{M}{Y}=\frac{M^*}{Y^*}$. Deux fractions égales sont aussi égales à la fraction obtenue en additionnant les numérateurs et les dénominateurs, si bien que $\frac{M}{Y}=\frac{M+M^*}{Y+Y^*}=\frac{\overline{M}}{Y+Y^*}$. En multipliant par $\frac{Y}{\overline{M}}$, on obtient la condition annoncée:
+\[
+\frac{M}{\overline{M}}=\frac{Y}{Y+Y^*}
+\]
+À l'équilibre, chaque pays détient une part du stock d'or mondial égale à sa part de la production mondiale.
+\item Avec $M=\frac{1}{4}\overline{M}$, l'étranger détient $M^*=\frac{3}{4}\overline{M}$. Les productions étant égales, le rapport des prix vaut $\frac{P^*}{P}=\frac{M^*}{M}=3$: les prix nationaux sont trois fois plus faibles que les prix étrangers. La balance commerciale vaut alors $BC=\gamma\,(3-1)=2\gamma>0$: le pays est en excédent, parce que ses produits, moins chers, sont très demandés.
+
+L'excédent est payé en or: le pays reçoit de l'or, sa masse monétaire et donc ses prix augmentent, tandis que la masse monétaire et les prix étrangers diminuent. Le rapport $\frac{P^*}{P}$ baisse, l'excédent se réduit, et le mouvement se poursuit jusqu'à ce que les prix soient égaux, c'est-à-dire, d'après la question 1, jusqu'à ce que chaque pays détienne la moitié du stock d'or. L'ajustement est automatique: il ne requiert aucune décision des autorités.
+\item Trois raisons expliquent que le mécanisme ait moins bien fonctionné que ne le prévoit le modèle. D'abord, les banques centrales stérilisaient souvent les entrées et les sorties d'or, comme l'a montré Bloomfield: la masse monétaire ne suivait pas les réserves, et les prix ne s'ajustaient pas. Ensuite, les prix et surtout les salaires étaient rigides à la baisse: dans le pays qui perdait de l'or, l'ajustement passait par la baisse de la production et de l'emploi plutôt que par celle des prix. Enfin, les mouvements de capitaux, attirés par les variations des taux d'escompte, finançaient les déséquilibres commerciaux: la balance des paiements s'équilibrait par le compte financier, sans que les prix aient à varier.
 \end{enumerate}
 \end{proof}
 
