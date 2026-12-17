@@ -90,6 +90,7 @@ R = [
     ("\\cite{AghionHowitt2014}", "\\cite{AghionAntoninBunel2021}", 3),
     ("\\cite{shankgov1993} plaide ainsi", "\\cite{shankgov1993} plaident ainsi", 1),
 ]
+import os
 import re
 
 PAGE_REF = re.compile(r',?\s*pages?~\\pageref\{[^}]*\}(--\\pageref\{[^}]*\})?')
@@ -139,3 +140,13 @@ def appliquer(arbres):
         if ct[i] != n:
             print(f'RETOUCHE TITRE {i} : {ct[i]} occurrence(s) au lieu de {n} : {a[:60]}')
     return arbres
+
+
+# 4.1.3.1 — théorème de Modigliani et Miller mis en forme d'hypothèses, de théorème et de proposition, chacun suivi
+# de sa démonstration rédigée (demande de l'auteur, 17 décembre 2026, 11 h 13 et 11 h 28). Erreurs avérées corrigées au
+# passage (journal) : « l'entreprise $A$ » pour $a$ ; « $R_{d_E}$ est la rentabilité exigée par les actionnaires ($R_{d_E}=r$) »,
+# alors que $r$, taux sans risque, est la rentabilité de la dette sans risque ($R_{d_D}=r$) ; « termes nominals » ; « élevée ».
+def _redaction(nom):
+    return open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'redactions', nom), encoding='utf-8').read()
+
+R.append((_redaction('mm_4131_ancien.tex'), _redaction('mm_4131_neuf.tex'), 1))

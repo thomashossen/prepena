@@ -502,7 +502,7 @@ Q.update({
 })
 
 Q.update({
-'1.3.2.6': [
+'1.4.3.2': [
     ("Un prix augmente de 10 % puis baisse de 10 %. Quelle est sa variation totale ?",
      "Une baisse de 1 %",
      ["Une variation nulle", "Une hausse de 1 %", "Une baisse de 10 %"],

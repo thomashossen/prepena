@@ -1,0 +1,35 @@
+    sol: function(D) {
+      let h = "";
+
+      /* --- Étape 1 : la SASU --- */
+      h += `<div class="calc-box">
+        <span class="box-title">Étape 1 — Ce que récupère l'actionnaire unique de la SASU</span>
+        Le résultat courant de la société est la différence entre le chiffre d'affaires et les charges, que la SASU peut intégralement déduire : CA − CH. Ce résultat subit d'abord l'impôt sur les sociétés au taux de ${fmtPct(D.tIS)}, puis les dividendes distribués subissent la <em>flat tax</em> au taux de ${fmtPct(D.tFlat)}. Le montant qui arrive <em>in fine</em> sur le compte personnel de l'actionnaire vérifie donc :
+        <span class="formula">(1 − ${fmtDec(D.tFlat/100)}) × (1 − ${fmtDec(D.tIS/100)}) × (CA − CH) = ${fmtDec(D.k)} × (CA − CH)</span>
+        Autrement dit, l'actionnaire ne récupère dans sa poche que ${fmtPct(D.k*100)} du résultat courant de l'entreprise.
+      </div>`;
+
+      /* --- Étape 2 : la micro-entreprise --- */
+      h += `<div class="calc-box">
+        <span class="box-title">Étape 2 — Ce que récupère le micro-entrepreneur</span>
+        Le micro-entrepreneur est imposé <strong>sur son chiffre d'affaires</strong> et non sur son résultat : il supporte ${fmtPct(D.tMicro)} de cotisations sociales et ${fmtPct(D.tIR)} au titre du versement libératoire de l'impôt sur le revenu, soit ${fmtPct(D.tMicro)} + ${fmtPct(D.tIR)} = ${fmtPct(D.tMicro + D.tIR)} du CA. ${D.franchise
+          ? `Il ne peut par ailleurs déduire aucune charge, et supporte la TVA de ${fmtPct(D.tTVA)} sur celles-ci sans pouvoir la récupérer : ses charges lui coûtent donc ${fmtDec(D.chargeMult)} × CH.`
+          : `Il ne peut déduire aucune charge de son assiette d'imposition, mais, étant sorti de la franchise en base, il récupère la TVA supportée sur ses charges : celles-ci lui coûtent donc leur montant hors taxes, soit CH.`}
+        <span class="formula">(1 − ${fmtDec(D.tMicro/100)} − ${fmtDec(D.tIR/100)}) × CA − ${fmtDec(D.chargeMult)} × CH = ${fmtDec(D.microNetRate)} × CA − ${fmtDec(D.chargeMult)} × CH</span>
+      </div>`;
+
+      /* --- Étape 3 : le seuil d'indifférence --- */
+      h += `<div class="calc-box">
+        <span class="box-title">Étape 3 — Détermination du seuil d'indifférence</span>
+        Il est plus rentable de choisir la SASU plutôt que la micro-entreprise si, et seulement si, le montant récupéré en micro-entreprise est inférieur à celui récupéré en SASU :
+        <span class="formula">${fmtDec(D.microNetRate)} × CA − ${fmtDec(D.chargeMult)} × CH &lt; ${fmtDec(D.k)} × (CA − CH)</span>
+        En regroupant les termes en CA à gauche et les termes en CH à droite :
+        <span class="formula">(${fmtDec(D.microNetRate)} − ${fmtDec(D.k)}) × CA &lt; (${fmtDec(D.chargeMult)} − ${fmtDec(D.k)}) × CH</span>
+        <span class="formula">${fmtDec(D.numerateur)} × CA &lt; ${fmtDec(D.denominateur)} × CH</span>
+        ${D.numerateur <= 0
+          ? `Le coefficient qui multiplie le chiffre d'affaires est ici <strong>négatif ou nul</strong> (${fmtDec(D.numerateur)}), tandis que celui qui multiplie les charges est strictement positif. L'inégalité est donc <strong>toujours vérifiée</strong>, quel que soit le niveau des charges : avec ce jeu de paramètres, la SASU est plus avantageuse en toutes circonstances. Cela traduit le fait que la taxation forfaitaire du chiffre d'affaires en micro-entreprise (${fmtPct(D.tMicro + D.tIR)}) est ici si lourde qu'elle absorbe à elle seule plus que la double imposition de la SASU.`
+          : `soit, en divisant les deux membres par ${fmtDec(D.denominateur)} (strictement positif, ce qui préserve le sens de l'inégalité) :
+        <span class="formula">CH &gt; ${fmtDec(D.numerateur)} / ${fmtDec(D.denominateur)} × CA = ${fmtDec(D.seuilRatio)} × CA</span>
+        Autrement dit, dès lors que les charges de l'entrepreneur dépassent <strong>${fmtPct(D.seuilRatioPct)}</strong> de son chiffre d'affaires, il est plus avantageux pour lui d'adopter le régime de la SASU. Appliqué au chiffre d'affaires de ${formatMoney(D.ca)}, ce seuil correspond à un montant de charges de ${fmtDec(D.seuilRatio)} × ${formatMoney(D.ca)} = <strong>${formatMoney(D.seuilCharges)}</strong>.`}
+      </div>`;
+

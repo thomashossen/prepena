@@ -6,8 +6,8 @@
 @import url(polices.css);
 
 :root {
-  --navy: #8A1E2C; --navy-mid: #8A1E2C; --cream: #F8F5EE; --cream-dark: #F1EBDF;
-  --gold: #8A1E2C; --gold-light: #5E1320; --green: #8A1E2C; --red: #A3271B;
+  --navy: #1D1B18; --navy-mid: #1D1B18; --cream: #F8F5EE; --cream-dark: #F1EBDF;
+  --gold: #1D1B18; --gold-light: #5E584F; --green: #1D1B18; --red: #1D1B18;
   --text: #1D1B18; --text-muted: #5E584F; --border: #D9D2C3; --shadow: none;
 }
 body { background: #F8F5EE !important; color: #1D1B18; font-family: 'Literata', Georgia, serif !important; font-size: 17px; line-height: 1.75; }
@@ -228,11 +228,11 @@ main .verdict-box :is(strong, b, em, i), main .sol-card li :is(strong, b, em, i)
 main .calc-box span.formula { font-size: 17px !important; line-height: 1.6 !important; }
 /* titres d'étape du corrigé : comme les titres d'encadrés du cours */
 :root:root body main .sol-sub, :root:root body main .sol-sub .tt, :root:root body main .box-title, :root:root body main .sol-q, :root:root body main .persp-box .sol-sub:not(.persp-titre)
-{ font-family: 'Public Sans', sans-serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #8A1E2C !important; text-align: left !important; }
+{ font-family: 'Public Sans', sans-serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #1D1B18 !important; text-align: left !important; }
 main .box-title { display: block; margin: 0 0 .5rem !important; }
 /* intertitres de l'énoncé (« Paramètres… », « Travail à faire ») et titre de la carte : même style que les titres d'étape */
 :root:root body main p[style*="font-weight:600"][style*="color:var(--navy)"], :root:root body main p[style*="font-weight: 600"][style*="color: var(--navy)"], main .card-body > p[style*="font-weight:600"], main .card-body > p[style*="font-weight: 600"], main .card-body h3, main .card-body h4, :root:root body main .card-header h2
-{ font-family: 'Public Sans', sans-serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #8A1E2C !important; text-align: left !important; }
+{ font-family: 'Public Sans', sans-serif !important; font-size: 17px !important; font-weight: 600 !important; line-height: 1.35 !important; color: #1D1B18 !important; text-align: left !important; }
 main .card-body > p[style*="font-weight:600"], main .card-body > p[style*="font-weight: 600"] { margin: 1.4rem 0 .6rem !important; }
 /* légendes et notes sous les tableaux et graphiques */
 :root:root body main :is(.table-caption, .chart-cap, .fig-caption, .table-note), :root:root body main .dtable caption,
@@ -435,3 +435,38 @@ main table th, main table td, html.kit-plein main table th, html.kit-plein main 
 /* --- Prép'ENA : barre de réglages allégée (paramètres repliés, numéro redondant masqué) --- */
 html header .ctrls, html.kit-plein body header .ctrls { background: transparent !important; border: 0 !important; border-bottom: 1px solid #D9D2C3 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 0 12px !important; gap: 8px 14px !important; }
 :root:root.kit-plein body main { max-width: 960px !important; margin: 0 auto !important; padding: 0 0 4rem !important; box-sizing: content-box; }
+
+/* ==========================================================================
+   Problèmes sobres (demande de l'auteur, 17 décembre 2026, 11 h 20-11 h 25) : énoncés et corrigés en noir,
+   tableaux, titres d'étape, formules, gras et encadrés compris ; le bordeaux est réservé aux numéros de
+   questions (1, 2, 3 pleins ; a, b, c creux). Formules sans cadre. Filets d'accent en gris.
+   ========================================================================== */
+:root:root:root body td, :root:root:root body th, :root:root:root body td *, :root:root:root body th *,
+:root:root:root body .formula, :root:root:root body strong, :root:root:root body b,
+:root:root:root body .box-title, :root:root:root body .v-title, :root:root:root body .v-main,
+:root:root:root body .sol-sub, :root:root:root body .q-lbl, :root:root:root body .aide-t, :root:root:root body .dossier-title,
+:root:root:root body .sn, :root:root:root body .opt-lbl, :root:root:root body .tag, :root:root:root body .card-header .tag,
+:root:root:root body .ltab-s, :root:root:root body .ltab summary, :root:root:root body .step-heading, :root:root:root body .sol-sec h3,
+:root:root:root body main h2, :root:root:root body main h3, :root:root:root body main h4, :root:root:root body .card-header h2,
+:root:root:root body .btn-toggle, :root:root:root body .btn-toggle.shown, :root:root:root body .btn-toggle:hover,
+:root:root:root body main p, :root:root:root body main li, :root:root:root body main span { color: #1D1B18 !important; }
+:root:root:root body .tag, :root:root:root body .sol-card .card-header .tag { background: transparent !important; }
+:root:root:root body .verdict-box, :root:root:root body .persp-box, :root:root:root body .info-block, :root:root:root body .calc-box,
+:root:root:root body .aide, :root:root:root body .method-box, :root:root:root body .context-block { border-left-color: #5E584F !important; }
+:root:root:root body .ltab-t td.x { box-shadow: inset 0 0 0 2px #1D1B18 !important; }
+:root:root:root body .btn-toggle::before, :root:root:root body .btn-toggle::after { filter: grayscale(1) brightness(.35); }
+:root:root:root body .formula { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: .2rem 0 !important; margin: .7rem 0 !important; }
+/* numéros de questions pleins (1, 2, 3) */
+:root:root .kit-list > li::before, :root:root .st > ol > li::before, :root:root .questions > ol > li::before,
+:root:root #events-list:not(.kit-simple):not(.kit-nobullet):not(.sub-ol):not(.sub-list):not(.alpha-list) > li::before,
+:root:root .event-list:not(.kit-simple):not(.kit-nobullet):not(.sub-ol):not(.sub-list):not(.alpha-list) > li::before,
+:root:root .question-list > li::before, :root:root .enum-list > li::before, :root:root .q-list > li::before,
+:root:root p.kit-num::before { background: #8A1E2C !important; color: #fff !important; }
+/* numéros de sous-questions creux (a, b, c) */
+:root:root .enum-sublist > li::before, :root:root .kit-sublist > li::before, :root:root .sub-list > li::before, :root:root .sub-ol > li::before,
+:root:root .alpha-list > li::before, :root:root .enum-subsublist > li::before, :root:root .st ol.sub-ol > li::before, :root:root .questions ol ol > li::before,
+:root:root .st ol ol > li::before, :root:root .kit-list ol > li::before, :root:root .q-list ol > li::before, :root:root .question-list ol > li::before,
+:root:root p.kit-sub::before, :root:root p.kit-subnum::before { color: #8A1E2C !important; border-color: #8A1E2C !important; background: transparent !important; }
+/* numéros des corrigés : mêmes pastilles que l'énoncé */
+:root:root body .kt .rn { background: #8A1E2C !important; color: #fff !important; }
+:root:root body .kt .rl, :root:root:root body .kt .rl { color: #8A1E2C !important; border-color: #8A1E2C !important; }

@@ -1,0 +1,36 @@
+    sol: function(D) {
+      let h = "";
+
+      /* --- Étape 1 : la SASU (rédaction détaillée, 17 décembre 2026) --- */
+      h += `<div class="calc-box">
+        <span class="box-title">Étape 1 — Ce que récupère l'actionnaire unique de la SASU</span>
+        Commençons par la SASU. La société peut déduire l'intégralité de ses charges : son résultat courant est donc égal au chiffre d'affaires diminué des charges, c'est-à-dire CA − CH. Ce résultat est d'abord soumis à l'impôt sur les sociétés au taux de ${fmtPct(D.tIS)}, si bien qu'il reste à la société la fraction 1 − ${fmtDec(D.tIS/100)} = ${fmtDec(1 - D.tIS/100)} de son résultat, qu'elle verse à son actionnaire unique sous forme de dividendes. Ces dividendes supportent à leur tour la <em>flat tax</em> au taux de ${fmtPct(D.tFlat)}, de sorte que l'actionnaire n'en conserve que la fraction 1 − ${fmtDec(D.tFlat/100)} = ${fmtDec(1 - D.tFlat/100)}. Comme les deux prélèvements s'appliquent l'un après l'autre, leurs effets se multiplient, et le montant qui arrive <em>in fine</em> sur le compte personnel de l'actionnaire s'écrit :
+        <span class="formula">(1 − ${fmtDec(D.tFlat/100)}) × (1 − ${fmtDec(D.tIS/100)}) × (CA − CH) = ${fmtDec(D.k)} × (CA − CH)</span>
+        Le coefficient ${fmtDec(D.k)} est simplement le produit ${fmtDec(1 - D.tFlat/100)} × ${fmtDec(1 - D.tIS/100)}. Il signifie que l'actionnaire ne récupère que ${fmtPct(D.k*100)} du résultat courant de son entreprise : c'est le coût de la double imposition, d'abord de la société puis de l'associé.
+      </div>`;
+
+      /* --- Étape 2 : la micro-entreprise --- */
+      h += `<div class="calc-box">
+        <span class="box-title">Étape 2 — Ce que récupère le micro-entrepreneur</span>
+        Passons à la micro-entreprise. Le micro-entrepreneur n'est pas imposé sur son résultat mais <strong>sur son chiffre d'affaires</strong> : il verse ${fmtPct(D.tMicro)} de cotisations sociales et ${fmtPct(D.tIR)} au titre du versement libératoire de l'impôt sur le revenu, soit au total ${fmtPct(D.tMicro)} + ${fmtPct(D.tIR)} = ${fmtPct(D.tMicro + D.tIR)} du chiffre d'affaires. Il lui reste donc, avant de payer ses charges, la fraction 1 − ${fmtDec(D.tMicro/100)} − ${fmtDec(D.tIR/100)} = ${fmtDec(D.microNetRate)} de son chiffre d'affaires. ${D.franchise
+          ? `Ses charges, en revanche, ne viennent en déduction de rien : il doit les payer en plus de ses prélèvements. De surcroît, comme il bénéficie de la franchise en base, il ne facture pas la TVA à ses clients et ne peut donc pas récupérer celle de ${fmtPct(D.tTVA)} qu'il acquitte sur ses achats : chaque euro de charges hors taxes lui coûte ainsi 1 + ${fmtDec(D.tTVA/100)} = ${fmtDec(D.chargeMult)} euro.`
+          : `Ses charges ne viennent en déduction de rien : il doit les payer en plus de ses prélèvements. Mais, étant sorti de la franchise en base, il facture la TVA à ses clients et récupère celle qu'il acquitte sur ses achats : chaque euro de charges hors taxes lui coûte donc exactement un euro.`} En retranchant ce coût des charges de ce qui lui reste sur son chiffre d'affaires, on obtient le montant qu'il récupère au total :
+        <span class="formula">(1 − ${fmtDec(D.tMicro/100)} − ${fmtDec(D.tIR/100)}) × CA − ${fmtDec(D.chargeMult)} × CH = ${fmtDec(D.microNetRate)} × CA − ${fmtDec(D.chargeMult)} × CH</span>
+      </div>`;
+
+      /* --- Étape 3 : le seuil d'indifférence --- */
+      h += `<div class="calc-box">
+        <span class="box-title">Étape 3 — Détermination du seuil d'indifférence</span>
+        La SASU est plus rentable que la micro-entreprise lorsque le montant récupéré en micro-entreprise, obtenu à l'étape 2, est inférieur au montant récupéré en SASU, obtenu à l'étape 1, c'est-à-dire lorsque :
+        <span class="formula">${fmtDec(D.microNetRate)} × CA − ${fmtDec(D.chargeMult)} × CH &lt; ${fmtDec(D.k)} × (CA − CH)</span>
+        Pour isoler les charges, développons d'abord le membre de droite, qui vaut ${fmtDec(D.k)} × CA − ${fmtDec(D.k)} × CH. Retranchons ensuite ${fmtDec(D.k)} × CA aux deux membres et ajoutons-leur ${fmtDec(D.chargeMult)} × CH : ajouter ou retrancher une même quantité aux deux membres ne change pas le sens d'une inégalité. Les termes en CA se retrouvent alors à gauche et les termes en CH à droite :
+        <span class="formula">(${fmtDec(D.microNetRate)} − ${fmtDec(D.k)}) × CA &lt; (${fmtDec(D.chargeMult)} − ${fmtDec(D.k)}) × CH</span>
+        Il ne reste plus qu'à effectuer les deux soustractions entre parenthèses, qui donnent ${fmtDec(D.microNetRate)} − ${fmtDec(D.k)} = ${fmtDec(D.numerateur)} et ${fmtDec(D.chargeMult)} − ${fmtDec(D.k)} = ${fmtDec(D.denominateur)}, pour obtenir l'inégalité équivalente :
+        <span class="formula">${fmtDec(D.numerateur)} × CA &lt; ${fmtDec(D.denominateur)} × CH</span>
+        ${D.numerateur <= 0
+          ? `Le coefficient qui multiplie le chiffre d'affaires est ici <strong>négatif ou nul</strong> (${fmtDec(D.numerateur)}), tandis que celui qui multiplie les charges est strictement positif. Le membre de gauche est donc négatif ou nul et le membre de droite positif dès que l'entrepreneur engage la moindre charge : l'inégalité est <strong>toujours vérifiée</strong>, et la SASU est plus avantageuse quel que soit le niveau des charges. Cela traduit le fait que la taxation forfaitaire du chiffre d'affaires en micro-entreprise (${fmtPct(D.tMicro + D.tIR)}) est ici si lourde qu'elle coûte à elle seule plus que la double imposition de la SASU.`
+          : `Le coefficient ${fmtDec(D.denominateur)} est strictement positif, puisque ${fmtDec(D.k)} est inférieur à 1 tandis que ${fmtDec(D.chargeMult)} est supérieur ou égal à 1. On peut donc diviser les deux membres par ${fmtDec(D.denominateur)} sans changer le sens de l'inégalité, ce qui donne, en lisant l'inégalité de droite à gauche :
+        <span class="formula">CH &gt; ${fmtDec(D.numerateur)} / ${fmtDec(D.denominateur)} × CA = ${fmtDec(D.seuilRatio)} × CA</span>
+        La SASU devient donc plus avantageuse dès que les charges de l'entrepreneur dépassent <strong>${fmtPct(D.seuilRatioPct)}</strong> de son chiffre d'affaires. Ce rapport est le seuil d'indifférence : lorsque les charges l'atteignent exactement, les deux structures rapportent la même somme. Pour un chiffre d'affaires de ${formatMoney(D.ca)}, il correspond à un montant de charges de ${fmtDec(D.seuilRatio)} × ${formatMoney(D.ca)} = <strong>${formatMoney(D.seuilCharges)}</strong>.`}
+      </div>`;
+

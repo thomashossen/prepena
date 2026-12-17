@@ -13,7 +13,7 @@ const GEN = {
     const s = (pa, qa, pb, qb) => pa * qa + pb * qb;
     const V0 = s(pA0, qA0, pB0, qB0), V1 = s(pA1, qA1, pB1, qB1);
     const Lp = s(pA1, qA0, pB1, qB0) / V0, Pp = V1 / s(pA0, qA1, pB0, qB1), Lq = s(pA0, qA1, pB0, qB1) / V0, Pq = V1 / s(pA1, qA0, pB1, qB0);
-    const contexte = `Une grandeur vaut ${numN(v0, 0)} l’année 0 et connaît ensuite trois variations annuelles successives de ${sgn(t[0], 0)}~%, ${sgn(t[1], 0)}~% et ${sgn(t[2], 0)}~%. Un panier comporte deux biens, dont les prix et les quantités figurent dans le tableau.`;
+    const contexte = `Une grandeur vaut ${numN(v0, 0)} l’année 0 et connaît ensuite trois variations annuelles successives de ${sgn(t[0], 0)} %, ${sgn(t[1], 0)} % et ${sgn(t[2], 0)} %. Un panier comporte deux biens, dont les prix et les quantités figurent dans le tableau.`;
     const tableau = tab(['Bien', 'Prix année 0', 'Quantité année 0', 'Prix année 1', 'Quantité année 1'],
       [['A', numN(pA0, 0), numN(qA0, 0), numN(pA1, 0), numN(qA1, 0)], ['B', numN(pB0, 0), numN(qB0, 0), numN(pB1, 0), numN(qB1, 0)]]);
     const questions = [

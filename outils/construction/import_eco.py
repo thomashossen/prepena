@@ -26,11 +26,30 @@ EXO_PLACE = {
 }
 
 
-def num_neuf(n):
+def num_brut(n):
     for a, b in CORRESP.items():
         if n == a or n.startswith(a + '.'):
             return b + n[len(a):]
     return None
+
+
+# La page « Les outils quantitatifs : taux, indices et contributions » (1.3.2.6 à la construction) devient 1.4.3.2,
+# juste après les statistiques descriptives (demande de l'auteur, 17 décembre 2026, 11 h 15) : les pages d'économétrie
+# 1.4.3.2 à 1.4.3.6 sont affichées de 1.4.3.3 à 1.4.3.7. Les corrections (corrections_maths) gardent les numéros bruts.
+DECALAGE = ('1.4.3', 2)
+
+
+def num_neuf(n):
+    b = num_brut(n)
+    if b is None:
+        return None
+    sous, debut = DECALAGE
+    if b.startswith(sous + '.'):
+        reste = b[len(sous) + 1:].split('.')
+        if reste[0].isdigit() and int(reste[0]) >= debut:
+            reste[0] = str(int(reste[0]) + 1)
+            return sous + '.' + '.'.join(reste)
+    return b
 
 
 def pages(site_dir):
@@ -41,9 +60,9 @@ def pages(site_dir):
         nom = os.path.basename(f)
         m = re.match(r'1-(\d)-(\d+)-', nom)
         ancien = f'1.{m.group(1)}.{m.group(2)}'
-        neuf = num_neuf(ancien)
-        b = BeautifulSoup(corrections_maths.appliquer(open(f, encoding='utf-8').read(), neuf), 'lxml')
-        corrections_maths.supprimer_questions(b, neuf)
+        neuf, brut = num_neuf(ancien), num_brut(ancien)
+        b = BeautifulSoup(corrections_maths.appliquer(open(f, encoding='utf-8').read(), brut), 'lxml')
+        corrections_maths.supprimer_questions(b, brut)
         titre = b.find('h1').get_text(' ').strip()
         url = f"chapitre-1/{neuf.replace('.', '-')}-{cours.slug(titre, 55)}.html"
         urls[nom] = url

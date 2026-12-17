@@ -1,0 +1,8 @@
+      /* --- Étape 4 : application chiffrée --- */
+      h += `<div class="calc-box">
+        <span class="box-title">Étape 4 — Application chiffrée à la situation de ${D.prenom}</span>
+        Les charges de ${D.prenom} s'élèvent à ${formatMoney(D.ch)}, soit ${fmtPct(D.chargeRatioPct)} de son chiffre d'affaires. ${D.numerateur > 0
+          ? `Elles se situent ${D.sasuWins ? `au-dessus` : `en dessous`} du seuil d'indifférence de ${fmtPct(D.seuilRatioPct)} : d'après l'étape 3, c'est donc ${D.sasuWins ? `la SASU` : `la micro-entreprise`} qui doit l'emporter.`
+          : `D'après l'étape 3, la SASU l'emporte avec ce jeu de paramètres quel que soit le niveau des charges.`} Pour le vérifier et mesurer l'écart, il suffit de remplacer CA et CH par leurs valeurs dans les deux formules des étapes 1 et 2 :
+      </div>`;
+

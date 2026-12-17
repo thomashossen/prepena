@@ -108,3 +108,7 @@ SOUS_FP = ("Les finances publiques", INTRO_FP, [
          P33_A + "\n\n" + _prop(_c.P5533_METHODES) + "\n\n" + P33_B + "\n\n" + RET_P3),
     ]),
 ])
+
+# trois paragraphes au plus par partie (demande de l'auteur, 17 décembre 2026, 11 h 04)
+import paragraphes as _para
+SOUS_FP = _para.appliquer(SOUS_FP)

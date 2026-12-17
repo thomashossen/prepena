@@ -87,7 +87,7 @@
       h.push('<div class="fr-couloir" style="top:' + top + 'px;height:' + hl + 'px;--c:' + l.c.coul + '"><div class="fr-nom" style="width:' + LANE_W + 'px">' + l.c.nom + '</div></div>');
       l.pos.forEach(function (p) {
         var e = p.e;
-        h.push('<button type="button" class="fr-point' + (e.ess ? ' ess' : '') + (etat.sel === e.id ? ' actif' : '') + '" data-id="' + e.id + '" style="left:' + (LANE_W + p.x) +
+        h.push('<button type="button" class="fr-point' + (etat.sel === e.id ? ' actif' : '') + '" data-id="' + e.id + '" style="left:' + (LANE_W + p.x) +
           'px;top:' + (top + 9 + p.r * ROW) + 'px;max-width:' + largeurEtiquette(e.t) + 'px;--c:' + l.c.coul + '" title="' + e.d + ' · ' + e.t.replace(/"/g, '&quot;') + '">' +
           '<span class="fr-pastille"></span><span class="fr-lib">' + e.t + '</span></button>');
       });
@@ -136,7 +136,7 @@
   var q = document.getElementById('fr-q');
   q.addEventListener('input', function () { etat.q = q.value.trim(); appliquer(); });
   var sel = document.getElementById('fr-ch');
-  sel.addEventListener('change', function () { etat.ch = sel.value; appliquer(); });
+  if (sel) sel.addEventListener('change', function () { etat.ch = sel.value; appliquer(); });
   var ess = document.getElementById('fr-ess');
   if (ess) ess.addEventListener('change', function () { etat.ess = ess.checked; appliquer(); });
   document.querySelectorAll('.fr-couloirs input').forEach(function (i) {

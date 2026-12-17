@@ -42,3 +42,7 @@ PAGE_5424 = ("Économie de la santé", INTRO_5424, [
     ("Évaluer les soins et comparer les systèmes de santé",
      P3_A + "\n\n" + _prop(_a.P5453_QALY) + "\n\n" + P3_B + "\n\n" + RET_5424),
 ])
+
+# trois paragraphes au plus par partie (demande de l'auteur, 17 décembre 2026, 11 h 04)
+import paragraphes as _para
+PAGE_5424 = _para.appliquer(PAGE_5424)

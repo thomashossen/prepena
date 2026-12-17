@@ -60,7 +60,7 @@
     appliquer();
   });
   var sel = document.getElementById('cc-ch');
-  sel.addEventListener('change', function () { etat.ch = sel.value; appliquer(); });
+  if (sel) sel.addEventListener('change', function () { etat.ch = sel.value; appliquer(); });
   var conc = document.getElementById('cc-conc');
   conc.addEventListener('change', function () { etat.conc = conc.checked; appliquer(); });
   var rev = document.getElementById('cc-rev');
@@ -72,7 +72,7 @@
   cartes.forEach(function (c) {
     c.querySelector('.cc-voir').addEventListener('click', function () { c.classList.add('vu'); });
     var bt = c.querySelector('.cc-copier');
-    bt.addEventListener('click', function () {
+    if (bt) bt.addEventListener('click', function () {
       var t = c.querySelector('.cc-txt').textContent.replace(/\s+/g, ' ').trim();
       function ok() { bt.textContent = 'Phrase copiée'; bt.classList.add('ok'); setTimeout(function () { bt.textContent = 'Copier la phrase'; bt.classList.remove('ok'); }, 1800); }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { secours(t); ok(); });
@@ -98,7 +98,7 @@
 
   // paramètres d'adresse : ?ch=5 (depuis l'encadré d'un chapitre), #c-… (lien vers un chiffre)
   var prm = new URLSearchParams(location.search);
-  if (prm.get('ch') && sel.querySelector('option[value="' + prm.get('ch') + '"]')) { sel.value = prm.get('ch'); etat.ch = sel.value; vue('tout'); }
+  if (sel && prm.get('ch') && sel.querySelector('option[value="' + prm.get('ch') + '"]')) { sel.value = prm.get('ch'); etat.ch = sel.value; vue('tout'); }
   var cible = location.hash && document.getElementById(location.hash.slice(1));
   if (cible && cible.classList.contains('cc-carte') && cible.getAttribute('data-ess') !== '1') vue('tout');
   appliquer();

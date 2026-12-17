@@ -49,7 +49,7 @@ ch('croissance', 'Investissement (FBCF) en volume', r'+0.5~\%', r'2025, après $
 
 # ------------------------------------------------------------------ emploi, chômage, salaires
 ch('emploi', 'Taux de chômage (BIT)', r'8.2~\%', r'3\textsuperscript{e} trimestre 2026, après 8.1~\%{} au 1\textsuperscript{er} et 8.3~\%{} au 2\textsuperscript{e}',
-   r"Le taux de chômage au sens du BIT atteint 8.2~\%{} de la population active au troisième trimestre 2026, selon l'\cite{INSEE2026Chomage3T}.",
+   r"Le taux de chômage au sens du BIT atteint 8.2~\%{} de la population active au troisième trimestre 2026, selon l'\cite{INSEE2026Chomage3T}. De plus, il s'élevait à 8.1~\%{} au premier trimestre, selon l'\cite{INSEE2026Chomage}.",
    '5.3.3.2', True)
 ch('emploi', 'Taux de chômage des 15-24 ans', r'21~\%', r'21.0~\%{} au 3\textsuperscript{e} trimestre 2026, contre 7.3~\%{} chez les 25-49 ans',
    r"Au troisième trimestre 2026, le taux de chômage atteint 21.0~\%{} chez les 15-24 ans, contre 7.3~\%{} chez les 25-49 ans, selon l'\cite{INSEE2026Chomage3T}.",
@@ -67,10 +67,10 @@ ch('emploi', 'Chômeurs (BIT) et inscrits à France Travail', r'2.6 contre 5.7~m
    r"Au premier trimestre 2026, les 5.73~millions de demandeurs d'emploi inscrits en catégories A, B et C, que recense \cite{DARES2026Vacants}, représentent plus du double des 2.6~millions de chômeurs au sens du BIT, comme l'indique l'\cite{INSEEChomageEssentiel2026}.",
    '5.3.3.2', True)
 ch('emploi', 'Apprentis', r'1~million', r'1~048~800 fin 2025 ; 889~400 entrées en 2024, contre environ 300~000 avant la réforme de 2018',
-   r"L'apprentissage est passé à 889~400 entrées en 2024, contre environ 300~000 avant la réforme de 2018, d'après la \cite{DARES2026Apprentissage}.",
+   r"Les entrées en apprentissage sont passées d'environ 300~000 par an avant la réforme de 2018 à 889~400 en 2024, portant le nombre d'apprentis à 1~048~800 en fin d'année, d'après la \cite{DARES2026Apprentissage}.",
    '5.3.3.3', True)
 ch('emploi', 'SMIC mensuel brut', r'1~867~€', r'depuis le 1\textsuperscript{er} juin 2026 (hausse automatique de 2.41~\%), après 1~823.03~€ au 1\textsuperscript{er} janvier 2026',
-   r"La revalorisation automatique du 1\textsuperscript{er} juin 2026, de 2.41~\%, porte le SMIC mensuel brut à 1~867.02 euros, d'après le \cite{InfoGouv2026SMICJuin}.",
+   r"La revalorisation automatique du 1\textsuperscript{er} juin 2026, de 2.41~\%, porte le SMIC mensuel brut à 1~867.02 euros, d'après le \cite{InfoGouv2026SMICJuin}. De plus, il avait été porté à 1~823.03 euros au 1\textsuperscript{er} janvier 2026, selon le \cite{InfoGouv2025SMIC}.",
    '5.1.2.2', True)
 ch('emploi', 'Salaire net moyen dans le secteur privé (équivalent temps plein)', r'2~733~€', r'2024 : 4~630~€ pour les cadres, 1~940~€ pour les employés, 2~050~€ pour les ouvriers',
    r"Le salaire net moyen en équivalent temps plein du secteur privé atteint 2~733 euros par mois en 2024, en hausse de 0.8~\%{} en euros constants, selon l'\cite{INSEE2025Salaires2024}.",
@@ -126,7 +126,7 @@ ch('fp', 'ONDAM (objectif national de dépenses d’assurance maladie)', r'266~M
 
 # ------------------------------------------------------------------ protection sociale
 ch('protection', 'Dépenses de retraite', r'14~\%{} du PIB', r'422.2~milliards d’euros en 2025, soit 14.1~\%{} du PIB ; 15.3~\%{} prévus en 2070',
-   r"Le \cite{COR2026} évalue les dépenses de retraite à 422.2~milliards d'euros en 2025, soit 14.1~\%{} du PIB, et prévoit un déficit de 0.2~point de PIB en 2030 et de 2.4~points en 2070.",
+   r"Le \cite{COR2026} évalue les dépenses de retraite à 422.2~milliards d'euros en 2025, soit 14.1~\%{} du PIB, qui atteindraient 15.3~\%{} en 2070, et prévoit un déficit de 0.2~point de PIB en 2030 et de 2.4~points en 2070.",
    '5.4.2.2', True)
 ch('protection', 'Pension moyenne de droit direct', r'1~626~€ nets', r'fin 2024 : 1~752~euros bruts, 1~626~euros nets par mois',
    r"La pension moyenne de droit direct s'établit fin 2024 à 1~752~euros bruts, soit 1~626~euros nets par mois, selon la \cite{DREES2026Retraites}.",
@@ -156,7 +156,7 @@ ch('inegalites', 'Indice de Gini des niveaux de vie', r'0.297', r'2023, proche d
    r"L'indice de Gini des niveaux de vie remonte à 0.297 en 2023, proche de son maximum historique de 0.298 atteint en 2011, selon \cite{INSEE2025NiveauVie}.",
    '5.1.2.3', True)
 ch('inegalites', 'Rapport interdécile des niveaux de vie (D9/D1)', r'3.5', r'3.49 en 2023, contre 3.41 en 2022 ; les 20~\%{} les plus aisés perçoivent 4.5~fois la masse des 20~\%{} les plus modestes',
-   r"Le rapport interdécile des niveaux de vie atteint 3.49 en 2023, contre 3.41 en 2022, selon \cite{INSEE2025NiveauVie}.", '5.1.2.1', True)
+   r"Le rapport interdécile des niveaux de vie atteint 3.49 en 2023, contre 3.41 en 2022, et les 20~\%{} les plus aisés perçoivent 4.5~fois la masse des niveaux de vie des 20~\%{} les plus modestes, selon \cite{INSEE2025NiveauVie}.", '5.1.2.1', True)
 ch('inegalites', 'Concentration du patrimoine', r'la moitié', r'part du patrimoine brut détenue par les 10~\%{} de ménages les plus riches ; les 10~\%{} les plus modestes ont moins de 4~400~euros',
    r"Les 10~\%{} de ménages les plus riches détiennent près de la moitié du patrimoine brut, quand les 10~\%{} les plus modestes disposent de moins de 4~400~euros, comme le montrent \cite{CheChe2024}.",
    '5.1.2.1', True)
@@ -199,16 +199,16 @@ ch('commerce', 'Position extérieure nette de la France', r'−30~\%{} du PIB', 
    r"La position extérieure nette de la France atteignait $-29.7$~\%{} du PIB à la fin de 2025, et les non-résidents détenaient 56.1~\%{} des titres de dette négociables de l'État, selon la \cite{BDF2026BDP}.",
    '6.3.1.1', True)
 ch('commerce', 'Entreprises exportatrices françaises', r'152~500', r'3\textsuperscript{e} trimestre 2025, sur 5.2~millions d’entreprises ; environ 200~000 en Italie et 300~000 en Allemagne',
-   r"La France compte 152~500 entreprises exportatrices au troisième trimestre 2025, sur quelque 5.2~millions d'entreprises, selon le rapport de \cite{GotLakrafi2026}.",
+   r"La France compte 152~500 entreprises exportatrices au troisième trimestre 2025, sur quelque 5.2~millions d'entreprises, selon le rapport de \cite{GotLakrafi2026}. De plus, l'Italie en compte environ 200~000 et l'Allemagne environ 300~000, d'après le même rapport de \cite{GotLakrafi2026}.",
    '6.1.3.2', True)
 ch('commerce', 'Volume du commerce mondial de marchandises', r'+4.6~\%', r'2025, porté par les biens liés à l’intelligence artificielle',
    r"Le volume du commerce mondial de marchandises a crû de 4.6~\%{} en 2025, porté par les biens liés à l'intelligence artificielle, d'après l'\cite{OMC2026Perspectives}.",
    '6.1.1.3', True)
 ch('commerce', 'Flux mondiaux d’investissements directs étrangers', r'1~600~Md\$', r'2025, en hausse de 6~\%{} après deux années de baisse ; plus de 80~\%{} vers les vingt premières économies d’accueil',
-   r"Les flux mondiaux d'investissements directs étrangers ont progressé de 6~\%{} en 2025, à 1~600~milliards de dollars, après deux années de baisse, selon la \cite{CNUCED2026WIR}.",
+   r"Les flux mondiaux d'investissements directs étrangers ont progressé de 6~\%{} en 2025, à 1~600~milliards de dollars, après deux années de baisse, selon la \cite{CNUCED2026WIR}. De plus, les vingt premières économies d'accueil en ont reçu plus de 80~\%, selon la \cite{CNUCED2026WIR}.",
    '6.1.1.2', True)
 ch('commerce', 'Part du dollar dans les réserves de change mondiales', r'57~\%', r'56.7~\%{} des réserves allouées au 2\textsuperscript{e} trimestre 2026, contre près de 65~\%{} en 2017',
-   r"Le dollar représente encore 56.7~\%{} des réserves de change officielles allouées au deuxième trimestre 2026, d'après les statistiques COFER du \cite{FMI2026COFER}.",
+   r"Le dollar représente encore 56.7~\%{} des réserves de change officielles allouées au deuxième trimestre 2026, contre près de 65~\%{} en 2017, d'après les statistiques COFER du \cite{FMI2026COFER}.",
    '4.1.1.1', True)
 
 # ------------------------------------------------------------------ Europe et zone euro
@@ -237,12 +237,12 @@ ch('europe', 'Contribution de la France au budget de l’Union', r'26 → 36~Md�
 
 # ------------------------------------------------------------------ économie mondiale
 ch('monde', 'Croissance mondiale', r'3.1~\%', r'prévision pour 2026, puis 3.4~\%{} en 2027 ; moyenne 2000-2019 : 3.8~\%',
-   r"Dans ses Perspectives d'octobre 2026, le \cite{FMI2026PEM} table sur une croissance mondiale de 3.1~\%{} en 2026 et de 3.4~\%{} en 2027.", '1.1.2.3', True)
+   r"Dans ses Perspectives d'octobre 2026, le \cite{FMI2026PEM} table sur une croissance mondiale de 3.1~\%{} en 2026 et de 3.4~\%{} en 2027. De plus, ce rythme reste inférieur à la moyenne de 3.8~\%{} des années 2000-2019, que rappelait le \cite{FMI2023GNE}.", '1.1.2.3', True)
 ch('monde', 'Extrême pauvreté dans le monde', r'831~millions', r'2025, soit environ une personne sur dix, contre 2.3~milliards en 1990',
    r"Environ 831~millions de personnes vivaient en 2025 sous le seuil d'extrême pauvreté, soit environ une personne sur dix, contre quelque 2.3~milliards en 1990, selon la \cite{BanqueMondiale2025Pauvrete}.",
    '6.4.2.1', True)
 ch('monde', 'Aide publique au développement des pays du CAD', r'174~Md\$', r'2025 : $-23.1$~\%{} en termes réels, la plus forte baisse de son histoire ; 0.26~\%{} du RNB, contre un objectif de 0.7~\%',
-   r"L'aide publique au développement des pays du Comité d'aide au développement a reculé de 23.1~\%{} en termes réels en 2025, à 174.3~milliards de dollars, soit 0.26~\%{} de leur revenu national brut, selon les données préliminaires de l'\cite{OCDE2026APD}.",
+   r"L'aide publique au développement des pays du Comité d'aide au développement a reculé en 2025 de 23.1~\%{} en termes réels, la plus forte baisse de son histoire, à 174.3~milliards de dollars, soit 0.26~\%{} de leur revenu national brut, loin de l'objectif de 0.7~\%{} fixé par les Nations unies en 1970, selon les données préliminaires de l'\cite{OCDE2026APD}.",
    '6.4.3.2', True)
 ch('monde', 'Envois de fonds des migrants vers les pays à revenu faible et intermédiaire', r'729~Md\$', r'2025 : près du double d’il y a dix ans, plus de quatre fois l’aide publique au développement',
    r"Les migrants ont envoyé 728.6~milliards de dollars vers les pays à revenu faible et intermédiaire en 2025, plus de quatre fois l'aide publique au développement mondiale, selon le \cite{FIDA2026}.",
@@ -367,9 +367,7 @@ def page(chiffres, pages, chapitres, cites, bib, bibliographie, esc):
             f'<button type="button" data-vue="ess" aria-pressed="true">Indispensables · {sum(c["ess"] for c in chiffres)}</button>'
             f'<button type="button" data-vue="tout" aria-pressed="false">Tous les chiffres · {len(chiffres)}</button></div>' if distinguer else '') +
          '<label class="cc-rech"><span class="sr">Rechercher un chiffre</span><input type="search" id="cc-q" placeholder="Rechercher : chômage, dette, Gini…" autocomplete="off"></label></div>',
-         '<div class="cc-ligne"><label class="cc-sel">Chapitre <select id="cc-ch"><option value="">Tous</option>'
-         + ''.join(f'<option value="{n}">{n} · {esc(t)}</option>' for n, t in noms_ch.items() if any(c['page'].split('.')[0] == n for c in chiffres)) +
-         '</select></label>'
+         '<div class="cc-ligne">'
          '<label class="cc-case" id="cc-conc-l" hidden><input type="checkbox" id="cc-conc"> <span id="cc-conc-t">Programme de mon concours</span></label>'
          '<label class="cc-case"><input type="checkbox" id="cc-rev"> Mode révision</label></div>',
          '<nav class="cc-themes" aria-label="Thèmes">' + ''.join(f'<a href="#t-{t}" data-theme="{t}">{esc(n)}</a>' for t, n in THEMES) + '</nav>',
@@ -379,17 +377,16 @@ def page(chiffres, pages, chapitres, cites, bib, bibliographie, esc):
         for c in nb[t]:
             p = par_id.get(c['page'])
             lien = (f'<a href="{{{{RACINE}}}}{p["url"]}">{p["id"]} {p["titre_h"]}</a>' if p else '')
-            cle = ' '.join(_texte(c[k + '_h']) for k in ('lib', 'det', 'phr', 'cmp'))
+            cle = ' '.join(_texte(c[k + '_h']) for k in ('lib', 'phr', 'cmp'))
             ess = c['ess'] or not distinguer
             cartes.append(
                 f'<article class="cc-carte{" cc-ess" if ess and distinguer else ""}" id="c-{c["id"]}" data-t="{t}" data-ch="{c["page"].split(".")[0]}" data-p="{c["page"]}"'
                 f' data-ess="{1 if ess else 0}" data-q="{esc(cle.lower())}">'
                 f'<h3 class="cc-lib">{c["lib_h"]}</h3>'
-                f'<div class="cc-cache"><div class="cc-val">{c["ret_h"]}</div><div class="cc-det">{c["det_h"]}</div>'
+                f'<div class="cc-cache"><div class="cc-val">{c["ret_h"]}</div>'
                 f'<p class="cc-phr"><span class="cc-txt">{c["phr_h"]}</span></p>'
                 + (f'<p class="cc-cmp">{c["cmp_h"]}</p>' if c['cmp_h'] else '') +
-                f'<div class="cc-pied">{lien}<span class="cc-maj">Relevé le {c["maj"]}</span>'
-                f'<button type="button" class="cc-copier" title="Copier la phrase, source comprise">Copier la phrase</button></div></div>'
+                f'<div class="cc-pied">{lien}</div></div>'
                 f'<button type="button" class="cc-voir">Afficher le chiffre</button></article>')
         h.append(f'<section class="cc-theme" id="t-{t}" data-theme="{t}"><div class="cc-tete"><h2>{esc(nom)}</h2>'
                  f'<button type="button" class="cc-imp" data-theme="{t}">Imprimer la fiche</button></div>'
@@ -406,4 +403,4 @@ def encadre_chapitre(chiffres, num):
     items = ''.join(f'<li><a class="cc-e-val" href="{{{{RACINE}}}}chiffres-clefs.html#c-{c["id"]}">{c["ret_h"]}</a>'
                     f'<span class="cc-e-txt">{c["phr_h"].replace(chr(34) + "#ref-", chr(34) + "{{RACINE}}chiffres-clefs.html#ref-")}</span></li>' for c in sel)
     return (f'<aside class="cc-encadre" aria-labelledby="cc-e-t"><h2 id="cc-e-t">Chiffres à connaître</h2><ul>{items}</ul>'
-            f'<p class="cc-e-plus"><a href="{{{{RACINE}}}}chiffres-clefs.html?ch={num}">Tous les chiffres du chapitre {num}</a></p></aside>')
+            f'<p class="cc-e-plus"><a href="{{{{RACINE}}}}chiffres-clefs.html">Tous les chiffres clefs</a></p></aside>')

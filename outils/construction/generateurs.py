@@ -333,7 +333,57 @@ def theme_css():
     plein = ''.join(sel.replace('html.kit-embed', 'html.kit-plein') + '{' + corps + '}\n' for sel, corps in regles
                     if 'header .header-top' not in sel and 'header h1' not in sel)
     plein += ':root:root.kit-plein body main { max-width: 960px !important; margin: 0 auto !important; padding: 0 0 4rem !important; box-sizing: content-box; }\n'
-    return src + '\n/* --- pleine page --- */\n' + plein
+    return sobre(src + '\n/* --- pleine page --- */\n' + plein) + SOBRE_CSS
+
+
+
+def sobre(css):
+    """Problèmes sobres (demande de l'auteur, 17 décembre 2026, 11 h 20-11 h 25) : les variables de couleur des
+    générateurs passent à l'encre, et les titres d'énoncé ne sont plus en bordeaux."""
+    css = css.replace("--navy: #8A1E2C; --navy-mid: #8A1E2C;", "--navy: #1D1B18; --navy-mid: #1D1B18;")
+    css = css.replace("--gold: #8A1E2C; --gold-light: #5E1320; --green: #8A1E2C; --red: #A3271B;",
+                      "--gold: #1D1B18; --gold-light: #5E584F; --green: #1D1B18; --red: #1D1B18;")
+    css = css.replace("line-height: 1.35 !important; color: #8A1E2C !important; text-align: left !important; }",
+                      "line-height: 1.35 !important; color: #1D1B18 !important; text-align: left !important; }")
+    return css
+
+
+SOBRE_CSS = """
+/* ==========================================================================
+   Problèmes sobres (demande de l'auteur, 17 décembre 2026, 11 h 20-11 h 25) : énoncés et corrigés en noir,
+   tableaux, titres d'étape, formules, gras et encadrés compris ; le bordeaux est réservé aux numéros de
+   questions (1, 2, 3 pleins ; a, b, c creux). Formules sans cadre. Filets d'accent en gris.
+   ========================================================================== */
+:root:root:root body td, :root:root:root body th, :root:root:root body td *, :root:root:root body th *,
+:root:root:root body .formula, :root:root:root body strong, :root:root:root body b,
+:root:root:root body .box-title, :root:root:root body .v-title, :root:root:root body .v-main,
+:root:root:root body .sol-sub, :root:root:root body .q-lbl, :root:root:root body .aide-t, :root:root:root body .dossier-title,
+:root:root:root body .sn, :root:root:root body .opt-lbl, :root:root:root body .tag, :root:root:root body .card-header .tag,
+:root:root:root body .ltab-s, :root:root:root body .ltab summary, :root:root:root body .step-heading, :root:root:root body .sol-sec h3,
+:root:root:root body main h2, :root:root:root body main h3, :root:root:root body main h4, :root:root:root body .card-header h2,
+:root:root:root body .btn-toggle, :root:root:root body .btn-toggle.shown, :root:root:root body .btn-toggle:hover,
+:root:root:root body main p, :root:root:root body main li, :root:root:root body main span { color: #1D1B18 !important; }
+:root:root:root body .tag, :root:root:root body .sol-card .card-header .tag { background: transparent !important; }
+:root:root:root body .verdict-box, :root:root:root body .persp-box, :root:root:root body .info-block, :root:root:root body .calc-box,
+:root:root:root body .aide, :root:root:root body .method-box, :root:root:root body .context-block { border-left-color: #5E584F !important; }
+:root:root:root body .ltab-t td.x { box-shadow: inset 0 0 0 2px #1D1B18 !important; }
+:root:root:root body .btn-toggle::before, :root:root:root body .btn-toggle::after { filter: grayscale(1) brightness(.35); }
+:root:root:root body .formula { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: .2rem 0 !important; margin: .7rem 0 !important; }
+/* numéros de questions pleins (1, 2, 3) */
+:root:root .kit-list > li::before, :root:root .st > ol > li::before, :root:root .questions > ol > li::before,
+:root:root #events-list:not(.kit-simple):not(.kit-nobullet):not(.sub-ol):not(.sub-list):not(.alpha-list) > li::before,
+:root:root .event-list:not(.kit-simple):not(.kit-nobullet):not(.sub-ol):not(.sub-list):not(.alpha-list) > li::before,
+:root:root .question-list > li::before, :root:root .enum-list > li::before, :root:root .q-list > li::before,
+:root:root p.kit-num::before { background: #8A1E2C !important; color: #fff !important; }
+/* numéros de sous-questions creux (a, b, c) */
+:root:root .enum-sublist > li::before, :root:root .kit-sublist > li::before, :root:root .sub-list > li::before, :root:root .sub-ol > li::before,
+:root:root .alpha-list > li::before, :root:root .enum-subsublist > li::before, :root:root .st ol.sub-ol > li::before, :root:root .questions ol ol > li::before,
+:root:root .st ol ol > li::before, :root:root .kit-list ol > li::before, :root:root .q-list ol > li::before, :root:root .question-list ol > li::before,
+:root:root p.kit-sub::before, :root:root p.kit-subnum::before { color: #8A1E2C !important; border-color: #8A1E2C !important; background: transparent !important; }
+/* numéros des corrigés : mêmes pastilles que l'énoncé */
+:root:root body .kt .rn { background: #8A1E2C !important; color: #fff !important; }
+:root:root body .kt .rl, :root:root:root body .kt .rl { color: #8A1E2C !important; border-color: #8A1E2C !important; }
+"""
 
 
 # Corrigés : aucun fond coloré ; numérotation entourée identique à celle de l'énoncé (1 plein, a creux),
@@ -497,12 +547,14 @@ CORRIGE_JS = r"""
     '#e2ded5': '#E3DCCD', '#e2ddd2': '#E3DCCD', '#e2ded4': '#E3DCCD', '#e4e0d7': '#E3DCCD', '#d4cfc4': '#D9D2C3', '#eeeae0': '#EDE7DB', '#eee': '#EDE7DB', '#eeeeee': '#EDE7DB',
     '#ffffff': '#FFFDF8', '#fff': '#FFFDF8', '#fcfcfc': '#FFFDF8', 'white': '#FFFDF8'};
   var MOTS = {vert: '#1f7a4d', verte: '#1f7a4d', green: '#1f7a4d', bleu: '#2F6690', bleue: '#2F6690', blue: '#2F6690', rouge: '#8A1E2C', red: '#8A1E2C', orange: '#d98e04'};
+  /* problèmes sobres : textes en encre, les rouges ne restent que dans les figures */
+  var COULT = {'#8a1e2c': '#1D1B18', '#b94040': '#1D1B18', '#b3261e': '#1D1B18', '#c0392b': '#1D1B18', '#a3271b': '#1D1B18'};
   function harmoniserTexte(racine) {
     racine.querySelectorAll('[style*="color"]').forEach(function (e) {
       if (e.getAttribute('data-harmo') || (e.closest && e.closest('svg, header, button'))) return;
       e.setAttribute('data-harmo', '1');
       var st = e.getAttribute('style');
-      st = st.replace(/#[0-9a-fA-F]{3,6}\b/g, function (m) { return COUL[m.toLowerCase()] || m; });
+      st = st.replace(/#[0-9a-fA-F]{3,6}\b/g, function (m) { return COULT[m.toLowerCase()] || COUL[m.toLowerCase()] || m; });
       var mot = (e.textContent || '').trim().toLowerCase();
       if (MOTS[mot]) st = st.replace(/(^|;)\s*color\s*:[^;]*/i, '$1color:' + MOTS[mot]);
       e.setAttribute('style', st);

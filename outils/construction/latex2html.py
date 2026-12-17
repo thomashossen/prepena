@@ -517,6 +517,28 @@ class Conv:
         return f'<img class="dessin" src="{{{{RACINE}}}}assets/img/dessins/{h}.svg" alt="" loading="lazy">'
 
     # ---------- blocs ----------
+    # Ponctuation autour des formules centrées (demande de l'auteur, 17 décembre 2026, 11 h 13) : jamais de point à la
+    # fin d'une formule sur une ligne à part, donc jamais de point en tête de la ligne suivante ; une virgule ou un
+    # point-virgule qui suit la formule passe dans la formule, pour ne pas commencer la ligne suivante.
+    ENV_DISPLAY = ('equation', 'equation*', 'align', 'align*', 'gather', 'gather*', 'multline', 'multline*',
+                   'flalign', 'flalign*', 'displaymath', 'eqnarray', 'eqnarray*')
+
+    @staticmethod
+    def _sans_point_final(corps):
+        c = corps.rstrip()
+        c2 = re.sub(r'(?:\\[,;:! ]|~|\\quad|\\qquad|\s)*\.$', '', c)
+        if c2 != c and not re.search(r'\\(?:l?dots|cdots|ldots|cdot)$', c2):
+            return c2
+        return corps
+
+    @staticmethod
+    def _apres_formule(s, j):
+        """Ponctuation qui suit une formule centrée : (signe, position après le signe)."""
+        m = re.match(r'[ \t]*\n?[ \t]*([.,;])(?!\.)', s[j:])
+        if not m:
+            return '', j
+        return m.group(1), j + m.end()
+
     def blocs(self, s):
         out = []
         i, n = 0, len(s)
@@ -545,23 +567,29 @@ class Conv:
                     pass
                 corps, fin = trouver_env(s, i, nom)
                 vider()
+                if nom in self.ENV_DISPLAY:
+                    signe, apres = self._apres_formule(s, fin)
+                    corps = self._sans_point_final(corps)
+                    if signe:
+                        fin = apres
+                        if signe in ',;':
+                            corps = corps.rstrip() + signe
                 html_env, fin = self.environnement(nom, corps, s, fin, i)
                 if isinstance(html_env, dict):
                     html_env = self.rendre_special(html_env)
                 out.append(html_env)
                 i = fin
                 continue
-            if s.startswith('\\[', i) and (i == 0 or s[i - 1] != '\\'):
-                j = s.find('\\]', i)
+            if s.startswith('\\[', i) and (i == 0 or s[i - 1] != '\\') or s.startswith('$$', i):
+                fermant = '\\]' if s.startswith('\\[', i) else '$$'
+                j = s.find(fermant, i + 2)
                 vider()
-                out.append(self.math_bloc(s[i + 2:j]))
-                i = j + 2
-                continue
-            if s.startswith('$$', i):
-                j = s.find('$$', i + 2)
-                vider()
-                out.append(self.math_bloc(s[i + 2:j]))
-                i = j + 2
+                corps = self._sans_point_final(s[i + 2:j])
+                signe, apres = self._apres_formule(s, j + 2)
+                if signe in (',', ';'):
+                    corps = corps.rstrip() + signe
+                out.append(self.math_bloc(corps))
+                i = apres if signe else j + 2
                 continue
             if s.startswith('\\item', i) and False:
                 pass

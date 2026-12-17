@@ -247,7 +247,7 @@ CONCOURS = [
         'methode': ['1.3.1', '1.3.2.1'],
         'themes': [
             ('Cadres et instruments d’analyse économique · Les grandes étapes de l’histoire de la pensée économique', ['1.1', '1.2.1'], '', ''),
-            ('Cadres et instruments d’analyse économique · Les statistiques descriptives', ['1.4.3.1', '1.4.3.6'], '', ''),
+            ('Cadres et instruments d’analyse économique · Les statistiques descriptives', ['1.4.3.1', '1.4.3.2', '1.4.3.7'], '', ''),
             ('Cadres et instruments d’analyse économique · Les grands éléments de théorie des jeux', ['3.4.1'], '', ''),
             ('Cadres et instruments d’analyse économique · La modélisation mathématique', ['1.4.1', '1.4.2', '1.2.2.3'], '', ''),
             ('Les comportements individuels · Les choix de consommation et d’épargne', ['3.1.2', '3.1.1.3', '5.4.3.2'], '', ''),

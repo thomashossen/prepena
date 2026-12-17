@@ -1,0 +1,6 @@
+      /* --- Étape 4 : application chiffrée --- */
+      h += `<div class="calc-box">
+        <span class="box-title">Étape 4 — Application chiffrée à la situation de ${D.prenom}</span>
+        Les charges réelles s'élèvent à ${formatMoney(D.ch)}, soit ${fmtPct(D.chargeRatioPct)} du chiffre d'affaires${D.numerateur > 0 ? `, ${D.sasuWins ? `au-dessus` : `en dessous`} du seuil d'indifférence de ${fmtPct(D.seuilRatioPct)}` : ``}. Le détail des deux calculs est le suivant.
+      </div>`;
+

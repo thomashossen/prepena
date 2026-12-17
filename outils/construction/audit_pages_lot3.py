@@ -24,7 +24,13 @@ Une grandeur passe de $V_0$ à $V_n$ en $n$ périodes, avec des taux successifs 
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-1. Par définition, $V_0(1+g)^n=V_n$, et $V_n/V_0=\prod_k(1+t_k)$. 2. Les nombres $1+t_k$ sont positifs; l'inégalité entre moyenne géométrique et moyenne arithmétique donne $\bigl[\prod_k(1+t_k)\bigr]^{1/n}\leq\frac1n\sum_k(1+t_k)=1+\frac1n\sum_kt_k$, avec égalité si et seulement si les $1+t_k$ sont égaux. 3. On a $\ln(1+g)=\frac1n\ln(V_n/V_0)$ et $\ln(1+g)\approx g$ pour $g$ petit; le doublement exige $(1+g)^T=2$, soit $T=\ln2/\ln(1+g)\approx0.693/g$, que l'on arrondit à $70/(100g)$.
+1. Le taux de croissance annuel moyen est, par définition, le taux constant $g$ qui conduit de $V_0$ à $V_n$ en $n$ périodes: il vérifie donc $V_0(1+g)^n=V_n$, c'est-à-dire $(1+g)^n=V_n/V_0$. Les deux membres étant positifs, on peut les élever à la puissance $1/n$, ce qui donne $1+g=(V_n/V_0)^{1/n}$ et la première expression de $g$. Par ailleurs, chaque période multiplie la grandeur par $1+t_k$, de sorte que $V_n=V_0(1+t_1)\cdots(1+t_n)$, soit $V_n/V_0=\prod_{k=1}^n(1+t_k)$: en remplaçant $V_n/V_0$ par ce produit, on obtient la seconde expression.
+
+2. Les coefficients multiplicateurs $1+t_k$ sont des nombres positifs, puisqu'une grandeur positive le reste. Or, pour des nombres positifs, la moyenne géométrique est toujours inférieure ou égale à la moyenne arithmétique, ce qui donne ici:
+$$\Bigl[\prod_{k=1}^n(1+t_k)\Bigr]^{1/n}\leq\frac1n\sum_{k=1}^n(1+t_k)=1+\frac1n\sum_{k=1}^nt_k$$
+D'après le premier point, le membre de gauche vaut $1+g$; en retranchant 1 aux deux membres, on obtient $g\leq\frac1n\sum_kt_k$. L'inégalité entre les deux moyennes étant une égalité si et seulement si tous les nombres sont égaux, on a $g=\frac1n\sum_kt_k$ si et seulement si tous les coefficients $1+t_k$, donc tous les taux, sont égaux.
+
+3. En prenant le logarithme des deux membres de l'égalité $(1+g)^n=V_n/V_0$, on obtient $n\ln(1+g)=\ln(V_n/V_0)$, soit $\ln(1+g)=\frac1n\ln\frac{V_n}{V_0}$. Lorsque $g$ est proche de 0, $\ln(1+g)$ est proche de $g$, d'où l'approximation annoncée. Enfin, une grandeur qui croît au taux constant $g$ double au bout de $T$ périodes lorsque $(1+g)^T=2$; en prenant à nouveau le logarithme, $T\ln(1+g)=\ln2$, soit $T=\ln2/\ln(1+g)$. Avec la même approximation et $\ln2\approx0.693$, on obtient $T\approx0.693/g$, que l'on arrondit à $0.70/g$, c'est-à-dire à $70/(100g)$.
 \end{proof}
 
 \noindent Après une hausse de 10~\%{} et une baisse de 10~\%, le taux annuel moyen vaut $\sqrt{0.99}-1\approx-0.50~\%$, alors que la moyenne arithmétique des taux est nulle. Une économie qui croît de 2~\%{} par an double son produit en 35 ans environ, une économie qui croît de 7~\%{} en 10 ans: de petites différences de taux produisent, en longue période, de grandes différences de niveau."""
@@ -42,7 +48,15 @@ Soit $I_V=\sum p_1q_1/\sum p_0q_0$ l'indice de valeur. Alors:
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-1. $L_qP_p=\dfrac{\sum p_0q_1}{\sum p_0q_0}\cdot\dfrac{\sum p_1q_1}{\sum p_0q_1}=\dfrac{\sum p_1q_1}{\sum p_0q_0}=I_V$, et de même $P_qL_p=\dfrac{\sum p_1q_1}{\sum p_1q_0}\cdot\dfrac{\sum p_1q_0}{\sum p_0q_0}=I_V$. 2. $F_qF_p=\sqrt{L_qP_pP_qL_p}=\sqrt{I_V\cdot I_V}=I_V$. 3. $I_V/P_p=L_q$ d'après le premier point.
+1. Il suffit de multiplier les deux indices et de constater qu'un facteur commun se simplifie. Le numérateur de $L_q$, $\sum p_0q_1$, est aussi le dénominateur de $P_p$, si bien que:
+$$L_q\times P_p=\frac{\sum p_0q_1}{\sum p_0q_0}\times\frac{\sum p_1q_1}{\sum p_0q_1}=\frac{\sum p_1q_1}{\sum p_0q_0}=I_V$$
+De la même manière, le dénominateur de $P_q$, $\sum p_1q_0$, est le numérateur de $L_p$, ce qui donne:
+$$P_q\times L_p=\frac{\sum p_1q_1}{\sum p_1q_0}\times\frac{\sum p_1q_0}{\sum p_0q_0}=\frac{\sum p_1q_1}{\sum p_0q_0}=I_V$$
+
+2. On part de la définition des indices de Fisher, puis on regroupe les quatre facteurs placés sous la racine en deux produits qui valent chacun $I_V$ d'après le premier point:
+$$F_q\times F_p=\sqrt{L_qP_q}\times\sqrt{L_pP_p}=\sqrt{(L_qP_p)\times(P_qL_p)}=\sqrt{I_V\times I_V}=I_V$$
+
+3. Déflater une valeur par un indice de prix consiste à diviser l'indice de valeur par cet indice de prix. D'après le premier point, $I_V=L_q\times P_p$: en divisant les deux membres par $P_p$, on obtient $I_V/P_p=L_q$, qui est bien un indice de volume de Laspeyres.
 \end{proof}
 
 \noindent Soit deux biens, aux prix 10 et 20 et aux quantités 5 et 5 à la date 0, aux prix 12 et 20 et aux quantités 5 et 6 à la date 1. La dépense passe de 150 à 180, soit un indice de valeur de 1.20. L'indice de volume de Laspeyres vaut $170/150\approx1.133$ et l'indice de prix de Paasche $180/170\approx1.059$; l'indice de prix de Laspeyres vaut $160/150\approx1.067$ et l'indice de volume de Paasche $180/160=1.125$; les indices de Fisher valent environ 1.063 pour les prix et 1.129 pour les volumes, et chacun de ces couples redonne 1.20. L'écart entre Laspeyres et Paasche vient de ce que la quantité du bien dont le prix n'a pas augmenté a progressé: les consommateurs substituent les biens devenus relativement moins chers, ce qui conduit l'indice de Laspeyres des prix, à pondération fixe, à surestimer la hausse du coût de la vie.
@@ -55,7 +69,13 @@ P1326_CONTRIBUTIONS = r"""Pour expliquer la croissance d'un agrégat, on calcule
 Soit un agrégat $X=\sum_iX_i$, de taux de croissance $g$, dont les composantes croissent aux taux $g_i$. Si $c_i=\dfrac{X_{i,0}}{X_0}\,g_i$ désigne la contribution de la composante $i$, alors $g=\sum_ic_i$: la croissance de l'agrégat est la somme des contributions, et la contribution d'une composante qui se retranche de l'agrégat, comme les importations dans le PIB, est comptée négativement.
 \end{proposition}
 \begin{proof}
-$g=\dfrac{X_1-X_0}{X_0}=\dfrac{\sum_i(X_{i,1}-X_{i,0})}{X_0}=\sum_i\dfrac{X_{i,0}}{X_0}\cdot\dfrac{X_{i,1}-X_{i,0}}{X_{i,0}}=\sum_i\dfrac{X_{i,0}}{X_0}\,g_i$. Si une composante entre avec le signe moins, son poids $-X_{i,0}/X_0$ est négatif et sa contribution change de signe.
+Partons de la définition du taux de croissance de l'agrégat entre les dates 0 et 1:
+$$g=\frac{X_1-X_0}{X_0}$$
+Comme l'agrégat est, à chaque date, la somme de ses composantes, sa variation $X_1-X_0$ est la somme des variations des composantes, ce qui permet d'écrire:
+$$g=\frac{\sum_i(X_{i,1}-X_{i,0})}{X_0}=\sum_i\frac{X_{i,1}-X_{i,0}}{X_0}$$
+Pour faire apparaître le taux de croissance de chaque composante, on multiplie et on divise chaque terme de cette somme par $X_{i,0}$, supposé non nul, ce qui ne change pas sa valeur:
+$$\frac{X_{i,1}-X_{i,0}}{X_0}=\frac{X_{i,0}}{X_0}\times\frac{X_{i,1}-X_{i,0}}{X_{i,0}}=\frac{X_{i,0}}{X_0}\,g_i=c_i$$
+En additionnant ces égalités pour toutes les composantes, on obtient bien $g=\sum_ic_i$. Enfin, une composante qui se retranche de l'agrégat, comme les importations $M$ dans le PIB, peut être traitée comme une composante égale à $-M$: le même calcul s'applique, avec un poids $-M_0/X_0$ négatif, si bien que sa contribution est de signe opposé à son taux de croissance.
 \end{proof}
 
 \noindent Soit un PIB dont la consommation représente 53~\%, l'investissement 23~\%, la consommation publique 24~\%, les exportations et les importations 32~\%{} chacune. Si ces composantes croissent respectivement de 1~\%, $-1.5$~\%, 1.5~\%, 2~\%{} et 1~\%, leurs contributions valent 0.53, $-0.345$, 0.36, 0.64 et $-0.32$ point, et le PIB croît de 0.865~\%: le commerce extérieur contribue pour 0.32 point, bien que les importations aient progressé. La même publication de l'\cite{INSEE2009Contributions} précise que l'additivité n'est exacte que pour des valeurs ou des volumes à prix fixes; avec des volumes chaînés, le calcul fondé sur le poids en valeur de l'année précédente en fournit une approximation précise.
@@ -95,7 +115,11 @@ Une immobilisation de valeur $V$ est amortie sur $n$ années au taux dégressif 
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-1. Chaque annuité dégressive retire la fraction $t_d$ de la valeur nette comptable, qui est donc multipliée par $1-t_d$ chaque année. 2. Au début de l'année $k+1$, l'annuité dégressive vaut $t_dV_k$ et l'annuité linéaire sur la durée restante $V_k/(n-k)$, où $V_k$ est la valeur nette comptable; la seconde est au moins égale à la première si et seulement si $1/(n-k)\geq t_d$, soit $n-k\leq1/t_d$. Comme $n-k$ diminue d'année en année, la condition, une fois remplie, le reste. 3. Les annuités linéaires des $n-k$ dernières années amortissent exactement la valeur résiduelle $V_k$, et les annuités dégressives antérieures ont amorti $V-V_k$.
+1. Notons $V_k$ la valeur nette comptable après $k$ annuités dégressives, avec $V_0=V$. L'annuité dégressive de l'année $k+1$ est égale à $t_dV_k$; une fois celle-ci déduite, il reste $V_{k+1}=V_k-t_dV_k=(1-t_d)V_k$. La valeur nette comptable est donc multipliée par $1-t_d$ chaque année: c'est une suite géométrique de raison $1-t_d$ et de premier terme $V$, si bien que $V_k=V(1-t_d)^k$.
+
+2. Au début de l'année $k+1$, l'entreprise compare l'annuité dégressive, $t_dV_k$, à l'annuité linéaire qui amortirait la valeur résiduelle $V_k$ sur les $n-k$ années restantes, $V_k/(n-k)$. Comme $V_k$ est strictement positif, on peut diviser les deux annuités par $V_k$ sans changer leur ordre: l'annuité linéaire est au moins égale à l'annuité dégressive si et seulement si $\frac{1}{n-k}\geq t_d$, c'est-à-dire, en passant aux inverses de ces deux nombres positifs, si et seulement si $n-k\leq\frac1{t_d}=\frac nc$ (en cas d'égalité, les deux annuités coïncident et le choix est indifférent). Cette année existe toujours: pour $k=n-1$, la durée restante vaut 1, ce qui est inférieur à $n/c$ dès que $c\leq n$, comme c'est le cas des coefficients fiscaux, au plus égaux à 2.25 pour des durées d'au moins trois ans. Enfin, comme la durée restante $n-k$ diminue d'une unité chaque année, la condition, une fois remplie, le reste les années suivantes: l'entreprise ne revient jamais au dégressif.
+
+3. Supposons que l'entreprise passe au linéaire au début de l'année $k+1$. Les $k$ premières annuités, dégressives, ont fait passer la valeur nette comptable de $V$ à $V_k$: elles ont donc amorti au total $V-V_k$. Les $n-k$ annuités linéaires suivantes valent chacune $V_k/(n-k)$, soit au total $(n-k)\times\frac{V_k}{n-k}=V_k$. La somme de toutes les annuités vaut donc $(V-V_k)+V_k=V$, et la valeur nette comptable est nulle à la fin de la durée d'utilisation.
 \end{proof}
 
 \noindent Pour une machine de 10~000 euros acquise au début de l'exercice et amortie sur cinq ans, le coefficient est de 1.75 et le taux dégressif de 35~\%. Les deux premières annuités valent 3~500 et 2~275 euros, ramenant la valeur nette comptable à 4~225 euros. La troisième année, il reste trois ans et le taux linéaire, $1/3\approx33.3~\%$, est encore inférieur à 35~\%: l'annuité dégressive vaut 1~478.75 euros et la valeur nette tombe à 2~746.25 euros. La quatrième année, il reste deux ans et le taux linéaire de 50~\%{} dépasse 35~\%: l'entreprise passe au linéaire et amortit 1~373.13 euros chacune des deux dernières années. La somme des annuités redonne 10~000 euros, contre des dotations constantes de 2~000 euros en linéaire: le dégressif avance les charges, donc reporte l'impôt, ce qui constitue une aide à l'investissement."""

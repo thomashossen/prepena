@@ -46,6 +46,14 @@ def main():
     se14 = arbres[0]['sections'][3]
     for su in se14['sous']:
         su['pages'] = [dict(e, titre=e['titre']) for e in eco if e['id'].startswith(su['id'] + '.')]
+    # les outils quantitatifs (1.3.2.6) rejoignent les statistiques, en 1.4.3.2 (demande de l'auteur, 17 décembre 2026)
+    import ajouts_audit
+    su_132 = [su for se in arbres[0]['sections'] for su in se['sous'] if su['id'] == '1.3.2'][0]
+    p_quant = [p for p in su_132['pages'] if p['id'] == '1.3.2.6'][0]
+    su_132['pages'].remove(p_quant)
+    ajouts_audit._renumeroter(p_quant, '1.3.2.6', '1.4.3.2')
+    su_143 = [su for su in se14['sous'] if su['id'] == '1.4.3'][0]
+    su_143['pages'].insert(1, p_quant)
     pages, chapitres = [], []
     for ch in arbres:
         ch['url'] = f"chapitre-{ch['num']}/index.html"

@@ -13,7 +13,7 @@ import html
 import re
 
 PLACEMENT = {
-    'quant1': [('1.3.2.6', 'Contributions à la croissance et lecture')],
+    'quant1': [('1.4.3.2', 'Contributions à la croissance et lecture')],
     'gest6': [('2.1.3.2', 'secteur privé')],
     'gest5': [('2.3.1.2', 'modèle EOQ')],
     'fin2': [('2.3.2.2', 'Les soldes intermédiaires de gestion')],

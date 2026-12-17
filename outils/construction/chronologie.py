@@ -543,6 +543,94 @@ ev(2026.39, 'monnaie', 'Kevin Warsh à la tête de la Réserve fédérale',
    r"La Fed est présidée depuis le 22 mai 2026 par Kevin Warsh, qui a succédé à Jerome Powell, selon \cite{CBS2026Warsh}. Christine Lagarde a annoncé qu'elle quitterait la présidence de la BCE le 7 février 2027, comme l'indique la \cite{BCE2026Lagarde}.",
    '4.1.2.1', '', False, '22 mai 2026')
 
+# ====================================================================== sources primaires (17 décembre 2026, 11 h 20)
+ev(1800.05, 'monnaie', 'Création de la Banque de France',
+   r"La Banque de France est créée le 18 janvier 1800 par un groupe de banquiers, à l'instigation du Premier consul, selon l'histoire publiée par la \cite{BDF2026Histoire}. Société privée mais \og banque publique\fg, elle émet des billets payables à vue en contrepartie de l'escompte d'effets de commerce, et obtient en 1803 le privilège d'émission pour Paris.",
+   '4.1.2.1', '', False, '18 janvier 1800')
+ev(1803.3, 'monnaie', 'Le franc germinal',
+   r"Avec la création du franc germinal en 1803, Bonaparte assigne à la monnaie un poids fixe d'argent et d'or, garant de la stabilité des transactions, rappelle la \cite{BDF2025Collections}.",
+   '4.1.1.1', '', False, '1803')
+ev(1806, 'france', 'La Banque de France placée sous l’autorité d’un gouverneur',
+   r"Après la crise financière de 1805, les statuts de la Banque de France sont modifiés : elle est désormais dirigée par un gouverneur et deux sous-gouverneurs nommés par le chef de l'État, selon la \cite{BDF2026Histoire}. L'État prend ainsi une place prépondérante dans la direction de l'institut d'émission.",
+   '4.1.2.1', '', False, '1806')
+ev(1907.8, 'crises', 'La panique de 1907',
+   r"Selon \cite{MoenTallman2015}, la panique de 1907 est la première crise financière mondiale du vingtième siècle : partie des sociétés fiduciaires new-yorkaises, elle transforme une récession en une contraction que seule la Grande Dépression surpassera. Elle lance le mouvement de réforme monétaire qui aboutit à la création de la Réserve fédérale.",
+   '5.2.3.1', '', False, 'octobre 1907')
+ev(1944.55, 'monnaie', 'La conférence de Bretton Woods',
+   r"Les statuts du Fonds monétaire international sont adoptés le 22 juillet 1944 à la conférence monétaire et financière des Nations unies de Bretton Woods et entrent en vigueur le 27 décembre 1945, selon le \cite{FMI1944Statuts}. Les quarante-quatre pays représentés y créent le FMI, qui commence ses opérations en mars 1947, rappelle la chronologie du \cite{FMI2022Chronologie}.",
+   '6.3.3.2', '', False, '1\textsuperscript{er}-22 juillet 1944')
+ev(1945.77, 'france', 'La création de la Sécurité sociale',
+   r"Les ordonnances des 4 et 19 octobre 1945 créent le système de sécurité sociale, selon le modèle bismarckien d'une gestion par les partenaires sociaux et d'un financement par des cotisations des employeurs et des salariés, rappellent les \cite{SecuSociale2021Dates}. L'ordonnance du 4 octobre crée un régime général destiné à rassembler l'ensemble des actifs, selon la \cite{DSS2012Reperes}.",
+   '5.3.1.2', '', False, '4 et 19 octobre 1945')
+ev(1948, 'commerce', 'Le GATT',
+   r"Les vingt-trois parties contractantes originelles concluent leurs négociations tarifaires en 1947, et l'accord général sur les tarifs douaniers et le commerce entre provisoirement en vigueur le 1\textsuperscript{er} janvier 1948, retrace l'\cite{OMC2013CreationSysteme}.",
+   '6.2.2.1', '', False, '1\textsuperscript{er} janvier 1948')
+ev(1951.3, 'commerce', 'La CECA',
+   r"Le traité instituant la Communauté européenne du charbon et de l'acier, signé à Paris le 18 avril 1951, entre en vigueur le 23 juillet 1952, rappelle le \cite{PE2026TraitesInitiaux}. La mise en commun du charbon et de l'acier par six pays constitue la première étape de l'intégration européenne.",
+   '6.2.3.3', '', False, '18 avril 1951')
+ev(1982.6, 'crises', 'La crise de la dette latino-américaine',
+   r"La crise éclate en août 1982, lorsque le ministre mexicain des finances, Jesús Silva Herzog, annonce que son pays ne peut plus assurer le service de sa dette extérieure, retrace la \cite{FRH2013DetteLatine}. De nombreux pays d'Amérique latine ne peuvent plus honorer leur dette pendant les années 1980, souvent appelées la \og décennie perdue\fg.",
+   '6.4.1.1', '', False, 'août 1982')
+ev(1987.3, 'techniques', 'Le rapport Brundtland',
+   r"La Commission mondiale sur l'environnement et le développement publie en avril 1987 son rapport \emph{Notre avenir à tous}, qui définit le développement durable, et ses recommandations conduisent au sommet de la Terre de Rio, selon l'\cite{ONU2007Brundtland}. Le rapport définit la durabilité comme la satisfaction des besoins des générations actuelles sans compromettre la capacité des générations futures à satisfaire les leurs, rappelle l'\cite{CCNUCC2024Rio}.",
+   '5.2.3.2', '', False, 'avril 1987')
+ev(1987.8, 'crises', 'Le lundi noir de 1987',
+   r"Le 19 octobre 1987, l'indice Dow Jones perd 22.6~\%{} en une seule séance, la plus forte baisse journalière de son histoire, selon la \cite{FRH2013Crash1987}. Le lendemain, la Réserve fédérale annonce qu'elle se tient prête à fournir des liquidités au système financier.",
+   '4.2.1.2', '', False, '19 octobre 1987')
+ev(1988.92, 'france', 'Le revenu minimum d’insertion',
+   r"La loi du 1\textsuperscript{er} décembre 1988 crée le revenu minimum d'insertion, prestation versée sous condition de ressources, selon la \cite{DSS2012Reperes}.",
+   '5.1.2.2', '', False, '1\textsuperscript{er} décembre 1988')
+ev(1989.2, 'techniques', 'L’invention du Web',
+   r"Tim Berners-Lee invente le World Wide Web en 1989 au CERN, et le CERN place le logiciel dans le domaine public le 30 avril 1993, selon le \cite{CERN2024Web}. Cette décision permet au Web de se diffuser librement.",
+   '5.4.1.1', '', False, '1989')
+ev(1992.1, 'commerce', 'Le traité de Maastricht',
+   r"Le traité sur l'Union européenne, signé à Maastricht le 7 février 1992, entre en vigueur le 1\textsuperscript{er} novembre 1993, rappelle le \cite{PE2026Maastricht}. Il crée une Union européenne fondée sur trois piliers.",
+   '6.3.2.3', '', False, '7 février 1992')
+ev(1992.45, 'techniques', 'Le sommet de la Terre de Rio',
+   r"Lors du sommet de la Terre de 1992 à Rio de Janeiro, les gouvernements fondent trois conventions, sur les changements climatiques, la diversité biologique et la lutte contre la désertification, selon l'\cite{CCNUCC2024Rio}.",
+   '5.2.3.2', '', False, 'juin 1992')
+ev(1993.6, 'france', 'L’indépendance de la Banque de France',
+   r"La loi du 4 août 1993 donne son indépendance à la Banque de France, rappelle la \cite{BDF2025Colloque}. L'institution intègre ensuite l'Eurosystème avec la naissance de l'euro, le 1\textsuperscript{er} janvier 1999, selon la \cite{BDF2026Histoire}.",
+   '4.1.2.1', '', False, '4 août 1993')
+ev(1994.29, 'commerce', 'L’accord de Marrakech',
+   r"L'accord de Marrakech instituant l'Organisation mondiale du commerce est signé le 15 avril 1994 et entre en vigueur le 1\textsuperscript{er} janvier 1995, selon l'\cite{OMC2016Textes}. Il conclut le cycle d'Uruguay, ouvert en 1986.",
+   '6.2.2.1', '', False, '15 avril 1994')
+ev(1995, 'commerce', 'La naissance de l’OMC',
+   r"La création de l'OMC, le 1\textsuperscript{er} janvier 1995, marque la plus grande réforme du commerce international depuis la Seconde Guerre mondiale, selon l'\cite{OMC2022Histoire}. Alors que le GATT régissait surtout le commerce des marchandises, l'OMC couvre aussi les services et la propriété intellectuelle et ouvre de nouvelles procédures de règlement des différends.",
+   '6.2.2.1', '', False, '1\textsuperscript{er} janvier 1995')
+ev(1997.95, 'techniques', 'Le protocole de Kyoto',
+   r"Le protocole de Kyoto, adopté le 11 décembre 1997 et entré en vigueur le 16 février 2005, engage les pays industrialisés et les économies en transition à limiter ou réduire leurs émissions de gaz à effet de serre selon des objectifs individuels, selon l'\cite{CCNUCC2025Kyoto}. La convention-cadre ne leur demandait jusque-là que d'adopter des politiques et d'en rendre compte.",
+   '3.3.1.3', '', False, '11 décembre 1997')
+ev(1998.42, 'monnaie', 'La Banque centrale européenne',
+   r"Le 1\textsuperscript{er} juin 1998, la Banque centrale européenne remplace l'Institut monétaire européen, dont le président, Wim Duisenberg, devient son premier président, selon la \cite{BCE2024Histoire}. Elle prépare l'introduction de l'euro le 1\textsuperscript{er} janvier 1999 et celle des billets et des pièces le 1\textsuperscript{er} janvier 2002.",
+   '4.1.2.1', '', False, '1\textsuperscript{er} juin 1998')
+ev(2002, 'monnaie', 'L’euro fiduciaire',
+   r"Les billets et les pièces en euros sont mis en circulation le 1\textsuperscript{er} janvier 2002, selon la \cite{BCE2024Histoire}.",
+   '4.1.2.1', '', False, '1\textsuperscript{er} janvier 2002')
+ev(2005, 'techniques', 'Le marché européen du carbone',
+   r"Lancé en 2005, le système d'échange de quotas d'émission de l'Union européenne est le premier marché du carbone au monde, selon la \cite{CE2026SEQE}. Il couvre la production d'électricité et de chaleur, l'industrie manufacturière et l'aviation, soit environ 40~\%{} des émissions de l'Union, et en est à sa quatrième phase (2021-2030).",
+   '3.3.1.3', '', False, '1\textsuperscript{er} janvier 2005')
+ev(2015.06, 'monnaie', 'L’assouplissement quantitatif de la BCE',
+   r"Le 22 janvier 2015, la BCE annonce un programme étendu d'achats d'actifs, qui ajoute les obligations souveraines à ses achats pour un total de 60 milliards d'euros par mois, prévus au moins jusqu'en septembre 2016, selon le communiqué de la \cite{BCE2015APP}, qui le présente comme destiné à remplir le mandat de stabilité des prix.",
+   '4.1.2.2', '', False, '22 janvier 2015')
+
+# ====================================================================== sources primaires, second lot (17 décembre 2026, 11 h 45)
+ev(1720.9, 'crises', 'La banqueroute du système de Law',
+   r"La banque d'émission de John Law fait faillite en 1720, et la \cite{BDF2023Territoires} range cet épisode parmi les tentatives infructueuses de création d'une banque centrale qui précèdent sa propre fondation, en 1800.",
+   '4.1.2.1', '', False, '1720')
+ev(1797.7, 'france', 'La banqueroute des deux tiers',
+   r"L'hyperinflation née du financement monétaire des guerres révolutionnaires débouche en 1797 sur le défaut de l'État sur les deux tiers de sa dette publique, selon la \cite{BDF2023Territoires}. Cet épisode précède de peu la création de la Banque de France.",
+   '5.4.3.3', '', False, '1797')
+ev(1846.45, 'commerce', 'L’abrogation des Corn Laws',
+   r"Les lois sur les blés, protectionnistes, sont abrogées en 1846 par le Premier ministre conservateur Robert Peel, sous la pression de la Ligue contre les lois sur les blés et dans le contexte de la famine irlandaise, rappelle le \cite{ParlementUK2019CornLaws}. Dès leur adoption, en mars 1815, onze pairs avaient déposé une protestation formelle à la Chambre des lords, selon la même page du \cite{ParlementUK2019CornLaws}.",
+   '6.2.1.1', '', False, '1846')
+ev(1948.29, 'commerce', 'L’OECE et le plan Marshall',
+   r"L'Organisation européenne de coopération économique est instituée le 16 avril 1948 pour répartir l'aide américaine du plan Marshall entre ses dix-huit membres, selon l'\cite{OCDE2024OECE}. Elle est transformée en Organisation de coopération et de développement économiques par la convention signée à Paris le 14 décembre 1960, entrée en vigueur le 30 septembre 1961, rappelle l'\cite{OCDE2024Histoire}.",
+   '5.2.2.3', '', False, '16 avril 1948')
+ev(2001.58, 'france', 'La LOLF',
+   r"La loi organique relative aux lois de finances, promulguée le 1\textsuperscript{er} août 2001, remplace l'ordonnance du 2 janvier 1959 et réorganise le budget de l'État en missions et programmes, selon \cite{ViePublique2020LOLF}. Elle s'applique pleinement à partir du 1\textsuperscript{er} janvier 2006, d'après le \cite{Budget2012GuideLOLF}.",
+   '5.3.1.1', '', False, '1\textsuperscript{er} août 2001')
+
 
 # ====================================================================== rendu
 import re as _re
@@ -550,7 +638,7 @@ import unicodedata as _ud
 
 COULEURS = {'pensee': '#B8323F', 'crises': '#2C6DB5', 'monnaie': '#D9822B', 'commerce': '#1E9A7A',
             'france': '#8C5BC7', 'techniques': '#B8961E'}   # validées (daltonisme, écarts) ; contraste compensé par les étiquettes
-SEUIL_DISTINCTION = 100   # au-delà, filtre facultatif « à connaître » ; affichage complet par défaut
+# aucune distinction entre événements : tous sont importants (demande de l'auteur, 17 décembre 2026, 11 h 04)
 
 
 def _slug(t):
@@ -584,16 +672,14 @@ def page(evs, pages, chapitres, cites, bib, bibliographie, esc):
     par_id = {p['id']: p for p in pages}
     noms_c = dict(COULOIRS)
     noms_ch = {str(ch['num']): ch['titre'] for ch in chapitres}
-    distinguer = len(evs) >= SEUIL_DISTINCTION
+    distinguer = False
     nb_ess = sum(e['ess'] for e in evs)
     h = ['<h1 class="titre">Chronologie</h1><div class="cc-barre fr-barre" id="fr-barre">',
          '<div class="cc-ligne"><div class="cc-bascule" role="group" aria-label="Affichage">'
          '<button type="button" data-vue="frise" aria-pressed="true">Frise</button>'
          '<button type="button" data-vue="liste" aria-pressed="false">Liste</button></div>'
          '<label class="cc-rech"><span class="sr">Rechercher un événement</span><input type="search" id="fr-q" placeholder="Rechercher : Keynes, 1929, euro…" autocomplete="off"></label></div>',
-         '<div class="cc-ligne"><label class="cc-sel">Chapitre <select id="fr-ch"><option value="">Tous</option>'
-         + ''.join(f'<option value="{n}">{n} · {esc(t)}</option>' for n, t in noms_ch.items() if any(e['p'].split('.')[0] == n for e in evs)) +
-         '</select></label>'
+         '<div class="cc-ligne">'
          + (f'<label class="cc-case"><input type="checkbox" id="fr-ess"> Les {nb_ess} à connaître</label>' if distinguer else '') +
          '<span class="fr-zoom" role="group" aria-label="Zoom de la frise"><button type="button" id="fr-moins" aria-label="Réduire">−</button>'
          '<button type="button" id="fr-plus" aria-label="Agrandir">+</button></span>'

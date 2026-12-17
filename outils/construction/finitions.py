@@ -123,20 +123,74 @@ def deux_points(soup):
     return n
 
 
+def points_apres_display(soup):
+    """Filet de sécurité (pages reprises d'économétrie notamment) : un point qui suit une formule centrée est retiré,
+    pour qu'aucune ligne ne commence par un point (demande de l'auteur, 17 décembre 2026, 11 h 13)."""
+    n = 0
+    for d in soup.select('.katex-display'):
+        sib = d.next_sibling
+        if sib is None and d.parent is not None and d.parent.name in ('span', 'div') and not d.parent.get_text(strip=True).replace(d.get_text(strip=True), ''):
+            sib = d.parent.next_sibling
+        if isinstance(sib, NavigableString) and re.match(r'\s*\.(?!\.)', str(sib)):
+            reste = re.sub(r'^\s*\.\s*', ' ', str(sib))
+            sib.replace_with(NavigableString(reste))
+            n += 1
+        elif isinstance(sib, NavigableString) and re.match(r'[\s\u00a0\u202f]*[,;]', str(sib)):
+            # virgule ou point-virgule : ramenés au bout de la formule, sur sa ligne, pour que la ligne suivante n'en commence pas
+            m = re.match(r'[\s\u00a0\u202f]*([,;])[\s\u00a0\u202f]*', str(sib))
+            kh = d.select_one('.katex-html')
+            if kh is not None:
+                sp = soup.new_tag('span'); sp['class'] = 'ponct-display'
+                sp.string = ('\u202f;' if m.group(1) == ';' else ',')
+                kh.append(sp)
+                sib.replace_with(NavigableString(' ' + str(sib)[m.end():]))
+                n += 1
+    return n
+
+
 def traiter_fichier(f):
     h = open(f, encoding='utf-8').read()
     if 'class="katex' not in h:
         return 0
     soup = BeautifulSoup(h, 'html.parser')
+    pts = points_apres_display(soup)
     dp = deux_points(soup)
     n = coller(soup)
-    if n or dp or 'class="colle"' in h:
+    if n or dp or pts or 'class="colle"' in h:
         open(f, 'w', encoding='utf-8').write(str(soup))
+    return n
+
+
+def tildes(racine):
+    """Aucun tilde de LaTeX ne doit rester dans le texte affiché (remarque de l'auteur, 17 décembre 2026, 11 h 11) :
+    « 23,1~% » devient « 23,1 % » (espace insécable) et le tilde d'approximation des corrigés (« ~3 % ») « environ 3 % »."""
+    n = 0
+    for f in glob.glob(os.path.join(racine, '**/*.html'), recursive=True):
+        if '/outils/' in f or '/assets/' in f:
+            continue
+        h = open(f, encoding='utf-8').read()
+        if '~' not in h:
+            continue
+        soup = BeautifulSoup(h, 'html.parser')
+        k = 0
+        for t in soup.find_all(string=re.compile('~')):
+            if t.parent.name in ('script', 'style', 'code', 'annotation', 'pre') or t.find_parent(class_=re.compile('katex')):
+                continue
+            v = re.sub(r'(\d)~(?=[%‰€a-zA-Zé])', '\\1\u00a0', str(t))
+            v = re.sub(r'(^|[\s(\[])~(?=\d)', '\\1environ ', v)
+            if v != str(t):
+                t.replace_with(NavigableString(v))
+                k += 1
+        if k:
+            open(f, 'w', encoding='utf-8').write(str(soup))
+            n += k
+    print(n, 'tildes retirés du texte')
     return n
 
 
 def tout(racine):
     racine = os.path.abspath(racine)
+    tildes(racine)
     total = 0
     fichiers = [f for f in glob.glob(os.path.join(racine, '**/*.html'), recursive=True)
                 if '/outils/' not in f and '/generateurs/' not in f and '/assets/' not in f]

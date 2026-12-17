@@ -2963,12 +2963,14 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
     '#e2ded5': '#E3DCCD', '#e2ddd2': '#E3DCCD', '#e2ded4': '#E3DCCD', '#e4e0d7': '#E3DCCD', '#d4cfc4': '#D9D2C3', '#eeeae0': '#EDE7DB', '#eee': '#EDE7DB', '#eeeeee': '#EDE7DB',
     '#ffffff': '#FFFDF8', '#fff': '#FFFDF8', '#fcfcfc': '#FFFDF8', 'white': '#FFFDF8'};
   var MOTS = {vert: '#1f7a4d', verte: '#1f7a4d', green: '#1f7a4d', bleu: '#2F6690', bleue: '#2F6690', blue: '#2F6690', rouge: '#8A1E2C', red: '#8A1E2C', orange: '#d98e04'};
+  /* problèmes sobres : textes en encre, les rouges ne restent que dans les figures */
+  var COULT = {'#8a1e2c': '#1D1B18', '#b94040': '#1D1B18', '#b3261e': '#1D1B18', '#c0392b': '#1D1B18', '#a3271b': '#1D1B18'};
   function harmoniserTexte(racine) {
     racine.querySelectorAll('[style*="color"]').forEach(function (e) {
       if (e.getAttribute('data-harmo') || (e.closest && e.closest('svg, header, button'))) return;
       e.setAttribute('data-harmo', '1');
       var st = e.getAttribute('style');
-      st = st.replace(/#[0-9a-fA-F]{3,6}\b/g, function (m) { return COUL[m.toLowerCase()] || m; });
+      st = st.replace(/#[0-9a-fA-F]{3,6}\b/g, function (m) { return COULT[m.toLowerCase()] || COUL[m.toLowerCase()] || m; });
       var mot = (e.textContent || '').trim().toLowerCase();
       if (MOTS[mot]) st = st.replace(/(^|;)\s*color\s*:[^;]*/i, '$1color:' + MOTS[mot]);
       e.setAttribute('style', st);

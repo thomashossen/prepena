@@ -526,6 +526,8 @@ CORR = {
         ("<tr><td class=\"txt-left\">Turnover threshold for the VAT basic exemption</td><td class=\"pct\">${formatMoney(D.seuilTVA)}</td></tr>",
          "<tr><td class=\"txt-left\">Turnover threshold for the VAT basic exemption</td><td class=\"pct\">${formatMoney(D.seuilTVA)}</td></tr>\n      <tr><td class=\"txt-left\" colspan=\"2\" style=\"font-weight:400;\">Unless the values in force are loaded, these rates are fictitious. In 2026: corporate income tax at the reduced rate of 15% up to €42,500 of profit, single flat-rate levy of 31.4%, micro-social contributions on BNC services of 25.6%, flat-rate income tax settlement of 2.2%, standard VAT rate of 20%, VAT basic exemption threshold of €37,500 for services.</td></tr>", 1),
     ],
+    # 'gest6' (suite, 17 décembre 2026, 11 h 19-11 h 25) : l'énoncé n° 1 reprend les valeurs en vigueur en 2026, les autres restent tirés au hasard ;
+    # corrigé rédigé en phrases liées (aucune formule enchaînée à une autre sans transition), textes dans redactions/
     'gest7': [
         # le scénario de la question suivante est un report, non une suppression ; « 100 %… le solde revenant au cycle » se contredisait
         ("La comparaison des deux scénarios de la question suivante permet de les départager : en l'absence de l'investissement, le point bas",
@@ -564,6 +566,27 @@ def appliquer(dossier, verbeux=True):
                 print(f'CORRECTION {code} : {c} occurrence(s) au lieu de {n} : {a[:60]}')
             s = s.replace(a, b)
         open(f, 'w', encoding='utf-8').write(s)
+
+
+# --- gest6 : énoncé n° 1 aux valeurs 2026 et corrigé détaillé (demande de l'auteur, 17 décembre 2026) ---
+def _lire(nom):
+    return open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'redactions', nom), encoding='utf-8').read()
+
+CORR['gest6'] += [
+    ("const tIS     = readParam('p-is',    () => randInt(150, 250) / 10);", "const tIS     = readParam('p-is',    () => currentSeed === 1 ? PRESET.is : randInt(150, 250) / 10);", 1),
+    ("const tFlat   = readParam('p-flat',  () => randInt(280, 340) / 10);", "const tFlat   = readParam('p-flat',  () => currentSeed === 1 ? PRESET.flat : randInt(280, 340) / 10);", 1),
+    ("const tMicro  = readParam('p-micro', () => randInt(210, 275) / 10);", "const tMicro  = readParam('p-micro', () => currentSeed === 1 ? PRESET.micro : randInt(210, 275) / 10);", 1),
+    ("const tIR     = readParam('p-ir',    () => randInt(10, 25) / 10);", "const tIR     = readParam('p-ir',    () => currentSeed === 1 ? PRESET.ir : randInt(10, 25) / 10);", 1),
+    ("const tTVA    = readParam('p-tva',   () => [5.5, 10, 20][randInt(0, 2)]);", "const tTVA    = readParam('p-tva',   () => currentSeed === 1 ? PRESET.tva : [5.5, 10, 20][randInt(0, 2)]);", 1),
+    ("const seuilTVA= readParam('p-seuil', () => randInt(340, 400) * 100);", "const seuilTVA= readParam('p-seuil', () => currentSeed === 1 ? PRESET.seuil : randInt(340, 400) * 100);\n    const officiel = [tIS, tFlat, tMicro, tIR, tTVA, seuilTVA].join('|') === [PRESET.is, PRESET.flat, PRESET.micro, PRESET.ir, PRESET.tva, PRESET.seuil].join('|');", 1),
+    ("benefice, netSASU, netMicro, ecart, sasuWins, beneficeAboveISCap };", "benefice, netSASU, netMicro, ecart, sasuWins, beneficeAboveISCap, officiel };", 1),
+    ("style=\"font-weight:400;\">Sauf chargement des valeurs en vigueur, ces taux sont fictifs. En 2026 : ",
+     "style=\"font-weight:400;\">${D.officiel ? `Ces taux sont ceux en vigueur en 2026 : ` : `Sauf chargement des valeurs en vigueur, ces taux sont fictifs. En 2026 : `}", 1),
+    ("style=\"font-weight:400;\">Unless the values in force are loaded, these rates are fictitious. In 2026: ",
+     "style=\"font-weight:400;\">${D.officiel ? `These are the rates in force in 2026: ` : `Unless the values in force are loaded, these rates are fictitious. In 2026: `}", 1),
+    (_lire('gest6_corrige_1_ancien.txt'), _lire('gest6_corrige_1_neuf.txt'), 1),
+    (_lire('gest6_corrige_2_ancien.txt'), _lire('gest6_corrige_2_neuf.txt'), 1),
+]
 
 
 if __name__ == '__main__':
