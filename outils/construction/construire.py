@@ -210,6 +210,9 @@ def main():
     # numéros de toutes les figures, figures interactives et tableaux, et index pour la recherche (17 décembre 2026, 22 h 00)
     import numeros_figures
     numeros_figures.tout(RACINE_SITE)
+    # fiches imprimables par chapitre : synthèse, interrogation, feuille de problèmes (17 décembre 2026, 22 h 31)
+    import fiches
+    fiches.tout(RACINE_SITE)
     import progression_donnees
     progression_donnees.tout(RACINE_SITE)
     # majuscules et particules dans le texte (ministère, Assemblée nationale, police, de Gaulle), 16 décembre 2026

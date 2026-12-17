@@ -1093,3 +1093,73 @@ table td.num,table th.num{text-align:right;white-space:nowrap;font-variant-numer
 .bulle.bulle-ref p>a[href^="#appel"]:first-child{color:var(--bordeaux);font-family:var(--sans);font-weight:600;margin-right:.45em;text-decoration:none}
 /* cellules de tableau faites d'une seule formule (ratios) : centrées (demande de l'auteur, 17 décembre 2026, 21 h 59) */
 table td.math-seule{text-align:center;vertical-align:middle;white-space:nowrap}
+/* ---------- Fiches imprimables par chapitre (17 décembre 2026) ---------- */
+.fiche-chap{margin:-6px 0 14px;font-family:var(--sans);font-size:15px;color:var(--gris)}
+.fiche-outils{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 18px}
+.fiche-autres{display:inline-flex;flex-wrap:wrap;gap:6px 14px;margin-left:auto;font-family:var(--sans);font-size:14px}
+.fiche-lien{color:var(--bordeaux);text-decoration:none}
+.fiche-intro p{color:var(--gris)}
+.fiche-h2{font-family:var(--sans);font-size:22px;margin:34px 0 10px;padding-top:12px;border-top:1px solid var(--filet)}
+.fiche-h2 .n,.fiche-h3 .n,.fiche-h4 .n{color:var(--bordeaux);margin-right:6px}
+.fiche-h3{font-family:var(--sans);font-size:17.5px;margin:22px 0 8px}
+.fiche-h4{font-family:var(--sans);font-size:15px;font-weight:600;margin:16px 0 4px}
+.fiche-h4 a{color:var(--encre);text-decoration:none}
+.fiche-h4 a:hover{color:var(--bordeaux)}
+.fiche-bloc .prose p{margin:0 0 8px}
+.fiche-cc{margin:0 0 10px;padding-left:96px;position:relative;line-height:1.55}
+.fiche-cc-val{position:absolute;left:0;top:0;width:86px;text-align:right;font-family:var(--sans);font-weight:700;color:var(--bordeaux);white-space:nowrap}
+.fiche-cc-page{font-family:var(--sans);font-size:13px;color:var(--gris);text-decoration:none;margin-left:4px}
+.fiche-multi{font-family:var(--sans);font-size:13px;color:var(--gris)}
+.fiche-l{display:none;font-family:var(--sans);font-weight:600;color:var(--bordeaux)}
+.fiche-reponses{display:none}
+.fiche-rep-liste>li{margin:0 0 12px}
+.fiche-rep-liste>li>p:first-child{margin:0 0 4px}
+.fiche-src{margin-left:8px;font-weight:400;letter-spacing:0;text-transform:none}
+.fiche-src a{color:var(--gris);text-decoration:none}
+.fiche-src-pb{margin:26px 0 -6px;font-family:var(--sans);font-size:13px;color:var(--gris)}
+.fiche-src-pb a{color:var(--gris);text-decoration:none}
+.fiche-impr-seul{display:none}
+.fiche-corr{margin:12px 0;padding:10px 14px;border:1px solid var(--filet);background:var(--papier)}
+.fiche-corr>summary{font-family:var(--sans);font-weight:600;cursor:pointer;color:var(--bordeaux)}
+nav.fiches-chapitre{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:4px 0 18px;padding:10px 14px;background:var(--encart);font-family:var(--sans);font-size:14.5px}
+nav.fiches-chapitre .fiches-lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bordeaux)}
+nav.fiches-chapitre a{color:var(--encre);text-decoration:none}
+nav.fiches-chapitre a:hover{color:var(--bordeaux)}
+.fiches-ch h2{font-family:var(--sans);font-size:19px;margin:22px 0 6px}
+.fiches-ch h2 .n{color:var(--bordeaux);margin-right:6px}
+.fiches-ch h2 a{color:var(--encre);text-decoration:none}
+.fiches-ch p{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;font-family:var(--sans);font-size:15px}
+.fiches-ch p a{color:var(--bordeaux);text-decoration:none}
+.plan-fiches{font-family:var(--sans);font-size:15px;margin:0 0 16px}
+.plan-fiches a{color:var(--bordeaux);text-decoration:none}
+@media print{
+  .fiche-outils,.fil,nav.fiches-chapitre,.qcm-score,.fiche-intro,[data-valider]{display:none!important}
+  main.contenu{max-width:none!important}
+  .fiche-imp{font-size:11pt;line-height:1.45}
+  .fiche-imp .prose p,.fiche-imp .prose li{line-height:1.45}
+  .fiche-h2{break-after:avoid;margin-top:18px}
+  .fiche-h3,.fiche-h4{break-after:avoid}
+  .fiche-cc{break-inside:avoid}
+  .fiche-bloc .prose p{orphans:3;widows:3}
+  .fiche-imp a{color:inherit}
+  /* interrogation : options en lettres, réponses sur une page séparée */
+  .fiche-interrogation .qcm{break-inside:avoid;padding:8px 0}
+  .fiche-interrogation .qopts{gap:2px}
+  .fiche-interrogation .qopt{border:0;background:none!important;padding:2px 0;min-height:0;font-size:11pt}
+  .fiche-interrogation .qopt.bon,.fiche-interrogation .qopt.mauvais{border:0}
+  .fiche-interrogation .fiche-l{display:inline}
+  .fiche-interrogation .qexp,.fiche-interrogation .qverdict,.fiche-interrogation .pg-quiz-src{display:none!important}
+  .fiche-reponses{display:block;break-before:page}
+  /* feuille : problèmes à numéro remplacés par leur adresse, corrigés sur une nouvelle page */
+  .fiche-feuille .probleme,.fiche-feuille .fiche-src-pb{display:none!important}
+  .fiche-feuille .fiche-impr-seul{display:block;margin:6px 0;font-family:var(--sans);font-size:10pt}
+  .fiche-feuille .exercice{break-inside:auto}
+  .fiche-corriges{break-before:page}
+  .fiche-corr{border:0;padding:0;background:none}
+  .fiche-corr>summary{list-style:none}
+  .fiche-corr>summary::-webkit-details-marker{display:none}
+  .fiche-corr>summary::before,.fiche-corr>summary::marker{content:none!important;display:none!important}
+  .fiche-feuille .fiche-impr-pb{margin:2px 0;padding-left:1em;text-indent:-1em}
+}
+/* mention en bas de chaque page imprimée, comme sur le site d'économétrie (marges de page CSS, Chrome et Edge 131 et suivants) */
+@page{margin:15mm 15mm 18mm;@bottom-center{content:"© Thomas Hossen · Prép’ENA";font-family:"Public Sans",sans-serif;font-size:9pt;color:#5E584F}}

@@ -42,6 +42,8 @@ def tout(racine):
         ch = d.rsplit('-', 1)[1]
         nfig = ntab = 0
         for f in sorted(glob.glob(os.path.join(d, '*.html')), key=_cle):
+            if os.path.basename(f) in ('fiche-synthese.html', 'interrogation.html', 'feuille-problemes.html'):
+                continue
             h = open(f, encoding='utf-8').read()
             if 'fig-num' not in h:
                 continue

@@ -233,7 +233,7 @@ CONCOURS = [
             ('SES B2 · Travail et emploi', ['2.1.2.2', '5.3.3.2', '2.4.3.2'], '', ''),
             ('SES C1 · Internationalisation des échanges et mondialisation', ['6', '4.2.1.1', '4.2.3.1', '5.1.1.2'], '', ''),
             ('SES C2 · Intégration européenne et politiques économiques', ['4.1.2.1', '6.2.3', '6.3.2.3', '5.4.1.3', '5.3.1.3'], '', ''),
-            ('Comptabilité A-B · Traduire l’activité et inventaire', ['2.3.2.1', '2.3.1.3'], '', ''),
+            ('Comptabilité A-B · Traduire l’activité et inventaire', ['2.3.2.1', '2.3.1.2'], '', ''),
             ('Comptabilité C-E · Performance, structure financière, coûts', ['2.3.2'], '', ''),
         ],
     },

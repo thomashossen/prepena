@@ -429,7 +429,7 @@ Q = {
      ["Les stocks n’ont aucune utilité en flux tendus", "La dépendance économique n’a que des conséquences juridiques", "Les Incoterms protègent contre les catastrophes naturelles"],
      "Le blocage d’une seule usine de capteurs a réduit la production de moteurs diesel jusqu’en Europe."),
 ],
-'2.3.1.2': [
+'2.3.1.3': [  # économie des stocks (2.3.1.2 avant l'inversion du 17 décembre 2026, 22 h 35)
     ("Pourquoi la méthode de Croston (1972) a-t-elle été corrigée par Syntetos et Boylan (SBA) ?",
      "Son estimateur du débit de demande intermittente est biaisé et tend à sur-prévoir",
      ["Elle ne traite que les demandes saisonnières", "Elle ignore les intervalles entre demandes", "Elle exige une demande sans aucune période nulle"],

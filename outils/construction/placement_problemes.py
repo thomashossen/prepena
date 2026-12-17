@@ -17,7 +17,7 @@ PLACEMENT = {
     'gest6': [('2.1.3.2', 'secteur privé')],
     # gestion et évaluation des stocks (PEPS, DEPS, CUMP, écritures d'inventaire) : après la valorisation des stocks de la page
     # des travaux d'inventaire, remontée en 2.3.1.3 (17 décembre 2026, 21 h 31), plutôt qu'après le modèle EOQ
-    'gest5': [('2.3.1.3', 'Valoriser les stocks')],
+    'gest5': [('2.3.1.2', 'Valoriser les stocks')],
     'fin2': [('2.3.2.2', 'Les soldes intermédiaires de gestion')],
     'fin1': [('2.3.2.2', "capacité d'autofinancement")],
     'fin3': [('2.3.2.3', 'vers le bilan fonctionnel')],
@@ -30,7 +30,7 @@ PLACEMENT = {
     'gest3': [('2.3.2.4', 'Seuil de rentabilité et point mort')],
     'gest4': [('2.3.2.4', 'imputation rationnelle')],
     'gest8': [('2.3.2.4', 'imputation rationnelle')],
-    'cpt1': [('2.3.1.3', 'régularisations de charges')],
+    'cpt1': [('2.3.1.2', 'régularisations de charges')],
     'mic1': [('3.1.1.3', "L'espérance d'utilité")],
     'mic2': [('3.1.1.3', 'Choisir dans le temps')],
     'mic3': [('3.1.2.3', 'équation de Slutsky')],      # variation compensatrice : compensation de Hicks (3.1.2.3)

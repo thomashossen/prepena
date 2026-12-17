@@ -528,7 +528,7 @@ Q.update({
      ["2.3 %", "7 %", "2.5 %"],
      "Les contributions valent 0.5 × 2 + 0.3 × 0 + 0.2 × 5 = 2 points."),
 ],
-'2.3.1.3': [  # travaux d'inventaire (2.3.2.5 avant le 17 décembre 2026, 21 h 31)
+'2.3.1.2': [  # travaux d'inventaire (2.3.2.5, puis 2.3.1.3, avant le 17 décembre 2026, 22 h 35)
     ("Quel principe impose de rattacher à chaque exercice les charges et les produits qui le concernent ?",
      "L'indépendance des exercices",
      ["La permanence des méthodes", "La non-compensation", "Le coût historique"],
@@ -573,7 +573,7 @@ for _k in [k for k in list(Q) if k.startswith('5.5.') or k in ('5.4.3.1', '5.4.3
     del Q[_k]
 
 # 2.3.1.3 étoffée (17 décembre 2026, 21 h 31) : stocks, valorisation, dépréciation
-Q['2.3.1.3'] += [
+Q['2.3.1.2'] += [
     ("Le stock initial vaut 40 000 euros, les achats 300 000 euros et le stock final 55 000 euros. Quel est le coût d'achat des marchandises vendues ?",
      "285 000 euros",
      ["315 000 euros", "395 000 euros", "245 000 euros"],
