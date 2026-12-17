@@ -220,7 +220,13 @@ Un individu actualise selon $U_0=u(c_0)+\beta\sum_{t\geq 1}\delta^tu(c_t)$, avec
 \end{proposition}
 
 \begin{proof}
-Vues de la date 0, les deux options valent $\beta\delta^tx$ et $\beta\delta^{t+1}y$; la seconde est préférée si $\beta\delta^{t+1}y>\beta\delta^tx$, soit $\delta y>x$. Arrivé à la date $t$, l'individu compare $x$, reçu immédiatement, à $\beta\delta y$, reçu à la période suivante: il préfère $x$ si $x>\beta\delta y$. Les deux conditions sont simultanément vérifiées lorsque $\frac{1}{\delta}<\frac{y}{x}<\frac{1}{\beta\delta}$. Si $\beta=1$, les deux conditions deviennent $\delta y>x$ et $x>\delta y$, incompatibles.
+Comparons d'abord les deux options telles que l'individu les évalue à la date 0. La somme $x$, reçue à la date $t\geq1$, entre dans la somme $\beta\sum_{t\geq1}\delta^tu(c_t)$ avec le poids $\beta\delta^t$; la somme $y$, reçue une période plus tard, reçoit le poids $\beta\delta^{t+1}$. L'utilité étant linéaire, les deux options valent donc respectivement $\beta\delta^tx$ et $\beta\delta^{t+1}y$, et l'individu préfère la plus tardive lorsque:
+$$\beta\delta^{t+1}y>\beta\delta^tx$$
+En divisant les deux membres par $\beta\delta^t$, qui est strictement positif, cette condition devient $\delta y>x$, c'est-à-dire $\frac{y}{x}>\frac{1}{\delta}$.
+
+Plaçons-nous maintenant à la date $t$. La somme $x$ est devenue immédiate et compte sans actualisation, tandis que $y$, reçue à la période suivante, est affectée du poids $\beta\delta$. L'individu préfère alors la somme la plus précoce lorsque $x>\beta\delta y$, c'est-à-dire, en divisant par $\beta\delta x>0$, lorsque $\frac{y}{x}<\frac{1}{\beta\delta}$.
+
+Il renverse donc son choix lorsque les deux conditions sont réunies, c'est-à-dire lorsque $\frac{1}{\delta}<\frac{y}{x}<\frac{1}{\beta\delta}$. Cet intervalle n'est pas vide, puisque $\beta<1$ entraîne $\frac{1}{\beta\delta}>\frac{1}{\delta}$. En revanche, si $\beta=1$, ses deux bornes sont égales à $\frac{1}{\delta}$: les deux conditions deviennent $\frac{y}{x}>\frac{1}{\delta}$ et $\frac{y}{x}<\frac{1}{\delta}$, qui ne peuvent être vraies en même temps, et le choix fait à la date 0 n'est jamais remis en cause.
 \end{proof}
 
 L'exemple du texte s'en déduit. Avec un facteur d'escompte journalier $\delta$ très proche de 1 et $\beta=0.9$, l'individu préfère 100~euros aujourd'hui à 110~euros demain, puisque $0.9\times 110=99<100$, mais 110~euros dans 53 semaines à 100~euros dans 52 semaines, puisque $\frac{110}{100}>\frac{1}{\delta}$: le biais pour le présent ne frappe que l'arbitrage qui engage la période courante.

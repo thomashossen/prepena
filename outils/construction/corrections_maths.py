@@ -132,7 +132,8 @@ def appliquer(s, ident):
     corr = corr or []
     v, orig = vue(s)
     for a, b, n in corr:
-        a2, b2 = _jetons(a), _jetons(b)
+        # « RAW: » : texte déjà sous la forme de travail (formules ⟦…⟧ contenant elles-mêmes des $ dans des \text{…})
+        a2, b2 = (a[4:] if a.startswith('RAW:') else _jetons(a)), _jetons(b)
         k = v.count(a2)
         if k != n:
             AVERTISSEMENTS.append(f'corrections_maths {ident} : {k} occurrence(s) au lieu de {n} pour « {a[:70]} »')
@@ -404,3 +405,12 @@ AJOUT_QCM = {
          r'L’erreur-type vaut $20/\sqrt{400}=1$ ; on la multiplie par le quantile 1,96.'),
     ],
 }
+
+
+# Résultats démontrés dans le texte courant mis en forme de propositions, suivies d'une démonstration repliable rédigée
+# (demande de l'auteur, 17 décembre 2026, 11 h 13 et 11 h 28).
+def _red(nom):
+    return open(os.path.join(ICI, 'redactions', nom), encoding='utf-8').read().rstrip('\n')
+
+CORR.setdefault('1.4.1.2', []).append(('RAW:' + _red('diag_1412_ancien.txt'), _red('diag_1412_neuf.txt'), 1))
+CORR.setdefault('1.4.2.2', []).append((_red('recurrence_1422_ancien.txt'), _red('recurrence_1422_neuf.txt'), 1))

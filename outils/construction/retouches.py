@@ -150,3 +150,45 @@ def _redaction(nom):
     return open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'redactions', nom), encoding='utf-8').read()
 
 R.append((_redaction('mm_4131_ancien.tex'), _redaction('mm_4131_neuf.tex'), 1))
+
+# Résultats démontrés dans le texte courant mis en forme de propositions, avec démonstrations rédigées (demande de l'auteur,
+# 17 décembre 2026, 11 h 28). Erreurs avérées corrigées au passage (journal) : 4.1.3.3, récurrence de l'emprunt à annuités
+# constantes (les deux dernières lignes revenaient de l'exposant k à k − 1) ; 4.1.3.4, « V_{n+1} = λV_n + μ − λx* − μ » puis
+# « V_{n+1} = λ(V_n − x*) » au lieu de V_{n+1} − x*.
+R.append((_redaction('aoa_4131_ancien.tex'), _redaction('aoa_4131_neuf.tex'), 1))
+R.append((_redaction('annuites_4133_ancien.tex'), _redaction('annuites_4133_neuf.tex'), 1))
+R.append((_redaction('placement_4134_ancien.tex'), _redaction('placement_4134_neuf.tex'), 1))
+R.append((_redaction('parite_4312_ancien.tex'), _redaction('parite_4312_neuf.tex'), 1))
+# 5.1.1.1 : taux de croissance annuel moyen mis en proposition (et « K^{1/T} » écrit pour k corrigé).
+R.append((_redaction('tcam_5111_ancien.tex'), _redaction('tcam_5111_neuf.tex'), 1))
+# 5.2.2.1 : équation de Bellman du modèle canonique des cycles réels mise en proposition ; la dérivation existante, déjà détaillée,
+# devient sa démonstration.
+R.append((r"Notons que $(K_0,A_0)$ constitue un \textbf{état suffisant}",
+          r"""Le résultat central de cette approche récursive est le suivant:
+\begin{proposition}[Équation de Bellman du modèle canonique]
+La fonction valeur du ménage représentatif vérifie, pour tout état initial $(K_0,A_0)$:
+$$V(K_0,A_0)=\max_{(N_0,\,K_1)}\Big\{u(C_0,1-N_0)+\beta\,\E{V(K_1,A_1)\,\big|\,(K_0,A_0)}\Big\}$$
+où la consommation $C_0=A_0K_0^{\alpha}N_0^{1-\alpha}+(1-\delta)K_0-K_1$ est déterminée par la contrainte de ressources.
+\end{proposition}
+\begin{proof}
+La démonstration consiste à séparer, dans la somme infinie des utilités, la période courante de toutes les suivantes, puis à reconnaître dans la valeur des périodes suivantes la même fonction valeur, évaluée en l'état atteint à la date 1.
+
+Notons que $(K_0,A_0)$ constitue un \textbf{état suffisant}""", 1))
+R.append((r"""La troisième reconnaît dans ce dernier la définition de la fonction valeur évaluée en $(K_1,A_1)$.
+\end{itemize}""", r"""La troisième reconnaît dans ce dernier la définition de la fonction valeur évaluée en $(K_1,A_1)$.
+\end{itemize}
+\end{proof}""", 1))
+
+# 4.3.1.2 (demande de l'auteur, 17 décembre 2026, 11 h 28) : le calcul du prix d'une option dans le modèle binomial à une
+# période devient une proposition suivie de sa démonstration rédigée ; erreur de signe corrigée au passage (le
+# dénominateur de B valait S_u - S_d, et non S_d - S_u)
+R.append((_redaction('crr_4312_ancien.tex'), _redaction('crr_4312_neuf.tex'), 1))
+
+# 5.2.2.1 (même demande) : la résolution du programme du ménage dans le modèle de cycles réels devient une proposition
+# (condition intratemporelle et équation d'Euler) suivie de sa démonstration, qui reprend le texte de la page
+R.append(("Résolvons à présent cette équation.", _redaction('rbc_5221_debut_neuf.tex'), 1))
+R.append((_redaction('rbc_5221_fin_ancien.tex'), _redaction('rbc_5221_fin_neuf.tex'), 1))
+
+# Auteur « République française » remplacé par « Légifrance » (demande de l'auteur, 17 décembre 2026, 13 h 22) :
+# la phrase ne peut plus dire « créé par la Légifrance »
+R.append((r"le plan d'épargne retraite (PER) créé par la \cite{LoiPACTE2019},", r"le plan d'épargne retraite (PER) créé par la loi PACTE du 22 mai 2019, consultable sur \cite{LoiPACTE2019},", 1))

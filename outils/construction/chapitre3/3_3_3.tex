@@ -19,7 +19,11 @@ Avec un coût $C(q)=F+cq$ pour $q>0$ et $C(0)=0$, où $F,c>0$, la fonction de co
 \end{proposition}
 
 \begin{proof}
-Chaque entreprise active supporte le coût fixe: le coût total de $m$ entreprises vaut $mF+c\sum_jq_j=mF+cQ$, strictement supérieur au coût d'une seule dès que $m\geq2$. Au prix $c$, la recette $cQ$ couvre les coûts variables mais pas le coût fixe. Un prix égal au coût moyen, $c+\frac{F}{Q}$, équilibre les comptes; comme il dépasse le coût marginal, il exclut des consommateurs prêts à payer plus que ce que coûte leur consommation, ce qui crée une perte sèche.
+Montrons d'abord la sous-additivité. Si la production $Q$ est répartie entre $m$ entreprises actives produisant les quantités $q_1,\dots,q_m$ strictement positives, chacune supporte le coût fixe $F$ et le coût variable $cq_j$. Le coût total vaut donc:
+$$\sum_{j=1}^m\left(F+cq_j\right)=mF+c\sum_{j=1}^mq_j=mF+cQ$$
+Dès que $m\geq2$, ce coût dépasse de $(m-1)F>0$ celui d'une entreprise unique, $F+cQ$: il est moins coûteux de confier toute la production à une seule entreprise.
+
+Au prix $p=c$, la recette de l'entreprise, $cQ$, couvre exactement ses coûts variables mais pas son coût fixe: elle subit un déficit égal à $F$, que la puissance publique doit combler si elle veut maintenir ce prix, qui maximise le surplus. Pour équilibrer ses comptes, l'entreprise doit au contraire vendre au coût moyen, $c+\frac{F}{Q}$; à ce prix, la quantité demandée vaut $D(p_m)$, d'où la condition $p_m=c+\frac{F}{D(p_m)}$. Ce prix dépassant le coût marginal $c$, il exclut des consommateurs prêts à payer plus que ce que coûte la production de leur consommation: ces échanges perdus constituent une perte sèche.
 \end{proof}
 
 \begin{proposition}[Tarification de Ramsey-Boiteux]
@@ -31,7 +35,15 @@ où $\varepsilon_j$ est l'élasticité-prix de la demande du bien $j$ et $\lambd
 \end{proposition}
 
 \begin{proof}
-Notons $S_j(p_j)$ le surplus des consommateurs du bien $j$, dont la dérivée vaut $-D_j(p_j)$. Le surplus total est $\sum_j\left[S_j(p_j)+(p_j-c_j)D_j(p_j)\right]-F$, et la contrainte s'écrit $\sum_j(p_j-c_j)D_j(p_j)-F\geq0$. Le lagrangien $\sum_j\left[S_j+(1+\lambda)(p_j-c_j)D_j\right]-(1+\lambda)F$ a pour dérivée par rapport à $p_j$: $-D_j+(1+\lambda)\left[D_j+(p_j-c_j)D_j'\right]$. En l'annulant, $(p_j-c_j)D_j'=-\frac{\lambda}{1+\lambda}D_j$, et en divisant par $-p_jD_j'$, on obtient la formule annoncée, puisque $|\varepsilon_j|=-\frac{p_jD_j'}{D_j}$. Si les recettes au coût marginal suffisaient, la contrainte serait inactive, $\lambda=0$ et les prix seraient égaux aux coûts marginaux.
+Notons $S_j(p_j)=\int_{p_j}^{+\infty}D_j(x)\,\mathrm dx$ le surplus des consommateurs du bien $j$; d'après le théorème fondamental de l'analyse, sa dérivée vaut $-D_j(p_j)$. Le surplus total est la somme des surplus des consommateurs et du profit de l'entreprise, c'est-à-dire $\sum_j\left[S_j(p_j)+(p_j-c_j)D_j(p_j)\right]-F$, et la contrainte d'équilibre budgétaire impose que le profit soit positif ou nul: $\sum_j(p_j-c_j)D_j(p_j)-F\geq0$.
+
+Pour maximiser le surplus total sous cette contrainte, on introduit un multiplicateur $\lambda\geq0$ et le lagrangien, somme de l'objectif et de $\lambda$ fois la contrainte:
+$$\mathcal L=\sum_j\left[S_j(p_j)+(1+\lambda)(p_j-c_j)D_j(p_j)\right]-(1+\lambda)F$$
+Les demandes étant indépendantes, le prix $p_j$ n'intervient que dans le $j$-ième terme de la somme. La dérivée du lagrangien par rapport à $p_j$ vaut donc:
+$$\frac{\partial\mathcal L}{\partial p_j}=-D_j+(1+\lambda)\left[D_j+(p_j-c_j)D_j'\right]=\lambda D_j+(1+\lambda)(p_j-c_j)D_j'$$
+En l'annulant, on obtient $(1+\lambda)(p_j-c_j)D_j'=-\lambda D_j$, c'est-à-dire $(p_j-c_j)D_j'=-\frac{\lambda}{1+\lambda}D_j$. Pour faire apparaître l'élasticité, divisons les deux membres par $-p_jD_j'$, qui est positif:
+$$\frac{p_j-c_j}{p_j}=\frac{\lambda}{1+\lambda}\times\frac{D_j}{-p_jD_j'}=\frac{\lambda}{1+\lambda}\,\frac{1}{|\varepsilon_j|}$$
+puisque $|\varepsilon_j|=-\frac{p_jD_j'}{D_j}$. La marge relative est donc inversement proportionnelle à l'élasticité: pour couvrir le coût fixe en détruisant le moins de surplus possible, on fait porter la charge sur les biens dont la demande réagit peu au prix. Enfin, si les recettes au coût marginal suffisaient à couvrir le coût fixe, la contrainte ne serait pas saturée, le multiplicateur serait nul et chaque prix serait égal au coût marginal.
 \end{proof}
 
 \paragraph{Réguler le prix: coût du service ou plafond de prix}
@@ -47,7 +59,13 @@ Une entreprise régulée produit une quantité donnée $q$ au coût unitaire $c_
 \end{proposition}
 
 \begin{proof}
-Avec le coût du service, le profit de l'entreprise est la marge fixe diminuée du coût de l'effort, qu'elle minimise en choisissant $e=0$: toute réduction des coûts profite aux usagers par la baisse du prix. Avec un plafond $\bar p$, le profit vaut $(\bar p-c_0+e)q-\psi(e)$, maximal lorsque $\psi'(e)=q$. L'effort socialement efficace maximise l'économie de coût diminuée du coût de l'effort, $eq-\psi(e)$, et vérifie la même condition: le plafond de prix fait de l'entreprise le créancier résiduel de ses gains de productivité.
+Sous la régulation par le coût du service, le prix est fixé au coût constaté, augmenté d'une marge fixe. Toute réduction du coût unitaire obtenue par un effort $e$ se traduit donc intégralement par une baisse du prix, si bien que le profit de l'entreprise se réduit à la marge fixe, diminuée du coût de l'effort $\psi(e)$. Comme $\psi$ est croissante sur $\mathbb R_+$ et nulle en 0, ce profit est maximal pour $e=0$: l'entreprise n'a aucun intérêt à réduire ses coûts, dont la baisse profiterait entièrement aux usagers.
+
+Sous un plafond de prix $\bar p$ fixé à l'avance, le prix ne dépend plus du coût constaté, et l'entreprise garde pour elle les économies qu'elle réalise. Son profit vaut:
+$$\Pi(e)=\left(\bar p-c_0+e\right)q-\psi(e)$$
+Cette fonction est strictement concave, puisque $\psi$ est strictement convexe; elle est donc maximale au point où sa dérivée, $q-\psi'(e)$, s'annule, c'est-à-dire lorsque $\psi'(e)=q$.
+
+Pour la collectivité, l'effort efficace est celui qui maximise l'économie de coût qu'il procure, $eq$, diminuée de ce qu'il coûte, $\psi(e)$. La fonction $eq-\psi(e)$ est maximale lorsque $q-\psi'(e)=0$, c'est-à-dire exactement à la même condition $\psi'(e^*)=q$: le plafond de prix, en rendant l'entreprise bénéficiaire de ses gains de productivité, la conduit à choisir l'effort efficace.
 \end{proof}
 
 Le plafond de prix a pour contrepartie la rente qu'il laisse à l'entreprise lorsque ses coûts baissent plus que prévu. Si le régulateur révise le plafond à chaque période en fonction des coûts constatés, l'entreprise anticipe que ses efforts seront confisqués et réduit son effort à l'approche de la révision: c'est l'effet de cliquet, qui explique la durée pluriannuelle des périodes de régulation.
@@ -65,7 +83,13 @@ Un monopole naturel de coût $C(q)=F+cq$ fait face à une demande décroissante 
 \end{proposition}
 
 \begin{proof}
-Un candidat qui s'engage sur un prix inférieur à $p_m$ fait des pertes, puisque sa recette ne couvre pas son coût; il ne le fait donc pas. Si l'offre gagnante était supérieure à $p_m$, l'exploitant réaliserait un profit positif, et un concurrent pourrait l'emporter en proposant un prix légèrement inférieur tout en restant bénéficiaire. Le seul prix d'équilibre est donc $p_m$: la concurrence ex ante entre candidats conduit à la tarification au coût moyen sans régulation des prix ex post.
+Raisonnons sur l'offre gagnante $p$ et montrons qu'elle ne peut être ni inférieure ni supérieure à $p_m$.
+
+Supposons d'abord $p<p_m$. Par définition de $p_m$, plus petit prix qui couvre le coût moyen, la recette $pD(p)$ est alors inférieure au coût $F+cD(p)$: l'exploitant ferait des pertes. Aucun candidat rationnel ne s'engage sur un tel prix.
+
+Supposons maintenant $p>p_m$, avec un prix qui couvre strictement le coût moyen. L'exploitant réaliserait alors un profit strictement positif. Mais un autre candidat, disposant de la même technologie, pourrait proposer un prix légèrement inférieur à $p$, toujours supérieur au coût moyen: il l'emporterait et resterait bénéficiaire. Une offre gagnante supérieure à $p_m$ ne résiste donc pas à la concurrence des autres candidats, puisqu'ils sont au moins deux et ne s'entendent pas.
+
+Le seul prix qui ne peut être ni abaissé ni relevé est donc $p_m$: l'enchère conduit l'exploitant à pratiquer la tarification au coût moyen, sans qu'il soit nécessaire de réguler ses prix une fois le marché attribué.
 \end{proof}
 
 Le résultat repose sur des engagements complets et exécutoires: lorsque le contrat porte sur plusieurs décennies, la demande, les coûts et les besoins d'investissement évoluent d'une manière que le contrat ne peut pas prévoir, et la renégociation se fait en tête-à-tête avec l'exploitant en place, ce qui limite la portée de la proposition.
@@ -130,7 +154,9 @@ Un nombre impair $n$ d'électeurs choisissent une option sur un intervalle de $\
 \end{proposition}
 
 \begin{proof}
-Soit $y>x_m$. Les électeurs dont le pic est inférieur ou égal à $x_m$ sont au moins $\frac{n+1}{2}$, par définition de la médiane. Pour chacun d'eux, $x_i\leq x_m<y$, et son utilité est strictement décroissante sur $[x_i,+\infty[$: il préfère $x_m$ à $y$. Une majorité préfère donc $x_m$ à $y$; le raisonnement est symétrique pour $y<x_m$. Comme $x_m$ bat toute autre option, la relation majoritaire ne peut pas présenter de cycle passant par $x_m$.
+Soit $y$ une option différente de $x_m$, et supposons d'abord $y>x_m$. Par définition de la médiane, au moins $\frac{n+1}{2}$ électeurs ont un pic inférieur ou égal à $x_m$. Pour chacun d'eux, on a $x_i\leq x_m<y$; comme son utilité décroît strictement au-delà de son pic, elle prend en $x_m$ une valeur strictement plus grande qu'en $y$, puisque $x_m$ est plus proche de $x_i$ que $y$ sur la portion décroissante. Chacun de ces électeurs préfère donc $x_m$ à $y$, et ils forment une majorité stricte des $n$ électeurs, $n$ étant impair.
+
+Le cas $y<x_m$ se traite de la même manière, en considérant les au moins $\frac{n+1}{2}$ électeurs dont le pic est supérieur ou égal à $x_m$: pour eux, $y<x_m\leq x_i$, et leur utilité, strictement croissante jusqu'à leur pic, est plus grande en $x_m$ qu'en $y$. Dans les deux cas, une majorité préfère $x_m$: cette option bat toutes les autres au vote majoritaire, et c'est donc un vainqueur de Condorcet.
 \end{proof}
 
 Le théorème, établi par \cite{Black1948}, cesse de valoir lorsque les options ont plusieurs dimensions: il n'existe alors en général pas de vainqueur de Condorcet, et le paradoxe de Condorcet réapparaît.
@@ -148,7 +174,13 @@ $n\geq2$ groupes se disputent une rente de valeur $V$ en y consacrant des dépen
 \end{proposition}
 
 \begin{proof}
-Notons $X_{-i}$ la dépense des autres groupes. Le gain espéré du groupe $i$, $V\frac{x_i}{x_i+X_{-i}}-x_i$, est strictement concave en $x_i$, de dérivée $V\frac{X_{-i}}{(x_i+X_{-i})^2}-1$. À l'équilibre symétrique, $X_{-i}=(n-1)x$ et la condition $V\frac{(n-1)x}{(nx)^2}=1$ donne $x^*=\frac{(n-1)V}{n^2}$; la dépense totale vaut $nx^*=\frac{n-1}{n}V$.
+Fixons les dépenses des autres groupes et notons $X_{-i}$ leur somme. Le gain espéré du groupe $i$ est la valeur de la rente multipliée par sa probabilité de l'obtenir, diminuée de sa dépense:
+$$G_i(x_i)=V\,\frac{x_i}{x_i+X_{-i}}-x_i$$
+Sa dérivée vaut $V\frac{(x_i+X_{-i})-x_i}{(x_i+X_{-i})^2}-1=V\frac{X_{-i}}{(x_i+X_{-i})^2}-1$; elle est décroissante en $x_i$, si bien que $G_i$ est concave et que la meilleure dépense annule cette dérivée.
+
+À l'équilibre symétrique, tous les groupes dépensent le même montant $x$, si bien que $X_{-i}=(n-1)x$ et $x_i+X_{-i}=nx$. La condition d'optimalité devient:
+$$V\,\frac{(n-1)x}{(nx)^2}=1\qquad\text{c'est-à-dire}\qquad V\,\frac{n-1}{n^2x}=1$$
+d'où $x^*=\frac{(n-1)V}{n^2}$. La dépense totale vaut alors $nx^*=\frac{n-1}{n}V$. Lorsque $n$ augmente, la fraction $\frac{n-1}{n}=1-\frac{1}{n}$ tend vers 1: les dépenses engagées pour obtenir la rente finissent par en égaler la valeur, qui est ainsi entièrement dissipée.
 \end{proof}
 
 Ce modèle de concours, dû à \cite{Tullock1980}, donne un fondement à l'intuition de 1967: lorsque les groupes sont nombreux, les ressources consacrées à la conquête de la rente en dissipent presque toute la valeur, si bien que le coût social d'une rente créée par la réglementation approche la somme du triangle de Harberger et du rectangle de la rente.
@@ -223,7 +255,17 @@ Au-delà d'un seuil $\bar z$, les revenus suivent une loi de Pareto de paramètr
 \end{proposition}
 
 \begin{proof}
-Le revenu moyen au-dessus du seuil vaut $z_m=\int_{\bar z}^{+\infty}z\,\frac{a\bar z^a}{z^{a+1}}\,\mathrm dz=a\bar z^a\left[\frac{z^{1-a}}{1-a}\right]_{\bar z}^{+\infty}=\frac{a}{a-1}\,\bar z$, l'intégrale convergeant parce que $a>1$. Relevons le taux marginal de $\mathrm d\tau$ au-dessus du seuil, pour $N$ contribuables. L'effet mécanique, à comportements inchangés, accroît la recette de $N\,\mathrm d\tau\,(z_m-\bar z)$. L'effet de comportement réduit chaque revenu de $e\,z\,\frac{\mathrm d\tau}{1-\tau}$, ce qui diminue la recette de $N\,\tau\,e\,z_m\,\frac{\mathrm d\tau}{1-\tau}$. Au taux optimal, les deux effets se compensent: $\frac{\tau}{1-\tau}=\frac{z_m-\bar z}{e\,z_m}=\frac{1}{a\,e}$, puisque $\frac{z_m-\bar z}{z_m}=\frac{1}{a}$, d'où $\tau^*=\frac{1}{1+ae}$.
+Calculons d'abord le revenu moyen des contribuables situés au-dessus du seuil. C'est l'espérance d'une variable de densité $f$ sur $[\bar z,+\infty[$:
+$$z_m=\int_{\bar z}^{+\infty}z\,\frac{a\bar z^a}{z^{a+1}}\,\mathrm dz=a\bar z^a\int_{\bar z}^{+\infty}z^{-a}\,\mathrm dz=a\bar z^a\left[\frac{z^{1-a}}{1-a}\right]_{\bar z}^{+\infty}=\frac{a}{a-1}\,\bar z$$
+L'intégrale converge parce que $a>1$: le terme $z^{1-a}$ tend alors vers zéro en $+\infty$, et il ne reste que la contribution de la borne $\bar z$, $-\frac{\bar z^{1-a}}{1-a}=\frac{\bar z^{1-a}}{a-1}$. On en déduit une relation qui servira plus bas: $\frac{z_m-\bar z}{z_m}=1-\frac{a-1}{a}=\frac{1}{a}$.
+
+Relevons maintenant le taux marginal de $\mathrm d\tau$ au-dessus du seuil, pour les $N$ contribuables concernés, et décomposons la variation de la recette en deux effets. L'effet mécanique est celui qu'on obtiendrait si personne ne modifiait son revenu: chaque contribuable paie $\mathrm d\tau$ de plus sur la part de son revenu qui dépasse le seuil, soit en moyenne $\mathrm d\tau\,(z_m-\bar z)$, et la recette augmente de $N\,\mathrm d\tau\,(z_m-\bar z)$.
+
+L'effet de comportement vient de ce que les contribuables réduisent leur revenu imposable. Le taux net $1-\tau$ baisse de $\mathrm d\tau$, c'est-à-dire de $\frac{\mathrm d\tau}{1-\tau}$ en proportion; avec une élasticité $e$, chaque revenu $z$ baisse donc de $e\,z\,\frac{\mathrm d\tau}{1-\tau}$. Chaque euro de revenu perdu au-dessus du seuil fait perdre $\tau$ de recette, si bien que la recette diminue en moyenne de $N\,\tau\,e\,z_m\,\frac{\mathrm d\tau}{1-\tau}$.
+
+Au taux qui maximise la recette, une petite variation du taux ne la modifie plus: les deux effets se compensent exactement. On obtient, après simplification par $N\,\mathrm d\tau$:
+$$z_m-\bar z=\frac{\tau}{1-\tau}\,e\,z_m\qquad\text{c'est-à-dire}\qquad\frac{\tau}{1-\tau}=\frac{z_m-\bar z}{e\,z_m}=\frac{1}{a\,e}$$
+d'après la relation établie au début. Il reste à résoudre en $\tau$: $a\,e\,\tau=1-\tau$, soit $\tau(1+ae)=1$, d'où $\tau^*=\frac{1}{1+ae}$. Le taux optimal est d'autant plus faible que les revenus réagissent fortement à l'impôt ($e$ élevé) ou que la queue de la distribution est mince ($a$ élevé).
 \end{proof}
 
 La figure interactive suivante représente la recette prélevée sur les hauts revenus en fonction du taux marginal supérieur, pour une élasticité et un paramètre de Pareto réglables: le sommet de la courbe est le taux de la proposition.

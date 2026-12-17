@@ -26,7 +26,13 @@ k\geq\frac{\varepsilon x^2}{2(1-\varepsilon x)}.
 \end{proposition}
 
 \begin{proof}
-La demande linéaire donne $q_1=q_0(1-\varepsilon x)$. Le surplus total perdu sur les unités qui ne sont plus vendues est le triangle $\frac{1}{2}(p_1-p_0)(q_0-q_1)=\frac{1}{2}\,\varepsilon x^2p_0q_0$. Le gain d'efficacité porte sur les unités encore produites: $(c_0-c_1)q_1=k\,c_0\,q_0(1-\varepsilon x)$. Comme $p_0=c_0$, le surplus total augmente si $k\,c_0q_0(1-\varepsilon x)\geq\frac{1}{2}\varepsilon x^2c_0q_0$, d'où la condition.
+Calculons d'abord la baisse des quantités. La demande étant linéaire, l'élasticité $\varepsilon$ mesurée au prix $p_0$ indique que la quantité baisse de $\varepsilon$ pour cent lorsque le prix augmente de un pour cent; une hausse relative $x$ du prix réduit donc la quantité de $\varepsilon x$ en proportion, et $q_1=q_0(1-\varepsilon x)$.
+
+La concentration a ensuite deux effets de sens opposés sur le surplus total. D'un côté, elle supprime les échanges des unités comprises entre $q_1$ et $q_0$: avant la concentration, ces unités étaient vendues au coût, et leur valeur pour les acheteurs dépassait ce coût. La perte correspondante est le triangle de base $q_0-q_1=\varepsilon x\,q_0$ et de hauteur $p_1-p_0=x\,p_0$:
+$$\frac{1}{2}\,(p_1-p_0)(q_0-q_1)=\frac{1}{2}\,x\,p_0\times\varepsilon x\,q_0=\frac{1}{2}\,\varepsilon x^2\,p_0q_0$$
+De l'autre côté, la concentration fait baisser le coût de chacune des unités qui continuent d'être produites. Ce gain d'efficacité vaut la baisse du coût unitaire multipliée par la quantité produite, soit $(c_0-c_1)\,q_1=k\,c_0\,q_0(1-\varepsilon x)$.
+
+Le surplus total augmente si le gain l'emporte sur la perte. Comme $p_0=c_0$, les deux termes contiennent le facteur commun $c_0q_0$, et la condition $k\,c_0q_0(1-\varepsilon x)\geq\frac{1}{2}\varepsilon x^2c_0q_0$ se simplifie en $k(1-\varepsilon x)\geq\frac{1}{2}\varepsilon x^2$. Il suffit de diviser par $1-\varepsilon x$, positif puisque $q_1>0$, pour obtenir la condition annoncée. Elle montre qu'une faible baisse de coût suffit à compenser une hausse de prix modérée, la perte sèche étant du second ordre en $x$.
 \end{proof}
 
 Avec une élasticité égale à 1, une hausse de prix de 10~\%{} est compensée, du point de vue du surplus total, par une baisse de coût de $\frac{0.01}{2\times0.9}\approx0.56$~\%{}: la perte sèche est d'ordre deux en $x$, le gain d'efficacité d'ordre un en $k$. C'est l'argument de \cite{Williamson1968}, sur lequel l'école de Chicago a fondé sa défense des gains d'efficacité. Il repose sur le critère du surplus total; le droit européen retient celui du bien-être des consommateurs, qui exige que les gains d'efficacité soient répercutés sur les prix: au sens de cette proposition, la hausse de prix elle-même est alors exclue.
@@ -57,7 +63,15 @@ Sur un marché de $n$ entreprises de parts $s_1,\ldots,s_n$ exprimées en pource
 \end{proposition}
 
 \begin{proof}
-1. Par l'inégalité de Cauchy-Schwarz, $\left(\sum_is_i\right)^2\leq n\sum_is_i^2$, soit $100^2\leq n\,HHI$, avec égalité si et seulement si les $s_i$ sont égaux. Comme $s_i^2\leq100\,s_i$, $HHI\leq100\sum_is_i=10\,000$, avec égalité pour un monopole. 2. Le terme $s_i^2+s_j^2$ devient $(s_i+s_j)^2=s_i^2+s_j^2+2s_is_j$, les autres termes étant inchangés. 3. La proposition sur l'équilibre de Cournot établie en 3.4.2.2 donne, avec des parts en fraction $\sigma_i=\frac{s_i}{100}$, $\frac{P-c_i}{P}=\frac{\sigma_i}{|\varepsilon|}$; en pondérant par $\sigma_i$ et en sommant, $\sum_i\sigma_i\frac{P-c_i}{P}=\frac{\sum_i\sigma_i^2}{|\varepsilon|}=\frac{HHI}{10\,000\,|\varepsilon|}$.
+Établissons d'abord l'encadrement. Les parts étant exprimées en pourcentage, leur somme vaut 100. L'inégalité de Cauchy-Schwarz, appliquée aux vecteurs $(1,\ldots,1)$ et $(s_1,\ldots,s_n)$, donne:
+$$\left(\sum_is_i\right)^2\leq\left(\sum_i1^2\right)\left(\sum_is_i^2\right)=n\,HHI$$
+soit $10\,000\leq n\,HHI$, c'est-à-dire $HHI\geq\frac{10\,000}{n}$, avec égalité si et seulement si les deux vecteurs sont proportionnels, c'est-à-dire si toutes les parts sont égales. Pour la borne supérieure, chaque part est comprise entre 0 et 100, donc $s_i^2\leq100\,s_i$; en sommant, $HHI\leq100\sum_is_i=10\,000$, avec égalité lorsqu'une seule entreprise détient tout le marché. Enfin, si les $n$ parts sont égales, $HHI=\frac{10\,000}{n}$, si bien que $n=\frac{10\,000}{HHI}$: le rapport $\frac{10\,000}{HHI}$ donne le nombre d'entreprises de même taille qui produiraient la même concentration.
+
+Pour le deuxième point, une fusion ne modifie que les termes des deux entreprises concernées. Avant la fusion, elles contribuent à l'indice pour $s_i^2+s_j^2$; après, l'entité fusionnée contribue pour $(s_i+s_j)^2=s_i^2+s_j^2+2s_is_j$, tous les autres termes étant inchangés. L'indice augmente donc de $2s_is_j$.
+
+Pour le troisième point, notons $\sigma_i=\frac{s_i}{100}$ les parts exprimées en fraction. La proposition sur l'équilibre de Cournot, établie en 3.4.2.2, donne l'indice de Lerner de chaque entreprise: $\frac{P-c_i}{P}=\frac{\sigma_i}{|\varepsilon|}$. En multipliant par $\sigma_i$ et en sommant sur les entreprises, on obtient la moyenne pondérée:
+$$\sum_i\sigma_i\,\frac{P-c_i}{P}=\frac{\sum_i\sigma_i^2}{|\varepsilon|}=\frac{1}{|\varepsilon|}\sum_i\frac{s_i^2}{10\,000}=\frac{HHI}{10\,000\,|\varepsilon|}$$
+Le pouvoir de marché moyen du secteur est donc proportionnel à sa concentration, ce qui justifie l'usage de l'indice par les autorités de concurrence.
 \end{proof}
 
 La deuxième propriété explique le calcul du « delta » par les autorités de concurrence: une fusion entre deux entreprises de 20~\%{} accroît l'indice de 800~points. Elle suppose toutefois que l'entité fusionnée conserve la somme des parts de ses composantes, ce que les modèles d'oligopole contredisent souvent, comme le montre la page suivante.
@@ -101,7 +115,11 @@ Deux entreprises ont formé une entente qui rapporte à chacune un gain $G$. San
 \end{proposition}
 
 \begin{proof}
-1. Si l'autre entreprise se tait, se taire coûte en espérance $\rho F$ et dénoncer ne coûte rien: dénoncer est strictement préférable, puisque $\rho>0$. Si l'autre dénonce, se taire coûte $F$ et dénoncer coûte en espérance $\frac{1}{2}\times0+\frac{1}{2}(1-r)F=\frac{(1-r)F}{2}<F$: dénoncer est encore strictement préférable. 2. À l'équilibre, chaque entreprise paie en espérance $\frac{(1-r)F}{2}$; elle ne participe à l'entente que si son gain couvre cette amende espérée. Sans clémence, l'amende espérée est $\rho F$. La clémence dissuade davantage lorsque $\frac{(1-r)F}{2}>\rho F$.
+1. Montrons que dénoncer est la meilleure décision quelle que soit celle de l'autre entreprise, en examinant les deux cas possibles. Si l'autre entreprise se tait, se taire aussi expose à l'amende $F$ avec la probabilité $\rho$, soit un coût espéré de $\rho F$, alors que dénoncer, en étant le premier, assure l'exonération et ne coûte rien: dénoncer est strictement préférable, puisque $\rho>0$. Si l'autre entreprise dénonce, se taire conduit à payer l'amende entière $F$, l'entente étant révélée; dénoncer aussi donne une chance sur deux d'être la première, donc exonérée, et une chance sur deux d'être la seconde, qui paie l'amende réduite $(1-r)F$. Le coût espéré vaut donc:
+$$\frac{1}{2}\times0+\frac{1}{2}\times(1-r)F=\frac{(1-r)F}{2}$$
+qui est strictement inférieur à $F$ puisque $1-r\leq1$: dénoncer est encore strictement préférable. Dénoncer est donc une stratégie strictement dominante pour chaque entreprise, et l'unique équilibre est la dénonciation par les deux, alors que les deux entreprises préféreraient se taire ensemble: c'est la structure du dilemme du prisonnier.
+
+2. Les entreprises anticipent qu'une fois l'entente formée, elles la dénonceront toutes deux. Chacune paie alors en espérance $\frac{(1-r)F}{2}$, et elle n'a intérêt à former l'entente que si son gain couvre ce coût: $G\geq\frac{(1-r)F}{2}$. Sans programme de clémence, personne ne dénonce, et le coût espéré est celui de la découverte par l'autorité, $\rho F$, d'où la condition $G\geq\rho F$. La clémence dissuade davantage de former l'entente lorsqu'elle relève le seuil de gain nécessaire, c'est-à-dire lorsque $\frac{(1-r)F}{2}>\rho F$, soit $\frac{1-r}{2}>\rho$: le programme est efficace si la réduction accordée au second dénonciateur reste modeste et si la probabilité de détection sans dénonciation est faible.
 \end{proof}
 
 La condition montre pourquoi la clémence est surtout efficace lorsque la probabilité de détection par l'autorité est faible: avec $\rho=10$~\%{} et une réduction de 50~\%{} pour le second dénonciateur, l'amende espérée passe de $0.1F$ à $0.25F$. Elle signale aussi un risque: une clémence trop généreuse pour les dénonciateurs tardifs ($r$ proche de 1) affaiblit la dissuasion, et une entente peut même être formée dans l'intention de la dénoncer si la réduction d'amende dépasse le coût de la participation, ce qu'ont analysé \cite{MottaPolo2003}.
@@ -127,7 +145,15 @@ $n\geq2$ entreprises de coût marginal constant $c$ font face à la demande inve
 \end{proposition}
 
 \begin{proof}
-D'après la proposition sur l'équilibre de Cournot (3.4.2.2), chacune des $n$ entreprises gagne $\left(\frac{A}{n+1}\right)^2$ avant la fusion. 1. Sans gain d'efficacité, il reste $n-1$ entreprises identiques, et l'entité fusionnée gagne $\left(\frac{A}{n}\right)^2$. La fusion est profitable si $\frac{A^2}{n^2}\geq\frac{2A^2}{(n+1)^2}$, soit $(n+1)^2\geq2n^2$, ou $n^2-2n-1\leq0$, ce qui équivaut à $n\leq1+\sqrt{2}$, donc à $n=2$. 2. Avec $n-2$ entreprises de coût $c$ et l'entité de coût $c-e$, la somme des coûts vaut $(n-1)c-e$, et le prix d'équilibre de $n-1$ entreprises est $P'=\frac{a+(n-1)c-e}{n}=c+\frac{A-e}{n}$, contre $P=c+\frac{A}{n+1}$ avant la fusion. Donc $P'<P$ si et seulement si $(n+1)(A-e)<nA$, soit $e>\frac{A}{n+1}=P-c$.
+D'après la proposition sur l'équilibre de Cournot démontrée en 3.4.2.2, avec $n$ entreprises identiques, chacune produit $\frac{A}{n+1}$, la marge vaut aussi $\frac{A}{n+1}$, et chaque entreprise gagne $\left(\frac{A}{n+1}\right)^2$ avant la fusion.
+
+1. Sans gain d'efficacité, la fusion de deux entreprises laisse $n-1$ entreprises identiques, et l'entité fusionnée gagne, d'après la même proposition, $\left(\frac{A}{n}\right)^2$. Avant la fusion, les deux entreprises gagnaient ensemble $\frac{2A^2}{(n+1)^2}$. La fusion est donc profitable si:
+$$\frac{A^2}{n^2}\geq\frac{2A^2}{(n+1)^2}\qquad\text{c'est-à-dire}\qquad(n+1)^2\geq2n^2$$
+après multiplication par $\frac{n^2(n+1)^2}{A^2}$. En développant, cette condition s'écrit $n^2-2n-1\leq0$. Les racines du trinôme sont $1-\sqrt2$ et $1+\sqrt2\simeq2.41$, et il est négatif entre elles: pour un entier $n\geq2$, la condition équivaut à $n=2$. Dès trois entreprises, la fusion n'est pas profitable, parce que les autres entreprises réagissent à la baisse de production de l'entité fusionnée en augmentant la leur, et captent l'essentiel du gain.
+
+2. Avec un gain d'efficacité, il reste $n-2$ entreprises de coût $c$ et l'entité fusionnée de coût $c-e$, soit $n-1$ entreprises dont la somme des coûts vaut $(n-2)c+(c-e)=(n-1)c-e$. La formule du prix de Cournot à coûts différents, établie dans la même proposition, donne:
+$$P'=\frac{a+(n-1)c-e}{n}=\frac{a-c+nc-e}{n}=c+\frac{A-e}{n}$$
+à comparer au prix d'avant la fusion, $P=c+\frac{A}{n+1}$. Le prix baisse si et seulement si $\frac{A-e}{n}<\frac{A}{n+1}$, c'est-à-dire, après multiplication par $n(n+1)$, $(n+1)(A-e)<nA$, soit $A<(n+1)e$, ou encore $e>\frac{A}{n+1}$. Comme $\frac{A}{n+1}$ est la marge d'avant la fusion, $P-c$, le prix ne baisse que si la baisse de coût dépasse cette marge: un gain d'efficacité modeste ne suffit pas à compenser l'effet de la concentration.
 \end{proof}
 
 Le premier résultat, établi par \cite{SalantSwitzerReynolds1983}, est un paradoxe: dans un oligopole de Cournot, les entreprises qui ne fusionnent pas profitent davantage de la fusion que celles qui fusionnent, car elles accroissent leur production quand l'entité fusionnée réduit la sienne. Il montre que les fusions observées s'expliquent par des gains d'efficacité ou par des effets que ce modèle ignore. Le second, cas linéaire du résultat général de \cite{FarrellShapiro1990}, donne l'ordre de grandeur des gains d'efficacité que les autorités doivent exiger: la baisse du coût marginal de l'entité doit dépasser la marge qu'elle réalisait, ce qui est beaucoup. Le générateur de problèmes de cette page applique ces résultats, avec le calcul de l'indice de Herfindahl-Hirschman et les seuils des lignes directrices européennes.
@@ -167,7 +193,13 @@ Un monopoleur gagne $\pi_M$. Une jeune entreprise développe un produit concurre
 \end{proposition}
 
 \begin{proof}
-Sans rachat, la jeune entreprise développe le projet et vaut $\rho\pi_D-k>0$; le monopoleur obtient en espérance $\rho\pi_D+(1-\rho)\pi_M$. S'il rachète le projet, il peut le développer et conserver le monopole, ce qui lui rapporte $\pi_M-k$, puisque le nouveau produit ne fait que remplacer l'ancien, ou l'abandonner et gagner $\pi_M$: l'abandon domine. Le rachat lui fait gagner $\pi_M-\rho\pi_D-(1-\rho)\pi_M=\rho(\pi_M-\pi_D)$, qui dépasse le prix $\rho\pi_D-k$ demandé par la jeune entreprise, puisque $\rho(\pi_M-2\pi_D)+k>0$. Le rachat est donc toujours conclu, et le produit nouveau n'est jamais lancé.
+Comparons la situation du monopoleur avec et sans rachat. Sans rachat, la jeune entreprise développe seule son projet, puisque sa valeur espérée, $\rho\pi_D-k$, est positive. Le monopoleur gagne alors $\pi_D$ si le projet réussit, avec la probabilité $\rho$, et conserve $\pi_M$ s'il échoue, avec la probabilité $1-\rho$, soit en espérance $\rho\pi_D+(1-\rho)\pi_M$.
+
+S'il rachète le projet, le monopoleur a deux possibilités. Il peut le développer lui-même: le nouveau produit ne ferait alors que remplacer l'ancien, et il gagnerait $\pi_M-k$, puisqu'il resterait seul sur le marché. Il peut aussi l'abandonner et gagner $\pi_M$. Comme $k>0$, l'abandon est préférable: une fois le projet racheté, il n'est jamais développé.
+
+Le rachat procure donc au monopoleur le gain:
+$$\pi_M-\bigl(\rho\pi_D+(1-\rho)\pi_M\bigr)=\rho\,\pi_M-\rho\,\pi_D=\rho\,(\pi_M-\pi_D)$$
+La jeune entreprise accepte de céder son projet si on lui verse au moins ce qu'il vaut pour elle, $\rho\pi_D-k$. Le rachat est conclu si le gain du monopoleur dépasse ce prix, c'est-à-dire si $\rho(\pi_M-\pi_D)>\rho\pi_D-k$, soit $\rho(\pi_M-2\pi_D)+k>0$. Cette condition est toujours vérifiée, puisque $2\pi_D<\pi_M$ et $k>0$. Le rachat a donc toujours lieu, et le produit nouveau n'est jamais lancé. L'hypothèse $2\pi_D<\pi_M$ est essentielle: elle exprime que la concurrence détruit du profit, si bien que le monopoleur est prêt à payer plus pour l'empêcher que l'entrant ne peut espérer en retirer.
 \end{proof}
 
 L'acquisition est rentable parce que la concurrence réduit le profit total de la branche: c'est l'hypothèse $2\pi_D<\pi_M$, vérifiée dans la plupart des modèles d'oligopole. \cite{CunninghamEdererMa2021} montrent, à partir des projets de médicaments, que les projets rachetés sont moins souvent poursuivis lorsqu'ils recoupent les produits de l'acquéreur, et estiment que 5.3 à 7.4~\%{} des acquisitions de leur échantillon sont des acquisitions prédatrices, souvent réalisées juste au-dessous des seuils de notification. Le résultat justifie le contrôle des acquisitions de jeunes entreprises par les entreprises dominantes, même lorsque leur chiffre d'affaires est trop faible pour atteindre les seuils habituels.
@@ -216,7 +248,17 @@ Une innovation abaisse le coût marginal constant de production d'un bien de $c$
 \end{proposition}
 
 \begin{proof}
-Pour un monopoleur, le gain vaut $\pi_m(c')-\pi_m(c)$. Par le théorème de l'enveloppe, $\pi_m'(x)=-Q_m(x)$, où $Q_m(x)$ est la production de monopole, décroissante en $x$; donc $\pi_m(c')-\pi_m(c)=\int_{c'}^{c}Q_m(x)\,\mathrm dx\leq(c-c')\,Q_m(c')$. Pour l'entreprise en concurrence, qui ne gagnait rien, deux cas se présentent. Si l'innovation est drastique, le prix de monopole au coût $c'$ est inférieur à $c$, et l'innovateur gagne $\pi_m(c')$, qui dépasse strictement $\pi_m(c')-\pi_m(c)$. Sinon, le prix de monopole au coût $c'$ est supérieur à $c$: l'innovateur fixe un prix juste inférieur à $c$, sert toute la demande et gagne $(c-c')D(c)$. Comme le prix de monopole au coût $c'$ dépasse $c$, $Q_m(c')\leq D(c)$, d'où $\pi_m(c')-\pi_m(c)\leq(c-c')Q_m(c')\leq(c-c')D(c)$.
+Calculons d'abord ce que l'innovation rapporte à un monopoleur en place. Il gagnait déjà $\pi_m(c)$ et gagnera $\pi_m(c')$, si bien que son gain vaut $\pi_m(c')-\pi_m(c)$. D'après le théorème de l'enveloppe, une baisse du coût marginal accroît le profit de monopole de la quantité produite: $\pi_m'(x)=-Q_m(x)$, où $Q_m(x)$ est la production de monopole, qui décroît avec le coût. En intégrant entre $c'$ et $c$:
+$$\pi_m(c')-\pi_m(c)=\int_{c'}^{c}Q_m(x)\,\mathrm dx\leq(c-c')\,Q_m(c')$$
+puisque $Q_m(x)\leq Q_m(c')$ pour $x\geq c'$, la production diminuant quand le coût augmente.
+
+Passons à l'entreprise qui détiendrait l'innovation en concurrence en prix. Avant l'innovation, le marché est servi au prix $c$ et elle ne gagne rien; son gain est donc tout le profit qu'elle tirera de l'innovation. Deux cas se présentent, selon l'ampleur de la baisse de coût.
+
+Si l'innovation est drastique, le prix de monopole au coût $c'$ est inférieur à $c$: l'innovateur peut le pratiquer sans craindre ses concurrents, qui ne peuvent vendre en dessous de $c$, et il gagne $\pi_m(c')$. Ce gain dépasse strictement celui du monopoleur en place, $\pi_m(c')-\pi_m(c)$, puisque ce dernier perd le profit $\pi_m(c)>0$ qu'il réalisait déjà: c'est l'effet de remplacement, le monopoleur ne faisant que remplacer un profit par un autre.
+
+Si l'innovation n'est pas drastique, le prix de monopole au coût $c'$ dépasse $c$; l'innovateur ne peut pas le pratiquer, car ses concurrents le sous-coteraient. Il fixe donc un prix juste inférieur à $c$, sert toute la demande $D(c)$ et gagne $(c-c')\,D(c)$. Comme le prix de monopole au coût $c'$ dépasse $c$ et que la demande est décroissante, la quantité de monopole est inférieure à la demande au prix $c$: $Q_m(c')\leq D(c)$. En enchaînant avec l'inégalité du premier paragraphe:
+$$\pi_m(c')-\pi_m(c)\leq(c-c')\,Q_m(c')\leq(c-c')\,D(c)$$
+Dans les deux cas, l'innovation rapporte donc davantage à l'entreprise en concurrence qu'au monopoleur en place.
 \end{proof}
 
 Le monopoleur innove moins parce que l'innovation remplace un profit qu'il touchait déjà: c'est l'effet de remplacement mis en évidence par \cite{Arrow1962}. Il fonde l'idée que la concurrence stimule l'innovation, nuancée par Schumpeter, pour qui la perspective d'une rente de monopole est le moteur de l'innovation, et réconciliée par la relation en U inversé entre concurrence et innovation présentée au chapitre 5. Il éclaire aussi le débat sur la politique industrielle: protéger un champion de la concurrence peut réduire son incitation à innover, ce que confirment les résultats de \cite{AghionEtAl2015} sur l'efficacité des aides accordées dans les secteurs concurrentiels.

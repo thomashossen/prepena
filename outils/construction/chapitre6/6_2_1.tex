@@ -109,7 +109,15 @@ Il dépasse le droit nominal si et seulement si $t>t_m$, et il est négatif si $
 \end{proposition}
 
 \begin{proof}
-On calcule $V'-V=(1+t)P-(1+t_m)aP-(1-a)P=tP-a\,t_mP$; en divisant par $V=(1-a)P$, on obtient la formule. Ensuite, $e-t=\frac{t-a\,t_m-t(1-a)}{1-a}=\frac{a\,(t-t_m)}{1-a}$, du signe de $t-t_m$ puisque $0<a<1$. Enfin, $e<0$ équivaut à $t-a\,t_m<0$.
+Calculons d'abord la variation de la valeur ajoutée par unité. Sans protection, la branche vend son produit au prix mondial $P$ et paie ses intrants $aP$, d'où $V=(1-a)P$. Avec les droits de douane, le prix intérieur du produit devient $(1+t)P$ et celui des intrants $(1+t_m)aP$. La différence vaut donc:
+$$V'-V=\left[(1+t)P-(1+t_m)aP\right]-(1-a)P=tP-a\,t_mP$$
+car les termes $P$ et $-aP$ se compensent. En divisant par $V=(1-a)P$, le facteur $P$ se simplifie et l'on obtient $e=\frac{t-a\,t_m}{1-a}$.
+
+Comparons ensuite ce taux au droit nominal $t$. En réduisant au même dénominateur, on trouve:
+$$e-t=\frac{t-a\,t_m-t(1-a)}{1-a}=\frac{a\,t-a\,t_m}{1-a}=\frac{a\,(t-t_m)}{1-a}$$
+Comme $0<a<1$, le facteur $\frac{a}{1-a}$ est strictement positif: $e-t$ a le signe de $t-t_m$, si bien que la protection effective dépasse le droit nominal exactement lorsque le produit est plus protégé que ses intrants.
+
+Enfin, le dénominateur $1-a$ étant positif, $e$ est négatif si et seulement si son numérateur l'est, c'est-à-dire si $a\,t_m>t$: les droits sur les intrants pèsent alors plus que la protection du produit, et la valeur ajoutée de la branche est réduite par la structure tarifaire.
 \end{proof}
 
 Avec un droit de 10~\%{} sur le produit, des intrants en franchise et une part des intrants de 60~\%, la protection effective atteint $\frac{0.10}{0.4}=25~\%$: la branche peut dégager une valeur ajoutée supérieure de 25~\%{} à celle qu'elle obtiendrait en libre-échange. Si l'on taxe au contraire les intrants à 20~\%{} en laissant le produit en franchise, la protection effective vaut $\frac{-0.6\times 0.20}{0.4}=-30~\%$: la structure tarifaire pénalise la branche qu'elle semble ne pas concerner.

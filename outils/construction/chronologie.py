@@ -257,7 +257,7 @@ ev(2003, 'pensee', 'Melitz et les firmes hétérogènes',
 ev(2006, 'pensee', 'Le rapport Stern sur le climat',
    r"\cite{Stern2006} estime qu'agir tôt contre le réchauffement coûterait bien moins que les dommages de l'inaction. Le choix d'un taux d'actualisation bas y est décisif.",
    '5.4.1.2')
-ev(2013, 'pensee', 'Piketty, Le Capital au XXI\textsuperscript{e} siècle',
+ev(2013, 'pensee', r'Piketty, Le Capital au XXI\textsuperscript{e} siècle',
    r"\cite{Piketty2013} documente sur longue période la concentration des patrimoines et des revenus. Quand le rendement du capital dépasse la croissance, les patrimoines hérités pèsent de plus en plus.",
    '5.1.2.1', 'thomas-piketty', True)
 
@@ -306,7 +306,7 @@ ev(1983, 'france', 'Le tournant de la rigueur',
    '5.2.2.3', '', True, 'mars 1983')
 ev(1986, 'france', 'La liberté des prix',
    r"L'ordonnance du 1\textsuperscript{er} décembre 1986, prise par le \cite{Ordonnance1986Prix}, libère les prix. Elle s'inscrit dans la désinflation compétitive engagée en 1983.",
-   '5.2.2.3', '', False, '1\textsuperscript{er} décembre 1986')
+   '5.2.2.3', '', False, r'1\textsuperscript{er} décembre 1986')
 ev(2008.92, 'france', 'Le plan de relance de 2008',
    r"Le plan de relance annoncé le 4 décembre 2008 mobilise 26 milliards d'euros, soit environ 1.3~\%{} du PIB, que \cite{CourComptes2010Relance} a évalué \emph{ex post}. Le PIB recule en 2009 de 2.9~\%{} selon les séries de l'\cite{INSEE2019PIBLong}.",
    '5.2.2.3', '', False, '4 décembre 2008')
@@ -403,19 +403,19 @@ ev(1992.7, 'monnaie', 'La crise du SME',
    '6.4.1.1', '', True, '16 septembre 1992')
 ev(1997.5, 'monnaie', 'La caisse d’émission bulgare',
    r"Face à une inflation annualisée de plus de 2~000~\%{} au début de 1997, la Bulgarie institue avec le FMI une caisse d'émission, retracent \cite{EnochGulde2025}. Le régime entre en vigueur le 1\textsuperscript{er} juillet 1997, selon l'\cite{BTA2025BulgarieA}.",
-   '6.3.3.1', '', False, '1\textsuperscript{er} juillet 1997')
+   '6.3.3.1', '', False, r'1\textsuperscript{er} juillet 1997')
 ev(1999, 'monnaie', 'Naissance de l’euro',
    r"Depuis 1999, la politique monétaire de la zone euro relève de l'eurosystème, composé de la BCE et des banques centrales nationales, comme le souligne \cite{Brana2014}. Le lev bulgare est rattaché à l'euro la même année, selon l'\cite{BTA2025BulgarieB}.",
-   '4.1.2.1', '', True, '1\textsuperscript{er} janvier 1999')
+   '4.1.2.1', '', True, r'1\textsuperscript{er} janvier 1999')
 ev(2012.55, 'monnaie', '« Whatever it takes »',
    r"À l'été 2012, Mario Draghi déclare que l'eurosystème fera \og tout ce qu'il faut\fg{} pour sauver l'euro, et la BCE annonce un programme d'achats illimités de titres publics. Selon la \cite{BDF2024b}, ce signal contient les primes de risque de l'Espagne et de l'Italie sans que le programme soit activé.",
    '4.1.2.2', '', True, 'juillet 2012')
 ev(2026, 'monnaie', 'La Bulgarie, vingt-et-unième membre de la zone euro',
    r"La zone euro compte vingt-et-un membres depuis l'entrée de la Bulgarie le 1\textsuperscript{er} janvier 2026, selon la \cite{BCE2026Bulgarie}. Le Conseil avait approuvé l'adhésion le 8 juillet 2025 au taux de 1.95583 lev pour un euro, selon la \cite{BCE2025Bulgarie}.",
-   '6.3.3.1', '', True, '1\textsuperscript{er} janvier 2026')
+   '6.3.3.1', '', True, r'1\textsuperscript{er} janvier 2026')
 ev(2026.6, 'monnaie', 'Le dollar dans les réserves mondiales',
    r"Le dollar représente encore 56.7~\%{} des réserves de change officielles allouées au deuxième trimestre 2026, contre près de 65~\%{} en 2017, d'après les statistiques COFER du \cite{FMI2026COFER}. Son statut de monnaie de réserve s'érode lentement.",
-   '4.1.1.1', '', False, '2\textsuperscript{e} trimestre 2026')
+   '4.1.1.1', '', False, r'2\textsuperscript{e} trimestre 2026')
 
 # ====================================================================== commerce et construction européenne
 ev(1664, 'commerce', 'Le colbertisme',
@@ -509,7 +509,7 @@ ev(2025.45, 'techniques', 'L’IA générative dans le creux de la désillusion'
    '4.2.1.2', '', False, 'juin 2025')
 ev(2026, 'techniques', 'Le mécanisme d’ajustement carbone aux frontières',
    r"Le mécanisme d'ajustement carbone aux frontières entre dans sa phase définitive le 1\textsuperscript{er} janvier 2026. Selon la \cite{Douanes2025MACF}, le règlement de simplification d'octobre 2025 exempte les importateurs de moins de 50 tonnes par an et reporte au 1\textsuperscript{er} février 2027 la vente des certificats.",
-   '3.3.1.3', '', True, '1\textsuperscript{er} janvier 2026')
+   '3.3.1.3', '', True, r'1\textsuperscript{er} janvier 2026')
 
 # ====================================================================== compléments (17 décembre 2026)
 ev(1890.5, 'techniques', 'Le Sherman Act',
@@ -526,7 +526,7 @@ ev(2012.2, 'commerce', 'Le traité budgétaire européen',
    '4.2.2.1', '', True, '2 mars 2012')
 ev(2013, 'france', 'Le CICE',
    r"Le crédit d'impôt pour la compétitivité et l'emploi est institué en 2013 en réponse au rapport \cite{Gallois2012} sur la compétitivité industrielle. Assis sur les salaires jusqu'à 2.5 SMIC, son taux passe de 4~\%{} en 2013 à 6~\%{} en 2014.",
-   '5.3.3.1', '', True, '1\textsuperscript{er} janvier 2013')
+   '5.3.3.1', '', True, r'1\textsuperscript{er} janvier 2013')
 ev(2014.45, 'monnaie', 'Les taux négatifs de la BCE',
    r"La BCE maintient un taux de dépôt négatif de juin 2014 à juillet 2022, avec un plancher de $-0.5$~\%, et la Banque nationale suisse un taux de $-0.75$~\%{} jusqu'en septembre 2022, selon \cite{LaFinancePourTous2023}. Les banques centrales franchissent ainsi la borne du zéro.",
    '4.1.2.2', '', True, 'juin 2014')
@@ -558,13 +558,13 @@ ev(1907.8, 'crises', 'La panique de 1907',
    '5.2.3.1', '', False, 'octobre 1907')
 ev(1944.55, 'monnaie', 'La conférence de Bretton Woods',
    r"Les statuts du Fonds monétaire international sont adoptés le 22 juillet 1944 à la conférence monétaire et financière des Nations unies de Bretton Woods et entrent en vigueur le 27 décembre 1945, selon le \cite{FMI1944Statuts}. Les quarante-quatre pays représentés y créent le FMI, qui commence ses opérations en mars 1947, rappelle la chronologie du \cite{FMI2022Chronologie}.",
-   '6.3.3.2', '', False, '1\textsuperscript{er}-22 juillet 1944')
+   '6.3.3.2', '', False, r'1\textsuperscript{er}-22 juillet 1944')
 ev(1945.77, 'france', 'La création de la Sécurité sociale',
-   r"Les ordonnances des 4 et 19 octobre 1945 créent le système de sécurité sociale, selon le modèle bismarckien d'une gestion par les partenaires sociaux et d'un financement par des cotisations des employeurs et des salariés, rappellent les \cite{SecuSociale2021Dates}. L'ordonnance du 4 octobre crée un régime général destiné à rassembler l'ensemble des actifs, selon la \cite{DSS2012Reperes}.",
+   r"Les ordonnances des 4 et 19 octobre 1945 créent le système de sécurité sociale, selon le modèle bismarckien d'une gestion par les partenaires sociaux et d'un financement par des cotisations des employeurs et des salariés, rappelle la \cite{SecuSociale2021Dates}. L'ordonnance du 4 octobre crée un régime général destiné à rassembler l'ensemble des actifs, selon la \cite{DSS2012Reperes}.",
    '5.3.1.2', '', False, '4 et 19 octobre 1945')
 ev(1948, 'commerce', 'Le GATT',
    r"Les vingt-trois parties contractantes originelles concluent leurs négociations tarifaires en 1947, et l'accord général sur les tarifs douaniers et le commerce entre provisoirement en vigueur le 1\textsuperscript{er} janvier 1948, retrace l'\cite{OMC2013CreationSysteme}.",
-   '6.2.2.1', '', False, '1\textsuperscript{er} janvier 1948')
+   '6.2.2.1', '', False, r'1\textsuperscript{er} janvier 1948')
 ev(1951.3, 'commerce', 'La CECA',
    r"Le traité instituant la Communauté européenne du charbon et de l'acier, signé à Paris le 18 avril 1951, entre en vigueur le 23 juillet 1952, rappelle le \cite{PE2026TraitesInitiaux}. La mise en commun du charbon et de l'acier par six pays constitue la première étape de l'intégration européenne.",
    '6.2.3.3', '', False, '18 avril 1951')
@@ -579,7 +579,7 @@ ev(1987.8, 'crises', 'Le lundi noir de 1987',
    '4.2.1.2', '', False, '19 octobre 1987')
 ev(1988.92, 'france', 'Le revenu minimum d’insertion',
    r"La loi du 1\textsuperscript{er} décembre 1988 crée le revenu minimum d'insertion, prestation versée sous condition de ressources, selon la \cite{DSS2012Reperes}.",
-   '5.1.2.2', '', False, '1\textsuperscript{er} décembre 1988')
+   '5.1.2.2', '', False, r'1\textsuperscript{er} décembre 1988')
 ev(1989.2, 'techniques', 'L’invention du Web',
    r"Tim Berners-Lee invente le World Wide Web en 1989 au CERN, et le CERN place le logiciel dans le domaine public le 30 avril 1993, selon le \cite{CERN2024Web}. Cette décision permet au Web de se diffuser librement.",
    '5.4.1.1', '', False, '1989')
@@ -597,19 +597,19 @@ ev(1994.29, 'commerce', 'L’accord de Marrakech',
    '6.2.2.1', '', False, '15 avril 1994')
 ev(1995, 'commerce', 'La naissance de l’OMC',
    r"La création de l'OMC, le 1\textsuperscript{er} janvier 1995, marque la plus grande réforme du commerce international depuis la Seconde Guerre mondiale, selon l'\cite{OMC2022Histoire}. Alors que le GATT régissait surtout le commerce des marchandises, l'OMC couvre aussi les services et la propriété intellectuelle et ouvre de nouvelles procédures de règlement des différends.",
-   '6.2.2.1', '', False, '1\textsuperscript{er} janvier 1995')
+   '6.2.2.1', '', False, r'1\textsuperscript{er} janvier 1995')
 ev(1997.95, 'techniques', 'Le protocole de Kyoto',
    r"Le protocole de Kyoto, adopté le 11 décembre 1997 et entré en vigueur le 16 février 2005, engage les pays industrialisés et les économies en transition à limiter ou réduire leurs émissions de gaz à effet de serre selon des objectifs individuels, selon l'\cite{CCNUCC2025Kyoto}. La convention-cadre ne leur demandait jusque-là que d'adopter des politiques et d'en rendre compte.",
    '3.3.1.3', '', False, '11 décembre 1997')
 ev(1998.42, 'monnaie', 'La Banque centrale européenne',
    r"Le 1\textsuperscript{er} juin 1998, la Banque centrale européenne remplace l'Institut monétaire européen, dont le président, Wim Duisenberg, devient son premier président, selon la \cite{BCE2024Histoire}. Elle prépare l'introduction de l'euro le 1\textsuperscript{er} janvier 1999 et celle des billets et des pièces le 1\textsuperscript{er} janvier 2002.",
-   '4.1.2.1', '', False, '1\textsuperscript{er} juin 1998')
+   '4.1.2.1', '', False, r'1\textsuperscript{er} juin 1998')
 ev(2002, 'monnaie', 'L’euro fiduciaire',
    r"Les billets et les pièces en euros sont mis en circulation le 1\textsuperscript{er} janvier 2002, selon la \cite{BCE2024Histoire}.",
-   '4.1.2.1', '', False, '1\textsuperscript{er} janvier 2002')
+   '4.1.2.1', '', False, r'1\textsuperscript{er} janvier 2002')
 ev(2005, 'techniques', 'Le marché européen du carbone',
    r"Lancé en 2005, le système d'échange de quotas d'émission de l'Union européenne est le premier marché du carbone au monde, selon la \cite{CE2026SEQE}. Il couvre la production d'électricité et de chaleur, l'industrie manufacturière et l'aviation, soit environ 40~\%{} des émissions de l'Union, et en est à sa quatrième phase (2021-2030).",
-   '3.3.1.3', '', False, '1\textsuperscript{er} janvier 2005')
+   '3.3.1.3', '', False, r'1\textsuperscript{er} janvier 2005')
 ev(2015.06, 'monnaie', 'L’assouplissement quantitatif de la BCE',
    r"Le 22 janvier 2015, la BCE annonce un programme étendu d'achats d'actifs, qui ajoute les obligations souveraines à ses achats pour un total de 60 milliards d'euros par mois, prévus au moins jusqu'en septembre 2016, selon le communiqué de la \cite{BCE2015APP}, qui le présente comme destiné à remplir le mandat de stabilité des prix.",
    '4.1.2.2', '', False, '22 janvier 2015')
@@ -629,7 +629,202 @@ ev(1948.29, 'commerce', 'L’OECE et le plan Marshall',
    '5.2.2.3', '', False, '16 avril 1948')
 ev(2001.58, 'france', 'La LOLF',
    r"La loi organique relative aux lois de finances, promulguée le 1\textsuperscript{er} août 2001, remplace l'ordonnance du 2 janvier 1959 et réorganise le budget de l'État en missions et programmes, selon \cite{ViePublique2020LOLF}. Elle s'applique pleinement à partir du 1\textsuperscript{er} janvier 2006, d'après le \cite{Budget2012GuideLOLF}.",
-   '5.3.1.1', '', False, '1\textsuperscript{er} août 2001')
+   '5.3.1.1', '', False, r'1\textsuperscript{er} août 2001')
+
+# ====================================================================== sources primaires, troisième lot (17 décembre 2026, 12 h)
+# --- protection sociale (Sécurité sociale, « Les grandes dates ») ---
+ev(1898.27, 'france', 'La loi sur les accidents du travail',
+   r"La loi du 8 avril 1898 protège les salariés de l'industrie contre les accidents du travail, rappelle la \cite{SecuSociale2021Dates}. C'est la première loi d'assurance sociale française, après le système complet créé en Allemagne par Bismarck de 1881 à 1889.",
+   '5.3.1.2', '', False, '8 avril 1898')
+ev(1910.26, 'france', 'Les retraites ouvrières et paysannes',
+   r"La loi du 5 avril 1910 crée le premier régime de retraite interprofessionnel, destiné aux salariés modestes de l'industrie et de l'agriculture, selon la \cite{SecuSociale2021Dates}.",
+   '5.4.2.2', '', False, '5 avril 1910')
+ev(1928.26, 'france', 'Les assurances sociales',
+   r"La loi du 5 avril 1928, complétée par celle du 30 avril 1930, institue la première assurance sociale complète et obligatoire pour les salariés de l'industrie et du commerce, selon la \cite{SecuSociale2021Dates}.",
+   '5.3.1.2', '', False, '5 avril 1928')
+ev(1932.19, 'france', 'Les allocations familiales obligatoires',
+   r"La loi du 11 mars 1932 rend obligatoires les premières allocations familiales, financées par les employeurs, selon la \cite{SecuSociale2021Dates}.",
+   '5.1.2.2', '', False, '11 mars 1932')
+ev(1956.5, 'france', 'Le minimum vieillesse',
+   r"La loi du 30 juin 1956 institue l'allocation minimale de vieillesse, selon la \cite{SecuSociale2021Dates}.",
+   '5.4.2.2', '', False, '30 juin 1956')
+ev(1967.6, 'france', 'Les ordonnances Jeanneney',
+   r"Les quatre ordonnances de 1967 séparent le régime général en trois branches, maladie, vieillesse et famille, gérées par trois caisses nationales, et créent l'ACOSS, chargée de la trésorerie, selon la \cite{SecuSociale2021Dates}.",
+   '5.3.1.2', '', False, '1967')
+ev(1978.0, 'france', 'Des prestations familiales universelles',
+   r"Depuis le 1\textsuperscript{er} janvier 1978, en application de la loi du 12 juillet 1977, tous les résidents bénéficient des prestations familiales, quelle que soit leur activité, selon la \cite{SecuSociale2021Dates}.",
+   '5.1.2.2', '', False, r'1\textsuperscript{er} janvier 1978')
+ev(1982.23, 'france', 'La retraite à 60 ans',
+   r"L'ordonnance du 26 mars 1982 abaisse l'âge de la retraite à 60 ans, selon la \cite{SecuSociale2021Dates}.",
+   '5.4.2.2', '', False, '26 mars 1982')
+ev(1990.99, 'france', 'La contribution sociale généralisée',
+   r"La loi du 29 décembre 1990 crée la contribution sociale généralisée, prélevée sur tous les types de revenus, selon la \cite{SecuSociale2021Dates}.",
+   '5.3.1.2', '', False, '29 décembre 1990')
+ev(1996.14, 'france', 'Le plan Juppé et les lois de financement de la sécurité sociale',
+   r"Annoncé le 15 novembre 1995, le plan Juppé conduit à la révision constitutionnelle du 22 février 1996, qui crée les lois de financement de la sécurité sociale, et à l'ordonnance du 24 janvier 1996 qui institue la CRDS pour financer la CADES, selon la \cite{SecuSociale2021Dates}.",
+   '5.3.1.2', '', False, '22 février 1996')
+ev(1999.57, 'france', 'La couverture maladie universelle',
+   r"La loi du 27 juillet 1999 crée la couverture maladie universelle, selon la \cite{SecuSociale2021Dates}.",
+   '5.4.2.3', '', False, '27 juillet 1999')
+ev(2003.64, 'france', 'La réforme des retraites de 2003',
+   r"La loi du 21 août 2003 réforme les retraites en jouant sur la durée de cotisation et les départs anticipés, selon la \cite{SecuSociale2021Dates}.",
+   '5.4.2.2', '', False, '21 août 2003')
+ev(2008.92, 'france', 'Le revenu de solidarité active',
+   r"La loi du 1\textsuperscript{er} décembre 2008 crée le revenu de solidarité active, qui remplace le revenu minimum d'insertion, selon la \cite{SecuSociale2021Dates}.",
+   '5.1.2.2', '', False, r'1\textsuperscript{er} décembre 2008')
+ev(2010.86, 'france', 'L’âge légal porté à 62 ans',
+   r"La loi du 9 novembre 2010 relève l'âge légal de départ de 60 à 62 ans et l'âge du taux plein de 65 à 67 ans, selon la \cite{SecuSociale2021Dates}.",
+   '5.4.2.2', '', False, '9 novembre 2010')
+ev(2020.6, 'france', 'La cinquième branche',
+   r"La loi du 7 août 2020 crée un cinquième risque de la sécurité sociale, l'autonomie, géré par la CNSA, selon la \cite{SecuSociale2021Dates}.",
+   '5.4.2.3', '', False, '7 août 2020')
+# --- cycles du GATT (OMC) ---
+ev(1950.5, 'commerce', 'L’abandon de la charte de La Havane',
+   r"Le gouvernement américain annonce en 1950 qu'il ne demandera pas au Congrès de ratifier la charte de La Havane, ce qui met fin au projet d'Organisation internationale du commerce, retrace l'\cite{OMC2026Cycles}.",
+   '6.2.2.1', '', False, '1950')
+ev(1960.7, 'commerce', 'Le Dillon Round',
+   r"Le cycle Dillon, mené à Genève en 1960-1961, réunit vingt-six pays autour des droits de douane, selon l'\cite{OMC2026Cycles}.",
+   '6.2.2.1', '', False, '1960-1961')
+ev(1964.4, 'commerce', 'Le Kennedy Round',
+   r"Le cycle Kennedy, mené à Genève de 1964 à 1967, réunit soixante-deux pays et porte, au-delà des droits de douane, sur les mesures antidumping, selon l'\cite{OMC2026Cycles}.",
+   '6.2.2.1', '', False, '1964-1967')
+ev(1973.7, 'commerce', 'Le Tokyo Round',
+   r"Le cycle de Tokyo, mené de 1973 à 1979 par 102 pays, abaisse d'environ un tiers les droits de douane des neuf principaux marchés industriels, ramenant le droit moyen sur les produits industriels à 4.7~\%, selon l'\cite{OMC2026Cycles}. Il porte aussi sur les mesures non tarifaires et sur des accords-cadres.",
+   '6.2.2.1', '', False, '1973-1979')
+ev(1986.72, 'commerce', 'L’ouverture du cycle d’Uruguay',
+   r"Le cycle d'Uruguay, huitième et plus ambitieux des cycles du GATT, s'ouvre en 1986 et dure sept ans et demi : 123 pays y négocient sur les services, la propriété intellectuelle, l'agriculture, les textiles et le règlement des différends, selon l'\cite{OMC2026Cycles}.",
+   '6.2.2.1', '', False, '1986')
+# --- élargissements de la zone euro (BCE) ---
+ev(2001.01, 'monnaie', 'La Grèce adopte l’euro',
+   r"Entrée dans l'Union en 1981, la Grèce adopte l'euro en 2001, deux ans après les onze pays fondateurs, selon la \cite{BCE2026PaysEuro}.",
+   '6.3.2.3', '', False, '2001')
+ev(2007.01, 'monnaie', 'La Slovénie, premier pays de l’élargissement de 2004 dans l’euro',
+   r"La Slovénie, membre de l'Union depuis 2004, adopte l'euro en 2007, suivie de Chypre et de Malte en 2008 et de la Slovaquie en 2009, selon la \cite{BCE2026PaysEuro}.",
+   '6.3.2.3', '', False, '2007')
+ev(2011.01, 'monnaie', 'Les États baltes rejoignent l’euro',
+   r"Les trois États baltes, entrés dans l'Union en 2004, adoptent l'euro l'un après l'autre : l'Estonie en 2011, la Lettonie en 2014 et la Lituanie en 2015, selon la \cite{BCE2026PaysEuro}.",
+   '6.3.2.3', '', False, '2011-2015')
+ev(2023.01, 'monnaie', 'La Croatie adopte l’euro',
+   r"La Croatie, membre de l'Union depuis 2013, adopte l'euro en 2023 et devient le vingtième membre de la zone, selon la \cite{BCE2026PaysEuro}.",
+   '6.3.2.3', '', False, '2023')
+# --- crises financières (Federal Reserve History) ---
+ev(1933.2, 'crises', 'Les vacances bancaires de 1933',
+   r"Pendant une semaine entière, en mars 1933, toutes les opérations bancaires sont suspendues aux États-Unis, d'après la \cite{FRH2026Stabilite}, qui retrace aussi les paniques régionales devenues crise nationale à l'automne 1931.",
+   '5.2.3.1', '', False, 'mars 1933')
+ev(1933.45, 'monnaie', 'Le Glass-Steagall Act',
+   r"Le Banking Act de 1933, couramment appelé Glass-Steagall, longuement débattu avant son adoption, compte parmi les réformes bancaires américaines de 1932-1933 que retrace la \cite{FRH2026Stabilite}.",
+   '4.1.2.3', '', False, '1933')
+ev(1984.4, 'crises', 'Continental Illinois, « trop grande pour faire faillite »',
+   r"La crise de la banque Continental Illinois en 1984 popularise l'expression \og trop grande pour faire faillite\fg, selon la \cite{FRH2026Stabilite}, et compte parmi les grands chocs de la période de la grande modération recensés par la \cite{FRH2013GrandeModeration}.",
+   '4.1.2.3', '', False, '1984')
+ev(1986.5, 'crises', 'La crise des caisses d’épargne américaines',
+   r"Les années 1980 sont une période de difficultés pour le secteur financier américain, en particulier pour les caisses d'épargne (\emph{savings and loans}), selon la \cite{FRH2026Stabilite}.",
+   '4.1.2.3', '', False, 'années 1980')
+ev(2001.7, 'crises', 'Les attentats du 11 septembre 2001',
+   r"Après les attentats du 11 septembre 2001, la Réserve fédérale mène la riposte immédiate et use de ses larges pouvoirs pour limiter les répercussions économiques et soutenir le système financier, selon la \cite{FRH2026Stabilite}.",
+   '4.1.2.2', '', False, '11 septembre 2001')
+ev(2007.6, 'crises', 'La crise des subprimes',
+   r"La crise de 2007-2010 vient en partie de l'extension des crédits hypothécaires à des emprunteurs à risque, et la Réserve fédérale y répond par une série de programmes de crédit, selon la \cite{FRH2026Stabilite}.",
+   '4.2.1.2', '', False, '2007')
+# --- techniques ---
+ev(1948.0, 'techniques', 'Le transistor',
+   r"Le prix Nobel de physique 1956 récompense William Shockley, John Bardeen et Walter Brattain, des laboratoires Bell, pour leurs recherches sur les semi-conducteurs et la découverte de l'effet transistor, selon la \cite{Nobel1956Physique}. Le discours de remise du prix situe cette découverte en 1948, rappelle la \cite{Nobel1956Ceremonie}.",
+   '5.4.1.1', '', False, '1948')
+ev(2007.02, 'techniques', 'L’iPhone',
+   r"Le 9 janvier 2007, Apple présente l'iPhone, qui réunit un téléphone mobile, un baladeur à écran tactile et un appareil de communication sur Internet, piloté avec les doigts sur un grand écran multipoint, selon le communiqué de presse d'\cite{Apple2007iPhone}.",
+   '3.2.3.3', '', False, '9 janvier 2007')
+ev(2022.91, 'techniques', 'ChatGPT',
+   r"OpenAI met en ligne ChatGPT le 30 novembre 2022, en accès gratuit pendant une phase de test, selon \cite{OpenAI2022ChatGPT}. En juillet 2025, l'outil compte plus de 700 millions d'utilisateurs hebdomadaires, près de 10~\%{} de la population adulte mondiale, d'après \cite{OpenAI2025Usages}.",
+   '5.4.1.1', '', False, '30 novembre 2022')
+
+# ====================================================================== sources primaires, quatrième lot (17 décembre 2026, 12 h 10)
+ev(1906.53, 'france', 'Le repos hebdomadaire',
+   r"La loi du 13 juillet 1906 généralise le repos hebdomadaire, selon les annexes d'un rapport publié par \cite{ViePublique2019TempsPartiel}.",
+   '5.3.3.3', '', False, '13 juillet 1906')
+ev(1919.31, 'france', 'La journée de huit heures',
+   r"La loi du 23 avril 1919 institue la journée de huit heures, c'est-à-dire la semaine de 48 heures, rappelle le \cite{MinTravail1999HuitHeures}.",
+   '5.3.3.3', '', False, '23 avril 1919')
+ev(1982.04, 'france', 'Les 39 heures et la cinquième semaine de congés payés',
+   r"L'ordonnance du 16 janvier 1982 fixe la durée hebdomadaire du travail à 39 heures et instaure la cinquième semaine de congés payés, selon l'histoire du ministère publiée par le \cite{MinTravail2008Histoire}.",
+   '5.3.3.3', '', False, '16 janvier 1982')
+ev(1998.45, 'france', 'Les 35 heures',
+   r"Les lois Aubry du 13 juin 1998 et du 19 janvier 2000 réduisent la durée légale du travail à 35 heures par semaine, rappelle un article de la revue \cite{TravailEmploi2004Aubry}, qui souligne qu'elles vont bien au-delà d'une simple réduction de la durée légale.",
+   '5.3.3.3', '', False, '13 juin 1998')
+ev(1950.35, 'commerce', 'La déclaration Schuman',
+   r"La déclaration du 9 mai 1950, par laquelle Robert Schuman propose de mettre en commun le charbon et l'acier, est considérée comme l'acte fondateur de la construction européenne, rappelle le \cite{PE2025Schuman}.",
+   '6.2.3.3', '', False, '9 mai 1950')
+ev(1973.0, 'commerce', 'Le premier élargissement',
+   r"Le 1\textsuperscript{er} janvier 1973, le Danemark, l'Irlande et le Royaume-Uni adhèrent à la CEE, selon l'\cite{UE2025Elargissement}.",
+   '6.2.3.3', '', False, r'1\textsuperscript{er} janvier 1973')
+ev(1981.0, 'commerce', 'L’adhésion de la Grèce',
+   r"La Grèce devient le 1\textsuperscript{er} janvier 1981 le dixième pays membre de la CEE, que rejoignent l'Espagne et le Portugal le 1\textsuperscript{er} janvier 1986, portant à douze le nombre de membres, selon l'\cite{UE2025Elargissement}.",
+   '6.2.3.3', '', False, r'1\textsuperscript{er} janvier 1981')
+ev(1995.01, 'commerce', 'L’Europe des Quinze',
+   r"L'Autriche, la Finlande et la Suède adhèrent le 1\textsuperscript{er} janvier 1995 à l'Union européenne, qui compte alors quinze membres, selon l'\cite{UE2025Elargissement}.",
+   '6.2.3.3', '', False, r'1\textsuperscript{er} janvier 1995')
+ev(2004.33, 'commerce', 'Le grand élargissement',
+   r"Le 1\textsuperscript{er} mai 2004, dix pays entrent dans l'Union (Chypre, l'Estonie, la Hongrie, la Lettonie, la Lituanie, Malte, la Pologne, la République tchèque, la Slovaquie et la Slovénie) : c'est le plus grand élargissement, par le nombre de pays comme de personnes, selon l'\cite{UE2025Elargissement}.",
+   '6.2.3.3', '', False, r'1\textsuperscript{er} mai 2004')
+
+# ====================================================================== sources primaires, cinquième lot (17 décembre 2026, 12 h 40)
+# --- réglementation bancaire (BRI, histoire du Comité de Bâle) ---
+ev(1974.95, 'monnaie', 'Le Comité de Bâle',
+   r"Les gouverneurs des banques centrales du G10 créent le Comité de Bâle sur le contrôle bancaire à la fin de 1974, après la faillite de la banque Herstatt, selon la \cite{BRI2026ComiteBale}. Le concordat de 1975 répartit entre autorités nationales la surveillance des implantations bancaires à l'étranger.",
+   '4.1.2.3', '', False, 'fin 1974')
+ev(1988.54, 'monnaie', 'L’accord de Bâle sur les fonds propres',
+   r"L'accord de Bâle sur les fonds propres, approuvé par les gouverneurs du G10 en juillet 1988, fixe aux banques des exigences minimales de capital, selon la \cite{BRI2026ComiteBale}. Le début de la crise de la dette latino-américaine avait avivé les inquiétudes sur les ratios de fonds propres des banques, rappelle la \cite{BRI2026ComiteBale}.",
+   '4.1.2.3', '', False, 'juillet 1988')
+ev(2004.46, 'monnaie', 'Bâle II',
+   r"Le cadre révisé dit Bâle II est publié en juin 2004, et sa version complète en juin 2006, selon la \cite{BRI2026ComiteBale}.",
+   '4.1.2.3', '', False, 'juin 2004')
+ev(2010.95, 'monnaie', 'Bâle III',
+   r"L'accord de Bâle III est approuvé par le G20 au sommet de Séoul en novembre 2010 et publié en décembre 2010, avec une mise en œuvre étalée de 2013 à 2019, selon la \cite{BRI2026ComiteBale}. Le Comité achève ses réformes de l'après-crise en 2017.",
+   '4.1.2.3', '', False, 'décembre 2010')
+# --- Fonds monétaire international (chronologie du FMI) ---
+ev(1956.8, 'crises', 'La crise de Suez',
+   r"La crise de Suez, en octobre 1956, donne lieu au premier grand afflux de prêts du FMI, accordés aux quatre pays concernés, selon la chronologie du \cite{FMI2022Chronologie}.",
+   '6.4.1.2', '', False, 'octobre 1956')
+ev(1978.3, 'monnaie', 'La liberté des régimes de change',
+   r"En avril 1978, le FMI reconnaît à ses membres le droit de choisir leur régime de change, selon la chronologie du \cite{FMI2022Chronologie}.",
+   '6.3.3.2', '', False, 'avril 1978')
+ev(1994.95, 'crises', 'La crise mexicaine de 1994',
+   r"La crise mexicaine de décembre 1994 conduit à un programme de stabilisation de 50~milliards de dollars, selon la chronologie du \cite{FMI2022Chronologie}.",
+   '6.4.1.1', '', False, 'décembre 1994')
+ev(1996.5, 'crises', 'L’initiative en faveur des pays pauvres très endettés',
+   r"Lancée en 1996, l'initiative en faveur des pays pauvres très endettés a permis d'alléger la dette de 36 pays pour près de 77~milliards de dollars en 2017, selon la chronologie du \cite{FMI2022Chronologie}.",
+   '6.4.3.1', '', False, '1996')
+ev(1998.6, 'crises', 'La crise russe',
+   r"La crise russe de 1998 donne lieu à un soutien de 22.6~milliards de dollars du FMI et d'autres prêteurs, selon la chronologie du \cite{FMI2022Chronologie}.",
+   '6.4.1.1', '', False, '1998')
+ev(2008.87, 'crises', 'Le G20 de Washington',
+   r"Après la faillite de Lehman Brothers, le premier sommet des chefs d'État et de gouvernement du G20 se tient à Washington en novembre 2008, et le FMI prête environ 500~milliards de dollars à 90 pays, selon la chronologie du \cite{FMI2022Chronologie}.",
+   '6.4.1.2', '', False, 'novembre 2008')
+ev(2010.92, 'monnaie', 'La réforme de la gouvernance du FMI',
+   r"En décembre 2010, une réforme de la gouvernance du FMI accroît le poids des pays émergents, selon la chronologie du \cite{FMI2022Chronologie}.",
+   '6.4.1.2', '', False, 'décembre 2010')
+ev(2016.75, 'monnaie', 'Le renminbi dans le panier du DTS',
+   r"En septembre 2016, la monnaie chinoise entre dans le panier de devises du FMI, aux côtés du dollar, de l'euro, de la livre et du yen, selon la chronologie du \cite{FMI2022Chronologie}.",
+   '6.3.3.3', '', False, 'septembre 2016')
+ev(2018.4, 'crises', 'La crise argentine de 2018',
+   r"La crise argentine d'avril à juin 2018 conduit le FMI à accorder un prêt de 50~milliards de dollars, porté ensuite à 57~milliards, selon la chronologie du \cite{FMI2022Chronologie}.",
+   '6.4.1.1', '', False, '2018')
+
+# ====================================================================== sources primaires, sixième lot (17 décembre 2026, 12 h 50)
+ev(1936.6, 'france', 'La réforme des statuts de la Banque de France',
+   r"En 1936, les régents qui représentaient les intérêts privés au sein de la Banque de France sont remplacés par des conseillers généraux, rappelle la \cite{BDF2025Depuis225ans}.",
+   '4.1.2.1', '', False, '1936')
+ev(1945.95, 'france', 'La nationalisation de la Banque de France',
+   r"En 1945, la Banque de France est entièrement nationalisée et l'État en devient l'unique actionnaire, selon la \cite{BDF2025Depuis225ans}.",
+   '4.1.2.1', '', False, '1945')
+ev(1946.32, 'france', 'La création de l’INSEE',
+   r"La loi de finances du 27 avril 1946 crée l'Institut national de la statistique et des études économiques, qui reprend une activité de statistique publique exercée sans discontinuité depuis 1833, selon l'\cite{INSEE2026Histoire}.",
+   '5.1.3.1', '', False, '27 avril 1946')
+ev(2008.1, 'france', 'Pôle emploi',
+   r"Pôle emploi est créé en 2008 par la fusion de l'ANPE et des Assedics, rappelle \cite{FranceTravail2026Dates}.",
+   '5.3.3.3', '', False, '2008')
+ev(2024.0, 'france', 'France Travail',
+   r"Au 1\textsuperscript{er} janvier 2024, en application de la loi pour le plein emploi, Pôle emploi devient France Travail, selon \cite{FranceTravail2024Nom}.",
+   '5.3.3.3', '', False, r'1\textsuperscript{er} janvier 2024')
 
 
 # ====================================================================== rendu
@@ -640,6 +835,165 @@ COULEURS = {'pensee': '#B8323F', 'crises': '#2C6DB5', 'monnaie': '#D9822B', 'com
             'france': '#8C5BC7', 'techniques': '#B8961E'}   # validées (daltonisme, écarts) ; contraste compensé par les étiquettes
 # aucune distinction entre événements : tous sont importants (demande de l'auteur, 17 décembre 2026, 11 h 04)
 
+
+# --- septième lot (17 décembre 2026, après-midi) : faits repris de phrases sourcées du cours, avec la même source ;
+# pensée économique : l'œuvre elle-même ---
+ev(1930.37, 'monnaie', 'La Banque des règlements internationaux',
+   r"La Banque des règlements internationaux est fondée à Bâle le 17 mai 1930 pour régler les contentieux financiers issus de la Première Guerre mondiale, selon la \cite{BDF2020BRI}. C'est la plus ancienne institution financière internationale.",
+   '6.3.3.3', '', False, '17 mai 1930')
+ev(1956, 'monnaie', 'La naissance du Club de Paris',
+   r"Le Club de Paris naît en 1956, lorsque l'Argentine accepte de rencontrer ses créanciers publics à Paris. Selon le \cite{ClubParis2026Roles}, ce groupe informel a depuis conclu 484 accords avec 102 pays débiteurs, portant sur 616~milliards de dollars de dette.",
+   '6.4.1.3')
+ev(1990.01, 'monnaie', 'Le fonds souverain norvégien',
+   r"Le fonds de pension public mondial de la Norvège, qui reçoit les recettes pétrolières de l'État, est créé en 1990 selon \cite{NorskPetroleum2026}. Selon la \cite{NorgesBank2026}, sa valeur atteignait 21~268~milliards de couronnes à la fin de 2025.",
+   '6.4.3.3')
+ev(1997.45, 'monnaie', 'Le pacte de stabilité et de croissance',
+   r"Introduit en 1997 lors du Conseil européen d'Amsterdam, le pacte de stabilité et de croissance impose aux États membres des contraintes budgétaires strictes, notamment un déficit public ne dépassant pas 3~\%{} du PIB, selon \cite{Delaplace2021h}. Ses réformes successives nourrissent le débat sur la politique économique européenne.",
+   '4.1.2.1')
+ev(1999.3, 'monnaie', 'Le Forum de stabilité financière',
+   r"Selon le \cite{CVCE2013CSF}, le Forum de stabilité financière est institué en 1999 à l'initiative du G7. Le Conseil de stabilité financière qui lui succède est hébergé par la Banque des règlements internationaux.",
+   '6.3.3.3')
+ev(2009.25, 'monnaie', 'Le Conseil de stabilité financière',
+   r"Lors du sommet de Londres du 2 avril 2009, le \cite{G202009Londres} décide d'élargir le Forum de stabilité financière, de lui donner un mandat plus large et de le rebaptiser Conseil de stabilité financière. L'institution est ainsi née de la crise.",
+   '6.3.3.3', '', False, '2 avril 2009')
+ev(2010.5, 'monnaie', 'Le Semestre européen',
+   r"Selon la \cite{CommissionSemestre}, le Semestre européen est créé en 2010 pour mieux coordonner les politiques économiques et budgétaires nationales. Son cycle commence à l'automne et s'achève en octobre de l'année suivante, avec les projets de plans budgétaires des États.",
+   '6.3.2.3')
+ev(2011.68, 'monnaie', 'Le cours plancher du franc suisse',
+   r"Entre le 6 septembre 2011 et le 15 janvier 2015, le cours plancher de 1.20 franc pour un euro est l'instrument central de la politique monétaire de la Banque nationale suisse, selon \cite{Zurbrugg2015}. La Banque nationale suisse l'abandonne le 15 janvier 2015.",
+   '6.3.3.3', '', False, '2011-2015')
+ev(2011.9, 'monnaie', 'Le six pack',
+   r"Comme l'expose \cite{Delaplace2021h}, le \emph{six pack} est un ensemble de réformes introduit par l'Union européenne en 2011 pour renforcer la surveillance économique et budgétaire des États membres de la zone euro. Il répond à la crise financière de 2008 et à la crise des dettes souveraines de 2010.",
+   '4.1.2.1')
+ev(2013.4, 'monnaie', 'Le two pack',
+   r"Comme l'indique la \cite{CE2013}, le \emph{two pack}, ensemble de deux règlements adoptés par l'Union européenne en 2013, complète le \emph{six pack}. Il renforce la surveillance budgétaire et économique des pays de la zone euro.",
+   '4.1.2.1')
+ev(2014.55, 'monnaie', 'La Nouvelle banque de développement',
+   r"La Nouvelle banque de développement, créée en 2014 et basée à Shanghai, est conçue comme une alternative aux institutions de Bretton Woods, selon \cite{ChicagoPolicyReview2025}. Ces institutions ont longtemps incarné le contrôle occidental sur la finance des pays en développement.",
+   '4.2.1.3')
+ev(2018.9, 'monnaie', 'Le virement instantané',
+   r"Le virement instantané est lancé en 2018. Il s'installe dans les usages, avec près de 600 millions d'opérations en 2024, en hausse de 46.5~\%, soit 10~\%{} du nombre de virements, selon \cite{BDF2025Paiements}.",
+   '4.1.1.1')
+ev(2024.03, 'monnaie', 'Les ETF Bitcoin au comptant',
+   r"Le 10 janvier 2024, la SEC approuve onze ETF Bitcoin \emph{spot}, dont ceux de BlackRock, de Fidelity et d'ARK Invest. Ils ont conduit à 58.4~milliards de dollars d'entrées nettes cumulées selon le \cite{Binance2025ETF}.",
+   '4.4.2.1', '', False, '10 janvier 2024')
+ev(1946.4, 'france', 'L’inflation de l’après-guerre',
+   r"Le \cite{CheminsMemoireMarshall} rapporte que l'inflation atteint 80~\%{} en France en 1946 et que les importations doivent être interrompues pendant plusieurs semaines faute de devises convertibles. Les accords Blum-Byrnes de mai 1946 n'apportent au gouvernement français que 700 millions de dollars d'argent frais.",
+   '5.2.2.3')
+ev(1967.63, 'france', 'La participation des salariés',
+   r"L'ordonnance du 17 août 1967 institue la participation des salariés aux résultats de l'entreprise, comme le rappelle l'\cite{AN2012Participation}. Elle est obligatoire dans les entreprises qui emploient au moins 50 salariés, selon la \cite{ServicePublicParticipation}.",
+   '2.4.2.2', '', False, '17 août 1967')
+ev(2001.37, 'france', 'La clémence en droit français',
+   r"La loi relative aux nouvelles régulations économiques du 15 mai 2001 introduit en France le programme de clémence, d'après l'\cite{AdlC2026Clemence}. Aux États-Unis, la réforme de 1993 du programme du département de la Justice avait multiplié par vingt les demandes de clémence, selon l'\cite{OCDE2023Clemence}.",
+   '3.4.3.2', '', False, '15 mai 2001')
+ev(2019.55, 'france', 'L’Agence nationale de la cohésion des territoires',
+   r"L'Agence nationale de la cohésion des territoires, créée par la loi du 22 juillet 2019 publiée par \cite{Legifrance2019ANCT}, est mise en place le 1\textsuperscript{er} janvier 2020, selon le \cite{Senat2022ANCT}. Elle prend la suite de l'administration de mission issue de la DATAR de 1963.",
+   '5.3.4.2', '', False, '22 juillet 2019')
+ev(2024.01, 'france', 'La Haute autorité de l’audit',
+   r"Le 1\textsuperscript{er} janvier 2024, la Haute autorité de l'audit succède au Haut conseil du commissariat aux comptes, en application de l'ordonnance du 6 décembre 2023 qui transpose la directive sur la publication d'informations en matière de durabilité, selon la \cite{DAJ2023CSRD}. Elle supervise aussi les professionnels qui certifient ces informations.",
+   '2.3.2.1', '', False, r'1\textsuperscript{er} janvier 2024')
+ev(1995.24, 'commerce', 'L’espace Schengen',
+   r"L'espace Schengen supprime les contrôles aux frontières intérieures entre les États qui y participent. Selon \cite{ViePublique2024Schengen}, il réunit 29 États, dont 25 membres de l'Union et quatre États non membres, l'Islande, le Liechtenstein, la Norvège et la Suisse.",
+   '6.2.3.3')
+ev(2013.5, 'commerce', 'Le projet BEPS et l’impôt minimum mondial',
+   r"Le projet BEPS, lancé en 2013 par l'OCDE et le G20 et dont les quinze actions sont adoptées en 2015, crée des règles de fiscalité internationale pour que les profits soient taxés là où la valeur est créée, comme l'analyse \cite{Boulenguer2022}. Son prolongement, l'impôt minimum mondial de 15~\%{} du pilier deux, s'applique dans l'Union depuis le 1\textsuperscript{er} janvier 2024 en vertu de la directive adoptée par le \cite{UE2022Pilier2}.",
+   '5.1.2.2', '', False, '2013-2024')
+ev(2016.55, 'commerce', 'L’entente des camions',
+   r"Selon la \cite{CE2016Camions}, les principaux constructeurs européens de camions se sont entendus de 1997 à 2011 sur les prix et sur le calendrier d'introduction des technologies de réduction des émissions. À la clôture de l'enquête, la \cite{CE2017Scania} chiffrait à 3.8~milliards d'euros le total des amendes, un record pour une entente dans l'Union.",
+   '3.4.1.3', '', False, '2016-2017')
+ev(2018.1, 'commerce', 'La sauvegarde américaine sur les lave-linge',
+   r"Pour les lave-linge, protégés par une mesure de sauvegarde en 2018, \cite{FlaaenHortacsuTintelnot2020} estiment que les prix ont augmenté d'environ 12~\%{}, comme ceux des sèche-linge, pourtant non taxés. Selon eux, les quelque 1~800 emplois créés ont coûté environ 815~000 dollars chacun aux consommateurs.",
+   '6.2.1.3')
+ev(2019.56, 'commerce', 'Le CETA devant le Parlement français',
+   r"L'Assemblée nationale adopte le projet de loi autorisant la ratification de l'accord avec le Canada le 23 juillet 2019, par 266 voix contre 213. Comme le retrace \cite{ViePublique2024CETA}, le Sénat rejette le 21 mars 2024, par 211 voix contre 44, l'article autorisant la ratification.",
+   '6.2.3.1', '', False, '2019-2024')
+ev(2022.36, 'commerce', 'Le règlement sur les accords verticaux',
+   r"Le règlement 2022/720, adopté le 10 mai 2022 par la \cite{UE2022Reglement720}, succède au règlement de 2010 sur les accords verticaux. Selon \cite{ToutelaFranchise2025VBER}, il s'applique jusqu'au 31 mai 2034 et crée une zone de sécurité lorsque les parts de marché du fournisseur et de l'acheteur ne dépassent pas 30~\%.",
+   '3.4.3.2', '', False, '10 mai 2022')
+ev(1990.4, 'techniques', 'L’indice de développement humain',
+   r"L'indice de développement humain est créé en 1990. Le rapport sur le développement humain du \cite{PNUD2024HDR} documente un événement sans précédent depuis sa création: l'IDH mondial a baissé deux années consécutives, en 2020 puis en 2021.",
+   '5.1.1.2')
+ev(1997.5, 'techniques', 'Le label Finansol',
+   r"Le label Finansol, créé en 1997, est attribué à des produits d'épargne et non à des institutions. Il vérifie la réalité de l'affectation solidaire des fonds et la transparence de l'information fournie aux épargnants, comme l'explique \cite{FAIRLabel2025}.",
+   '2.3.3.2')
+ev(2017.65, 'techniques', 'L’activation de Segwit',
+   r"Le protocole Segwit, activé le 24 août 2017, optimise le poids des transactions dans un bloc de validation, comme le précisent \cite{Perez2019}. Les blocs peuvent alors contenir jusqu'à 3~500, voire 4~000 transactions.",
+   '4.4.1.3', '', False, '24 août 2017')
+ev(2018.5, 'techniques', 'Le standard ERC-1155',
+   r"Le standard ERC-1155, créé en 2018, permet de créer des collections de jetons sur Ethereum. Selon \cite{Hossen2024}, il reste moins utilisé que le standard ERC-721 pour la création de NFT.",
+   '4.4.2.3')
+ev(2019.3, 'techniques', 'Le plan deeptech',
+   r"Le plan \emph{deeptech}, lancé en 2019 avec une dotation initiale de 1.5~milliard d'euros portée à 4.1~milliards en 2023, vise la création de 500 \emph{start-ups deeptech} par an d'ici 2030, selon le \cite{MINZEZ}. En 2024, 385 ont été créées, et plus de 1~300 depuis 2019, selon \cite{Zabala2025France2030}.",
+   '4.3.3.2')
+ev(2024.5, 'techniques', 'TSMC en Arizona',
+   r"TSMC, le leader taïwanais des semi-conducteurs, dont Apple est le premier client, construit des usines à Phoenix, en Arizona. L'investissement est porté à 65 milliards de dollars en 2024 puis à 165 milliards en 2025 selon \cite{TSMC2025}.",
+   '2.2.2.1', '', False, '2024-2025')
+ev(1927, 'pensee', 'Ramsey et la fiscalité optimale',
+   r"\cite{Ramsey1927} cherche les taxes sur les biens qui procurent une recette donnée au moindre coût en bien-être. Sa règle, qui taxe davantage les biens dont la demande est peu élastique, fonde la théorie de la fiscalité optimale.",
+   '3.3.3.3')
+ev(1929, 'pensee', 'Hotelling et la concurrence spatiale',
+   r"\cite{Hotelling1929} étudie deux vendeurs installés le long d'une rue, entre lesquels les consommateurs se répartissent selon leurs coûts de transport. Le modèle fonde l'analyse de la différenciation des produits.",
+   '3.4.2.3')
+ev(1931.2, 'pensee', 'Gibrat et la loi de l’effet proportionnel',
+   r"\cite{Gibrat1931} suppose que le taux de croissance d'une entreprise ne dépend pas de sa taille. Il en déduit que la distribution des tailles d'entreprises est approximativement log-normale, donc très asymétrique.",
+   '3.1.3.3')
+ev(1931.6, 'pensee', 'Hotelling et les ressources épuisables',
+   r"\cite{Hotelling1931} montre que, sur un marché concurrentiel, le prix net d'une ressource épuisable doit croître au rythme du taux d'intérêt. Cette règle fonde l'économie des ressources naturelles.",
+   '5.4.1.2')
+ev(1934, 'pensee', 'Lerner et la mesure du pouvoir de marché',
+   r"\cite{Lerner1934} mesure le pouvoir de monopole par l'écart relatif entre le prix et le coût marginal. À l'optimum du monopoleur, cet indice est égal à l'inverse de l'élasticité-prix de la demande.",
+   '3.4.2.1')
+ev(1936.2, 'pensee', 'Leontief et les tableaux entrées-sorties',
+   r"\cite{Leontief1936} décrit l'économie américaine par un tableau des échanges entre branches. L'analyse entrées-sorties qui en découle permet de calculer les productions nécessaires pour satisfaire une demande finale donnée.",
+   '5.1.3.2')
+ev(1943, 'pensee', 'Rosenstein-Rodan et la grande poussée',
+   r"\cite{RosensteinRodan1943} soutient que l'industrialisation d'une région en retard exige un investissement coordonné dans de nombreuses branches à la fois. Chaque industrie fournissant des débouchés aux autres, un investissement isolé ne serait pas rentable.",
+   '6.4.2.2')
+ev(1958.3, 'pensee', 'Mincer et la fonction de gains',
+   r"\cite{Mincer1958} explique les écarts de revenus par l'investissement en formation. Les salaires devant compenser les années d'études, le logarithme du salaire croît avec la durée des études.",
+   '5.4.4.1')
+ev(1958.6, 'pensee', 'Tobin et la préférence pour la liquidité',
+   r"\cite{Tobin1958} fonde la demande de monnaie sur l'aversion au risque: l'investisseur partage sa richesse entre la monnaie, sans risque, et des titres risqués. L'analyse annonce la théorie moderne du choix de portefeuille.",
+   '4.1.1.2', 'james-tobin')
+ev(1960.5, 'pensee', 'Hymer et la firme multinationale',
+   r"Dans une thèse soutenue en 1960, \cite{Hymer1976} explique qu'une firme qui produit à l'étranger doit disposer d'un avantage spécifique pour compenser son handicap face aux firmes locales. Technologie, marque ou savoir-faire organisationnel fondent ainsi l'investissement direct à l'étranger.",
+   '6.1.1.2', '', False, '1960')
+ev(1962.5, 'pensee', 'Arrow et l’incitation à innover',
+   r"\cite{Arrow1962} montre qu'une entreprise en concurrence a davantage intérêt à innover qu'un monopoleur, qui ne fait que remplacer un profit par un autre. Il souligne aussi que l'information produite par la recherche est difficile à approprier.",
+   '3.4.3.3', 'kenneth-arrow')
+ev(1963.9, 'pensee', 'Arrow et l’économie de la santé',
+   r"\cite{Arrow1963} analyse les particularités du marché des soins: incertitude sur la maladie et sur l'efficacité des traitements, asymétrie d'information entre le médecin et le patient. Il fonde l'économie de la santé.",
+   '5.4.2.4', 'kenneth-arrow')
+ev(1965.9, 'pensee', 'Diamond et la dette publique',
+   r"\cite{Diamond1965} étudie la dette publique dans un modèle à générations imbriquées. Il montre que la dette réduit le stock de capital et qu'une économie concurrentielle peut accumuler trop de capital.",
+   '5.2.3.2')
+ev(1967.4, 'pensee', 'Baumol et la maladie des coûts',
+   r"\cite{Baumol1967} montre que, dans les activités où la productivité stagne, les coûts relatifs augmentent sans cesse. La part de ces activités dans l'emploi s'accroît alors à mesure que l'économie se développe.",
+   '5.1.2.3')
+ev(1971.2, 'pensee', 'Stigler et la capture du régulateur',
+   r"\cite{Stigler1971} soutient que la réglementation est le plus souvent acquise par l'industrie et conçue à son profit. La théorie de la capture fonde l'économie politique de la régulation.",
+   '3.3.3.2')
+ev(1971.5, 'pensee', 'Mirrlees et l’impôt optimal sur le revenu',
+   r"\cite{Mirrlees1971} cherche le barème d'imposition des revenus qui maximise le bien-être lorsque l'État n'observe pas les capacités des individus. L'arbitrage entre équité et incitation au travail devient le cœur de la théorie de la fiscalité optimale.",
+   '3.3.3.3')
+ev(1974.4, 'pensee', 'Krueger et la recherche de rente',
+   r"\cite{Krueger1974}, qui forge l'expression de recherche de rente, montre que la concurrence pour obtenir les licences d'importation absorbe des ressources. Elle estime ces rentes à environ 7~\%{} du PIB de l'Inde en 1964.",
+   '3.3.3.2')
+ev(1979.3, 'pensee', 'Holmström et l’aléa moral',
+   r"\cite{Holmstrom1979} montre que le contrat optimal entre un principal et un agent doit lier la rémunération à tout indicateur informatif sur l'effort. Ce principe d'informativité fonde la théorie des incitations.",
+   '3.3.2.3')
+ev(1981.4, 'pensee', 'Stiglitz et Weiss : le rationnement du crédit',
+   r"\cite{StiglitzWeiss1981} montrent qu'une banque peut préférer rationner le crédit plutôt que relever son taux. Une hausse du taux attirerait les emprunteurs les plus risqués et inciterait à choisir des projets plus risqués.",
+   '3.3.2.3', 'joseph-stiglitz')
+ev(1986.4, 'pensee', 'Grossman et Hart : la propriété et les contrats incomplets',
+   r"\cite{GrossmanHart1986} expliquent l'intégration verticale par l'incomplétude des contrats. La propriété des actifs confère les droits de décision résiduels, qui déterminent les incitations à investir de chaque partie.",
+   '2.1.1.1')
+ev(1986.6, 'pensee', 'Minsky et l’instabilité financière',
+   r"\cite{Minsky1986} décrit le passage d'une finance prudente à une finance spéculative au cours de l'expansion. La stabilité engendre ainsi l'instabilité, et l'endettement devient le moteur des crises.",
+   '5.2.3.1', 'hyman-minsky')
+ev(1993.5, 'pensee', 'Laffont et Tirole : la régulation incitative',
+   r"\cite{LaffontTirole1993} appliquent la théorie des incitations à la régulation des monopoles dont le régulateur ignore les coûts. Ils montrent comment arbitrer entre l'incitation à réduire les coûts et la rente laissée à l'entreprise.",
+   '3.3.3.1', 'jean-tirole')
 
 def _slug(t):
     t = _ud.normalize('NFKD', _re.sub(r'\\[a-z]+\{[^}]*\}|[$\\~{}]', ' ', t)).encode('ascii', 'ignore').decode().lower()

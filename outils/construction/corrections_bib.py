@@ -463,6 +463,27 @@ NOUVELLES.update({
     'ViePublique2020LOLF': {'type': 'misc', 'author': '{Vie publique}', 'year': '2020', 'title': 'Cinq questions sur la LOLF et la réforme des finances publiques', 'note': '\\url{https://www.vie-publique.fr/questions-reponses/281176-cinq-questions-sur-la-lolf-et-la-reforme-des-finances-publiques}. Consulté le 17/12/2026'},
     'Budget2012GuideLOLF': {'type': 'misc', 'author': '{Direction du budget}', 'year': '2012', 'title': 'Guide pratique de la LOLF : comprendre le budget de l’État', 'note': '\\url{https://www.budget.gouv.fr/documentation/file-download/522}. Consulté le 17/12/2026'},
     'BDF2023Territoires': {'type': 'misc', 'author': '{Banque de France}', 'year': '2023', 'title': 'The Banque de France over the years: serving the regions and its inhabitants', 'note': '\\url{https://www.banque-france.fr/en/governors-interventions/banque-de-france-over-years-serving-regions-and-its-inhabitants}. Consulté le 17/12/2026'},
+    'OMC2026Cycles': {'type': 'misc', 'author': '{OMC}', 'year': '2026', 'title': 'Comprendre l’OMC : les années GATT, de La Havane à Marrakech', 'note': '\\url{https://www.wto.org/french/thewto_f/whatis_f/tif_f/fact4_f.htm}. Consulté le 17/12/2026'},
+    'BCE2026PaysEuro': {'type': 'misc', 'author': '{Banque centrale européenne}', 'year': '2026', 'title': 'Notre monnaie : les membres de l’UE utilisant l’euro', 'note': '\\url{https://www.ecb.europa.eu/euro/intro/html/index.fr.html}. Consulté le 17/12/2026'},
+    'FRH2026Stabilite': {'type': 'misc', 'author': '{Federal Reserve History}', 'year': '2026', 'title': 'Financial Stability (essais thématiques)', 'note': '\\url{https://www.federalreservehistory.org/essays/financial-stability}. Consulté le 17/12/2026'},
+    'FRH2013GrandeModeration': {'type': 'misc', 'author': '{Federal Reserve History}', 'year': '2013', 'title': 'The Great Moderation', 'note': '\\url{https://www.federalreservehistory.org/essays/great-moderation}. Consulté le 17/12/2026'},
+    'Nobel1956Physique': {'type': 'misc', 'author': '{Fondation Nobel}', 'year': '1956', 'title': 'The Nobel Prize in Physics 1956', 'note': '\\url{https://www.nobelprize.org/prizes/physics/1956/summary/}. Consulté le 17/12/2026'},
+    'Nobel1956Ceremonie': {'type': 'misc', 'author': '{Fondation Nobel}', 'year': '1956', 'title': 'Nobel Prize in Physics 1956: Award ceremony speech', 'note': '\\url{https://www.nobelprize.org/prizes/physics/1956/ceremony-speech/}. Consulté le 17/12/2026'},
+    'Apple2007iPhone': {'type': 'misc', 'author': '{Apple}', 'year': '2007', 'title': 'Apple réinvente le téléphone avec iPhone (communiqué du 9 janvier 2007)', 'note': '\\url{https://www.apple.com/befr/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/}. Consulté le 17/12/2026'},
+    'OpenAI2022ChatGPT': {'type': 'misc', 'author': '{OpenAI}', 'year': '2022', 'title': 'Introducing ChatGPT', 'note': '\\url{https://openai.com/index/chatgpt/}. Consulté le 17/12/2026'},
+    'OpenAI2025Usages': {'type': 'misc', 'author': 'Chatterji, Aaron and Cunningham, Tom and Deming, David and Hitzig, Zoë and Ong, Christopher and Shan, Carl and Wadman, Kevin', 'year': '2025', 'title': 'How People Use ChatGPT', 'note': '\\url{https://cdn.openai.com/pdf/a253471f-8260-40c6-a2cc-aa93fe9f142e/economic-research-chatgpt-usage-paper.pdf}. Consulté le 17/12/2026'},
+    'MinTravail1999HuitHeures': {'type': 'misc', 'author': '{Ministère du Travail}', 'year': '1999', 'title': 'Il y a 80 ans, « la journée de huit heures »', 'note': '\\url{https://travail-emploi.gouv.fr/sites/travail-emploi/files/files-spip/pdf/journee_de_8h.pdf}. Consulté le 17/12/2026'},
+    'MinTravail2008Histoire': {'type': 'misc', 'author': '{Ministère du Travail}', 'year': '2008', 'title': 'Une histoire du ministère du Travail', 'note': '\\url{https://travail-emploi.gouv.fr/sites/travail-emploi/files/files-spip/pdf/Une_histoire_du_ministere_du_travail.pdf}. Consulté le 17/12/2026'},
+    'TravailEmploi2004Aubry': {'type': 'misc', 'author': '{Travail et Emploi}', 'year': '2004', 'title': 'Les deux lois du 13 juin 1998 et du 19 janvier 2000 (revue Travail et Emploi, n° 100, DARES)', 'note': '\\url{https://dares.travail-emploi.gouv.fr/sites/default/files/9600ce4b36157654e0f800e703191a6b/100_3023.pdf}. Consulté le 17/12/2026'},
+    'ViePublique2019TempsPartiel': {'type': 'misc', 'author': '{Vie publique}', 'year': '2019', 'title': 'Temps partiel et temps partiel contraint : annexes du rapport', 'note': '\\url{https://www.vie-publique.fr/files/rapports/fichiers_joints/296653_Annexes.pdf}. Consulté le 17/12/2026'},
+    'UE2025Elargissement': {'type': 'misc', 'author': '{Union européenne}', 'year': '2025', 'title': 'Élargissement de l’UE : histoire de l’élargissement', 'note': '\\url{https://european-union.europa.eu/principles-countries-history/eu-enlargement_fr}. Consulté le 17/12/2026'},
+    'PE2025Schuman': {'type': 'misc', 'author': '{Parlement européen}', 'year': '2025', 'title': 'Robert Schuman, père fondateur de l’intégration européenne (EPRS)', 'note': '\\url{https://www.europarl.europa.eu/RegData/etudes/BRIE/2025/769582/EPRS_BRI(2025)769582_FR.pdf}. Consulté le 17/12/2026'},
+    'INSEE2026IPCNovDef': {'type': 'misc', 'author': '{INSEE}', 'year': '2026', 'title': 'En novembre 2026, les prix à la consommation augmentent de 2,8~\\% sur un an (Informations rapides n° 297)', 'note': '\\url{https://www.insee.fr/fr/statistiques/9189458}. Consulté le 17/12/2026'},
+    'BRI2026ComiteBale': {'type': 'misc', 'author': '{Banque des règlements internationaux}', 'year': '2026', 'title': 'History of the Basel Committee', 'note': '\\url{https://www.bis.org/bcbs/history.htm}. Consulté le 17/12/2026'},
+    'BDF2025Depuis225ans': {'type': 'misc', 'author': '{Banque de France}', 'year': '2025', 'title': 'Depuis 225 ans au service de la France et des Français', 'note': '\\url{https://www.banque-france.fr/fr/actualites/depuis-225-ans-au-service-de-la-france-et-des-francais}. Consulté le 17/12/2026'},
+    'FranceTravail2026Dates': {'type': 'misc', 'author': '{France Travail}', 'year': '2026', 'title': 'Nos dates repères', 'note': '\\url{https://www.francetravail.org/francetravail/dates-reperes/nos-dates-reperes.html?type=article}. Consulté le 17/12/2026'},
+    'FranceTravail2024Nom': {'type': 'misc', 'author': '{France Travail}', 'year': '2024', 'title': 'Pôle emploi devient France Travail', 'note': '\\url{https://www.francetravail.fr/actualites/france-travail/pole-emploi-france-travail.html}. Consulté le 17/12/2026'},
+    'INSEE2026Histoire': {'type': 'misc', 'author': '{INSEE}', 'year': '2026', 'title': 'Un peu d’histoire', 'note': '\\url{https://www.insee.fr/fr/information/1300622}. Consulté le 17/12/2026'},
     'ViePublique2026LPM': {'type': 'misc', 'author': '{Vie publique}', 'year': '2026', 'title': 'Loi du 16 août 2026 actualisant la programmation militaire pour les années 2024 à 2030 et portant diverses dispositions intéressant la défense',
         'note': '\\url{https://www.vie-publique.fr/loi/302742-actualisation-lpm-2024-2030-etat-dalerte-de-securite-nationale}'},
 })
@@ -567,6 +588,11 @@ def appliquer(bib):
     for k, e in bib.ent.items():
         if re.fullmatch(r'[{\s]*Gouvernement[}\s.]*', e.get('author', '') or ''):
             e['author'] = '{Gouvernement français}'
+    # « République française » devient « Légifrance », site où les textes sont publiés (demande de l'auteur,
+    # 17 décembre 2026, 13 h 22) ; les phrases qui les citent sont ajustées en conséquence
+    for k, e in bib.ent.items():
+        if re.fullmatch(r'[{\s]*République française[}\s.]*', e.get('author', '') or ''):
+            e['author'] = '{Légifrance}'
 
 # Chapitre 3 « De la consommation au marché », section 3.1 (16 décembre 2026)
 NOUVELLES.update({

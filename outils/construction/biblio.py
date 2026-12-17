@@ -61,9 +61,45 @@ def lire(path):
     return ent
 
 
-def texte(s):
+# exposants (demande de l'auteur, 17 décembre 2026, 12 h 31) : « 1\up{er} », « XXI\up{e} », « n\up{o} », \ier, \ieme…
+_SUP_MACROS = [(r'\\textsuperscript\{\\textregistered\}', '®'),
+               (r'\\(?:up|textsuperscript)\{([A-Za-zéèô]+)\}', '\x03\\1\x04'),
+               (r'\\iers(?![A-Za-z])(?:\{\})?', '\x03ers\x04'), (r'\\ieres(?![A-Za-z])(?:\{\})?', '\x03res\x04'),
+               (r'\\iere(?![A-Za-z])(?:\{\})?', '\x03re\x04'), (r'\\ier(?![A-Za-z])(?:\{\})?', '\x03er\x04'),
+               (r'\\iemes(?![A-Za-z])(?:\{\})?', '\x03es\x04'), (r'\\ieme(?![A-Za-z])(?:\{\})?', '\x03e\x04')]
+_ROMAIN = re.compile(r'M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$')
+
+
+def _ordinaux(t):
+    """Exposants des ordinaux écrits en clair dans les notices (« 1er », « 2e », « XXIe ») ; t est un segment de texte."""
+    t = re.sub(r'(?<![\w.,/\x03])(\d{1,4})(ers|res|er|re|èmes|ème|es|e)(?![\w\x04])', lambda m: m.group(1) + '\x03' + m.group(2) + '\x04', t)
+    def rom(m):
+        r = m.group(1)
+        if (len(r) >= 2 or r in ('I', 'V', 'X')) and _ROMAIN.match(r):
+            return r + '\x03' + m.group(2) + '\x04'
+        return m.group(0)
+    return re.sub(r'(?<![\w’\'\-\x03])([IVXLC]+)(ers|er|es|e|re)(?![\w\x04])', rom, t)
+
+
+def exposants_html(h):
+    """Convertit les marques d'exposant et les ordinaux en clair en <sup>, hors des balises HTML."""
+    morceaux = re.split(r'(<[^>]+>)', h)
+    for i in range(0, len(morceaux), 2):
+        morceaux[i] = _ordinaux(morceaux[i])
+    h = ''.join(morceaux)
+    return re.sub('\x03([^\x04]*)\x04', r'<sup>\1</sup>', h)
+
+
+def texte(s, sup=False):
     if not s:
         return ''
+    for motif, rempl in _SUP_MACROS:
+        s = re.sub(motif, rempl, s)
+    t = _texte(s)
+    return t if sup else t.replace('\x03', '').replace('\x04', '')
+
+
+def _texte(s):
     s = s.replace('~', ' ').replace('\\&', '\x02').replace('...', '…').replace('\\%', '\x01').replace('%', '\x01').replace('--', '–')
     s = re.sub(r'\\url\{([^}]*)\}', r'\1', s)
     try:
@@ -157,15 +193,15 @@ class Biblio:
 
     def annee(self, key):
         e = self.ent.get(key, {})
-        y = texte(e.get('year', '')) or 's. d.'
-        suf = self.suffixe.get(key, '')
-        return y + ('-' + suf if suf and y == 's. d.' else suf)
+        # notice sans date : on considère qu'elle est de 2027 (demande de l'auteur, 17 décembre 2026, 12 h 31)
+        y = texte(e.get('year', '')) or '2027'
+        return y + self.suffixe.get(key, '')
 
     def preparer_suffixes(self, keys):
         groupes = {}
         for k in keys:
             if k in self.ent:
-                groupes.setdefault((self.libelle_base(k), texte(self.ent[k].get('year', ''))), []).append(k)
+                groupes.setdefault((self.libelle_base(k), texte(self.ent[k].get('year', '')) or '2027'), []).append(k)
         for g, ks in groupes.items():
             if len(ks) > 1:
                 ks.sort(key=lambda k: texte(self.ent[k].get('title', '')).lower())
@@ -198,16 +234,16 @@ class Biblio:
         if e['type'] in ('misc', 'online') and e.get('month'):
             mo = MOIS.get(texte(e['month']).lower().strip('.'), texte(e['month']))
             date = f"{y}, {texte(e.get('day', '')) + ' ' if e.get('day') else ''}{mo}"
-        titre = texte(e.get('title', ''))
+        titre = texte(e.get('title', ''), sup=True)
         if re.search(r"[éèàùâêîôûçœ]|\b(le|la|les|des|du|une|un|et|pour|dans|sur|en)\b", titre.lower()) and not re.search(r"\b(the|of|and|in|for)\b", titre.lower()):
             titre = re.sub(r"\s*([:;!?])", "\u00a0\\1", titre)
         titre = esc(titre)
         typ = e['type']
-        rev = esc(texte(e.get('journal', '')))
+        rev = esc(texte(e.get('journal', ''), sup=True))
         vol, num, pp = texte(e.get('volume', '')), texte(e.get('number', '')), texte(e.get('pages', '')).replace('--', '–')
-        pub = esc(texte(e.get('publisher', '') or e.get('institution', '') or e.get('school', '') or e.get('organization', '')))
+        pub = esc(texte(e.get('publisher', '') or e.get('institution', '') or e.get('school', '') or e.get('organization', ''), sup=True))
         hp = e.get('howpublished', '')
-        hp = '' if '\\url' in hp else esc(texte(hp))
+        hp = '' if '\\url' in hp else esc(texte(hp, sup=True))
         tete = f'{esc(aut)} ({esc(date)}). ' if aut else ''
         if typ == 'article':
             corps = f'{titre}. <i>{rev}</i>' if rev else f'<i>{titre}</i>'
@@ -217,7 +253,7 @@ class Biblio:
                 corps += f', {esc(pp)}'
             corps += '.'
         elif typ in ('incollection', 'inbook', 'inproceedings'):
-            bt = esc(texte(e.get('booktitle', '')))
+            bt = esc(texte(e.get('booktitle', ''), sup=True))
             ed = _noms(e.get('editor', ''))
             dans = f" Dans {esc(liste(ed))} (dir.), " if ed else ' Dans '
             if bt:
@@ -252,4 +288,5 @@ class Biblio:
         corps = re.sub(r'^(<i></i>|\s)*\.\s*', '', corps).replace('<i></i>', '')
         corps = re.sub(r'([.?!…])(</i>)\.', r'\1\2', corps)
         corps = corps.replace('..', '.').replace('?.', '?').replace('!.', '!').replace('….', '…')
+        corps = exposants_html(corps)
         return (tete + corps + (' ' + ' · '.join(liens) if liens else '')).strip()

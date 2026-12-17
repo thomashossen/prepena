@@ -1,0 +1,17 @@
+Plus précisément, comme l'explique \cite{Morlais2010}, un taux pré-compté $i_p$ et un taux post-compté $i$ qui ont le même coût économique doivent vérifier la relation $(1-i_p)(1+i)=1$; dans le cas contraire, on observerait une opportunité d'arbitrage, c'est-à-dire une possibilité de gagner de l'argent sans mise de fonds et sans prendre de risque:
+\begin{proposition}[Taux pré-compté et taux post-compté]
+Si l'on peut prêter et emprunter sur une période, sans risque de défaut, aussi bien au taux post-compté $i$ qu'au taux pré-compté $i_p$, l'absence d'opportunité d'arbitrage impose $(1+i)(1-i_p)=1$, c'est-à-dire $i_p=\frac{i}{1+i}$, si bien que le taux pré-compté est inférieur au taux post-compté.
+\end{proposition}
+\begin{proof}
+On construit deux stratégies qui ne coûtent rien à la date initiale et l'on écrit qu'aucune ne doit rapporter un gain certain à l'échéance.
+
+Dans la première, on emprunte une somme $N$ au taux post-compté $i$, ce qui oblige à rembourser $N(1+i)$ à l'échéance, et l'on prête simultanément au taux pré-compté $i_p$ une somme nominale $x=\frac{N}{1-i_p}$. Comme les intérêts pré-comptés sont retenus dès l'origine, ce prêt ne demande de décaisser que $x(1-i_p)=N$, c'est-à-dire exactement la somme empruntée: l'opération ne coûte rien à la date initiale. À l'échéance, l'emprunteur nous rembourse $x$ et nous remboursons $N(1+i)$, si bien que le gain net vaut:
+$$x-N(1+i)=\frac{N}{1-i_p}-N(1+i)$$
+Pour qu'il n'y ait pas d'opportunité d'arbitrage, ce gain certain ne doit pas être strictement positif. On doit donc avoir $\frac{N}{1-i_p}\leq N(1+i)$, soit, en divisant par $N>0$ et en multipliant par $1-i_p>0$, $(1+i)(1-i_p)\geq1$.
+
+Dans la seconde, on fait l'inverse: on emprunte au taux pré-compté une somme nominale $x$, ce qui nous procure immédiatement $N=x(1-i_p)$, et l'on prête cette somme $N$ au taux post-compté $i$. L'opération ne coûte encore rien à la date initiale, et le gain net à l'échéance vaut cette fois:
+$$N(1+i)-x=N(1+i)-\frac{N}{1-i_p}$$
+L'absence d'opportunité d'arbitrage impose de nouveau que ce gain ne soit pas strictement positif, ce qui donne, par le même calcul, $(1+i)(1-i_p)\leq1$.
+
+Les deux inégalités ensemble imposent $(1+i)(1-i_p)=1$. En divisant par $1+i$, on obtient $1-i_p=\frac{1}{1+i}$, d'où $i_p=1-\frac{1}{1+i}=\frac{i}{1+i}$; comme $1+i>1$, ce taux est bien inférieur à $i$.
+\end{proof}

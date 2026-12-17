@@ -92,7 +92,11 @@ Dans un système de $n$ monnaies à parités fixes, il n'existe que $n-1$ taux d
 \end{proposition}
 
 \begin{proof}
-Avec $n$ monnaies, les $\frac{n(n-1)}{2}$ taux bilatéraux sont déterminés par les $n-1$ cours contre une monnaie de référence, en vertu de l'arbitrage triangulaire: $e_{ij}=\frac{e_{i0}}{e_{j0}}$. Il ne peut donc y avoir que $n-1$ objectifs de change indépendants. Si les $n-1$ pays non pivots défendent chacun leur parité contre la monnaie pivot, tous les taux bilatéraux sont fixés, et la $n$-ième banque centrale n'a aucune contrainte de change. Avec des capitaux mobiles, le triangle d'incompatibilité impose aux $n-1$ autres pays d'aligner leur taux d'intérêt sur le sien.
+Choisissons l'une des $n$ monnaies comme référence, notée 0, et notons $e_{i0}$ le prix de la monnaie de référence exprimé dans la monnaie $i$. Le taux de change entre deux monnaies quelconques $i$ et $j$ est alors entièrement déterminé par ces cours, en vertu de l'arbitrage triangulaire: convertir de la monnaie $j$ en monnaie $i$ directement ou en passant par la monnaie de référence doit donner le même résultat, faute de quoi un arbitrage serait possible, d'où:
+$$e_{ij}=\frac{e_{i0}}{e_{j0}}$$
+Les $\frac{n(n-1)}{2}$ taux bilatéraux dépendent donc des seuls $n-1$ cours contre la monnaie de référence: il ne peut y avoir que $n-1$ objectifs de change indépendants.
+
+Supposons alors que les $n-1$ pays autres que le pays pivot défendent chacun la parité de leur monnaie contre la monnaie pivot. D'après la relation précédente, tous les taux bilatéraux sont alors fixés, et il ne reste aucun objectif de change à confier à la $n$-ième banque centrale, qui peut conduire librement sa politique monétaire. Si, de plus, les capitaux sont mobiles, le triangle d'incompatibilité impose à chacun des $n-1$ autres pays d'aligner son taux d'intérêt sur celui du pays pivot: la politique monétaire de ce dernier devient celle de tout le système.
 \end{proof}
 
 Cette asymétrie, inhérente à tout système de parités fixes, a été au c\oe{}ur des tensions de Bretton Woods, comme elle le sera plus tard dans le Système monétaire européen, dont l'Allemagne était le pivot de fait.

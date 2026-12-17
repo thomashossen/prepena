@@ -146,7 +146,17 @@ Le consommateur choisit, parmi les paniers que son revenu lui permet d'acheter, 
 
 \paragraph{Contrainte budgétaire et droite de budget}
 
-\emph{A priori}, comme la fonction d’utilité est croissante, il suffirait de consommer une infinité de biens pour obtenir un niveau d’utilité maximal. Mais ce n’est pas le cas en réalité: le consommateur est contraint par son \textbf{budget}, exogène. Supposons qu’il y ait $n$ types de biens sur le marché dont on note $x_1,\ldots,x_n$ les quantités consommées par le consommateur. Soit $p_1,\ldots,p_n$ les prix unitaires respectifs de chacun de ces $n$ biens. Alors le prix d’un panier de biens $(x_1,\ldots,x_n)$ s’élève à $p_1x_1+\cdots+p_nx_n$: ce prix ne doit pas dépasser le budget du consommateur, modélisé par son revenu exogène $R$, comme l'explique \cite{Hount2015}. L'inégalité $p_1x_1+\cdots+p_nx_n\leq R$ est la \myind{contrainte budgétaire} du consommateur, et l'ensemble $\{(x_1,\ldots,x_n)\in\R_+^n;\,p_1x_1+\cdots+p_nx_n\leq R\}$ des paniers qui la vérifient constitue son ensemble budgétaire. On peut alors montrer que, pour le panier optimal $(x_1^*,\ldots,x_n^*)$, on sature nécessairement la contrainte budgétaire, au sens où l’on vérifie $p_1x_1^*+\cdots+p_nx_n^*=R$. Pourquoi ? Supposons par l’absurde que le consommateur ne dépense pas tout son budget $R$ pour son panier de biens optimal $(x_1^*,\ldots,x_n^*)$. Alors il lui reste de l’argent non dépensé qu’il pourrait pourtant utiliser pour acheter plus d’un bien et alors nécessairement accroître son utilité, puisque la fonction d’utilité est croissante en chacun de ses arguments. Donc un tel panier de biens ne peut être optimal, au sens où il ne maximise pas en réalité l’utilité du consommateur. Par l’absurde, on a donc montré qu’à l’optimum, on sature nécessairement la contrainte budgétaire. Pourtant, les ménages épargnent: c'est que la théorie du consommateur ainsi décrite, statique, ne donne aucune utilité à l'épargne, dont la justification -- consommer plus tard -- relève des choix intertemporels présentés plus haut. En effet, $U$ ne dépend pas de l’argent que l’on met de côté: la théorie du consommateur, dans sa version standard, est donc une simplification de la réalité, à l'instar de tout modèle.
+\emph{A priori}, comme la fonction d’utilité est croissante, il suffirait de consommer une infinité de biens pour obtenir un niveau d’utilité maximal. Mais ce n’est pas le cas en réalité: le consommateur est contraint par son \textbf{budget}, exogène. Supposons qu’il y ait $n$ types de biens sur le marché dont on note $x_1,\ldots,x_n$ les quantités consommées par le consommateur. Soit $p_1,\ldots,p_n$ les prix unitaires respectifs de chacun de ces $n$ biens. Alors le prix d’un panier de biens $(x_1,\ldots,x_n)$ s’élève à $p_1x_1+\cdots+p_nx_n$: ce prix ne doit pas dépasser le budget du consommateur, modélisé par son revenu exogène $R$, comme l'explique \cite{Hount2015}. L'inégalité $p_1x_1+\cdots+p_nx_n\leq R$ est la \myind{contrainte budgétaire} du consommateur, et l'ensemble $\{(x_1,\ldots,x_n)\in\R_+^n;\,p_1x_1+\cdots+p_nx_n\leq R\}$ des paniers qui la vérifient constitue son ensemble budgétaire. On peut alors montrer que le panier optimal épuise nécessairement le budget.
+
+\begin{proposition}[Saturation de la contrainte budgétaire]
+Si la fonction d'utilité est strictement croissante en chacun de ses arguments, tout panier optimal $(x_1^*,\ldots,x_n^*)$ sature la contrainte budgétaire: $p_1x_1^*+\cdots+p_nx_n^*=R$.
+\end{proposition}
+
+\begin{proof}
+Raisonnons par l'absurde, en supposant que le consommateur ne dépense pas tout son budget pour son panier optimal: $p_1x_1^*+\cdots+p_nx_n^*<R$. Notons $\varepsilon=R-(p_1x_1^*+\cdots+p_nx_n^*)$ la somme non dépensée, strictement positive. Avec cette somme, il peut acheter $\frac{\varepsilon}{p_1}$ unités supplémentaires du bien 1: le panier $\bigl(x_1^*+\frac{\varepsilon}{p_1},x_2^*,\ldots,x_n^*\bigr)$ coûte exactement $p_1x_1^*+\cdots+p_nx_n^*+\varepsilon=R$, et il appartient donc à l'ensemble budgétaire. Comme l'utilité est strictement croissante en la quantité du bien 1, ce panier procure une utilité strictement plus élevée que $(x_1^*,\ldots,x_n^*)$, qui n'était donc pas le meilleur panier accessible: c'est une contradiction. À l'optimum, la contrainte budgétaire est donc saturée.
+\end{proof}
+
+Pourtant, les ménages épargnent: c'est que la théorie du consommateur ainsi décrite, statique, ne donne aucune utilité à l'épargne, dont la justification -- consommer plus tard -- relève des choix intertemporels présentés plus haut. En effet, $U$ ne dépend pas de l’argent que l’on met de côté: la théorie du consommateur, dans sa version standard, est donc une simplification de la réalité, à l'instar de tout modèle.
 
 On peut alors résumer l’objectif du consommateur comme suit: il doit maximiser sa fonction d’utilité sous sa contrainte budgétaire. Mathématiquement, comme l'expose \cite{Hount2015}, le \myind{programme du consommateur} se résume donc comme suit:
 \begin{equation*}
@@ -190,7 +200,11 @@ Avec $U(x,y)=x^{\alpha}y^{1-\alpha}$ et $\alpha\in\,]0,1[$, les demandes valent 
 \end{proposition}
 
 \begin{proof}
-On a $U'_x=\alpha\frac{U}{x}$ et $U'_y=(1-\alpha)\frac{U}{y}$, d'où $TMS_{x,y}=\frac{\alpha}{1-\alpha}\frac{y}{x}$. La condition de tangence donne $\frac{\alpha}{1-\alpha}\frac{y}{x}=\frac{p_x}{p_y}$, soit $p_yy=\frac{1-\alpha}{\alpha}p_xx$. En reportant dans la contrainte saturée, $p_xx+\frac{1-\alpha}{\alpha}p_xx=R$, soit $p_xx=\alpha R$, puis $p_yy=(1-\alpha)R$. Les préférences étant convexes, ce panier est l'optimum.
+Calculons d'abord le taux marginal de substitution. Les utilités marginales valent $U'_x=\alpha x^{\alpha-1}y^{1-\alpha}=\alpha\frac{U}{x}$ et $U'_y=(1-\alpha)x^{\alpha}y^{-\alpha}=(1-\alpha)\frac{U}{y}$, d'où, en faisant leur rapport, le facteur $U$ se simplifiant:
+$$TMS_{x,y}=\frac{U'_x}{U'_y}=\frac{\alpha}{1-\alpha}\,\frac{y}{x}$$
+À l'optimum, la courbe d'indifférence est tangente à la droite de budget, ce qui égalise ce taux au rapport des prix: $\frac{\alpha}{1-\alpha}\frac{y}{x}=\frac{p_x}{p_y}$. En multipliant les deux membres par $\frac{1-\alpha}{\alpha}\,p_y\,x$, on obtient une relation entre les dépenses consacrées aux deux biens:
+$$p_y\,y=\frac{1-\alpha}{\alpha}\,p_x\,x$$
+Reportons-la dans la contrainte budgétaire saturée, $p_xx+p_yy=R$: il vient $p_xx\left(1+\frac{1-\alpha}{\alpha}\right)=R$, c'est-à-dire $\frac{p_xx}{\alpha}=R$, soit $p_xx=\alpha R$, puis $p_yy=R-\alpha R=(1-\alpha)R$. En divisant par les prix, on obtient les demandes annoncées. Enfin, les préférences de Cobb-Douglas étant convexes, la condition de tangence n'est pas seulement nécessaire mais aussi suffisante: ce panier est bien l'optimum.
 \end{proof}
 
 \paragraph{Biens parfaitement substituables: les solutions en coin}
@@ -202,6 +216,10 @@ $$(x_1^*,x_2^*)=\begin{cases}
 \underset{(x_1,x_2)\in\R_+^2}{\text{arg max}}U(x_1,x_2)=\alpha_1x_1+\alpha_2x_2\\
 \text{sous contrainte: } p_1x_1+p_2x_2=R
 \end{cases}$$
+\begin{proposition}[Demande de biens parfaitement substituables]
+Avec la fonction d'utilité linéaire $U(x_1,x_2)=\alpha_1x_1+\alpha_2x_2$, des prix $p_1$ et $p_2$ et un revenu $R$ strictement positifs, le consommateur ne consomme que le bien $X_1$, soit $(x_1^*,x_2^*)=\left(\frac{R}{p_1},0\right)$, si $\frac{p_1}{p_2}<\frac{\alpha_1}{\alpha_2}$; il ne consomme que le bien $X_2$, soit $(x_1^*,x_2^*)=\left(0,\frac{R}{p_2}\right)$, si $\frac{p_1}{p_2}>\frac{\alpha_1}{\alpha_2}$; et, si $\frac{p_1}{p_2}=\frac{\alpha_1}{\alpha_2}$, tous les paniers qui épuisent son revenu lui procurent la même utilité et sont optimaux.
+\end{proposition}
+\begin{proof}
 Notons tout d'abord que, si le consommateur représentatif choisit de ne consommer que du bien $X_1$ alors, en vertu de la contrainte budgétaire saturée, sa consommation de bien $X_1$, notée dans ce cas $x_1^{\max}$, vérifie $x_1^{\max}=\frac{R}{p_1}$. \vspace{-1pt}De même, si  le consommateur représentatif choisit de ne consommer que du bien $X_2$ alors, en vertu de la contrainte budgétaire saturée, sa consommation de bien $X_2$, notée dans ce cas $x_2^{\max}$, vérifie $x_2^{\max}=\frac{R}{p_2}$.\vspace{-2pt} On va opérer une disjonction des cas selon que la valeur de la pente de la contrainte budgétaire saturée, à savoir $-\frac{p_1}{p_2}$\vspace{-2pt}, est plus ou moins prononcée que celle des courbes d'iso-utilités, à savoir $-\frac{\alpha_1}{\alpha_2}$.
 
 \begin{itemize}[leftmargin=*]
@@ -213,9 +231,7 @@ U(x_1^*,x_2^*)
 &=\frac{R\alpha_1}{p_1}-\frac{p_2}{p_1}\alpha_1x_2^*+\alpha_2x_2^*\\
 &<\frac{R\alpha_1}{p_1}-\frac{\alpha_2}{\alpha_1}\alpha_1x_2^*+\alpha_2x_2^*\quad\text{car $-\frac{p_2}{p_1}<-\frac{\alpha_2}{\alpha_1}$}
 \end{aligned}$$
-Autrement dit, on a $U(x_1^*,x_2^*)<\frac{R\alpha_1}{p_1}$. Imaginons \emph{a contrario} que le consommateur représentatif n'achète que du bien $X_1$. \vspace{-1pt}Alors, en vertu de notre propos liminaire, sa contrainte budgétaire lui permet d'acheter $x_1^{\max}$ unités de bien $X_1$. Or on a $U(x_1^{\max},0)=\frac{R\alpha_1}{p_1}$. \vspace{-1pt}Ainsi, on a trouvé une situation qui, avec le budget de l'agent, lui permet d'obtenir une utilité supérieure à celle permise par le panier de biens $(x_1^*,x_2^*)$. Par conséquent, $(x_1^*,x_2^*)$ ne peut constituer le panier de biens optimal. Par l'absurde, on a donc prouvé qu'à l'équilibre, on ne peut pas vérifier l'inégalité $x_2^*>0$. Le consommateur représentatif va donc dépenser tout son revenu en biens $X_1$, et consommera donc à l'équilibre $x_1^*=x_1^{\max}$ et $x_2^*=0$ (solution dite \og en coin\fg, voir la figure interactive ci-dessous).
-
-@@GRAPHE-consommateur-substituts@@
+Autrement dit, on a $U(x_1^*,x_2^*)<\frac{R\alpha_1}{p_1}$. Imaginons \emph{a contrario} que le consommateur représentatif n'achète que du bien $X_1$. \vspace{-1pt}Alors, en vertu de notre propos liminaire, sa contrainte budgétaire lui permet d'acheter $x_1^{\max}$ unités de bien $X_1$. Or on a $U(x_1^{\max},0)=\frac{R\alpha_1}{p_1}$. \vspace{-1pt}Ainsi, on a trouvé une situation qui, avec le budget de l'agent, lui permet d'obtenir une utilité supérieure à celle permise par le panier de biens $(x_1^*,x_2^*)$. Par conséquent, $(x_1^*,x_2^*)$ ne peut constituer le panier de biens optimal. Par l'absurde, on a donc prouvé qu'à l'équilibre, on ne peut pas vérifier l'inégalité $x_2^*>0$. Le consommateur représentatif va donc dépenser tout son revenu en biens $X_1$, et consommera donc à l'équilibre $x_1^*=x_1^{\max}$ et $x_2^*=0$ (solution dite \og en coin\fg, voir la figure interactive qui suit la démonstration).
 
 \item \textbf{Cas 2.} \vspace{-2pt}Supposons qu'on ait $\frac{p_1}{p_2}>\frac{\alpha_1}{\alpha_2}$. Montrons alors qu'à l'équilibre, on a nécessairement $x_1^*=0$. Supposons par l'absurde qu'on ait $0<x_1^*\leq x_1^{\max}$. Alors, en vertu de la contrainte budgétaire,\vspace{-1pt} il vient $x_2^*=\frac{R}{p_2}-\frac{p_1}{p_2}x_1^*\geq 0$ (le fait que $x_2^*$ soit positif découle de la définition de $x_1^{\max}$ et du fait que $x_1^*$ soit supposé inférieur à $x_1^{\max}$). Dans ce cas, l'utilité du consommateur représentatif vérifie: 
 $$\begin{aligned}
@@ -240,6 +256,10 @@ U(x_1,x_2)
 \end{aligned}$$
 Autrement dit, quel que soit son niveau de consommation choisi de bien $X_2$, le niveau d'utilité du consommateur représentatif est constant égal à \vspace{-1pt}$\frac{R\alpha_1}{p_1}=\frac{R\alpha_2}{p_2}$: celui-ci est donc indifférent entre tous les paniers de biens possibles. Ainsi, il existe une infinité de paniers de consommation qui permettent au consommateur de \vspace{-1pt}maximiser son utilité dans l'ensemble $\left\{\left(\frac{R}{p_1}-\frac{p_2}{p_1}x_2^*,x_2^*\right)\in\R_+^2;\,x_2^*\in\left[0,x_2^{\max}\right]\right\}$\vspace{-2pt}. Le consommateur n'a donc aucune préférence selon qu'il consomme plus ou moins de biens $X_1$ par rapport aux biens $X_2$; c'est pourquoi ce cas particulier modélise très bien des situations économiques où deux biens sont de \textbf{parfaits substituts} (par exemple, une pomme Gala \emph{versus} une pomme Sunrise, toutes les deux rouges).
 \end{itemize}
+\end{proof}
+
+@@GRAPHE-consommateur-substituts@@
+
 
 
 
@@ -254,13 +274,20 @@ $$\forall\,(x_1,x_2)\in\R_+^2\quad U(x_1,x_2):=\min(\alpha_1x_1,\alpha_2x_2)=\be
 \end{cases}$$
 \vspace{-12pt}
 
-\noindent On suppose également que le prix unitaire des biens $X_1$ et $X_2$ est donné respectivement par $p_1$ et $p_2$, où $p_1$ et $p_2$ sont des réels strictement positifs. On suppose enfin que le consommateur dispose d'un revenu strictement positif qu'on notera $R$. Soit $(x_1,x_2)$ un couple de réels positifs ou nuls. Si le consommateur représentatif achète $x_1$ unités de bien $X_1$ et $x_2$ unités de bien $X_2$, alors il paie $p_1x_1+p_2x_2$. Pour que le montant de cette consommation ne dépasse pas son budget, il doit donc satisfaire la {contrainte budgétaire} $p_1x_1+p_2x_2\leq R$. On note alors $x_1^*$ la quantité optimale consommée de biens $X_1$ et $x_2^*$ celle de biens $X_2$ de sorte à ce que le consommateur représentatif maximise son utilité compte tenu de sa contrainte budgétaire. Montrons alors, qu'à l'équilibre, le consommateur sature sa contrainte, c'est-à-dire vérifie $p_1x_1^*+p_2x_2^*=R$. En effet, supposons par l'absurde qu'on ait ${p_1x_1^*+p_2x_2^*<R}$. Alors on dispose d'un reliquat (épargne) $s:=R-p_1x_1^*-p_2x_2^*$ qu'on pourrait répartir en consommant strictement plus de bien $X_1$ et strictement plus de bien $X_2$. Par exemple, on pourrait consommer $\frac{s}{2p_1}$\vspace{-2pt} biens $X_1$ supplémentaires, ce qui coûterait $\frac{s}{2}$, et $\frac{s}{2p_2}$\vspace{-2pt} biens $X_2$ supplémentaires, ce qui coûterait $\frac{s}{2}$, permettant ainsi de liquider notre reliquat épargné de $s$. Or, la fonction $U$ croît strictement lorsque $x_1$ et $x_2$ augmentent {conjointement} (le voir).
+\noindent On suppose également que le prix unitaire des biens $X_1$ et $X_2$ est donné respectivement par $p_1$ et $p_2$, où $p_1$ et $p_2$ sont des réels strictement positifs. On suppose enfin que le consommateur dispose d'un revenu strictement positif qu'on notera $R$. Soit $(x_1,x_2)$ un couple de réels positifs ou nuls. Si le consommateur représentatif achète $x_1$ unités de bien $X_1$ et $x_2$ unités de bien $X_2$, alors il paie $p_1x_1+p_2x_2$. Pour que le montant de cette consommation ne dépasse pas son budget, il doit donc satisfaire la {contrainte budgétaire} $p_1x_1+p_2x_2\leq R$. On note alors $x_1^*$ la quantité optimale consommée de biens $X_1$ et $x_2^*$ celle de biens $X_2$ de sorte à ce que le consommateur représentatif maximise son utilité compte tenu de sa contrainte budgétaire. 
+
+\begin{proposition}[Demande de biens parfaitement complémentaires]
+Avec la fonction d'utilité de Leontief $U(x_1,x_2)=\min(\alpha_1x_1,\alpha_2x_2)$, des prix $p_1$ et $p_2$ et un revenu $R$ strictement positifs, le panier optimal épuise le revenu et vérifie $\alpha_1x_1^*=\alpha_2x_2^*$, si bien que:
+$$x_1^*=\frac{R\alpha_2}{p_1\alpha_2+p_2\alpha_1}\qquad\text{et}\qquad x_2^*=\frac{R\alpha_1}{p_1\alpha_2+p_2\alpha_1}$$
+\end{proposition}
+\begin{proof}
+Montrons alors, qu'à l'équilibre, le consommateur sature sa contrainte, c'est-à-dire vérifie $p_1x_1^*+p_2x_2^*=R$. En effet, supposons par l'absurde qu'on ait ${p_1x_1^*+p_2x_2^*<R}$. Alors on dispose d'un reliquat (épargne) $s:=R-p_1x_1^*-p_2x_2^*$ qu'on pourrait répartir en consommant strictement plus de bien $X_1$ et strictement plus de bien $X_2$. Par exemple, on pourrait consommer $\frac{s}{2p_1}$\vspace{-2pt} biens $X_1$ supplémentaires, ce qui coûterait $\frac{s}{2}$, et $\frac{s}{2p_2}$\vspace{-2pt} biens $X_2$ supplémentaires, ce qui coûterait $\frac{s}{2}$, permettant ainsi de liquider notre reliquat épargné de $s$. Or, la fonction $U$ croît strictement lorsque $x_1$ et $x_2$ augmentent {conjointement} (le voir).
 Donc on pourrait accroître notre utilité en utilisant notre épargne sans dépasser notre budget. Ainsi, $(x_1^*,x_2^*)$ ne peut pas constituer le panier de biens maximisant l'utilité du consommateur représentatif, ce qui contredit sa définition. Par l'absurde, on a donc bien montré, qu'à l'équilibre, on vérifie nécessairement $p_1x_1^*+p_2x_2^*=R$ (saturation de la contrainte). Le programme de maximisation du consommateur représentatif peut donc s'écrire:
 $$(x_1^*,x_2^*)=\begin{cases}
 \underset{(x_1,x_2)\in\R_+^2}{\text{arg max}}U(x_1,x_2)=\min(\alpha_1x_1,\alpha_2x_2)\\
 \text{sous contrainte: } p_1x_1+p_2x_2=R
 \end{cases}$$
-Montrons alors qu'à l'équilibre, on vérifie nécessairement $\alpha_1x_1^*=\alpha_2x_2^*$ (la figure interactive ci-dessous en donne l'intuition graphique). 
+Montrons alors qu'à l'équilibre, on vérifie nécessairement $\alpha_1x_1^*=\alpha_2x_2^*$ (la figure interactive qui suit la démonstration en donne l'intuition graphique). 
 \begin{itemize}[leftmargin=*]
 \item Supposons tout d'abord par l'absurde qu'on ait l'inégalité $\alpha_1x_1^*>\alpha_2x_2^*$, c'est-à-dire $x_1^*>\frac{\alpha_2x_2^*}{\alpha_1}$. Alors on a $U(x_1^*,x_2^*)=\min(\alpha_1x_1^*,\alpha_2x_2^*)=\alpha_2x_2^*$. \vspace{-4pt}Mais alors, on pourrait aussi réduire notre consommation de bien $X_1$ à $\widetilde{x}_1:=\frac{\alpha_2x_2^*}{\alpha_1}$ et alors on obtiendrait la même utilité: en effet, on a $U(\widetilde{x}_1,x_2^*)=\min(\alpha_2x_2^*,\alpha_2x_2^*)=\alpha_2x_2^*$. Et pourtant, en réduisant notre consommation de $x_1^*$ à $\widetilde{x}_1$, on épargne $s:=p_1(x_1^*-\widetilde{x}_1)>0$: ce reliquat pourrait alors être plus utilement réparti entre un accroissement de la consommation du bien $X_1$ et un accroissement de la consommation du bien $X_2$. \vspace{-2pt}Par exemple, on pourrait acheter avec ce reliquat $\frac{s}{2p_1}$ biens $X_1$ en plus et $\frac{s}{2p_2}$ biens $X_2$ en plus. Or cet accroissement conjoint de la consommation de biens $X_1$ et de biens $X_2$ est associé à un accroissement de l'utilité, tout en restant dans les clous de la contrainte budgétaire. En effet, on aurait:
 $$\begin{aligned}
@@ -303,7 +330,10 @@ x_2^*=\frac{R\alpha_1}{p_1\alpha_2+p_2\alpha_1}\\
 x_1^*=\frac{R\alpha_2}{p_1\alpha_2+p_2\alpha_1}\\
 \end{cases}
 \end{aligned}$$
-Ainsi, pour maximiser son utilité compte tenu de sa contrainte budgétaire, le consommateur représentatif doit acheter $x_1^*$ unités de bien $X_1$ et $x_2^*$ unités de bien $X_2$. \vspace{-1pt}En particulier, lorsqu'on a $\alpha_1=\alpha_2=:\alpha$, on trouve ${x_1^*=x_2^*=\frac{R}{p_1+p_2}}$: il faut donc consommer une quantité identique de bien $X_1$ et de bien $X_2$ pour maximiser son utilité; l'un ne va pas sans l'autre. C'est pourquoi ce cas particulier modélise très bien des situations économiques où deux biens sont de \textbf{parfaits compléments} (par exemple, une machine à café ne vaut rien sans ses capsules de café, et \emph{vice versa}).
+Ainsi, pour maximiser son utilité compte tenu de sa contrainte budgétaire, le consommateur représentatif doit acheter $x_1^*$ unités de bien $X_1$ et $x_2^*$ unités de bien $X_2$.
+\end{proof}
+
+\noindent \vspace{-1pt}En particulier, lorsqu'on a $\alpha_1=\alpha_2=:\alpha$, on trouve ${x_1^*=x_2^*=\frac{R}{p_1+p_2}}$: il faut donc consommer une quantité identique de bien $X_1$ et de bien $X_2$ pour maximiser son utilité; l'un ne va pas sans l'autre. C'est pourquoi ce cas particulier modélise très bien des situations économiques où deux biens sont de \textbf{parfaits compléments} (par exemple, une machine à café ne vaut rien sans ses capsules de café, et \emph{vice versa}).
 
 @@GRAPHE-consommateur-leontief@@
 
@@ -391,7 +421,15 @@ Soit $s_i=\frac{p_ix_i^*}{R}$ la part du budget consacrée au bien $i$ et $\vare
 \end{proposition}
 
 \begin{proof}
-L'identité budgétaire $\sum_ip_ix_i^*(p,R)=R$ est vraie pour tout revenu; dérivons-la par rapport à $R$: $\sum_ip_i\frac{\partial x_i^*}{\partial R}=1$. Multiplions et divisons chaque terme par $\frac{x_i^*}{R}$: $\sum_i\frac{p_ix_i^*}{R}\cdot\frac{\partial x_i^*}{\partial R}\frac{R}{x_i^*}=1$, ce qui est l'égalité annoncée. Si toutes les élasticités-revenu dépassaient 1, la somme pondérée, dont les poids ont pour somme 1, dépasserait 1. La seconde formule résulte de la dérivée d'un produit: $\frac{\partial(p_ix_i^*)}{\partial p_i}=x_i^*+p_i\frac{\partial x_i^*}{\partial p_i}=x_i^*\left(1+\frac{p_i}{x_i^*}\frac{\partial x_i^*}{\partial p_i}\right)$.
+Le point de départ est la contrainte budgétaire saturée: quels que soient les prix et le revenu, le consommateur dépense tout son revenu, si bien que $\sum_ip_ix_i^*(p,R)=R$. Cette identité étant vraie pour tout revenu, on peut la dériver par rapport à $R$, les prix restant fixes:
+$$\sum_ip_i\,\frac{\partial x_i^*}{\partial R}=1$$
+Autrement dit, un euro de revenu supplémentaire est intégralement dépensé, réparti entre les différents biens. Pour faire apparaître les élasticités, multiplions et divisons chaque terme par $\frac{x_i^*}{R}$:
+$$\sum_i\frac{p_ix_i^*}{R}\times\left(\frac{\partial x_i^*}{\partial R}\,\frac{R}{x_i^*}\right)=1$$
+Le premier facteur est la part budgétaire $s_i$ et le second l'élasticité-revenu $\varepsilon_{R,i}$, ce qui donne l'égalité annoncée. Comme les parts budgétaires sont positives et ont pour somme 1, l'égalité dit que la moyenne pondérée des élasticités-revenu vaut 1. Si tous les biens étaient des biens de luxe, toutes les élasticités dépasseraient 1 et leur moyenne aussi, ce qui est impossible.
+
+La seconde formule s'obtient en dérivant la dépense $p_ix_i^*$, produit de deux fonctions de $p_i$, puis en mettant $x_i^*$ en facteur:
+$$\frac{\partial(p_ix_i^*)}{\partial p_i}=x_i^*+p_i\,\frac{\partial x_i^*}{\partial p_i}=x_i^*\left(1+\frac{p_i}{x_i^*}\,\frac{\partial x_i^*}{\partial p_i}\right)=x_i^*\left(1+\varepsilon_{p,i}\right)$$
+La dépense augmente donc avec le prix si la demande est inélastique, $\varepsilon_{p,i}>-1$, et diminue si elle est élastique.
 \end{proof}
 
 \begin{focus}

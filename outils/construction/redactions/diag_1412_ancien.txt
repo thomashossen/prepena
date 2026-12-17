@@ -1,0 +1,8 @@
+ Ce résultat se prouve par récurrence. Soit ⟦\textbf{A}⟧ une matrice carrée d’ordre ⟦n⟧ pouvant s’écrire <span class="colle">⟦\textbf{A}=\textbf{PDP}^{-1}⟧,</span> où ⟦\textbf{D}⟧ est une matrice diagonale et où ⟦\textbf{P}⟧ est une matrice inversible. Tout d’abord, on a d’une part ⟦\textbf{A}^0=\textbf{I}_n⟧ par convention et, d’autre part, on a ⟦\textbf{PD}^0\textbf{P}^{-1}=\textbf{PI}_n\textbf{P}^{-1}⟧ par convention, d’où ⟦\textbf{PI}_n\textbf{P}^{-1}=\textbf{P}\textbf{P}^{-1}⟧ par neutralité de ⟦\textbf{I}_n⟧ pour le produit matriciel, puis ⟦\textbf{P}\textbf{P}^{-1}=\textbf{I}_n⟧ par définition de l’inverse. On a donc bien <span class="colle">⟦\textbf{A}^0=\textbf{PD}^0\textbf{P}^{-1}⟧,</span> et l’initialisation est prouvée. Soit maintenant ⟦k⟧ un entier naturel. Supposons qu’on ait ⟦\textbf{A}^k=\textbf{PD}^k\textbf{P}^{-1}⟧ et montrons qu’on a <span class="colle">⟦\textbf{A}^{k+1}=\textbf{PD}^{k+1}\textbf{P}^{-1}⟧.</span> En effet, on a bien : ⟦⟦\begin{aligned}
+\textbf{A}^{k+1}
+&=\textbf{AA}^k\quad\text{par définition de la puissance matricielle}\\
+&=\left(\textbf{PDP}^{-1}\right)\left(\textbf{PD}^{k}\textbf{P}^{-1}\right)\quad\text{par définition de \textbf{A} et par hypothèse de récurrence}\\
+&=\textbf{PD}\left(\textbf{P}^{-1}\textbf{P}\right)\textbf{D}^k\textbf{P}^{-1}\quad\text{par associativité du produit matriciel}\\
+&=\textbf{PDD}^k\textbf{P}^{-1}\quad\text{car $\textbf{P}^{-1}\textbf{P}=\textbf{I}_n$, élément neutre pour la multiplication matricielle}\\
+&=\textbf{PD}^{k+1}\textbf{P}^{-1}\quad\text{par définition de la puissance matricielle}
+\end{aligned}⟧⟧ L’hérédité est donc prouvée, et la récurrence est achevée.

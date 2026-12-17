@@ -113,7 +113,7 @@ img.img-cours{max-width:100%;border:1px solid var(--filet)}
 .bloc.retenir{background:var(--encart);border-color:var(--encart)}
 .bloc .bloc-titre,.exercice .bloc-titre{font-family:var(--sans);font-weight:600;font-size:17px;margin:6px 0 6px;line-height:1.35}
 .bloc p:last-child{margin-bottom:0}
-.bloc.focus,.bloc.debat{font-size:17px}
+.bloc.focus,.bloc.debat{font-size:inherit} /* même taille que le texte de la page (demande de l'auteur, 17 décembre 2026, 13 h 31) */
 .qrc{margin:30px 0;border:1px solid var(--filet);border-top:5px solid var(--bordeaux);background:var(--papier);padding:18px 22px}
 .qrc-titre{font-family:var(--sans);font-size:20px;font-weight:600;line-height:1.35;margin:8px 0 14px}
 .qrc-boutons{display:flex;flex-wrap:wrap;gap:10px}

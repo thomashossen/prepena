@@ -87,6 +87,16 @@ def _visible(el):
     return ''.join(morceaux)
 
 
+def _enveloppe(d):
+    """Remonte des enveloppes qui ne contiennent que la formule centrée (span.math-tasse > span.math-bloc des pages
+    reprises d'économétrie, par exemple), pour trouver le texte qui la précède ou la suit vraiment."""
+    t = d.get_text(strip=True)
+    while d.parent is not None and d.parent.name in ('span', 'div') and 'formule' not in (d.parent.get('class') or []) \
+            and d.parent.get_text(strip=True) == t:
+        d = d.parent
+    return d
+
+
 def deux_points(soup):
     """Une ligne mathématique annoncée par le texte qui la précède est toujours introduite par deux points
     (demande de l'auteur, 16 décembre 2026) : on les ajoute quand le texte s'arrête sans ponctuation."""
@@ -94,9 +104,9 @@ def deux_points(soup):
     for d in soup.select('span.katex-display'):
         if d.find_parent(['td', 'th', 'figure']) is not None:
             continue
-        cont = d.find_parent('div', class_='formule') or d
+        cont = d.find_parent('div', class_='formule') or _enveloppe(d)
         # texte qui précède dans le même paragraphe, sinon paragraphe immédiatement précédent
-        prec = d.previous_sibling
+        prec = _enveloppe(d).previous_sibling
         while isinstance(prec, NavigableString) and not str(prec).strip():
             prec = prec.previous_sibling
         if isinstance(prec, NavigableString):
@@ -128,9 +138,7 @@ def points_apres_display(soup):
     pour qu'aucune ligne ne commence par un point (demande de l'auteur, 17 décembre 2026, 11 h 13)."""
     n = 0
     for d in soup.select('.katex-display'):
-        sib = d.next_sibling
-        if sib is None and d.parent is not None and d.parent.name in ('span', 'div') and not d.parent.get_text(strip=True).replace(d.get_text(strip=True), ''):
-            sib = d.parent.next_sibling
+        sib = _enveloppe(d).next_sibling
         if isinstance(sib, NavigableString) and re.match(r'\s*\.(?!\.)', str(sib)):
             reste = re.sub(r'^\s*\.\s*', ' ', str(sib))
             sib.replace_with(NavigableString(reste))
@@ -188,9 +196,114 @@ def tildes(racine):
     return n
 
 
+def notes_pandoc(racine):
+    """Pages reprises d'économétrie : les notes de bas de page de pandoc (aside.footnotes) restaient dans le corps de
+    la page, en grand caractère, et les exercices placés ensuite les suivaient (remarque de l'auteur, 17 décembre
+    2026, 12 h 35). Elles prennent la forme des notes du cours (div.notes, appels sup.appel) et la même place :
+    après le dernier bloc de contenu et le cadre « À retenir », avant les questions de compréhension."""
+    n = 0
+    for f in glob.glob(os.path.join(racine, '**/*.html'), recursive=True):
+        if '/outils/' in f or '/assets/' in f or '/generateurs/' in f:
+            continue
+        h = open(f, encoding='utf-8').read()
+        if 'class="footnotes"' not in h:
+            continue
+        soup = BeautifulSoup(h, 'html.parser')
+        aside = soup.select_one('aside.footnotes')
+        notes = soup.new_tag('div'); notes['class'] = 'notes'
+        for k, li in enumerate(aside.select('li'), 1):
+            for back in li.select('a.footnote-back'):
+                back.decompose()
+            ancien = li.get('id', '')
+            for ref in soup.select(f'a.footnote-ref[href="#{ancien}"]'):
+                sup = soup.new_tag('sup'); sup['class'] = 'appel'
+                a = soup.new_tag('a', href=f'#note-{k}', id=f'appel-{k}'); a.string = str(k)
+                sup.append(a)
+                ref.replace_with(sup)
+            p = soup.new_tag('p', id=f'note-{k}')
+            a = soup.new_tag('a', href=f'#appel-{k}'); a.string = str(k)
+            p.append(a)
+            paras = li.find_all('p', recursive=False) or [li]
+            for j, para in enumerate(paras):
+                if j:
+                    p.append(' ')
+                for c in list(para.contents):
+                    p.append(c.extract())
+            # espaces de fin laissés par le lien de retour
+            if p.contents and isinstance(p.contents[-1], NavigableString):
+                p.contents[-1].replace_with(NavigableString(str(p.contents[-1]).rstrip()))
+            notes.append(p)
+        aside.decompose()
+        comp = soup.select_one('section.comprehension')
+        if comp is not None and comp.parent is not None and 'prose' in (comp.parent.get('class') or []):
+            prose = comp.parent
+            if comp.find_previous_sibling() is not None:
+                neuve = soup.new_tag('div'); neuve['class'] = 'prose'
+                suite = [comp] + list(comp.find_next_siblings())
+                for c in suite:
+                    neuve.append(c.extract())
+                prose.insert_after(neuve)
+                neuve.insert_before(notes)
+            else:
+                prose.insert_before(notes)
+        else:
+            dernier = soup.select('main div.prose')[-1]
+            dernier.insert_after(notes)
+        open(f, 'w', encoding='utf-8').write(str(soup))
+        n += 1
+    return n
+
+
+_NUM = re.compile(r'(?<![A-Za-zÀ-ÿ])([nN])[°º](?=[\s\u00a0\u202f]?\d)|(?<![A-Za-zÀ-ÿ\d])(n)o(?=[\s\u00a0\u202f]\d)')
+
+
+def numeros(racine):
+    """« n° » et « no 447 » deviennent « nᵒ » avec un o en exposant, comme le « n\\up{o} » de la source (remarque de
+    l'auteur, 17 décembre 2026, 13 h 22 : les numéros ne s'affichaient pas tous de la même façon)."""
+    n = 0
+    for f in glob.glob(os.path.join(racine, '**/*.html'), recursive=True):
+        if '/outils/' in f or '/assets/' in f or '/generateurs/' in f:
+            continue
+        h = open(f, encoding='utf-8').read()
+        if '°' not in h and 'º' not in h and not re.search(r'\bno[\s\u00a0\u202f]\d', h):
+            continue
+        soup = BeautifulSoup(h, 'html.parser')
+        modif = 0
+        for t in list(soup.find_all(string=True)):
+            if t.parent is None or t.parent.name in ('script', 'style', 'annotation', 'sup', 'code', 'pre', 'textarea', 'title'):
+                continue
+            if t.find_parent(class_='katex') is not None:
+                continue
+            txt = str(t)
+            if not _NUM.search(txt):
+                continue
+            morceaux, pos = [], 0
+            for m in _NUM.finditer(txt):
+                lettre = m.group(1) or m.group(2)
+                morceaux.append(NavigableString(txt[pos:m.start()] + lettre))
+                sup = soup.new_tag('sup'); sup.string = 'o'
+                morceaux.append(sup)
+                pos = m.end()
+                modif += 1
+            morceaux.append(NavigableString(txt[pos:]))
+            for x in morceaux:
+                t.insert_before(x)
+            t.extract()
+        if modif:
+            open(f, 'w', encoding='utf-8').write(str(soup))
+            n += modif
+    return n
+
+
 def tout(racine):
     racine = os.path.abspath(racine)
     tildes(racine)
+    nb = notes_pandoc(racine)
+    nn = numeros(racine)
+    if nn:
+        print(nn, 'numéros « n° » mis en exposant')
+    if nb:
+        print(nb, 'pages aux notes de bas de page de pandoc remises en forme')
     total = 0
     fichiers = [f for f in glob.glob(os.path.join(racine, '**/*.html'), recursive=True)
                 if '/outils/' not in f and '/generateurs/' not in f and '/assets/' not in f]

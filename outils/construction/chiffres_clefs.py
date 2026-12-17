@@ -323,6 +323,129 @@ ch('entreprises', 'Plan France 2030', r'54~Md€', r'dont environ 27~milliards p
    '5.1.2.3')
 
 
+# ------------------------------------------------------------------ cinquante-cinq chiffres ajoutés (17 décembre 2026, 12 h 30),
+# repris de phrases sourcées du cours (demande de l'auteur de 11 h 47 : au moins 150 chiffres)
+ch('croissance', 'Croissance moyenne de la France avant et après 2008', r'2.27~\%{} puis 0.82~\%{} par an', '',
+   r"La croissance moyenne de la France, de 2.27~\%{} par an entre 1975 et 2007, est tombée à 0.82~\%{} sur la période 2008-2022, rappelle l'\cite{INSEEcroiss}.", '5.4.1.2')
+ch('croissance', 'Révision de la croissance de 2023', r'0.9 → 1.4~\%', '',
+   r"La croissance de 2023, estimée à 0.9~\%{} par le compte provisoire de mai 2024, a été portée à 1.4~\%{} par le compte semi-définitif de mai 2025, rappelle l'\cite{INSEE2026BlogProductivite}.", '5.1.3.1')
+ch('croissance', 'Taux d’utilisation des capacités dans l’industrie', r'76.6~\%', '',
+   r"Le taux d'utilisation des capacités de production dans l'industrie s'établit à 76.6~\%{} en octobre 2026, selon la \cite{BDF2026EMCNov}.", '2.3.2.4')
+ch('croissance', 'Poids de l’industrie manufacturière', r'9.3~\%{} du PIB', '',
+   r"L'industrie manufacturière représente 9.3~\%{} du PIB en 2023 selon \cite{INSEE2025EntreprisesIndustrielles}, contre 22.3~\%{} de la valeur ajoutée en 1970 selon \cite{INSEE2016PoidsManufacturier}.", '5.2.2.2')
+ch('croissance', 'Investissement numérique et croissance', r'0.7 contre 0.1~point', '',
+   r"L'investissement des entreprises en actifs numériques a expliqué environ un tiers de la croissance américaine en 2025, soit 0.7~point, contre une contribution de l'ordre de 0.1~point en France, selon l'\cite{INSEE2026IA}.", '5.4.1.1')
+ch('emploi', 'Part du tertiaire dans l’emploi', r'76.6~\%', '',
+   r"Le tertiaire regroupe 76.6~\%{} des personnes en emploi en 2024, contre 12.6~\%{} pour l'industrie, 6.6~\%{} pour la construction et 2.3~\%{} pour l'agriculture, selon l'\cite{INSEE2025EmploiSecteurs}.", '5.1.2.3')
+ch('emploi', 'Cadres et ouvriers dans l’emploi', r'23~\%{} contre 18~\%', '',
+   r"Les cadres représentent 23.0~\%{} des personnes en emploi, part désormais supérieure à celle des ouvriers, tombée à 18.0~\%, selon l'enquête emploi de l'\cite{INSEE2025Emploi}.", '1.2.3.2')
+ch('emploi', 'Coût horaire de la main-d’œuvre', r'43.7~€', '',
+   r"En 2024, le coût horaire de la main-d'œuvre s'établit à 43.7 euros en France, contre 33.5 euros en moyenne dans l'Union européenne, selon l'\cite{INSEE2025CoutTravail}.", '5.3.3.1')
+ch('emploi', 'SMIC rapporté au salaire médian', r'62.5~\%', '',
+   r"Le SMIC atteint 62.5~\%{} du salaire médian en 2024, l'un des rapports les plus élevés d'Europe selon le \cite{GroupeExpertsSMIC2025}.", '5.3.3.1')
+ch('emploi', 'Salariés rémunérés au SMIC', r'2.2~millions', '',
+   r"La revalorisation du 1\textsuperscript{er} novembre 2024 a bénéficié directement à 2.2~millions de salariés, soit 12.4~\%{} de l'effectif du secteur privé non agricole, contre 17.3~\%{} en janvier 2023, selon la \cite{DARES2025SMIC}.", '5.3.3.1')
+ch('emploi', 'Dépenses en faveur de l’emploi', r'190~Md€', '',
+   r"La France consacre aux politiques de l'emploi, passives et actives, 190.1~milliards d'euros en 2023, soit 6.7~\%{} du PIB, après 144.1~milliards en 2019, selon la \cite{DARES2025Depenses}.", '5.3.3.3')
+ch('emploi', 'Ruptures conventionnelles', r'514~600', '',
+   r"La France a compté 514~627 ruptures conventionnelles en 2024, contre 315~203 en 2015, selon la \cite{DARES2026RC}.", '5.3.3.3')
+ch('prix', 'Inflation sous-jacente en France', r'1.2~\%', '',
+   r"L'inflation sous-jacente s'établit à 1.2~\%{} en 2025, pour une inflation d'ensemble de 0.9~\%, selon l'\cite{INSEE2026IPCAnnuel}.", '5.1.4.3')
+ch('prix', 'Taux de l’OAT à dix ans', r'4.08~\%', '',
+   r"Le taux de l'obligation assimilable du Trésor à dix ans, inférieur à 3.6~\%{} au début de 2026, atteignait 4.08~\%{} le 18 août 2026, selon les bulletins mensuels de l'\cite{AFT2026Bulletin}.", '5.4.3.3')
+ch('prix', 'Encours de l’épargne réglementée', r'947.5~Md€', '',
+   r"L'encours de l'épargne réglementée a reculé de 0.9~\%{} en 2025, à 947.5~milliards d'euros, la collecte nette étant devenue négative (−8.2~milliards), selon la \cite{BDF2026ER}.", '4.1.1.2')
+ch('prix', 'Part des espèces dans les achats en magasin', r'43~\%', '',
+   r"Les espèces servaient encore en 2024 à régler 43~\%{} des achats des ménages en point de vente, selon l'enquête de la BCE reprise par \cite{BDF2025Paiements}.", '4.1.1.1')
+ch('prix', 'Effet d’une hausse du pétrole sur les prix', r'+0.4~point', '',
+   r"Une hausse de 10 euros du prix du baril entraîne une augmentation d'environ 0.4~point du niveau des prix à la consommation en France et dans la zone euro, selon la \cite{BanqueFrance2024}.", '4.2.3.2')
+ch('fp', 'Dépenses de fonctionnement des collectivités', r'212~Md€', '',
+   r"Les dépenses de fonctionnement des collectivités territoriales atteignent 212.2~milliards d'euros en 2023, en hausse de 5.9~\%{} sur un an, selon la \cite{CourComptes2024FinancesLocales}.", '5.3.4.2')
+ch('fp', 'Dette des collectivités territoriales', r'194.5~Md€', '',
+   r"La dette des collectivités s'élève à 194.5~milliards d'euros fin 2024, soit 7.4~\%{} du PIB, selon la \cite{CourComptes2025FinancesLocales}.", '5.3.4.2')
+ch('fp', 'Dépense intérieure d’éducation', r'197~Md€', '',
+   r"La dépense intérieure d'éducation s'établit à 197.1~milliards d'euros en 2024, soit 6.8~\%{} du PIB et 10~920 euros par élève ou étudiant, selon l'\cite{INSEE2025DepensesEduc}.", '5.4.4.1')
+ch('fp', 'Contribution différentielle sur les hauts revenus', r'20~\%', '',
+   r"La contribution différentielle garantit aux contribuables dont le revenu de référence dépasse 250~000 euros, ou 500~000 euros pour un couple, un taux moyen d'imposition de 20~\%, selon la \cite{BOFiP2026CDHR}.", '5.3.1.2')
+ch('protection', 'Dépenses de santé en part du PIB', r'11.5~\%', '',
+   r"La France consacre 11.5~\%{} de son PIB à la santé en 2024, contre 17.2~\%{} aux États-Unis et 9.3~\%{} en moyenne dans l'OCDE, selon l'\cite{OCDE2025Panorama}.", '5.4.2.4')
+ch('protection', 'Protection sociale hors santé dans la dépense publique', r'693~Md€', '',
+   r"La protection sociale hors santé représente en 2024 41~\%{} de la dépense publique, soit 693~milliards d'euros, la santé 16~\%{} et l'enseignement 9~\%, selon l'\cite{INSEE2026IP2093}.", '5.3.1.2')
+ch('protection', 'Indemnisation du chômage', r'47.1~Md€', '',
+   r"Le soutien au revenu des personnes privées d'emploi représente 47.1~milliards d'euros en 2023, selon la \cite{DARES2025Depenses}.", '5.3.3.2')
+ch('protection', 'Protection sociale dans l’Union', r'29~\%{} du PIB', '',
+   r"Dans l'Union européenne, les dépenses de protection sociale représentent en moyenne 29~\%{} du PIB en 2021, d'après l'\cite{INZEE2024}.", '1.1.1.2')
+ch('protection', 'Personnes âgées en perte d’autonomie en 2050', r'2.8~millions', '',
+   r"À l'horizon 2050, près de 23~millions de personnes auront 60 ans ou plus et le nombre de seniors en perte d'autonomie approcherait 2.8~millions dans une trajectoire médiane, selon la \cite{DREES2025Autonomie}.", '5.4.2.3')
+ch('inegalites', 'Redistribution élargie', r'56~\%', '',
+   r"La redistribution élargie, qui tient compte des services publics, conduit 56~\%{} des personnes à recevoir plus qu'elles ne versent, pour un gain moyen de 23~900 euros par an, selon l'\cite{INSEE2026Redistribution}.", '5.1.3.3')
+ch('inegalites', 'Patrimoine économique national', r'20~196~Md€', '',
+   r"Fin 2025, le patrimoine économique national atteint 20~196~milliards d'euros, dont 15~654~milliards pour les ménages, soit 8.5 années de leur revenu disponible net, selon \cite{ViePublique2026Patrimoine}.", '5.1.3.3')
+ch('inegalites', 'Reproduction sociale chez les ouvriers', r'47.6~\%', '',
+   r"Selon l'enquête Formation et qualification professionnelle exploitée par l'\cite{INSEE2023MobiliteFQP}, 47.6~\%{} des fils d'ouvriers sont eux-mêmes devenus ouvriers.", '5.1.2.3')
+ch('inegalites', 'Écart d’espérance de vie selon le niveau de vie', r'13~ans', '',
+   r"Sur la période 2020-2024, l'espérance de vie à la naissance des hommes atteint 85.0 ans parmi les 5~\%{} les plus aisés, contre 72.0 ans parmi les 5~\%{} les plus modestes, selon l'\cite{INSEE2025IP2085}.", '5.4.2.4')
+ch('inegalites', 'Habitants des quartiers prioritaires', r'5.3~millions', '',
+   r"Les 1~362 quartiers prioritaires de la politique de la ville rassemblent 5.3~millions d'habitants en France métropolitaine, soit 8~\%{} de la population, selon l'\cite{INSEE2024QPV}.", '5.3.4.3')
+ch('entreprises', 'Salariés des entreprises de taille intermédiaire', r'3.44~millions', '',
+   r"Les entreprises de taille intermédiaire françaises emploient 3.44~millions de personnes en 2022, des effectifs en hausse de 59~\%{} en trente ans, selon la \cite{FranceStrategie2025}.", '2.1.3.3')
+ch('entreprises', 'Entreprises utilisant l’intelligence artificielle', r'18~\%', '',
+   r"En 2025, 18~\%{} seulement des entreprises implantées en France utilisent au moins une technologie d'intelligence artificielle, contre 20~\%{} dans l'Union, selon l'\cite{INSEE2026TIC}.", '5.4.1.1')
+ch('entreprises', 'Crédit bancaire aux PME', r'+1.7~\%', '',
+   r"À fin septembre 2026, l'encours de crédit bancaire ne progresse sur un an que de 1.7~\%{} pour les PME, contre 4.6~\%{} pour les grandes entreprises, selon la \cite{BDF2026Financement}.", '2.3.2.2')
+ch('entreprises', 'Aides publiques aux entreprises', r'211~Md€', '',
+   r"L'ensemble des aides publiques aux entreprises, subventions, dépenses fiscales, exonérations de cotisations, prêts et garanties, atteint 211~milliards d'euros en 2023 selon un rapport du \cite{Senat2025AidesEntreprises}.", '5.1.2.3')
+ch('entreprises', 'Aides à la filière des semi-conducteurs', r'8.7~Md€', '',
+   r"La \cite{CourComptes2026SemiConducteurs} a recensé 8.7~milliards d'euros d'aides publiques programmées en faveur de la filière des semi-conducteurs de 2018 à 2025.", '5.4.1.3')
+ch('entreprises', 'Interventions de Bpifrance', r'60~Md€', '',
+   r"Bpifrance a injecté 60~milliards d'euros dans l'économie en 2024, selon le bilan de \cite{Bpifrance2024Bilan}.", '4.3.3.2')
+ch('commerce', 'Déficit des échanges de biens de la France', r'69.2~Md€', '',
+   r"Le déficit des échanges de biens s'est réduit de 10~milliards d'euros en 2025, à 69.2~milliards, selon la \cite{Douane2026Bilan2025}.", '6.1.1.1')
+ch('commerce', 'Facture énergétique et excédent aéronautique', r'44.2 et 32.6~Md€', '',
+   r"En 2025, la facture énergétique de la France est revenue de 55.4 à 44.2~milliards d'euros et l'excédent du secteur aéronautique et spatial a atteint le niveau record de 32.6~milliards, selon la \cite{DGTresor2026Resultats}.", '6.1.1.1')
+ch('commerce', 'Excédent commercial de la Chine', r'1~190~Md\$', '',
+   r"La Chine a dégagé en 2025 un excédent commercial record d'environ 1~190~milliards de dollars, selon ses statistiques douanières rapportées par \cite{Reuters2026Chine}.", '6.1.1.1')
+ch('commerce', 'Exportations françaises vers les États-Unis', r'46.2~Md€', '',
+   r"Les exportations françaises de biens vers les États-Unis ont atteint 46.2~milliards d'euros en 2025, un niveau stable par rapport à 2024, selon la \cite{Douane2026FocusA2025}.", '6.1.1.3')
+ch('commerce', 'Droit de douane moyen des États-Unis en 2025', r'18 à 20~\%', '',
+   r"Le relèvement des droits de douane américains en 2025 a porté le droit moyen appliqué par les États-Unis entre 18 et 20~\%, un niveau comparable à celui du tarif Smoot-Hawley de 1930, selon la \cite{BDF2025Protectionnisme}.", '2.2.2.1')
+ch('commerce', 'Fragmentation du commerce mondial', r'−12~\%', '',
+   r"Depuis février 2022, le commerce entre blocs géopolitiques a reculé d'environ 12~\%{} de plus que le commerce à l'intérieur des blocs, et les investissements directs d'environ 20~\%, selon \cite{GopinathEtAl2025}.", '6.1.1.3')
+ch('commerce', 'Accords commerciaux de l’Union', r'45 accords', '',
+   r"L'Union dispose de 45 accords commerciaux en vigueur avec 80 partenaires, selon la \cite{CommissionEuropeenne2026Accords}.", '6.2.2.3')
+ch('commerce', 'Sommet Choose France 2026', r'93~Md€', '',
+   r"Le sommet Choose France de juin 2026 a donné lieu à l'annonce de 71 projets et de 93~milliards d'euros d'investissements, assortis de 15~600 créations d'emplois prévues, selon la \cite{DGE2026ChooseFrance}.", '6.3.1.1')
+ch('commerce', 'Commerce mondial rapporté au PIB', r'60~\%', '',
+   r"Le commerce de biens et de services est passé d'environ un quart du PIB mondial en 1970 à plus de 60~\%{} en 2008, niveau qu'il n'a retrouvé que ponctuellement depuis, selon la \cite{BanqueMondiale2026WDI}.", '6.1.1.1')
+ch('europe', 'Dette publique de la zone euro', r'87.4~\%{} du PIB', '',
+   r"Au quatrième trimestre 2024, la zone euro affichait un ratio de dette publique de 87.4~\%{} du PIB, selon \cite{EurostatQ42024}.", '4.2.2.1')
+ch('europe', 'Barrières au sein du marché unique', r'44~\%{} et 110~\%', '',
+   r"Les barrières intra-européennes équivaudraient à un droit de douane d'environ 44~\%{} sur les biens et 110~\%{} sur les services, selon les estimations de \cite{FMI2025Integration}.", '5.4.1.3')
+ch('europe', 'Versements de NextGenerationEU', r'225~Md€', '',
+   r"L'évaluation à mi-parcours de février 2024 faisait état de 225~milliards d'euros versés au titre de NextGenerationEU et de plus de 1~150 jalons atteints, selon la \cite{CommissionNGEU2026}.", '5.4.1.3')
+ch('europe', 'Dépôts bancaires des ménages européens', r'10~000~Md€', '',
+   r"Les ménages de l'Union détiennent environ 10~000~milliards d'euros de dépôts bancaires, selon la \cite{CommissionUEI2025}.", '5.4.3.2')
+ch('europe', 'Capital-risque en Europe et aux États-Unis', r'130 contre 924~Md\$', '',
+   r"Les fonds de capital-risque ont levé 130~milliards de dollars dans l'Union entre 2013 et 2023, contre 924~milliards aux États-Unis, selon les chiffres du FMI repris par la \cite{CommissionUEI2025}.", '5.4.3.2')
+ch('monde', 'Réserves de change mondiales', r'13~220~Md\$', '',
+   r"Les réserves de change mondiales atteignaient 13~220~milliards de dollars au deuxième trimestre 2026, dont 20.60~\%{} en euros, selon le \cite{FMI2026COFER}.", '6.3.3.3')
+ch('monde', 'Actifs des fonds de pension de l’OCDE', r'63~100~Md\$', '',
+   r"Les actifs accumulés dans les plans de retraite par capitalisation des pays de l'OCDE atteignaient 63~100~milliards de dollars fin 2024, dont 71~\%{} aux États-Unis, selon l'\cite{OCDE2025Pensions}.", '5.4.2.2')
+ch('monde', 'Gain de productivité attendu de l’IA', r'0.2 à 0.6~point', '',
+   r"L'\cite{OCDE2026IA} retient un gain de productivité de l'intelligence artificielle compris entre 0.2 et 0.6~point par an.", '5.4.1.1')
+ch('demo', 'Naissances en France en 2024', r'660~800', '',
+   r"Le nombre de naissances est tombé à 660~800 en 2024, soit 21.9~\%{} de moins qu'en 2010 et le niveau le plus bas depuis la fin de la Seconde Guerre mondiale, et 59.7~\%{} des enfants sont nés hors mariage, selon l'\cite{INSEE2025Naissances}.", '1.2.3.3')
+ch('demo', 'Baisse de l’empreinte carbone depuis 1990', r'−20~\%', '',
+   r"L'empreinte carbone de la France a diminué de 20~\%{} depuis 1990, sous l'effet de la réduction des émissions intérieures (−34~\%), selon le \cite{SDESEmpreinte2024}.", '5.1.1.2')
+ch('demo', 'Coût annuel de la décarbonation', r'66~Md€ par an', '',
+   r"Atteindre la neutralité carbone en 2050 coûterait à la France 66~milliards d'euros par an, soit 2.3~points de PIB, selon l'estimation de \cite{Pisani2023}.", '5.4.1.2')
+ch('demo', 'Logements vacants', r'3.0~millions', '',
+   r"La France compte 3.0~millions de logements vacants en 2025, selon l'\cite{INSEEParcLogements2025}.", '4.2.3.3')
+ch('demo', 'Rénovations d’ampleur aidées par l’Anah', r'91~900', '',
+   r"En 2024, 91~900 logements ont engagé une rénovation d'ampleur aidée par l'Agence nationale de l'habitat, pour 2.4~milliards d'euros de subventions et un taux moyen de prise en charge de 63~\%, selon le \cite{SDES2026Anah}.", '3.3.1.3')
+ch('demo', 'Taux de circularité des métaux dans l’Union', r'24.7~\%', '',
+   r"Le taux de circularité des métaux atteint 24.7~\%{} en moyenne dans l'Union en 2023, le plus élevé de toutes les catégories de matériaux, selon \cite{Eurostat2025MAT}.", '4.2.3.2')
+
 # ====================================================================== rendu
 MAJ = '17 décembre 2026'
 SEUIL_DISTINCTION = 100   # en deçà, aucun tri entre indispensables et autres chiffres
@@ -359,7 +482,9 @@ def page(chiffres, pages, chapitres, cites, bib, bibliographie, esc):
     noms_ch = {str(ch['num']): ch['titre'] for ch in chapitres}
     nb = {t: [c for c in chiffres if c['t'] == t] for t, _ in THEMES}
     # moins de 100 chiffres : tous sont à connaître, sans distinction (demande de l'auteur, 17 décembre 2026, 10 h 40)
-    distinguer = len(chiffres) >= SEUIL_DISTINCTION
+    # aucune distinction entre chiffres, même au-delà de 100 : les filtres ont été retirés pour alléger la page
+    # (demandes de l'auteur du 17 décembre 2026, 11 h 04 à 11 h 32) ; à rétablir sur demande
+    distinguer = False
     h = ['<h1 class="titre">Chiffres clefs</h1>',
          '<div class="cc-barre" id="cc-barre">',
          '<div class="cc-ligne">'

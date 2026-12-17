@@ -18,7 +18,15 @@ On suppose que le coût unitaire d'un produit décroît avec la production cumul
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-On a $C(2Q)/C(Q)=(2Q)^{-b}/Q^{-b}=2^{-b}$, et $2^{-b}=1-\rho$ équivaut à $b=-\log_2(1-\rho)$; numériquement, $-\log_2(0.8)\simeq0.322$ et $-\log_2(0.7)\simeq0.515$. Ensuite, si $Q_A=kQ_B$, alors $C_A/C_B=(kQ_B)^{-b}/Q_B^{-b}=k^{-b}$. Enfin, si la production annuelle vaut $q_0\mathrm{e}^{gs}$ à la date $s$, la production cumulée depuis la date $0$ vaut $Q(t)=Q_0+\frac{q_0}{g}(\mathrm{e}^{gt}-1)$, équivalente à $\frac{q_0}{g}\mathrm{e}^{gt}$ quand $t$ tend vers l'infini; donc $\ln C(Q(t))=\ln C_1-b\ln Q(t)$ a pour dérivée $-b\,Q'(t)/Q(t)=-b\,\frac{q_0\mathrm{e}^{gt}}{Q(t)}$, qui tend vers $-bg$.
+Commençons par l'effet d'un doublement. Lorsque la production cumulée passe de $Q$ à $2Q$, le coût unitaire est multiplié par:
+$$\frac{C(2Q)}{C(Q)}=\frac{C_1(2Q)^{-b}}{C_1Q^{-b}}=2^{-b}$$
+puisque $(2Q)^{-b}=2^{-b}Q^{-b}$. Ce rapport ne dépend pas de $Q$: la baisse est la même à chaque doublement. Une baisse de $\rho$ signifie que ce rapport vaut $1-\rho$; en prenant le logarithme de base 2 de l'égalité $2^{-b}=1-\rho$, on obtient $b=-\log_2(1-\rho)$. Numériquement, $-\log_2(0.8)\simeq0.322$ et $-\log_2(0.7)\simeq0.515$.
+
+Le deuxième point se démontre de la même façon. Si $Q_A=kQ_B$, alors $\frac{C_A}{C_B}=\frac{C_1(kQ_B)^{-b}}{C_1Q_B^{-b}}=k^{-b}$: l'entreprise qui a le plus produit a le coût le plus bas, et l'écart dépend seulement du rapport des productions cumulées.
+
+Pour le troisième point, supposons que la production annuelle vaille $q_0\mathrm{e}^{gs}$ à la date $s$, et notons $Q_0$ la production cumulée à la date 0. La production cumulée à la date $t$ s'obtient en intégrant:
+$$Q(t)=Q_0+\int_0^tq_0\mathrm{e}^{gs}\,\mathrm{d}s=Q_0+\frac{q_0}{g}\left(\mathrm{e}^{gt}-1\right)$$
+Le taux de variation du coût est la dérivée de son logarithme. Comme $\ln C(Q(t))=\ln C_1-b\ln Q(t)$, cette dérivée vaut $-b\,\frac{Q'(t)}{Q(t)}=-b\,\frac{q_0\mathrm{e}^{gt}}{Q(t)}$. Lorsque $t$ devient grand, le terme $\frac{q_0}{g}\mathrm{e}^{gt}$ l'emporte sur les constantes $Q_0-\frac{q_0}{g}$, si bien que $\frac{q_0\mathrm{e}^{gt}}{Q(t)}$ tend vers $g$; le coût finit donc par décroître au taux $bg$ par an.
 \end{proof}
 
 \noindent Avec une courbe à 80~\%, une entreprise qui a produit deux fois plus que son concurrent a des coûts inférieurs de 20~\%, et de 36~\%{} si elle a produit quatre fois plus ($4^{-0.322}\simeq0.64$): la part de marché relative, qui détermine la production cumulée, se convertit en avantage de coût. Le troisième point justifie la logique de la matrice BCG: sur un marché en forte croissance, les coûts baissent vite et une position de tête se paie à l'avance; sur un marché mûr, la production cumulée ne double plus qu'à un rythme lent et l'avantage se fige. La relation reste empirique, et sa pente varie selon les produits et les périodes, ce qui explique les déconvenues des stratégies qui ont parié sur une baisse des coûts que la demande n'a pas suivie."""))
@@ -56,7 +64,13 @@ et il tend vers l'infini quand le chiffre d'affaires s'approche du seuil.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-Le résultat $R=\tau\,\text{CA}-\text{CF}$ s'annule pour $\text{CA}=\text{CF}/\tau$, et $q_s=\text{CA}_s/p=\text{CF}/(p-v)$. Comme $\tau\,\text{CA}_s=\text{CF}$, on a $R=\tau\,\text{CA}-\tau\,\text{CA}_s=\tau(\text{CA}-\text{CA}_s)$. Le prix et le taux de marge étant donnés, $\mathrm{d}R/\mathrm{d}\text{CA}=\tau$, d'où une élasticité $\frac{\text{CA}}{R}\,\tau=\frac{\tau\,\text{CA}}{R}=\frac{\text{MCV}}{R}$; en remplaçant $R$ par $\tau(\text{CA}-\text{CA}_s)$, elle vaut $\text{CA}/(\text{CA}-\text{CA}_s)$, supérieure à un dès que $\text{CA}_s>0$, et qui tend vers l'infini quand $\text{CA}$ tend vers $\text{CA}_s$ par valeurs supérieures. L'indice de sécurité en est l'inverse par définition.
+Le seuil de rentabilité est le chiffre d'affaires qui annule le résultat. L'équation $\tau\,\text{CA}-\text{CF}=0$ donne $\text{CA}_s=\frac{\text{CF}}{\tau}$, et le nombre d'unités correspondant s'obtient en divisant par le prix: $q_s=\frac{\text{CA}_s}{p}=\frac{\text{CF}}{\tau p}=\frac{\text{CF}}{p-v}$, puisque $\tau p=p-v$. Comme $\tau\,\text{CA}_s=\text{CF}$, on peut remplacer les charges fixes dans l'expression du résultat:
+$$R=\tau\,\text{CA}-\tau\,\text{CA}_s=\tau\left(\text{CA}-\text{CA}_s\right)$$
+ce qui établit le premier point: chaque euro de chiffre d'affaires au-delà du seuil rapporte $\tau$ euros de résultat.
+
+Le prix et le taux de marge étant donnés, le résultat est une fonction affine du chiffre d'affaires, de pente $\frac{\mathrm{d}R}{\mathrm{d}\text{CA}}=\tau$. Son élasticité vaut donc:
+$$\text{LO}=\frac{\mathrm{d}R}{\mathrm{d}\text{CA}}\times\frac{\text{CA}}{R}=\frac{\tau\,\text{CA}}{R}=\frac{\text{MCV}}{R}$$
+car $\tau\,\text{CA}$ est la marge sur coût variable. En remplaçant $R$ par $\tau(\text{CA}-\text{CA}_s)$, le facteur $\tau$ se simplifie et $\text{LO}=\frac{\text{CA}}{\text{CA}-\text{CA}_s}$. Au-delà du seuil, le dénominateur est positif et strictement inférieur au numérateur dès que $\text{CA}_s>0$, si bien que $\text{LO}>1$; lorsque $\text{CA}$ s'approche de $\text{CA}_s$ par valeurs supérieures, le dénominateur tend vers zéro et le levier tend vers l'infini. Enfin, l'indice de sécurité, $\frac{\text{CA}-\text{CA}_s}{\text{CA}}$, est par définition l'inverse de cette dernière expression.
 \end{proof}
 
 \noindent Avec 300~000~euros de charges fixes, un taux de marge sur coût variable de 40~\%{} et un chiffre d'affaires d'un million d'euros, le seuil est de 750~000~euros, le résultat de 100~000~euros et le levier opérationnel de 4: une baisse de 10~\%{} des ventes réduit le résultat de 40~\%, et une baisse de 25~\%{} l'annule. Plus la structure de coûts est rigide, plus le résultat est sensible à la conjoncture, ce qui éclaire la vulnérabilité des petites entreprises aux retournements d'activité."""))
@@ -71,7 +85,13 @@ Soit $(X,Y)$ un couple de variables de loi normale centrée réduite et de corr�
 où $\varphi$ et $\Phi$ sont la densité et la fonction de répartition de la loi normale centrée réduite. Le gain monétaire attendu de $N$ recrutements sur $T$ années vaut donc $\Delta U=N\,T\,\sigma_y\,\rho\,\varphi(c)/p-C$, où $\sigma_y$ est l'écart-type monétaire de la performance et $C$ le coût du dispositif.
 \end{proposition}
 \begin{proof}
-Comme $\varphi'(x)=-x\varphi(x)$, on a $\mathbb{E}[X\mathbf{1}_{X>c}]=\int_c^{+\infty}x\varphi(x)\,dx=\bigl[-\varphi(x)\bigr]_c^{+\infty}=\varphi(c)$, et $\mathbb{P}(X>c)=p$, d'où $\mathbb{E}[X\mid X>c]=\varphi(c)/p$. Pour un couple gaussien centré réduit de corrélation $\rho$, on peut écrire $Y=\rho X+\sqrt{1-\rho^{2}}\,U$, où $U$ est de loi normale centrée réduite et indépendante de $X$: les deux membres ont même loi jointe avec $X$, puisqu'ils sont gaussiens, de variance un et de covariance $\rho$ avec $X$. Par linéarité et indépendance, $\mathbb{E}[Y\mid X>c]=\rho\,\mathbb{E}[X\mid X>c]+\sqrt{1-\rho^{2}}\,\mathbb{E}[U]=\rho\,\varphi(c)/p$. Chaque recrue apporte en moyenne $\sigma_y\rho\varphi(c)/p$ euros de plus par an qu'un candidat tiré au hasard, d'où l'expression de $\Delta U$.
+Calculons d'abord le score moyen des candidats retenus. La densité de la loi normale centrée réduite vérifie $\varphi'(x)=-x\varphi(x)$, si bien que $-\varphi$ est une primitive de $x\varphi(x)$. On en déduit:
+$$\mathbb{E}\left[X\,\mathbf{1}_{X>c}\right]=\int_c^{+\infty}x\,\varphi(x)\,\mathrm dx=\Bigl[-\varphi(x)\Bigr]_c^{+\infty}=\varphi(c)$$
+puisque $\varphi$ tend vers zéro en $+\infty$. Comme la probabilité d'être retenu vaut $p=\mathbb{P}(X>c)$, l'espérance conditionnelle s'obtient en divisant par $p$: $\mathbb{E}[X\mid X>c]=\frac{\varphi(c)}{p}$.
+
+Passons à la performance. Pour un couple gaussien centré réduit de corrélation $\rho$, on peut écrire $Y=\rho X+\sqrt{1-\rho^{2}}\,U$, où $U$ suit une loi normale centrée réduite indépendante de $X$. Cette écriture est légitime: le membre de droite est gaussien, de variance $\rho^2+(1-\rho^2)=1$, et sa covariance avec $X$ vaut $\rho$, si bien qu'il a, avec $X$, la même loi jointe que $Y$. La performance se décompose ainsi en une partie que le score prédit, $\rho X$, et une partie qu'il ne prédit pas, $U$. Par linéarité de l'espérance, et comme $U$ est indépendante de $X$ et d'espérance nulle:
+$$\mathbb{E}[Y\mid X>c]=\rho\,\mathbb{E}[X\mid X>c]+\sqrt{1-\rho^{2}}\,\mathbb{E}[U]=\rho\,\frac{\varphi(c)}{p}$$
+Enfin, la performance étant exprimée en écarts-types, chaque recrue apporte en moyenne $\sigma_y\rho\frac{\varphi(c)}{p}$ euros de plus par an qu'un candidat recruté au hasard, dont la performance moyenne est nulle. Pour $N$ recrues pendant $T$ années, et en retranchant le coût du dispositif, on obtient l'expression de $\Delta U$.
 \end{proof}
 
 \noindent Avec un taux de sélection de 20~\%, le seuil vaut $c\simeq0.842$ et $\varphi(c)\simeq0.280$, d'où $\varphi(c)/p\simeq1.40$, la valeur retenue plus haut. La formule montre que les deux leviers se multiplient: un dispositif de validité nulle ne rapporte rien quelle que soit la sélectivité, et un dispositif valide rapporte d'autant plus que l'on est sélectif, ce qui suppose un vivier de candidats assez large."""))
@@ -86,9 +106,11 @@ On observe un groupe traité $T$ et un groupe témoin $C$ à deux dates, avant (
 est égal à l'effet moyen de la réforme sur les traités, $\mathbb{E}[Y_1(1)-Y_1(0)\mid T]$. Si les tendances ne sont pas parallèles, $\Delta$ s'écarte de cet effet de la différence entre les tendances des deux groupes.
 \end{proposition}
 \begin{proof}
-Les résultats observés sont $Y_1=Y_1(1)$ et $Y_0=Y_0(0)$ dans le groupe traité, $Y_1=Y_1(0)$ et $Y_0=Y_0(0)$ dans le groupe témoin. Donc
-\[\Delta=\mathbb{E}[Y_1(1)-Y_0(0)\mid T]-\mathbb{E}[Y_1(0)-Y_0(0)\mid C].\]
-En ajoutant et en retranchant $\mathbb{E}[Y_1(0)\mid T]$, il vient $\Delta=\mathbb{E}[Y_1(1)-Y_1(0)\mid T]+\bigl(\mathbb{E}[Y_1(0)-Y_0(0)\mid T]-\mathbb{E}[Y_1(0)-Y_0(0)\mid C]\bigr)$. Le second terme, écart entre les tendances qu'auraient suivies les deux groupes sans réforme, est nul sous l'hypothèse de tendances parallèles; sinon, il mesure exactement le biais.
+Commençons par exprimer les résultats observés à l'aide des résultats potentiels. Dans le groupe traité, la réforme s'applique à la date 1 seulement: on observe $Y_1=Y_1(1)$ et $Y_0=Y_0(0)$. Dans le groupe témoin, la réforme ne s'applique jamais: on observe $Y_1=Y_1(0)$ et $Y_0=Y_0(0)$. En remplaçant dans la définition de $\Delta$ et en utilisant la linéarité de l'espérance:
+$$\Delta=\mathbb{E}[Y_1(1)-Y_0(0)\mid T]-\mathbb{E}[Y_1(0)-Y_0(0)\mid C]$$
+Le premier terme mêle l'effet de la réforme et l'évolution qu'aurait connue le groupe traité sans elle. Pour les séparer, ajoutons et retranchons $\mathbb{E}[Y_1(0)\mid T]$, le résultat qu'aurait eu le groupe traité à la date 1 sans la réforme. Il vient:
+$$\Delta=\mathbb{E}[Y_1(1)-Y_1(0)\mid T]+\Bigl(\mathbb{E}[Y_1(0)-Y_0(0)\mid T]-\mathbb{E}[Y_1(0)-Y_0(0)\mid C]\Bigr)$$
+Le premier terme est l'effet moyen de la réforme sur les traités, que l'on cherche à mesurer. Le second est l'écart entre les évolutions qu'auraient suivies, sans la réforme, le groupe traité et le groupe témoin. Sous l'hypothèse de tendances parallèles, ces deux évolutions sont égales, le second terme est nul et $\Delta$ est égal à l'effet recherché. Si l'hypothèse est violée, le second terme mesure exactement le biais de l'estimateur: c'est pourquoi on vérifie, avant la réforme, que les deux groupes évoluaient de façon parallèle.
 \end{proof}
 
 \noindent Dans la régression $Y=\alpha+\beta\,\mathbf{1}_T+\gamma\,\mathbf{1}_{t=1}+\delta\,\mathbf{1}_T\mathbf{1}_{t=1}+\varepsilon$ estimée par les moindres carrés, le coefficient $\delta$ est exactement la double différence des moyennes empiriques. L'hypothèse de tendances parallèles ne se teste pas directement, puisqu'elle porte sur une situation contrefactuelle: on vérifie seulement que les deux groupes évoluaient de façon semblable avant la réforme, ce qui la rend plausible sans la démontrer."""))

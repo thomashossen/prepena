@@ -27,7 +27,13 @@ Si la fonction de production $F$ est dérivable et homogène de degré $k$, alor
 \end{proposition}
 
 \begin{proof}
-L'homogénéité s'écrit $F(\lambda K,\lambda L)=\lambda^kF(K,L)$ pour tout $\lambda>0$. Dérivons les deux membres par rapport à $\lambda$: à gauche, par la règle de dérivation des fonctions composées, $K\,F'_K(\lambda K,\lambda L)+L\,F'_L(\lambda K,\lambda L)$; à droite, $k\lambda^{k-1}F(K,L)$. Pour $\lambda=1$, on obtient l'identité d'Euler. Si $k=1$ et si le capital et le travail sont payés $r=F'_K$ et $w=F'_L$, les rémunérations totales $rK+wL$ égalent $F(K,L)$: il n'y a ni profit ni perte résiduels. Pour la fonction de Cobb-Douglas, $F'_K=\alpha\frac{F}{K}$, donc la part du capital vaut $\frac{rK}{F}=\frac{F'_KK}{F}=\alpha$, et celle du travail $1-\alpha$.
+Partons de la définition de l'homogénéité: multiplier les deux facteurs par $\lambda>0$ multiplie la production par $\lambda^k$, c'est-à-dire:
+$$F(\lambda K,\lambda L)=\lambda^k\,F(K,L)\qquad\text{pour tout }\lambda>0$$
+Les capitaux $K$ et $L$ étant fixés, les deux membres sont des fonctions de la seule variable $\lambda$, égales pour tout $\lambda$: leurs dérivées par rapport à $\lambda$ sont donc égales. À gauche, $\lambda$ intervient dans les deux arguments de $F$; la règle de dérivation des fonctions composées donne la somme des dérivées partielles, chacune multipliée par la dérivée de son argument, soit $K\,F'_K(\lambda K,\lambda L)+L\,F'_L(\lambda K,\lambda L)$. À droite, la dérivée vaut $k\lambda^{k-1}F(K,L)$. En écrivant l'égalité de ces deux dérivées pour $\lambda=1$, on obtient l'identité d'Euler, $F'_K(K,L)\,K+F'_L(K,L)\,L=k\,F(K,L)$.
+
+Supposons maintenant les rendements constants, $k=1$, et les facteurs rémunérés à leur productivité marginale, c'est-à-dire le capital au taux $r=F'_K$ et le travail au salaire $w=F'_L$. Le membre de gauche de l'identité est alors la somme des rémunérations, $rK+wL$, et le membre de droite la production: les rémunérations épuisent exactement la production, sans profit ni perte résiduels.
+
+Enfin, pour la fonction de Cobb-Douglas, la dérivée par rapport à $K$ vaut $F'_K=\alpha AK^{\alpha-1}L^{1-\alpha}=\alpha\frac{F}{K}$. La part du capital dans le revenu, rapport de sa rémunération à la production, vaut donc $\frac{rK}{F}=\frac{F'_K\,K}{F}=\alpha$; le même calcul donne $F'_L=(1-\alpha)\frac{F}{L}$, et la part du travail vaut $1-\alpha$, ce que confirme l'identité d'Euler, les deux parts ayant pour somme 1.
 \end{proof}
 
 C'est ce résultat qui explique la coïncidence relevée par Cobb et Douglas entre les exposants estimés et les parts des facteurs dans le revenu de l'industrie.

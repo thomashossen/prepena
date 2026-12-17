@@ -23,7 +23,15 @@ Si les risques sont indépendants ($\rho=0$), cette variance tend vers 0 et, pou
 \end{proposition}
 
 \begin{proof}
-La variance d'une somme est la somme des variances et des covariances: $\mathrm{Var}\left(\sum_iX_i\right)=\sum_i\mathrm{Var}(X_i)+\sum_{i\neq j}\mathrm{Cov}(X_i,X_j)=n\sigma^2+n(n-1)\rho\sigma^2$, puisqu'il y a $n(n-1)$ couples ordonnés d'indices distincts et que $\mathrm{Cov}(X_i,X_j)=\rho\sigma^2$. En divisant par $n^2$, on obtient la formule annoncée. Pour toute variable $Y$ de variance finie, l'inégalité de Markov appliquée à $(Y-E[Y])^2$ donne $P(|Y-E[Y]|\geq\varepsilon)\leq\frac{\mathrm{Var}(Y)}{\varepsilon^2}$ (inégalité de Bienaymé-Tchebychev), d'où la majoration pour $\rho=0$.
+Calculons d'abord la variance de la somme des pertes. Elle est égale à la somme des variances augmentée de la somme des covariances entre deux risques distincts:
+$$\mathrm{Var}\left(\sum_iX_i\right)=\sum_i\mathrm{Var}(X_i)+\sum_{i\neq j}\mathrm{Cov}(X_i,X_j)$$
+La première somme comporte $n$ termes égaux à $\sigma^2$. La seconde porte sur les couples ordonnés $(i,j)$ d'indices distincts: on a $n$ choix pour $i$ puis $n-1$ pour $j$, soit $n(n-1)$ couples, et chaque covariance vaut $\rho\,\sigma\times\sigma=\rho\sigma^2$ par définition du coefficient de corrélation. La variance de la somme vaut donc $n\sigma^2+n(n-1)\rho\sigma^2$. Comme $\bar X_n$ est cette somme divisée par $n$, sa variance s'obtient en divisant par $n^2$, ce qui donne $\frac{\sigma^2}{n}+\frac{n-1}{n}\rho\sigma^2$, c'est-à-dire la formule annoncée.
+
+Examinons ensuite son comportement lorsque $n$ augmente. Le premier terme tend vers 0, tandis que $1-\frac{1}{n}$ tend vers 1. Si $\rho=0$, la variance tend donc vers 0; si $\rho>0$, elle tend vers $\rho\sigma^2$, qui ne dépend plus du nombre de contrats.
+
+Il reste à établir la majoration pour $\rho=0$. Pour toute variable $Y$ de variance finie, l'inégalité de Markov appliquée à la variable positive $(Y-\mathbb{E}[Y])^2$ et au seuil $\varepsilon^2$ donne l'inégalité de Bienaymé-Tchebychev:
+$$P\left(\left|Y-\mathbb{E}[Y]\right|\geq\varepsilon\right)=P\left(\left(Y-\mathbb{E}[Y]\right)^2\geq\varepsilon^2\right)\leq\frac{\mathrm{Var}(Y)}{\varepsilon^2}$$
+En l'appliquant à $Y=\bar X_n$, dont l'espérance vaut $\mu$ et la variance $\frac{\sigma^2}{n}$, on obtient la majoration annoncée, qui tend vers 0 lorsque $n$ augmente.
 \end{proof}
 
 Avec 10\,000 contrats indépendants, l'écart type de la perte moyenne est divisé par 100 par rapport à celui d'un contrat; avec une corrélation de 0.05 seulement, il ne descend jamais sous $\sqrt{0.05}\approx22~\%$ de l'écart type individuel, quel que soit le nombre de contrats. C'est la situation des risques climatiques, qui frappent simultanément un grand nombre de logements.
@@ -97,7 +105,15 @@ Elle est maximale en cas de gratuité et décroît comme le carré de la part re
 \end{proposition}
 
 \begin{proof}
-Le patient consomme $Q(kc)$ au lieu de la quantité efficace $Q(c)$, pour laquelle la valeur du dernier soin égale son coût. Les soins supplémentaires, en nombre $Q(kc)-Q(c)=bc(1-k)$, coûtent $c$ chacun mais ne valent pour le patient que son prix de demande $P(q)=\frac{q_0-q}{b}$, compris entre $kc$ et $c$. La perte vaut l'aire du triangle compris entre le coût et la demande inverse: $\frac{1}{2}\times bc(1-k)\times(c-kc)=\frac{1}{2}bc^2(1-k)^2$.
+Commençons par identifier la quantité efficace. Un soin supplémentaire est utile à la collectivité si la valeur qu'il a pour le patient dépasse son coût $c$. La valeur du dernier soin consommé est donnée par la demande inverse, $P(q)=\frac{q_0-q}{b}$, qui s'obtient en résolvant $q=q_0-bp$ en $p$. La quantité efficace est donc celle pour laquelle cette valeur est égale au coût, c'est-à-dire $Q(c)=q_0-bc$.
+
+Le patient assuré ne paie pourtant que $kc$ par soin, si bien qu'il consomme $Q(kc)=q_0-bkc$, quantité plus élevée puisque $kc\leq c$. Le nombre de soins supplémentaires vaut:
+$$Q(kc)-Q(c)=(q_0-bkc)-(q_0-bc)=bc\,(1-k)$$
+Chacun de ces soins coûte $c$ à la collectivité, mais ne vaut pour le patient que son prix de demande, compris entre $kc$, pour le dernier soin consommé, et $c$, pour le premier soin superflu. La perte associée à chaque soin est l'écart entre le coût et cette valeur, et la perte totale est la somme de ces écarts, c'est-à-dire l'aire du triangle compris entre la droite horizontale du coût $c$ et la demande inverse, entre $Q(c)$ et $Q(kc)$.
+
+Ce triangle a pour base le nombre de soins supplémentaires, $bc(1-k)$, et pour hauteur l'écart entre le coût et le prix payé, $c-kc=c(1-k)$. Son aire vaut donc:
+$$PS(k)=\frac{1}{2}\times bc(1-k)\times c(1-k)=\frac{1}{2}\,b\,c^2\,(1-k)^2$$
+Cette expression est maximale pour $k=0$, c'est-à-dire en cas de gratuité, et décroît comme le carré de la part remboursée $1-k$: réduire de moitié la part remboursée divise la perte sèche par quatre.
 \end{proof}
 
 Le ticket modérateur optimal arbitre entre cette perte, qui plaide pour une participation élevée du patient, et le risque qu'il lui fait supporter, qui plaide pour une participation faible: plus la demande de soins est élastique ($b$ grand), plus la participation optimale est élevée. L'élasticité de l'ordre de $-0.2$ mesurée par l'expérience de la RAND suggère que la perte sèche de la couverture des soins courants est réelle mais limitée, et qu'elle est négligeable pour les soins lourds, dont la demande dépend peu du prix.
@@ -203,7 +219,13 @@ Une entreprise vend à chaque période une unité à des clients qui n'observent
 \end{proposition}
 
 \begin{proof}
-Fournir toujours la haute qualité rapporte $\pi+\delta\pi+\delta^2\pi+\cdots=\frac{\pi}{1-\delta}$; tromper les clients rapporte $\pi+g$ aujourd'hui, puis plus rien. La première stratégie est préférable si $\frac{\pi}{1-\delta}\geq\pi+g$, c'est-à-dire $\frac{\delta\pi}{1-\delta}\geq g$. Il suffit d'examiner une tromperie immédiate: si elle n'est pas profitable aujourd'hui, elle ne l'est à aucune date, la situation étant la même à chaque période.
+Comparons les gains actualisés des deux stratégies possibles. Si l'entreprise fournit toujours la haute qualité, elle gagne $\pi$ à chaque période, et la valeur actuelle de ces gains est la somme d'une suite géométrique de raison $\delta\in\,]0,1[$:
+$$\pi+\delta\pi+\delta^2\pi+\cdots=\frac{\pi}{1-\delta}$$
+Si elle trompe ses clients aujourd'hui, elle gagne $\pi+g$ pendant la période en cours, puis plus rien, puisque les clients, informés de la mauvaise qualité, cessent d'acheter.
+
+La haute qualité est donc préférable si $\frac{\pi}{1-\delta}\geq\pi+g$. En retranchant $\pi$ aux deux membres et en remarquant que $\frac{\pi}{1-\delta}-\pi=\frac{\pi-(1-\delta)\pi}{1-\delta}=\frac{\delta\pi}{1-\delta}$, cette condition s'écrit $\frac{\delta}{1-\delta}\pi\geq g$: le profit futur perdu en cas de tromperie doit être au moins égal au gain immédiat qu'elle procure.
+
+Il suffit d'examiner une tromperie immédiate. Si la condition est vérifiée, tromper à une date ultérieure ne serait pas plus profitable, car l'entreprise se trouverait alors exactement dans la même situation qu'aujourd'hui, avec le même gain immédiat et la même perte future.
 \end{proof}
 
 La réputation suppose donc des échanges fréquents ($\delta$ proche de 1), une information qui circule, pour que la tromperie soit sanctionnée, et une marge positive: comme l'ont montré \cite{KleinLeffler1981}, un prix supérieur au coût marginal peut être la condition de la qualité, la rente future que perdrait l'entreprise en trompant ses clients jouant le rôle d'une caution.
@@ -240,11 +262,15 @@ Le résultat est $x=e+\varepsilon$, où $e$ est l'effort de l'agent, de coût $\
 \end{proposition}
 
 \begin{proof}
-Si $X$ suit une loi normale d'espérance $m$ et de variance $v$, $E\left[e^{-rX}\right]=e^{-rm+\frac{r^2v}{2}}$ (fonction génératrice des moments de la loi normale): l'équivalent certain de $X$ pour une utilité exponentielle vaut $m-\frac{r}{2}v$. La rémunération nette de l'agent suit une loi normale d'espérance $\alpha+\beta e-\frac{k}{2}e^2$ et de variance $\beta^2\sigma^2$, d'où l'équivalent certain $\alpha+\beta e-\frac{k}{2}e^2-\frac{r}{2}\beta^2\sigma^2$. L'agent choisit l'effort qui le maximise: $e=\frac{\beta}{k}$. Le principal fixe $\alpha$ de sorte que l'équivalent certain soit nul, et son profit espéré, $E[x-w]$, devient égal au surplus total:
-\[
-S(\beta)=\frac{\beta}{k}-\frac{\beta^2}{2k}-\frac{r\sigma^2}{2}\beta^2,
-\]
-fonction strictement concave maximale en $\frac{1}{k}-\frac{\beta}{k}-r\sigma^2\beta=0$, d'où $\beta^*$.
+Commençons par un outil de calcul. Si $X$ suit une loi normale d'espérance $m$ et de variance $v$, la fonction génératrice des moments de la loi normale donne $\mathbb E\left[e^{-rX}\right]=e^{-rm+\frac{r^2v}{2}}$. L'utilité espérée $-\mathbb E[e^{-rX}]$ est donc celle que procurerait la somme certaine $m-\frac{r}{2}v$: c'est l'équivalent certain de $X$, égal à l'espérance diminuée d'une prime de risque proportionnelle à la variance.
+
+Appliquons-le à l'agent. Avec le contrat $w=\alpha+\beta x$ et l'effort $e$, sa rémunération nette de l'effort vaut $\alpha+\beta(e+\varepsilon)-\frac{k}{2}e^2$: elle suit une loi normale d'espérance $\alpha+\beta e-\frac{k}{2}e^2$ et de variance $\beta^2\sigma^2$, puisque seul le bruit $\varepsilon$ est aléatoire. Son équivalent certain vaut donc:
+$$EC=\alpha+\beta e-\frac{k}{2}e^2-\frac{r}{2}\,\beta^2\sigma^2$$
+L'agent choisit l'effort qui maximise cet équivalent certain; la dérivée par rapport à $e$, $\beta-ke$, s'annule en $e=\frac{\beta}{k}$. L'effort est d'autant plus élevé que la part variable $\beta$ est forte: c'est elle qui l'incite.
+
+Passons au principal. Il fixe la partie fixe $\alpha$ au niveau le plus bas que l'agent accepte, c'est-à-dire de sorte que l'équivalent certain soit nul. Son profit espéré, $\mathbb E[x-w]$, s'écrit alors $\mathbb E[x]-\mathbb E[w]=e-\left(\frac{k}{2}e^2+\frac{r}{2}\beta^2\sigma^2\right)$, puisque la rémunération espérée doit couvrir le coût de l'effort et la prime de risque. En remplaçant $e$ par $\frac{\beta}{k}$, on obtient le surplus total en fonction de $\beta$ seul:
+$$S(\beta)=\frac{\beta}{k}-\frac{\beta^2}{2k}-\frac{r\sigma^2}{2}\,\beta^2$$
+C'est une fonction du second degré, de coefficient dominant négatif, donc strictement concave. Elle est maximale lorsque sa dérivée s'annule, $\frac{1}{k}-\frac{\beta}{k}-r\sigma^2\beta=0$; en multipliant par $k$, il vient $1=\beta(1+rk\sigma^2)$, d'où $\beta^*=\frac{1}{1+rk\sigma^2}$. Le contrat optimal arbitre entre l'incitation, qui demande une part variable forte, et l'assurance de l'agent averse au risque, qui en demande une faible: la part variable est d'autant plus faible que l'agent est averse au risque et que le résultat est bruité.
 \end{proof}
 
 Le contrat optimal est d'autant moins incitatif que l'agent est averse au risque, que l'effort est coûteux et que le résultat est bruité. Ce résultat, établi par \cite{HolmstromMilgrom1987}, rejoint le principe d'informativité: tout indicateur qui réduit le bruit $\sigma^2$, comme la comparaison avec les concurrents, permet d'accroître la part variable et donc l'effort.

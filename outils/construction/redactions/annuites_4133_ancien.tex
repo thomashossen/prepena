@@ -1,0 +1,20 @@
+\noindent Dans le tableau d'amortissement pour un emprunt à annuités constantes, on remarque que l'annuité $a$ doit être déterminée de sorte à vérifier $V_{n+1}:=V_n-A_n=0$. \vspace{-4pt}\cite{Amzallag2024} note alors que, pour tout entier $k$ compris entre 2 et $n+1$, on a $
+V_k=(1+i)^{k-1}E+\tfrac{a\left(1-(1+i)^{k-1}\right)}{i}\quad(\star)$. Prouvons-le. On rappelle qu'on a $V_1=E$. Dès lors, on a $V_2=E-A_1=E-a+iE=(1+i)E-a=(1+i)^{2-1}E-a(1+i)^0$. Par suite, soit $k$ un entier naturel compris entre 2 et $n$. Supposons (hypothèse de récurrence) qu'on vérifie la relation $(\star)$. Alors on a bien:
+    $$\begin{aligned}
+    V_{k+1}
+    &=V_k-A_k=V_k-a+iV_k=(1+i)V_k-a\\
+    &=(1+i)\left((1+i)^{k-1}E-a\dsum{j=0}{k-2}(1+i)^j\right)-a\\
+    &=(1+i)^kE-a\dsum{j=0}{k-2}(1+i)^{j+1}-a\\
+    &=(1+i)^kE-a\dsum{j=1}{k-1}(1+i)^{j}-a(1+i)^0\\
+    &=(1+i)^kE-a\dsum{j=0}{k-1}(1+i)^{j}\\
+    &=(1+i)^{k-1}E-a\dsum{j=0}{k-2}(1+i)^j\\
+    &=(1+i)^{k-1}E-\tfrac{a-a(1+i)^{k-1}}{1-(1+i)}
+    \end{aligned}$$
+Or on doit vérifier $V_{n+1}=0$ pour achever le remboursement du prêt. Dès lors, l'annuité (constante) de remboursement vérifie:
+$$\begin{aligned}
+V_{n+1}=0
+&\iff (1+i)^{n}E+\tfrac{a\left(1-(1+i)^{n}\right)}{i}=0\\
+&\iff a=-\tfrac{i(1+i)^{n}E}{1-(1+i)^{n}}\\
+&\iff a=\tfrac{i(1+i)^{n}E}{(1+i)^{n}-1}\\
+&\iff a=\tfrac{iE}{1-(1+i)^{-n}}
+\end{aligned}$$

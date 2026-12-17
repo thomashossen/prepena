@@ -87,7 +87,13 @@ Avec $D(p)=\alpha-\beta p$ et une offre aléatoire $S(p)=\gamma+\delta p+u$, où
 \end{proposition}
 
 \begin{proof}
-L'équilibre vérifie $\alpha-\beta p=\gamma+\delta p+u$, d'où $p^*=\frac{\alpha-\gamma-u}{\beta+\delta}$, dont la variance vaut $\frac{\mathrm{Var}(u)}{(\beta+\delta)^2}$, puisque $\mathrm{Var}(aX+b)=a^2\mathrm{Var}(X)$. Si les deux coefficients sont divisés par deux, le dénominateur est divisé par quatre. Pour une récolte $Q$, le prix est $P_D(Q)$ et la recette $R(Q)=Q\,P_D(Q)$, d'où $R'(Q)=P_D(Q)+Q\,P_D'(Q)=P_D(Q)\left(1+\frac{1}{\varepsilon_D}\right)$, puisque $\varepsilon_D=\frac{P_D(Q)}{Q\,P_D'(Q)}$. Si $-1<\varepsilon_D<0$, $\frac{1}{\varepsilon_D}<-1$ et $R'(Q)<0$.
+Commençons par le prix d'équilibre. Il égalise la demande et l'offre, $\alpha-\beta p=\gamma+\delta p+u$; en regroupant les termes en $p$, on obtient $(\beta+\delta)p=\alpha-\gamma-u$, d'où:
+$$p^*=\frac{\alpha-\gamma-u}{\beta+\delta}$$
+Le prix est donc une fonction affine du choc $u$, de coefficient $-\frac{1}{\beta+\delta}$. Comme $\mathrm{Var}(aX+b)=a^2\,\mathrm{Var}(X)$, sa variance vaut $\frac{\sigma^2}{(\beta+\delta)^2}$. Si $\beta$ et $\delta$ sont tous deux divisés par deux, leur somme l'est aussi, et son carré est divisé par quatre: la variance du prix est multipliée par quatre.
+
+Passons à l'effet de King. Lorsque la récolte $Q$ est fixée, le prix est celui qui permet de l'écouler, $P_D(Q)$, donné par la demande inverse, et la recette des producteurs vaut $R(Q)=Q\,P_D(Q)$. En dérivant ce produit, puis en mettant $P_D(Q)$ en facteur:
+$$R'(Q)=P_D(Q)+Q\,P_D'(Q)=P_D(Q)\left(1+\frac{Q\,P_D'(Q)}{P_D(Q)}\right)=P_D(Q)\left(1+\frac{1}{\varepsilon_D}\right)$$
+puisque l'élasticité de la demande vaut $\varepsilon_D=\frac{P_D(Q)}{Q\,P_D'(Q)}$. Si la demande est inélastique, $-1<\varepsilon_D<0$, alors $\frac{1}{\varepsilon_D}<-1$, la parenthèse est négative et $R'(Q)<0$: une récolte plus abondante fait baisser le prix dans une proportion plus forte que la hausse des quantités, et la recette diminue.
 \end{proof}
 
 \paragraph{La politique agricole commune: du soutien des prix au découplage}

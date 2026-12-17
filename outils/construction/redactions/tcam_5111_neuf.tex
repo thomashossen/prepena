@@ -1,0 +1,14 @@
+Le taux de croissance annuel moyen, noté $g$, entre deux années $t_0$ et $t_0+T$ correspond au taux qui, appliqué chaque année, permettrait d'obtenir la valeur finale d'une variable statistique $Y_{t_0+T}$ à partir de sa valeur initiale $Y_{t_0}$; le raisonnement s'applique bien entendu à n'importe quelle unité de temps, et il ne s'agit pas de la moyenne des taux de croissance. Ce taux et les grandeurs qui lui sont liées se calculent comme suit:
+\begin{proposition}[Taux de croissance annuel moyen et coefficient multiplicateur]
+Le taux de croissance annuel moyen d'une grandeur qui passe de $Y_{t_0}$ à $Y_{t_0+T}$ en $T$ années vaut:
+$$g=\left(\frac{Y_{t_0+T}}{Y_{t_0}}\right)^{\frac{1}{T}}-1$$
+À taux $g$ donné, la grandeur est multipliée en $T$ années par le \myind{coefficient multiplicateur} $k=(1+g)^T$; elle est multipliée par $k$ en $T=\frac{\ln k}{\ln(1+g)}$ années; et le taux constant qui la multiplie par $k$ en $T$ années vaut $g=k^{\frac{1}{T}}-1$.
+\end{proposition}
+\begin{proof}
+Par définition, le taux $g$ appliqué chaque année multiplie la grandeur par $1+g$ d'une année sur l'autre, c'est-à-dire que $Y_{t_0+t+1}=(1+g)Y_{t_0+t}$ pour tout entier $t$ compris entre 0 et $T-1$. Montrons par récurrence que $Y_{t_0+t}=(1+g)^tY_{t_0}$ pour tout entier $t$ compris entre 0 et $T$. Pour $t=0$, l'égalité s'écrit $Y_{t_0}=(1+g)^0Y_{t_0}$, ce qui est vrai puisque $(1+g)^0=1$. Supposons-la vraie pour un entier $t$ au plus égal à $T-1$: en la multipliant par $1+g$, on obtient $Y_{t_0+t+1}=(1+g)Y_{t_0+t}=(1+g)\times(1+g)^tY_{t_0}=(1+g)^{t+1}Y_{t_0}$, c'est-à-dire l'égalité au rang $t+1$. Elle est donc vraie pour tout $t$ compris entre 0 et $T$, et en particulier pour $t=T$:
+$$Y_{t_0+T}=(1+g)^TY_{t_0}$$
+Cette égalité montre d'abord que la grandeur est multipliée en $T$ années par $k=(1+g)^T$. En divisant ses deux membres par $Y_{t_0}>0$, on obtient $(1+g)^T=\frac{Y_{t_0+T}}{Y_{t_0}}$, et, les deux membres étant positifs, on peut les élever à la puissance $\frac{1}{T}$: il vient $1+g=\left(\frac{Y_{t_0+T}}{Y_{t_0}}\right)^{\frac{1}{T}}$, d'où l'expression de $g$.
+
+Pour les deux dernières formules, on part de l'équation $(1+g)^T=k$. Si $g$ est donné et que l'on cherche $T$, on prend le logarithme des deux membres, ce qui donne $T\ln(1+g)=\ln k$; comme $\ln(1+g)$ est non nul dès que $g$ est non nul, on obtient $T=\frac{\ln k}{\ln(1+g)}$. Si c'est $T$ qui est donné et que l'on cherche $g$, on élève les deux membres à la puissance $\frac{1}{T}$, ce qui donne $1+g=k^{\frac{1}{T}}$, d'où $g=k^{\frac{1}{T}}-1$.
+\end{proof}
+\noindent Ces formules répondent aux deux questions usuelles: calculer le nombre d'années au bout duquel le PIB est multiplié par $k$ à taux de croissance annuel moyen fixé, ou calculer le taux de croissance annuel moyen nécessaire pour multiplier le PIB par $k$ en un nombre fixé d'années.

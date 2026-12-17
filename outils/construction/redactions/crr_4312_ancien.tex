@@ -1,0 +1,16 @@
+Pour déterminer le prix de l'option aujourd'hui $C_0$, construisons un \textbf{portefeuille répliquant} composé de $\Delta$ unités de l'actif sous-jacent et $B$ unités de l'actif sans risque, c'est-à-dire un portefeuille dont les \emph{payoffs} doivent être égaux à ceux de l'option dans chaque état du monde. En particulier, si le cours de l'actif monte, ce portefeuille vaudra $\Delta S_u+BR$ tandis que, s'il diminue, le portefeuille répliquant vaudra $\Delta S_d+BR$. Le caractère répliquant du portefeuille implique alors de vérifier le système d'équations, d'inconnues $\Delta$ et $B$, formé par $\Delta S_u + B R = C_u$ d'une part et $\Delta S_d + B R = C_d$ d'autre part (mêmes valeurs à la date finale):
+\begin{itemize}[leftmargin=*]
+\item Soustrayons la deuxième équation de la première pour éliminer $B$: on trouve $\Delta S_u + B R - (\Delta S_d + B R) = C_u - C_d$, c'est-à-dire $\Delta (S_u - S_d)= C_u - C_d$, ce qui permet d'obtenir comme valeur $\Delta= \frac{C_u - C_d}{S_u - S_d}$. Le réel $\Delta$ est alors connu sous le nom de \textbf{ratio de couverture}.
+\item Maintenant, substituons $\Delta$ dans l'une des équations originales pour trouver $B$. Utilisons par exemple la première équation $\Delta S_u + B R = C_u$. Il vient donc $\frac{C_u - C_d}{S_u - S_d} S_u + B R = C_u$ c'est-à-dire,\vspace{-4pt} en isolant $B$, $B R = C_u - \frac{C_u - C_d}{S_u - S_d} S_u$, d'où $B = \frac{1}{R} \left( C_u - \frac{S_u (C_u - C_d)}{S_u - S_d} \right)=\frac{1}{R} \left( \frac{C_u(S_u-S_d)-S_u(C_u-C_d)}{S_d - S_u} \right)= \frac{1}{R} \left( \frac{C_d S_u-C_u S_d}{S_d - S_u} \right)$.
+\end{itemize}
+Ces solutions représentent respectivement la proportion d'actifs sous-jacents ($\Delta$) et le montant investi dans l'actif sans risque ($B$) pour construire le portefeuille répliquant. En vertu de l'hypothèse d'AOA, le prix initial de l'option $C_0$ doit alors être égal à la valeur du portefeuille répliquant, d'où $C_0 = \Delta S_0 + B$ (mêmes valeurs à la date initiale). Il vient alors:
+$$\begin{aligned}
+C_0 = \Delta S_0 + B
+&\iff C_0 = \tfrac{C_u - C_d}{S_u - S_d} S_0 + \tfrac{C_d S_u - C_u S_d}{R(S_d - S_u)}\\
+&\iff C_0 = \tfrac{1}{R} \left( \tfrac{R(C_u - C_d) S_0 + (C_d S_u - C_u S_d)}{S_u - S_d} \right)\\
+&\iff C_0 = \tfrac{1}{R} \left( \tfrac{(RS_0-S_d)C_u +(S_u-RS_0)C_d}{S_u - S_d} \right)\\
+&\iff C_0 =\tfrac{1}{R} \left( \tfrac{RS_0-S_d}{S_u-S_d}C_u +\tfrac{S_u-RS_0}{S_u - S_d}C_d \right)\\
+&\iff C_0 =\tfrac{1}{R} \left( \tfrac{R-S_d/S_0}{S_u/S_0-S_d/S_0}C_u +\tfrac{S_u/S_0-R}{S_u/S_0 - S_d/S_0}C_d \right)\\
+&\iff C_0 =\tfrac{1}{R} \left( \tfrac{R-d}{u-d}C_u +\tfrac{u-R}{u-d}C_d \right)\\
+\end{aligned}$$
+Posons alors $q_u = \frac{R - d}{u - d}$ et $q_d = \frac{u - R}{u - d}=1-q_u$: on vérifie alors $C_0=\frac{1}{R}(q_uC_u+q_dC_d)$.

@@ -47,7 +47,13 @@ Soit $D$ et $S$ deux fonctions continues sur un intervalle $[0,\overline p]$, la
 \end{proposition}
 
 \begin{proof}
-La demande excédentaire $E(p)=D(p)-S(p)$ est continue, comme différence de deux fonctions continues, et strictement décroissante, comme différence d'une fonction strictement décroissante et d'une fonction strictement croissante. Elle vérifie $E(0)>0$ et $E(\overline p)<0$: d'après le théorème des valeurs intermédiaires, elle s'annule en un point $p^*$ de $]0,\overline p[$, et ce point est unique, puisqu'une fonction strictement décroissante ne prend qu'une fois chaque valeur. Enfin, $E(p)>E(p^*)=0$ pour $p<p^*$ et $E(p)<0$ pour $p>p^*$.
+Introduisons la demande excédentaire, $E(p)=D(p)-S(p)$, qui mesure l'écart entre ce que les acheteurs veulent acheter et ce que les vendeurs veulent vendre au prix $p$. Un prix d'équilibre est un prix qui l'annule.
+
+Cette fonction est continue, comme différence de deux fonctions continues. Elle est aussi strictement décroissante: quand le prix augmente, la demande diminue strictement et l'offre augmente strictement, si bien que leur différence diminue strictement. Aux bornes de l'intervalle, les hypothèses donnent $E(0)=D(0)-S(0)>0$ et $E(\overline p)=D(\overline p)-S(\overline p)<0$.
+
+Le théorème des valeurs intermédiaires s'applique alors: une fonction continue qui passe d'une valeur positive à une valeur négative sur un intervalle s'annule en au moins un point de cet intervalle. Il existe donc $p^*\in\,]0,\overline p[$ tel que $E(p^*)=0$, c'est-à-dire $D(p^*)=S(p^*)$. Ce prix est unique: une fonction strictement décroissante ne peut prendre deux fois la même valeur, et en particulier ne peut s'annuler qu'une fois.
+
+Enfin, la stricte décroissance situe le marché de part et d'autre de l'équilibre. Pour $p<p^*$, $E(p)>E(p^*)=0$: la demande dépasse l'offre, et le marché est en pénurie. Pour $p>p^*$, $E(p)<0$: l'offre dépasse la demande, et le marché est en excédent.
 \end{proof}
 
 \paragraph{Stabilité de l'équilibre: Walras, Marshall et le cobweb}
@@ -91,7 +97,11 @@ Avec $D(p)=\alpha-\beta p$ et $S(p)=\gamma+\delta p$, un déplacement de la dema
 \end{proposition}
 
 \begin{proof}
-L'équilibre vérifie $p^*=\frac{\alpha-\gamma}{\beta+\delta}$ et $Q^*=\gamma+\delta p^*=\frac{\beta\gamma+\alpha\delta}{\beta+\delta}$; ces expressions sont affines en $\alpha$ et en $\gamma$, d'où les variations annoncées. Les élasticités à l'équilibre valent $\varepsilon_S=\delta\frac{p^*}{Q^*}$ et $\varepsilon_D=-\beta\frac{p^*}{Q^*}$; le facteur $\frac{p^*}{Q^*}$ se simplifie dans le rapport $\frac{\varepsilon_S}{\varepsilon_S-\varepsilon_D}=\frac{\delta}{\delta+\beta}$.
+Calculons d'abord l'équilibre. Le prix d'équilibre égalise la demande et l'offre, $\alpha-\beta p=\gamma+\delta p$; en regroupant les termes en $p$, on obtient $(\beta+\delta)p=\alpha-\gamma$, d'où:
+$$p^*=\frac{\alpha-\gamma}{\beta+\delta}\qquad\text{et}\qquad Q^*=\gamma+\delta p^*=\frac{\gamma(\beta+\delta)+\delta(\alpha-\gamma)}{\beta+\delta}=\frac{\beta\gamma+\alpha\delta}{\beta+\delta}$$
+Ces deux expressions sont affines en $\alpha$ et en $\gamma$: une variation $\Delta\alpha$ de la demande fait donc varier le prix de $\frac{\Delta\alpha}{\beta+\delta}$ et la quantité de $\frac{\delta}{\beta+\delta}\Delta\alpha$, coefficient de $\alpha$ dans $Q^*$. De même, une variation $\Delta\gamma$ de l'offre fait varier le prix de $-\frac{\Delta\gamma}{\beta+\delta}$ et la quantité de $\frac{\beta}{\beta+\delta}\Delta\gamma$.
+
+Exprimons enfin la part transmise aux quantités à l'aide des élasticités. À l'équilibre, l'élasticité-prix de l'offre vaut $\varepsilon_S=S'(p^*)\frac{p^*}{Q^*}=\delta\frac{p^*}{Q^*}$ et celle de la demande $\varepsilon_D=D'(p^*)\frac{p^*}{Q^*}=-\beta\frac{p^*}{Q^*}$. Dans le rapport $\frac{\varepsilon_S}{\varepsilon_S-\varepsilon_D}$, le facteur commun $\frac{p^*}{Q^*}$ se simplifie au numérateur et au dénominateur, et il reste $\frac{\delta}{\delta+\beta}$, qui est bien la part du déplacement de la demande transmise aux quantités.
 \end{proof}
 
 \begin{focus}
@@ -121,7 +131,11 @@ Soit $P_D$ la demande inverse, décroissante, et $P_S$ l'offre inverse, croissan
 \end{proposition}
 
 \begin{proof}
-D'après le théorème fondamental de l'analyse, $W$ est dérivable et $W'(Q)=P_D(Q)-P_S(Q)$. Cette dérivée est strictement positive pour $Q<Q^*$, puisque la demande inverse est alors au-dessus de l'offre inverse, et strictement négative pour $Q>Q^*$: $W$ croît jusqu'à $Q^*$ puis décroît. Une quantité inférieure à $Q^*$ laisse inexploités des échanges dont la valeur pour l'acheteur dépasse le coût du vendeur; une quantité supérieure réalise des échanges dont le coût dépasse la valeur.
+La fonction $W$ est définie comme l'intégrale, de 0 à $Q$, de la fonction continue $q\mapsto P_D(q)-P_S(q)$. D'après le théorème fondamental de l'analyse, elle est donc dérivable, et sa dérivée est la fonction intégrée elle-même:
+$$W'(Q)=P_D(Q)-P_S(Q)$$
+Étudions le signe de cette dérivée. Pour $Q<Q^*$, la demande inverse étant décroissante et l'offre inverse croissante, on a $P_D(Q)>P_D(Q^*)$ et $P_S(Q)<P_S(Q^*)$; comme $P_D(Q^*)=P_S(Q^*)$, il vient $P_D(Q)>P_S(Q)$, c'est-à-dire $W'(Q)>0$. Le même raisonnement montre que $W'(Q)<0$ pour $Q>Q^*$. La fonction $W$ est donc strictement croissante jusqu'à $Q^*$, puis strictement décroissante: elle atteint son maximum en $Q^*$.
+
+Ce résultat a une lecture économique directe. Lorsque $Q<Q^*$, la dernière unité qui pourrait être échangée vaut plus pour l'acheteur, $P_D(Q)$, qu'elle ne coûte au vendeur, $P_S(Q)$: des échanges mutuellement avantageux restent inexploités. Lorsque $Q>Q^*$, au contraire, les dernières unités échangées coûtent plus qu'elles ne valent, ce qui détruit du surplus.
 \end{proof}
 
 \paragraph{Mesurer le bien-être par les surplus}
@@ -185,7 +199,15 @@ où les élasticités sont évaluées à l'équilibre initial. La perte sèche c
 \end{proposition}
 
 \begin{proof}
-D'après la proposition précédente, $p_c=p^*+\frac{\delta}{\beta+\delta}t$, d'où $Q(t)=D(p_c)=Q^*-\frac{\beta\delta}{\beta+\delta}t$. La perte sèche est l'aire du triangle compris entre les deux courbes, entre $Q(t)$ et $Q^*$: sa base vaut $\Delta Q$ et sa hauteur $t$, d'où $PS=\frac{1}{2}t\,\Delta Q$. Avec $\beta=|\varepsilon_D|\frac{Q^*}{p^*}$ et $\delta=\varepsilon_S\frac{Q^*}{p^*}$, on a $\frac{\beta\delta}{\beta+\delta}=\frac{Q^*}{p^*}\,\frac{\varepsilon_S|\varepsilon_D|}{\varepsilon_S+|\varepsilon_D|}$, et l'on obtient la seconde expression en écrivant $t^2\frac{Q^*}{p^*}=\left(\frac{t}{p^*}\right)^2p^*Q^*$.
+D'après la proposition précédente, le prix payé par les consommateurs augmente de $\frac{\delta}{\beta+\delta}\,t$. La quantité échangée est celle que demandent les consommateurs à ce prix:
+$$Q(t)=\alpha-\beta\left(p^*+\frac{\delta}{\beta+\delta}t\right)=Q^*-\frac{\beta\delta}{\beta+\delta}\,t$$
+d'où la baisse $\Delta Q=\frac{\beta\delta}{\beta+\delta}\,t$.
+
+La perte sèche correspond aux échanges qui auraient été mutuellement avantageux et qui n'ont plus lieu. Elle est mesurée par l'aire du triangle compris entre la courbe de demande et la courbe d'offre, entre $Q(t)$ et $Q^*$. Ce triangle a pour base la baisse des quantités, $\Delta Q$, et pour hauteur l'écart entre le prix payé et le prix reçu à la quantité $Q(t)$, c'est-à-dire l'impôt $t$. Son aire vaut donc $PS=\frac{1}{2}\,t\,\Delta Q=\frac{1}{2}\frac{\beta\delta}{\beta+\delta}\,t^2$.
+
+Pour faire apparaître les élasticités, rappelons qu'à l'équilibre initial $|\varepsilon_D|=\beta\frac{p^*}{Q^*}$ et $\varepsilon_S=\delta\frac{p^*}{Q^*}$, si bien que $\beta=|\varepsilon_D|\frac{Q^*}{p^*}$ et $\delta=\varepsilon_S\frac{Q^*}{p^*}$. En reportant, le facteur $\frac{Q^*}{p^*}$ apparaît deux fois au numérateur et une fois au dénominateur:
+$$\frac{\beta\delta}{\beta+\delta}=\frac{Q^*}{p^*}\,\frac{\varepsilon_S|\varepsilon_D|}{\varepsilon_S+|\varepsilon_D|}$$
+Il suffit enfin d'écrire $t^2\frac{Q^*}{p^*}=\left(\frac{t}{p^*}\right)^2p^*Q^*$ pour obtenir la seconde expression. Elle montre que la perte sèche est proportionnelle au carré du taux de l'impôt, $\frac{t}{p^*}$: doubler ce taux multiplie la perte par quatre.
 \end{proof}
 
 Le rapport entre la perte sèche et la recette fiscale, $\frac{PS}{t\,Q(t)}$, croît avec le taux: c'est pourquoi \cite{Harberger1954} recommandait des assiettes larges et des taux faibles, et pourquoi la fiscalité optimale, étudiée dans la sous-section consacrée à l'État régulateur, taxe moins les biens dont l'offre ou la demande est élastique.
@@ -220,7 +242,15 @@ L=\frac{1}{2}\,\overline Q\,\left(D(\overline p)-\overline Q\right).
 \end{proposition}
 
 \begin{proof}
-L'acheteur de rang $q$ valorise le bien $a-q$. Si les unités vont aux $\overline Q$ acheteurs qui le valorisent le plus, leur valeur totale vaut $\int_0^{\overline Q}(a-q)\,\mathrm dq=\overline Q\left(a-\frac{\overline Q}{2}\right)$. Si elles sont tirées au hasard parmi les $D(\overline p)$ acheteurs prêts à payer $\overline p$, dont les valorisations sont uniformément réparties entre $\overline p$ et $a$, la valeur moyenne d'une unité attribuée est $\frac{a+\overline p}{2}$, et la valeur totale espérée vaut $\overline Q\,\frac{a+\overline p}{2}$. La différence vaut $\overline Q\left(a-\frac{\overline Q}{2}-\frac{a+\overline p}{2}\right)=\frac{\overline Q}{2}\left(a-\overline p-\overline Q\right)=\frac{\overline Q}{2}\left(D(\overline p)-\overline Q\right)$; les paiements, égaux à $\overline p\,\overline Q$ dans les deux cas, ne modifient pas cette différence.
+Classons les acheteurs potentiels par valorisation décroissante: avec la demande inverse $P_D(q)=a-q$, l'acheteur de rang $q$ est prêt à payer $a-q$. Les $D(\overline p)=a-\overline p$ premiers acheteurs sont prêts à payer au moins $\overline p$, mais seules $\overline Q$ unités sont disponibles.
+
+Si les unités vont aux $\overline Q$ acheteurs qui valorisent le plus le bien, la valeur totale qu'ils en retirent est la somme de leurs valorisations, c'est-à-dire l'aire sous la demande inverse entre 0 et $\overline Q$:
+$$\int_0^{\overline Q}(a-q)\,\mathrm dq=a\,\overline Q-\frac{\overline Q^2}{2}=\overline Q\left(a-\frac{\overline Q}{2}\right)$$
+Si les unités sont au contraire tirées au hasard parmi les $D(\overline p)$ acheteurs prêts à payer $\overline p$, chaque unité attribuée va à un acheteur quelconque de ce groupe. Leurs valorisations sont uniformément réparties entre $\overline p$ et $a$; la valeur moyenne d'une unité attribuée est donc la moyenne de ces deux bornes, $\frac{a+\overline p}{2}$, et la valeur totale espérée vaut $\overline Q\,\frac{a+\overline p}{2}$.
+
+La perte due au hasard est la différence entre ces deux valeurs:
+$$\overline Q\left(a-\frac{\overline Q}{2}\right)-\overline Q\,\frac{a+\overline p}{2}=\frac{\overline Q}{2}\left(2a-\overline Q-a-\overline p\right)=\frac{\overline Q}{2}\left(a-\overline p-\overline Q\right)$$
+et, comme $a-\overline p=D(\overline p)$, elle vaut $\frac{1}{2}\,\overline Q\,\bigl(D(\overline p)-\overline Q\bigr)$. Les paiements, égaux à $\overline p\,\overline Q$ dans les deux cas, sont des transferts entre acheteurs et vendeurs et ne modifient pas cette différence. La perte est nulle lorsqu'il n'y a pas de rationnement ($\overline Q=D(\overline p)$) et croît avec l'écart entre la demande et l'offre: elle s'ajoute à la perte sèche usuelle, qui ne tient compte que de la baisse des quantités échangées.
 \end{proof}
 
 La perte $L$ est proportionnelle à la pénurie $D(\overline p)-\overline Q$, qui croît linéairement avec l'écart entre le prix d'équilibre et le prix plafond, alors que la perte sèche usuelle croît comme le carré de cet écart: pour un plafond proche du prix d'équilibre, le coût de la mauvaise allocation l'emporte, ce qui précise au sens mathématique la distinction entre premier et second ordre de Glaeser et Luttmer.

@@ -39,7 +39,13 @@ et l'équilibre est unique.
 \end{proposition}
 
 \begin{proof}
-Au prix $p$, la richesse de A vaut $R_A=p\,\omega_A^x+\omega_A^y$, et il consacre la part $a$ de sa richesse au bien $x$, d'après la proposition sur les demandes de Cobb-Douglas démontrée en 3.1.2.2: $x_A=\frac{aR_A}{p}$; de même, $x_B=\frac{bR_B}{p}$. D'après la loi de Walras, il suffit d'équilibrer le marché du bien $x$: $a(p\,\omega_A^x+\omega_A^y)+b(p\,\omega_B^x+\omega_B^y)=p(\omega_A^x+\omega_B^x)$. Cette équation est affine en $p$ et s'écrit $p\left[(1-a)\omega_A^x+(1-b)\omega_B^x\right]=a\,\omega_A^y+b\,\omega_B^y$, d'où l'unique solution annoncée, positive.
+Fixons un prix $p$ du bien $x$, le bien $y$ servant de numéraire, et calculons les demandes. La richesse de A est la valeur de sa dotation à ces prix, $R_A=p\,\omega_A^x+\omega_A^y$. D'après la proposition sur les demandes de Cobb-Douglas démontrée en 3.1.2.2, il consacre la part $a$ de cette richesse au bien $x$, si bien que $p\,x_A=aR_A$, c'est-à-dire $x_A=\frac{aR_A}{p}$. De même, B consacre la part $b$ de sa richesse $R_B=p\,\omega_B^x+\omega_B^y$ au bien $x$, et $x_B=\frac{bR_B}{p}$.
+
+D'après la loi de Walras, la valeur des demandes excédentaires est nulle à tout prix; il suffit donc d'équilibrer le marché du bien $x$ pour que celui du bien $y$ le soit aussi. L'équilibre du marché du bien $x$ s'écrit $x_A+x_B=\omega_A^x+\omega_B^x$; en multipliant par $p$, on obtient:
+$$a\left(p\,\omega_A^x+\omega_A^y\right)+b\left(p\,\omega_B^x+\omega_B^y\right)=p\left(\omega_A^x+\omega_B^x\right)$$
+Cette équation est affine en $p$. En regroupant les termes en $p$ dans le membre de droite, il vient:
+$$a\,\omega_A^y+b\,\omega_B^y=p\left[(1-a)\,\omega_A^x+(1-b)\,\omega_B^x\right]$$
+Le crochet est strictement positif, puisque $a$ et $b$ sont inférieurs à 1 et que les dotations sont positives. L'équation a donc une solution et une seule, obtenue en divisant par ce crochet, et cette solution est positive: c'est le prix annoncé. L'équilibre est unique, parce qu'avec des préférences de Cobb-Douglas la demande excédentaire de bien $x$ est une fonction strictement décroissante du prix.
 \end{proof}
 
 La figure interactive suivante représente la boîte d'Edgeworth de cette économie: on peut y modifier les dotations, les préférences et le prix, et observer l'ajustement vers l'équilibre, qui se situe sur la courbe des contrats.
@@ -123,7 +129,13 @@ Dans une économie d'échange dont les consommateurs ont des préférences local
 \end{proposition}
 
 \begin{proof}
-Soit $(x_i^*)$ une allocation d'équilibre aux prix $p$, et supposons qu'une allocation réalisable $(x_i')$ lui soit Pareto-supérieure. Pour le consommateur $i_0$ dont la situation s'améliore strictement, $x_{i_0}'$ n'était pas accessible, sinon il l'aurait choisi: $p\cdot x_{i_0}'>p\cdot\omega_{i_0}$. Pour tout autre consommateur, $x_i'$ est au moins aussi bon que $x_i^*$; s'il coûtait strictement moins que $p\cdot\omega_i$, un panier voisin, encore accessible, lui serait strictement préféré, par non-saturation locale, et donc strictement préféré à $x_i^*$, ce qui contredirait l'optimalité de $x_i^*$: on a donc $p\cdot x_i'\geq p\cdot\omega_i$. En sommant, $p\cdot\sum_ix_i'>p\cdot\sum_i\omega_i$. Or l'allocation $(x_i')$ est réalisable, $\sum_ix_i'\leq\sum_i\omega_i$, et les prix sont positifs, d'où $p\cdot\sum_ix_i'\leq p\cdot\sum_i\omega_i$: contradiction.
+Raisonnons par l'absurde. Soit $(x_i^*)$ une allocation d'équilibre aux prix $p$: chaque consommateur $i$ y choisit le panier qu'il préfère parmi ceux dont la valeur ne dépasse pas celle de sa dotation, $p\cdot\omega_i$. Supposons qu'une allocation réalisable $(x_i')$ lui soit supérieure au sens de Pareto: aucun consommateur n'y est moins bien, et au moins un, noté $i_0$, y est strictement mieux. Nous allons montrer que cette allocation coûte trop cher pour être réalisable.
+
+Considérons d'abord le consommateur $i_0$. Il préfère strictement $x_{i_0}'$ à $x_{i_0}^*$; si ce panier avait été dans ses moyens, il l'aurait choisi à l'équilibre au lieu de $x_{i_0}^*$. C'est donc qu'il ne l'était pas:
+$$p\cdot x_{i_0}'>p\cdot\omega_{i_0}$$
+Considérons ensuite un autre consommateur $i$, pour qui $x_i'$ est au moins aussi bon que $x_i^*$. Supposons que $x_i'$ coûte strictement moins que sa dotation. Il resterait alors un peu de budget, et par non-saturation locale, un panier très proche de $x_i'$, encore dans ses moyens, lui serait strictement préféré; ce panier serait donc strictement préféré à $x_i^*$, ce qui contredit le fait que $x_i^*$ est son meilleur choix. On a donc $p\cdot x_i'\geq p\cdot\omega_i$ pour tout $i$.
+
+En sommant ces inégalités sur tous les consommateurs, l'une étant stricte, on obtient $p\cdot\sum_ix_i'>p\cdot\sum_i\omega_i$: l'allocation $(x_i')$ vaut plus, aux prix d'équilibre, que l'ensemble des ressources. Or elle est réalisable, $\sum_ix_i'\leq\sum_i\omega_i$, et les prix sont positifs, si bien que $p\cdot\sum_ix_i'\leq p\cdot\sum_i\omega_i$. Les deux inégalités sont contradictoires: aucune allocation réalisable n'est supérieure à l'allocation d'équilibre, qui est donc un optimum de Pareto.
 \end{proof}
 
 \paragraph{Le second théorème du bien-être et ses limites}

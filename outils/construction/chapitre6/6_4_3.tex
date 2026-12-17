@@ -23,7 +23,13 @@ où $\epsilon_{t+1}=\frac{e_{t+1}}{e_t}-1$ est le taux de dépréciation, $\gamm
 \end{proposition}
 
 \begin{proof}
-La dette en devises évolue selon $D_{t+1}=(1+i^*)D_t-X_{t+1}$. En multipliant par $\frac{e_{t+1}}{Y_{t+1}}$, il vient $d_{t+1}=(1+i^*)\frac{e_{t+1}}{e_t}\frac{Y_t}{Y_{t+1}}\frac{e_tD_t}{Y_t}-x_{t+1}$, ce qui est la relation annoncée. La condition de stabilité s'obtient en posant $d_{t+1}=d_t=d$.
+Écrivons d'abord l'évolution de la dette en devises. D'une période à l'autre, elle augmente des intérêts versés au taux $i^*$ et diminue de l'excédent extérieur hors intérêts, qui sert à la rembourser:
+$$D_{t+1}=(1+i^*)D_t-X_{t+1}$$
+Pour passer au ratio de dette, multiplions les deux membres par $\frac{e_{t+1}}{Y_{t+1}}$, ce qui convertit la dette en monnaie nationale et la rapporte au PIB de la période $t+1$. Le membre de gauche devient $d_{t+1}$ et le dernier terme $x_{t+1}$. Pour faire apparaître $d_t$ dans le premier terme, on multiplie et on divise par $e_tY_t$:
+$$(1+i^*)\frac{e_{t+1}D_t}{Y_{t+1}}=(1+i^*)\,\frac{e_{t+1}}{e_t}\,\frac{Y_t}{Y_{t+1}}\,\frac{e_tD_t}{Y_t}=\frac{(1+i^*)(1+\epsilon_{t+1})}{1+\gamma_{t+1}}\,d_t$$
+puisque $\frac{e_{t+1}}{e_t}=1+\epsilon_{t+1}$ et $\frac{Y_{t+1}}{Y_t}=1+\gamma_{t+1}$. On obtient ainsi la relation annoncée.
+
+La dette est stable lorsque le ratio ne varie pas, $d_{t+1}=d_t=d$. En reportant dans la relation, avec des taux constants, il vient $d=\frac{(1+i^*)(1+\epsilon)}{1+\gamma}d-x$, d'où $x=\left(\frac{(1+i^*)(1+\epsilon)}{1+\gamma}-1\right)d=\frac{(1+i^*)(1+\epsilon)-(1+\gamma)}{1+\gamma}\,d$: une dépréciation de la monnaie nationale, en augmentant $\epsilon$, accroît l'excédent nécessaire pour stabiliser la dette.
 \end{proof}
 
 Le taux de change apparaît comme un déterminant central de la dette en devises. Une dépréciation réelle, qui accroît $1+\epsilon$ relativement à la croissance du PIB nominal, alourdit mécaniquement le ratio de dette, même si le pays ne s'endette pas davantage. C'est le mécanisme qui a transformé les crises de change en crises de dette en Amérique latine dans les années 1980, en Asie en 1997 ou en Argentine en 2001, et qui explique la recherche, par de nombreux pays émergents, d'un endettement en monnaie nationale. Le développement des marchés obligataires en monnaie locale depuis les années 2000 a réduit ce péché originel, sans le faire disparaître, car les investisseurs étrangers qui détiennent ces titres peuvent les vendre brutalement en cas de choc.
@@ -77,7 +83,11 @@ Un gouvernement répartit ses ressources $T+A$, où $T$ sont les recettes fiscal
 \end{proposition}
 
 \begin{proof}
-Sans condition, le gouvernement choisit le panier optimal $(G_E^*,G_O^*)$ sur la droite de budget $G_E+G_O=T+A$. L'affectation ajoute la contrainte $G_E\geq A$. Si $G_E^*>A$, le panier optimal libre vérifie cette contrainte; il reste donc optimal sous la contrainte, puisque l'ensemble des choix possibles s'est réduit sans exclure ce panier. L'aide est \emph{inframarginale}: elle finance des dépenses d'éducation que le gouvernement aurait de toute façon engagées, et la part de ses propres recettes qu'elle libère se reporte sur les autres dépenses selon ses préférences.
+Considérons d'abord l'aide versée sans condition. Le gouvernement choisit alors, sur la droite de budget $G_E+G_O=T+A$, le panier $(G_E^*,G_O^*)$ qui maximise son utilité; ce panier est unique, puisque les préférences sont strictement quasi concaves.
+
+L'affectation de l'aide à l'éducation ajoute la contrainte $G_E\geq A$, qui réduit l'ensemble des choix possibles. Par hypothèse, la dépense d'éducation choisie librement dépasse l'aide, $G_E^*>A$: le panier $(G_E^*,G_O^*)$ respecte donc la nouvelle contrainte. Or, si un panier est le meilleur parmi tous les paniers possibles, il est a fortiori le meilleur parmi ceux, moins nombreux, qui respectent une contrainte supplémentaire qu'il vérifie lui-même. Le gouvernement choisit donc le même panier avec ou sans affectation.
+
+L'aide est alors dite inframarginale: elle finance des dépenses d'éducation que le gouvernement aurait engagées de toute façon, et les recettes fiscales qu'elle libère se reportent sur les autres dépenses, conformément à ses préférences.
 \end{proof}
 
 L'affectation ne modifie les choix que si elle excède la dépense que le gouvernement aurait librement choisie. Les études empiriques confirment une fongibilité partielle: une partie de l'aide affectée à un secteur se reporte sur d'autres dépenses publiques ou sur des baisses d'impôts. Cela ne rend pas l'aide inutile, mais cela signifie que son effet dépend de l'ensemble du budget du pays bénéficiaire, et non du seul projet financé.
@@ -128,7 +138,13 @@ Une petite économie dispose de $L$ travailleurs mobiles entre l'industrie, $Y_M
 \end{proposition}
 
 \begin{proof}
-La mobilité du travail égalise le salaire entre les secteurs: $aP_T=bP_N$, d'où $\frac{P_N}{P_T}=\frac{a}{b}$. Les ménages dépensent le revenu national $P_TY_M+P_NY_N+P_TR$, dont la part $\gamma$ en biens non échangeables, qui sont entièrement consommés dans le pays: $P_NY_N=\gamma(P_TY_M+P_NY_N+P_TR)$, soit $(1-\gamma)P_NbL_N=\gamma P_T(aL_M+R)$. Avec $P_Nb=P_Ta$, il vient $(1-\gamma)aL_N=\gamma(aL_M+R)$. En remplaçant $L_N=L-L_M$, on obtient $aL_M=(1-\gamma)aL-\gamma R$, d'où le résultat.
+Le travail étant mobile, il doit être payé au même salaire dans les deux secteurs. Un travailleur produit $a$ unités industrielles vendues au prix $P_T$ ou $b$ unités de bien non échangeable vendues au prix $P_N$, d'où $aP_T=bP_N$: le prix relatif est fixé par les productivités, $\frac{P_N}{P_T}=\frac{a}{b}$.
+
+Le revenu national comprend la valeur des deux productions et la rente, soit $P_TY_M+P_NY_N+P_TR$. Les ménages en consacrent la part $\gamma$ aux biens non échangeables, qui ne peuvent être ni importés ni exportés et doivent donc être entièrement consommés dans le pays. L'équilibre de ce marché s'écrit:
+$$P_NY_N=\gamma\left(P_TY_M+P_NY_N+P_TR\right)$$
+En faisant passer $\gamma P_NY_N$ dans le membre de gauche et en remplaçant les productions par $Y_N=bL_N$ et $Y_M=aL_M$, on obtient $(1-\gamma)P_NbL_N=\gamma P_T(aL_M+R)$. L'égalité des salaires permet de remplacer $P_Nb$ par $P_Ta$, puis de simplifier par $P_T$:
+$$(1-\gamma)\,aL_N=\gamma\left(aL_M+R\right)$$
+Il reste à utiliser le plein emploi, $L_N=L-L_M$. Il vient $(1-\gamma)aL-(1-\gamma)aL_M=\gamma aL_M+\gamma R$, soit $aL_M=(1-\gamma)aL-\gamma R$, et l'on obtient le résultat en divisant par $a$. L'emploi industriel diminue donc avec la rente: celle-ci accroît la demande de biens non échangeables, qui attirent des travailleurs au détriment de l'industrie.
 \end{proof}
 
 La rente finance des importations de biens industriels et une demande accrue de biens non échangeables, qui attire le travail hors de l'industrie: le pays se désindustrialise. Avec des rendements décroissants, l'ajustement passe aussi par une hausse du prix relatif des biens non échangeables, c'est-à-dire par une appréciation réelle. Ce n'est pas nécessairement un mal si la rente est durable, mais cela devient un problème si l'industrie est le lieu des gains de productivité et de l'apprentissage, ou si la rente est temporaire et que l'industrie perdue ne peut être reconstituée quand elle s'épuise.

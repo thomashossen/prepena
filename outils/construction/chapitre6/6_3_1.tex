@@ -68,7 +68,11 @@ En négligeant les effets de valorisation, notons $b_t$ la position extérieure 
 \end{proposition}
 
 \begin{proof}
-La position en niveau vérifie $B_{t+1}=B_t+CC_{t+1}$, et le solde courant se décompose en revenus de la position, $rB_t$, et en solde hors revenus, $Z_{t+1}$: $B_{t+1}=(1+r)B_t+Z_{t+1}$. En divisant par $Y_{t+1}=(1+g)Y_t$, on obtient $b_{t+1}=\frac{1+r}{1+g}b_t+z_{t+1}$. La stabilité $b_{t+1}=b_t=b$ s'écrit $b\left(1-\frac{1+r}{1+g}\right)=z$, soit $z=-\frac{r-g}{1+g}\,b$.
+Partons de la position en niveau, $B_t$. En l'absence d'effets de valorisation, elle n'évolue que par le solde courant: un excédent accroît les créances nettes sur le reste du monde, un déficit les réduit, d'où $B_{t+1}=B_t+CC_{t+1}$. Le solde courant comprend lui-même deux éléments: les revenus nets que rapporte la position, $rB_t$, et le solde hors revenus, $Z_{t+1}$. On obtient donc:
+$$B_{t+1}=(1+r)B_t+Z_{t+1}$$
+Pour passer aux ratios, divisons par le PIB nominal de la date $t+1$, qui vérifie $Y_{t+1}=(1+g)Y_t$. Le premier terme devient $\frac{(1+r)B_t}{(1+g)Y_t}=\frac{1+r}{1+g}\,b_t$, et le second $\frac{Z_{t+1}}{Y_{t+1}}=z_{t+1}$, ce qui donne la relation annoncée.
+
+La position est stable au niveau $b$ lorsque $b_{t+1}=b_t=b$ et $z_{t+1}=z$. En remplaçant dans la relation, il vient $b=\frac{1+r}{1+g}\,b+z$, c'est-à-dire $z=b\left(1-\frac{1+r}{1+g}\right)$. Comme $1-\frac{1+r}{1+g}=\frac{(1+g)-(1+r)}{1+g}=-\frac{r-g}{1+g}$, on obtient $z=-\frac{r-g}{1+g}\,b$. Ainsi, lorsque $r>g$, un pays débiteur ($b<0$) doit dégager un excédent hors revenus pour stabiliser sa position.
 \end{proof}
 
 Cette relation est l'analogue extérieur de la dynamique de la dette publique étudiée au chapitre~5. Si le rendement excède la croissance, un pays débiteur doit dégager durablement un excédent hors revenus pour stabiliser sa position, ce qui suppose de comprimer sa demande intérieure ou de déprécier sa monnaie. La contrainte est plus sévère pour les pays émergents qui empruntent en devises, car une dépréciation accroît alors le poids de leur dette: c'est le \textbf{péché originel}, selon l'expression de \cite{EichengreenHausmannPanizza2005}, étudié dans la section consacrée aux crises.
@@ -114,7 +118,15 @@ Un pays dont la productivité relative dans le secteur échangeable croît plus 
 \end{proposition}
 
 \begin{proof}
-La mobilité du travail égalise le salaire $w$ entre les secteurs d'un même pays. Les prix égaux aux coûts unitaires vérifient $P_T=\frac{w}{A_T}$ et $P_N=\frac{w}{A_N}$, d'où $p_N-p_T=a_T-a_N$. L'indice des prix s'écrit $p=(1-\theta)p_T+\theta p_N=p_T+\theta(a_T-a_N)$, et de même $p^*=p_T^*+\theta^*(a_T^*-a_N^*)$ à l'étranger. La loi du prix unique donne $p_T=\ln e+p_T^*$. Il vient $\ln q=\ln e+p^*-p=\theta^*(a_T^*-a_N^*)-\theta(a_T-a_N)$.
+Le travail étant mobile entre les secteurs d'un même pays, il est payé au même salaire $w$ dans les deux, sans quoi les travailleurs quitteraient le secteur le moins rémunérateur. Comme les prix sont égaux aux coûts unitaires et qu'une unité de travail produit $A_T$ unités de bien échangeable ou $A_N$ unités de bien non échangeable, on a $P_T=\frac{w}{A_T}$ et $P_N=\frac{w}{A_N}$. En faisant le rapport de ces deux prix, le salaire disparaît: $\frac{P_N}{P_T}=\frac{A_T}{A_N}$, soit, en logarithmes, $p_N-p_T=a_T-a_N$.
+
+L'indice des prix est une moyenne géométrique, donc en logarithmes une moyenne pondérée: $p=(1-\theta)p_T+\theta p_N$. En écrivant $p_N=p_T+(a_T-a_N)$, on obtient:
+$$p=p_T+\theta\left(a_T-a_N\right)$$
+et le même raisonnement donne à l'étranger $p^*=p_T^*+\theta^*\left(a_T^*-a_N^*\right)$. La loi du prix unique, qui s'applique aux biens échangeables, s'écrit $p_T=\ln e+p_T^*$.
+
+Le taux de change réel vaut $\ln q=\ln e+p^*-p$. En remplaçant $p$ et $p^*$, puis en utilisant $\ln e+p_T^*-p_T=0$, il reste:
+$$\ln q=\theta^*\left(a_T^*-a_N^*\right)-\theta\left(a_T-a_N\right)$$
+qui est l'expression annoncée. Si la productivité relative du secteur échangeable, $a_T-a_N$, croît plus vite chez nous qu'à l'étranger, $\ln q$ diminue: le pays connaît une appréciation réelle, parce que ses salaires, tirés par la productivité du secteur échangeable, élèvent le prix de ses biens non échangeables.
 \end{proof}
 
 Les gains de productivité, plus rapides dans l'industrie que dans les services, élèvent les salaires de l'ensemble de l'économie et donc le prix des services, qui sont peu exposés à la concurrence internationale. Comme l'ont montré \cite{Balassa1964} et \cite{Samuelson1964}, les pays en rattrapage connaissent ainsi une appréciation réelle qui ne traduit aucune perte de compétitivité. En régime de change fixe ou dans une union monétaire, cette appréciation prend la forme d'une inflation plus élevée que celle des partenaires, ce qui a compliqué le respect du critère d'inflation de Maastricht par les pays d'Europe centrale et orientale candidats à l'euro.
@@ -130,7 +142,14 @@ En l'absence de coûts de transaction et de risque de contrepartie, le cours à 
 \end{proposition}
 
 \begin{proof}
-Une unité de monnaie nationale placée au taux national rapporte $1+i\tau$ à l'échéance. Convertie au comptant, elle donne $\frac{1}{e}$ unité de devise qui, placée au taux étranger, rapporte $\frac{1+i^*\tau}{e}$ unités de devise, que l'on peut revendre dès aujourd'hui à terme au cours $F$, pour obtenir sans risque $\frac{F(1+i^*\tau)}{e}$ unités de monnaie nationale. Si ce montant excédait $1+i\tau$, emprunter en monnaie nationale pour placer en devise couverte procurerait un profit sans risque et sans mise de fonds; s'il lui était inférieur, l'opération inverse le ferait. L'absence d'opportunité d'arbitrage impose l'égalité.
+Comparons deux manières, également sans risque, de placer une unité de monnaie nationale jusqu'à l'échéance $\tau$.
+
+La première consiste à la placer au taux national: elle rapporte $1+i\tau$ unités de monnaie nationale à l'échéance.
+
+La seconde consiste à la convertir au comptant en devise, au cours $e$, ce qui donne $\frac{1}{e}$ unité de devise; placée au taux étranger, cette somme devient $\frac{1+i^*\tau}{e}$ unités de devise à l'échéance. Pour éliminer le risque de change, on vend dès aujourd'hui ce montant à terme, au cours $F$: on est alors certain d'obtenir à l'échéance:
+$$\frac{F\,(1+i^*\tau)}{e}\ \text{unités de monnaie nationale}$$
+
+Les deux placements sont sans risque et partent de la même mise; ils doivent donc rapporter la même somme. Si le second rapportait davantage, il suffirait d'emprunter en monnaie nationale au taux $i$ et de placer les fonds en devise avec couverture à terme: on réaliserait à l'échéance un gain certain sans mise de fonds. S'il rapportait moins, l'opération inverse, emprunter en devise et placer en monnaie nationale, procurerait un gain certain. L'absence d'opportunité d'arbitrage impose donc $\frac{F(1+i^*\tau)}{e}=1+i\tau$, d'où, en multipliant par $e$ et en divisant par $1+i^*\tau$, $F=e\,\frac{1+i\tau}{1+i^*\tau}$.
 \end{proof}
 
 La monnaie dont le taux d'intérêt est le plus faible cote donc avec une prime à terme qui compense exactement l'écart de taux. La parité couverte était vérifiée avec une grande précision avant 2008. \cite{DuTepperVerdelhan2018} ont cependant mis en évidence des écarts persistants depuis la crise financière, car les contraintes réglementaires de bilan rendent l'arbitrage coûteux pour les banques.
@@ -146,7 +165,15 @@ On suppose que le marché de la monnaie est à l'équilibre, $m-p=\phi\bar{y}-\l
 \end{proposition}
 
 \begin{proof}
-À long terme, le taux d'intérêt revient au taux mondial et les prix augmentent comme la masse monétaire: $\Delta\bar{p}=\Delta m$, et la parité des pouvoirs d'achat donne $\Delta\bar{e}=\Delta m$. À court terme, les prix restent égaux à leur niveau initial $p_0$. En retranchant l'équilibre monétaire de long terme, $m_1-\bar{p}_1=\phi\bar{y}-\lambda i^*$, de l'équilibre de court terme, $m_1-p_0=\phi\bar{y}-\lambda\left(i^*+\theta(\bar{e}_1-e)\right)$, il vient $\bar{p}_1-p_0=\lambda\theta(e-\bar{e}_1)$. Comme $\bar{p}_1-p_0=\Delta m$, on obtient $e-\bar{e}_1=\frac{\Delta m}{\lambda\theta}$, donc $e-e_0=\Delta m+\frac{\Delta m}{\lambda\theta}$.
+Commençons par le long terme, qui sert de point d'arrivée. Les prix ont alors eu le temps de s'ajuster, le change a atteint sa valeur de long terme, si bien que $E(\dot e)=0$, et la parité non couverte ramène le taux d'intérêt au taux mondial, $i=i^*$. L'équilibre monétaire s'écrit $m_1-\bar p_1=\phi\bar y-\lambda i^*$; la production et le taux d'intérêt étant les mêmes qu'avant le choc, l'encaisse réelle $m-p$ ne change pas, et les prix augmentent comme la masse monétaire: $\Delta\bar p=\Delta m$. La parité des pouvoirs d'achat, qui vaut à long terme, impose alors que le change se déprécie dans la même proportion: $\Delta\bar e=\Delta m$.
+
+Passons au court terme. Les prix restent à leur niveau initial $p_0$, si bien que la hausse de la masse monétaire accroît l'encaisse réelle. Pour que les ménages acceptent de la détenir, le taux d'intérêt doit baisser; or, d'après la parité non couverte et les anticipations régressives, $i=i^*+\theta(\bar e_1-e)$. L'équilibre monétaire de court terme s'écrit donc:
+$$m_1-p_0=\phi\bar y-\lambda\left(i^*+\theta\left(\bar e_1-e\right)\right)$$
+Retranchons-en l'équilibre de long terme, $m_1-\bar p_1=\phi\bar y-\lambda i^*$: la masse monétaire, la production et le taux mondial disparaissent, et il reste $\bar p_1-p_0=-\lambda\theta(\bar e_1-e)=\lambda\theta(e-\bar e_1)$.
+
+Comme $\bar p_1-p_0=\Delta m$, on obtient $e-\bar e_1=\frac{\Delta m}{\lambda\theta}>0$: à court terme, le change se déprécie au-delà de sa valeur de long terme. En ajoutant la dépréciation de long terme, $\bar e_1-e_0=\Delta m$, la dépréciation immédiate vaut:
+$$e-e_0=\Delta m+\frac{\Delta m}{\lambda\theta}=\Delta m\left(1+\frac{1}{\lambda\theta}\right)$$
+L'intuition est la suivante: le taux d'intérêt national étant tombé sous le taux mondial, les investisseurs n'acceptent de détenir la monnaie nationale que s'ils anticipent son appréciation; il faut donc qu'elle se soit d'abord dépréciée au-delà de sa valeur de long terme, pour pouvoir ensuite remonter vers elle.
 \end{proof}
 
 L'intuition est la suivante. Les prix étant rigides, la hausse de la masse monétaire accroît les encaisses réelles, ce qui fait baisser le taux d'intérêt national pour que les agents acceptent de les détenir. Pour que les investisseurs continuent de détenir des actifs nationaux moins rémunérés, la parité non couverte exige qu'ils anticipent une appréciation de la monnaie nationale. Or, à long terme, celle-ci doit s'être dépréciée de $\Delta m$: le change doit donc d'abord se déprécier au-delà de sa valeur de long terme, puis s'apprécier à mesure que les prix s'ajustent. La surréaction est d'autant plus forte que la demande de monnaie est peu sensible au taux d'intérêt et que les prix s'ajustent lentement. Si les anticipations sont rationnelles, $\theta$ est égal à la vitesse d'ajustement des prix, et le modèle explique que le change soit plus volatil que les fondamentaux qui le déterminent.
@@ -174,15 +201,13 @@ Sous ces hypothèses, une dépréciation de la monnaie nationale améliore la ba
 \end{proposition}
 
 \begin{proof}
-En différenciant $BC=p_XX-p_MM$ et en divisant par $p_MM$, on obtient:
-\begin{equation*}
-\frac{\mathrm{d}BC}{p_MM}=TC\left(\frac{\mathrm{d}p_X}{p_X}+\frac{\mathrm{d}X}{X}\right)-\frac{\mathrm{d}p_M}{p_M}-\frac{\mathrm{d}M}{M}.
-\end{equation*}
-Le prix des exportations en monnaie nationale ne dépend pas du change: $\frac{\mathrm{d}p_X}{p_X}=0$. Le prix des importations varie comme le change: $\frac{\mathrm{d}p_M}{p_M}=\frac{\mathrm{d}e}{e}$. Le volume des exportations, fonction de leur prix en devises $\frac{p_X}{e}$, augmente selon $\frac{\mathrm{d}X}{X}=\varepsilon_X\frac{\mathrm{d}e}{e}$; le volume des importations, fonction de leur prix relatif $\frac{p_M}{p}$, diminue selon $\frac{\mathrm{d}M}{M}=-\varepsilon_M\frac{\mathrm{d}e}{e}$. Il vient:
-\begin{equation*}
-\frac{\mathrm{d}BC}{p_MM}=\left(TC\,\varepsilon_X+\varepsilon_M-1\right)\frac{\mathrm{d}e}{e},
-\end{equation*}
-qui est positif pour une dépréciation si et seulement si $TC\,\varepsilon_X+\varepsilon_M>1$. Une balance équilibrée correspond à $TC=1$.
+Partons de la balance commerciale en monnaie nationale, $BC=p_XX-p_MM$, et différencions-la. Chaque terme est un produit d'un prix et d'un volume, dont la différentielle vaut $\mathrm d(p_XX)=X\,\mathrm dp_X+p_X\,\mathrm dX=p_XX\left(\frac{\mathrm dp_X}{p_X}+\frac{\mathrm dX}{X}\right)$, et de même pour les importations. En divisant par la valeur des importations, $p_MM$, et en notant $TC=\frac{p_XX}{p_MM}$ le taux de couverture, on obtient:
+$$\frac{\mathrm{d}BC}{p_MM}=TC\left(\frac{\mathrm{d}p_X}{p_X}+\frac{\mathrm{d}X}{X}\right)-\frac{\mathrm{d}p_M}{p_M}-\frac{\mathrm{d}M}{M}$$
+Il reste à exprimer chacune des quatre variations en fonction de la dépréciation $\frac{\mathrm de}{e}$, à l'aide des hypothèses. Les prix des exportations sont fixés en monnaie nationale et ne dépendent pas du change: $\frac{\mathrm{d}p_X}{p_X}=0$. Les prix des importations sont fixés en devises, si bien que leur prix en monnaie nationale augmente comme le change: $\frac{\mathrm{d}p_M}{p_M}=\frac{\mathrm{d}e}{e}$. Pour les étrangers, le prix des exportations, $\frac{p_X}{e}$, baisse de $\frac{\mathrm de}{e}$ en proportion, et le volume exporté augmente donc de $\frac{\mathrm{d}X}{X}=\varepsilon_X\frac{\mathrm{d}e}{e}$. Enfin, le prix relatif des importations, $\frac{p_M}{p}$, augmente de $\frac{\mathrm de}{e}$, et le volume importé diminue de $\frac{\mathrm{d}M}{M}=-\varepsilon_M\frac{\mathrm{d}e}{e}$.
+
+En reportant ces quatre expressions, puis en mettant $\frac{\mathrm de}{e}$ en facteur, il vient:
+$$\frac{\mathrm{d}BC}{p_MM}=TC\,\varepsilon_X\frac{\mathrm de}{e}-\frac{\mathrm de}{e}+\varepsilon_M\frac{\mathrm de}{e}=\left(TC\,\varepsilon_X+\varepsilon_M-1\right)\frac{\mathrm{d}e}{e}$$
+Pour une dépréciation, $\frac{\mathrm de}{e}>0$, et la balance s'améliore si et seulement si la parenthèse est positive, c'est-à-dire $TC\,\varepsilon_X+\varepsilon_M>1$. Le terme $-1$ traduit l'effet prix défavorable: chaque unité importée coûte plus cher; il doit être compensé par les effets volume, la hausse des exportations et la baisse des importations. Si la balance est initialement équilibrée, les valeurs des exportations et des importations sont égales, $TC=1$, et la condition se réduit à $\varepsilon_X+\varepsilon_M>1$.
 \end{proof}
 
 Une dépréciation exerce deux effets opposés. L'\textbf{effet prix} dégrade la balance: chaque unité importée coûte plus cher en monnaie nationale. L'\textbf{effet volume} l'améliore: les exportations augmentent et les importations diminuent. La condition, établie par \cite{Marshall1923} et \cite{Lerner1944}, exige que l'effet volume l'emporte, c'est-à-dire que les échanges soient suffisamment sensibles aux prix. Pour une dépréciation finie $d$, avec des réponses linéaires des volumes, $X=X_0(1+\varepsilon_Xd)$ et $M=M_0(1-\varepsilon_Md)$, un calcul direct donne $BC_f-BC_0=d\,p_MM_0\left[TC\,\varepsilon_X+\varepsilon_M(1+d)-1\right]$: la condition est un peu moins exigeante, car la baisse des volumes importés s'applique à des prix plus élevés.

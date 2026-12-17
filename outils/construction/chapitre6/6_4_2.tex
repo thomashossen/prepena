@@ -47,7 +47,13 @@ Soit $w_a$ le revenu rural, $w_m>w_a$ le salaire urbain, fixe, $L_m$ l'emploi ur
 \end{proposition}
 
 \begin{proof}
-Un citadin obtient l'emploi moderne avec la probabilité $\frac{L_m}{L_m+U}$; son revenu espéré est $\frac{L_m}{L_m+U}w_m$. Les migrations s'arrêtent quand il égale le revenu rural, d'où la condition. On en tire $L_m+U=L_m\frac{w_m}{w_a}$, soit $U=L_m\frac{w_m-w_a}{w_a}$. Les deux relations étant linéaires en $L_m$, une hausse $\Delta L_m$ accroît la population urbaine de $\frac{w_m}{w_a}\Delta L_m$ et le chômage de $\frac{w_m-w_a}{w_a}\Delta L_m$.
+Considérons un travailleur qui hésite à quitter la campagne. En ville, les $L_m$ emplois modernes sont attribués au hasard parmi les $L_m+U$ citadins qui les recherchent: il obtient donc un emploi avec la probabilité $\frac{L_m}{L_m+U}$ et reste au chômage sinon. Neutre au risque, il compare son revenu espéré en ville, $\frac{L_m}{L_m+U}\,w_m$, au revenu rural $w_a$.
+
+Tant que le revenu espéré en ville dépasse le revenu rural, des travailleurs migrent, ce qui gonfle $U$ et fait baisser la probabilité d'emploi. Les migrations s'arrêtent lorsque les deux revenus sont égaux, ce qui donne la condition d'équilibre:
+$$w_a=\frac{L_m}{L_m+U}\,w_m$$
+En multipliant les deux membres par $\frac{L_m+U}{w_a}$, on obtient la population urbaine d'équilibre, $L_m+U=L_m\,\frac{w_m}{w_a}$. Le chômage urbain s'en déduit en retranchant les emplois modernes: $U=L_m\frac{w_m}{w_a}-L_m=L_m\,\frac{w_m-w_a}{w_a}$, positif puisque $w_m>w_a$.
+
+Ces deux expressions sont proportionnelles à $L_m$. Si l'on crée $\Delta L_m$ emplois urbains, la population urbaine augmente donc de $\frac{w_m}{w_a}\Delta L_m$, plus que le nombre d'emplois créés, et le chômage urbain augmente de $\frac{w_m-w_a}{w_a}\Delta L_m$: chaque emploi créé en ville attire plus d'un migrant, parce qu'il relève la probabilité de trouver un emploi et donc le revenu espéré.
 \end{proof}
 
 Le chômage urbain est donc un mécanisme d'équilibre, qui rationne l'accès au secteur moderne. Le modèle aboutit au \textbf{paradoxe de Todaro}: si le salaire urbain est le double du revenu rural, chaque emploi urbain créé attire deux migrants et accroît le chômage d'une unité. Les politiques qui visent à réduire le chômage urbain en créant des emplois en ville peuvent l'aggraver; il vaut mieux améliorer les revenus ruraux, par exemple par l'investissement agricole et les infrastructures rurales, ou réduire l'écart de salaires.
@@ -71,7 +77,13 @@ Une économie compte un grand nombre de secteurs symétriques. Dans chacun, une 
 \end{proposition}
 
 \begin{proof}
-Si aucune autre entreprise ne se modernise, le profit net de la modernisation vaut $a\,Y(0)-F<0$: s'abstenir est la meilleure réponse, et l'absence de modernisation est un équilibre. Si toutes les autres se modernisent, le profit net vaut $a\,Y(1)-F>0$: se moderniser est la meilleure réponse, et la modernisation générale est un équilibre. Dans le second équilibre, chaque entreprise réalise un profit positif au lieu d'un profit nul, et le revenu agrégé est plus élevé.
+Il suffit de vérifier, dans chacune des deux situations, qu'aucune entreprise n'a intérêt à changer seule de décision.
+
+Supposons d'abord qu'aucune autre entreprise ne se modernise, si bien que $n=0$ et que le revenu agrégé vaut $Y(0)$. Une entreprise qui se modernise seule obtient le profit d'exploitation $aY(0)$, la fraction des secteurs modernisés ne variant pas sensiblement puisque les secteurs sont très nombreux, et paie le coût fixe $F$. Son profit net, $aY(0)-F$, est strictement négatif par hypothèse: elle a intérêt à s'abstenir, et l'absence de modernisation est un équilibre.
+
+Supposons maintenant que toutes les autres entreprises se modernisent, si bien que $n=1$. Une entreprise qui se modernise obtient le profit net $aY(1)-F$, strictement positif par hypothèse, alors qu'en s'abstenant elle n'obtiendrait rien: elle a intérêt à se moderniser, et la modernisation générale est aussi un équilibre.
+
+Enfin, dans ce second équilibre, chaque entreprise réalise un profit strictement positif au lieu d'un profit nul, et le revenu agrégé, $Y(1)$, est supérieur à $Y(0)$ puisque $Y$ est croissante: le second équilibre est meilleur pour tous, ce qui montre qu'une coordination des décisions d'investissement, la grande poussée, permettrait de sortir du premier.
 \end{proof}
 
 La modernisation d'un secteur exerce une \textbf{externalité de demande} sur les autres, qui n'est pas prise en compte dans la décision individuelle: l'économie peut rester bloquée dans l'équilibre de sous-industrialisation, alors que l'industrialisation générale serait profitable à tous. Un État ou une institution capable de coordonner les anticipations, par une planification indicative, un programme d'investissements publics ou une garantie de débouchés, peut faire basculer l'économie vers le bon équilibre. Albert Hirschman a contesté cette vision: il préconisait au contraire une \textbf{croissance déséquilibrée}, qui concentre les investissements sur les secteurs créant le plus de liaisons en amont et en aval, les pénuries ainsi créées suscitant les investissements complémentaires.

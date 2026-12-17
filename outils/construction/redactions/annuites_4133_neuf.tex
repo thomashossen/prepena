@@ -1,0 +1,23 @@
+\noindent Dans le tableau d'amortissement d'un emprunt à annuités constantes, l'annuité $a$ doit être choisie de sorte que l'emprunt soit entièrement remboursé à la fin de la dernière année, c'est-à-dire que $V_{n+1}:=V_n-A_n=0$. Pour la déterminer, \cite{Amzallag2024} calcule d'abord le capital restant dû au début de chaque année, ce qui conduit au résultat suivant:
+
+\begin{proposition}[Emprunt à annuités constantes]
+Un emprunt de montant $E$, au taux $i>0$ par période, est remboursé par $n$ annuités constantes égales à $a$. Alors, pour tout entier $k$ compris entre 1 et $n+1$, le capital restant dû au début de l'année $k$ vaut:
+$$V_k=(1+i)^{k-1}E-a\,\frac{(1+i)^{k-1}-1}{i}$$
+et l'annuité qui rembourse exactement l'emprunt en $n$ années est:
+$$a=\frac{iE}{1-(1+i)^{-n}}$$
+\end{proposition}
+\begin{proof}
+Commençons par relier le capital restant dû d'une année à celui de l'année suivante. Au cours de l'année $k$, l'emprunteur verse l'annuité $a$, qui sert d'abord à payer les intérêts $I_k=iV_k$ dus sur le capital restant; le reste, $A_k=a-iV_k$, vient amortir ce capital. Le capital restant dû au début de l'année suivante est donc:
+$$V_{k+1}=V_k-A_k=V_k-(a-iV_k)=(1+i)V_k-a$$
+Chaque année, le capital restant dû est ainsi multiplié par $1+i$ sous l'effet des intérêts, puis diminué de l'annuité.
+
+Montrons alors la formule par récurrence sur $k$. Pour $k=1$, elle donne $V_1=(1+i)^0E-a\,\frac{(1+i)^0-1}{i}=E-0=E$, ce qui est bien le montant emprunté. Supposons maintenant la formule vraie pour un entier $k$ compris entre 1 et $n$, et montrons qu'elle reste vraie au rang $k+1$. En remplaçant $V_k$ par son expression dans la relation précédente, on obtient:
+$$V_{k+1}=(1+i)\left((1+i)^{k-1}E-a\,\frac{(1+i)^{k-1}-1}{i}\right)-a=(1+i)^kE-a\,\frac{(1+i)^k-(1+i)}{i}-a$$
+Il reste à regrouper les deux termes en $a$ en les écrivant sur le même dénominateur, puisque $a=a\,\frac{i}{i}$:
+$$a\,\frac{(1+i)^k-(1+i)}{i}+a\,\frac{i}{i}=a\,\frac{(1+i)^k-1-i+i}{i}=a\,\frac{(1+i)^k-1}{i}$$
+On obtient ainsi $V_{k+1}=(1+i)^kE-a\,\frac{(1+i)^k-1}{i}$, qui est bien la formule au rang $k+1$. Par récurrence, elle est donc vraie pour tout entier $k$ compris entre 1 et $n+1$.
+
+Enfin, l'emprunt est entièrement remboursé si le capital restant dû après la dernière annuité est nul, c'est-à-dire si $V_{n+1}=0$. D'après la formule appliquée au rang $n+1$, cette condition s'écrit:
+$$(1+i)^nE=a\,\frac{(1+i)^n-1}{i}$$
+En multipliant les deux membres par $i$, puis en les divisant par $(1+i)^n-1$, qui est strictement positif puisque $i>0$, on obtient $a=\frac{i(1+i)^nE}{(1+i)^n-1}$. Il suffit alors de diviser le numérateur et le dénominateur par $(1+i)^n$ pour obtenir la forme annoncée, $a=\frac{iE}{1-(1+i)^{-n}}$.
+\end{proof}

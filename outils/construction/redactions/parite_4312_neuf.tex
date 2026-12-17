@@ -1,0 +1,16 @@
+L'hypothèse d'absence d'opportunité d'arbitrage permet de déterminer la relation qui existe entre le prix d'un \emph{call} européen et celui d'un \emph{put} européen de même sous-jacent, de même maturité et de même \emph{strike}. Notons $B_t$ le prix à la date $t$ de l'obligation zéro-coupon de maturité $T$, c'est-à-dire d'un actif qui paie 1 à l'échéance $T$:
+\begin{proposition}[Parité \emph{call}-\emph{put}]
+En l'absence d'opportunité d'arbitrage, les prix $C_t$ et $P_t$ d'un \emph{call} et d'un \emph{put} européens de maturité $T$ et de \emph{strike} $K$, écrits sur une action de prix $S_t$, vérifient à toute date $t$ antérieure à l'échéance:
+$$P_t=C_t-S_t+KB_t$$
+\end{proposition}
+\begin{proof}
+Commençons par une relation entre les paiements des deux options à l'échéance. Le \emph{call} rapporte $\max(S_T-K,0)$ et le \emph{put} $\max(K-S_T,0)$. Or, quelle que soit la valeur de $S_T$, on a:
+$$\max(K-S_T,0)=\max(S_T-K,0)-S_T+K$$
+En effet, si $S_T>K$, le membre de gauche est nul et le membre de droite vaut $(S_T-K)-S_T+K=0$; si $S_T\leq K$, le membre de gauche vaut $K-S_T$ et le membre de droite $0-S_T+K=K-S_T$.
+
+Considérons alors le portefeuille formé de trois positions: l'achat d'un \emph{put}, qui coûte $P_t$ et rapporte $\max(K-S_T,0)$ à l'échéance; la vente d'un \emph{call} de même \emph{strike} et de même maturité, qui rapporte $C_t$ aujourd'hui mais oblige à payer $\max(S_T-K,0)$ à l'échéance; et l'achat d'une action, qui coûte $S_t$ et vaut $S_T$ à l'échéance. Ce portefeuille coûte donc $P_t+S_t-C_t$ à la date $t$, et, d'après la relation précédente, il rapporte à l'échéance:
+$$\max(K-S_T,0)-\max(S_T-K,0)+S_T=\left(\max(S_T-K,0)-S_T+K\right)-\max(S_T-K,0)+S_T=K$$
+Son paiement final ne dépend donc pas du cours de l'action: c'est exactement celui de $K$ obligations zéro-coupon de maturité $T$, qui coûtent $KB_t$ à la date $t$. Deux actifs qui rapportent la même somme certaine à la même date doivent avoir le même prix, faute de quoi un arbitrage serait possible, comme on le vérifie dans les deux cas suivants.
+
+Si le portefeuille coûtait plus cher que les obligations, c'est-à-dire si $P_t+S_t-C_t>KB_t$, il suffirait d'acheter les $K$ obligations et de vendre à découvert le portefeuille: l'opération rapporterait aujourd'hui $(P_t+S_t-C_t)-KB_t>0$, et elle serait neutre à l'échéance, puisque les obligations rapporteraient $K$ et que le rachat du portefeuille coûterait $K$. Si, à l'inverse, le portefeuille coûtait moins cher, c'est-à-dire si $P_t+S_t-C_t<KB_t$, il suffirait de vendre à découvert les obligations et d'acheter le portefeuille: on encaisserait aujourd'hui $KB_t-(P_t+S_t-C_t)>0$, et l'opération serait de nouveau neutre à l'échéance. Dans les deux cas, on gagnerait de l'argent sans risque et sans mise de fonds. L'absence d'opportunité d'arbitrage impose donc $P_t+S_t-C_t=KB_t$, c'est-à-dire $P_t=C_t-S_t+KB_t$.
+\end{proof}

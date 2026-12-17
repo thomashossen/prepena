@@ -26,7 +26,13 @@ Sur un marché concurrentiel, la demande inverse $P_D$ est strictement décroiss
 \end{proposition}
 
 \begin{proof}
-Le bien-être social retranche du surplus total le dommage infligé aux tiers: $W(Q)=\int_0^Q\left(P_D(q)-Cm(q)-d(q)\right)\mathrm dq$. Sa dérivée, $W'(Q)=P_D(Q)-Cm(Q)-d(Q)$, est strictement décroissante, comme somme d'une fonction strictement décroissante et de deux fonctions décroissantes; $W$ est donc maximale au point unique $Q^\circ$ où sa dérivée s'annule. En $Q_m$, $W'(Q_m)=-d(Q_m)<0$: on se trouve au-delà du maximum, donc $Q_m>Q^\circ$. La perte $W(Q^\circ)-W(Q_m)$ est l'intégrale de $-W'$ entre $Q^\circ$ et $Q_m$, strictement positive puisque $W'<0$ sur cet intervalle.
+Le bien-être social est le surplus total diminué du dommage infligé aux tiers. Pour chaque unité produite, la valeur pour l'acheteur est $P_D(q)$, le coût pour le producteur $Cm(q)$ et le dommage pour les tiers $d(q)$; en sommant sur les unités produites, on obtient:
+$$W(Q)=\int_0^Q\left(P_D(q)-Cm(q)-d(q)\right)\mathrm dq$$
+D'après le théorème fondamental de l'analyse, sa dérivée est la fonction intégrée: $W'(Q)=P_D(Q)-Cm(Q)-d(Q)$. Cette dérivée est strictement décroissante, comme somme d'une fonction strictement décroissante, $P_D$, et de deux fonctions décroissantes, $-Cm$ et $-d$. La fonction $W$ croît donc tant que sa dérivée est positive et décroît ensuite: elle est maximale au point unique $Q^\circ$ où sa dérivée s'annule, c'est-à-dire où $P_D(Q^\circ)=Cm(Q^\circ)+d(Q^\circ)$.
+
+Le marché, lui, s'arrête en $Q_m$, où $P_D(Q_m)=Cm(Q_m)$: les producteurs ne tiennent pas compte du dommage qu'ils infligent. En ce point, la dérivée du bien-être vaut $W'(Q_m)=P_D(Q_m)-Cm(Q_m)-d(Q_m)=-d(Q_m)<0$: on se trouve dans la zone où le bien-être décroît, c'est-à-dire au-delà de son maximum, d'où $Q_m>Q^\circ$. Le marché produit trop.
+
+La perte de bien-être est la différence $W(Q^\circ)-W(Q_m)$. Elle s'écrit comme l'intégrale de $-W'$ entre $Q^\circ$ et $Q_m$, c'est-à-dire $\int_{Q^\circ}^{Q_m}\left(Cm(q)+d(q)-P_D(q)\right)\mathrm dq$. Elle est strictement positive, puisque $W'<0$ sur cet intervalle: chacune des unités produites au-delà de $Q^\circ$ coûte à la collectivité, producteur et tiers compris, plus qu'elle ne vaut pour l'acheteur.
 \end{proof}
 
 \paragraph{La taxe pigouvienne}
@@ -92,11 +98,17 @@ La taxe est préférable si et seulement si le coût marginal de réduction est 
 \end{proposition}
 
 \begin{proof}
-Notons $W_0(q)=(b_0-c_0)q-\frac{b+c}{2}q^2$. Avec un quota $q$, le bien-être espéré vaut $E[B(q)-C(q,\theta)]=W_0(q)$, puisque $E[\theta]=0$; il est maximal en $\hat q=\frac{b_0-c_0}{b+c}$. Avec une taxe $p$, les entreprises égalisent leur coût marginal et la taxe, $c_0+\theta+cq=p$, d'où $q(\theta)=\bar q-\frac{\theta}{c}$, avec $\bar q=\frac{p-c_0}{c}$. On a alors $E[q]=\bar q$, $E[q^2]=\bar q^2+\frac{\sigma^2}{c^2}$ et $E[\theta q]=-\frac{\sigma^2}{c}$, d'où:
-\[
-E[B(q)-C(q,\theta)]=W_0(\bar q)-\frac{b}{2}\,\frac{\sigma^2}{c^2}+\frac{\sigma^2}{c}-\frac{c}{2}\,\frac{\sigma^2}{c^2}=W_0(\bar q)+\frac{\sigma^2(c-b)}{2c^2}.
-\]
-La taxe optimale choisit $\bar q=\hat q$, et la différence avec le quota optimal vaut $\frac{\sigma^2(c-b)}{2c^2}$. Avec la taxe, la réduction s'ajuste au choc: elle est plus forte quand elle est bon marché, ce qui est un avantage si le bénéfice marginal varie peu ($b$ petit), et un inconvénient si un écart à la quantité visée est très dommageable ($b$ grand).
+Notons $W_0(q)=(b_0-c_0)\,q-\frac{b+c}{2}\,q^2$ le bien-être obtenu en l'absence de choc, différence entre le bénéfice et le coût lorsque $\theta=0$.
+
+Avec un quota $q$, la réduction est fixée quel que soit le choc. Le bien-être vaut $B(q)-C(q,\theta)=W_0(q)-\theta q$, et son espérance vaut $W_0(q)$, puisque $\mathbb E[\theta]=0$. Le régulateur choisit donc le quota qui maximise $W_0$: la dérivée $(b_0-c_0)-(b+c)q$ s'annule en $\hat q=\frac{b_0-c_0}{b+c}$.
+
+Avec une taxe $p$, ce sont les entreprises qui choisissent la réduction, une fois le choc connu. Elles réduisent leurs émissions tant que cela leur coûte moins cher que de payer la taxe, c'est-à-dire jusqu'à ce que leur coût marginal soit égal à la taxe: $c_0+\theta+cq=p$. On en déduit $q(\theta)=\bar q-\frac{\theta}{c}$, avec $\bar q=\frac{p-c_0}{c}$: la réduction est plus forte quand le choc de coût est favorable. Calculons les moments dont nous aurons besoin. Comme $\mathbb E[\theta]=0$ et $\mathbb E[\theta^2]=\sigma^2$, on obtient:
+$$\mathbb E[q]=\bar q,\qquad\mathbb E[q^2]=\bar q^2+\frac{\sigma^2}{c^2},\qquad\mathbb E[\theta q]=\bar q\,\mathbb E[\theta]-\frac{\mathbb E[\theta^2]}{c}=-\frac{\sigma^2}{c}$$
+Le bien-être, $W_0(q)-\theta q$, est une fonction du second degré de $q$; son espérance s'écrit à l'aide de ces moments. Le terme $-\frac{b+c}{2}q^2$ donne $-\frac{b+c}{2}\bar q^2-\frac{b+c}{2}\frac{\sigma^2}{c^2}$, le terme linéaire donne $(b_0-c_0)\bar q$, et le terme $-\theta q$ donne $+\frac{\sigma^2}{c}$. En regroupant:
+$$\mathbb E\left[B(q)-C(q,\theta)\right]=W_0(\bar q)-\frac{(b+c)\,\sigma^2}{2c^2}+\frac{\sigma^2}{c}=W_0(\bar q)+\frac{\sigma^2\,(c-b)}{2c^2}$$
+puisque $\frac{\sigma^2}{c}=\frac{2c\,\sigma^2}{2c^2}$. Le régulateur fixe la taxe de sorte que $\bar q=\hat q$, et la différence entre la taxe optimale et le quota optimal vaut exactement $\frac{\sigma^2(c-b)}{2c^2}$, positive si et seulement si $c>b$.
+
+L'intuition est la suivante. Avec la taxe, la réduction s'ajuste au choc: elle est plus forte quand elle est bon marché et plus faible quand elle est coûteuse, ce qui économise des coûts. Cet ajustement est un avantage si le bénéfice marginal varie peu avec la quantité ($b$ petit), et un inconvénient si un écart à la quantité visée est très dommageable ($b$ grand), auquel cas le quota, qui garantit la quantité, est préférable.
 \end{proof}
 
 Le dommage d'une tonne de dioxyde de carbone dépend du stock accumulé dans l'atmosphère et varie très peu d'une année sur l'autre en fonction des émissions de l'année: le bénéfice marginal de la réduction est presque constant, ce qui plaide, selon la proposition, pour un instrument prix plutôt que pour un plafond annuel rigide, ou pour un marché de permis assorti d'un prix plancher et d'un prix plafond.
@@ -259,7 +271,11 @@ Le ménage $i$ émet $e_i$ tonnes, et une taxe de $t$ euros par tonne est entiè
 \end{proposition}
 
 \begin{proof}
-Le ménage paie $te_i$ et reçoit $t\bar e$, d'où le transfert net. Si la médiane est inférieure à la moyenne, plus de la moitié des ménages émettent moins que la moyenne. Si $\frac{e(y)}{y}$ décroît avec $y$, la part du revenu consacrée à la taxe décroît, ce qui définit la régressivité; le transfert net $t(\bar e-e(y))$ décroît avec $y$ dès que $e$ croît, si bien que la taxe accompagnée du dividende redistribue en moyenne des ménages aisés vers les ménages modestes.
+Le ménage $i$ paie la taxe sur ses propres émissions, soit $te_i$, et reçoit le dividende commun $t\bar e$. Son transfert net, différence entre ce qu'il reçoit et ce qu'il paie, vaut donc $t\bar e-te_i=t(\bar e-e_i)$: il est positif si et seulement si le ménage émet moins que la moyenne.
+
+Si l'émission médiane est inférieure à l'émission moyenne, la moitié au moins des ménages émet moins que la médiane, donc moins que la moyenne: les ménages gagnants sont alors majoritaires. C'est le cas lorsque la distribution des émissions est étirée vers le haut, quelques gros émetteurs tirant la moyenne au-dessus de la médiane.
+
+Supposons enfin que les émissions croissent avec le revenu, mais moins que proportionnellement, c'est-à-dire que le rapport $\frac{e(y)}{y}$ décroisse avec $y$. Sans dividende, la taxe représente la part $\frac{te(y)}{y}$ du revenu, qui décroît avec celui-ci: les ménages modestes y consacrent une plus grande part de leurs ressources, ce qui est la définition d'un prélèvement régressif. Avec le dividende, le transfert net $t(\bar e-e(y))$ décroît avec $y$, puisque $e(y)$ croît: les ménages modestes, qui émettent moins, reçoivent en moyenne plus qu'ils ne paient, et la taxe accompagnée du dividende redistribue des ménages aisés vers les ménages modestes.
 \end{proof}
 
 La proposition porte sur des moyennes par niveau de revenu: à revenu donné, les émissions varient fortement selon le lieu de résidence et le mode de chauffage, si bien qu'un dividende forfaitaire laisse des perdants, notamment parmi les ménages ruraux et périurbains dépendants de la voiture; et, comme le montrent \cite{DouenneFabre2022}, les ménages tendent à surestimer la perte qu'ils subiraient, ce qui pèse sur l'acceptabilité de la réforme.

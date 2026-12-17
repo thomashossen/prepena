@@ -1,0 +1,18 @@
+Pour déterminer le prix de l'option aujourd'hui $C_0$, construisons un \textbf{portefeuille répliquant}, c'est-à-dire un portefeuille dont la valeur finale est égale au \emph{payoff} de l'option dans chaque état du monde. Il est composé de $\Delta$ unités de l'actif sous-jacent, le réel $\Delta$ étant appelé \textbf{ratio de couverture}, et de $B$ unités de l'actif sans risque, qui vaut 1 à la date initiale et $R$ à l'échéance.
+
+\begin{proposition}[Prix d'une option dans le modèle binomial à une période]
+On suppose $d<R<u$ et l'absence d'opportunité d'arbitrage. Le portefeuille qui réplique l'option comprend $\Delta=\frac{C_u-C_d}{S_u-S_d}$ unités du sous-jacent et $B=\frac{C_dS_u-C_uS_d}{R(S_u-S_d)}$ unités de l'actif sans risque, et le prix initial de l'option vaut:
+\[C_0=\frac{1}{R}\left(q_uC_u+q_dC_d\right),\qquad q_u=\frac{R-d}{u-d},\qquad q_d=\frac{u-R}{u-d}=1-q_u.\]
+\end{proposition}
+
+\begin{proof}
+Si le cours monte, le portefeuille vaut à l'échéance $\Delta S_u+BR$, et s'il baisse, $\Delta S_d+BR$. Pour qu'il réplique l'option, ces deux valeurs doivent être égales aux \emph{payoffs} correspondants, ce qui donne un système de deux équations d'inconnues $\Delta$ et $B$:
+$$\Delta S_u+BR=C_u\qquad\text{et}\qquad\Delta S_d+BR=C_d$$
+En soustrayant la seconde équation de la première, le terme $BR$ disparaît et il reste $\Delta(S_u-S_d)=C_u-C_d$, d'où $\Delta=\frac{C_u-C_d}{S_u-S_d}$, bien défini puisque $S_u>S_d$. En reportant cette valeur dans la première équation, on obtient $BR=C_u-\Delta S_u$, que l'on réduit au même dénominateur:
+$$BR=\frac{C_u(S_u-S_d)-S_u(C_u-C_d)}{S_u-S_d}=\frac{C_dS_u-C_uS_d}{S_u-S_d}$$
+puisque les termes $C_uS_u$ se compensent au numérateur; il suffit de diviser par $R$ pour obtenir $B$.
+
+L'option et le portefeuille ont la même valeur à l'échéance dans tous les états du monde; ils doivent donc avoir la même valeur aujourd'hui. Sinon, acheter le moins cher des deux et vendre le plus cher procurerait aujourd'hui un gain, sans aucun risque de perte à l'échéance, ce qu'exclut l'absence d'opportunité d'arbitrage. Le portefeuille coûtant aujourd'hui $\Delta S_0+B$, on obtient, en mettant $\frac{1}{R}$ en facteur et en regroupant les termes en $C_u$ et en $C_d$:
+$$C_0=\Delta S_0+B=\frac{(C_u-C_d)\,S_0}{S_u-S_d}+\frac{C_dS_u-C_uS_d}{R\,(S_u-S_d)}=\frac{1}{R}\times\frac{(RS_0-S_d)\,C_u+(S_u-RS_0)\,C_d}{S_u-S_d}$$
+Il reste à diviser le numérateur et le dénominateur par $S_0$, en utilisant $S_u=uS_0$ et $S_d=dS_0$: le coefficient de $C_u$ devient $\frac{R-d}{u-d}=q_u$ et celui de $C_d$ devient $\frac{u-R}{u-d}=q_d$, d'où la formule annoncée. Enfin, $q_u+q_d=\frac{R-d+u-R}{u-d}=1$, et l'hypothèse $d<R<u$ garantit que $q_u$ et $q_d$ sont strictement compris entre 0 et 1: ils peuvent donc s'interpréter comme des probabilités.
+\end{proof}

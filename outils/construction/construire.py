@@ -130,8 +130,10 @@ def main():
     cv = Conv(ctx, 'chiffres-clefs', 'chiffres-clefs.html')
     ctx.chiffres = chiffres_clefs.convertir(cv)
     ctx.chiffres_cites = cv.cites
+    # demande de l'auteur (17 décembre 2026, 12 h 38) : plus d'encadré « Chiffres à connaître » sur la page d'ouverture
+    # des chapitres, les chiffres restent dans l'onglet « Chiffres clefs »
     for ch in chapitres:
-        ch['chiffres_h'] = chiffres_clefs.encadre_chapitre(ctx.chiffres, ch['num'])
+        ch['chiffres_h'] = ''
     # chronologie (étape 6)
     import chronologie
     cv = Conv(ctx, 'chronologie', 'chronologie.html')

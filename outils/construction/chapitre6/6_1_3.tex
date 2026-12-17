@@ -165,7 +165,11 @@ X_{ij}=\frac{Y_i\,Y_j}{Y_W},\qquad\text{où } Y_W=\sum_{k=1}^N Y_k .
 \end{proposition}
 
 \begin{proof}
-Le pays $j$ dépense $Y_j$, dont la part $b_i$ va aux biens du pays $i$: $X_{ij}=b_i\,Y_j$. La production du pays $i$ doit être entièrement achetée par les consommateurs du monde entier, ceux du pays $i$ compris: $Y_i=\sum_j X_{ij}=b_i\sum_j Y_j=b_i\,Y_W$, d'où $b_i=\frac{Y_i}{Y_W}$. En reportant dans l'expression de $X_{ij}$, on obtient la formule.
+Écrivons d'abord ce que le pays $j$ achète au pays $i$. Les échanges étant équilibrés, la dépense du pays $j$ est égale à son revenu $Y_j$, et il en consacre la part $b_i$ aux biens du pays $i$:
+$$X_{ij}=b_i\,Y_j$$
+Il reste à déterminer la part $b_i$. La production du pays $i$ doit être entièrement achetée par l'ensemble des pays du monde, y compris le pays $i$ lui-même. En additionnant les achats de tous les pays, on obtient donc:
+$$Y_i=\sum_{j=1}^NX_{ij}=\sum_{j=1}^Nb_iY_j=b_i\sum_{j=1}^NY_j=b_iY_W$$
+d'où $b_i=\frac{Y_i}{Y_W}$: chaque pays consacre aux biens du pays $i$ une part de sa dépense égale au poids de ce pays dans le revenu mondial. En reportant cette valeur dans l'expression de $X_{ij}$, on obtient $X_{ij}=\frac{Y_i\,Y_j}{Y_W}$: les échanges entre deux pays sont proportionnels au produit de leurs tailles.
 \end{proof}
 
 Cette forme élémentaire contient déjà plusieurs enseignements. L'élasticité des échanges à chacun des deux PIB vaut exactement $1$, comme dans les estimations. La part des importations dans la dépense du pays $j$ vaut $1-\frac{Y_j}{Y_W}$: le modèle prédit que les petits pays sont plus ouverts que les grands. Enfin, les coûts du commerce, absents ici, font apparaître la distance et les termes de \og résistance multilatérale\fg{} étudiés ci-dessous: en présence de coûts, ce n'est pas la distance absolue entre deux pays qui compte, mais leur éloignement relativement à tous leurs autres partenaires.
