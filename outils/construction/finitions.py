@@ -144,15 +144,11 @@ def points_apres_display(soup):
             sib.replace_with(NavigableString(reste))
             n += 1
         elif isinstance(sib, NavigableString) and re.match(r'[\s\u00a0\u202f]*[,;]', str(sib)):
-            # virgule ou point-virgule : ramenés au bout de la formule, sur sa ligne, pour que la ligne suivante n'en commence pas
+            # virgule ou point-virgule : retirés, ni au bout de la formule centrée ni en tête de la ligne suivante
+            # (demande de l'auteur, 17 décembre 2026, 22 h 53 : pas de virgule en fin de mathématique sur une ligne à part)
             m = re.match(r'[\s\u00a0\u202f]*([,;])[\s\u00a0\u202f]*', str(sib))
-            kh = d.select_one('.katex-html')
-            if kh is not None:
-                sp = soup.new_tag('span'); sp['class'] = 'ponct-display'
-                sp.string = ('\u202f;' if m.group(1) == ';' else ',')
-                kh.append(sp)
-                sib.replace_with(NavigableString(' ' + str(sib)[m.end():]))
-                n += 1
+            sib.replace_with(NavigableString(' ' + str(sib)[m.end():]))
+            n += 1
     return n
 
 

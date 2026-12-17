@@ -10,7 +10,8 @@ P5121_POSTKEYNESIENS = r"""La théorie néoclassique explique la répartition pa
 \begin{proposition}[Répartition post-keynésienne]
 \begin{enumerate}
 \item Si les entreprises fixent leur prix en appliquant un coefficient de marge $k>1$ à leur coût unitaire direct, somme du coût salarial $u_w$ et du coût des consommations intermédiaires $u_m$, et si $j=u_m/u_w$, la part des salaires dans la valeur ajoutée vaut $\omega=\dfrac{1}{1+(k-1)(1+j)}$;
-\item Dans une économie fermée sans État, si les salariés épargnent une fraction $s_w$ de leurs revenus et les capitalistes une fraction $s_p>s_w$ de leurs profits, l'égalité de l'épargne et de l'investissement $I$ impose $\dfrac{P}{Y}=\dfrac{I/Y-s_w}{s_p-s_w}$, où $P$ désigne les profits et $Y$ le revenu;
+\item Dans une économie fermée sans État, si les salariés épargnent une fraction $s_w$ de leurs revenus et les capitalistes une fraction $s_p>s_w$ de leurs profits, l'égalité de l'épargne et de l'investissement $I$ détermine la part des profits $P$ dans le revenu $Y$:
+$$\frac{P}{Y}=\frac{I/Y-s_w}{s_p-s_w}$$
 \item Si l'économie croît au taux $g$ en régime permanent, si les salariés qui épargnent reçoivent sur leur patrimoine le même taux de rendement $r$ que les capitalistes et si les deux catégories détiennent une part constante et positive du capital, le taux de profit vaut $r=g/s_p$, indépendamment de $s_w$.
 \end{enumerate}
 \end{proposition}
@@ -183,7 +184,7 @@ Selon les données de la Dares publiées en juin 2026 et reprises par \cite{JDE2
 Une entreprise obtient avec $L$ salariés un revenu net des autres charges $R(L)$, où $R$ est croissante, dérivable et strictement concave. Dans un \emph{système de partage}, chaque salarié reçoit un salaire de base $\omega>0$ et les salariés reçoivent ensemble une fraction $s$, avec $0<s<1$, du profit brut $R(L)-\omega L$; l'entreprise conserve donc $(1-s)\bigl(R(L)-\omega L\bigr)$. Dans un \emph{système salarial}, chaque salarié reçoit un salaire fixe $W$ et l'entreprise conserve $R(L)-WL$. On suppose que les deux programmes de l'entreprise ont une solution intérieure, notée $L_p$ dans le premier cas et $L_w$ dans le second. Alors:
 \begin{enumerate}
 \item L'entreprise à partage emploie le niveau $L_p$ tel que $R'(L_p)=\omega$, quelle que soit la fraction $s$;
-\item Si le salaire fixe est égal à la rémunération moyenne que procure le partage, $W=\omega+s\,\dfrac{R(L_p)-\omega L_p}{L_p}$, et si le profit brut $R(L_p)-\omega L_p$ est positif, l'entreprise salariale emploie strictement moins de salariés: $L_w<L_p$.
+\item Si le salaire fixe est égal à la rémunération moyenne que procure le partage, soit $W=\omega+s\,\bigl(R(L_p)-\omega L_p\bigr)/L_p$, et si le profit brut $R(L_p)-\omega L_p$ est positif, l'entreprise salariale emploie strictement moins de salariés: $L_w<L_p$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}

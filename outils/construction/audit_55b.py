@@ -77,7 +77,8 @@ P5522_COFP = r"""Évaluer une dépense publique suppose de tenir compte de son m
 Un impôt au taux $t\in[0,1[$ frappe une assiette $B(t)=B_0(1-t)^{e}$, où $e>0$ est l'élasticité de l'assiette au taux de rendement net $1-t$, et rapporte $R(t)=tB(t)$. On mesure la perte de bien-être des contribuables due à une hausse du taux par la variation de leur surplus, $\mathrm{d}W=-B(t)\,\mathrm{d}t$, en vertu du théorème de l'enveloppe. Alors:
 \begin{enumerate}
 \item La recette marginale vaut $R'(t)=B(t)\Bigl(1-\dfrac{e\,t}{1-t}\Bigr)$; elle est positive tant que $t<t^*=\dfrac{1}{1+e}$, taux qui maximise la recette (sommet de la courbe de Laffer).
-\item Pour $t<t^*$, le coût marginal des fonds publics, perte de bien-être par euro de recette supplémentaire, vaut $\mathrm{CMFP}(t)=\dfrac{-\mathrm{d}W}{\mathrm{d}R}=\dfrac{1}{1-\dfrac{e\,t}{1-t}}>1$; il croît avec le taux et avec l'élasticité, et tend vers l'infini quand $t$ tend vers $t^*$.
+\item Pour $t<t^*$, le coût marginal des fonds publics, perte de bien-être par euro de recette supplémentaire, dépasse 1, croît avec le taux et avec l'élasticité, et tend vers l'infini quand $t$ tend vers $t^*$, comme le montre son expression:
+$$\mathrm{CMFP}(t)=\frac{-\mathrm{d}W}{\mathrm{d}R}=\frac{1}{1-\dfrac{e\,t}{1-t}}>1$$
 \item Une dépense publique procurant un avantage social $A$ par euro dépensé n'accroît le bien-être, une fois son financement pris en compte, que si $A>\mathrm{CMFP}(t)$.
 \end{enumerate}
 \end{proposition}
