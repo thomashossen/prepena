@@ -406,7 +406,7 @@ def supermarches():
         s.append(f'<g class="gt-zone" tabindex="0" data-info="{e(nom)}"><rect x="{px - lw / 2:.0f}" y="{py - 15:.0f}" width="{lw:.0f}" height="30" rx="15" fill="#FFFDF8" stroke="{S1}" stroke-width="1.6"/>'
                  + T(px, py + 5, nom, 14, 'middle', ENCRE, False, gras=True) + '</g>')
     return figure(svg(W, H, ''.join(s), 'Carte concurrentielle des enseignes de supermarchés : axe discount–premium et axe praticité–proximité'),
-                  '', 'Positions reprises de Souidi (2023) ; noms des enseignes en texte, sans leurs logos.')
+                  '')  # remarque sous la figure supprimée (demande de l'auteur, 17 décembre 2026, 21 h 40)
 
 
 # ------------------------------------------------------------------ 3.1.2.1 courbes d'indifférence

@@ -361,8 +361,23 @@ SOBRE_CSS = """
 :root:root:root body .sn, :root:root:root body .opt-lbl, :root:root:root body .tag, :root:root:root body .card-header .tag,
 :root:root:root body .ltab-s, :root:root:root body .ltab summary, :root:root:root body .step-heading, :root:root:root body .sol-sec h3,
 :root:root:root body main h2, :root:root:root body main h3, :root:root:root body main h4, :root:root:root body .card-header h2,
-:root:root:root body .btn-toggle, :root:root:root body .btn-toggle.shown, :root:root:root body .btn-toggle:hover,
 :root:root:root body main p, :root:root:root body main li, :root:root:root body main span { color: #1D1B18 !important; }
+/* « ▸ Corrigé » en rouge du site, comme le « Corrigé » des exercices du cours (demande de l'auteur, 17 décembre 2026, 21 h 21) */
+:root:root:root body .btn-toggle, :root:root:root body .btn-toggle.shown { color: #8A1E2C !important; }
+:root:root:root body .btn-toggle:hover { color: #5E1320 !important; }
+/* chiffres des tableaux en Public Sans, comme le reste du tableau : les montants (.amt, .num, .pct) passaient en police à chasse fixe
+   ou en serif hors de main (demande de l'auteur, 17 décembre 2026, 21 h 52, problème « La gestion des stocks ») */
+:root:root:root body table td, :root:root:root body table th, :root:root:root body table :is(td, th):is(.amt, .num, .pct, .det, .lib, .txt-left)
+{ font-family: 'Public Sans', sans-serif !important; font-variant-numeric: lining-nums tabular-nums; }
+/* espaces des textes de formule (\\text{stock moyen}) dans les tableaux : la remise à zéro des marges des glyphes leur ôtait toute
+   largeur, d'où « stockmoyen » (demande de l'auteur, 17 décembre 2026, 22 h 01) */
+:root:root:root body main table mjx-container :is(mjx-mtext, mjx-mi, mjx-mo, mjx-mn) > mjx-c.mjx-c20::before, :root:root:root body main table mjx-container :is(mjx-mtext, mjx-mi, mjx-mo, mjx-mn) > mjx-c.mjx-cA0::before
+{ padding: 0 .26em 0 0 !important; }
+/* consigne de l'énoncé (« Travail à faire ») en romain, et non en italique (demande de l'auteur, 17 décembre 2026, 22 h 03,
+   problèmes « Le résultat différentiel » et « Le seuil de rentabilité ») */
+:root:root:root body #question-text, :root:root:root body #question-text p { font-style: normal !important; }
+/* « Pour aller plus loin » en rouge du site, comme « ▸ Corrigé » (demande de l'auteur, 17 décembre 2026, 21 h 48) */
+:root:root:root body main .persp-box .sol-sub, :root:root:root body .persp-box > .sol-sub { color: #8A1E2C !important; }
 :root:root:root body .tag, :root:root:root body .sol-card .card-header .tag { background: transparent !important; }
 :root:root:root body .verdict-box, :root:root:root body .persp-box, :root:root:root body .info-block, :root:root:root body .calc-box,
 :root:root:root body .aide, :root:root:root body .method-box, :root:root:root body .context-block { border-left-color: #5E584F !important; }
@@ -687,6 +702,64 @@ def mathjax():
         shutil.copytree(os.path.join(es5, d), os.path.join(cible, d), dirs_exist_ok=True)
 
 
+# Calculs en ligne trop longs (demandes de l'auteur, 17 décembre 2026, 21 h 56 et 21 h 58) : MathJax 3 ne coupe pas une formule
+# en ligne ; avant chaque composition, une formule en ligne d'au moins 40 signes qui enchaîne au moins trois opérations
+# (+, −, =, \approx…) au premier niveau est découpée en formules successives, séparées par une espace sans chasse où la
+# ligne peut se couper ; « {} » devant l'opérateur conserve son espacement d'opérateur binaire.
+COUPE_JS = r"""
+window.MathJax = window.MathJax || {};
+(function () {
+  var MJ = window.MathJax; MJ.startup = MJ.startup || {};
+  var pret = MJ.startup.ready;
+  function couperTex(t) {
+    if (t.length < 40 || /\\\\|&|\\begin/.test(t)) return null;
+    var m = [], prof = 0, deb = 0, i = 0, n = t.length;
+    while (i < n) {
+      var c = t.charAt(i);
+      if (c === '\\') {
+        var r = /^\\([a-zA-Z]+|[\s\S])/.exec(t.slice(i)), cmd = r ? r[1] : '';
+        if (cmd === 'left') prof++;
+        else if (cmd === 'right') prof--;
+        else if (prof === 0 && /^(approx|leq|geq|neq|simeq)$/.test(cmd) && /\S/.test(t.slice(deb, i))) { m.push(t.slice(deb, i)); deb = i; }
+        i += r ? r[0].length : 1; continue;
+      }
+      if (c === '{') prof++;
+      else if (c === '}') prof--;
+      else if (prof === 0 && (c === '+' || c === '-' || c === '\u2212' || c === '=')) {
+        var av = t.slice(deb, i).replace(/\s+$/, '');
+        if (av.length && !/[(\[{=+\-\u2212^_,:;]$/.test(av) && !/\\(left|times|cdot|approx|leq|geq|neq|simeq)$/.test(av)) { m.push(t.slice(deb, i)); deb = i; }
+      }
+      i++;
+    }
+    m.push(t.slice(deb));
+    return m.length >= 4 ? m : null;
+  }
+  function couper(racine) {
+    racine = racine || document.body; if (!racine || !racine.nodeType) return;
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, null), l = [], x;
+    while ((x = w.nextNode())) {
+      if (/\$|\\\(/.test(x.nodeValue) && x.parentNode && !x.parentNode.closest('script,style,textarea,code,pre,mjx-container')) l.push(x);
+    }
+    l.forEach(function (x) {
+      var v = x.nodeValue, nv = v.replace(/\\\(([\s\S]+?)\\\)|(?<!\$)\$([^$]+?)\$(?!\$)/g, function (tout, a, b) {
+        var m = couperTex(a != null ? a : b);
+        if (!m) return tout;
+        return '\\(' + m[0] + '\\)' + m.slice(1).map(function (y) { return '\u200b\\({}' + y + '\\)'; }).join('');
+      });
+      if (nv !== v) x.nodeValue = nv;
+    });
+  }
+  function liste(els) { return els && els.length ? Array.prototype.slice.call(els) : [document.body]; }
+  MJ.startup.ready = function () {
+    couper(document.body);
+    if (pret) pret(); else MathJax.startup.defaultReady();
+    var tp = MathJax.typesetPromise, ts = MathJax.typeset;
+    if (tp) MathJax.typesetPromise = function (els) { liste(els).forEach(couper); return tp.call(MathJax, els); };
+    if (ts) MathJax.typeset = function (els) { liste(els).forEach(couper); return ts.call(MathJax, els); };
+  };
+})();
+"""
+
 def copier():
     import gen_socle
     faits = set(gen_socle.tout())
@@ -706,6 +779,7 @@ def copier():
         s = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">\n?', '', s)
         s = s.replace('https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js', '../assets/vendor/mathjax/tex-mml-chtml.js')
         s = s.replace('</body>', '<script>' + CORRIGE_JS + '</script>\n</body>', 1)
+        s = s.replace('<script id="MathJax-script"', '<script>' + COUPE_JS + '</script>\n<script id="MathJax-script"', 1)
         s = s.replace('</body>', '<script>' + BARRE_JS + '</script>\n</body>', 1)
         plein = '\n'.join(l.replace('html.kit-embed', 'html.kit-plein') for l in CSS_EMBED.strip().split('\n')
                           if l.startswith('html.kit-embed') and 'header .header-top' not in l and 'header {' not in l and 'body { min-height' not in l)

@@ -223,7 +223,7 @@
   function recherche() {
     var ouverte = document.querySelector('.voile.voile-recherche');
     if (ouverte) { var champ = ouverte.querySelector('input'); champ.focus(); champ.select(); return; }
-    var v = fenetre('<label class="saut" for="rq">Rechercher</label><input id="rq" type="search" placeholder="Rechercher une page, une notion, un auteur, une QRC" autocomplete="off"><ul class="resultats"></ul>');
+    var v = fenetre('<label class="saut" for="rq">Rechercher</label><input id="rq" type="search" placeholder="Rechercher une page, une notion, un auteur, une QRC, une figure" autocomplete="off"><ul class="resultats"></ul>');
     v.classList.add('voile-recherche');
     var inp = v.querySelector('input'), ul = v.querySelector('ul');
     inp.focus();
@@ -233,6 +233,20 @@
     D.auteurs.forEach(function (a) { idx.push({ t: a.n, n: 'Auteur', u: a.u, s: a.d, k: norm(a.n) }); });
     (D.annales || []).forEach(function (a) { idx.push({ t: a.t, n: 'Annale', u: a.u, s: a.c, k: norm(a.t + ' ' + a.c) }); });
     Object.keys(G).forEach(function (k) { idx.push({ t: G[k].t, n: 'Notion', u: G[k].u, s: G[k].d.slice(0, 120) + '…', k: norm(G[k].t) }); });
+    /* figures et tableaux numérotés du cours (17 décembre 2026) : index chargé à la première recherche */
+    function ajouterFigures() {
+      var titres = {}; D.pages.forEach(function (p) { titres[p.u] = p.i + ' ' + p.t; });
+      (window.PREPENA_FIGURES || []).forEach(function (f) {
+        idx.push({ t: f.t, n: f.n, u: f.u + (f.a ? '#' + f.a : ''), s: titres[f.u] || '', k: norm(f.n + ' ' + f.t) });
+      });
+    }
+    if (window.PREPENA_FIGURES) ajouterFigures();
+    else {
+      var sf = document.createElement('script');
+      sf.src = RAC + 'assets/js/figures-donnees.js';
+      sf.onload = function () { ajouterFigures(); if (inp.value) inp.dispatchEvent(new Event('input')); };
+      document.head.appendChild(sf);
+    }
     inp.addEventListener('input', function () {
       var mots = norm(inp.value).split(/\s+/).filter(Boolean);
       if (!mots.length) { ul.innerHTML = ''; return; }

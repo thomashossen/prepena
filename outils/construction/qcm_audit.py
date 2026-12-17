@@ -528,7 +528,7 @@ Q.update({
      ["2.3 %", "7 %", "2.5 %"],
      "Les contributions valent 0.5 × 2 + 0.3 × 0 + 0.2 × 5 = 2 points."),
 ],
-'2.3.2.5': [
+'2.3.1.3': [  # travaux d'inventaire (2.3.2.5 avant le 17 décembre 2026, 21 h 31)
     ("Quel principe impose de rattacher à chaque exercice les charges et les produits qui le concernent ?",
      "L'indépendance des exercices",
      ["La permanence des méthodes", "La non-compensation", "Le coût historique"],
@@ -571,3 +571,27 @@ Q.update({
 })
 for _k in [k for k in list(Q) if k.startswith('5.5.') or k in ('5.4.3.1', '5.4.3.2', '5.4.3.3')]:
     del Q[_k]
+
+# 2.3.1.3 étoffée (17 décembre 2026, 21 h 31) : stocks, valorisation, dépréciation
+Q['2.3.1.3'] += [
+    ("Le stock initial vaut 40 000 euros, les achats 300 000 euros et le stock final 55 000 euros. Quel est le coût d'achat des marchandises vendues ?",
+     "285 000 euros",
+     ["315 000 euros", "395 000 euros", "245 000 euros"],
+     "Il vaut achats + stock initial − stock final : 300 000 + 40 000 − 55 000 = 285 000 euros."),
+    ("Le stock final de l'exercice N est surévalué de 10 000 euros. Quel est l'effet sur la somme des résultats de N et de N + 1 ?",
+     "Aucun : le résultat de N est majoré de 10 000 euros et celui de N + 1 minoré d'autant",
+     ["Une hausse de 10 000 euros", "Une hausse de 20 000 euros", "Une baisse de 10 000 euros"],
+     "Le stock final de N est le stock initial de N + 1 : l'erreur se reporte en sens inverse sur l'exercice suivant."),
+    ("Quelles méthodes permettent d'évaluer des biens interchangeables qu'on ne peut identifier un à un ?",
+     "Le coût moyen pondéré et le premier entré, premier sorti",
+     ["Le dernier entré, premier sorti uniquement", "Le coût de remplacement à la clôture", "Le prix de vente catalogue"],
+     "Ce sont les deux méthodes que rappelle le BOFiP ; le LIFO est écarté par la norme IAS 2."),
+    ("Lorsque les coûts d'achat augmentent, quelle méthode donne le stock final le plus élevé ?",
+     "Le premier entré, premier sorti",
+     ["Le coût moyen pondéré de la période", "Le dernier entré, premier sorti", "Les trois méthodes donnent le même stock final"],
+     "Le PEPS fait sortir les lots les plus anciens, donc les moins chers, et laisse en stock les plus récents."),
+    ("Comment le code général des impôts fait-il évaluer les stocks à la clôture ?",
+     "Au prix de revient, ou au cours du jour s'il est inférieur",
+     ["Toujours au prix de revient", "Toujours au cours du jour", "Au prix de vente diminué de la marge habituelle"],
+     "C'est la règle du 3 de l'article 38 du CGI : la dépréciation est constatée dès la clôture, sans attendre la revente."),
+]

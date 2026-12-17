@@ -309,9 +309,125 @@ def numeros(racine):
     return n
 
 
+NUM_CEL = re.compile(r'^[\s\u00a0]*[−–+-]?[\s\u00a0]?\d[\d\s\u00a0\u202f]*([,.]\d+)?[\s\u00a0]*(%|‰|€|pts?|points?)?[\s\u00a0]*$')
+
+
+def aligner_nombres(soup):
+    """Chiffres alignés à droite dans les tableaux (demande de l'auteur, 17 décembre 2026, 21 h 36) : toute cellule
+    numérique hors première colonne prend la classe num ; l'en-tête d'une colonne entièrement numérique aussi."""
+    k = 0
+    for tab in soup.find_all('table'):
+        lignes = tab.find_all('tr')
+        simple = not tab.find(attrs={'colspan': True}) and not tab.find(attrs={'rowspan': True})
+        colonnes = {}
+        for tr in lignes:
+            cels = tr.find_all(['td', 'th'], recursive=False)
+            for j, c in enumerate(cels):
+                if j == 0 or c.name != 'td':
+                    continue
+                txt = c.get_text()
+                vide = not txt.strip()
+                num = not vide and not c.find(class_=re.compile('katex')) and bool(NUM_CEL.match(txt))
+                # cellule faite d'une seule formule (ratio, fraction) : centrée (demande de l'auteur, 17 décembre 2026, 21 h 59)
+                if not vide and not num and c.find(class_='katex'):
+                    hors = ''.join(str(x) for x in c.find_all(string=True) if not x.find_parent(class_=re.compile('katex')))
+                    if not hors.strip(' \u00a0\n\t.,;') and 'math-seule' not in (c.get('class') or []):
+                        c['class'] = (c.get('class') or []) + ['math-seule']
+                        k += 1
+                if num and 'num' not in (c.get('class') or []):
+                    c['class'] = (c.get('class') or []) + ['num']
+                    k += 1
+                if not vide:
+                    colonnes.setdefault(j, []).append(num)
+        if simple and lignes:
+            for tr in lignes:
+                cels = tr.find_all(['td', 'th'], recursive=False)
+                for j, c in enumerate(cels):
+                    if c.name == 'th' and j > 0 and colonnes.get(j) and all(colonnes[j]) and 'num' not in (c.get('class') or []):
+                        c['class'] = (c.get('class') or []) + ['num']
+                        k += 1
+    return k
+
+
+# Article devant une citation (règle de l'auteur : un article ne précède que les auteurs institutionnels et s'accorde avec
+# l'auteur affiché) ; corrections relevées le 17 décembre 2026 (22 h 06, « selon l'Fondation IFRS ») et dans tout le site :
+# nom affiché -> {article fautif : article correct}
+ARTICLES_CITES = [
+    ('Fondation IFRS', {'l’': 'la ', "l'": 'la '}),
+    ('Gouvernement français', {'l’': 'le ', "l'": 'le '}),
+    ('Parlement européen', {'l’': 'le ', "l'": 'le '}),
+    ('Bozio et al.', {'l’': '', "l'": ''}),
+    ('OCDE', {'le ': 'l’', 'la ': 'l’', 'du ': 'de l’'}),
+    ('INSEE', {'le ': 'l’', 'la ': 'l’', 'du ': 'de l’'}),
+    ('Union européenne', {'le ': 'l’', 'la ': 'l’', 'du ': 'de l’'}),
+    ('Académie royale', {'le ': 'l’', 'la ': 'l’', 'du ': 'de l’'}),
+    ('États généraux', {'du ': 'des ', 'le ': 'les ', 'la ': 'les ', 'l’': 'les ', "l'": 'les '}),
+]
+
+
+def articles_cites(soup):
+    k = 0
+    for a_ in soup.find_all('a', class_='cite'):
+        nom = a_.get_text()
+        regle = next((r for n, r in ARTICLES_CITES if nom.startswith(n)), None)
+        if not regle:
+            continue
+        t = a_.previous_sibling
+        if not isinstance(t, NavigableString):
+            continue
+        v = str(t)
+        for faux, juste in regle.items():
+            if re.search(r'(^|[\s(«\u00a0])' + re.escape(faux) + r'$', v):
+                t.replace_with(NavigableString(v[:len(v) - len(faux)] + juste))
+                k += 1
+                break
+    return k
+
+
+def nombres_tableaux(racine):
+    """Les nombres des tableaux ne se coupent plus entre les groupes de chiffres (« 2 150,7 » restait coupé en fin
+    de ligne, demande de l'auteur, 17 décembre 2026, 21 h 35) : l'espace des milliers devient insécable."""
+    n = 0
+    motif = re.compile(r'(?<=\d) (?=\d{3}(?!\d))')
+    for f in glob.glob(os.path.join(racine, '**/*.html'), recursive=True):
+        if '/outils/' in f or '/assets/' in f or '/generateurs/' in f:
+            continue
+        h = open(f, encoding='utf-8').read()
+        if '<td' not in h:
+            continue
+        soup = BeautifulSoup(h, 'html.parser')
+        k = 0
+        for cel in soup.find_all(['td', 'th']):
+            for t in cel.find_all(string=motif):
+                if t.find_parent(class_=re.compile('katex')) or t.parent.name in ('script', 'style'):
+                    continue
+                t.replace_with(NavigableString(motif.sub('\u00a0', str(t))))
+                k += 1
+        k += aligner_nombres(soup)
+        if k:
+            open(f, 'w', encoding='utf-8').write(str(soup))
+            n += k
+    print(n, 'nombres de tableaux rendus insécables ou alignés à droite')
+    return n
+
+
 def tout(racine):
     racine = os.path.abspath(racine)
     tildes(racine)
+    nombres_tableaux(racine)
+    na = 0
+    for f in glob.glob(os.path.join(racine, '**/*.html'), recursive=True):
+        if '/outils/' in f or '/assets/' in f or '/generateurs/' in f:
+            continue
+        h = open(f, encoding='utf-8').read()
+        if 'class="cite"' not in h or not any(n in h for n, _ in ARTICLES_CITES):
+            continue
+        soup = BeautifulSoup(h, 'html.parser')
+        k = articles_cites(soup)
+        if k:
+            open(f, 'w', encoding='utf-8').write(str(soup))
+            na += k
+    print(na, 'articles accordés avec l\'auteur cité')
     nb = notes_pandoc(racine)
     nn = numeros(racine)
     if nn:

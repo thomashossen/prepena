@@ -204,6 +204,12 @@ def main():
     ecrire.tout(RACINE_SITE, chapitres, pages, ctx, bib, maths)
     import finitions
     finitions.tout(RACINE_SITE)
+    # numérotation (1), (a), (i) en rouge de tous les exercices du cours (demande de l'auteur, 17 décembre 2026, 21 h 25)
+    import numerotation_exos
+    numerotation_exos.tout(RACINE_SITE)
+    # numéros de toutes les figures, figures interactives et tableaux, et index pour la recherche (17 décembre 2026, 22 h 00)
+    import numeros_figures
+    numeros_figures.tout(RACINE_SITE)
     import progression_donnees
     progression_donnees.tout(RACINE_SITE)
     # majuscules et particules dans le texte (ministère, Assemblée nationale, police, de Gaulle), 16 décembre 2026

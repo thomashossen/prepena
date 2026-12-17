@@ -455,7 +455,7 @@ Q = {
      ["En augmentant le prix de gros", "En interdisant les invendus", "En transférant tout le stock au fabricant"],
      "Avec p = 100, c = 50, s = 10 et b = 30, le fractile passe d’environ 0,56 à 0,71."),
 ],
-'2.3.1.3': [
+'2.3.1.4': [  # administration des ventes (2.3.1.3 avant le 17 décembre 2026, 21 h 31)
     ("Comment se calcule le cycle de conversion de trésorerie (CCC) ?",
      "Délai clients (DSO) + durée d’écoulement des stocks (DIO) − délai fournisseurs (DPO)",
      ["DSO + DPO − DIO", "DIO − DSO − DPO", "Chiffre d’affaires divisé par le stock moyen"],
@@ -890,3 +890,23 @@ Q = {
      "La commission allemande sur le charbon ou les conventions espagnoles de transition juste en sont des applications."),
 ],
 }
+
+# 2.4.2.2.4 détaillée (17 décembre 2026, 22 h 13) : index, directive, partage de la valeur, Weitzman
+Q['2.4.2.2'] += [
+    ("Sur combien de points est noté l'écart de rémunération entre femmes et hommes dans l'index de l'égalité professionnelle ?",
+     "40 points sur 100",
+     ["20 points sur 100", "15 points sur 100", "10 points sur 100"],
+     "C'est l'indicateur le plus lourd ; viennent ensuite les augmentations (20), les promotions et le retour de congé de maternité (15 chacun) et les dix plus hautes rémunérations (10)."),
+    ("Que prévoit la directive (UE) 2023/970 lorsqu'un écart de rémunération supérieur à 5 % ne peut être justifié par des critères objectifs ?",
+     "Une évaluation conjointe des rémunérations avec les représentants des travailleurs",
+     ["Une amende automatique de 5 % de la masse salariale", "La suppression des primes de l'ensemble des salariés", "Aucune obligation, l'écart étant seulement publié"],
+     "Le rapport sur les écarts, dû dès le 7 juin 2027 pour les employeurs d'au moins 250 salariés, déclenche alors cette évaluation conjointe."),
+    ("Dans la décomposition d'Oaxaca et Blinder, que mesure la partie « expliquée » de l'écart de salaire ?",
+     "L'écart dû aux différences de caractéristiques moyennes, évaluées au barème des hommes",
+     ["L'écart dû à la seule discrimination", "L'écart dû aux erreurs de mesure", "L'écart de salaire à caractéristiques identiques"],
+     "La partie inexpliquée compare les barèmes à caractéristiques données ; elle ne mesure pas à elle seule la discrimination, car elle inclut l'effet des caractéristiques non observées."),
+    ("Dans l'économie de partage de Weitzman, de quoi dépend le niveau d'emploi choisi par l'entreprise ?",
+     "Du seul salaire de base, puisque l'entreprise égalise le revenu marginal du travail à ce salaire",
+     ["De la rémunération moyenne, part du profit comprise", "De la fraction du profit partagée", "Du profit brut total"],
+     "La fraction partagée multiplie le profit sans déplacer son maximum : le coût marginal d'un salarié est le salaire de base."),
+]

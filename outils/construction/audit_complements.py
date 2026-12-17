@@ -21,7 +21,9 @@ SOUS = [
 PAGES = [
     ('5.2.2', audit_5223.PAGE_5223),
     ('1.3.2', audit_pages_lot3.PAGE_1326),
-    ('2.3.2', audit_pages_lot3.PAGE_2325),
+    # travaux d'inventaire : page remontée de 2.3.2.5 en 2.3.1.3 (demande de l'auteur, 17 décembre 2026, 21 h 31) ;
+    # greffée en 2.3.1.4 puis placée en troisième position par ajouts_audit.ORDRES_PAGES
+    ('2.3.1', audit_pages_lot3.PAGE_2325),
     # économie de la santé : ancienne sous-section 5.4.5 remontée d'un niveau (demande de l'auteur, 17 décembre 2026)
     ('5.4.2', sante_5424.PAGE_5424),
 ]

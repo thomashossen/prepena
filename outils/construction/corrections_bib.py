@@ -2982,3 +2982,49 @@ def appliquer(bib):
         if a.strip('{} ').lower() in ('insee', 'institut national de la statistique et des études économiques',
                                       'insee – institut national de la statistique et des études économiques'):
             e['author'] = '{INSEE}'
+# Reger et Huff (1993) : coquille dans le nom de la revue (« Strategric »), relevée le 17 décembre 2026 en vérifiant 2.2.1.2
+CORRECTIONS['reger1993'] = {'journal': 'Strategic Management Journal'}
+# 2.3.1.3 Les travaux d'inventaire, page remontée de 2.3.2.5 et étoffée (demande de l'auteur, 17 décembre 2026, 21 h 31) ;
+# sources consultées le 17 décembre 2026
+NOUVELLES.update({
+    'DILA2026ObligationsComptables': {'type': 'misc', 'author': '{Direction de l\'information légale et administrative}', 'year': '2026',
+        'title': 'Obligations comptables d’une société commerciale', 'howpublished': 'Entreprendre Service Public, fiche F37169, vérifiée le 7 septembre 2026',
+        'note': _u('https://entreprendre.service-public.gouv.fr/vosdroits/F37169')},
+    'BOFiPStocksValorisation': {'type': 'misc', 'author': '{Direction générale des finances publiques}', 'year': '',
+        'title': 'BIC - Produits et stocks - Valorisation des stocks', 'howpublished': 'BOFiP-Impôts, BOI-BIC-PDSTK-20-20-10-10',
+        'note': _u('https://bofip.impots.gouv.fr/bofip/1497-PGP.html')},
+    'BOFiPStocksDepreciation': {'type': 'misc', 'author': '{Direction générale des finances publiques}', 'year': '',
+        'title': 'BIC - Produits et stocks - Dépréciation des stocks', 'howpublished': 'BOFiP-Impôts, BOI-BIC-PDSTK-20-20-10-20',
+        'note': _u('https://bofip.impots.gouv.fr/bofip/1491-PGP.html')},
+    'KPMG2026Inventory': {'type': 'misc', 'author': '{KPMG}', 'year': '2026', 'title': 'Inventory accounting: IFRS Accounting Standards vs US GAAP',
+        'howpublished': 'KPMG US, juin 2026', 'note': _u('https://kpmg.com/us/en/articles/2026/inventory-accounting-ifrs-accounting-standards-vs-us-gaap.html')},
+    'IASPlusIAS2': {'type': 'misc', 'author': '{Deloitte}', 'year': '', 'title': 'IAS 2 — Inventories', 'howpublished': 'IAS Plus',
+        'note': _u('https://www.iasplus.com/standard/ias02.htm')},
+    'INSEE2025ComptesNation2024': {'type': 'misc', 'author': 'Héam, Jean-Cyprien and Quévat, Benjamin', 'year': '2025',
+        'title': 'Les comptes de la Nation en 2024 : le PIB ralentit mais le pouvoir d’achat des ménages accélère',
+        'howpublished': 'Insee Première, n° 2053, mai 2025', 'note': _u('https://www.insee.fr/fr/statistiques/8574058')},
+})
+# 2.4.2.2.4 détaillée (demande de l'auteur, 17 décembre 2026, 22 h 13) ; sources consultées le 17 décembre 2026
+NOUVELLES.update({
+    'DILA2024IndexEgalite': {'type': 'misc', 'author': '{Direction de l\'information légale et administrative}', 'year': '2024',
+        'title': 'Publiez l’index de l’égalité professionnelle avant le 1er mars', 'howpublished': 'Entreprendre Service Public, actualité du 7 février 2023, mise à jour le 30 janvier 2024',
+        'note': _u('https://entreprendre.service-public.gouv.fr/actualites/A16108')},
+    'OEIL2023Transparence': {'type': 'misc', 'author': '{Parlement européen, Observatoire législatif}', 'year': '2023',
+        'title': 'Directive (UE) 2023/970 visant à renforcer l’application du principe de l’égalité des rémunérations entre les femmes et les hommes : résumé de l’acte législatif',
+        'howpublished': 'Observatoire législatif du Parlement européen', 'note': _u('https://oeil.europarl.europa.eu/oeil/fr/document-summary?id=1745257')},
+    'ViePublique2023PartageValeur': {'type': 'misc', 'author': '{Vie publique}', 'year': '2023',
+        'title': 'Loi du 29 novembre 2023 portant transposition de l’accord national interprofessionnel relatif au partage de la valeur au sein de l’entreprise',
+        'howpublished': 'vie-publique.fr', 'note': _u('https://www.vie-publique.fr/loi/289541-loi-du-29-novembre-2023-partage-valeur-en-entreprise-transposition-ani')},
+    'Travail2024PartageValeur': {'type': 'misc', 'author': '{Ministère du Travail, de la Santé et des Solidarités}', 'year': '2024',
+        'title': 'Expérimentation d’une nouvelle obligation de partage de la valeur dans les entreprises de 11 à 49 salariés réalisant des bénéfices réguliers',
+        'howpublished': 'Questions-réponses, loi n° 2023-1107 du 29 novembre 2023',
+        'note': _u('https://travail-emploi.gouv.fr/sites/travail-emploi/files/2024-08/qr_loi_n2023-1107_-_experimentation_e_11_a_49_salaries.pdf')},
+    'Economie2026PPV': {'type': 'misc', 'author': '{Ministère de l’Économie, des Finances et de la Souveraineté industrielle, énergétique et numérique}', 'year': '2026',
+        'title': 'Salariés : pouvez-vous bénéficier de la prime de partage de la valeur ?', 'howpublished': 'economie.gouv.fr, 2 avril 2026',
+        'note': _u('https://www.economie.gouv.fr/cedef/fiches-pratiques/la-prime-de-partage-de-la-valeur')},
+    'Oaxaca1973': {'type': 'article', 'author': 'Oaxaca, Ronald', 'year': '1973', 'title': 'Male-Female Wage Differentials in Urban Labor Markets',
+        'journal': 'International Economic Review', 'volume': '14', 'number': '3', 'pages': '693--709',
+        'note': _u('https://ideas.repec.org/a/ier/iecrev/v14y1973i3p693-709.html')},
+    'Blinder1973': {'type': 'article', 'author': 'Blinder, Alan S.', 'year': '1973', 'title': 'Wage Discrimination: Reduced Form and Structural Estimates',
+        'journal': 'Journal of Human Resources', 'volume': '8', 'number': '4', 'pages': '436--455', 'doi': '10.2307/144855'},
+})

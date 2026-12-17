@@ -5,6 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Choix d’investissement · Prép’ENA</title>
 <script>window.MathJax=window.MathJax||{};window.MathJax.options=window.MathJax.options||{};window.MathJax.options.enableAssistiveMml=true;</script>
+<script>
+window.MathJax = window.MathJax || {};
+(function () {
+  var MJ = window.MathJax; MJ.startup = MJ.startup || {};
+  var pret = MJ.startup.ready;
+  function couperTex(t) {
+    if (t.length < 40 || /\\\\|&|\\begin/.test(t)) return null;
+    var m = [], prof = 0, deb = 0, i = 0, n = t.length;
+    while (i < n) {
+      var c = t.charAt(i);
+      if (c === '\\') {
+        var r = /^\\([a-zA-Z]+|[\s\S])/.exec(t.slice(i)), cmd = r ? r[1] : '';
+        if (cmd === 'left') prof++;
+        else if (cmd === 'right') prof--;
+        else if (prof === 0 && /^(approx|leq|geq|neq|simeq)$/.test(cmd) && /\S/.test(t.slice(deb, i))) { m.push(t.slice(deb, i)); deb = i; }
+        i += r ? r[0].length : 1; continue;
+      }
+      if (c === '{') prof++;
+      else if (c === '}') prof--;
+      else if (prof === 0 && (c === '+' || c === '-' || c === '\u2212' || c === '=')) {
+        var av = t.slice(deb, i).replace(/\s+$/, '');
+        if (av.length && !/[(\[{=+\-\u2212^_,:;]$/.test(av) && !/\\(left|times|cdot|approx|leq|geq|neq|simeq)$/.test(av)) { m.push(t.slice(deb, i)); deb = i; }
+      }
+      i++;
+    }
+    m.push(t.slice(deb));
+    return m.length >= 4 ? m : null;
+  }
+  function couper(racine) {
+    racine = racine || document.body; if (!racine || !racine.nodeType) return;
+    var w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, null), l = [], x;
+    while ((x = w.nextNode())) {
+      if (/\$|\\\(/.test(x.nodeValue) && x.parentNode && !x.parentNode.closest('script,style,textarea,code,pre,mjx-container')) l.push(x);
+    }
+    l.forEach(function (x) {
+      var v = x.nodeValue, nv = v.replace(/\\\(([\s\S]+?)\\\)|(?<!\$)\$([^$]+?)\$(?!\$)/g, function (tout, a, b) {
+        var m = couperTex(a != null ? a : b);
+        if (!m) return tout;
+        return '\\(' + m[0] + '\\)' + m.slice(1).map(function (y) { return '\u200b\\({}' + y + '\\)'; }).join('');
+      });
+      if (nv !== v) x.nodeValue = nv;
+    });
+  }
+  function liste(els) { return els && els.length ? Array.prototype.slice.call(els) : [document.body]; }
+  MJ.startup.ready = function () {
+    couper(document.body);
+    if (pret) pret(); else MathJax.startup.defaultReady();
+    var tp = MathJax.typesetPromise, ts = MathJax.typeset;
+    if (tp) MathJax.typesetPromise = function (els) { liste(els).forEach(couper); return tp.call(MathJax, els); };
+    if (ts) MathJax.typeset = function (els) { liste(els).forEach(couper); return ts.call(MathJax, els); };
+  };
+})();
+</script>
 <script id="MathJax-script" async src="../assets/vendor/mathjax/tex-mml-chtml.js"></script>
 <script>
   window.MathJax = {

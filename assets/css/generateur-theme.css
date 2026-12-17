@@ -448,8 +448,23 @@ html header .ctrls, html.kit-plein body header .ctrls { background: transparent 
 :root:root:root body .sn, :root:root:root body .opt-lbl, :root:root:root body .tag, :root:root:root body .card-header .tag,
 :root:root:root body .ltab-s, :root:root:root body .ltab summary, :root:root:root body .step-heading, :root:root:root body .sol-sec h3,
 :root:root:root body main h2, :root:root:root body main h3, :root:root:root body main h4, :root:root:root body .card-header h2,
-:root:root:root body .btn-toggle, :root:root:root body .btn-toggle.shown, :root:root:root body .btn-toggle:hover,
 :root:root:root body main p, :root:root:root body main li, :root:root:root body main span { color: #1D1B18 !important; }
+/* « ▸ Corrigé » en rouge du site, comme le « Corrigé » des exercices du cours (demande de l'auteur, 17 décembre 2026, 21 h 21) */
+:root:root:root body .btn-toggle, :root:root:root body .btn-toggle.shown { color: #8A1E2C !important; }
+:root:root:root body .btn-toggle:hover { color: #5E1320 !important; }
+/* chiffres des tableaux en Public Sans, comme le reste du tableau : les montants (.amt, .num, .pct) passaient en police à chasse fixe
+   ou en serif hors de main (demande de l'auteur, 17 décembre 2026, 21 h 52, problème « La gestion des stocks ») */
+:root:root:root body table td, :root:root:root body table th, :root:root:root body table :is(td, th):is(.amt, .num, .pct, .det, .lib, .txt-left)
+{ font-family: 'Public Sans', sans-serif !important; font-variant-numeric: lining-nums tabular-nums; }
+/* espaces des textes de formule (\text{stock moyen}) dans les tableaux : la remise à zéro des marges des glyphes leur ôtait toute
+   largeur, d'où « stockmoyen » (demande de l'auteur, 17 décembre 2026, 22 h 01) */
+:root:root:root body main table mjx-container :is(mjx-mtext, mjx-mi, mjx-mo, mjx-mn) > mjx-c.mjx-c20::before, :root:root:root body main table mjx-container :is(mjx-mtext, mjx-mi, mjx-mo, mjx-mn) > mjx-c.mjx-cA0::before
+{ padding: 0 .26em 0 0 !important; }
+/* consigne de l'énoncé (« Travail à faire ») en romain, et non en italique (demande de l'auteur, 17 décembre 2026, 22 h 03,
+   problèmes « Le résultat différentiel » et « Le seuil de rentabilité ») */
+:root:root:root body #question-text, :root:root:root body #question-text p { font-style: normal !important; }
+/* « Pour aller plus loin » en rouge du site, comme « ▸ Corrigé » (demande de l'auteur, 17 décembre 2026, 21 h 48) */
+:root:root:root body main .persp-box .sol-sub, :root:root:root body .persp-box > .sol-sub { color: #8A1E2C !important; }
 :root:root:root body .tag, :root:root:root body .sol-card .card-header .tag { background: transparent !important; }
 :root:root:root body .verdict-box, :root:root:root body .persp-box, :root:root:root body .info-block, :root:root:root body .calc-box,
 :root:root:root body .aide, :root:root:root body .method-box, :root:root:root body .context-block { border-left-color: #5E584F !important; }

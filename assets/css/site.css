@@ -222,6 +222,14 @@ img.dessin-mini{height:auto;max-height:70px;vertical-align:middle}
 .prose ol.sousq>li+li{margin-top:10px}
 .prose ol.sousq>li::before{content:'(' attr(data-l) ')';position:absolute;left:-30px;font-family:var(--sans);font-weight:600;color:var(--bordeaux)}
 .prose ol.sousq>li>p{margin:0}
+/* exercices du cours : (1), (2) puis (a), (b) puis (i), (ii), (iii), en bordeaux (demande de l'auteur, 17 décembre 2026, 21 h 25) */
+ol.num-exo{list-style:none;padding-left:42px;margin:12px 0 0}
+ol.num-exo>li{position:relative}
+ol.num-exo>li+li{margin-top:10px}
+ol.num-exo>li::before{content:'(' attr(data-l) ')';position:absolute;left:-44px;width:36px;text-align:right;font-family:var(--sans);font-weight:600;color:var(--bordeaux)}
+ol.num-exo>li>p:first-child{margin-top:0}
+ol.num-exo>li>p:last-child{margin-bottom:0}
+.num-q{font-family:var(--sans);font-weight:600;color:var(--bordeaux)}
 .eco-retenir ul.liste-retenir{list-style:none;padding-left:20px;margin:6px 0 0}
 .eco-retenir ul.liste-retenir>li{position:relative}
 .eco-retenir ul.liste-retenir>li+li{margin-top:8px}
@@ -1076,3 +1084,12 @@ main .gd-tiers .gt-odd li{line-height:1.45}
   .fr-ev{display:block!important;break-inside:avoid;padding:4px 0 6px 10px}
   .fr-texte{font-size:11.5px;line-height:1.35}.contenu .fr-titre{font-size:13px}.fr-date{font-size:12px}.fr-liens{display:none}
 }
+/* chiffres alignés à droite et insécables dans tous les tableaux (demande de l'auteur, 17 décembre 2026, 21 h 36) */
+table td.num,table th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* schémas en étapes centrés : la règle des listes de .prose ne doit pas écraser leurs marges (demande de l'auteur, 17 décembre 2026, 21 h 39) */
+.prose ol.gd-flux,main ol.gd-flux{margin:8px auto 0;padding:0}
+.prose ol.gci-liste{margin:12px 0 0;padding:0}
+/* bulle d'une note de bas de page : espace entre le numéro et le texte de la note (demande de l'auteur, 17 décembre 2026, 21 h 46) */
+.bulle.bulle-ref p>a[href^="#appel"]:first-child{color:var(--bordeaux);font-family:var(--sans);font-weight:600;margin-right:.45em;text-decoration:none}
+/* cellules de tableau faites d'une seule formule (ratios) : centrées (demande de l'auteur, 17 décembre 2026, 21 h 59) */
+table td.math-seule{text-align:center;vertical-align:middle;white-space:nowrap}
