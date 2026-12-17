@@ -152,6 +152,22 @@ def points_apres_display(soup):
     return n
 
 
+VIRGULES = []
+
+
+def virgules_avant_display(soup, f):
+    """Une formule centrée annoncée par une virgule coupe une phrase qui continue après elle : elle doit rester dans la
+    phrase (demande de l'auteur, 17 décembre 2026, 23 h 39 et 23 h 40 ; seules les formules annoncées par deux points
+    passent à la ligne). La construction signale chaque cas, à corriger dans la source."""
+    for d in soup.select('.katex-display'):
+        prev = _enveloppe(d).previous_sibling
+        while isinstance(prev, NavigableString) and not str(prev).strip():
+            prev = prev.previous_sibling
+        t = prev.get_text() if prev is not None and not isinstance(prev, NavigableString) else str(prev or '')
+        if t.rstrip().endswith(','):
+            VIRGULES.append((os.path.basename(f), t.strip()[-60:]))
+
+
 def deballer_blocs(soup):
     """Une formule centrée enveloppée dans le calage d'une formule en ligne (span.math-tasse, qui prend la largeur de
     son contenu) se trouvait alignée à gauche (remarque de l'auteur, 17 décembre 2026, 21 h 15, page 1.4.1.3) :
@@ -171,6 +187,7 @@ def traiter_fichier(f):
         return 0
     soup = BeautifulSoup(h, 'html.parser')
     db = deballer_blocs(soup)
+    virgules_avant_display(soup, f)
     pts = points_apres_display(soup) + db
     dp = deux_points(soup)
     n = coller(soup)
@@ -436,6 +453,10 @@ def tout(racine):
     for f in fichiers:
         total += traiter_fichier(f)
     print(total, 'signes de ponctuation solidarisés avec leur formule')
+    if VIRGULES:
+        print(len(VIRGULES), 'formules centrées annoncées par une virgule (à remettre dans la phrase) :')
+        for x in VIRGULES:
+            print('   ', x)
     return total
 
 

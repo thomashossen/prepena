@@ -631,7 +631,7 @@ const GEN = {
     }
     const P = d.P, R = d.R, u = d.u;
     const ville = pick(['une métropole régionale', 'une ville moyenne', 'la proche banlieue d’une grande ville']);
-    const contexte = `Un appartement situé dans ${ville} se vend ${numN(P, 0)}~000 euros et se loue ${numN(R, 0)} euros par mois. Le taux d’intérêt réel est de ${pc(d.i, 1)} ; la taxe foncière représente ${pc(d.tf, 1)} du prix par an, l’entretien et la dépréciation ${pc(d.de, 1)}, et les acheteurs exigent une prime de risque et d’illiquidité de ${pc(d.rho, 1)}. Ils anticipent une appréciation réelle des prix de ${pc(d.ge, 1)} par an.`;
+    const contexte = `Un appartement situé dans ${ville} se vend ${numN(P * 1000, 0)} euros et se loue ${numN(R, 0)} euros par mois. Le taux d’intérêt réel est de ${pc(d.i, 1)} ; la taxe foncière représente ${pc(d.tf, 1)} du prix par an, l’entretien et la dépréciation ${pc(d.de, 1)}, et les acheteurs exigent une prime de risque et d’illiquidité de ${pc(d.rho, 1)}. Ils anticipent une appréciation réelle des prix de ${pc(d.ge, 1)} par an.`;
     const questions = [
       'Calculer le coût d’usage annuel du logement pour un propriétaire occupant et le comparer au loyer. Vaut-il mieux acheter ou louer ?',
       'Quel est le prix d’équilibre compatible avec le loyer ? Calculer le ratio prix sur loyer observé et l’écart du prix à son niveau d’équilibre.',

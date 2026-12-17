@@ -1362,23 +1362,29 @@
       R.courbe(CVM, 0.05, XM, { stroke: C.s3, 'stroke-width': 2.2 }, 300);
       if (F > 0) R.courbe(CM, 0.3, XM, { stroke: C.s2, 'stroke-width': 2.4 }, 300);
       R.courbe(Cm, 0, XM, { stroke: C.encre, 'stroke-width': 2.4 }, 300);
-      // courbe d'offre : axe vertical sous le seuil de fermeture, puis coût marginal croissant
-      R.segment(0, 0, 0, pf, { stroke: C.s1, 'stroke-width': 5, 'stroke-opacity': 0.55 });
+      // courbe d'offre : coût marginal croissant au-dessus du seuil de fermeture (offre nulle en dessous, indiquée dans
+      // le commentaire ; le trait sur l'axe vertical, peu lisible, est retiré à la demande de l'auteur, 17 décembre 2026, 23 h 49)
       R.courbe(function (q) { return Cm(q); }, qf, XM, { stroke: C.s1, 'stroke-width': 5, 'stroke-opacity': 0.35 }, 200);
       R.segment(0, P, XM, P, { stroke: C.gris, 'stroke-width': 1.6 });
       R.etiquette(XM, P, '$p', { anchor: 'end', dy: -6, taille: 13, col: C.gris });
       R.point(qf, pf, C.s3, 5.5); R.etiquette(qf, pf, 'seuil de fermeture', { dx: 8, dy: 16, taille: 11.5, col: C.s3 });
       if (F > 0 && pr < YM) { R.point(qr, pr, C.s2, 5.5); R.etiquette(qr, pr, 'seuil de rentabilité', { dx: 8, dy: -9, taille: 11.5, col: C.s2 }); }
       if (qs > 0) { R.point(qs, P, C.s1, 6.5); R.guide(qs, P, '$q^{*}', null, C.s1); }
+      // coin du rectangle de profit (ou de perte) : le coût moyen au point q*, qui en fixe la hauteur
+      if (qs > 0 && F > 0 && CM(qs) !== null && CM(qs) < YM) {
+        R.point(qs, CM(qs), C.s2, 5);
+        R.etiquette(qs, CM(qs), '$CM(q^{*})', { dx: 8, dy: pi >= 0 ? 16 : -8, taille: 12, col: C.s2 });
+        if (Math.abs(P - CM(qs)) > 2.5) R.etiquette(qs / 2, (P + CM(qs)) / 2, pi >= 0 ? 'profit' : 'perte', { anchor: 'middle', dy: 4, taille: 12.5, col: pi >= 0 ? C.s2 : C.s1 });
+      }
       R.etiquette(4.9, Cm(4.9), '$Cm', { dx: -26, dy: 2, taille: 13, gras: true });
       R.etiquette(6.1, CVM(6.1), '$CVM', { dx: 4, dy: 16, taille: 12.5, col: C.s3, gras: true });
       if (F > 0) R.etiquette(6.1, CM(6.1), '$CM', { dx: 4, dy: -6, taille: 12.5, col: C.s2, gras: true });
       cad.legende([{ nom: 'coût marginal', col: C.encre }, { nom: 'coût moyen', col: C.s2 }, { nom: 'coût variable moyen', col: C.s3 }, { nom: 'courbe d’offre de court terme', col: C.s1 }]);
       var reg = P < pf ? 'Le prix est inférieur au minimum du coût variable moyen : l’entreprise ferme, car chaque unité produite ne couvrirait même pas son coût variable ; sa perte se limite aux coûts fixes.'
         : (pi < 0 ? 'Le prix couvre le coût variable moyen mais pas le coût moyen : l’entreprise produit à perte, car produire réduit sa perte par rapport à la fermeture ; à long terme, elle sortira du marché si le prix ne remonte pas.'
-          : 'Le prix dépasse le coût moyen : l’entreprise réalise un profit (rectangle bleu), qui attirera de nouveaux entrants à long terme et fera baisser le prix vers le seuil de rentabilité.');
+          : 'Le prix dépasse le coût moyen : l’entreprise réalise un profit, égal à ' + htmlMath('$q^{*}') + ' × (p − ' + htmlMath('$CM(q^{*})') + ') : c’est l’aire du rectangle bleu, de largeur ' + htmlMath('$q^{*}') + ' et de hauteur l’écart entre le prix et le coût moyen en ' + htmlMath('$q^{*}') + '. Ce profit attirera de nouveaux entrants à long terme et fera baisser le prix vers le seuil de rentabilité.');
       cad.cotes('<span><em>Seuil de fermeture</em> min CVM = <b>' + fr(pf, 1) + '</b> en q = ' + fr(qf, 1) + ' ; <em>seuil de rentabilité</em> min CM = <b>' + fr(pr, 2) + '</b> en q = ' + fr(qr, 2) + '</span>'
-        + '<span><em>Quantité offerte</em> ' + htmlMath('$q^{*}') + ' = ' + fr(qs, 2) + (qs > 0 ? ' (prix = coût marginal croissant)' : ' (fermeture)') + ' ; <em>profit</em> <b>' + fr(pi, 2) + '</b> (fermeture : ' + fr(-F, 0) + ')</span>'
+        + '<span><em>Quantité offerte</em> ' + htmlMath('$q^{*}') + ' = ' + fr(qs, 2) + (qs > 0 ? ' (prix = coût marginal croissant)' : ' (fermeture : offre nulle tant que le prix reste inférieur à ' + fr(pf, 0) + ')') + ' ; <em>profit</em> <b>' + fr(pi, 2) + '</b> (fermeture : ' + fr(-F, 0) + ')</span>'
         + '<span class="gc-regime">' + reg + ' Coût variable : ' + htmlMath('$CV(q)$ = $q$^{3} − 6$q$^{2} + 15$q') + '.</span>');
       R.survol([{ nom: 'coût marginal', f: Cm, col: C.encre }, { nom: 'coût moyen', f: function (q) { return F > 0 ? CM(q) : null; }, col: C.s2 }, { nom: 'coût variable moyen', f: function (q) { return q > 0.05 ? CVM(q) : null; }, col: C.s3 }],
         { fx: function (x) { return htmlMath('$q') + ' = ' + fr(x, 2); } });

@@ -15,11 +15,7 @@ Le contre-exemple classique est celui des \myind{préférences lexicographiques}
 La fonction d'utilité ainsi obtenue n'est pas unique. Si $U$ représente les préférences et si $f:\R\to\R$ est une fonction strictement croissante, alors $f\circ U$ les représente également, puisque $U(X)\leq U(Y)$ équivaut à $f(U(X))\leq f(U(Y))$. Les fonctions $U(x,y)=xy$, $V(x,y)=\ln x+\ln y$ et $W(x,y)=x^2y^2$ décrivent ainsi exactement le même consommateur sur $\R_{+}^{\star 2}$. L'utilité est donc un concept \textbf{ordinal}: seul compte le classement qu'elle induit, et ni son niveau, ni les écarts entre ses valeurs n'ont de signification. Dire qu'un panier procure une utilité de 10 et un autre une utilité de 20 ne signifie pas que le second procure deux fois plus de satisfaction, mais seulement qu'il est préféré; et l'on ne peut pas comparer l'utilité de deux individus. C'est le sens du raisonnement \og \emph{as if}\fg{} qui fonde la théorie du consommateur: le consommateur ne calcule pas une fonction d'utilité, mais, si ses préférences sont rationnelles et continues, il se comporte comme s'il maximisait l'une d'entre elles. Il en va différemment de l'utilité de von Neumann et Morgenstern utilisée pour les choix risqués, unique à une transformation affine croissante près, qui possède donc une dimension cardinale limitée: la courbure de la fonction y a un sens, puisqu'elle mesure l'aversion au risque.
 
 \begin{proposition}[Représentation des préférences sur un ensemble fini]
-Soit $E$ un ensemble fini de paniers et $\precsim$ une relation de préférences complète et transitive sur $E$. La fonction $U$ qui associe à chaque panier $X$ le nombre de paniers qui ne lui sont pas préférés,
-\[
-U(X)=\mathrm{card}\,\{Y\in E;\;Y\precsim X\},
-\]
-représente $\precsim$. Toute fonction $f\circ U$, où $f$ est strictement croissante, la représente aussi.
+Soit $E$ un ensemble fini de paniers et $\precsim$ une relation de préférences complète et transitive sur $E$. La fonction $U$ qui associe à chaque panier $X$ le nombre de paniers qui ne lui sont pas préférés, $U(X)=\mathrm{card}\,\{Y\in E;\;Y\precsim X\}$, représente $\precsim$. Toute fonction $f\circ U$, où $f$ est strictement croissante, la représente aussi.
 \end{proposition}
 
 \begin{proof}

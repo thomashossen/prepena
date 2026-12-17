@@ -68,7 +68,7 @@ FIN.append(('4.2.2.1', "Le financement obligataire de l’État français", FOCU
 # =============================================================================================
 
 INS.append(('4.2.2.3', r"L'équation du CAPM s'écrit alors", r"""\begin{proposition}[Relation du MEDAF]
-Soit un ensemble d'actifs risqués et un actif sans risque de rendement $r_f$. On suppose qu'il existe un portefeuille risqué $M$, de rendement espéré $\mu_M>r_f$ et d'écart-type $\sigma_M>0$, qui maximise le ratio de Sharpe $(\mu_P-r_f)/\sigma_P$ parmi tous les portefeuilles d'actifs risqués (portefeuille tangent), les ventes à découvert étant permises. Alors, pour tout actif risqué $i$, de rendement espéré $\mu_i$,
+Soit un ensemble d'actifs risqués et un actif sans risque de rendement $r_f$. On suppose qu'il existe un portefeuille risqué $M$, de rendement espéré $\mu_M>r_f$ et d'écart-type $\sigma_M>0$, qui maximise le ratio de Sharpe $(\mu_P-r_f)/\sigma_P$ parmi tous les portefeuilles d'actifs risqués (portefeuille tangent), les ventes à découvert étant permises. Alors tout actif risqué $i$, de rendement espéré $\mu_i$, vérifie:
 \[\mu_i-r_f=\beta_i\,(\mu_M-r_f),\qquad\text{avec}\qquad\beta_i=\frac{\mathrm{Cov}(R_i,R_M)}{\sigma_M^{2}}.\]
 \end{proposition}
 \begin{proof}
