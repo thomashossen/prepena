@@ -2,7 +2,7 @@
 
 Pour chaque chapitre N, trois pages construites à partir des pages du cours déjà écrites (passe finale, idempotente) :
 - chapitre-N/fiche-synthese.html : tous les « À retenir » du chapitre, dans l'ordre des pages, rangés par section et
-  sous-section, chaque page liée ; puis les chiffres clefs du chapitre, avec leur phrase sourcée ;
+  sous-section, chaque page liée (sans les chiffres clefs, demande de l'auteur du 17 décembre 2026, 23 h 20) ;
 - chapitre-N/interrogation.html : dix questions de compréhension tirées au hasard parmi celles du chapitre
   (assets/js/fiches.js, données qcm-donnees.js), corrigées à la volée et enregistrées dans « Ma progression » ;
   à l'impression, les réponses passent sur une page séparée ;
@@ -103,8 +103,8 @@ def _tete(n, titre_chap, nom):
 def synthese(n, titre_chap, titres, pages, cartes):
     h = [_tete(n, titre_chap, 'Fiche de synthèse'),
          _outils([('interrogation.html', 'Interrogation'), ('feuille-problemes.html', 'Feuille de problèmes')], 'Imprimer la fiche'),
-         '<div class="prose fiche-intro"><p>Les points « À retenir » de toutes les pages du chapitre, dans l’ordre du cours, '
-         'puis les chiffres clefs du chapitre. Chaque titre mène à la page qui développe les notions ; les références '
+         '<div class="prose fiche-intro"><p>Les points « À retenir » de toutes les pages du chapitre, dans l’ordre du cours. '
+         'Chaque titre mène à la page qui développe les notions ; les références '
          'renvoient à la bibliographie générale.</p></div>']
     sec = sous = None
     nb = 0
@@ -303,11 +303,11 @@ def tout(racine):
         for pid, u in list(url_par_id.items()):
             if pid.startswith(n + '.'):
                 url_par_id[pid] = os.path.basename(u)
-        corps, nb = synthese(n, titre_chap, titres, pages, cartes_chiffres(racine, n, url_par_id))
+        corps, nb = synthese(n, titre_chap, titres, pages, [])
         base = f'chapitre-{n}/'
         ecrire.ecrire_fichier(racine, base + 'fiche-synthese.html', ecrire.page_simple(
             base + 'fiche-synthese.html', f'Chapitre {n} : fiche de synthèse', f'<div class="fiche-imp fiche-synthese">{corps}</div>', 'cours',
-            f'Fiche de synthèse imprimable du chapitre {n} : les points à retenir de toutes les pages et les chiffres clefs.',
+            f'Fiche de synthèse imprimable du chapitre {n} : les points à retenir de toutes les pages du chapitre.',
             scripts=('assets/js/fiches.js',), katex=True))
         ecrire.ecrire_fichier(racine, base + 'interrogation.html', ecrire.page_simple(
             base + 'interrogation.html', f'Chapitre {n} : interrogation', f'<div class="fiche-imp fiche-interrogation">{interrogation(n, titre_chap, nq.get(n, 0))}</div>', 'cours',
@@ -322,7 +322,7 @@ def tout(racine):
         liste.append((n, titre_chap))
         bilan.append(f'ch. {n} : {nb} pages en synthèse, {nq.get(n, 0)} questions, {ne} exercices, {npb} problèmes')
     corps = ['<h1 class="titre">Fiches imprimables</h1><div class="prose"><p>Pour chaque chapitre, trois fiches à imprimer ou à travailler à l’écran : '
-             'la fiche de synthèse rassemble les points « À retenir » et les chiffres clefs ; l’interrogation tire dix questions au hasard, '
+             'la fiche de synthèse rassemble les points « À retenir » de toutes les pages ; l’interrogation tire dix questions au hasard, '
              'réponses sur une page séparée ; la feuille de problèmes réunit les exercices, les problèmes à numéro et les corrigés.</p></div>'
              '<div class="fiches-liste">']
     for n, t in liste:

@@ -28,7 +28,8 @@ E = []
 
 
 def ev(a, c, t, x, p='', aut='', ess=False, d=None):
-    E.append({'a': a, 'd': d or str(a), 'c': c, 't': t, 'x': x, 'p': p, 'aut': aut, 'ess': ess})
+    # la partie décimale de a ne sert qu'à ordonner les événements d'une même année : jamais affichée (demande de l'auteur, 17 décembre 2026, 23 h 25)
+    E.append({'a': a, 'd': d or str(int(a)), 'c': c, 't': t, 'x': x, 'p': p, 'aut': aut, 'ess': ess})
 
 
 # ====================================================================== pensée économique

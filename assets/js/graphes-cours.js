@@ -84,7 +84,7 @@
     R.chemin = function (pts, st) {
       var p = '', prem = true;
       pts.forEach(function (q) {
-        if (!q || !isFinite(q[1])) { prem = true; return; }
+        if (!q || q[1] === null || !isFinite(q[1])) { prem = true; return; }   // null coupe la courbe (isFinite(null) vaut vrai)
         var yy = Math.max(o.y0 - 3 * (o.y1 - o.y0), Math.min(o.y1 + 3 * (o.y1 - o.y0), q[1]));
         p += (prem ? 'M' : 'L') + X(q[0]).toFixed(1) + ' ' + Y(yy).toFixed(1) + ' '; prem = false;
       });
@@ -1216,14 +1216,18 @@
 
   /* ---------- chapitre 3 : programme du consommateur pour quatre familles de préférences ---------- */
   G.consommateur = function (zone, p) {
-    var cad = Cadre(zone), forme = p.forme || 'cobb';
+    var cad = Cadre(zone), forme = p.forme || 'cobb', fixe = !!p.fixe;
     var NOMS = { cobb: 'Cobb-Douglas', substituts: 'Substituts parfaits', leontief: 'Compléments parfaits (Leontief)', quasi: 'Quasi-linéaire' };
-    cad.choix('Préférences', [['cobb', NOMS.cobb], ['substituts', NOMS.substituts], ['leontief', NOMS.leontief], ['quasi', NOMS.quasi]], forme, function (x) { forme = x; dessiner(); });
+    // une figure par famille quand fixe est vrai (demande de l'auteur, 17 décembre 2026, 23 h 09)
+    if (!fixe) cad.choix('Préférences', [['cobb', NOMS.cobb], ['substituts', NOMS.substituts], ['leontief', NOMS.leontief], ['quasi', NOMS.quasi]], forme, function (x) { forme = x; dessiner(); });
+    var quasiSeul = fixe && forme === 'quasi';
     var v = cad.curseurs([
       { k: 'px', lab: 'Prix du bien $x$ : $p_{x}', min: 0.8, max: 4, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } },
       { k: 'py', lab: 'Prix du bien $y$ : $p_{y}', min: 0.8, max: 4, step: 0.1, val: 1.5, f: function (x) { return fr(x, 1); } },
       { k: 'R', lab: 'Revenu $R', min: 20, max: 60, step: 1, val: 40, f: function (x) { return fr(x, 0); } },
-      { k: 'al', lab: 'Paramètre des préférences $α', min: 0.1, max: 0.9, step: 0.05, val: 0.5, f: function (x) { return fr(x, 2); } }
+      quasiSeul
+        ? { k: 'al', lab: 'Paramètre des préférences $a', min: 3, max: 27, step: 0.5, val: 15, f: function (x) { return fr(x, 1); } }
+        : { k: 'al', lab: 'Paramètre des préférences $α', min: 0.1, max: 0.9, step: 0.05, val: 0.5, f: function (x) { return fr(x, 2); } }
     ], dessiner);
     function dessiner() {
       cad.vider();
@@ -1231,7 +1235,7 @@
       var R = Repere(cad.hote, { x0: 0, x1: XM, y0: 0, y1: YM, H: p.H || 420, lx: 'quantité de bien $x', ly: 'quantité de bien $y', aria: 'Droite de budget, courbes d’indifférence et panier optimal' });
       var budget = function (x) { var y = (Rv - px * x) / py; return y < -1e-9 ? null : y; };
       var U, ic, xs, ys, seg = null, tms = null, reg;
-      var aq = 30 * al;                                  // quasi-linéaire : U = a ln x + y
+      var aq = quasiSeul ? al : 30 * al;                 // quasi-linéaire : U = a ln x + y
       if (forme === 'cobb') {
         U = function (x, y) { return Math.pow(x, al) * Math.pow(y, 1 - al); };
         ic = function (u) { return function (x) { return x <= 0 ? null : Math.pow(u / Math.pow(x, al), 1 / (1 - al)); }; };
@@ -1253,7 +1257,7 @@
       } else {
         U = function (x, y) { return x <= 0 ? -Infinity : aq * Math.log(x) + y; };
         ic = function (u) { return function (x) { if (x <= 0) return null; var y = u - aq * Math.log(x); return y < 0 ? null : y; }; };
-        if (aq * py < Rv) { xs = aq * py / px; ys = Rv / py - aq; reg = 'La demande de x, égale à a $p_{y}$/$p_{x}$ = ' + fr(xs, 2) + ', ne dépend pas du revenu (a = 30α) : tout supplément de revenu est consacré au bien y. Il n’y a pas d’effet de revenu sur x.'; }
+        if (aq * py < Rv) { xs = aq * py / px; ys = Rv / py - aq; reg = 'La demande de x, égale à a $p_{y}$/$p_{x}$ = ' + fr(xs, 2) + ', ne dépend pas du revenu (' + (quasiSeul ? 'a = ' + fr(aq, 1) : 'a = 30α') + ') : tout supplément de revenu est consacré au bien y. Il n’y a pas d’effet de revenu sur x.'; }
         else { xs = Rv / px; ys = 0; reg = 'Le revenu est trop faible pour atteindre la demande intérieure a $p_{y}$/$p_{x}$ : solution en coin, tout le revenu est consacré au bien x.'; }
         tms = aq / xs;
       }

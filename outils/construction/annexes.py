@@ -134,7 +134,7 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
         for q in p['qrcs']:
             qrcs.append({'id': q['id'], 'titre': re.sub(r'<[^>]+>', '', q['titre']), 'url': p['url'], 'page': p['id'], 'chap': p['chap']['num'], 'vide': q['vide']})
     corps = [f'<h1 class="titre">Questions à réponse courte</h1>',
-             f'<p class="prose">{len(qrcs)} questions corrigées, classées par chapitre. Le mode entraînement tire une question au hasard, lance un minuteur et vous laisse rédiger une problématique et un plan avant de découvrir le corrigé et la grille d’autoévaluation.</p>',
+             # phrase de présentation retirée (demande de l'auteur, 17 décembre 2026, 23 h 28)
              '<p><button type="button" class="b-plein" data-qrc-hasard>Tirer une question au hasard</button></p>']
     for ch in chapitres:
         qs = [q for q in qrcs if q['chap'] == ch['num']]
