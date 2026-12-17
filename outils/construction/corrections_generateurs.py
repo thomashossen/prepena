@@ -287,6 +287,16 @@ CORR = {
          "The contractual analysis is as follows: ${condPaieText.replace(/^this means that /i, '')}.", 1),
     ],
     'der2': [
+        # arbre binomial : il débordait du cadre (800 px fixes). Largeur logique selon le nombre de pas, puis mise à
+        # l'échelle sur la colonne disponible (au moins 60 %, défilement horizontal au-delà) ; hauteur accrue pour que
+        # les nœuds terminaux ne se chevauchent pas (demande de l'auteur, 17 décembre 2026)
+        ("let w = 800;",
+         "let largeurDispo = ((document.getElementById('context-text') || document.body).clientWidth || 800) - 110;\n    let w = n === 3 ? 720 : (n === 2 ? 620 : 520);\n    let k = Math.max(0.6, Math.min(1, largeurDispo / w));", 1),
+        ("let h = n === 1 ? 250 : (n === 2 ? 350 : 450);", "let h = n === 1 ? 250 : (n === 2 ? 380 : 540);", 1),
+        ("function getX_px(t, n) { return 100 + (t / n) * (w - 200); }",
+         "function getX_px(t, n) { return 64 + (t / n) * (w - 128); }", 1),
+        ('let treeHtml = `<div class="tree-container" style="height: ${h}px; max-width:${w}px;">` + svgLines + nodesHtml + `</div>`;',
+         'let treeHtml = `<div style="overflow-x:auto; overflow-y:hidden; max-width:100%; margin:2rem 0;"><div style="width:${Math.round(w * k)}px; height:${Math.round(h * k)}px; margin:0 auto;"><div class="tree-container" style="height:${h}px; width:${w}px; max-width:none; margin:0; overflow:visible; transform:scale(${k}); transform-origin:0 0;">` + svgLines + nodesHtml + `</div></div></div>`;', 1),
         ("Déterminer la probabilité risque-neutre et vérifiez l'absence", "Déterminer la probabilité risque-neutre et vérifier l'absence", 2),
         ("arbre binomial à ${p.n} pas d'évolution indépendants (chaque pas", "arbre binomial à ${p.n} pas d'évolution${p.n > 1 ? ' indépendants' : ''} (chaque pas", 1),
         ("binomial tree with ${p.n} independent evolution steps (each step", "binomial tree with ${p.n} ${p.n > 1 ? 'independent evolution steps' : 'evolution step'} (each step", 1),

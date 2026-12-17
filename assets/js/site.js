@@ -342,18 +342,13 @@
       if (k.classList.contains('trop-large') || k.getBoundingClientRect().width > dispo + 1) k.classList.add('trop-large');
     });
   }
-  /* formules centrées trop larges : réduction (jusqu'à 70 %), puis défilement aligné à gauche */
+  /* formules centrées trop larges : même taille que les autres (jamais réduites), défilement horizontal aligné à gauche
+     (demande de l'auteur, 17 décembre 2026 : toutes les lignes mathématiques à la même taille, sélectionnables) */
   function displays() {
     document.querySelectorAll('main .katex-display').forEach(function (d) {
       var k = d.querySelector(':scope > .katex');
       if (!k) return;
-      k.style.fontSize = '';
-      d.classList.remove('deborde');
-      var cw = d.clientWidth, sw = d.scrollWidth;
-      if (!cw || sw <= cw + 1) return;
-      var f = Math.max(0.7, (cw - 2) / sw);
-      k.style.fontSize = (parseFloat(getComputedStyle(k).fontSize) * f).toFixed(2) + 'px';
-      if (d.scrollWidth > d.clientWidth + 1) d.classList.add('deborde');
+      d.classList.toggle('deborde', d.scrollWidth > d.clientWidth + 1);
     });
   }
   function tout() { largeurs(); displays(); }
@@ -362,39 +357,76 @@
   window.addEventListener('resize', tout);
   document.addEventListener('toggle', function (e) { if (e.target.tagName === 'DETAILS' && e.target.open) displays(); }, true);
 })();
-/* ---------- problèmes intégrés : numéro dans l'adresse, hauteur ---------- */
+/* ---------- problèmes intégrés : barre sur la ligne de l'étiquette, numéro dans l'adresse, hauteur ---------- */
 (function () {
   'use strict';
   var boites = Array.prototype.slice.call(document.querySelectorAll('.probleme[data-gen]'));
   if (!boites.length) return;
   var url = new URL(location.href);
   var n = url.searchParams.get('n');
+  var nivUrl = url.searchParams.get('niv');
   var cible = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  function copie(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    return new Promise(function (ok, ko) {
+      var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand('copy')) ok(); else ko(); } catch (e) { ko(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  function adresse(b) {
+    var u = new URL(location.href);
+    var v = (b.querySelector('.pb-n').value || '').trim();
+    if (/^\d+$/.test(v)) u.searchParams.set('n', v); else u.searchParams.delete('n');
+    var sel = b.querySelector('.pb-niv'), g = b.querySelector('.pb-g-niv');
+    if (sel && g && !g.hidden && sel.selectedIndex > 0) u.searchParams.set('niv', sel.value); else u.searchParams.delete('niv');
+    u.hash = b.id;
+    return u.toString();
+  }
+  function noter(b) { try { history.replaceState(null, '', adresse(b)); } catch (e) { } }
   boites.forEach(function (b, i) {
     var f = b.querySelector('iframe');
     var src = f.getAttribute('data-src');
     var actif = (cible === b) || (!cible && i === 0);
-    if (n && /^\d+$/.test(n) && actif) src += '&n=' + n;
+    var inp = b.querySelector('.pb-n'), sel = b.querySelector('.pb-niv');
+    if (n && /^\d+$/.test(n) && actif) { src += '&n=' + n; inp.value = n; }
+    if (nivUrl && /^[\w-]+$/.test(nivUrl) && actif) src += '&niv=' + nivUrl;
     f.src = src;
+    function dire(m) { try { f.contentWindow.postMessage(m, '*'); } catch (e) { } }
+    function generer() { var v = (inp.value || '').trim(); if (/^\d+$/.test(v)) { dire({ kitGenerate: v }); noter(b); } }
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); generer(); } });
+    inp.addEventListener('change', generer);
+    b.querySelector('.pb-autre').addEventListener('click', function () { dire({ kitAutre: 1 }); });
+    if (sel) sel.addEventListener('change', function () { dire({ kitNiv: sel.value }); noter(b); });
+    b.querySelector('.pb-pdf').addEventListener('click', function () { dire({ kitPdf: 1 }); });
+    b.querySelector('.pb-word').addEventListener('click', function () { dire({ kitWord: 1 }); });
+    var lien = b.querySelector('.pb-lien');
+    lien.addEventListener('click', function () {
+      var t = adresse(b);
+      copie(t).then(function () { lien.textContent = 'Lien copié'; lien.classList.add('pb-ok'); },
+                    function () { window.prompt('Adresse de cet énoncé :', t); })
+        .then(function () { setTimeout(function () { lien.textContent = 'Copier le lien'; lien.classList.remove('pb-ok'); }, 1600); });
+    });
   });
   window.addEventListener('message', function (ev) {
     var d = ev.data || {};
     boites.forEach(function (b) {
       var f = b.querySelector('iframe');
       if (ev.source !== f.contentWindow) return;
-      if (d.kitHeight) f.style.height = Math.max(400, Math.min(d.kitHeight + 8, 20000)) + 'px';
-      if (d.kitSeed && /^\d+$/.test(String(d.kitSeed))) {
-        /* numéro de l'énoncé dans l'adresse de la page (et du lien plein écran) pour retrouver l'exercice */
-        var u = new URL(location.href);
-        u.searchParams.set('n', d.kitSeed);
-        u.hash = b.id;
-        try { history.replaceState(null, '', u.toString()); } catch (e) { }
-        var plein = b.querySelector('.probleme-plein');
-        if (plein) {
-          var pu = new URL(plein.href, location.href);
-          pu.searchParams.set('n', d.kitSeed);
-          plein.href = pu.toString();
+      if (d.kitHeight) f.style.height = Math.max(60, Math.min(Math.ceil(d.kitHeight) + 2, 20000)) + 'px';
+      var inp = b.querySelector('.pb-n');
+      if (d.kitNiveaux && d.kitNiveaux.length) {
+        var sel = b.querySelector('.pb-niv'), g = b.querySelector('.pb-g-niv');
+        if (sel && !sel.options.length) {
+          d.kitNiveaux.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = String(o[1]).replace(/\s*\(.*\)\s*$/, ''); op.title = o[1]; sel.appendChild(op); });
+          g.hidden = false;
         }
+        if (sel && d.kitNivVal !== undefined) sel.value = d.kitNivVal;
+      }
+      if (d.kitSeed && /^\d+$/.test(String(d.kitSeed))) {
+        if (document.activeElement !== inp) inp.value = d.kitSeed;
+        if (!d.kitPret) noter(b);
       }
     });
   });

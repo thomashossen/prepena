@@ -339,7 +339,7 @@ Q = {
      ["Une confusion entre dette publique et dette privée", "L’oubli des États-Unis dans l’échantillon", "Une erreur de conversion monétaire"],
      "Corrigée, la croissance au-delà de 90 % remonte à 2,2 % : il n’existe pas de seuil universel."),
 ],
-'5.3.1.1': [
+'5.3.2.1': [
     ("Qui a formalisé le modèle IS/LM ?",
      "John Hicks, en 1937",
      ["John Maynard Keynes dans la Théorie générale", "Milton Friedman en 1968", "Robert Solow en 1956"],
@@ -365,7 +365,7 @@ Q = {
      ["Il accroît le multiplicateur", "Il n’a aucun effet sur le multiplicateur", "Il rend le multiplicateur négatif"],
      "Le multiplicateur vaut 1/[1 − c1(1 − t1)] en l’absence d’effet de taux."),
 ],
-'5.3.1.2': [
+'5.3.2.2': [
     ("Qu’est-ce que l’effet d’éviction dans le modèle IS/LM ?",
      "La hausse du taux d’intérêt provoquée par la relance budgétaire réduit l’investissement privé",
      ["La baisse des impôts qui réduit la consommation", "La hausse des prix qui réduit les exportations", "La baisse du taux d’intérêt qui réduit l’épargne"],
@@ -391,7 +391,7 @@ Q = {
      ["Elle empêche toute hausse des taux", "Elle oblige l’État à équilibrer son budget", "Elle supprime l’effet d’éviction"],
      "Un équilibre coopératif permettrait, à activité identique, moins de déficit et moins de taux."),
 ],
-'5.3.1.3': [
+'5.3.2.3': [
     ("D’où provient la courbe d’offre agrégée (AS) dans le modèle WS-PS ?",
      "De la fixation des prix par marge sur les salaires et de la négociation salariale, sensible au chômage",
      ["De l’équilibre du marché de la monnaie", "De la seule politique budgétaire", "Des exportations nettes"],
@@ -417,7 +417,7 @@ Q = {
      ["La production et les prix augmentent ensemble", "La production et les prix baissent ensemble", "Les prix baissent et la production augmente"],
      "Il réduit aussi la production naturelle, ce qui place les autorités devant un dilemme."),
 ],
-'5.3.2.1': [
+'5.3.3.1': [
     ("Dans le modèle travail-loisir, quelle condition caractérise l’optimum intérieur ?",
      "Le taux marginal de substitution du loisir à la consommation égale le salaire réel",
      ["Le salaire nominal égale le prix des biens", "L’utilité marginale du loisir est nulle", "Le revenu non salarial égale le salaire"],
@@ -443,7 +443,7 @@ Q = {
      ["La hausse a détruit un tiers des emplois", "Le salaire minimum a été supprimé", "Les salaires ont baissé"],
      "Ce résultat s’interprète par le monopsone ; il ne s’extrapole pas à un salaire minimum déjà élevé."),
 ],
-'5.3.2.2': [
+'5.3.3.2': [
     ("Selon la définition du BIT, qui est chômeur ?",
      "Une personne sans emploi la semaine de référence, disponible sous deux semaines et ayant cherché activement un emploi dans le mois",
      ["Toute personne inscrite à France Travail", "Toute personne qui travaille à temps partiel", "Toute personne sans emploi, qu’elle cherche ou non"],
@@ -469,7 +469,7 @@ Q = {
      ["Les indemnités n’ont aucun effet sur la durée du chômage", "Le chômage est toujours volontaire", "L’indemnisation doit être supprimée"],
      "Les ménages contraints acceptent sinon trop vite un mauvais emploi faute de pouvoir lisser leur consommation."),
 ],
-'5.3.2.3': [
+'5.3.3.3': [
     ("Pourquoi la législation de protection de l’emploi a-t-elle un effet ambigu sur le niveau du chômage ?",
      "Elle réduit les licenciements mais aussi les embauches, l’employeur anticipant le coût d’une séparation future",
      ["Elle augmente toujours le chômage", "Elle supprime toujours le chômage", "Elle n’a aucun effet sur les flux d’emploi"],
@@ -495,7 +495,7 @@ Q = {
      ["Les contrats aidés du secteur non marchand", "Les subventions générales à l’embauche", "Les préretraites"],
      "Il agit sur l’appariement et échappe largement aux effets d’aubaine."),
 ],
-'5.3.3.1': [
+'5.3.4.1': [
     ("Quels sont les trois canaux des externalités marshalliennes ?",
      "Un marché du travail dense, des fournisseurs spécialisés et la circulation locale des connaissances",
      ["Les impôts, les subventions et les douanes", "Le climat, le relief et les ressources", "La monnaie, le crédit et l’épargne"],
@@ -521,7 +521,7 @@ Q = {
      ["Elles ont créé massivement des emplois nets", "Elles ont fait fuir toutes les entreprises", "Elles n’ont attiré aucune entreprise"],
      "Le gain local surestime le gain collectif : la concurrence territoriale peut être un jeu à somme nulle."),
 ],
-'5.3.3.2': [
+'5.3.4.2': [
     ("Quel échelon la loi NOTRe (2015) a-t-elle désigné comme chef de file du développement économique ?",
      "La région, seule compétente pour définir les régimes d’aides aux entreprises",
      ["La commune", "Le département", "L’État déconcentré"],
@@ -547,7 +547,7 @@ Q = {
      ["Une baisse continue du coût des spectacles", "Une hausse de la productivité des musiciens", "Une baisse des subventions culturelles"],
      "Maintenir une programmation constante exige alors une subvention croissante en termes réels."),
 ],
-'5.3.3.3': [
+'5.3.4.3': [
     ("Que mesure l’indice d’inadéquation de Şahin et al. (2014) ?",
      "L’écart entre les embauches observées et celles qu’une allocation optimale des chômeurs entre marchés locaux permettrait",
      ["Le taux de chômage des jeunes", "La différence entre salaires régionaux", "Le nombre d’emplois vacants"],
@@ -733,7 +733,7 @@ Q.update({
      ["La privatisation des hôpitaux publics", "La suppression de l’assurance maladie obligatoire", "Le passage au paiement à l’acte"],
      "Le droit aux soins est désormais attaché à la résidence, et non plus au travail."),
 ],
-'5.4.3.1': [
+'5.4.4.1': [
     ("Que mesure le coefficient ρ de la fonction de gains de Mincer ?",
      "Le rendement d’une année d’études supplémentaire, estimé entre 7 et 10 %",
      ["L’effet de l’expérience sur le salaire", "Le taux de chômage des diplômés", "La part des dépenses d’éducation dans le PIB"],
@@ -759,7 +759,7 @@ Q.update({
      ["La relation entre croissance et inflation", "L’évolution des prix immobiliers", "La relation entre éducation et santé"],
      "En France, 12 % seulement des enfants du quintile inférieur atteignent le quintile supérieur."),
 ],
-'5.4.3.2': [
+'5.4.4.2': [
     ("Pourquoi une baisse des taux d’intérêt réels peut-elle provoquer une forte hausse des prix immobiliers ?",
      "Parce que le prix d’équilibre est inversement proportionnel au coût d’usage, dont le taux est une composante",
      ["Parce qu’elle augmente les loyers à proportion", "Parce qu’elle réduit l’offre de logements", "Parce qu’elle augmente les droits de mutation"],
@@ -785,7 +785,7 @@ Q.update({
      ["La demande, en baisse durable", "Le niveau des loyers sociaux", "Le nombre d’agences immobilières"],
      "Le zéro artificialisation nette et la suppression de la taxe d’habitation pèsent sur l’offre foncière."),
 ],
-'5.4.3.3': [
+'5.4.4.3': [
     ("Quelle distinction faut-il opérer pour analyser la pression sur la ressource en eau ?",
      "Entre prélèvements (dont 83 % sont restitués) et consommation nette, dominée par l’agriculture",
      ["Entre eau douce et eau salée seulement", "Entre eau du robinet et eau en bouteille", "Entre eaux de surface et eaux de pluie"],
@@ -811,7 +811,7 @@ Q.update({
      ["Distribuer l’eau gratuitement sans limite", "Interdire toute agriculture irriguée", "Privatiser toutes les nappes"],
      "Le conflit de Sainte-Soline pose la question d’adapter la ressource au modèle agricole ou l’inverse."),
 ],
-'5.4.4.1': [
+'5.4.3.1': [
     ("Quel montant d’investissement supplémentaire annuel le rapport Draghi (2024) juge-t-il nécessaire pour l’Union ?",
      "750 à 800 Md€ par an, soit environ 4,7 % du PIB",
      ["50 Md€ par an", "2 000 Md€ par an", "1 % du PIB par an"],
@@ -837,7 +837,7 @@ Q.update({
      ["44,6 € la tonne", "25 € la tonne", "1 000 € la tonne"],
      "775 € en 2050 ; la composante carbone des taxes françaises est gelée à 44,6 €/t depuis 2018."),
 ],
-'5.4.4.2': [
+'5.4.3.2': [
     ("Que traduit l’identité I = S + (M − X) ?",
      "L’investissement est financé par l’épargne nationale ou par l’épargne étrangère (déficit courant)",
      ["L’investissement est toujours égal aux exportations", "L’épargne dépend du taux de change", "Les importations financent la consommation"],
@@ -863,7 +863,7 @@ Q.update({
      ["Parce qu’elles sont interdites aux États", "Parce qu’elles rapportent plus que les autres obligations", "Parce qu’elles financent les énergies fossiles par définition"],
      "Leur apport principal tient à la transparence sur l’usage des fonds."),
 ],
-'5.4.4.3': [
+'5.4.3.3': [
     ("Quel est le solde primaire qui stabilise le ratio de dette publique ?",
      "s* = (r − g) d",
      ["s* = (g − r) / d", "s* = r × d", "s* = 3 % du PIB"],

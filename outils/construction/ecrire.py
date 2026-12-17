@@ -82,6 +82,23 @@ def placer_figures(h):
     return h, mises
 
 
+def bloc_probleme(code, titre, r):
+    """Carte d'un problème, sur le modèle des exercices. Sur la ligne de l'étiquette « Problème » : numéro de l'énoncé,
+    autre énoncé, niveau (si le générateur en a), copier le lien, PDF, Word (assets/js/site.js) ; puis le titre et le
+    générateur, réduit à l'énoncé numéroté et au corrigé déroulable (demandes de l'auteur, 17 décembre 2026)."""
+    return (f'<section class="probleme" id="probleme-{code}" data-gen="{code}">'
+            f'<div class="probleme-tete"><span class="bloc-lab">Problème</span><span class="pb-outils">'
+            f'<label class="pb-g">N°<input class="pb-n" type="text" inputmode="numeric" value="1" aria-label="Numéro de l’énoncé"></label>'
+            f'<button type="button" class="pb-autre" title="Tirer un autre énoncé" aria-label="Tirer un autre énoncé">⟳</button>'
+            f'<label class="pb-g pb-g-niv" hidden>Niveau<select class="pb-niv" aria-label="Niveau"></select></label>'
+            f'<span class="pb-sep" aria-hidden="true"></span>'
+            f'<button type="button" class="pb-lien">Copier le lien</button>'
+            f'<button type="button" class="pb-pdf" title="Exporter en PDF">PDF</button>'
+            f'<button type="button" class="pb-word" title="Exporter en Word">Word</button></span></div>'
+            f'<h4 class="bloc-titre probleme-titre">{titre}</h4>'
+            f'<iframe title="Problème : {titre}" loading="lazy" data-src="{r}generateurs/{code}.html?embed=1"></iframe></section>')
+
+
 def page_cours(p, prec, suiv, bib, maths):
     url = p['url']
     r = racine_de(url)
@@ -89,7 +106,11 @@ def page_cours(p, prec, suiv, bib, maths):
     corps = [f'<div class="prose">{p["intro_h"]}']
     sur = []
     i = 0
-    for t, h in p['parties_h']:
+    import placement_problemes
+    apres = {}
+    for code, titre in p.get('problemes', []):
+        apres.setdefault(placement_problemes.partie_de(p, code), []).append((code, titre))
+    for k, (t, h) in enumerate(p['parties_h']):
         if re.sub(r'<[^>]+>', '', t).strip().lower() == 'points à retenir':
             # les points à retenir ne sont jamais numérotés, et la partie n'a pas de titre : seul reste le
             # cadre « À retenir », comme au chapitre 1 (demandes de l'auteur, 16 décembre 2026, 14 h 53 et 18 h 52)
@@ -99,18 +120,21 @@ def page_cours(p, prec, suiv, bib, maths):
         n = f'{p["id"]}.{i}'
         corps.append(f'<h2 id="p{i}"><span class="n">{n}</span> {t}</h2>{h}')
         sur.append(f'<a href="#p{i}"><span class="n">{n}</span>{t}</a>')
+        if apres.get(k):
+            # problème placé juste après la partie qui traite ses notions (étape 4 quater, 17 décembre 2026)
+            corps.append('</div>' + ''.join(bloc_probleme(c, ti, r) for c, ti in apres[k]) + '<div class="prose">')
+            sur.extend(f'<a class="sur-prob" href="#probleme-{c}">Problème · {ti}</a>' for c, ti in apres[k])
     corps.append('</div>')
     if p.get('extras_h'):
         corps.append(f'<div class="prose">{p["extras_h"]}</div>')
         for sel, lab in (('class="comprehension"', 'Questions de compréhension'), ('class="entrainement"', 'Entraînement'), ('class="exercices-fin"', 'Exercices')):
             if sel in p['extras_h']:
                 sur.append(f'<a href="#{ {"Questions de compréhension": "comprehension", "Entraînement": "entrainement", "Exercices": "exercices"}[lab] }">{lab}</a>')
-    for code, titre in p.get('problemes', []):
-        corps.append(f'<section class="probleme" id="probleme-{code}" data-gen="{code}"><div class="probleme-tete"><span class="lab">Problème</span>'
-                     f'<span class="probleme-titre">{titre}</span><a class="probleme-plein" href="{r}generateurs/{code}.html" target="_blank" rel="noopener">Plein écran</a></div>'
-                     f'<iframe title="Problème : {titre}" loading="lazy" data-src="{r}generateurs/{code}.html?embed=1"></iframe></section>')
-    if p.get('problemes'):
-        sur.append(f'<a href="#probleme-{p["problemes"][0][0]}">Problème{"s" if len(p["problemes"]) > 1 else ""}</a>')
+    restants = apres.get(None, [])
+    for code, titre in restants:
+        corps.append(bloc_probleme(code, titre, r))
+    if restants:
+        sur.append(f'<a href="#probleme-{restants[0][0]}">Problème{"s" if len(restants) > 1 else ""}</a>')
     # notes : ne garder que celles dont l'appel figure dans la page (un exercice remplacé par un problème emporte ses notes), renumérotées
     texte = ''.join(corps)
     presents = [int(k) for k in re.findall(r'id="appel-(\d+)"', texte)]
@@ -165,7 +189,7 @@ def page_chapitre(ch, bib, maths, premiere):
     url = ch['url']
     r = racine_de(url)
     h = [f'<main class="contenu" id="contenu" data-page="{url}"><div class="fil"><a href="{r}index.html">Cours</a></div>',
-         f'<h1 class="titre"><span class="n">Chapitre {ch["num"]}</span> {esc(ch["titre"])}</h1><div class="prose">{ch["intro_h"]}</div>']
+         f'<h1 class="titre"><span class="n">Chapitre {ch["num"]}</span> {esc(ch["titre"])}</h1><div class="prose">{ch["intro_h"]}</div>', ch.get('chiffres_h', '')]
     for se in ch['sections']:
         h.append(f'<h2 id="sec-{se["id"].replace(".", "-")}"><span class="n">{se["id"]}</span> {se["titre_h"]}</h2><div class="prose">{se["intro_h"]}</div>')
         for su in se['sous']:

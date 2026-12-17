@@ -17,6 +17,16 @@ AMBIGUS = {
 }
 
 
+
+def _titre_js(h):
+    """Titre en texte brut pour les données JavaScript (sommaire, recherche) : balises retirées ; une formule non
+    rendue (marqueur \\x00Mn\\x00) ne doit jamais apparaître, on la signale et on la retire."""
+    t = re.sub(r'<[^>]+>', '', h)
+    if '\x00' in t:
+        print('avertissement : formule dans un titre de partie ou de page, retirée des données JavaScript :', repr(t))
+        t = re.sub(r'\x00M\d+\x00', '', t).replace('\x00', '')
+    return t
+
 def nom_famille(nom):
     parts = nom.replace('N. Gregory', 'Gregory').split()
     if nom in ('Xénophon', 'Platon', 'Aristote'):
@@ -247,11 +257,17 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
 
     # ---------- pages en préparation ----------
     prep = {
-        'chiffres-clefs.html': ('Chiffres clefs', 'chiffres', 'Les chiffres à connaître pour les copies, datés de décembre 2026 et sourcés (croissance, inflation, emploi, finances publiques, monnaie, commerce extérieur, inégalités). Cette rubrique est en cours de rédaction.'),
         'chronologie.html': ('Chronologie', 'chronologie', 'Une frise des auteurs, des courants de pensée et des grands faits économiques, de l’Antiquité à nos jours. Cette rubrique est en cours de construction.'),
     }
     for url, (t, act, txt) in prep.items():
         ecrire_fichier(base, url, page_simple(url, t, f'<h1 class="titre">{t}</h1><p class="prose">{txt}</p>', act))
+    # ---------- chiffres clefs (étape 6) ----------
+    import chiffres_clefs
+    from ecrire import bibliographie as _biblio
+    cc = chiffres_clefs.page(ctx.chiffres, pages, chapitres, ctx.chiffres_cites, bib, _biblio, esc)
+    ecrire_fichier(base, 'chiffres-clefs.html', page_simple('chiffres-clefs.html', 'Chiffres clefs', maths(cc), 'chiffres',
+                   'Les chiffres à connaître pour les copies de concours, classés par thème, datés et sourcés.',
+                   scripts=('assets/js/concours-donnees.js', 'assets/js/chiffres-clefs.js'), katex=True))
 
     # ---------- annales ----------
     import annales, pickle
@@ -358,8 +374,8 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
 
     # ---------- données pour le JavaScript ----------
     donnees = {
-        'pages': [{'u': p['url'], 'i': p['id'], 't': re.sub(r'<[^>]+>', '', p['titre_h']), 'c': p['chap']['num'],
-                   'p': [re.sub(r'<[^>]+>', '', t) for t, _ in p['parties_h']]} for p in pages],
+        'pages': [{'u': p['url'], 'i': p['id'], 't': _titre_js(p['titre_h']), 'c': p['chap']['num'],
+                   'p': [_titre_js(t) for t, _ in p['parties_h']]} for p in pages],
         'chapitres': [{'n': ch['num'], 't': ch['titre'], 'u': ch['url'], 'prepa': ch['prepa']} for ch in chapitres],
         'qrc': [q for q in qrcs if not q['vide']],
         'auteurs': [{'n': a['nom'], 'u': f'auteurs/{a["slug"]}.html', 'd': a['dates']} for a in auteurs],

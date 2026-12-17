@@ -456,6 +456,43 @@ html.kit-plein .enum-list > li, html.kit-plein .card-body > p, html.kit-plein .s
 html.kit-plein .calc-box p, html.kit-plein .calc-box li { font-size: 18px !important; line-height: 31px !important; }
 html.kit-plein .context-block { background: transparent !important; border-left: 3px solid #8A1E2C !important; padding: .2rem 0 .2rem 1.1rem !important; }</style>
 <link rel="stylesheet" href="../assets/css/generateur-theme.css">
+<style>
+/* --- Prép'ENA : problème intégré dans une page du cours, présentation sobre (17 décembre 2026) --- */
+[data-k="k-work"] { display: none !important; }
+html.kit-embed header, html.kit-embed #welcome, html.kit-embed #ex-area > .top-bar { display: none !important; }
+html.kit-embed main { padding: 0 !important; }
+html.kit-embed, html.kit-embed body, html.kit-embed main { background: #FFFDF8 !important; }
+html.kit-embed .card-header { display: none !important; }
+html.kit-embed .card-body > :first-child { margin-top: 0 !important; }
+.kit-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 14px; padding: 0 0 10px; border-bottom: 1px solid #D9D2C3;
+  font-family: 'Public Sans', system-ui, sans-serif; font-size: 13.5px; line-height: 1.3; color: #5E584F; }
+.kit-barre .kit-g { display: inline-flex; align-items: center; gap: 7px; margin: 0; font-weight: 500; }
+.kit-barre #seed-input { width: 78px !important; min-width: 0 !important; height: 30px !important; padding: 0 8px !important; border: 1px solid #CFC6B4 !important;
+  border-radius: 0 !important; background: #FFFDF8 !important; font: 500 14px 'Public Sans', system-ui, sans-serif !important; color: #1D1B18 !important; box-shadow: none !important; margin: 0 !important; }
+.kit-barre #seed-input::-webkit-inner-spin-button, .kit-barre #seed-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.kit-barre #seed-input { -moz-appearance: textfield; appearance: textfield; }
+.kit-barre select { height: 30px !important; padding: 0 6px !important; border: 1px solid #CFC6B4 !important; border-radius: 0 !important; background-color: #FFFDF8 !important;
+  font: 14px 'Public Sans', system-ui, sans-serif !important; color: #1D1B18 !important; width: auto !important; max-width: 230px; margin: 0 !important; }
+.kit-barre button { background: none !important; border: 0 !important; padding: 2px 0 !important; margin: 0 !important; height: auto !important; box-shadow: none !important;
+  color: #8A1E2C !important; font: 600 13.5px 'Public Sans', system-ui, sans-serif !important; cursor: pointer; }
+.kit-barre button:hover, .kit-barre button:focus-visible { color: #5E1320 !important; }
+.kit-barre button.kit-tirer { font-size: 20px !important; line-height: 1 !important; padding: 0 2px !important; margin-left: -6px !important; }
+.kit-barre .kit-esp { flex: 1 1 auto; }
+.kit-barre button.kit-ok { color: #5E584F !important; font-weight: 500 !important; }
+html.kit-embed .sol-toggle-wrap { display: block !important; margin: 22px 0 0 !important; padding: 8px 0 0 !important; border: 0 !important; border-top: 1px solid #D9D2C3 !important; text-align: left !important; }
+html.kit-embed .sol-toggle-wrap .btn-toggle { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; top: 0 !important;
+  box-shadow: none !important; color: #8A1E2C !important; font: 600 15px 'Public Sans', system-ui, sans-serif !important; cursor: pointer; }
+html.kit-embed #sol-card { border: 0 !important; margin-top: 6px !important; }
+/* pastilles numérotées centrées sur la hauteur d'x de la première ligne, et non sur la boîte de ligne (≈ 3 px plus haut) */
+#ex-area :is(ul.event-list, ol.q-list, ol.kit-list, ol.enum-list, ul.enum-list) > li::before,
+#sol-content :is(ul.event-list, ol.q-list, ol.kit-list, ol.enum-list, ul.enum-list) > li::before { transform: translateY(3px); }
+#ex-area :is(ol.enum-sublist, ol.sub-list) > li::before, #sol-content :is(ol.enum-sublist, ol.sub-list) > li::before { transform: translateY(7px); }
+#sol-content .kt .rn, #sol-content .kt .rv { margin-top: 3px; }
+html.kit-embed .sol-toggle-wrap .btn-toggle::before { display: none !important; content: none !important; }
+html.kit-embed .sol-toggle-wrap .btn-toggle:hover { text-decoration: none !important; color: #5E1320 !important; }
+html.kit-embed #events-list, html.kit-embed .event-list, html.kit-embed ol.q-list { margin-top: 14px !important; }
+html.kit-embed #pdf-modal { top: 48px !important; transform: translateX(-50%) !important; }
+</style>
 </head>
 <body>
 
@@ -2469,9 +2506,14 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       try { window.parent.postMessage({ kitSeed: s }, '*'); } catch (e) {}
     }
   }
+  function hauteurContenu() {
+    var m = document.querySelector('main') || document.body;
+    var cs = getComputedStyle(document.body);
+    return Math.ceil(m.getBoundingClientRect().bottom + (window.scrollY || 0) + (parseFloat(cs.paddingBottom) || 0) + (parseFloat(cs.marginBottom) || 0));
+  }
   function postHeight() {
     if (!EMBED || window.parent === window) return;
-    var h = Math.ceil(document.documentElement.scrollHeight);
+    var h = hauteurContenu();
     try { window.parent.postMessage({ kitHeight: h }, '*'); } catch (e) {}
   }
   function start() {
@@ -2622,8 +2664,38 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
     });
   }
+  /* ponctuation collée aux formules (demande de l'auteur, 17 décembre 2026) : ni point, virgule ou deux-points
+     orphelin en début de ligne après une formule, ni parenthèse ouvrante isolée en fin de ligne avant elle ; une espace
+     ordinaire parasite avant le point, la virgule ou la parenthèse fermante est supprimée, celle qui précède « ; : ! ? % »
+     devient insécable */
+  function ponctuation(racine) {
+    racine.querySelectorAll('mjx-container:not([display="true"]):not([data-ponct])').forEach(function (m) {
+      m.setAttribute('data-ponct', '1');
+      if (!m.parentNode || m.closest('svg')) return;
+      var apres = m.nextSibling, avant = m.previousSibling, fin = '', debut = '';
+      if (apres && apres.nodeType === 3) {
+        var r = /^([ \u00a0\u202f]*)([.,;:!?\u2026)\]\u00bb%]+)/.exec(apres.data);
+        if (r) {
+          fin = (r[1].length && /^[;:!?\u00bb%]/.test(r[2]) ? '\u00a0' : '') + r[2];
+          apres.data = apres.data.slice(r[0].length);
+        }
+      }
+      if (avant && avant.nodeType === 3) {
+        var s = /([(\[\u00ab][ \u00a0\u202f]*)$/.exec(avant.data);
+        if (s) { debut = s[1].replace(/ /g, '\u00a0'); avant.data = avant.data.slice(0, avant.data.length - s[1].length); }
+      }
+      if (!fin && !debut) return;
+      var sp = document.createElement('span');
+      sp.className = 'kit-insec'; sp.style.whiteSpace = 'nowrap';
+      m.parentNode.insertBefore(sp, m);
+      if (debut) sp.appendChild(document.createTextNode(debut));
+      sp.appendChild(m);
+      if (fin) sp.appendChild(document.createTextNode(fin));
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
+    ponctuation(document);
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
     perspectives(document);
     var mm = document.querySelector('main') || document.body;
@@ -2635,6 +2707,42 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   }
   new MutationObserver(function () { tout(); }).observe(document.documentElement, { childList: true, subtree: true });
   if (document.readyState !== 'loading') tout(); else document.addEventListener('DOMContentLoaded', tout);
+})();
+</script>
+<script>
+(function () {
+  var P = new URLSearchParams(location.search);
+  if (P.get('embed') !== '1') return;
+  var inp = document.getElementById('seed-input'), disp = document.getElementById('seed-disp');
+  var niv = document.getElementById('opt-niveau');
+  var vNiv = P.get('niv');
+  if (niv && vNiv && Array.prototype.some.call(niv.options, function (o) { return o.value === vNiv; })) niv.value = vNiv;
+  function seed() { var s = (disp && disp.textContent || '').trim(); return /^\d+$/.test(s) ? s : (inp && inp.value || '').trim(); }
+  function envoyer(m) { if (window.parent !== window) { try { window.parent.postMessage(m, '*'); } catch (e) { } } }
+  function annoncer() {
+    var m = { kitPret: 1, kitSeed: seed() };
+    if (niv) { m.kitNiveaux = Array.prototype.map.call(niv.options, function (o) { return [o.value, o.textContent.trim()]; }); m.kitNivVal = niv.value; }
+    envoyer(m);
+  }
+  window.addEventListener('message', function (ev) {
+    var d = ev.data || {};
+    if (d.kitAutre && typeof generateExercise === 'function') generateExercise(true);
+    if (d.kitNiv !== undefined && niv) {
+      niv.value = d.kitNiv;
+      if (inp) inp.value = seed();
+      if (typeof generateExercise === 'function') generateExercise(false);
+    }
+    if (d.kitPdf && typeof openPdfModal === 'function') openPdfModal();
+    if (d.kitWord && typeof exportWord === 'function') exportWord();
+  });
+  if (document.readyState === 'complete') setTimeout(annoncer, 200); else window.addEventListener('load', function () { setTimeout(annoncer, 200); });
+  var tg = document.getElementById('toggle-btn'), sc = document.getElementById('sol-card');
+  function etiquette() { if (!tg) return; var t = (sc && sc.classList.contains('visible') ? '\u25BE ' : '\u25B8 ') + 'Corrigé'; if (tg.textContent !== t) tg.textContent = t; }
+  if (tg && window.MutationObserver) {
+    new MutationObserver(etiquette).observe(tg, { childList: true, characterData: true, subtree: true });
+    if (sc) new MutationObserver(etiquette).observe(sc, { attributes: true, attributeFilter: ['class'] });
+    etiquette();
+  }
 })();
 </script>
 </body>

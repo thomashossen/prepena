@@ -4,6 +4,7 @@ import html as _h
 import json
 import math
 import os
+import figures_tiers
 import re
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -386,6 +387,9 @@ def remplacer(h):
     def rempl(m):
         nonlocal js
         cle = m.group(1)
+        if cle in figures_tiers.DESSINS_HTML:
+            js = True
+            return figures_tiers.DESSINS_HTML[cle]()
         if cle in GRAPHES:
             js = True
             nom, params = GRAPHES[cle]
@@ -402,6 +406,9 @@ def remplacer(h):
 
     def rempl_img(m):
         nonlocal js
+        if m.group(1) in figures_tiers.IMAGES_HTML:
+            js = True
+            return figures_tiers.IMAGES_HTML[m.group(1)]()
         if m.group(1) in IMAGES:
             js = True
             nom, params = IMAGES[m.group(1)]
@@ -422,7 +429,20 @@ def remplacer(h):
         return (f'<figure class="fig figure"><div class="figure-seule">{bloc_graphe(nom, params)}</div>'
                 f'<figcaption><span class="fig-num">Figure interactive</span> {_h.escape(legende)}</figcaption></figure>')
     h = re.sub(r'<p[^>]*>\s*@@GRAPHE-([a-z0-9-]+)@@\s*</p>', rempl_marque, h)
-    noms = '|'.join(re.escape(k) for k in IMAGES)
+    noms = '|'.join(re.escape(k) for k in list(IMAGES) + list(figures_tiers.IMAGES_HTML))
     h = re.sub(r'<p>\s*(<img\b[^>]*assets/img/cours/(?:' + noms + r')\.webp"[^>]*/?>)\s*</p>', r'\1', h)
     h = IMG_COURS.sub(rempl_img, h)
+
+    def rempl_eco(m):
+        nonlocal js
+        n = int(m.group(1))
+        if n not in figures_tiers.ECO_HTML:
+            return m.group(0)
+        js = True
+        return figures_tiers.ECO_HTML[n]()
+    h = re.sub(r'<p(?: class="illustration")?>\s*(<img\b[^>]*assets/img/eco/latex-\d+\.svg"[^>]*/?>)\s*</p>', r'\1', h)
+    h = figures_tiers.IMG_ECO.sub(rempl_eco, h)
+    # diagrammes sagittaux présentés par paires (application qui a la propriété, application qui ne l'a pas)
+    sag = r'<div class="gd-tiers gt-sag">.*?</svg></div>'
+    h = re.sub(f'({sag})\\s*({sag})', r'<div class="gt-paire">\1\2</div>', h, flags=re.S)
     return h, js

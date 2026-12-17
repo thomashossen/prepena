@@ -317,7 +317,7 @@ Q.update({
      ["Ils surestiment toujours la croissance", "Ils ignorent la comptabilité nationale", "Ils sont trop petits"],
      "Les comportements dépendent des anticipations, elles-mêmes fonction des règles de politique."),
 ],
-'5.3.4.1': [
+'5.1.4.1': [
     ("Que prédit la fonction de consommation keynésienne pour la propension moyenne à consommer ?",
      "Qu'elle décroît avec le revenu",
      ["Qu'elle est constante", "Qu'elle croît avec le revenu", "Qu'elle est nulle"],
@@ -333,7 +333,7 @@ Q.update({
     ("Selon le modèle de Hall, comment évolue la consommation espérée ?",
      "Elle est égale à la consommation présente : la consommation suit une marche aléatoire",
      ["Elle croît au taux d'intérêt", "Elle suit le revenu courant", "Elle décroît avec l'âge"],
-     "Avec β(1 + r) = 1 et une utilité quadratique, E_t c_{t+1} = c_t."),
+     "Avec β(1 + r) = 1 et une utilité quadratique, E_t[c_{t+1}] = c_t."),
     ("Avec un taux d'intérêt de 3 %, quelle part d'un revenu exceptionnel un ménage conforme au revenu permanent consomme-t-il ?",
      "Moins de 3 %",
      ["La totalité", "La moitié", "Rien du tout"],
@@ -343,7 +343,7 @@ Q.update({
      ["L'absence d'impôts", "La concurrence parfaite", "La stabilité des prix"],
      "L'épargne de précaution joue dans le même sens."),
 ],
-'5.3.4.2': [
+'5.1.4.2': [
     ("Que dit le principe de l'accélérateur ?",
      "L'investissement net est proportionnel à la variation de la production",
      ["L'investissement est proportionnel au niveau des taux d'intérêt", "L'investissement égale l'épargne", "L'investissement suit la masse monétaire"],
@@ -369,7 +369,7 @@ Q.update({
      ["Parce que les taux montent toujours avec l'incertitude", "Parce que l'épargne disparaît", "Parce que les prix baissent"],
      "Dixit et Pindyck ont formalisé cette option d'attente."),
 ],
-'5.3.4.3': [
+'5.1.4.3': [
     ("Quel indice sert de référence à la BCE pour mesurer l'inflation ?",
      "L'indice des prix à la consommation harmonisé (IPCH)",
      ["Le déflateur du PIB", "L'indice des prix de production", "L'inflation sous-jacente"],
@@ -421,7 +421,7 @@ Q.update({
      ["La relance est toujours efficace", "La rigueur est toujours efficace", "Les chocs n'ont pas d'effet durable"],
      "Les relances de 2009 et 2020 ont réussi face à des chocs de demande, celles de 1974 et 1981 ont échoué."),
 ],
-'5.4.5.1': [
+'5.4.3.1': [
     ("Quel article a fondé l'économie de la santé ?",
      "« Uncertainty and the Welfare Economics of Medical Care » de Kenneth Arrow (1963)",
      ["La Richesse des nations d'Adam Smith", "La Théorie générale de Keynes", "Le rapport Beveridge"],
@@ -447,7 +447,7 @@ Q.update({
      ["La loi HPST de 2009", "La loi de financement pour 2024", "Les ordonnances de 1945"],
      "Le numerus clausus existait depuis 1971."),
 ],
-'5.4.5.2': [
+'5.4.3.2': [
     ("Quel mode de financement hospitalier a été introduit en 2004 ?",
      "La tarification à l'activité",
      ["La dotation globale", "Le prix de journée", "Le financement par l'impôt local"],
@@ -473,7 +473,7 @@ Q.update({
      ["D'environ 90 %", "De 0 %", "D'environ −9 %"],
      "Estimation par doubles différences, les cliniques étant déjà payées à l'activité."),
 ],
-'5.4.5.3': [
+'5.4.3.3': [
     ("Qu'est-ce qu'un QALY ?",
      "Une année de vie pondérée par un coefficient de qualité compris entre 0 et 1",
      ["Le coût d'une année d'hospitalisation", "Un indicateur de mortalité infantile", "Le nombre de médecins par habitant"],
@@ -500,3 +500,74 @@ Q.update({
      "L'accès aux soins est largement garanti par l'assurance maladie."),
 ],
 })
+
+Q.update({
+'1.3.2.6': [
+    ("Un prix augmente de 10 % puis baisse de 10 %. Quelle est sa variation totale ?",
+     "Une baisse de 1 %",
+     ["Une variation nulle", "Une hausse de 1 %", "Une baisse de 10 %"],
+     "Les taux se composent : 1.1 × 0.9 = 0.99, soit une baisse de 1 %."),
+    ("Le taux de chômage passe de 7 % à 8 %. Comment décrire correctement cette évolution ?",
+     "Une hausse d'un point, soit environ 14.3 % en valeur relative",
+     ["Une hausse de 1 %", "Une hausse de 8 %", "Une hausse d'un point, soit 1 % en valeur relative"],
+     "La variation d'un taux s'exprime en points ; rapportée au niveau initial, elle vaut 1/7, soit 14.3 %."),
+    ("Comment se compare le taux de croissance annuel moyen à la moyenne arithmétique des taux annuels ?",
+     "Il lui est inférieur ou égal, l'égalité n'ayant lieu que si tous les taux sont égaux",
+     ["Il lui est toujours égal", "Il lui est toujours supérieur", "Il peut lui être supérieur ou inférieur selon l'ordre des taux"],
+     "C'est l'inégalité entre moyenne géométrique et moyenne arithmétique appliquée aux coefficients multiplicateurs."),
+    ("En combien de temps environ une grandeur qui croît de 2 % par an double-t-elle ?",
+     "En 35 ans environ",
+     ["En 50 ans", "En 20 ans", "En 14 ans"],
+     "Selon la règle de 70, le temps de doublement vaut environ 70/2 = 35 ans."),
+    ("Par quel indice de prix faut-il déflater un indice de valeur pour obtenir un indice de volume de Laspeyres ?",
+     "Un indice de prix de Paasche",
+     ["Un indice de prix de Laspeyres", "Un indice de prix de Fisher", "L'indice des prix à la consommation, quel qu'il soit"],
+     "L'indice de valeur est égal au produit du volume de Laspeyres et du prix de Paasche."),
+    ("Un agrégat a trois composantes de poids 0.5, 0.3 et 0.2, qui croissent de 2 %, 0 % et 5 %. Quelle est la croissance de l'agrégat ?",
+     "2 %",
+     ["2.3 %", "7 %", "2.5 %"],
+     "Les contributions valent 0.5 × 2 + 0.3 × 0 + 0.2 × 5 = 2 points."),
+],
+'2.3.2.5': [
+    ("Quel principe impose de rattacher à chaque exercice les charges et les produits qui le concernent ?",
+     "L'indépendance des exercices",
+     ["La permanence des méthodes", "La non-compensation", "Le coût historique"],
+     "Les régularisations d'inventaire en sont l'application directe."),
+    ("Quel coefficient dégressif s'applique à un bien d'une durée normale d'utilisation de cinq ans ?",
+     "1.75",
+     ["1.25", "2.25", "2"],
+     "Les coefficients sont de 1.25 pour trois ou quatre ans, 1.75 pour cinq ou six ans et 2.25 au-delà."),
+    ("Un bien de 10 000 euros est amorti en dégressif sur cinq ans. Quelle est la première annuité, pour une acquisition en début d'exercice ?",
+     "3 500 euros",
+     ["2 000 euros", "1 750 euros", "4 500 euros"],
+     "Le taux dégressif vaut 20 % × 1.75 = 35 %, appliqué à 10 000 euros."),
+    ("Quand passe-t-on de l'amortissement dégressif à l'amortissement linéaire ?",
+     "Dès que l'annuité linéaire calculée sur la durée restante dépasse l'annuité dégressive",
+     ["À mi-parcours de la durée d'utilisation", "Jamais, le dégressif s'applique jusqu'au bout", "Dès que la valeur nette comptable devient inférieure à la moitié de la valeur d'origine"],
+     "Cela se produit dès que la durée restante devient inférieure ou égale à la durée totale divisée par le coefficient."),
+    ("Une créance de 12 000 euros TTC (TVA à 20 %) ne sera recouvrée qu'à 60 %. Quelle dépréciation constater ?",
+     "4 000 euros",
+     ["4 800 euros", "7 200 euros", "6 000 euros"],
+     "La dépréciation se calcule sur le montant hors taxes : 40 % de 10 000 euros."),
+    ("Une prime d'assurance annuelle de 2 400 euros est payée le 1er octobre. Quel est le montant des charges constatées d'avance au 31 décembre ?",
+     "1 800 euros",
+     ["600 euros", "2 400 euros", "1 200 euros"],
+     "Neuf mois sur douze concernent l'exercice suivant : 2 400 × 9/12 = 1 800 euros."),
+],
+})
+
+# Remontées du 17 décembre 2026 (demandes de l'auteur) : les finances publiques (ancienne section 5.5) deviennent la
+# sous-section 5.3.4 et l'économie de la santé (ancienne sous-section, 5.4.3 après l'échange) la page 5.4.2.4 ; chaque
+# nouvelle page reprend deux questions de chacune des anciennes pages qu'elle fusionne.
+def _fusion(choix):
+    return [Q[k][i] for k, ii in choix for i in ii]
+
+
+Q.update({
+    '5.3.1.1': _fusion([('5.5.1.1', (2, 5)), ('5.5.1.2', (1, 2)), ('5.5.1.3', (1, 4))]),
+    '5.3.1.2': _fusion([('5.5.2.1', (2, 3)), ('5.5.2.2', (2, 4)), ('5.5.2.3', (2, 5))]),
+    '5.3.1.3': _fusion([('5.5.3.1', (0, 2)), ('5.5.3.2', (1, 2)), ('5.5.3.3', (1, 3))]),
+    '5.4.2.4': _fusion([('5.4.3.1', (1, 3)), ('5.4.3.2', (2, 5)), ('5.4.3.3', (0, 4))]),
+})
+for _k in [k for k in list(Q) if k.startswith('5.5.') or k in ('5.4.3.1', '5.4.3.2', '5.4.3.3')]:
+    del Q[_k]

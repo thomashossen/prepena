@@ -58,7 +58,7 @@ P1311_CFP = r"""Le concours externe de contrôleur des finances publiques recrut
 
 Le programme de l'option, fixé en annexe de l'arrêté, est proche de celui des sciences économiques et sociales du lycée, approfondi. Il s'ouvre sur des \textbf{techniques quantitatives élémentaires} -- taux de croissance, coefficient multiplicateur, indices, élasticités, propensions, distinctions entre valeur et volume et entre nominal et réel, moyenne, médiane et dispersion, représentations graphiques, courbe de Lorenz et coefficient de Gini --, se poursuit par l'\textbf{accumulation du capital, l'organisation du travail et la croissance} (sources et limites de la croissance, progrès technique, monnaie et financement, fluctuations, politiques de régulation, organisation du travail, progrès technique et emploi) et s'achève sur les \textbf{enjeux de l'ouverture internationale} (commerce international, croissance et développement, système monétaire et financier international, stratégies internationales des entreprises, mondialisation, intégration européenne et nouveaux cadres de l'action publique). La première rubrique signale que les questions courtes peuvent prendre la forme d'exercices: le guide demande alors de présenter les calculs et le raisonnement, et non le seul résultat.
 
-Votre stratégie de révision doit donc combiner trois apprentissages. Le premier est l'\textbf{aisance de calcul}, qui fait gagner un temps précieux: savoir qu'une hausse de 25~\% suivie d'une baisse de 20~\% ramène au point de départ, puisque les coefficients multiplicateurs se multiplient ($1.25\times 0.8=1$); que la croissance en volume se déduit de la croissance en valeur et de celle des prix par le rapport des coefficients, de sorte qu'une hausse du PIB de 3.2~\% en valeur avec un déflateur en hausse de 1.5~\% correspond à une croissance en volume de $\frac{1.032}{1.015}-1$, soit environ 1.7~\%; ou lire une courbe de Lorenz et interpréter un coefficient de Gini, comme l'expliquent la page sur les inégalités économiques et les rappels de statistique descriptive du chapitre 1. Le deuxième est la \textbf{maîtrise de notions précises}, mobilisables en quinze lignes, sur la croissance et ses facteurs, la monnaie, le chômage et la mondialisation, que couvrent les chapitres 4 et 5 et, pour l'ouverture internationale, le chapitre 6. Le troisième est la \textbf{discipline du format}: une définition, un mécanisme, un chiffre daté et sourcé, un exemple, sans introduction ni conclusion formelles, selon la méthode des questions à réponse courte exposée plus loin. Le candidat qui hésite entre deux options doit savoir que l'option \og comptabilité et analyse financière\fg{} porte, pour une large part, sur la comptabilité générale (partie double, TVA, inventaire), que ce cours ne traite pas.
+Votre stratégie de révision doit donc combiner trois apprentissages. Le premier est l'\textbf{aisance de calcul}, qui fait gagner un temps précieux: savoir qu'une hausse de 25~\% suivie d'une baisse de 20~\% ramène au point de départ, puisque les coefficients multiplicateurs se multiplient ($1.25\times 0.8=1$); que la croissance en volume se déduit de la croissance en valeur et de celle des prix par le rapport des coefficients, de sorte qu'une hausse du PIB de 3.2~\% en valeur avec un déflateur en hausse de 1.5~\% correspond à une croissance en volume de $\frac{1.032}{1.015}-1$, soit environ 1.7~\%; ou lire une courbe de Lorenz et interpréter un coefficient de Gini, comme l'expliquent la page sur les inégalités économiques et les rappels de statistique descriptive du chapitre 1. Le deuxième est la \textbf{maîtrise de notions précises}, mobilisables en quinze lignes, sur la croissance et ses facteurs, la monnaie, le chômage et la mondialisation, que couvrent les chapitres 4 et 5 et, pour l'ouverture internationale, le chapitre 6. Le troisième est la \textbf{discipline du format}: une définition, un mécanisme, un chiffre daté et sourcé, un exemple, sans introduction ni conclusion formelles, selon la méthode des questions à réponse courte exposée plus loin. Le candidat qui hésite entre deux options doit savoir que l'option \og comptabilité et analyse financière\fg{} porte, pour une large part, sur la comptabilité générale (partie double, TVA, inventaire), qu'exposent les pages consacrées à la fonction comptable de l'entreprise et aux travaux d'inventaire.
 
 \begin{retenir}
 Le format de l'épreuve commande la préparation autant que le programme: la note opérationnelle (INSP) exige des propositions, la composition (directeur d'hôpital, administrateur territorial, affaires maritimes, douanes) une démonstration, l'analyse de textes (DGCCRF, douanes) une lecture critique, les questions à réponse courte (Assemblée nationale, Sénat, police, DGFiP) des réponses denses en temps compté. Le poids de l'économie va d'environ 19~\% des coefficients d'admissibilité (administrateur territorial) à 50~\% (DGCCRF), et une note inférieure à 5 sur 20 y est souvent éliminatoire.
@@ -154,8 +154,8 @@ En cinq heures: une demi-heure pour le sujet seul, trente-cinq minutes pour le d
 AJOUTS_PARTIES_13 = [
     ('1.3.1.1', 'debut', "Vue d'ensemble: quatre formats pour une même discipline", P1311_VUE),
     ('1.3.1.1', 'fin', "Le concours d'administrateur territorial (INET)", P1311_INET),
-    ('1.3.1.1', 'fin', "Le concours d'administrateur des affaires maritimes", P1311_AM),
-    ('1.3.1.1', 'fin', "Le concours de contrôleur des finances publiques", P1311_CFP),
+    ('1.3.1.1', 'fin', "Le concours d'administrateur des affaires maritimes (AAM)", P1311_AM),
+    ('1.3.1.1', 'fin', "Le concours de contrôleur des finances publiques (CFP)", P1311_CFP),
     ('1.3.2.2', 'fin', "Les variantes de la composition selon les concours", P1322_VARIANTES),
     ('1.3.2.3', 'fin', "Les autres concours et un exemple de réponse en quinze lignes", P1323_VARIANTES),
     ('1.3.2.4', 'fin', "Le commentaire de textes aux douanes", P1324_DOUANES),
@@ -201,6 +201,14 @@ def appliquer(arbres):
             pages[f'{suid}.{k}'] = su['pages'][-1]
         se['sous'].append(su)
         sous[suid] = su
+    # pages nouvelles (1.3.2.5), ajoutées avant les passes d'enrichissement qui peuvent les viser et avant les pages de
+    # l'audit, qui prennent les numéros suivants (1.3.2.6)
+    for suid, titre, intro, parties in AJOUTS_PAGES:
+        su = sous[suid]
+        pid = f"{suid}.{len(su['pages']) + 1}"
+        su['pages'].append({'titre': titre, 'intro': '\n' + intro + '\n', 'parties': [[t, '\n' + x + '\n'] for t, x in parties],
+                            'label': None, 'id': pid})
+        pages[pid] = su['pages'][-1]
     # audit de couverture (17 décembre 2026) : section 5.5, sous-sections et pages nouvelles
     import ajouts_audit
     ajouts_audit.structure(arbres, pages, sous, sections)
@@ -216,13 +224,6 @@ def appliquer(arbres):
             p['parties'].insert(n, [titre, '\n' + tex + '\n'])
         else:
             p['parties'].append([titre, '\n' + tex + '\n'])
-    # pages nouvelles (1.3.2.5), ajoutées avant les passes d'enrichissement qui peuvent les viser
-    for suid, titre, intro, parties in AJOUTS_PAGES:
-        su = sous[suid]
-        pid = f"{suid}.{len(su['pages']) + 1}"
-        su['pages'].append({'titre': titre, 'intro': '\n' + intro + '\n', 'parties': [[t, '\n' + x + '\n'] for t, x in parties],
-                            'label': None, 'id': pid})
-        pages[pid] = su['pages'][-1]
     # section 5.4 mise à niveau : propositions, focus, figures, « À retenir » rédigés
     import enrichir_54
     enrichir_54.appliquer(pages)
@@ -231,4 +232,6 @@ def appliquer(arbres):
     enrichir_cours.appliquer(pages)
     # audit de couverture : parties, propositions et focus ajoutés aux pages existantes
     ajouts_audit.apres(pages)
+    # ordre définitif des sous-sections (5.4.3 et 5.4.5 échangées), après toutes les passes visant les numéros de construction
+    ajouts_audit.reordonner(arbres)
     return arbres

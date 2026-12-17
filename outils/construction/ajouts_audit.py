@@ -18,14 +18,14 @@ import audit_55a
 import audit_55b
 import audit_55c
 
-SECTIONS = [
-    ('5', "Les finances publiques", audit_55a.INTRO_55, [audit_55a.SOUS_551, audit_55b.SOUS_552, audit_55c.SOUS_553]),
-]
+# L'ancienne section 5.5 « Les finances publiques » est devenue une sous-section de 5.3 (fp_534, via audit_complements).
+SECTIONS = []
 SOUS = []
 PAGES = []
 PARTIES = []
 RET_AJOUT = {}
 INS, FIN = [], []
+REMPL = []
 
 for _nom in ('audit_complements',):
     try:
@@ -39,6 +39,7 @@ for _nom in ('audit_complements',):
     RET_AJOUT.update(getattr(_m, 'RET_AJOUT', {}))
     INS += getattr(_m, 'INS', [])
     FIN += getattr(_m, 'FIN', [])
+    REMPL += getattr(_m, 'REMPL', [])
 
 _RET = re.compile(r'\\begin\{retenir\}.*?\\end\{retenir\}', re.S)
 
@@ -99,8 +100,24 @@ def _retirer_retenir(p):
     return None
 
 
+def _ordre_1311(pages):
+    """Page 1.3.1.1 : les deux concours de finances publiques (IFP, CFP) se suivent ; on échange donc la partie IFP
+    et la partie AAM (demande de l'auteur, 17 décembre 2026)."""
+    parties = pages['1.3.1.1']['parties']
+    def rang(debut):
+        r = [i for i, pa in enumerate(parties) if pa[0].replace('’', "'").startswith(debut)]
+        if len(r) != 1:
+            raise SystemExit(f'ajouts_audit : partie introuvable ou ambiguë en 1.3.1.1 : {debut}')
+        return r[0]
+    i, j = rang("Le concours de l'inspection des Finances publiques"), rang("Le concours d'administrateur des affaires maritimes")
+    parties[i], parties[j] = parties[j], parties[i]
+
+
 def apres(pages):
     """Parties, compléments d'« À retenir », propositions et focus dans les pages existantes."""
+    _ordre_1311(pages)
+    import methodo_13
+    methodo_13.appliquer(pages)
     for pid, titre, tex in PARTIES:
         p = pages[pid]
         idx = [i for i, pa in enumerate(p['parties']) if re.sub(r'\s+', ' ', pa[0]).strip().lower() == 'points à retenir']
@@ -121,6 +138,133 @@ def apres(pages):
                 break
         else:
             raise SystemExit(f'ajouts_audit : aucun bloc « À retenir » en {pid}')
-    if INS or FIN:
+    if INS or FIN or REMPL:
         import enrichir_cours
-        enrichir_cours._appliquer(pages, [], INS, FIN, {}, 'ajouts_audit')
+        enrichir_cours._appliquer(pages, REMPL, INS, FIN, {}, 'ajouts_audit')
+
+
+# Ordre définitif des sous-sections (demande de l'auteur, 17 décembre 2026) : l'économie de la santé, ajoutée en 5.4.5,
+# prend la troisième place de la section 5.4, juste après le vieillissement et le modèle de santé, et « Les défis
+# contemporains » passe en 5.4.5. Les modules d'enrichissement continuent de viser les numéros de construction ;
+# les questions de compréhension et les rubriques des concours visent les numéros définitifs.
+# 5.4 : l'économie de la santé (5.4.5 à la construction) est devenue la page 5.4.2.4 ; le mur d'investissement (5.4.4)
+# passe avant les défis contemporains (5.4.3), qui restent en dernier comme le voulait l'échange demandé à 7 h 10.
+ECHANGES = [('5.4.3', '5.4.4')]
+
+
+def _renumeroter(noeud, ancien, nouveau):
+    if isinstance(noeud, dict):
+        v = noeud.get('id')
+        if isinstance(v, str) and (v == ancien or v.startswith(ancien + '.')):
+            noeud['id'] = nouveau + v[len(ancien):]
+        for k, x in noeud.items():
+            if k != 'id':
+                _renumeroter(x, ancien, nouveau)
+    elif isinstance(noeud, list):
+        for x in noeud:
+            _renumeroter(x, ancien, nouveau)
+
+
+# Ordre définitif des pages de méthodologie (demande de l'auteur, 17 décembre 2026) : la composition sur dossier
+# (1.3.2.5 à la construction) suit la note opérationnelle ; liste des numéros de construction dans l'ordre voulu.
+ORDRES_PAGES = {'1.3.2': ['1.3.2.1', '1.3.2.5', '1.3.2.2', '1.3.2.3', '1.3.2.4', '1.3.2.6']}
+
+
+def _ordonner_pages(arbres):
+    for suid, ordre in ORDRES_PAGES.items():
+        su = [s for ch in arbres for se in ch.get('sections', []) for s in se.get('sous', []) if s.get('id') == suid]
+        if len(su) != 1:
+            raise SystemExit(f'ajouts_audit : sous-section {suid} introuvable')
+        pages = su[0]['pages']
+        par_id = {p['id']: p for p in pages}
+        if sorted(par_id) != sorted(ordre):
+            raise SystemExit(f'ajouts_audit : pages de {suid} inattendues : {sorted(par_id)}')
+        for k, ancien in enumerate(ordre, 1):
+            _renumeroter(par_id[ancien], ancien, f'@@{k}')
+        su[0]['pages'] = [par_id[a] for a in ordre]
+        for k, p in enumerate(su[0]['pages'], 1):
+            _renumeroter(p, f'@@{k}', f'{suid}.{k}')
+
+
+# Déplacements de sous-sections vers la fin d'une autre section, et titres de sections (demandes de l'auteur,
+# 17 décembre 2026) : les composantes de la demande rejoignent la mesure de l'activité.
+DEPLACEMENTS = [('5.3.4', '5.1')]
+TITRES_SECTIONS = {'5.1': "Mesurer et analyser l'activité économique"}
+
+
+def _section(arbres, sid):
+    se = [s for ch in arbres for s in ch.get('sections', []) if s.get('id') == sid]
+    if len(se) != 1:
+        raise SystemExit(f'ajouts_audit : section {sid} introuvable')
+    return se[0]
+
+
+def _deplacer(arbres):
+    for suid, dest in DEPLACEMENTS:
+        src = _section(arbres, suid.rsplit('.', 1)[0])
+        cible = _section(arbres, dest)
+        i = [k for k, su in enumerate(src['sous']) if su.get('id') == suid]
+        if len(i) != 1:
+            raise SystemExit(f'ajouts_audit : sous-section {suid} introuvable')
+        su = src['sous'].pop(i[0])
+        # les sous-sections suivantes de la section de départ remontent d'un rang
+        for su2 in src['sous'][i[0]:]:
+            ancien = su2['id']
+            base, n = ancien.rsplit('.', 1)
+            _renumeroter(su2, ancien, f'{base}.{int(n) - 1}')
+        _renumeroter(su, suid, f"{dest}.{len(cible['sous']) + 1}")
+        cible['sous'].append(su)
+    for sid, titre in TITRES_SECTIONS.items():
+        _section(arbres, sid)['titre'] = titre
+    _ordonner_sous(arbres)
+    for sid, (ancien, nouveau) in INTROS_SECTIONS.items():
+        se = _section(arbres, sid)
+        if se['intro'].count(ancien) != 1:
+            raise SystemExit(f'ajouts_audit : introduction de {sid} inattendue')
+        se['intro'] = se['intro'].replace(ancien, nouveau)
+
+
+# L'introduction de 5.3 annonce désormais les finances publiques en tête de section.
+INTROS_SECTIONS = {'5.3': (
+    "Trois questions distinctes s'enchaînent, qui structurent cette section: l'action publique dispose-t-elle",
+    "Quatre questions s'enchaînent, qui structurent cette section: de quels \\textbf{moyens} la puissance publique dispose-t-elle et selon quelles règles les mobilise-t-elle, ce qu'expose l'étude des \\textbf{finances publiques}, du budget de l'État aux finances sociales et locales; l'action publique dispose-t-elle")}
+
+
+# Ordre définitif des sous-sections (numéros après les déplacements) : les finances publiques ouvrent la section 5.3
+# (demande de l'auteur, 17 décembre 2026, 8 h 21).
+ORDRES_SOUS = {'5.3': ['5.3.4', '5.3.1', '5.3.2', '5.3.3']}
+
+
+def _ordonner_sous(arbres):
+    for sid, ordre in ORDRES_SOUS.items():
+        se = _section(arbres, sid)
+        par_id = {su['id']: su for su in se['sous']}
+        if sorted(par_id) != sorted(ordre):
+            raise SystemExit(f'ajouts_audit : sous-sections de {sid} inattendues : {sorted(par_id)}')
+        for k, ancien in enumerate(ordre, 1):
+            _renumeroter(par_id[ancien], ancien, f'@@{k}')
+        se['sous'] = [par_id[a] for a in ordre]
+        for k, su in enumerate(se['sous'], 1):
+            _renumeroter(su, f'@@{k}', f'{sid}.{k}')
+
+
+def reordonner(arbres):
+    """Ordonne les pages de méthodologie, échange deux sous-sections d'une même section (positions et numéros
+    compris), puis déplace des sous-sections et renomme des sections."""
+    _ordonner_pages(arbres)
+    for a, b in ECHANGES:
+        sid = a.rsplit('.', 1)[0]
+        se = [s for ch in arbres for s in ch.get('sections', []) if s.get('id') == sid]
+        if len(se) != 1:
+            raise SystemExit(f'ajouts_audit : section {sid} introuvable')
+        sous = se[0]['sous']
+        ia = [i for i, su in enumerate(sous) if su.get('id') == a]
+        ib = [i for i, su in enumerate(sous) if su.get('id') == b]
+        if len(ia) != 1 or len(ib) != 1:
+            raise SystemExit(f'ajouts_audit : sous-sections {a} ou {b} introuvables')
+        sa, sb = sous[ia[0]], sous[ib[0]]
+        _renumeroter(sa, a, '@@')
+        _renumeroter(sb, b, a)
+        _renumeroter(sa, '@@', b)
+        sous[ia[0]], sous[ib[0]] = sb, sa
+    _deplacer(arbres)

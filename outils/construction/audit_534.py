@@ -34,15 +34,15 @@ La contrainte budgétaire intertemporelle, à taux nul et sans héritage, impose
 P5341_PERMANENT = r"""La théorie du \textbf{revenu permanent} de \cite{Friedman1957} distingue le revenu permanent, que les ménages s'attendent à percevoir durablement, du revenu transitoire, et fait dépendre la consommation du seul revenu permanent. Elle explique la faible propension à consommer à court terme: une prime exceptionnelle ou une baisse temporaire d'activité, qui ne modifient guère le revenu permanent, sont largement épargnées ou absorbées par l'épargne. \cite{Hall1978} en a tiré une implication testable lorsque les anticipations sont rationnelles.
 
 \begin{proposition}[Revenu permanent et marche aléatoire de la consommation]
-Un ménage de durée de vie infinie maximise $\mathbb{E}_0\sum_{t\geq0}\beta^tu(c_t)$, avec une utilité quadratique $u(c)=-\frac12(\bar{c}-c)^2$, sous la contrainte $A_{t+1}=(1+r)(A_t+y_t-c_t)$, où $A_t$ est son patrimoine financier et $y_t$ son revenu, aléatoire; on suppose $\beta(1+r)=1$. Alors:
+Un ménage de durée de vie infinie maximise $\mathbb{E}_0\Bigl[\sum_{t\geq0}\beta^tu(c_t)\Bigr]$, avec une utilité quadratique $u(c)=-\frac12(\bar{c}-c)^2$, sous la contrainte $A_{t+1}=(1+r)(A_t+y_t-c_t)$, où $A_t$ est son patrimoine financier et $y_t$ son revenu, aléatoire; on suppose $\beta(1+r)=1$. Alors:
 \begin{enumerate}
-\item $\mathbb{E}_tc_{t+1}=c_t$: la consommation suit une marche aléatoire, et seules les informations nouvelles la modifient;
-\item $c_t=\dfrac{r}{1+r}\Bigl(A_t+\sum_{k\geq0}\dfrac{\mathbb{E}_ty_{t+k}}{(1+r)^k}\Bigr)$: le ménage consomme le rendement de sa richesse totale, financière et humaine;
+\item $\mathbb{E}_t[c_{t+1}]=c_t$: la consommation suit une marche aléatoire, et seules les informations nouvelles la modifient;
+\item $c_t=\dfrac{r}{1+r}\Bigl(A_t+\sum_{k\geq0}\dfrac{\mathbb{E}_t[y_{t+k}]}{(1+r)^k}\Bigr)$: le ménage consomme le rendement de sa richesse totale, financière et humaine;
 \item un supplément de revenu transitoire $\Delta y$, limité à l'année $t$, accroît la consommation de $\frac{r}{1+r}\Delta y$ seulement, alors qu'une hausse permanente $\Delta y$ de tous les revenus futurs l'accroît de $\Delta y$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-Renoncer à une unité de consommation en $t$ permet de consommer $1+r$ unités en $t+1$; à l'optimum, ce report ne doit pas modifier l'utilité espérée: $u'(c_t)=\beta(1+r)\mathbb{E}_tu'(c_{t+1})$. Avec $\beta(1+r)=1$ et $u'(c)=\bar{c}-c$ linéaire, il vient $c_t=\mathbb{E}_tc_{t+1}$. En itérant la contrainte budgétaire et en excluant le jeu de Ponzi, la valeur actuelle des consommations futures égale la richesse totale: $\sum_{k\geq0}\frac{\mathbb{E}_tc_{t+k}}{(1+r)^k}=A_t+\sum_{k\geq0}\frac{\mathbb{E}_ty_{t+k}}{(1+r)^k}$. Comme $\mathbb{E}_tc_{t+k}=c_t$ pour tout $k$, le membre de gauche vaut $c_t\sum_k(1+r)^{-k}=c_t\frac{1+r}{r}$, d'où le deuxième point. Un revenu transitoire $\Delta y$ accroît la richesse totale de $\Delta y$ et la consommation de $\frac{r}{1+r}\Delta y$; une hausse permanente accroît la richesse de $\Delta y\sum_k(1+r)^{-k}=\Delta y\frac{1+r}{r}$, et la consommation de $\Delta y$.
+Renoncer à une unité de consommation en $t$ permet de consommer $1+r$ unités en $t+1$; à l'optimum, ce report ne doit pas modifier l'utilité espérée: $u'(c_t)=\beta(1+r)\mathbb{E}_t[u'(c_{t+1})]$. Avec $\beta(1+r)=1$ et $u'(c)=\bar{c}-c$ linéaire, il vient $c_t=\mathbb{E}_t[c_{t+1}]$. En itérant la contrainte budgétaire et en excluant le jeu de Ponzi, la valeur actuelle des consommations futures égale la richesse totale: $\sum_{k\geq0}\frac{\mathbb{E}_t[c_{t+k}]}{(1+r)^k}=A_t+\sum_{k\geq0}\frac{\mathbb{E}_t[y_{t+k}]}{(1+r)^k}$. Comme $\mathbb{E}_t[c_{t+k}]=c_t$ pour tout $k$, le membre de gauche vaut $c_t\sum_k(1+r)^{-k}=c_t\frac{1+r}{r}$, d'où le deuxième point. Un revenu transitoire $\Delta y$ accroît la richesse totale de $\Delta y$ et la consommation de $\frac{r}{1+r}\Delta y$; une hausse permanente accroît la richesse de $\Delta y\sum_k(1+r)^{-k}=\Delta y\frac{1+r}{r}$, et la consommation de $\Delta y$.
 \end{proof}
 
 \noindent Avec un taux d'intérêt de 3~\%, un ménage conforme à la théorie consomme moins de 3 centimes par euro de revenu exceptionnel, mais un euro par euro de hausse durable. Les données sont plus nuancées: la consommation réagit davantage au revenu courant que ne le prévoit la théorie, ce qui s'explique par les contraintes de liquidité de ménages qui ne peuvent emprunter, par l'épargne de précaution, qu'une utilité non quadratique fait apparaître face à l'incertitude, et par des comportements de règle simple. Cet écart a une portée pratique: une baisse d'impôt temporaire a un effet multiplicateur d'autant plus fort que la part des ménages contraints est élevée, et une politique budgétaire ciblée sur les ménages modestes, dont la propension à consommer est la plus forte, soutient davantage l'activité."""
@@ -149,7 +149,7 @@ SOUS_534 = ("Les composantes de la demande et les prix", INTRO_534, [
     ("L'investissement", INTRO_5342, [
         ("Mesurer l'investissement", P5342_MESURE),
         ("L'accélérateur", P5342_ACCELERATEUR),
-        ("Coût du capital et $q$ de Tobin", P5342_COUT),
+        ("Coût du capital et \\emph{q} de Tobin", P5342_COUT),
         ("Contraintes de financement et incertitude", P5342_CONTRAINTES + "\n\n" + RET_5342),
     ]),
     ("Inflation et déflation", INTRO_5343, [

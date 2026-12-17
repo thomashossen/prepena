@@ -6,6 +6,10 @@ SITE = os.path.abspath(os.path.join(ICI, '..', '..'))
 LATEX = os.environ.get('PREPENA_LATEX', '/home/claude/src/ena/ENA')
 OUT = os.path.join(SITE, 'assets/img/cours')
 os.makedirs(OUT, exist_ok=True)
+import sys
+sys.path.insert(0, ICI)
+import figures_tiers, graphes_cours
+REDESSINEES = set(figures_tiers.IMAGES_HTML) | set(graphes_cours.IMAGES)  # figures redessinées : image d'origine non publiée
 for chemin in json.load(open(os.path.join(ICI, 'travail/images.json'))):
     base = os.path.join(LATEX, chemin)
     cands = [base] if os.path.splitext(base)[1] else glob.glob(base + '.*')
@@ -14,6 +18,8 @@ for chemin in json.load(open(os.path.join(ICI, 'travail/images.json'))):
         print('introuvable', chemin); continue
     src = sorted(cands, key=lambda c: c.endswith('.pdf'))[0]
     nom = re.sub(r'[^A-Za-z0-9_-]+', '-', os.path.splitext(os.path.basename(chemin))[0])
+    if nom in REDESSINEES:
+        continue
     dst = os.path.join(OUT, nom + '.webp')
     if src.lower().endswith('.pdf'):
         d = tempfile.mkdtemp()

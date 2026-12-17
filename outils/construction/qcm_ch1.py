@@ -427,7 +427,7 @@ Q = {
      ["Uniquement le nom du président du groupe de travail", "Le budget détaillé de l’administration", "Les conclusions attendues du groupe de travail"],
      "C’est la feuille de route du groupe de travail : elle cadre la mission sans en préjuger les conclusions."),
 ],
-'1.3.2.2': [
+'1.3.2.3': [
     ("Quels éléments une introduction de dissertation doit-elle comporter ?",
      "Accroche, définition des termes, contextualisation, problématique et annonce du plan",
      ["Résumé des conclusions, plan détaillé et bibliographie", "Accroche et réponse immédiate à la question", "Uniquement la problématique"],
@@ -449,7 +449,7 @@ Q = {
      ["Environ 50 %", "Moins de 5 %", "Aucune : il faut rédiger directement"],
      "Ce temps de préparation permet ensuite de rédiger sans modifier le plan en cours de route."),
 ],
-'1.3.2.3': [
+'1.3.2.4': [
     ("Comment structurer une réponse courte au concours de l’IFP ?",
      "Environ vingt lignes en deux paragraphes, sans introduction formelle ni conclusion distincte",
      ["Une introduction en cinq éléments, deux parties et deux sous-parties", "Une liste de points sans phrases rédigées", "Trois pages avec titres soulignés"],
@@ -471,7 +471,7 @@ Q = {
      ["Dix minutes au total", "Toute l’épreuve, le QCM étant facultatif", "Quatre heures"],
      "L’épreuve dure deux heures et s’ouvre sur une trentaine de QCM ; tout dépassement du cadre de réponse est sanctionné."),
 ],
-'1.3.2.4': [
+'1.3.2.5': [
     ("À quels concours l’analyse de textes est-elle encore proposée ?",
      "Aux concours d’inspecteur de la DGCCRF et d’inspecteur des douanes, et pas tous les ans",
      ["À tous les concours de catégorie A", "Uniquement à l’INSP", "Au concours d’officier de police"],
@@ -493,7 +493,7 @@ Q = {
      ["D’être trop critique", "D’utiliser des chiffres", "De citer l’auteur"],
      "Un commentaire présente le texte, en dégage la thèse, la situe dans un courant de pensée puis la confronte aux faits et aux théories concurrentes."),
 ],
-'1.3.2.5': [
+'1.3.2.2': [
     ("Que doit faire le candidat du dossier joint à la composition d’économie de l’INET ?",
      "En extraire les éléments utiles à son raisonnement économique, sans en rédiger une synthèse",
      ["En faire une synthèse fidèle", "L’ignorer entièrement", "Le recopier en annexe"],

@@ -110,6 +110,13 @@
       op = op || {};
       var px = X(x) + (op.dx || 0), py = Y(y) + (op.dy || 0);
       var e = texte(el('text', { x: px, y: py, 'text-anchor': op.anchor || 'start', 'font-size': op.taille || 13, fill: op.col || C.encre, 'font-weight': op.gras ? 600 : undefined }, gAnnot), t);
+      // l'étiquette reste dans le cadre du graphique : pas au-dessus du bord supérieur, pas au-delà des bords gauche et droit
+      try {
+        var bc = e.getBBox(), sx = 0, sy = 0;
+        if (bc.x < g + 2) sx = g + 2 - bc.x; else if (bc.x + bc.width > W - d - 2) sx = W - d - 2 - bc.x - bc.width;
+        if (bc.y < h + 2) sy = h + 2 - bc.y; else if (bc.y + bc.height > H - 2) sy = H - 2 - bc.y - bc.height;
+        if (sx || sy) { e.setAttribute('x', px + sx); e.setAttribute('y', py + sy); }
+      } catch (er) { /* hors document */ }
       if (op.fond !== false) {
         try {
           var bb = e.getBBox();
@@ -945,8 +952,12 @@
       var Gf = G0 + v.dG;
       R.courbe(IS(Gf, q1), 40, 110, { stroke: C.s2, 'stroke-width': 3 });
       R.courbe(LM(M1), 40, 110, { stroke: C.s1, 'stroke-width': 3 });
-      R.etiquette(44, IS(Gf, q1)(44), change ? 'IS′' : 'IS', { dy: -6, col: C.s2, gras: true });
-      R.etiquette(108, LM(M1)(108), change ? 'LM′' : 'LM', { anchor: 'end', dx: -4, dy: 14, col: C.s1, gras: true });
+      // étiquettes posées sur la partie visible des courbes, même quand les curseurs les déplacent loin
+      var xIS = 44, xLM = 108;
+      if (IS(Gf, q1)(xIS) > 9.3) xIS = Math.min(100, A + Gf + h * q1 - 9.3 * b);
+      if (LM(M1)(xLM) > 9.3) xLM = Math.max(50, (9.3 * l + M1) / k);
+      R.etiquette(xIS, IS(Gf, q1)(xIS), change ? 'IS′' : 'IS', { dy: -6, col: C.s2, gras: true });
+      R.etiquette(xLM, LM(M1)(xLM), change ? 'LM′' : 'LM', { anchor: 'end', dx: -4, dy: 14, col: C.s1, gras: true });
       R.point(Y0, rs, C.pale, 5);
       R.point(Y1, r1, C.s1, 6);
       R.guide(Y1, r1, Math.abs(Y1 - Y0) > 0.5 ? '$Y_{1}' : null, null);
@@ -2029,7 +2040,40 @@
     dessiner(); relancer(zone, dessiner);
   };
 
+  /* ---------- infobulles des figures redessinées (attribut data-info) ---------- */
+  function infobulles() {
+    var bulle = null;
+    function montrer(cible, x, y) {
+      if (!bulle) { bulle = document.createElement('div'); bulle.className = 'gt-bulle'; bulle.setAttribute('role', 'status'); document.body.appendChild(bulle); }
+      bulle.textContent = cible.getAttribute('data-info');
+      bulle.hidden = false;
+      var w = bulle.offsetWidth, h = bulle.offsetHeight;
+      var px = Math.min(window.innerWidth - w - 8, Math.max(8, x + 14)), py = y - h - 12;
+      if (py < 8) py = y + 18;
+      bulle.style.left = px + 'px'; bulle.style.top = py + 'px';
+    }
+    function cacher() { if (bulle) bulle.hidden = true; }
+    document.querySelectorAll('.gd-tiers').forEach(function (fig) {
+      if (fig.dataset.pret) return;
+      fig.dataset.pret = '1';
+      fig.addEventListener('pointermove', function (ev) {
+        var c = ev.target.closest && ev.target.closest('[data-info]');
+        if (c && fig.contains(c)) montrer(c, ev.clientX, ev.clientY); else cacher();
+      });
+      fig.addEventListener('pointerleave', cacher);
+      fig.addEventListener('focusin', function (ev) {
+        var c = ev.target.closest && ev.target.closest('[data-info]');
+        if (!c) return;
+        var r = c.getBoundingClientRect();
+        montrer(c, r.left + r.width / 2, r.top);
+      });
+      fig.addEventListener('focusout', cacher);
+    });
+    window.addEventListener('scroll', cacher, { passive: true });
+  }
+
   function lancer() {
+    infobulles();
     circuits();
     actifs();
     document.querySelectorAll('.graphe[data-graphe]').forEach(function (z) {

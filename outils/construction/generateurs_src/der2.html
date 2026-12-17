@@ -870,8 +870,10 @@ function generateExercise(forceNew = false) {
     htmlSol += DIC.sol1(p);
 
     // Dessin de l'arbre en absolu avec des flèches SVG
-    let w = 800;
-    let h = n === 1 ? 250 : (n === 2 ? 350 : 450);
+    let largeurDispo = ((document.getElementById('context-text') || document.body).clientWidth || 800) - 110;
+    let w = n === 3 ? 720 : (n === 2 ? 620 : 520);
+    let k = Math.max(0.6, Math.min(1, largeurDispo / w));
+    let h = n === 1 ? 250 : (n === 2 ? 380 : 540);
     
     function getPathLabel(n_total, i_up) {
         if(n_total === 0) return "0";
@@ -881,7 +883,7 @@ function generateExercise(forceNew = false) {
         return str;
     }
 
-    function getX_px(t, n) { return 100 + (t / n) * (w - 200); }
+    function getX_px(t, n) { return 64 + (t / n) * (w - 128); }
     function getY_px(t, i, n) { 
         let y = t - 2 * i; 
         return (h / 2) + (y / n) * (h / 2 - 50); 
@@ -940,7 +942,7 @@ function generateExercise(forceNew = false) {
         }
     }
     svgLines += `</svg>`;
-    let treeHtml = `<div class="tree-container" style="height: ${h}px; max-width:${w}px;">` + svgLines + nodesHtml + `</div>`;
+    let treeHtml = `<div style="overflow-x:auto; overflow-y:hidden; max-width:100%; margin:2rem 0;"><div style="width:${Math.round(w * k)}px; height:${Math.round(h * k)}px; margin:0 auto;"><div class="tree-container" style="height:${h}px; width:${w}px; max-width:none; margin:0; overflow:visible; transform:scale(${k}); transform-origin:0 0;">` + svgLines + nodesHtml + `</div></div></div>`;
 
     p.treeHtml = treeHtml;
     htmlSol += DIC.sol2Head(p);

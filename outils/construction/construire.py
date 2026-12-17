@@ -117,6 +117,13 @@ def main():
                 su['intro_h'] = cv.blocs(su['intro'])
         ch['cites'], ch['notes'] = cv.cites, cv.notes
         ch['qrcs'] = cv.qrcs
+    # chiffres clefs (étape 6) : convertis comme le cours, puis repris dans l'encadré de chaque chapitre
+    import chiffres_clefs
+    cv = Conv(ctx, 'chiffres-clefs', 'chiffres-clefs.html')
+    ctx.chiffres = chiffres_clefs.convertir(cv)
+    ctx.chiffres_cites = cv.cites
+    for ch in chapitres:
+        ch['chiffres_h'] = chiffres_clefs.encadre_chapitre(ctx.chiffres, ch['num'])
     # problèmes (générateurs d'ecogest)
     import generateurs
     GEN, PAR_PAGE = generateurs.copier()
@@ -134,6 +141,10 @@ def main():
             if code not in codes:
                 codes.append(code)
         p['problemes'] = [(c, GEN[c][0]) for c in codes]
+    # chaque problème se place juste après la partie qui traite ses notions (étape 4 quater)
+    import placement_problemes
+    for a in placement_problemes.appliquer(pages, {c: GEN[c][0] for c in GEN}):
+        print('placement des problèmes :', a)
     ctx.generateurs = GEN
     # formules
     with open(os.path.join(TRAVAIL, 'maths_in.json'), 'w') as f:

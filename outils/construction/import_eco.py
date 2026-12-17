@@ -6,6 +6,7 @@ débarrassées de ce qui ne concerne que l'économétrie (encadrés « En pratiq
 qui deviennent des liens vers le site d'économétrie). Les erreurs relevées à la relecture sont corrigées au passage
 (corrections_maths.py)."""
 import os, re, glob, shutil, html
+import figures_tiers
 from bs4 import BeautifulSoup
 import cours
 import corrections_maths
@@ -130,6 +131,10 @@ def transformer(p, urls, site_dir):
         src = im['src']
         if 'assets/img/latex/' in src:
             nom = src.split('/')[-1]
+            mt = re.fullmatch(r'latex-(\d+)\.svg', nom)
+            if mt and int(mt.group(1)) in figures_tiers.ECO_HTML:  # redessinée en SVG aux couleurs du site
+                im['src'] = '{{RACINE}}assets/img/eco/' + nom
+                continue
             dst = os.path.join(site_dir, 'assets/img/eco', nom)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copy(os.path.join(ECO, 'assets/img/latex', nom), dst)

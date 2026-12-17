@@ -110,6 +110,8 @@ GENERATEURS = {
     'cro4': ('Rendement de l’éducation', []),
     'cro5': ('Acheter ou louer : le coût d’usage', []),
     'cro6': ('Dynamique de la dette publique', []),
+    'quant1': ('Taux, indices et contributions', []),
+    'cpt1': ('Travaux d’inventaire', []),
     'int7': ('Lisser la consommation', []),
     'int8': ('La surréaction du change', []),
     'int9': ('Multiplicateur et balance commerciale', []),
@@ -155,6 +157,8 @@ PAR_PAGE = {
     "Éducation et capital humain": ['cro4'],
     "Le logement, un enjeu économique et social": ['cro5'],
     "La dette publique peut-elle financer la croissance de demain?": ['cro6'],
+    "Les outils quantitatifs: taux, indices et contributions": ['quant1'],
+    "Les travaux d'inventaire": ['cpt1'],
     "L'analyse du compte de résultat et les SIG": ['fin1', 'fin2'],
     "L'analyse du bilan": ['fin3', 'fin4', 'fin5'],
     "Quelques mots sur la comptabilité de gestion": ['gest1', 'gest2', 'gest3', 'gest4', 'gest8'],
@@ -203,6 +207,10 @@ def bloc_v3():
     js = js.replace("var seed = P.get('seed');",
                     "var seed = P.get('n') || P.get('seed');\n    if (!seed) { seed = '1'; DEFAUT = true; }  /* ouverture sur l'énoncé n° 1 */")
     js = js.replace("var EMBED = P.get('embed') === '1';", "var EMBED = P.get('embed') === '1';\n  var DEFAUT = false;")
+    # hauteur transmise à la page : celle du contenu, et non scrollHeight (qui ne descend jamais sous la hauteur courante
+    # du cadre) ; le cadre du cours prend ainsi exactement la place du problème (demande de l'auteur, 17 décembre 2026)
+    js = js.replace("  function postHeight() {", "  function hauteurContenu() {\n    var m = document.querySelector('main') || document.body;\n    var cs = getComputedStyle(document.body);\n    return Math.ceil(m.getBoundingClientRect().bottom + (window.scrollY || 0) + (parseFloat(cs.paddingBottom) || 0) + (parseFloat(cs.marginBottom) || 0));\n  }\n  function postHeight() {")
+    js = js.replace("var h = Math.ceil(document.documentElement.scrollHeight);", "var h = hauteurContenu();")
     js = js.replace("    var s = currentSeed();\n    if (!s) return;", "    var s = currentSeed();\n    if (!s) return;\n    if (DEFAUT && s === '1') return;")
     js = js.replace("      btn.click();\n      if (P.get('sol')", "      btn.click();\n      btn.addEventListener('click', function () { DEFAUT = false; });\n      if (P.get('sol')")
     js = js.replace("if (u.searchParams.get('seed') === s) return;\n    u.searchParams.set('seed', s);",
@@ -226,6 +234,85 @@ html.kit-embed .enum-list > li, html.kit-embed .card-body > p, html.kit-embed .s
 html.kit-embed .calc-box p, html.kit-embed .calc-box li { font-size: 18px !important; line-height: 31px !important; }
 html.kit-embed .context-block { background: transparent !important; border-left: 3px solid #8A1E2C !important; padding: .2rem 0 .2rem 1.1rem !important; }
 """
+
+BARRE_CSS = r"""
+/* --- Prép'ENA : problème intégré dans une page du cours, présentation sobre (17 décembre 2026) --- */
+[data-k="k-work"] { display: none !important; }
+html.kit-embed header, html.kit-embed #welcome, html.kit-embed #ex-area > .top-bar { display: none !important; }
+html.kit-embed main { padding: 0 !important; }
+html.kit-embed, html.kit-embed body, html.kit-embed main { background: #FFFDF8 !important; }
+html.kit-embed .card-header { display: none !important; }
+html.kit-embed .card-body > :first-child { margin-top: 0 !important; }
+.kit-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 14px; padding: 0 0 10px; border-bottom: 1px solid #D9D2C3;
+  font-family: 'Public Sans', system-ui, sans-serif; font-size: 13.5px; line-height: 1.3; color: #5E584F; }
+.kit-barre .kit-g { display: inline-flex; align-items: center; gap: 7px; margin: 0; font-weight: 500; }
+.kit-barre #seed-input { width: 78px !important; min-width: 0 !important; height: 30px !important; padding: 0 8px !important; border: 1px solid #CFC6B4 !important;
+  border-radius: 0 !important; background: #FFFDF8 !important; font: 500 14px 'Public Sans', system-ui, sans-serif !important; color: #1D1B18 !important; box-shadow: none !important; margin: 0 !important; }
+.kit-barre #seed-input::-webkit-inner-spin-button, .kit-barre #seed-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.kit-barre #seed-input { -moz-appearance: textfield; appearance: textfield; }
+.kit-barre select { height: 30px !important; padding: 0 6px !important; border: 1px solid #CFC6B4 !important; border-radius: 0 !important; background-color: #FFFDF8 !important;
+  font: 14px 'Public Sans', system-ui, sans-serif !important; color: #1D1B18 !important; width: auto !important; max-width: 230px; margin: 0 !important; }
+.kit-barre button { background: none !important; border: 0 !important; padding: 2px 0 !important; margin: 0 !important; height: auto !important; box-shadow: none !important;
+  color: #8A1E2C !important; font: 600 13.5px 'Public Sans', system-ui, sans-serif !important; cursor: pointer; }
+.kit-barre button:hover, .kit-barre button:focus-visible { color: #5E1320 !important; }
+.kit-barre button.kit-tirer { font-size: 20px !important; line-height: 1 !important; padding: 0 2px !important; margin-left: -6px !important; }
+.kit-barre .kit-esp { flex: 1 1 auto; }
+.kit-barre button.kit-ok { color: #5E584F !important; font-weight: 500 !important; }
+html.kit-embed .sol-toggle-wrap { display: block !important; margin: 22px 0 0 !important; padding: 8px 0 0 !important; border: 0 !important; border-top: 1px solid #D9D2C3 !important; text-align: left !important; }
+html.kit-embed .sol-toggle-wrap .btn-toggle { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; top: 0 !important;
+  box-shadow: none !important; color: #8A1E2C !important; font: 600 15px 'Public Sans', system-ui, sans-serif !important; cursor: pointer; }
+html.kit-embed #sol-card { border: 0 !important; margin-top: 6px !important; }
+/* pastilles numérotées centrées sur la hauteur d'x de la première ligne, et non sur la boîte de ligne (≈ 3 px plus haut) */
+#ex-area :is(ul.event-list, ol.q-list, ol.kit-list, ol.enum-list, ul.enum-list) > li::before,
+#sol-content :is(ul.event-list, ol.q-list, ol.kit-list, ol.enum-list, ul.enum-list) > li::before { transform: translateY(3px); }
+#ex-area :is(ol.enum-sublist, ol.sub-list) > li::before, #sol-content :is(ol.enum-sublist, ol.sub-list) > li::before { transform: translateY(7px); }
+#sol-content .kt .rn, #sol-content .kt .rv { margin-top: 3px; }
+html.kit-embed .sol-toggle-wrap .btn-toggle::before { display: none !important; content: none !important; }
+html.kit-embed .sol-toggle-wrap .btn-toggle:hover { text-decoration: none !important; color: #5E1320 !important; }
+html.kit-embed #events-list, html.kit-embed .event-list, html.kit-embed ol.q-list { margin-top: 14px !important; }
+html.kit-embed #pdf-modal { top: 48px !important; transform: translateX(-50%) !important; }
+"""
+
+# Problème intégré dans une page du cours : la barre (numéro, autre énoncé, niveau, copier le lien, PDF, Word) est sur la
+# ligne de l'étiquette « Problème », dans la page (site.js) ; le cadre n'affiche que l'énoncé et le corrigé et obéit aux
+# messages de la page. Bouton du corrigé au format des exercices du cours (demandes de l'auteur, 17 décembre 2026).
+BARRE_JS = r"""
+(function () {
+  var P = new URLSearchParams(location.search);
+  if (P.get('embed') !== '1') return;
+  var inp = document.getElementById('seed-input'), disp = document.getElementById('seed-disp');
+  var niv = document.getElementById('opt-niveau');
+  var vNiv = P.get('niv');
+  if (niv && vNiv && Array.prototype.some.call(niv.options, function (o) { return o.value === vNiv; })) niv.value = vNiv;
+  function seed() { var s = (disp && disp.textContent || '').trim(); return /^\d+$/.test(s) ? s : (inp && inp.value || '').trim(); }
+  function envoyer(m) { if (window.parent !== window) { try { window.parent.postMessage(m, '*'); } catch (e) { } } }
+  function annoncer() {
+    var m = { kitPret: 1, kitSeed: seed() };
+    if (niv) { m.kitNiveaux = Array.prototype.map.call(niv.options, function (o) { return [o.value, o.textContent.trim()]; }); m.kitNivVal = niv.value; }
+    envoyer(m);
+  }
+  window.addEventListener('message', function (ev) {
+    var d = ev.data || {};
+    if (d.kitAutre && typeof generateExercise === 'function') generateExercise(true);
+    if (d.kitNiv !== undefined && niv) {
+      niv.value = d.kitNiv;
+      if (inp) inp.value = seed();
+      if (typeof generateExercise === 'function') generateExercise(false);
+    }
+    if (d.kitPdf && typeof openPdfModal === 'function') openPdfModal();
+    if (d.kitWord && typeof exportWord === 'function') exportWord();
+  });
+  if (document.readyState === 'complete') setTimeout(annoncer, 200); else window.addEventListener('load', function () { setTimeout(annoncer, 200); });
+  var tg = document.getElementById('toggle-btn'), sc = document.getElementById('sol-card');
+  function etiquette() { if (!tg) return; var t = (sc && sc.classList.contains('visible') ? '\u25BE ' : '\u25B8 ') + 'Corrigé'; if (tg.textContent !== t) tg.textContent = t; }
+  if (tg && window.MutationObserver) {
+    new MutationObserver(etiquette).observe(tg, { childList: true, characterData: true, subtree: true });
+    if (sc) new MutationObserver(etiquette).observe(sc, { attributes: true, attributeFilter: ['class'] });
+    etiquette();
+  }
+})();
+"""
+
 
 
 def theme_css():
@@ -452,8 +539,38 @@ CORRIGE_JS = r"""
       t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); basculer(); } });
     });
   }
+  /* ponctuation collée aux formules (demande de l'auteur, 17 décembre 2026) : ni point, virgule ou deux-points
+     orphelin en début de ligne après une formule, ni parenthèse ouvrante isolée en fin de ligne avant elle ; une espace
+     ordinaire parasite avant le point, la virgule ou la parenthèse fermante est supprimée, celle qui précède « ; : ! ? % »
+     devient insécable */
+  function ponctuation(racine) {
+    racine.querySelectorAll('mjx-container:not([display="true"]):not([data-ponct])').forEach(function (m) {
+      m.setAttribute('data-ponct', '1');
+      if (!m.parentNode || m.closest('svg')) return;
+      var apres = m.nextSibling, avant = m.previousSibling, fin = '', debut = '';
+      if (apres && apres.nodeType === 3) {
+        var r = /^([ \u00a0\u202f]*)([.,;:!?\u2026)\]\u00bb%]+)/.exec(apres.data);
+        if (r) {
+          fin = (r[1].length && /^[;:!?\u00bb%]/.test(r[2]) ? '\u00a0' : '') + r[2];
+          apres.data = apres.data.slice(r[0].length);
+        }
+      }
+      if (avant && avant.nodeType === 3) {
+        var s = /([(\[\u00ab][ \u00a0\u202f]*)$/.exec(avant.data);
+        if (s) { debut = s[1].replace(/ /g, '\u00a0'); avant.data = avant.data.slice(0, avant.data.length - s[1].length); }
+      }
+      if (!fin && !debut) return;
+      var sp = document.createElement('span');
+      sp.className = 'kit-insec'; sp.style.whiteSpace = 'nowrap';
+      m.parentNode.insertBefore(sp, m);
+      if (debut) sp.appendChild(document.createTextNode(debut));
+      sp.appendChild(m);
+      if (fin) sp.appendChild(document.createTextNode(fin));
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
   function tout() {
+    ponctuation(document);
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
     perspectives(document);
     var mm = document.querySelector('main') || document.body;
@@ -517,9 +634,10 @@ def copier():
         s = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">\n?', '', s)
         s = s.replace('https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js', '../assets/vendor/mathjax/tex-mml-chtml.js')
         s = s.replace('</body>', '<script>' + CORRIGE_JS + '</script>\n</body>', 1)
+        s = s.replace('</body>', '<script>' + BARRE_JS + '</script>\n</body>', 1)
         plein = '\n'.join(l.replace('html.kit-embed', 'html.kit-plein') for l in CSS_EMBED.strip().split('\n')
                           if l.startswith('html.kit-embed') and 'header .header-top' not in l and 'header {' not in l and 'body { min-height' not in l)
-        s = s.replace('</head>', f'<style>{CSS_EMBED}\n{plein}</style>\n<link rel="stylesheet" href="../assets/css/generateur-theme.css">\n</head>', 1)
+        s = s.replace('</head>', f'<style>{CSS_EMBED}\n{plein}</style>\n<link rel="stylesheet" href="../assets/css/generateur-theme.css">\n<style>{BARRE_CSS}</style>\n</head>', 1)
         # module typographique d'ECOGEST : Literata n'a pas d'espace fine insécable (U+202F), rendue sans largeur ;
         # on emploie l'espace insécable, comme dans le cours, et la regex des milliers traite tous les groupes (sans chevauchement)
         for a, b in [("var NBSP = '\\u00a0', NNBSP = '\\u202f';", "var NBSP = '\\u00a0', NNBSP = '\\u00a0';"),
@@ -530,7 +648,7 @@ def copier():
                       "s = s.replace(/(?<=\\d)[ \\u00a0\\u202f](?=\\d{3}(?!\\d))/g, ',');")]:
             s = s.replace(a, b)
         for a, b in [('Seed de reproductibilité', 'N° de l’énoncé'), ('Seed active :', 'N° :'), ('Seed active', 'N°'), ('>Seed<', '>N°<'),
-                     ('Reproducibility seed', 'Problem no.'), ('Active seed:', 'No.:')]:
+                     ('Seed :', 'N° :'), ('Reproducibility seed', 'Problem no.'), ('Active seed:', 'No.:')]:
             s = s.replace(a, b)
         # titre d'onglet : celui du générateur (certains fichiers d'origine portent un titre erroné, ex. mcaf4)
         s = re.sub(r'<title>[^<]*</title>', lambda m: '<title>' + GENERATEURS[code][0] + ' · Prép’ENA</title>', s, count=1)

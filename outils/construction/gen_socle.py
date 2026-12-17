@@ -15,6 +15,16 @@ VERSION = 'Version du 16 décembre 2026'
 
 # code -> métadonnées ; options : [(id, libellé, [(valeur, libellé), …])]
 GENERATEURS_SITE = {
+    'quant1': {
+        'badge': 'MÉTHODE', 'titre': 'Taux, indices et contributions',
+        'carte': 'Taux composés, taux de croissance annuel moyen, indices de Laspeyres, Paasche et Fisher, contributions à la croissance',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (Fisher, contributions)')])],
+    },
+    'cpt1': {
+        'badge': 'COMPTABILITÉ', 'titre': 'Travaux d’inventaire',
+        'carte': 'Amortissement dégressif et passage au linéaire, charges constatées d’avance, dépréciation des créances',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (créance douteuse)')])],
+    },
     'int1': {
         'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'Balance des paiements et position extérieure',
         'carte': 'Comptabilité extérieure d’une économie ouverte',
