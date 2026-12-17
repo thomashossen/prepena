@@ -276,7 +276,10 @@ def _une_ref(t):
         aut = m.group(1).replace(' & ', ' et ').replace(', et ', ' et ')
         t = aut + t[len(m.group(1)):]
     t = re.sub(r'["“”]([^"“”]{6,})["“”]', r'\1', t)
-    t = re.sub(r'(\d)\s*-\s*(\d)', r'\1–\2', t)          # pages
+    # intervalles (pages, années) : tiret demi-cadratin, sauf dans les numéros de textes ou de rapports
+    # (loi n° 2014-856, article L312-14, décision D-HCSF-2021-7), qui gardent leur trait d’union
+    t = re.sub(r'(?<![\w-])(\d+)\s*-\s*(\d+)(?![\w-])',
+               lambda m: m.group(0) if (m.group(1).startswith('0') or re.search(r'n[o°]\s*$', t[max(0, m.start() - 4):m.start()])) else m.group(1) + '–' + m.group(2), t)
     t = re.sub(r'\s+([,.])', r'\1', t)
     t = re.sub(r'\.\.+', '.', t)
     # italique absente : revue (article) ou titre (ouvrage, rapport, page) ; pas pour les titres entre guillemets

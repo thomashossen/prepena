@@ -105,6 +105,13 @@ def main():
     for m in re.finditer(r'\\cite[a-z]*(?:\[[^\]]*\])*\{([^}]+)\}', tout):
         cles.update(k.strip() for k in m.group(1).split(','))
     bib.preparer_suffixes(sorted(cles))
+    # lettres fixées par la bibliographie générale, où les références des corrigés rejoignent celles du cours
+    try:
+        for k, L in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lettres_generales.json'), encoding='utf-8')).items():
+            if k in cles:
+                bib.suffixe[k] = L
+    except (OSError, ValueError):
+        pass
     # conversion
     for p in pages:
         if p.get('eco'):

@@ -4,7 +4,7 @@ La partie « cours » est calculée par annexes.py (clefs citées dans les pages
 travail/biblio_cours.pkl ; la partie « annales » vient de annales.BIB_ANNALES (une entrée par référence
 de chaque corrigé). Une référence citée à la fois dans le cours et dans un corrigé n'apparaît qu'une fois,
 avec les liens vers les pages du cours et vers les corrigés qui la citent."""
-import os, pickle, re, unicodedata
+import json, os, pickle, re, unicodedata
 from html import escape as esc
 from bs4 import BeautifulSoup
 
@@ -22,6 +22,36 @@ def norm(h):
     t = re.sub(r'\((\d{4})[a-z]{1,2}([,)])', r'(\1\2', t)      # lettres a, b… propres à chaque bibliographie
     t = re.sub(r'\b(lien|pdf|doi)\b(\s*·\s*\b(lien|pdf|doi)\b)*\s*$', '', t.strip())
     return re.sub(r'[^a-z0-9]+', '', _ascii(t))[:140]
+
+
+def aat(h):
+    """(auteurs, année, lettre, titre) d'une notice, réduits à leurs lettres et chiffres ; None sans année."""
+    t = re.sub(r'\s+', ' ', BeautifulSoup(h, 'html.parser').get_text(' ')).strip()
+    m = re.search(r'\((\d{4})([a-z]{0,2})[,)]', t)
+    if not m:
+        return None
+    reste = re.sub(r'\b(lien|pdf|doi)\b(\s*·?\s*\b(lien|pdf|doi)\b)*\s*$', '', t[m.end():].strip())
+    return (re.sub(r'[^a-z0-9]+', '', _ascii(t[:m.start()])), m.group(1), m.group(2),
+            re.sub(r'[^a-z0-9]+', '', _ascii(reste)))
+
+
+def meme_oeuvre(a, b):
+    """Même auteur, même année et titre identique au début (l'une des notices peut être plus détaillée)."""
+    if not a or not b or a[:2] != b[:2]:
+        return False
+    x, y = a[3][:60], b[3][:60]
+    return min(len(x), len(y)) >= 10 and (x.startswith(y) or y.startswith(x))
+
+
+def lettre_apa(i):
+    s, i = '', i + 1
+    while i:
+        i, r = divmod(i - 1, 26)
+        s = chr(97 + r) + s
+    return s
+
+
+LETTRES = os.path.join(ICI, 'lettres_generales.json')
 
 
 def tri_annales(h):
@@ -46,12 +76,21 @@ def ecrire(base, ecrire_fichier, page_simple, entrees_cours=None, refs_annales=(
         item = {'tri': e['tri'], 'h': e['h'], 'liens': list(e['liens']), 'id': f'ref-{e["k"]}'}
         lignes.append(item)
         index.setdefault(norm(e['h']), item)
+    for it in lignes:
+        it['aat'] = aat(it['h'])
     n_ann, n_fus = 0, 0
     for r in refs_annales:
         n = norm(r['h'])
         if len(n) < 12:
             continue
         lien = (r['u'], r['l'])
+        if n not in index:
+            # même œuvre sous une notice un peu différente (détails en plus, autre graphie du titre)
+            x = aat(r['h'])
+            for it in lignes:
+                if meme_oeuvre(x, it['aat']):
+                    index[n] = it
+                    break
         if n in index:
             item = index[n]
             if item['id'].startswith('ref-ann-'):
@@ -62,9 +101,37 @@ def ecrire(base, ecrire_fichier, page_simple, entrees_cours=None, refs_annales=(
                 item['liens'].append(lien)
             continue
         n_ann += 1
-        item = {'tri': tri_annales(r['h']), 'h': r['h'], 'liens': [lien], 'id': f'ref-ann-{n_ann}'}
+        item = {'tri': tri_annales(r['h']), 'h': r['h'], 'liens': [lien], 'id': f'ref-ann-{n_ann}', 'aat': aat(r['h'])}
         lignes.append(item)
         index[n] = item
+    # Lettres a, b… de l'APA sur l'ensemble de la liste : deux notices d'un même auteur et d'une même année
+    # ne restent jamais sans lettre. Les groupes propres au cours gardent les lettres calculées par
+    # construire.py ; dans les groupes où entre une référence propre aux corrigés, les lettres sont
+    # attribuées par ordre des titres, et celles des clefs du cours sont transmises à construire.py
+    # (lettres_generales.json), pour que les pages du cours citent avec la même lettre.
+    groupes = {}
+    for it in lignes:
+        if it['aat']:
+            groupes.setdefault(it['aat'][:2], []).append(it)
+    forcees = {}
+    for (_, an), its in groupes.items():
+        if len(its) < 2 or not any(it['id'].startswith('ref-ann-') for it in its):
+            continue
+        its.sort(key=lambda it: it['aat'][3])
+        tete = min(it['tri'][0] for it in its)
+        for i, it in enumerate(its):
+            L = lettre_apa(i)
+            it['h'] = re.sub(r'\((\d{4})[a-z]{0,2}(?=[,)])', lambda m: f'({m.group(1)}{L}', it['h'], count=1)
+            it['tri'] = (tete, an, len(L), L)
+            if not it['id'].startswith('ref-ann-'):
+                forcees[it['id'][4:]] = L
+    try:
+        avant = json.load(open(LETTRES, encoding='utf-8'))
+    except (OSError, ValueError):
+        avant = None
+    if avant != forcees:
+        json.dump(forcees, open(LETTRES, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
+        print('lettres APA des clefs du cours modifiées (lettres_generales.json) : relancer construire.py')
     lignes.sort(key=lambda x: x['tri'])
     gb = {}
     for it in lignes:

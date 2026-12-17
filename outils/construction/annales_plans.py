@@ -131,11 +131,11 @@ def encadre_prop(p, mesure_html):
             f'<p class="pb-mesure">{mesure_html}</p><dl class="pb-meta">{"".join(meta)}</dl>{lang}</div>')
 
 
-def calendrier(props):
+def calendrier(props, titre='Calendrier de mise en œuvre'):
     lignes = ''.join(f'<tr><td class="cal-q">{p["echeance"]}</td><td><a href="#proposition-{p["n"]}">Proposition {p["n"]}</a>{NB}: {p["titre"]}</td>'
                      f'<td>{p.get("pilote", "")}</td></tr>'
                      for p in sorted(props, key=lambda x: (x.get('ordre', 99), x['n'])))
-    return ('<div class="cal-boite"><p class="pb-titre">Calendrier de mise en œuvre</p><div class="tableau"><table>'
+    return (f'<div class="cal-boite"><p class="pb-titre">{titre}</p><div class="tableau"><table>'
             '<thead><tr><th>Échéance</th><th>Mesure</th><th>Pilote</th></tr></thead>'
             f'<tbody>{lignes}</tbody></table></div></div>')
 

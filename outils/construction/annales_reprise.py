@@ -74,22 +74,59 @@ def _resoudre(x, anciennes):
 ROMAINS = ['I', 'II', 'III', 'IV']
 
 
+def texte_blocs(blocs):
+    """Texte courant d'un corrigé, encadrés de propositions et éléments de langage compris."""
+    out = []
+    for x in blocs:
+        if isinstance(x, str):
+            out.append(x)
+        elif isinstance(x, dict) and 'prop' in x:
+            out += [v for k, v in x['prop'].items() if isinstance(v, str)]
+        elif isinstance(x, dict) and 'langage' in x:
+            out += list(x['langage'])
+    return out
+
+
 def rendre(blocs):
-    """Paragraphes (chaînes) et titres ((1, « titre de partie ») ou (2, « titre de sous-partie »)),
-    numérotés I, II puis A, B ; renvoie le HTML du corrigé et son plan."""
-    h, plan, n1, n2 = [], [], 0, 0
+    """Paragraphes (chaînes) et titres ((1, partie), (2, sous-partie), (3, paragraphe titré)),
+    numérotés I, II, puis A, B, puis 1, 2 ; encadrés de propositions ({'prop': {...}}),
+    calendrier récapitulatif ('CALENDRIER') et éléments de langage ({'langage': [...]}).
+    Renvoie le HTML du corrigé et son plan (deux premiers niveaux)."""
+    import annales_plans
+    h, plan, n1, n2, n3, props = [], [], 0, 0, 0, []
     for b in blocs:
         if isinstance(b, tuple):
             niv, t = b
             if niv == 1:
-                n1, n2 = n1 + 1, 0
+                n1, n2, n3 = n1 + 1, 0, 0
                 lab = ROMAINS[n1 - 1]
-            else:
-                n2 += 1
+            elif niv == 2:
+                n2, n3 = n2 + 1, 0
                 lab = 'AB'[n2 - 1] if n2 <= 2 else chr(64 + n2)
+            else:
+                n3 += 1
+                lab = str(n3)
             t = typo(t)
             h.append(f'<h{niv + 2} class="c-titre">{lab}. {t}</h{niv + 2}>')
-            plan.append([niv, f'{lab}. {t}'])
+            if niv <= 2:
+                plan.append([niv, f'{lab}. {t}'])
+        elif isinstance(b, dict) and 'prop' in b:
+            p = {k: (typo(v) if isinstance(v, str) else v) for k, v in b['prop'].items()}
+            p['n'] = len(props) + 1
+            props.append(p)
+            meta = ''.join(f'<div><dt>{lab}</dt><dd>{p[c]}</dd></div>'
+                           for lab, c in (('Pilote', 'pilote'), ('Échéance', 'echeance'), ('Coût', 'cout')) if p.get(c))
+            lang = (f'<p class="pb-langage"><strong>Éléments de langage.</strong> {p["langage"]}</p>'
+                    if p.get('langage') else '')
+            h.append(f'<div class="prop-boite" id="proposition-{p["n"]}"><p class="pb-titre">'
+                     f'<span class="pb-n">Proposition {p["n"]}</span><span class="pb-t">{p["titre"]}</span></p>'
+                     f'<p class="pb-mesure">{p["mesure"]}</p><dl class="pb-meta">{meta}</dl>{lang}</div>')
+        elif isinstance(b, dict) and 'langage' in b:
+            h.append(annales_plans.langage_final([typo(m) for m in b['langage']]))
+        elif b == 'CALENDRIER':
+            h.append(annales_plans.calendrier(props))
+        elif isinstance(b, dict) and 'calendrier' in b:
+            h.append(annales_plans.calendrier(props, typo(b['calendrier'])))
         else:
             h.append(f'<p>{typo(b)}</p>')
     return ''.join(h), plan
@@ -118,3 +155,4 @@ import annales_reprise_dgccrf  # noqa: E402,F401
 import annales_reprise_gestion  # noqa: E402,F401
 import annales_reprise_dgddi  # noqa: E402,F401
 import annales_reprise_dh  # noqa: E402,F401
+import annales_reprise_notes  # noqa: E402,F401
