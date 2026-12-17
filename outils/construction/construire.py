@@ -124,6 +124,11 @@ def main():
     ctx.chiffres_cites = cv.cites
     for ch in chapitres:
         ch['chiffres_h'] = chiffres_clefs.encadre_chapitre(ctx.chiffres, ch['num'])
+    # chronologie (étape 6)
+    import chronologie
+    cv = Conv(ctx, 'chronologie', 'chronologie.html')
+    ctx.chronologie = chronologie.convertir(cv)
+    ctx.chronologie_cites = cv.cites
     # problèmes (générateurs d'ecogest)
     import generateurs
     GEN, PAR_PAGE = generateurs.copier()

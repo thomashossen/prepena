@@ -1006,3 +1006,71 @@ main .gd-tiers .gt-odd li{line-height:1.45}
   .cc-imp-mode .cc-theme:not(.imp-sel),.cc-imp-mode .biblio,.cc-imp-mode h1.titre{display:none!important}
   .cc-theme{display:block!important}
 }
+
+/* Chronologie (étape 6, 17 décembre 2026) */
+.fr-couloirs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+.fr-c{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--encre)}
+.fr-c input{accent-color:var(--c);width:15px;height:15px}
+.fr-c span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:0}
+.fr-zoom{display:inline-flex;border:1px solid var(--filet2);border-radius:6px;overflow:hidden}
+.fr-zoom button{border:0;background:var(--papier);color:var(--encre);width:32px;height:30px;font-size:17px;cursor:pointer}
+.fr-zoom button+button{border-left:1px solid var(--filet2)}
+.fr-frise{overflow-x:auto;overflow-y:hidden;border:1px solid var(--filet);background:var(--papier);margin:0 0 16px;font-family:var(--sans);-webkit-overflow-scrolling:touch}
+.fr-toile{position:relative}
+.fr-tete{position:relative;border-bottom:1px solid var(--filet)}
+.fr-bande-tete{position:absolute;top:0;height:24px;font-size:12.5px;font-weight:600;color:var(--gris);padding:4px 8px;white-space:nowrap;overflow:hidden;border-left:1px solid var(--filet)}
+.fr-an{position:absolute;top:27px;font-size:11px;color:var(--gris);transform:translateX(-50%);white-space:nowrap}
+.fr-an::before{content:"";position:absolute;left:50%;top:-4px;height:3px;border-left:1px solid var(--filet2)}
+.fr-bande{position:absolute;border-left:1px solid var(--filet);pointer-events:none}
+.fr-bande.impaire,.fr-bande-tete.impaire{background:rgba(239,230,218,.45)}
+.fr-couloir{position:absolute;left:0;right:0;border-bottom:1px dashed var(--filet)}
+.fr-nom{position:sticky;left:0;z-index:2;height:100%;background:var(--papier);border-right:2px solid var(--c);padding:8px 10px;font-size:12.5px;font-weight:600;line-height:1.3;color:var(--encre);box-sizing:border-box}
+.fr-point{position:absolute;z-index:1;display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;padding:0 4px 0 0;font:inherit;font-size:12px;line-height:20px;color:var(--encre);cursor:pointer;white-space:nowrap;transform:translateX(-6px)}
+.fr-pastille{flex:none;width:11px;height:11px;border-radius:50%;background:var(--papier);border:2.5px solid var(--c);box-sizing:border-box}
+.fr-point.ess .fr-pastille{background:var(--c)}
+.fr-lib{overflow:hidden;text-overflow:ellipsis;background:rgba(255,253,248,.85)}
+.fr-point:hover .fr-lib,.fr-point.actif .fr-lib{color:var(--bordeaux)}
+.fr-point.actif .fr-pastille{box-shadow:0 0 0 3px var(--rose)}
+.fr-point:focus-visible{outline:2px solid var(--bordeaux);outline-offset:1px}
+.fr-detail{position:relative;border:1px solid var(--filet);border-left:4px solid var(--c);background:var(--papier);padding:12px 44px 10px 18px;margin:0 0 24px}
+.fr-fermer{position:absolute;top:6px;right:8px;border:0;background:none;font-size:22px;line-height:1;color:var(--gris);cursor:pointer}
+.fr-ev-tete{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-family:var(--sans)}
+.fr-date{font-weight:700;font-size:15px;color:var(--encre)}
+.fr-tag{font-size:12px;color:var(--gris)}
+.fr-tag::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:5px}
+.contenu .fr-titre{font-family:var(--sans);font-size:17px;line-height:1.35;margin:2px 0 4px;padding:0}
+.fr-texte{font-size:15.5px;line-height:1.55;margin:0 0 4px}
+.fr-liens{font-family:var(--sans);font-size:12.5px;line-height:1.4;margin:4px 0 0}
+.fr-ol{list-style:none;margin:0 0 30px;padding:0 0 0 18px;border-left:2px solid var(--filet)}
+.fr-ev{position:relative;padding:8px 0 12px 12px;scroll-margin-top:calc(var(--barre-h) + 150px)}
+.fr-ev::before{content:"";position:absolute;left:-25px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--papier);border:2.5px solid var(--c)}
+.fr-ev[data-ess="1"]::before{background:var(--c)}
+.fr-ev:target .fr-titre{color:var(--bordeaux)}
+.fr-exos{margin:10px 0 36px}
+.fr-exos .cc-bascule{font-family:var(--sans);font-size:14px;margin-bottom:12px}
+.fr-exo{font-family:var(--sans)}
+.fr-consigne{font-size:14.5px;color:var(--gris);margin:0 0 8px}
+.fr-ordre{margin:0 0 10px;padding-left:24px;font-size:15px}
+.fr-ordre li{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--filet);border-left:3px solid var(--c);background:var(--papier);padding:6px 8px 6px 12px;margin:0 0 6px}
+.fr-ordre li.juste{border-color:var(--ok)}
+.fr-ordre li.faux{border-color:var(--bad);background:var(--bad-soft)}
+.fr-o-b{display:inline-flex;gap:4px;flex:none}
+.fr-o-b button,.fr-verif,.fr-nouv{font:inherit;font-size:13.5px;border:1px solid var(--filet2);background:var(--papier);color:var(--encre);border-radius:5px;padding:3px 9px;cursor:pointer}
+.fr-o-b button[disabled]{opacity:.35;cursor:default}
+.fr-verif{background:var(--bordeaux);border-color:var(--bordeaux);color:#fff}
+.fr-score{font-weight:600;margin-left:8px}
+.fr-question{font-size:19px;font-weight:600;border-left:3px solid var(--c);padding-left:12px;margin:0 0 10px}
+.fr-annee{font:inherit;width:90px;padding:3px 6px;margin-left:6px;border:1px solid var(--filet2);border-radius:5px}
+.fr-reponse .juste{color:var(--ok);font-weight:600}.fr-reponse .proche{color:#8a5a00;font-weight:600}.fr-reponse .faux{color:var(--bad);font-weight:600}
+.fr-ev-copie{border:1px solid var(--filet);background:var(--papier);padding:8px 14px;margin-top:6px;font-family:var(--serif)}
+.fr-legende{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gris)}
+.fr-legende .fr-pastille{--c:var(--gris);display:inline-block}
+.fr-legende .fr-pastille.plein{background:var(--gris)}
+@media print{
+  .fr-barre,.fr-frise,.fr-detail,.fr-exos,.cc-imp{display:none!important}
+  .fr-liste{display:block!important}
+  .fr-imp-mode .fr-periode:not(.imp-sel),.fr-imp-mode .biblio,.fr-imp-mode h1.titre{display:none!important}
+  .fr-periode{display:block!important}
+  .fr-ev{display:block!important;break-inside:avoid;padding:4px 0 6px 10px}
+  .fr-texte{font-size:11.5px;line-height:1.35}.contenu .fr-titre{font-size:13px}.fr-date{font-size:12px}.fr-liens{display:none}
+}

@@ -325,6 +325,7 @@ ch('entreprises', 'Plan France 2030', r'54~Md€', r'dont environ 27~milliards p
 
 # ====================================================================== rendu
 MAJ = '17 décembre 2026'
+SEUIL_DISTINCTION = 100   # en deçà, aucun tri entre indispensables et autres chiffres
 import re as _re
 import unicodedata as _ud
 
@@ -357,11 +358,14 @@ def page(chiffres, pages, chapitres, cites, bib, bibliographie, esc):
     par_id = {p['id']: p for p in pages}
     noms_ch = {str(ch['num']): ch['titre'] for ch in chapitres}
     nb = {t: [c for c in chiffres if c['t'] == t] for t, _ in THEMES}
+    # moins de 100 chiffres : tous sont à connaître, sans distinction (demande de l'auteur, 17 décembre 2026, 10 h 40)
+    distinguer = len(chiffres) >= SEUIL_DISTINCTION
     h = ['<h1 class="titre">Chiffres clefs</h1>',
          '<div class="cc-barre" id="cc-barre">',
-         '<div class="cc-ligne"><div class="cc-bascule" role="group" aria-label="Chiffres affichés">'
-         f'<button type="button" data-vue="ess" aria-pressed="true">Indispensables · {sum(c["ess"] for c in chiffres)}</button>'
-         f'<button type="button" data-vue="tout" aria-pressed="false">Tous les chiffres · {len(chiffres)}</button></div>'
+         '<div class="cc-ligne">'
+         + ('<div class="cc-bascule" role="group" aria-label="Chiffres affichés">'
+            f'<button type="button" data-vue="ess" aria-pressed="true">Indispensables · {sum(c["ess"] for c in chiffres)}</button>'
+            f'<button type="button" data-vue="tout" aria-pressed="false">Tous les chiffres · {len(chiffres)}</button></div>' if distinguer else '') +
          '<label class="cc-rech"><span class="sr">Rechercher un chiffre</span><input type="search" id="cc-q" placeholder="Rechercher : chômage, dette, Gini…" autocomplete="off"></label></div>',
          '<div class="cc-ligne"><label class="cc-sel">Chapitre <select id="cc-ch"><option value="">Tous</option>'
          + ''.join(f'<option value="{n}">{n} · {esc(t)}</option>' for n, t in noms_ch.items() if any(c['page'].split('.')[0] == n for c in chiffres)) +
@@ -376,9 +380,10 @@ def page(chiffres, pages, chapitres, cites, bib, bibliographie, esc):
             p = par_id.get(c['page'])
             lien = (f'<a href="{{{{RACINE}}}}{p["url"]}">{p["id"]} {p["titre_h"]}</a>' if p else '')
             cle = ' '.join(_texte(c[k + '_h']) for k in ('lib', 'det', 'phr', 'cmp'))
+            ess = c['ess'] or not distinguer
             cartes.append(
-                f'<article class="cc-carte{" cc-ess" if c["ess"] else ""}" id="c-{c["id"]}" data-t="{t}" data-ch="{c["page"].split(".")[0]}" data-p="{c["page"]}"'
-                f' data-ess="{1 if c["ess"] else 0}" data-q="{esc(cle.lower())}">'
+                f'<article class="cc-carte{" cc-ess" if ess and distinguer else ""}" id="c-{c["id"]}" data-t="{t}" data-ch="{c["page"].split(".")[0]}" data-p="{c["page"]}"'
+                f' data-ess="{1 if ess else 0}" data-q="{esc(cle.lower())}">'
                 f'<h3 class="cc-lib">{c["lib_h"]}</h3>'
                 f'<div class="cc-cache"><div class="cc-val">{c["ret_h"]}</div><div class="cc-det">{c["det_h"]}</div>'
                 f'<p class="cc-phr"><span class="cc-txt">{c["phr_h"]}</span></p>'

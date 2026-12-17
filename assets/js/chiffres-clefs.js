@@ -8,7 +8,7 @@
   if (!cartes.length) return;
   function sansAccent(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
   cartes.forEach(function (c) { c._q = sansAccent(c.getAttribute('data-q') || ''); });
-  var etat = { vue: 'ess', q: '', ch: '', conc: false, rev: false };
+  var etat = { vue: document.querySelector('.cc-bascule') ? 'ess' : 'tout', q: '', ch: '', conc: false, rev: false };
   var pagesConcours = null;
 
   // concours choisi dans « Ma progression »

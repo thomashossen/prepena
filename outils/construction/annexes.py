@@ -257,7 +257,6 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
 
     # ---------- pages en préparation ----------
     prep = {
-        'chronologie.html': ('Chronologie', 'chronologie', 'Une frise des auteurs, des courants de pensée et des grands faits économiques, de l’Antiquité à nos jours. Cette rubrique est en cours de construction.'),
     }
     for url, (t, act, txt) in prep.items():
         ecrire_fichier(base, url, page_simple(url, t, f'<h1 class="titre">{t}</h1><p class="prose">{txt}</p>', act))
@@ -268,6 +267,12 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
     ecrire_fichier(base, 'chiffres-clefs.html', page_simple('chiffres-clefs.html', 'Chiffres clefs', maths(cc), 'chiffres',
                    'Les chiffres à connaître pour les copies de concours, classés par thème, datés et sourcés.',
                    scripts=('assets/js/concours-donnees.js', 'assets/js/chiffres-clefs.js'), katex=True))
+    # ---------- chronologie (étape 6) ----------
+    import chronologie
+    fr = chronologie.page(ctx.chronologie, pages, chapitres, ctx.chronologie_cites, bib, _biblio, esc)
+    ecrire_fichier(base, 'chronologie.html', page_simple('chronologie.html', 'Chronologie', maths(fr), 'chronologie',
+                   'Frise chronologique de la pensée économique, des crises, de la monnaie, du commerce, de la politique économique française et des techniques.',
+                   scripts=('assets/js/chronologie.js',), katex=True))
 
     # ---------- annales ----------
     import annales, pickle
