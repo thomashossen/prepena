@@ -208,6 +208,87 @@ GENERATEURS_SITE = {
         'options': [('concurrence', 'Concurrence', [('auto', 'Aléatoire'), ('cournot', 'En quantités (Cournot)'), ('bertrand', 'En prix (Bertrand)')]),
                     ('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (concentration et collusion)')])],
     },
+    'mic17': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Monopole, perte sèche et impôt',
+        'carte': 'Équilibre du monopole, indice de Lerner, perte sèche et répercussion d’un impôt unitaire',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard (demande linéaire)'), ('2', 'Approfondie (demande d’élasticité constante)')])],
+    },
+    'mic18': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Discrimination du troisième degré',
+        'carte': 'Prix discriminatoires, prix unique, élasticités et surplus sur deux marchés séparés',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard (deux marchés servis)'), ('2', 'Approfondie (marché exclu par le prix unique)')])],
+    },
+    'mic19': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Cournot, Stackelberg et cartel',
+        'carte': 'Duopole à coûts asymétriques : meilleures réponses, meneur et suiveur, cartel, surplus',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard (duopole)'), ('2', 'Approfondie (n entreprises, Lerner et Herfindahl)')])],
+    },
+    'mic20': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Hotelling et Salop',
+        'carte': 'Différenciation spatiale : prix d’équilibre, choix des emplacements, entrée excessive',
+        'options': [('modele', 'Modèle', [('auto', 'Aléatoire'), ('hotelling', 'Ville linéaire (Hotelling)'), ('salop', 'Ville circulaire (Salop)')]),
+                    ('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie')])],
+    },
+    'mic21': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Fusion horizontale et concentration',
+        'carte': 'Indice de Herfindahl-Hirschman, seuils des lignes directrices, paradoxe des fusions et gains d’efficacité',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard (sans gain d’efficacité)'), ('2', 'Approfondie (gains d’efficacité et surplus)')])],
+    },
+    'mic22': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Technologie, demandes de facteurs et coût',
+        'carte': 'Rendements d’échelle, maximisation du profit, demandes conditionnelles, coût de court et de long terme (d’après ENS Cachan)',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard (long terme)'), ('2', 'Approfondie (court terme et choix de capacité)')])],
+    },
+    'mic23': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Arbitrage travail-loisir',
+        'carte': 'Revenu complet, offre de travail, décomposition de Hicks, impôt progressif et contrainte coudée (d’après ENS Cachan)',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (impôt progressif)')])],
+    },
+    'mic24': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Bien collectif : optimum, souscription et vote',
+        'carte': 'Condition de Samuelson, passager clandestin, électeur médian et prix de Lindahl (d’après ENS Cachan)',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (parts de Lindahl)')])],
+    },
+    'mic25': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Impôt sur un bien ou impôt forfaitaire',
+        'carte': 'Préférences quasi-linéaires, recette fiscale, charge excédentaire et taxe uniforme (d’après ENS Cachan)',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (taxe sur l’autre bien)')])],
+    },
+    'mic26': {
+        'badge': 'MICROÉCONOMIE', 'titre': 'Oligopole, coûts fixes et subvention',
+        'carte': 'Coûts quadratiques et fixes : concurrence, Cournot, perte sèche, subvention à la production et entrée libre (d’après ENS Cachan)',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (entrée libre et nombre optimal)')])],
+    },
+    'cro1': {
+        'badge': 'CROISSANCE ET FINANCEMENT', 'titre': 'Décomposition de Kaya et budget carbone',
+        'carte': 'Taux de croissance des émissions, effort de décarbonation exigé par un objectif, budget carbone et croissance compatible',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (budget carbone)')])],
+    },
+    'cro2': {
+        'badge': 'CROISSANCE ET FINANCEMENT', 'titre': 'Immigration, salaires et surplus',
+        'carte': 'Cobb-Douglas : baisse du salaire à capital donné, transfert vers le capital, surplus des natifs, ajustement de long terme',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (deux qualifications)')])],
+    },
+    'cro3': {
+        'badge': 'CROISSANCE ET FINANCEMENT', 'titre': 'Équilibre d’un régime par répartition',
+        'carte': 'Taux de cotisation d’équilibre, leviers face au vieillissement, rendement implicite de la répartition',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (effort partagé)')])],
+    },
+    'cro4': {
+        'badge': 'CROISSANCE ET FINANCEMENT', 'titre': 'Rendement de l’éducation',
+        'carte': 'Valeur actuelle nette et taux de rendement interne d’études supplémentaires, rendement privé après impôt et rendement social',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (impôt et rendement social)')])],
+    },
+    'cro5': {
+        'badge': 'CROISSANCE ET FINANCEMENT', 'titre': 'Acheter ou louer : le coût d’usage',
+        'carte': 'Coût d’usage du logement, prix d’équilibre et ratio prix sur loyer, sensibilité aux taux, incidence des aides',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (anticipations et aides)')])],
+    },
+    'cro6': {
+        'badge': 'CROISSANCE ET FINANCEMENT', 'titre': 'Dynamique de la dette publique',
+        'carte': 'Ratio de dette, solde primaire stabilisant, convergence ou divergence selon r − g, ajustement et limite de Domar',
+        'options': [('niveau', 'Difficulté', [('auto', 'Aléatoire'), ('1', 'Standard'), ('2', 'Approfondie (ajustement, Domar)')])],
+    },
     'int7': {
         'badge': 'ÉCONOMIE INTERNATIONALE', 'titre': 'Lisser la consommation',
         'carte': 'Approche intertemporelle du solde courant : chocs temporaire et permanent',

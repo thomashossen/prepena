@@ -2,7 +2,7 @@
 import importlib, re, unicodedata
 
 DEFS = {}
-for i in range(1, 17):
+for i in range(1, 18):
     DEFS.update(importlib.import_module(f'glossaire.defs_{i:02d}').D)
 
 

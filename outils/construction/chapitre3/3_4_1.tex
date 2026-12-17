@@ -38,6 +38,31 @@ Dans la recherche pratique d'un équilibre, on détermine pour chaque joueur sa 
 
 L'équilibre de Nash a une interprétation de stabilité: si les joueurs s'attendent à ce qu'il soit joué, aucun n'a intérêt à s'en écarter, et les anticipations sont autoréalisatrices. Il ne dit pas comment les joueurs parviennent à l'équilibre, ni lequel est joué lorsqu'il en existe plusieurs. Dans un \textbf{jeu de coordination}, comme le choix du côté de la route où l'on roule, il existe deux équilibres -- tous à gauche ou tous à droite -- et seule une convention ou une règle permet de sélectionner l'un d'eux; Thomas Schelling a souligné le rôle des \og points focaux\fg, solutions saillantes sur lesquelles les joueurs se coordonnent spontanément. John Nash, John Harsanyi et Reinhard Selten ont reçu en 1994 le prix de la Banque de Suède pour leurs contributions à la théorie des jeux.
 
+\begin{exercice}
+\niveau{3}
+\textbf{Faire respecter la loi.} Un gouvernement choisit le niveau $x>0$ de mise en œuvre de la loi (effectifs de police, contrôles), et un groupe de délinquants le niveau $y>0$ de délinquance, simultanément. Le gouvernement subit le coût de la délinquance et celui de la répression: son utilité est $u_G(x,y)=-\frac{y^2}{x}-c^4x$, où $c>0$ mesure le coût de la mise en œuvre de la loi. L'utilité des délinquants est $u_C(x,y)=\frac{\sqrt{y}}{1+xy}$.
+\begin{enumerate}
+\item Déterminer la fonction de meilleure réponse de chaque joueur.
+\item Déterminer l'équilibre de Nash du jeu.
+\item Comment l'équilibre varie-t-il avec le coût $c$? Interpréter.
+\item Le gouvernement peut désormais annoncer et s'engager sur $x$ avant que les délinquants ne choisissent $y$. Déterminer l'équilibre parfait en sous-jeux et comparer avec la question 2.
+\end{enumerate}
+\end{exercice}
+
+\begin{proof}
+1. Pour $y$ donné, $u_G$ est une fonction concave de $x$ (sa dérivée seconde, $-\frac{2y^2}{x^3}$, est négative), de dérivée $\frac{y^2}{x^2}-c^4$, nulle pour $x=\frac{y}{c^2}$, puisque $x$ et $y$ sont positifs: c'est la meilleure réponse du gouvernement. Pour $x$ donné:
+\[
+\frac{\partial u_C}{\partial y}=\frac{\frac{1}{2\sqrt{y}}(1+xy)-x\sqrt{y}}{(1+xy)^2}=\frac{1-xy}{2\sqrt{y}\,(1+xy)^2},
+\]
+positive pour $y<\frac{1}{x}$ et négative au-delà: la meilleure réponse des délinquants est $y=\frac{1}{x}$. La correction d'origine écrivait par erreur $y:x\mapsto\frac{1}{y}$.
+
+2. L'équilibre vérifie $x=\frac{y}{c^2}$ et $y=\frac{1}{x}$, d'où $y=\frac{c^2}{y}$, soit $y^*=c$ et $x^*=\frac{1}{c}$. Chaque joueur obtient alors $u_G=-c^3-c^3=-2c^3$ et $u_C=\frac{\sqrt{c}}{2}$.
+
+3. Lorsque la mise en œuvre de la loi coûte plus cher, le gouvernement en fait moins ($x^*$ diminue) et la délinquance augmente ($y^*$ augmente): les délinquants, se sachant moins exposés, commettent davantage d'infractions. Les deux variables sont liées par les deux meilleures réponses: la répression croît avec la délinquance, la délinquance décroît avec la répression.
+
+4. Par induction à rebours, les délinquants répondent à $x$ par $y=\frac{1}{x}$. Le gouvernement maximise alors $-\frac{1}{x^3}-c^4x$, dont la dérivée $\frac{3}{x^4}-c^4$ s'annule pour $x^E=\frac{3^{1/4}}{c}\approx\frac{1.32}{c}$, d'où $y^E=\frac{c}{3^{1/4}}\approx0.76\,c$. L'utilité du gouvernement devient $-\frac{c^3}{3^{3/4}}-3^{1/4}c^3=-\frac{4}{3^{3/4}}\,c^3\approx-1.75\,c^3$, contre $-2c^3$ sans engagement. En s'engageant sur une répression plus forte que sa meilleure réponse à la délinquance d'équilibre, le gouvernement fait baisser la délinquance: c'est la valeur de l'engagement, que l'on retrouve dans la crédibilité des politiques de sanction et, en politique monétaire, dans celle de la lutte contre l'inflation.
+\end{proof}
+
 \paragraph{Le dilemme du prisonnier}
 
 Le \myind{dilemme du prisonnier}, formalisé par Albert Tucker en 1950, est le jeu le plus célèbre de la théorie. Deux suspects, interrogés séparément, peuvent se taire ou dénoncer l'autre. Si les deux se taisent, ils sont condamnés à une peine légère; si les deux dénoncent, à une peine lourde; si l'un dénonce et l'autre se tait, le premier est libéré et le second reçoit la peine maximale. Dénoncer est une stratégie strictement dominante pour chacun: quoi que fasse l'autre, dénoncer réduit sa propre peine. L'équilibre -- les deux dénoncent -- est pourtant moins favorable pour les deux que la situation où les deux se taisent. L'équilibre de Nash n'est donc pas un optimum de Pareto: la rationalité individuelle conduit à un résultat collectivement irrationnel.
@@ -45,6 +70,27 @@ Le \myind{dilemme du prisonnier}, formalisé par Albert Tucker en 1950, est le j
 Le dilemme du prisonnier modélise un très grand nombre de situations économiques. Deux entreprises en duopole gagneraient à s'entendre pour maintenir des prix élevés, mais chacune a intérêt à baisser son prix pour capter la clientèle de l'autre, si bien que l'entente est instable; deux pays gagneraient à réduire ensemble leurs dépenses militaires ou leurs émissions de gaz à effet de serre, mais chacun a intérêt à laisser l'autre faire l'effort; deux pays gagneraient au libre-échange, mais chacun est tenté de protéger ses producteurs. La contribution volontaire aux biens publics, étudiée dans la section précédente, en est la version à plusieurs joueurs.
 
 Les solutions au dilemme passent par la modification du jeu. Un contrat contraignant, garanti par un tiers, permet aux joueurs de s'engager à coopérer: c'est le rôle du droit et de l'État. Des institutions -- accords internationaux assortis de mécanismes de sanction, normes sociales, réputation -- modifient les gains de la défection. Enfin, la répétition du jeu, étudiée plus bas, peut rendre la coopération rationnelle. Inversement, la politique de la concurrence s'efforce de maintenir les entreprises dans le dilemme du prisonnier, en interdisant les contrats et les échanges d'information qui leur permettraient d'en sortir, puisque leur coopération se fait au détriment des consommateurs.
+
+\begin{exercice}
+\niveau{2}
+\textbf{Le recyclage entre deux pays voisins.} Deux pays voisins, $i$ et $j$, choisissent simultanément le montant qu'ils consacrent au recyclage, $r_i\geq0$ et $r_j\geq0$. Chaque unité investie par le pays $i$ lui rapporte un bénéfice moyen $\pi_i=10-r_i+\frac{r_j}{2}$ et lui coûte 4, si bien que son bénéfice total est $\Pi_i=r_i\pi_i-4r_i$, et symétriquement pour le pays $j$.
+\begin{enumerate}
+\item Interpréter les effets de $r_i$ et de $r_j$ sur le bénéfice moyen du pays $i$.
+\item Déterminer les fonctions de meilleure réponse et l'équilibre de Nash.
+\item Déterminer les montants qui maximisent la somme des bénéfices des deux pays. Comparer et interpréter.
+\item Le bénéfice moyen de base passe de 10 à une valeur $a<10$. Comment l'équilibre est-il modifié?
+\end{enumerate}
+\end{exercice}
+
+\begin{proof}
+1. Chaque unité investie par le pays $i$ réduit son bénéfice moyen d'une unité: les rendements de son propre effort sont décroissants. Chaque unité investie par son voisin l'accroît d'une demi-unité: le recyclage du voisin, qui réduit par exemple la pollution commune, est une externalité positive pour le pays $i$.
+
+2. Le bénéfice total s'écrit $\Pi_i=\left(6+\frac{r_j}{2}\right)r_i-r_i^2$, fonction concave de $r_i$, maximale pour $6+\frac{r_j}{2}-2r_i=0$, soit $r_i=3+\frac{r_j}{4}$; de même, $r_j=3+\frac{r_i}{4}$. Les meilleures réponses sont croissantes: les investissements sont des compléments stratégiques. En résolvant, $r=3+\frac{r}{4}$, d'où $r_i^*=r_j^*=4$ et $\Pi_i^*=(6+2)\times4-16=16$.
+
+3. La somme $\Pi_i+\Pi_j$ a pour dérivée par rapport à $r_i$: $6+\frac{r_j}{2}-2r_i+\frac{r_j}{2}=6+r_j-2r_i$. Au point symétrique, $6+r-2r=0$, soit $r^o=6$, et chaque pays gagne $(6+3)\times6-36=18>16$. À l'équilibre, chaque pays ne tient compte que de son propre bénéfice et ignore celui qu'il procure à son voisin: il investit trop peu. La situation a la structure d'un dilemme du prisonnier à stratégies continues, comme la contribution volontaire à un bien public étudiée en 3.3.1.2; un accord qui fixe $r=6$ n'est pas spontanément respecté, puisque la meilleure réponse à $r_j=6$ est $r_i=4.5$.
+
+4. La meilleure réponse devient $r_i=\frac{a-4}{2}+\frac{r_j}{4}$: dans le plan $(r_i,r_j)$, la courbe de réaction du pays $i$ se déplace vers la gauche et celle du pays $j$ vers le bas. L'équilibre symétrique vérifie $r=\frac{a-4}{2}+\frac{r}{4}$, soit $r^*=\frac{2(a-4)}{3}$, qui décroît avec $a$ et vaut bien 4 pour $a=10$: les deux pays investissent moins. La correction d'origine affirmait le sens de la variation sans calculer le nouvel équilibre.
+\end{proof}
 
 \paragraph{Stratégies mixtes et existence de l'équilibre}
 
@@ -155,6 +201,28 @@ Tout sous-jeu propre est contenu dans l'un des sous-jeux issus de la racine, où
 Les exercices de la page appliquent l'induction à rebours à des jeux du cours de théorie des jeux de l'auteur; le générateur de problèmes compare un jeu simultané et le même jeu joué en séquence, et mesure la valeur de l'engagement.
 
 \begin{exercice}
+\niveau{2}
+\textbf{Le contrôle du travail.} Une entreprise choisit la probabilité $p\in[0,1]$ avec laquelle elle contrôle le travail d'un salarié, puis le salarié, qui connaît $p$, choisit son effort $e\in[0,1]$. Non contrôlé, il reçoit le salaire $w>0$; contrôlé, il est payé selon son effort et reçoit $ew$. Son utilité est $U=\frac{R}{1+e}$, où $R$ est sa rémunération. L'entreprise retire de l'effort $e$ un profit brut $\pi(e)$, croissant, et le contrôle lui coûte $\theta(p)$, fonction continue et strictement croissante avec $\theta(0)=0$.
+\begin{enumerate}
+\item Écrire l'espérance d'utilité du salarié.
+\item Déterminer l'effort choisi en fonction de $p$.
+\item À quelle condition l'entreprise a-t-elle intérêt à contrôler? Quelle probabilité de contrôle choisit-elle alors?
+\end{enumerate}
+\end{exercice}
+
+\begin{proof}
+1. $EU(e)=(1-p)\frac{w}{1+e}+p\frac{ew}{1+e}=\frac{w(1-p+pe)}{1+e}$.
+
+2. La dérivée vaut $EU'(e)=w\,\frac{p(1+e)-(1-p+pe)}{(1+e)^2}=\frac{w(2p-1)}{(1+e)^2}$, du signe de $2p-1$. Si $p<\frac{1}{2}$, l'espérance d'utilité décroît avec l'effort, et le salarié choisit $e=0$; si $p>\frac{1}{2}$, elle croît, et il choisit $e=1$; si $p=\frac{1}{2}$, elle vaut $\frac{w}{2}$ quel que soit l'effort, et le salarié est indifférent.
+
+3. Par induction à rebours, l'entreprise compare deux options. Sans contrôle ($p=0$), le salarié ne fait aucun effort, et le profit vaut $\pi(0)$. Pour obtenir l'effort maximal avec certitude, il faut $p>\frac{1}{2}$, et le profit vaut $\pi(1)-\theta(p)$, d'autant plus élevé que $p$ est proche de $\frac{1}{2}$. Il existe donc une probabilité de contrôle rentable si et seulement s'il existe $\epsilon>0$ tel que $\pi(1)-\theta\left(\frac{1}{2}+\epsilon\right)>\pi(0)$, ce qui équivaut, par continuité de $\theta$, à:
+\[
+\pi(1)-\pi(0)>\theta\left(\tfrac{1}{2}\right).
+\]
+L'entreprise fixe alors une probabilité à peine supérieure à $\frac{1}{2}$, ou égale à $\frac{1}{2}$ si l'on admet que le salarié indifférent choisit l'effort que souhaite l'entreprise. La correction d'origine exigeait l'inégalité « pour tout $\epsilon$ » au lieu de « pour un $\epsilon$ », et en déduisait une condition large ($\geq$) qui n'est pas équivalente: en cas d'égalité, aucun contrôle n'est strictement rentable. Le contrôle n'a pas besoin d'être systématique: il suffit qu'il soit assez probable pour rendre l'effort préférable, ce qui fonde l'usage des contrôles aléatoires par les entreprises comme par les administrations fiscales.
+\end{proof}
+
+\begin{exercice}
 \niveau{1}
 \textbf{Induction à rebours avec trois joueurs.} On considère le jeu séquentiel suivant, où les gains sont ceux des joueurs $J_1$, $J_2$ et $J_3$, dans cet ordre.
 \begin{center}
@@ -224,11 +292,32 @@ Pour rendre une menace crédible, un joueur peut chercher à s'\textbf{engager},
 
 Les entreprises en place peuvent ériger des barrières stratégiques. La \textbf{tarification limite} consiste à fixer un prix suffisamment bas pour rendre l'entrée non rentable, au prix d'un profit plus faible; elle n'est crédible que si l'entrant croit que le prix restera bas après son entrée, ce qui suppose un engagement, comme l'accumulation de capacités excédentaires analysée par \cite{Dixit1980}. La \textbf{prédation} consiste à baisser les prix en dessous des coûts pour évincer un concurrent, puis à les relever une fois celui-ci éliminé; longtemps jugée irrationnelle par l'école de Chicago, puisque le prédateur perd plus que sa proie pendant la guerre des prix, elle a été réhabilitée par les modèles de réputation, dans lesquels un comportement agressif sur un marché dissuade l'entrée sur d'autres, et par les modèles d'asymétrie financière, dans lesquels le prédateur dispose d'une capacité de financement supérieure.
 
-Le droit de la concurrence sanctionne la prédation lorsqu'elle est pratiquée par une entreprise dominante. Dans l'Union européenne, la jurisprudence AKZO de 1991 présume abusifs les prix inférieurs aux coûts variables moyens, et considère que les prix compris entre les coûts variables moyens et les coûts totaux moyens sont abusifs lorsqu'ils s'inscrivent dans un plan d'éviction d'un concurrent. Les autres pratiques d'éviction -- remises de fidélité, ventes liées, refus d'accès à une infrastructure essentielle, compression des marges d'un concurrent dépendant de l'entreprise dominante pour un intrant -- font l'objet d'une analyse au cas par cas, dont les principes sont présentés dans la sous-section suivante.
+Le droit de la concurrence sanctionne la prédation lorsqu'elle est pratiquée par une entreprise dominante. Dans l'Union européenne, comme le rappelle la \cite{DGCCRFPrixBas}, l'arrêt AKZO de la Cour de justice du 3 juillet 1991 tient pour abusifs les prix inférieurs à la moyenne des coûts variables par lesquels une entreprise dominante cherche à éliminer un concurrent, ainsi que les prix compris entre les coûts variables moyens et les coûts totaux moyens lorsqu'ils s'inscrivent dans un plan d'éviction. Les autres pratiques d'éviction -- remises de fidélité, ventes liées, refus d'accès à une infrastructure essentielle, compression des marges d'un concurrent dépendant de l'entreprise dominante pour un intrant -- font l'objet d'une analyse au cas par cas, dont les principes sont présentés dans la sous-section suivante.
 
 \begin{focus}
 \textbf{Les prix prédateurs de Wanadoo: réprimer une menace rendue crédible.} La prédation est la forme la plus directe de la dissuasion: une entreprise dominante vend à perte pour évincer un concurrent ou dissuader l'entrée, puis relève ses prix. Selon la Cour de justice, dont le communiqué résume l'affaire, la \cite{CJCE2009Wanadoo} a confirmé la décision de la Commission du 16 juillet 2003 qui avait infligé une amende de 10.35~millions d'euros à Wanadoo Interactive, filiale de France Télécom, pour avoir pratiqué, de mars 2001 à octobre 2002, des prix qui ne couvraient ni ses coûts variables ni ses coûts complets sur ses offres d'accès à Internet à haut débit, dans le cadre d'un plan visant à préempter ce marché naissant, ce que le Tribunal de première instance avait déjà confirmé en janvier 2007. La Cour a jugé qu'il n'était pas nécessaire de démontrer que l'entreprise pourrait récupérer ses pertes une fois ses concurrents affaiblis. L'analyse économique éclaire cette décision. L'induction à rebours suggère que la prédation est rarement rationnelle, puisque le prédateur perd davantage que sa proie pendant la guerre des prix et qu'il n'a plus intérêt à combattre une fois l'entrée réalisée; c'était la position de l'école de Chicago. Les modèles de réputation de \cite{KrepsWilson1982} et de \cite{MilgromRoberts1982}, présentés à la page suivante, montrent au contraire qu'une entreprise présente sur plusieurs marchés peut avoir intérêt à combattre durement les premiers entrants pour décourager les suivants, surtout sur un marché naissant où les positions se figent vite. Le critère juridique fondé sur les coûts, issu de la jurisprudence AKZO, offre une règle simple et vérifiable; l'abandon de la condition de récupération facilite la preuve, au risque de sanctionner des baisses de prix favorables aux consommateurs, ce qui justifie que le critère soit réservé aux entreprises dominantes.
 \end{focus}
+
+\begin{exercice}
+\niveau{2}
+\textbf{Un prix limite pour préserver un monopole.} Sur un marché de demande inverse $p=50-\frac{q}{2}$, une entreprise en place produit au coût unitaire constant de 10. Une entreprise nouvelle, de coût unitaire constant égal à 15, envisage d'entrer pour produire 10 unités.
+\begin{enumerate}
+\item Déterminer la production, le prix et le profit du monopole en l'absence de menace d'entrée.
+\item L'entrant arrive et l'entreprise en place maintient sa production. Calculer le prix et les profits. L'entrée est-elle rentable?
+\item L'entreprise en place fixe avant l'entrée un prix limite de 19, qu'elle s'engage à maintenir en gardant la production correspondante. Calculer son profit et celui qu'obtiendrait l'entrant s'il entrait malgré tout.
+\item Pour quels prix limites l'entrée est-elle dissuadée sans que l'entreprise en place gagne moins qu'en laissant entrer le concurrent? Commenter la crédibilité de cette stratégie.
+\end{enumerate}
+\end{exercice}
+
+\begin{proof}
+1. Le profit $\left(50-\frac{q}{2}\right)q-10q=40q-\frac{q^2}{2}$ est maximal pour $q^*=40$: le prix vaut 30 et le profit 800.
+
+2. La production totale passe à 50 et le prix à $50-25=25$. L'entreprise en place gagne $25\times40-400=600$, soit 25~\%{} de moins; l'entrant gagne $25\times10-150=100>0$: l'entrée est rentable.
+
+3. Au prix 19, la demande est $D(19)=100-38=62$, et l'entreprise en place gagne $19\times62-620=558$. Si l'entrant entre et que la production en place reste égale à 62, la production totale vaut 72, le prix tombe à $50-36=14$, et l'entrant gagne $14\times10-150=-10<0$: il renonce. Mais l'entreprise en place gagne alors 558, moins que les 600 qu'elle obtiendrait en laissant entrer le concurrent.
+
+4. Avec un prix limite $p_L$, l'entreprise en place vend $100-2p_L$ et gagne $(p_L-10)(100-2p_L)$, qui dépasse 600 si et seulement si $-2(p_L-20)(p_L-40)\geq0$, soit $p_L\in[20,40]$. En cas d'entrée, la production totale vaut $110-2p_L$ et le prix $p_L-5$, et l'entrant gagne $10(p_L-5)-150=10p_L-200$, qui est négatif ou nul si et seulement si $p_L\leq20$. Seul le prix $p_L=20$ satisfait les deux conditions: l'entreprise en place gagne exactement 600, autant qu'en laissant entrer le concurrent, et l'entrant est indifférent. La stratégie n'est donc pas strictement profitable ici, contrairement à ce qu'affirmait la correction d'origine, qui jugeait qu'elle l'était pour ce prix. Surtout, elle repose sur l'hypothèse que l'entreprise en place maintiendra sa production après l'entrée, alors que, l'entrée réalisée, sa meilleure réponse serait de la réduire: sans engagement irréversible, comme une capacité installée, la menace n'est pas crédible, ce que montre l'analyse du jeu d'entrée.
+\end{proof}
 
 \paragraph{Négociation et limites de l'induction à rebours}
 
@@ -252,6 +341,24 @@ Les sous-jeux où le joueur 1 propose sont tous identiques, à une translation d
 Dans un sous-jeu où le joueur 1 propose, le joueur 2 accepte toute offre qui lui laisse strictement plus que $\delta_2M_2$, puisqu'en refusant il ne peut obtenir plus que $M_2$ à la période suivante; le joueur 1 peut donc garantir tout gain inférieur à $1-\delta_2M_2$, d'où $m_1\geq1-\delta_2M_2$. Inversement, le joueur 2 peut toujours refuser et obtenir au moins $\delta_2m_2$: dans tout équilibre, ou bien l'accord est immédiat et le joueur 2 reçoit au moins $\delta_2m_2$, si bien que le joueur 1 garde au plus $1-\delta_2m_2$, ou bien l'accord est différé et le joueur 1 obtient au plus $\delta_1(1-m_2)\leq1-\delta_2m_2$; donc $M_1\leq1-\delta_2m_2$. Par symétrie, $m_2\geq1-\delta_1M_1$ et $M_2\leq1-\delta_1m_1$.
 
 En combinant, $M_1\leq1-\delta_2m_2\leq1-\delta_2(1-\delta_1M_1)$, d'où $M_1(1-\delta_1\delta_2)\leq1-\delta_2$, soit $M_1\leq x^*$; et $m_1\geq1-\delta_2M_2\geq1-\delta_2(1-\delta_1m_1)$, d'où $m_1\geq x^*$. Donc $M_1=m_1=x^*$, et de même $M_2=m_2=y^*=\frac{1-\delta_1}{1-\delta_1\delta_2}$. On vérifie que $1-x^*=\delta_2y^*$: le profil où chaque proposant offre au répondant exactement la valeur actualisée de ce qu'il obtiendrait en proposant lui-même, et où chaque répondant accepte toute offre au moins égale à cette valeur, est un équilibre parfait en sous-jeux, car aucune déviation à une seule étape n'est profitable, et c'est le seul compatible avec les bornes obtenues. L'accord est immédiat: tout retard réduirait la somme des gains, ce que l'unicité des gains d'équilibre exclut. Avec $\delta_1=\delta_2=\delta$, $x^*=\frac{1-\delta}{1-\delta^2}=\frac{1}{1+\delta}$.
+\end{proof}
+
+\begin{exercice}
+\niveau{1}
+\textbf{La négociation salariale avec droit de gérer.} Un syndicat fixe le salaire $w$, puis l'entreprise choisit l'emploi $h$. Le profit de l'entreprise est $\pi(w,h)=h-\frac{h^2}{2}-wh$, et l'utilité du syndicat est la masse salariale $U=wh$.
+\begin{enumerate}
+\item Déterminer l'emploi choisi par l'entreprise pour un salaire $w$ donné.
+\item Déterminer le salaire fixé par le syndicat, l'emploi, l'utilité du syndicat et le profit à l'équilibre parfait en sous-jeux.
+\item Montrer qu'un accord portant à la fois sur le salaire et sur l'emploi permettrait d'améliorer la situation des deux parties.
+\end{enumerate}
+\end{exercice}
+
+\begin{proof}
+1. Pour $w$ donné, le profit est une fonction concave de $h$, maximale pour $1-h-w=0$: l'entreprise embauche $h(w)=1-w$, et la demande de travail décroît avec le salaire.
+
+2. Le syndicat anticipe cette réponse et maximise $w(1-w)$, d'où $w^*=\frac{1}{2}$, $h^*=\frac{1}{2}$, $U^*=\frac{1}{4}$ et $\pi^*=\frac{1}{2}-\frac{1}{8}-\frac{1}{4}=\frac{1}{8}$.
+
+3. Le surplus total, $\pi+U=h-\frac{h^2}{2}$, ne dépend pas du salaire, qui n'est qu'un transfert; il est maximal pour $h=1$, où il vaut $\frac{1}{2}$, contre $\frac{3}{8}$ à l'équilibre. Avec $h=1$ et un salaire $w'$, le syndicat obtient $w'$ et l'entreprise $\frac{1}{2}-w'$: tout salaire compris entre $\frac{1}{4}$ et $\frac{3}{8}$ améliore strictement la situation des deux parties. Lorsque l'entreprise garde le droit de fixer l'emploi, elle se place sur sa demande de travail, et le salaire négocié réduit l'emploi au-dessous du niveau efficace; \cite{McDonaldSolow1981} montrent que des contrats efficaces, portant sur le salaire et l'emploi, se situent hors de la courbe de demande de travail, avec un emploi plus élevé.
 \end{proof}
 
 \begin{exercice}
@@ -330,9 +437,9 @@ Avec les gains $T=5$, $R=2$ et $P=1$ de l'exercice du cours de l'auteur, la coop
 
 Un \myind{cartel} est un accord entre entreprises concurrentes pour fixer les prix, limiter la production ou se répartir les marchés, de manière à maximiser leur profit joint, comme le ferait un monopoleur. Adam Smith remarquait déjà que des gens du même métier se réunissent rarement, même pour se divertir, sans que la conversation finisse par une conspiration contre le public ou par quelque invention pour faire monter les prix. Le cartel est toutefois instable: au prix élevé fixé par l'entente, chaque membre a intérêt à produire davantage que son quota, puisque le prix excède son coût marginal, ou à consentir des rabais discrets à certains clients. Chaque membre est dans la situation du dilemme du prisonnier, et le cartel ne peut se maintenir que s'il parvient à détecter et à sanctionner les tricheurs.
 
-L'Organisation des pays exportateurs de pétrole (OPEP) illustre ces difficultés. Créée en 1960, elle a obtenu des hausses spectaculaires du prix du pétrole en 1973 et en 1979, mais elle a eu du mal à faire respecter les quotas de production de ses membres, souvent dépassés, et l'Arabie saoudite a dû jouer le rôle de producteur d'appoint, ajustant sa propre production pour soutenir les prix. En 1985-1986, lassée de perdre des parts de marché au profit des membres qui trichaient et des producteurs non membres, elle a fortement accru sa production, provoquant l'effondrement du prix. L'élargissement à la Russie et à d'autres producteurs au sein de l'\og OPEP+\fg{} en 2016 témoigne de la difficulté à discipliner un marché où les producteurs non membres, comme les producteurs américains de pétrole de schiste, réagissent rapidement aux prix élevés.
+L'Organisation des pays exportateurs de pétrole (OPEP) illustre ces difficultés. Elle a été fondée en septembre 1960 à la conférence de Bagdad par l'Iran, l'Irak, le Koweït, l'Arabie saoudite et le Venezuela, comme le rappelle l'\cite{OPEP2018}. Ses membres dépassant souvent leurs quotas, l'Arabie saoudite a longtemps ajusté sa propre production pour soutenir les prix, jusqu'à ce qu'elle déclenche avec ses alliés du Golfe, en décembre 1985, une guerre des prix pour reconquérir des parts de marché, selon \cite{Adda1986}; \cite{Adda1989} indique que le contre-choc a ramené le prix du baril de Brent de 28 dollars en moyenne en 1984-1985 à 16 dollars en moyenne de 1986 à 1988. La déclaration de coopération du 10 décembre 2016, par laquelle des producteurs non membres se sont associés aux réductions de production décidées par l'OPEP, d'après l'\cite{OPEP2016}, témoigne de la difficulté à discipliner seul un marché où les producteurs extérieurs au cartel profitent des prix élevés.
 
-Les cartels entre entreprises privées sont interdits dans la plupart des pays, mais ils restent fréquents. La Commission européenne a ainsi infligé en 2016 et 2017 des amendes d'un montant total de plus de 3.8~milliards d'euros aux principaux constructeurs européens de camions, pour s'être entendus pendant quatorze ans sur les prix et sur le calendrier d'introduction des technologies de réduction des émissions. En France, l'Autorité de la concurrence et son prédécesseur ont sanctionné de nombreuses ententes, dont celle des trois opérateurs de téléphonie mobile, condamnés en 2005 à 534~millions d'euros d'amende pour s'être échangé des informations et réparti le marché entre 1997 et 2003.
+Les cartels entre entreprises privées sont interdits dans la plupart des pays, mais ils restent fréquents. Selon la \cite{CE2016Camions}, les principaux constructeurs européens de camions se sont entendus de 1997 à 2011 sur les prix et sur le calendrier d'introduction des technologies de réduction des émissions; à la clôture de l'enquête, la \cite{CE2017Scania} chiffrait à 3.8~milliards d'euros le total des amendes infligées en 2016 et en 2017, un record pour une entente dans l'Union. En France, l'Autorité de la concurrence et son prédécesseur ont sanctionné de nombreuses ententes, dont celle des trois opérateurs de téléphonie mobile, que le \cite{CC2005Mobiles} a condamnés en 2005 à 534~millions d'euros d'amende pour des échanges d'informations stratégiques, de 1997 à 2003, et pour un accord de stabilisation de leurs parts de marché.
 
 La collusion n'exige pas nécessairement un accord explicite: dans un oligopole où les entreprises interagissent de manière répétée, elles peuvent maintenir des prix élevés par la seule menace de représailles, comme dans le dilemme du prisonnier répété. Dans un oligopole de Bertrand à $n$ entreprises identiques, la collusion au prix de monopole procure à chacune le profit $\frac{\Pi^m}{n}$ à chaque période; une entreprise qui baisse légèrement son prix capte tout le marché et obtient $\Pi^m$ pendant une période, puis un profit nul pour toujours si ses concurrents reviennent au prix concurrentiel. La collusion est soutenable si $\frac{\Pi^m}{n}\frac{1}{1-\delta}\geq\Pi^m$, c'est-à-dire si $\delta\geq 1-\frac{1}{n}$: plus les entreprises sont nombreuses, plus elles doivent être patientes pour que la collusion tienne.
 

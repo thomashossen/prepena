@@ -9,7 +9,7 @@ import hashlib, random, re, importlib
 from latex2html import esc, typo_fr
 
 Q = {}
-for _m in ('qcm_ch1', 'qcm_ch2', 'qcm_ch3', 'qcm_ch4', 'qcm_ch5', 'qcm_ch6'):
+for _m in ('qcm_ch1', 'qcm_ch2', 'qcm_ch3', 'qcm_ch4', 'qcm_ch5', 'qcm_ch6', 'qcm_audit'):
     try:
         Q.update(importlib.import_module(_m).Q)
     except ModuleNotFoundError:

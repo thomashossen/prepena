@@ -201,6 +201,9 @@ def appliquer(arbres):
             pages[f'{suid}.{k}'] = su['pages'][-1]
         se['sous'].append(su)
         sous[suid] = su
+    # audit de couverture (17 décembre 2026) : section 5.5, sous-sections et pages nouvelles
+    import ajouts_audit
+    ajouts_audit.structure(arbres, pages, sous, sections)
     noeuds = dict(sections, **sous, **pages)
     for nid, intro in ajouts_54.INTROS.items():
         noeuds[nid]['intro'] = '\n' + intro + '\n'
@@ -213,9 +216,19 @@ def appliquer(arbres):
             p['parties'].insert(n, [titre, '\n' + tex + '\n'])
         else:
             p['parties'].append([titre, '\n' + tex + '\n'])
+    # pages nouvelles (1.3.2.5), ajoutées avant les passes d'enrichissement qui peuvent les viser
     for suid, titre, intro, parties in AJOUTS_PAGES:
         su = sous[suid]
         pid = f"{suid}.{len(su['pages']) + 1}"
         su['pages'].append({'titre': titre, 'intro': '\n' + intro + '\n', 'parties': [[t, '\n' + x + '\n'] for t, x in parties],
                             'label': None, 'id': pid})
+        pages[pid] = su['pages'][-1]
+    # section 5.4 mise à niveau : propositions, focus, figures, « À retenir » rédigés
+    import enrichir_54
+    enrichir_54.appliquer(pages)
+    # chapitres 1, 2, 4 et 5 : propositions, focus et « À retenir » rédigés (17 décembre 2026)
+    import enrichir_cours
+    enrichir_cours.appliquer(pages)
+    # audit de couverture : parties, propositions et focus ajoutés aux pages existantes
+    ajouts_audit.apres(pages)
     return arbres

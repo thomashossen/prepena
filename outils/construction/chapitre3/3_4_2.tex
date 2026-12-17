@@ -20,54 +20,62 @@ En situation de concurrence pure et parfaite, l'entreprise tarifie à son coût 
 
 L'écart entre le prix et le coût marginal crée une perte sèche. Les unités comprises entre la quantité de monopole $q^{**}$ et la quantité concurrentielle $q^*$ sont valorisées par les consommateurs au-dessus de leur coût marginal de production: leur production serait donc mutuellement avantageuse, mais le monopoleur y renonce, car vendre davantage l'obligerait à baisser le prix sur toutes les unités. Le surplus total en monopole, $W_{\text{monopole}}=\int_0^{q^{**}}\left(P_D(q)-C'(q)\right)\mathrm dq$, est inférieur au surplus concurrentiel, et la différence, représentée par le triangle situé entre la courbe de demande et celle du coût marginal entre $q^{**}$ et $q^*$, est la perte sèche du monopole. Le monopole a aussi un effet redistributif: une partie du surplus des consommateurs est transférée au monopoleur sous forme de profit, ce qui n'est pas une perte pour la collectivité mais peut poser un problème d'équité.
 
-\begin{figure}[h!]
-\centering
-\begin{tikzpicture}
-        \begin{axis}[
-            xlabel={Quantité},
-            ylabel={Prix},
-            xmin=-3, xmax=11,
-            ymin=-2, ymax=11,
-            xtick=\empty, ytick=\empty,
-            axis lines=middle,
-            xlabel style={at={(current axis.south east)}, anchor=south},
-            domain=0:11,
-            ylabel style={at={(current axis.above origin)}, anchor=south},
-            legend style={at={(1.05,1)},anchor=north west, draw=none},
-            legend cell align=left, 
-            grid=none,
-            width=8cm,
-            height=6cm
-        ]
-        \addplot[blue, thick, domain=0:10] {10 -x};
-        \addlegendentry{Fonction de demande $P_D(q)=\frac{R(q)}{q}$}
-        \addplot[blue, dashed, domain=0:6.67] {10 -1.5*x};
-        \addlegendentry{Recette marginale $R'(q)$}
-        \addplot[red, thick, domain=0:10] {x+0.5};
-        \addlegendentry{Coût marginal $C'(q)$}
-        \addplot[fill=blue, fill opacity = 0.2, draw = none,area legend] coordinates {(0,10) (0,6.2) (3.8,6.2)};
-        \addlegendentry{Surplus du consommateur}
-        \addplot[fill=red, fill opacity = 0.2, draw = none,area legend] coordinates {(0,0.5) (0,6.2) (3.8,6.2) (3.8,4.3)};
-        \addlegendentry{Surplus du producteur}
-        \addplot[fill=black, fill opacity = 0.2, draw = none,area legend] coordinates {(4.75,5.25) (3.8,4.3) (3.8,6.2)};
-        \addlegendentry{Perte sèche (\emph{deadweight loss})}
-        \draw[dotted, black] (axis cs:3.8,0) -- (axis cs:3.8,6.2);
-        \draw[dotted, black] (axis cs:0,6.2) -- (axis cs:3.8,6.2);
-        \addplot[mark=*,only marks] coordinates {(3.8,0)} node[below] {$q^{**}$};
-        \addplot[mark=*,only marks] coordinates {(0,6.2)} node[left] {$p^{**}$};
-        \addplot[mark=*,only marks] coordinates {(0,10)} node[left] {$p_{\max}$};
-        \addplot[mark=*,only marks] coordinates {(0,0.5)} node[above left] {$p_{\min}$};
-        \end{axis}
-\end{tikzpicture}
-\caption{Perte sèche (\emph{deadweight loss}) de surplus en situation de monopole par rapport à la concurrence pure et parfaite, d'après \cite{Harberger1954}}
-\end{figure}
+La figure interactive suivante représente l'équilibre d'un monopole face à une demande linéaire: on peut y modifier le coût marginal, introduire un impôt unitaire ou comparer avec la tarification au coût marginal, et lire la perte sèche et l'indice de Lerner.
+
+@@GRAPHE-monopole@@
+
+\begin{proposition}[Prix de monopole et élasticité]
+Un monopoleur de coût marginal $c(q)$ fait face à une demande inverse $P$ dérivable et strictement décroissante, d'élasticité-prix $\varepsilon(q)=\frac{P(q)}{qP'(q)}<0$. À un optimum intérieur $q^m$:
+\[
+\frac{P(q^m)-c(q^m)}{P(q^m)}=\frac{1}{|\varepsilon(q^m)|}.
+\]
+Si le coût marginal est positif, le monopoleur produit dans la partie élastique de la demande, où $|\varepsilon|>1$.
+\end{proposition}
+
+\begin{proof}
+La recette marginale vaut $R'(q)=P(q)+qP'(q)=P(q)\left(1+\frac{qP'(q)}{P(q)}\right)=P(q)\left(1-\frac{1}{|\varepsilon(q)|}\right)$. La condition du premier ordre $R'(q^m)=c(q^m)$ donne $P-c=\frac{P}{|\varepsilon|}$, d'où la formule. Si $c>0$, la recette marginale est positive à l'optimum, ce qui impose $1-\frac{1}{|\varepsilon|}>0$, soit $|\varepsilon|>1$: dans la partie inélastique, une baisse de la production accroîtrait la recette tout en réduisant les coûts.
+\end{proof}
+
+\begin{proposition}[Répercussion d'un impôt sur le prix de monopole]
+Un monopoleur de coût marginal constant $c$ supporte un impôt unitaire $t$.
+\begin{enumerate}
+\item Avec une demande linéaire $q=\frac{a-p}{b}$, le prix passe de $\frac{a+c}{2}$ à $\frac{a+c+t}{2}$: le prix augmente de la moitié de l'impôt.
+\item Avec une demande d'élasticité constante $q=p^{-\epsilon}$, $\epsilon>1$, le prix vaut $\frac{\epsilon}{\epsilon-1}(c+t)$: il augmente de $\frac{\epsilon}{\epsilon-1}t$, plus que l'impôt.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1. Le monopoleur maximise $(p-c-t)\frac{a-p}{b}$, fonction concave de $p$, dont la dérivée s'annule pour $a-p-(p-c-t)=0$, soit $p=\frac{a+c+t}{2}$. 2. D'après la proposition précédente, avec $|\varepsilon|=\epsilon$ constant, $p=\frac{\epsilon}{\epsilon-1}(c+t)$: le taux de marge sur le coût est constant, et l'impôt, qui s'ajoute au coût, est multiplié par $\frac{\epsilon}{\epsilon-1}>1$.
+\end{proof}
+
+La répercussion d'un impôt par un monopoleur dépend donc de la courbure de la demande, et non seulement de sa pente: elle est partielle pour une demande linéaire et plus que complète pour une demande d'élasticité constante. Ce résultat, qu'établit un exercice du cours de théorie des organisations de l'auteur et que reprend le générateur de problèmes de la page, éclaire les débats sur l'incidence des accises dans les secteurs concentrés.
 
 \begin{exercice}
-\textbf{Monopole et perte sèche.} La demande inverse d'un marché est $P(q)=100-q$ et le coût marginal de production est constant et égal à 20, sans coût fixe. Déterminer l'équilibre de concurrence parfaite, puis l'équilibre de monopole. Calculer, dans chaque cas, le surplus des consommateurs, le profit et le surplus total, puis la perte sèche du monopole. Calculer l'indice de Lerner du monopoleur et vérifier qu'il est égal à l'inverse de la valeur absolue de l'élasticité-prix de la demande à l'équilibre.
+\niveau{2}
+\textbf{La course à un marché.} Deux entreprises envisagent de lancer un même produit, dont elles savent pouvoir écouler 100\,000 unités au prix de 300~euros. Elles ont le même coût marginal constant de 100~euros, mais des coûts fixes de 15~millions d'euros pour l'entreprise 1 et de 12~millions pour l'entreprise 2. Si une seule entreprise produit, elle sert tout le marché; si les deux produisent, elles se le partagent à parts égales.
+\begin{enumerate}
+\item Calculer le profit de chaque entreprise si elle est seule sur le marché. Les deux entreprises peuvent-elles coexister?
+\item Écrire la forme normale du jeu dans lequel chaque entreprise choisit simultanément de produire ou non, et déterminer les équilibres de Nash en stratégies pures.
+\item Déterminer l'équilibre en stratégies mixtes et la probabilité que le marché ne soit pas servi, ou qu'il le soit par les deux entreprises. Commenter.
+\end{enumerate}
 \end{exercice}
 
-\begin{proof}[Solution]
-En concurrence parfaite, le prix égale le coût marginal: $p^*=20$ et $q^*=80$. Le surplus des consommateurs vaut $\frac{1}{2}\times(100-20)\times 80=3\,200$, le profit est nul, et le surplus total vaut 3\,200. Le monopoleur maximise $\Pi(q)=(100-q)q-20q$; la recette marginale vaut $R'(q)=100-2q$, et la condition $R'(q)=C'(q)$ donne $100-2q=20$, soit $q^{**}=40$ et $p^{**}=60$. Le surplus des consommateurs vaut alors $\frac{1}{2}\times(100-60)\times 40=800$, le profit $(60-20)\times 40=1\,600$, et le surplus total 2\,400. La perte sèche s'élève à $3\,200-2\,400=800$, soit l'aire du triangle $\frac{1}{2}\times(60-20)\times(80-40)$. Sur les 2\,400 de surplus perdus par les consommateurs, 1\,600 sont transférés au monopoleur et 800 sont perdus pour tous. L'indice de Lerner vaut $\frac{60-20}{60}=\frac{2}{3}$. La demande directe s'écrit $D(p)=100-p$, d'où $\varepsilon=-1\times\frac{60}{40}=-1.5$ et $\frac{1}{|\varepsilon|}=\frac{2}{3}$: la relation de Lerner est vérifiée. On note que le monopoleur se situe dans la partie élastique de la demande ($|\varepsilon|>1$), ce qui est toujours le cas lorsque le coût marginal est positif, puisque la recette marginale doit alors être positive.
+\begin{proof}
+1. Seule, l'entreprise 1 réalise un chiffre d'affaires de 30~millions d'euros pour un coût de $100\times100\,000+15\,000\,000=25$~millions: elle gagne 5~millions. L'entreprise 2 gagne $30-22=8$~millions. Le profit de l'entreprise $i$ vaut $200q-F_i$: il n'est positif qu'au-delà de 75\,000 unités pour l'entreprise 1 et de 60\,000 unités pour l'entreprise 2. Comme le marché ne compte que 100\,000 unités, les deux entreprises ne peuvent pas être rentables ensemble: les coûts fixes font de ce marché un monopole naturel.
+
+2. Si les deux produisent, chacune vend 50\,000 unités: l'entreprise 1 perd 5~millions et l'entreprise 2 perd 2~millions. En millions d'euros, le premier gain étant celui de l'entreprise 1:
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\cline{3-4}
+\multicolumn{2}{c|}{}&\multicolumn{2}{c|}{\textbf{Entreprise 2}}\\\cline{3-4}
+\multicolumn{2}{c|}{}&\textbf{Produire}&\textbf{Ne pas produire}\\\cline{1-4}
+\multirow{2}{*}{\textbf{Entreprise 1}}&\textbf{Produire}&$(-5,-2)$&$(5,0)$\\\cline{2-4}
+&\textbf{Ne pas produire}&$(0,8)$&$(0,0)$\\\hline
+\end{tabular}
+\end{center}
+Chacune a intérêt à produire si l'autre ne produit pas, et à s'abstenir si l'autre produit: les deux équilibres en stratégies pures sont les profils où une seule entreprise produit.
+
+3. Soit $u$ la probabilité que l'entreprise 1 produise et $v$ celle que l'entreprise 2 produise. L'entreprise 1 obtient $-5v+5(1-v)=5-10v$ en produisant et 0 sinon: elle est indifférente si $v=\frac{1}{2}$. L'entreprise 2 obtient $-2u+8(1-u)=8-10u$ en produisant et 0 sinon: elle est indifférente si $u=\frac{4}{5}$. Dans l'équilibre en stratégies mixtes, l'entreprise 1 produit avec la probabilité $\frac{4}{5}$ et l'entreprise 2 avec la probabilité $\frac{1}{2}$: les deux produisent, et perdent de l'argent, avec la probabilité $\frac{2}{5}$, et le marché n'est pas servi avec la probabilité $\frac{1}{10}$. C'est l'entreprise la moins efficace qui entre le plus souvent, parce que c'est la probabilité d'entrée de l'autre qui doit rendre chacune indifférente. La correction d'origine donnait $u=\frac{3}{4}$, en calculant le gain de l'entreprise 2 comme $6-8u$ au lieu de $8-10u$.
 \end{proof}
 
 \paragraph{Pouvoir de marché et coût social}
@@ -98,12 +106,38 @@ Le prix est plus élevé sur le marché dont la demande est la moins élastique:
 
 L'effet de la discrimination du troisième degré sur le bien-être est ambigu par rapport à un prix unique. Elle accroît le profit du monopoleur, réduit le surplus des consommateurs du marché à demande inélastique et accroît celui des consommateurs du marché à demande élastique. \cite{Schmalensee1981} a montré, avec des demandes linéaires, qu'une condition nécessaire pour que la discrimination accroisse le surplus total est qu'elle accroisse la quantité totale vendue. Ce sera notamment le cas si, avec un prix unique, le monopoleur renonçait à servir le marché à demande élastique: la discrimination permet alors d'ouvrir un marché qui ne l'aurait pas été, ce qui est favorable à tous. C'est l'argument avancé en faveur des prix différenciés des médicaments entre pays riches et pays pauvres, qui permettent de vendre aux seconds à un prix proche du coût de production sans renoncer aux revenus élevés tirés des premiers, à condition d'empêcher les réimportations.
 
+\begin{proposition}[Discrimination du troisième degré]
+Un monopoleur de coût marginal constant $c$ vend sur $k$ marchés séparés, de demandes linéaires $q_i=\alpha_i-\beta_ip_i$, tous servis sous chaque régime.
+\begin{enumerate}
+\item Les prix discriminatoires vérifient $\frac{p_i-c}{p_i}=\frac{1}{|\varepsilon_i|}$: le prix est plus élevé là où la demande est moins élastique.
+\item La production totale est la même en discrimination et avec un prix unique, et le surplus total est strictement plus faible en discrimination, sauf si les prix discriminatoires sont égaux.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+1. Les marchés étant séparés et le coût marginal constant, le profit est la somme des profits par marché, maximisés séparément: la proposition sur le prix de monopole s'applique à chacun. Ici $p_i=\frac{1}{2}\left(\frac{\alpha_i}{\beta_i}+c\right)$ et $q_i=\frac{\alpha_i-\beta_ic}{2}$, de somme $Q_d=\frac{1}{2}\left(\sum_i\alpha_i-c\sum_i\beta_i\right)$.
+
+2. Avec un prix unique $p$, le monopoleur maximise $(p-c)\left(\sum_i\alpha_i-p\sum_i\beta_i\right)$, d'où $p^u=\frac{1}{2}\left(\frac{\sum_i\alpha_i}{\sum_i\beta_i}+c\right)$ et $Q_u=\sum_i\alpha_i-p^u\sum_i\beta_i=\frac{1}{2}\left(\sum_i\alpha_i-c\sum_i\beta_i\right)=Q_d$. Le surplus total s'écrit $W=\sum_i\int_0^{q_i}\left(P_i(x)-c\right)\mathrm dx$, où $P_i$ est la demande inverse du marché $i$. À production totale $Q$ donnée, $W$ est une fonction strictement concave des $q_i$, maximale lorsque les valorisations marginales $P_i(q_i)$ sont égales sur tous les marchés (conditions de Lagrange). Le prix unique réalise cette égalité, puisque chaque marché achète jusqu'à ce que sa valorisation marginale égale le même prix; la discrimination la viole dès que les prix diffèrent. À production totale égale, la discrimination répartit donc moins bien les biens, et le surplus total est plus faible.
+\end{proof}
+
+Le résultat illustre la condition établie par \cite{Schmalensee1981}: la discrimination du troisième degré ne peut accroître le surplus total que si elle accroît la production totale, ce qui peut se produire avec des demandes non linéaires, ou lorsqu'elle permet de servir un marché que le prix unique exclurait. Le générateur de problèmes de cette page compare les deux régimes sur deux marchés; il couvre les exercices de discrimination du cours de théorie des organisations de l'auteur.
+
 \begin{exercice}
-\textbf{Discrimination du troisième degré.} Un monopoleur, de coût marginal constant égal à 10, vend un bien sur deux marchés séparés, de demandes inverses $P_1(q_1)=50-q_1$ (marché des actifs) et $P_2(q_2)=30-q_2$ (marché des étudiants). Déterminer les prix et quantités lorsqu'il discrimine. Déterminer ensuite le prix unique qu'il fixerait s'il ne pouvait pas discriminer, en vérifiant que les deux marchés sont servis. Comparer les profits, les surplus des consommateurs et les surplus totaux.
+\niveau{3}
+\textbf{Le monopole international.} Un monopole peut servir deux pays, la métropole ($M$) et l'étranger ($F$), de demandes $D_M(p)=L_M(1-2p)$ et $D_F(p)=L_F(1-2p)$. Une usine coûte $f_M$ en métropole et $f_F$ à l'étranger, avec des coûts marginaux $c_M$ et $c_F$, et l'on suppose $c_F<c_M$ et $f_F<f_M$. Exporter une unité d'un pays vers l'autre coûte $t$. On suppose $1-2c_M-2t>0$.
+\begin{enumerate}
+\item Montrer que, sur un marché de demande $L(1-2p)$ servi au coût marginal $k<\frac{1}{2}$, le prix optimal est $\frac{1+2k}{4}$ et la marge sur coûts variables $\frac{L(1-2k)^2}{8}$.
+\item Calculer le profit lorsque l'entreprise produit tout en métropole et exporte (stratégie 1), produit tout à l'étranger et réimporte en métropole (stratégie 2), ou installe une usine dans chaque pays (stratégie 3).
+\item À quelle condition la stratégie 3 l'emporte-t-elle sur la stratégie 1? Interpréter.
+\end{enumerate}
 \end{exercice}
 
-\begin{proof}[Solution]
-Sur le marché 1, $R'_1=50-2q_1=10$ donne $q_1=20$ et $p_1=30$; sur le marché 2, $R'_2=30-2q_2=10$ donne $q_2=10$ et $p_2=20$. Le profit vaut $20\times 20+10\times 10=500$; les surplus des consommateurs valent $\frac{1}{2}\times 20\times 20=200$ et $\frac{1}{2}\times 10\times 10=50$; le surplus total vaut $750$. Avec un prix unique $p$ inférieur à 30, la demande totale vaut $(50-p)+(30-p)=80-2p$, et le profit $(p-10)(80-2p)$ est maximal pour $80-2p-2(p-10)=0$, soit $p=25$, prix inférieur à 30: les deux marchés sont bien servis, avec $q_1=25$ et $q_2=5$, pour une quantité totale de 30, égale à celle de la discrimination. Le profit vaut $15\times 30=450$, inférieur à 500. Les surplus des consommateurs valent $\frac{1}{2}\times 25\times 25=312.5$ et $\frac{1}{2}\times 5\times 5=12.5$, soit 325, et le surplus total vaut $775$. La discrimination accroît ici le profit de 50 mais réduit le surplus des consommateurs de 75: le surplus total baisse de 25, conformément au résultat de Schmalensee, puisque la quantité totale n'augmente pas. Les étudiants gagnent à la discrimination (50 contre 12.5), les actifs y perdent (200 contre 312.5).
+\begin{proof}
+1. Le profit $(p-k)L(1-2p)$ est concave en $p$, de dérivée $L(1-2p)-2L(p-k)=L(1-4p+2k)$, nulle pour $p=\frac{1+2k}{4}$. La quantité vaut $L\frac{1-2k}{2}$ et la marge unitaire $\frac{1-2k}{4}$, d'où la marge totale $\frac{L(1-2k)^2}{8}$.
+
+2. Les marchés étant séparés, le monopole fixe un prix par pays, avec le coût marginal effectif de chaque marché. Stratégie 1: coûts $c_M$ en métropole et $c_M+t$ à l'étranger, d'où $\Pi_1=\frac{L_M(1-2c_M)^2+L_F(1-2c_M-2t)^2}{8}-f_M$. L'énoncé d'origine affectait à tort le coût $c_F+t$ aux exportations, alors que les unités exportées sont produites en métropole. Stratégie 2: $\Pi_2=\frac{L_F(1-2c_F)^2+L_M(1-2c_F-2t)^2}{8}-f_F$, pourvu que $1-2c_F-2t>0$. Stratégie 3: chaque marché est servi localement, $\Pi_3=\frac{L_M(1-2c_M)^2+L_F(1-2c_F)^2}{8}-f_M-f_F$.
+
+3. $\Pi_3>\Pi_1$ si et seulement si $\frac{L_F}{8}\left[(1-2c_F)^2-(1-2c_M-2t)^2\right]>f_F$. Le terme entre crochets est positif, puisque $c_F<c_M+t$: implanter une usine à l'étranger est rentable si le marché étranger est assez grand pour que l'économie de coût de transport et de production amortisse le coût fixe de la seconde usine. C'est l'arbitrage entre proximité et concentration de \cite{Brainard1997}, présenté au chapitre 6: les grands marchés lointains sont servis par des filiales, les petits par l'exportation.
 \end{proof}
 
 \paragraph{Tarifs non linéaires et tarification personnalisée}
@@ -120,19 +154,22 @@ Les données personnelles collectées par les plateformes rendent possible une t
 
 Le droit encadre aussi la discrimination entre entreprises et entre territoires. Aux États-Unis, le \emph{Robinson-Patman Act} de 1936 interdit la discrimination par les prix entre acheteurs professionnels lorsqu'elle restreint la concurrence; dans l'Union européenne, l'article 102 du traité sur le fonctionnement de l'Union européenne qualifie d'abus le fait pour une entreprise dominante d'appliquer des conditions inégales à des prestations équivalentes, et le règlement de 2018 sur le blocage géographique injustifié interdit aux vendeurs en ligne de refuser de vendre à un consommateur ou de lui appliquer des conditions différentes en raison de sa nationalité ou de son lieu de résidence au sein de l'Union. La discrimination par les prix est donc licite en principe, mais encadrée lorsqu'elle est pratiquée par une entreprise dominante ou qu'elle fragmente le marché intérieur.
 
+\begin{proposition}[Tarif binôme]
+Des consommateurs identiques ont chacun la demande $D(p)$, et le monopoleur a un coût marginal constant $c$. Le tarif binôme optimal fixe un prix unitaire égal à $c$ et un abonnement égal au surplus que chaque consommateur retire de ce prix, $S(c)=\int_c^{+\infty}D(x)\,\mathrm dx$: la quantité est efficace, et le monopoleur capte tout le surplus.
+\end{proposition}
+
+\begin{proof}
+Avec un prix unitaire $p$ et un abonnement $A$, chaque consommateur qui s'abonne achète $D(p)$ et retire le surplus $S(p)-A$; il s'abonne si $A\leq S(p)$. Le monopoleur fixe donc $A=S(p)$ et gagne par consommateur $S(p)+(p-c)D(p)$. Comme $S'(p)=-D(p)$, la dérivée vaut $-D(p)+D(p)+(p-c)D'(p)=(p-c)D'(p)$, positive pour $p<c$ et négative pour $p>c$: le maximum est atteint en $p=c$. La somme du profit et du surplus des consommateurs, $S(p)+(p-c)D(p)$, est alors maximale: le résultat reproduit celui de la discrimination parfaite.
+\end{proof}
+
+Lorsque les consommateurs sont hétérogènes, l'abonnement ne peut plus capter le surplus de chacun: le monopoleur propose un menu de tarifs, avec un abonnement élevé et un prix unitaire faible pour les gros consommateurs, et l'inverse pour les petits, selon la logique du filtrage étudiée en 3.3.2.2.
+
 \paragraph{Points à retenir}
 
 \begin{retenir}
-\begin{itemize}
-\item Le monopole repose sur des barrières à l'entrée légales (brevets, licences), naturelles (coûts sous-additifs) ou stratégiques; l'analyse commence par la définition du marché pertinent (test du monopoleur hypothétique).
-\item Le monopoleur égalise recette marginale et coût marginal, et fixe un prix supérieur au coût marginal; la perte sèche correspond aux unités valorisées au-dessus de leur coût mais non produites. Dans l'exercice, la perte sèche vaut 800 et l'indice de Lerner $\frac{2}{3}$.
-\item L'indice de Lerner $\frac{p-Cm}{p}=\frac{1}{|\varepsilon|}$ mesure le pouvoir de marché; un indice positif est nécessaire pour couvrir des coûts fixes élevés, et c'est la persistance des profits qui importe.
-\item Le coût social du monopole a été estimé de 0.1~\%{} (Harberger) à 13~\%{} du produit (Cowling et Mueller); s'y ajoutent la recherche de rente (Posner) et l'inefficacité X (Leibenstein). La relation entre concurrence et innovation est en U inversé (Aghion et al., 2005).
-\item La discrimination par les prix suppose un pouvoir de marché, une information sur les dispositions à payer et l'impossibilité de la revente; Pigou distingue trois degrés: parfaite, par menu d'offres, par segmentation selon une caractéristique observable.
-\item La discrimination parfaite est efficace (pas de perte sèche) mais capte tout le surplus; au troisième degré, le prix est plus élevé sur le marché le moins élastique, et le surplus total n'augmente que si la quantité totale augmente (Schmalensee).
-\item Les tarifs non linéaires, les versions et le groupage sont des formes de discrimination du deuxième degré, qui peuvent dégrader délibérément l'offre d'entrée de gamme.
-\item La tarification dynamique et la personnalisation par les données rapprochent de la discrimination parfaite; le droit (article 102 TFUE, règlement sur le blocage géographique, directive de 2019) l'encadre sans l'interdire.
-\end{itemize}
+Le monopole repose sur des barrières à l'entrée légales, naturelles ou stratégiques, et son analyse commence par la définition du marché pertinent. Le monopoleur égalise recette et coût marginaux et fixe un prix dont le taux de marge est l'inverse de l'élasticité de la demande, l'indice de \cite{Lerner1934}; il produit donc dans la partie élastique de la demande. La perte sèche, estimée à moins d'un dixième de point de produit par \cite{Harberger1954}, est complétée par les dépenses de recherche de rente de \cite{Posner1975} et par l'inefficacité X de \cite{Leibenstein1966}. Un impôt unitaire est répercuté à moitié avec une demande linéaire, et plus que totalement avec une demande d'élasticité constante: la répercussion dépend de la courbure de la demande.
+
+La discrimination du troisième degré fixe des prix plus élevés sur les marchés les moins élastiques; avec des demandes linéaires, elle laisse la production totale inchangée et réduit donc le surplus total, et \cite{Schmalensee1981} montre qu'elle ne peut l'accroître que si elle augmente la production. La discrimination du deuxième degré passe par des tarifs non linéaires et des versions: avec des consommateurs identiques, le tarif binôme au coût marginal capte tout le surplus et rétablit l'efficacité, comme la discrimination parfaite. L'arbitrage entre implantation à l'étranger et exportation, étudié par \cite{Brainard1997}, prolonge ces raisonnements aux choix de localisation des entreprises multinationales.
 \end{retenir}
 
 \subsubsection{Cournot, Stackelberg et Bertrand}
@@ -153,11 +190,35 @@ Le cas le plus simple est celui d'un duopole symétrique, avec une demande inver
 
 Avec $n$ entreprises identiques, la production de chacune vaut $\frac{a-c}{(n+1)b}$, la production totale $\frac{n}{n+1}\frac{a-c}{b}$ et le prix $\frac{a+nc}{n+1}$: lorsque $n$ augmente, le prix diminue et tend vers le coût marginal, la production totale tendant vers celle de la concurrence parfaite. Le modèle de Cournot établit ainsi un lien continu entre le monopole ($n=1$) et la concurrence parfaite ($n\to+\infty$). Il fournit aussi une relation entre concentration et pouvoir de marché: à l'équilibre, l'indice de Lerner moyen pondéré par les parts de marché est égal au rapport de l'indice d'Herfindahl-Hirschman à la valeur absolue de l'élasticité de la demande, ce qui justifie l'usage de cet indice par les autorités de concurrence.
 
+\begin{proposition}[Équilibre de Cournot]
+$n$ entreprises de coûts marginaux constants $c_1,\ldots,c_n$ font face à la demande inverse $P=a-Q$. Si toutes produisent à l'équilibre, l'entreprise $i$ produit
+\[
+q_i^*=\frac{a-(n+1)c_i+\sum_jc_j}{n+1},
+\]
+et son indice de Lerner vaut $\frac{P-c_i}{P}=\frac{s_i}{|\varepsilon|}$, où $s_i$ est sa part de marché et $\varepsilon$ l'élasticité de la demande. Si les coûts sont égaux à $c$, chaque entreprise produit $\frac{a-c}{n+1}$, le prix vaut $c+\frac{a-c}{n+1}$, et il tend vers le coût marginal lorsque $n$ tend vers l'infini.
+\end{proposition}
+
+\begin{proof}
+L'entreprise $i$ maximise $(a-q_i-Q_{-i}-c_i)q_i$, fonction concave de $q_i$, d'où $a-2q_i-Q_{-i}-c_i=0$, soit $q_i=P-c_i$ à l'équilibre, puisque $P=a-q_i-Q_{-i}$. En sommant sur $i$, $Q=nP-\sum_jc_j=n(a-Q)-\sum_jc_j$, d'où $Q=\frac{na-\sum_jc_j}{n+1}$ et $P=\frac{a+\sum_jc_j}{n+1}$, puis $q_i=P-c_i$, ce qui donne la formule. La condition $q_i=P-c_i$ s'écrit, pour une demande quelconque, $P-c_i=-q_iP'(Q)$, d'où $\frac{P-c_i}{P}=\frac{q_i}{Q}\times\frac{-QP'(Q)}{P}=\frac{s_i}{|\varepsilon|}$. Dans le cas symétrique, $P=c+\frac{a-c}{n+1}$, qui tend vers $c$.
+\end{proof}
+
+En moyenne pondérée par les parts de marché, l'indice de Lerner du secteur vaut $\frac{\sum_is_i^2}{|\varepsilon|}=\frac{HHI}{|\varepsilon|}$, où $HHI$ est l'indice de Herfindahl-Hirschman exprimé en fraction: le modèle de Cournot fonde l'usage de cet indice de concentration par les autorités de concurrence, présenté en 3.4.3.1.
+
 \paragraph{Le modèle de Stackelberg}
 
 \cite{Stackelberg1934} étudie le cas où l'une des entreprises, le \textbf{leader}, choisit sa quantité la première, et où l'autre, le \textbf{suiveur}, observe ce choix avant de décider. Le suiveur réagit selon sa fonction de meilleure réponse de Cournot, $q_2=\frac{a-c}{2b}-\frac{q_1}{2}$; le leader, qui l'anticipe, intègre cette réaction dans son programme. Il maximise $\Pi_1=\left(a-b\left(q_1+\frac{a-c}{2b}-\frac{q_1}{2}\right)\right)q_1-cq_1=\frac{a-c}{2}q_1-\frac{b}{2}q_1^2$, d'où $q_1^S=\frac{a-c}{2b}$, puis $q_2^S=\frac{a-c}{4b}$. La production totale, $\frac{3(a-c)}{4b}$, est supérieure à celle de Cournot, et le prix plus faible, $\frac{a+3c}{4}$.
 
 Le leader produit la quantité de monopole et obtient un profit supérieur à celui de Cournot, tandis que le suiveur produit moitié moins et obtient un profit plus faible: jouer le premier est un avantage. Cet \textbf{avantage du premier joueur} vient de l'engagement: en produisant une quantité élevée de manière irréversible, le leader contraint le suiveur à réduire sa production, puisque les quantités sont des substituts stratégiques -- la meilleure réponse à une hausse de la production de l'autre est une baisse de la sienne. L'engagement doit être crédible: si le leader pouvait réviser sa production après avoir observé celle du suiveur, il reviendrait à sa meilleure réponse de Cournot, et l'avantage disparaîtrait. C'est pourquoi les investissements en capacités, coûteux et irréversibles, sont les instruments de l'engagement dans les industries lourdes.
+
+\begin{proposition}[Avantage du meneur]
+Deux entreprises de coût marginal $c$ font face à la demande inverse $P=a-Q$, et l'on note $A=a-c$. Si l'entreprise 1 choisit sa quantité en premier, observée par l'entreprise 2, l'équilibre parfait en sous-jeux est $q_1=\frac{A}{2}$, $q_2=\frac{A}{4}$, avec les profits $\frac{A^2}{8}$ et $\frac{A^2}{16}$, contre $\frac{A^2}{9}$ pour chacune en Cournot. La production totale, $\frac{3A}{4}$, dépasse celle de Cournot, $\frac{2A}{3}$.
+\end{proposition}
+
+\begin{proof}
+Par induction à rebours, l'entreprise 2 répond à $q_1$ par sa meilleure réponse $q_2=\frac{A-q_1}{2}$. L'entreprise 1 maximise $\left(A-q_1-\frac{A-q_1}{2}\right)q_1=\frac{(A-q_1)q_1}{2}$, d'où $q_1=\frac{A}{2}$, puis $q_2=\frac{A}{4}$ et $P-c=\frac{A}{4}$. Les profits valent $\frac{A}{4}\times\frac{A}{2}=\frac{A^2}{8}$ et $\frac{A}{4}\times\frac{A}{4}=\frac{A^2}{16}$, à comparer à $\left(\frac{A}{3}\right)^2=\frac{A^2}{9}$ en Cournot.
+\end{proof}
+
+Le meneur gagne à s'engager sur une production élevée, qui contraint le suiveur à réduire la sienne: les quantités sont des substituts stratégiques. Le générateur de problèmes de cette page compare Cournot, Stackelberg et le cartel avec des coûts asymétriques; il couvre les exercices de Cournot, de Stackelberg et du cartel du cours de théorie des organisations de l'auteur, ainsi que l'exercice du transport aérien de son cours de théorie des jeux.
 
 \paragraph{Le modèle de Bertrand et son paradoxe}
 
@@ -216,15 +277,49 @@ La différenciation des produits est l'autre échappatoire. Lorsque les produits
 
 La comparaison entre concurrence en quantités et en prix éclaire de nombreux débats. L'arrivée d'un nouvel opérateur dans la téléphonie mobile française en 2012 s'est traduite par une guerre des prix qui rappelle le modèle de Bertrand, les capacités du réseau permettant d'accueillir rapidement de nouveaux abonnés; selon l'\cite{ARCEP2023}, l'indice des prix des forfaits mobiles, sur une base 100 en 2010, est tombé à 57.1 au début de l'année 2014 et à 47.5 à la fin de 2022. À l'inverse, dans le transport aérien ou le transport maritime de conteneurs, où les capacités sont fixées à l'avance, la discipline des capacités soutient les prix, et les périodes de surcapacité déclenchent des guerres de prix ruineuses, comme celle que le fret maritime a connue au milieu des années 2010.
 
+\begin{proposition}[Concurrence en prix avec produits différenciés]
+Deux entreprises de coût marginal $c$ font face aux demandes $q_i=\alpha-\beta p_i+\gamma p_j$, avec $0<\gamma<\beta$. L'équilibre de Bertrand est symétrique, au prix
+\[
+p^*=\frac{\alpha+\beta c}{2\beta-\gamma}>c\quad\text{si } \alpha>(\beta-\gamma)c,
+\]
+et les prix sont des compléments stratégiques: chaque entreprise relève son prix lorsque l'autre relève le sien.
+\end{proposition}
+
+\begin{proof}
+L'entreprise $i$ maximise $(p_i-c)(\alpha-\beta p_i+\gamma p_j)$, fonction concave de $p_i$, d'où la meilleure réponse $p_i=\frac{\alpha+\beta c+\gamma p_j}{2\beta}$, croissante en $p_j$. À l'équilibre symétrique, $p(2\beta-\gamma)=\alpha+\beta c$. La marge vaut $p^*-c=\frac{\alpha-(\beta-\gamma)c}{2\beta-\gamma}$, positive sous la condition indiquée, qui exprime que la demande au prix $c$ est positive. Plus les produits sont proches substituts ($\gamma$ proche de $\beta$), plus la marge est faible: on retrouve le paradoxe de Bertrand à la limite.
+\end{proof}
+
+\begin{focus}
+\textbf{L'arrivée d'un quatrième opérateur mobile: un choc de concurrence.} En 2012, l'arrivée d'un quatrième opérateur de réseau, Free Mobile, qui ne proposait que des offres sans subvention du téléphone, a fait baisser les prix des services mobiles grand public de 11.4~\%{} en moyenne sur l'année, et de 28.4~\%{} pour les offres sans terminal, selon l'étude de l'\cite{Arcep2013Prix}, qui reprend la méthode de l'indice des prix à la consommation de l'INSEE; la baisse a ensuite atteint 27.2~\%{} en 2013, d'après l'\cite{Arcep2014Prix}. L'analyse économique éclaire ce choc. Dans un oligopole de Cournot symétrique, le passage de trois à quatre entreprises réduit la marge de $\frac{a-c}{4}$ à $\frac{a-c}{5}$, soit d'un cinquième; l'ampleur de la baisse observée suggère que l'entrée a aussi rompu une coordination entre les trois opérateurs historiques, que favorisaient la transparence du marché et la stabilité des parts de marché, conformément à la théorie de la collusion présentée en 3.4.1.3. Le \cite{CC2005Mobiles} avait d'ailleurs sanctionné ces trois opérateurs de 534~millions d'euros, par sa décision du 30 novembre 2005, pour des échanges mensuels d'informations stratégiques sur les abonnements et les résiliations, de 1997 à 2003, et pour un accord de stabilisation de leurs parts de marché. Le mouvement inverse est désormais engagé: le 6 juin 2026, Bouygues Telecom, Iliad et Orange ont signé avec Altice France un protocole d'accord pour racheter SFR et se partager ses actifs, pour 20.35~milliards d'euros, ce qui ouvrirait la voie à un retour à trois opérateurs, comme le relève l'\cite{Arcep2026SFR}; selon l'\cite{AdlC2026SFR}, la Commission européenne lui a renvoyé l'examen de l'opération le 15 juillet 2026. L'Autorité devra apprécier les effets unilatéraux de la disparition d'un concurrent et les effets coordonnés d'un marché plus concentré, dont la théorie des jeux répétés montre qu'il facilite la collusion tacite.
+\end{focus}
+
+\begin{exercice}
+\niveau{2}
+\textbf{Meneur ou suiveur en concurrence par les prix.} Deux entreprises sans coût de production vendent des produits différenciés, de demandes $q_1=150-2p_1+p_2$ et $q_2=150-2p_2+p_1$.
+\begin{enumerate}
+\item Les prix sont fixés simultanément. Déterminer les meilleures réponses, les prix, les quantités et les profits d'équilibre.
+\item L'entreprise 1 fixe son prix la première, et l'entreprise 2 l'observe avant de fixer le sien. Déterminer l'équilibre parfait en sous-jeux.
+\item Quelle entreprise préfère jouer la première? Comparer avec le modèle de Stackelberg en quantités.
+\end{enumerate}
+\end{exercice}
+
+\begin{proof}
+1. L'entreprise 1 maximise $p_1(150-2p_1+p_2)$, d'où $150-4p_1+p_2=0$, soit $p_1=\frac{75}{2}+\frac{p_2}{4}$, et symétriquement $p_2=\frac{75}{2}+\frac{p_1}{4}$. À l'équilibre symétrique, $p=\frac{75}{2}+\frac{p}{4}$, d'où $p_1=p_2=50$, $q_1=q_2=100$ et des profits de 5\,000.
+
+2. L'entreprise 1 anticipe la réponse $p_2=\frac{75}{2}+\frac{p_1}{4}$ et maximise $p_1\left(150-2p_1+\frac{75}{2}+\frac{p_1}{4}\right)=\frac{375}{2}p_1-\frac{7}{4}p_1^2$, d'où $p_1=\frac{375}{7}\approx53.57$. L'entreprise 2 fixe $p_2=\frac{75}{2}+\frac{375}{28}=\frac{1425}{28}\approx50.89$. Les quantités valent $q_1=\frac{2625}{28}=93.75$ et $q_2=\frac{2850}{28}\approx101.79$, et les profits:
+\[
+\Pi_1=\frac{375}{7}\times\frac{2625}{28}\approx5\,022.32,\qquad \Pi_2=\frac{1425}{28}\times\frac{2850}{28}\approx5\,180.17.
+\]
+
+3. Les deux entreprises gagnent plus qu'en jeu simultané, mais le suiveur gagne davantage que le meneur: chacune préfère jouer la seconde. Le meneur relève son prix pour inciter le suiveur à relever le sien, puisque les prix sont des compléments stratégiques; le suiveur en profite en fixant un prix un peu plus bas, qui lui attire plus de clients. En quantités, au contraire, les choix sont des substituts stratégiques et le meneur gagne à s'engager sur une production élevée: l'avantage du premier joueur dépend de la nature de la concurrence, ce qu'ont formalisé \cite{GalOr1985}. La correction d'origine écrivait la demande de l'entreprise 2 avec $-2p_1+p_2$, avant de développer correctement son profit, et donnait $\Pi_2\approx5\,180.26$.
+\end{proof}
+
 \paragraph{Points à retenir}
 
 \begin{retenir}
-\begin{itemize}
-\item Dans le modèle de Cournot, les entreprises choisissent simultanément leurs quantités; en duopole linéaire, chacune produit $\frac{a-c}{3b}$, et avec $n$ entreprises le prix $\frac{a+nc}{n+1}$ tend vers le coût marginal; l'indice de Lerner moyen égale l'indice HHI divisé par l'élasticité.
-\item Dans le modèle de Stackelberg, le leader produit la quantité de monopole $\frac{a-c}{2b}$ et le suiveur la moitié; l'avantage du premier joueur repose sur un engagement crédible, les quantités étant des substituts stratégiques.
-\item Dans le modèle de Bertrand avec biens homogènes et coûts identiques, l'unique équilibre est le prix égal au coût marginal: c'est le paradoxe de Bertrand.
-\item Le paradoxe disparaît avec des contraintes de capacité (le choix des capacités puis des prix reproduit Cournot, selon Kreps et Scheinkman) ou avec la différenciation, les prix étant alors des compléments stratégiques.
-\end{itemize}
+Dans le modèle de Cournot, chaque entreprise choisit sa quantité en meilleure réponse à celle des autres; à l'équilibre, son indice de Lerner est égal à sa part de marché divisée par l'élasticité de la demande, si bien que l'indice moyen du secteur est proportionnel à l'indice de Herfindahl-Hirschman, et le prix tend vers le coût marginal lorsque le nombre d'entreprises augmente. Dans le modèle de Stackelberg, le meneur s'engage sur une quantité élevée et obtient un profit supérieur à celui de Cournot, au détriment du suiveur: les quantités sont des substituts stratégiques.
+
+Dans le modèle de Bertrand, deux entreprises identiques qui vendent un produit homogène fixent un prix égal au coût marginal: c'est le paradoxe de Bertrand, que dépassent les contraintes de capacité, qui ramènent à Cournot selon \cite{KrepsScheinkman1983}, et la différenciation des produits, qui maintient des marges d'autant plus élevées que les produits sont moins substituables; les prix sont alors des compléments stratégiques. L'arrivée de Free Mobile en 2012, après laquelle les prix des services mobiles ont baissé de 11.4~\%{} selon l'\cite{Arcep2013Prix}, puis de 27.2~\%{} en 2013 selon l'\cite{Arcep2014Prix}, montre qu'un entrant peut produire un effet bien supérieur à celui que prédit le seul passage de trois à quatre concurrents.
 \end{retenir}
 
 \subsubsection{Concurrence monopolistique et différenciation}
@@ -255,27 +350,52 @@ Ce modèle a une propriété remarquable: chaque entreprise étant petite par ra
 
 En macroéconomie, la concurrence monopolistique fournit le cadre dans lequel les entreprises fixent leurs prix, ce qui est nécessaire pour étudier la rigidité des prix: en concurrence parfaite, les entreprises sont preneuses de prix et ne fixent rien. Les modèles néokeynésiens supposent ainsi des entreprises en concurrence monopolistique qui ne peuvent ajuster leurs prix qu'à intervalles aléatoires, ce qui fonde, dans ces modèles, les effets réels de la politique monétaire.
 
+\begin{proposition}[Marge de Dixit et Stiglitz]
+Si la demande d'une variété est $q_i=A\,p_i^{-\sigma}$, avec $\sigma>1$, où $A$ résume l'effet du revenu et de l'indice des prix, que chaque entreprise, trop petite pour l'influencer, prend comme donné, et si le coût marginal est constant égal à $c$, chaque entreprise fixe le prix $p=\frac{\sigma}{\sigma-1}c$. Avec la libre entrée et un coût fixe $f$, chaque variété est produite en quantité $\frac{(\sigma-1)f}{c}$.
+\end{proposition}
+
+\begin{proof}
+L'élasticité de la demande perçue est constante, égale à $-\sigma$; d'après la proposition sur le prix de monopole, $\frac{p-c}{p}=\frac{1}{\sigma}$, soit $p=\frac{\sigma}{\sigma-1}c$. La libre entrée annule le profit: $(p-c)q=f$, avec $p-c=\frac{c}{\sigma-1}$, d'où $q=\frac{(\sigma-1)f}{c}$, indépendant de la taille du marché, qui ne détermine que le nombre de variétés.
+\end{proof}
+
 \paragraph{La différenciation spatiale: Hotelling et Salop}
 
 \cite{Hotelling1929} a représenté la différenciation horizontale par la localisation de deux commerçants le long d'une rue, sur laquelle les consommateurs sont répartis uniformément et supportent un coût de transport proportionnel à la distance. Si les prix sont donnés, chaque commerçant a intérêt à se rapprocher de son concurrent pour capter davantage de clients, et les deux se retrouvent au centre de la rue: c'est le \textbf{principe de différenciation minimale}, souvent invoqué pour expliquer la ressemblance des programmes des grands partis politiques ou des chaînes de télévision généralistes. \cite{AspremontGabszewiczThisse1979} ont toutefois montré que le résultat de Hotelling était erroné lorsque les entreprises choisissent aussi leurs prix: si elles sont proches, la concurrence en prix devient féroce et leurs profits s'effondrent; avec des coûts de transport quadratiques, elles choisissent au contraire de s'éloigner le plus possible l'une de l'autre, pour relâcher la concurrence en prix. La différenciation est alors maximale.
 
 \cite{Salop1979} a proposé un modèle de ville circulaire, qui permet d'étudier la libre entrée: les consommateurs sont répartis uniformément sur un cercle de circonférence 1, les entreprises s'installent à égale distance les unes des autres, et chacune supporte un coût fixe $F$. Avec un coût de transport $t$ par unité de distance, la concurrence en prix conduit à un prix égal au coût marginal augmenté de $\frac{t}{n}$, et la libre entrée détermine le nombre d'entreprises en égalisant le profit $\frac{t}{n^2}$ au coût fixe, soit $n^*=\sqrt{\frac{t}{F}}$. Le nombre socialement optimal, qui minimise la somme des coûts fixes et des coûts de transport, vaut $\frac{1}{2}\sqrt{\frac{t}{F}}$: le marché conduit à deux fois trop d'entreprises, chaque entrant captant les clients de ses voisins sans que la société gagne autant en économies de transport.
 
-\begin{exercice}
-\textbf{Nombre d'entreprises dans la ville circulaire.} Dans le modèle de Salop, $N$ consommateurs (normalisés à 1) sont répartis uniformément sur un cercle de circonférence 1; chaque consommateur achète une unité auprès de l'entreprise qui lui coûte le moins, prix et coût de transport $t\,d$ compris, où $d$ est la distance. Les $n$ entreprises, équidistantes, ont un coût marginal $c$ et un coût fixe $F$. On admet que le prix d'équilibre vaut $p=c+\frac{t}{n}$. Calculer le profit de chaque entreprise et le nombre d'entreprises à l'équilibre de libre entrée. Calculer le coût total pour la société (coûts fixes et coûts de transport) en fonction de $n$ et en déduire le nombre optimal d'entreprises. Application numérique: $t=1$ et $F=0.01$.
-\end{exercice}
+\begin{proposition}[Modèle d'Hotelling à coûts de transport quadratiques]
+Des consommateurs uniformément répartis sur $[0,1]$ achètent une unité chez l'une de deux entreprises, situées en $a$ et en $1-b$ ($a,b\geq0$, $a+b<1$), de coût marginal $c$, en supportant un coût de transport $t\,d^2$ pour une distance $d$. À l'équilibre de la concurrence en prix, l'entreprise 1 fixe $p_1=c+t(1-a-b)\left(1+\frac{a-b}{3}\right)$ et gagne $\Pi_1=\frac{t}{2}(1-a-b)\left(1+\frac{a-b}{3}\right)^2$, qui décroît avec $a$: anticipant la concurrence en prix, chaque entreprise s'éloigne de l'autre, et le jeu de localisation conduit à la différenciation maximale, $a=b=0$, avec les prix $c+t$.
+\end{proposition}
 
-\begin{proof}[Solution]
-Chaque entreprise sert un arc de longueur $\frac{1}{n}$, donc vend $\frac{1}{n}$ unités, avec une marge $\frac{t}{n}$: son profit vaut $\frac{t}{n}\times\frac{1}{n}-F=\frac{t}{n^2}-F$. La libre entrée annule le profit, d'où $n^*=\sqrt{\frac{t}{F}}$. Le coût de transport moyen d'un consommateur est la moitié de la distance maximale à parcourir, $\frac{1}{2n}$, soit une distance moyenne de $\frac{1}{4n}$ et un coût total de transport $\frac{t}{4n}$; le coût total pour la société vaut $nF+\frac{t}{4n}$, minimal lorsque sa dérivée $F-\frac{t}{4n^2}$ s'annule, soit $n^{\text{opt}}=\frac{1}{2}\sqrt{\frac{t}{F}}$. Le marché produit deux fois trop d'entreprises. Avec $t=1$ et $F=0.01$, $n^*=10$ et $n^{\text{opt}}=5$: le coût social vaut $10\times 0.01+\frac{1}{40}=0.125$ à l'équilibre, contre $5\times 0.01+\frac{1}{20}=0.1$ à l'optimum. L'excès d'entrée vient de ce que chaque nouvel entrant capte des clients aux entreprises existantes -- un transfert privé -- alors que le gain social, la réduction des coûts de transport, est plus faible.
+\begin{proof}
+Notons $\Delta=1-a-b$. Le consommateur indifférent $x$ vérifie $p_1+t(x-a)^2=p_2+t(1-b-x)^2$; comme $(x-a)^2-(1-b-x)^2=(2x-1-a+b)\Delta$, on obtient $x=\frac{1+a-b}{2}+\frac{p_2-p_1}{2t\Delta}$. Les conditions du premier ordre de $(p_1-c)x$ et de $(p_2-c)(1-x)$ s'écrivent, en notant $u=p_1-c$, $v=p_2-c$ et $k=2t\Delta$: $v-2u+k\frac{1+a-b}{2}=0$ et $u-2v+k\frac{1-a+b}{2}=0$. On en tire $u=\frac{k}{3}\left(1+a-b+\frac{1-a+b}{2}\right)=t\Delta\left(1+\frac{a-b}{3}\right)$. La première condition donne aussi $x=\frac{u}{k}=\frac{3+a-b}{6}$, d'où $\Pi_1=ux=\frac{t}{2}\Delta\left(1+\frac{a-b}{3}\right)^2$. En dérivant:
+\[
+\frac{\partial\Pi_1}{\partial a}=\frac{t}{2}\left(1+\frac{a-b}{3}\right)\left[-\left(1+\frac{a-b}{3}\right)+\frac{2\Delta}{3}\right]=-\frac{t}{6}\left(1+\frac{a-b}{3}\right)(1+3a+b)<0.
+\]
+Rapprocher l'entreprise 1 du centre accroît sa clientèle à prix donnés, mais intensifie la concurrence en prix davantage: elle a intérêt à s'éloigner, de même que l'entreprise 2, et la seule localisation d'équilibre est $a=b=0$, où $\Delta=1$ et $p_1=p_2=c+t$.
 \end{proof}
+
+Ce résultat de \cite{AspremontGabszewiczThisse1979} contredit le principe de différenciation minimale qu'avait cru établir Hotelling avec des coûts de transport linéaires, pour lesquels l'équilibre en prix n'existe pas toujours.
+
+\begin{proposition}[Entrée excessive dans le modèle de Salop]
+Des consommateurs uniformément répartis sur un cercle de circonférence 1 achètent une unité, avec un coût de transport $t\,d$. $n$ entreprises équidistantes, de coût marginal $c$ et de coût fixe $f$, se concurrencent en prix. Le prix d'équilibre symétrique vaut $c+\frac{t}{n}$; la libre entrée conduit à $n^e=\sqrt{\frac{t}{f}}$ entreprises, alors que le nombre qui minimise la somme des coûts fixes et des coûts de transport est $n^o=\frac{1}{2}\sqrt{\frac{t}{f}}$: il y a deux fois trop d'entreprises.
+\end{proposition}
+
+\begin{proof}
+Si les autres entreprises fixent le prix $p$ et que l'entreprise $i$ fixe $p_i$, le consommateur indifférent entre $i$ et sa voisine, à la distance $x$ de $i$, vérifie $p_i+tx=p+t\left(\frac{1}{n}-x\right)$, d'où $x=\frac{p-p_i}{2t}+\frac{1}{2n}$; l'entreprise $i$ sert $2x$ consommateurs. Elle maximise $(p_i-c)\left(\frac{p-p_i}{t}+\frac{1}{n}\right)$, d'où $p-2p_i+c+\frac{t}{n}=0$; à l'équilibre symétrique $p_i=p$, soit $p=c+\frac{t}{n}$. Chaque entreprise sert $\frac{1}{n}$ et gagne $\frac{t}{n^2}-f$, nul pour $n^e=\sqrt{\frac{t}{f}}$. Le coût social total vaut $nf$ plus le coût de transport, chaque consommateur parcourant en moyenne $\frac{1}{4n}$: $nf+\frac{t}{4n}$, minimal pour $n^o=\frac{1}{2}\sqrt{\frac{t}{f}}$.
+\end{proof}
+
+Chaque entrant capte des clients déjà servis, et son profit comprend un transfert de ses concurrents, que la collectivité ne compte pas: c'est l'effet de vol d'affaires, qui conduit à une entrée excessive lorsque l'économie de transport apportée par une entreprise supplémentaire est faible. Le générateur de problèmes de cette page applique les modèles d'Hotelling et de Salop; il couvre les exercices correspondants du cours de théorie des organisations de l'auteur.
+
+\begin{focus}
+\textbf{L'implantation des pharmacies: réguler l'entrée sur un marché spatial.} En France, l'installation des officines est réglementée: d'après la réponse ministérielle à la question écrite n° 8949, publiée par l'\cite{ANQE8949}, une officine ne peut ouvrir que dans une commune d'au moins 2\,500 habitants, une autorisation supplémentaire pouvant être délivrée par tranche de 4\,500 habitants supplémentaires. Le rapport de \cite{LeGallEtAl2016} relève que la plupart des communes équipées d'une officine comptent moins de 2\,500 habitants, si bien que la fermeture de l'une d'elles y empêche toute réouverture une fois la licence supprimée. Le réseau se contracte: d'après l'\cite{ONP2026Depliant}, la France comptait 19\,990 officines au 1er janvier 2026, et, selon l'\cite{ONP2026Demographie}, 245 officines ont fermé en 2025, contre 250 en 2024, les regroupements volontaires représentant 16~\%{} des fermetures. L'analyse économique éclaire cette régulation. Les prix des médicaments remboursables étant fixés par la puissance publique, les officines se concurrencent surtout par leur localisation et leurs services: le modèle de Salop prédit alors une entrée excessive, chaque officine nouvelle captant la clientèle des autres, et le quota démographique limite ce gaspillage de coûts fixes. Mais une règle uniforme fondée sur la population communale ne tient pas compte des distances: le nombre optimal d'entreprises du modèle, proportionnel à $\sqrt{t/f}$, augmente avec le coût de déplacement $t$, si bien que l'optimum par habitant est plus élevé dans les zones peu denses, où les patients parcourent de plus longues distances. Le risque principal s'y inverse alors, de l'excès d'entrée vers l'insuffisance de l'offre.
+\end{focus}
 
 \paragraph{Points à retenir}
 
 \begin{retenir}
-\begin{itemize}
-\item La différenciation est horizontale lorsque les consommateurs divergent sur le classement des variétés et verticale lorsqu'ils s'accordent sur la qualité; elle confère un pouvoir de marché et répond au goût pour la diversité.
-\item À l'équilibre de long terme de Chamberlin, la demande de chaque entreprise est tangente à son coût moyen: profit nul, prix supérieur au coût marginal et excès de capacité, prix de la diversité.
-\item Dans le modèle de Dixit et Stiglitz, le prix est un taux de marge constant $\frac{\sigma}{\sigma-1}$ sur le coût marginal; le modèle fonde la nouvelle théorie du commerce international (Krugman), la nouvelle économie géographique et la macroéconomie néokeynésienne.
-\item Avec des prix fixes, Hotelling prédit une différenciation minimale; avec une concurrence en prix et des coûts quadratiques, la différenciation est maximale (d'Aspremont, Gabszewicz et Thisse); dans la ville circulaire de Salop, la libre entrée conduit à deux fois trop d'entreprises.
-\end{itemize}
+La concurrence monopolistique de \cite{Chamberlin1933} combine pouvoir de marché et libre entrée: à long terme, le profit est nul et chaque entreprise produit en deçà de son échelle efficace, ce qui constitue l'excès de capacité. Dans le modèle de \cite{DixitStiglitz1977}, la demande d'élasticité constante $\sigma$ conduit à un prix égal à $\frac{\sigma}{\sigma-1}$ fois le coût marginal, et la taille du marché détermine le nombre de variétés, ce qui fonde les modèles de commerce international de Krugman présentés au chapitre 6.
+
+Dans le modèle d'Hotelling à coûts de transport quadratiques, la concurrence en prix pousse les entreprises à se différencier au maximum, comme l'ont montré \cite{AspremontGabszewiczThisse1979}, contrairement à l'intuition de la différenciation minimale. Dans le modèle circulaire de \cite{Salop1979}, la libre entrée conduit à deux fois plus d'entreprises que l'optimum, parce que chaque entrant capte la clientèle des autres. La régulation de l'installation des pharmacies, qui subordonne l'ouverture d'une officine à un seuil de population, limite ce risque, mais le recul du réseau, dont 245 officines ont fermé en 2025 selon l'\cite{ONP2026Demographie}, montre que la règle doit tenir compte de la densité et des distances.
 \end{retenir}

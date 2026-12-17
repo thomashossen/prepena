@@ -287,18 +287,69 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
                                                       scripts=('assets/js/concours-donnees.js', 'assets/js/qcm-donnees.js', 'assets/js/page-progression.js')))
 
     # ---------- plan du site ----------
-    c = ['<h1 class="titre">Plan du site</h1>']
+    # arborescence complète, du chapitre (1) aux parties des pages (1.1.1.1.1), avec un sélecteur de profondeur
+    # (1.1.1, 1.1.1.1 par défaut, 1.1.1.1.1) ; les niveaux 1.1 et 1.1.1 mènent à leur première page
+    # (demande de l'auteur, 16 décembre 2026, 22 h 21 et 22 h 22)
+    def _sans_balises(h):
+        return re.sub(r'<[^>]+>', '', h).strip()
+
+    def _parties(p):
+        out, i = [], 0
+        for t, _h in p.get('parties_h', []):
+            if _sans_balises(t).lower() == 'points à retenir':
+                continue
+            i += 1
+            out.append((f'{p["id"]}.{i}', t, f'{p["url"]}#p{i}'))
+        return out
+    n_sec = n_sous = n_pages = n_parties = 0
+    arbre = []
     for ch in chapitres:
-        c.append(f'<h2 style="font-family:var(--sans);font-size:21px"><a href="{ch["url"]}">Chapitre {ch["num"]} · {esc(ch["titre"])}</a></h2>')
-        if ch['prepa']:
-            c.append('<p class="prose">En préparation.</p>')
+        if ch['prepa'] or not ch['sections']:
+            arbre.append(f'<section class="pc"><h2 class="pc-t"><a href="{ch["url"]}"><span class="n">{ch["num"]}</span><span>{esc(ch["titre"])}</span></a></h2>'
+                         f'<p class="pc-prepa">En préparation</p></section>')
             continue
-        c.append('<ul class="liste-pages">' + ''.join(f'<li><a href="{p["url"]}"><span class="n">{p["id"]}</span>{p["titre_h"]}</a></li>' for p in pages if p['chap'] is ch) + '</ul>')
-    c.append('<h2 style="font-family:var(--sans);font-size:21px">Rubriques</h2><ul class="liste-pages">' + ''.join(
+        arbre.append(f'<section class="pc"><h2 class="pc-t"><a href="{ch["url"]}"><span class="n">{ch["num"]}</span><span>{esc(ch["titre"])}</span></a></h2><ul class="niv2">')
+        for se in ch['sections']:
+            n_sec += 1
+            pages_se = [p for su in se['sous'] for p in su['pages']]
+            lien = f' href="{pages_se[0]["url"]}"' if pages_se else ''
+            arbre.append(f'<li><a class="t2"{lien}><span class="n">{se["id"]}</span><span>{se["titre_h"]}</span></a><ul class="niv3">')
+            for su in se['sous']:
+                n_sous += 1
+                lien = f' href="{su["pages"][0]["url"]}"' if su['pages'] else ''
+                arbre.append(f'<li><a class="t3"{lien}><span class="n">{su["id"]}</span><span>{su["titre_h"]}</span></a>')
+                if su['pages']:
+                    arbre.append('<ul class="niv4">')
+                    for p in su['pages']:
+                        n_pages += 1
+                        pa = _parties(p)
+                        n_parties += len(pa)
+                        arbre.append(f'<li><a class="t4" href="{p["url"]}"><span class="n">{p["id"]}</span><span>{p["titre_h"]}</span></a>')
+                        if pa:
+                            arbre.append('<ul class="niv5">' + ''.join(f'<li><a class="t5" href="{u}"><span class="n">{n}</span><span>{t}</span></a></li>' for n, t, u in pa) + '</ul>')
+                        arbre.append('</li>')
+                    arbre.append('</ul>')
+                arbre.append('</li>')
+            arbre.append('</ul></li>')
+        arbre.append('</ul></section>')
+    n_ch = sum(1 for ch in chapitres if ch['sections'])
+    fr_n = lambda n: f'{n:,}'.replace(',', ' ') if n >= 10000 else str(n)
+    c = ['<h1 class="titre">Plan du site</h1>',
+         f'<p class="plan-chiffres"><span><b>{n_ch}</b> chapitres</span><span><b>{n_sec}</b> sections</span><span><b>{n_sous}</b> sous-sections</span>'
+         f'<span><b>{n_pages}</b> pages</span><span><b>{fr_n(n_parties)}</b> parties</span></p>',
+         '<div class="plan-site">',
+         '<input type="radio" name="plan-prof" id="prof3" value="3"><input type="radio" name="plan-prof" id="prof4" value="4" checked><input type="radio" name="plan-prof" id="prof5" value="5">',
+         '<div class="plan-prof" role="group" aria-label="Profondeur du sommaire"><span class="lab">Profondeur</span>'
+         '<label for="prof3"><span class="niv">1.1.1</span><span class="quoi">sous-sections</span></label>'
+         '<label for="prof4"><span class="niv">1.1.1.1</span><span class="quoi">pages</span></label>'
+         '<label for="prof5"><span class="niv">1.1.1.1.1</span><span class="quoi">parties</span></label></div>',
+         '<div class="arbre">', ''.join(arbre), '</div></div>']
+    c.append('<h2 class="plan-rub-t">Rubriques</h2><ul class="plan-rub">' + ''.join(
         f'<li><a href="{u}">{t}</a></li>' for u, t in [('glossaire.html', 'Glossaire'), ('auteurs.html', 'Auteurs'), ('qrc.html', 'QRC'), ('annales.html', 'Annales'),
                                                       ('problemes.html', 'Problèmes'), ('chiffres-clefs.html', 'Chiffres clefs'), ('chronologie.html', 'Chronologie'),
                                                       ('bibliographie.html', 'Bibliographie générale'), ('progression.html', 'Ma progression')]) + '</ul>')
-    ecrire_fichier(base, 'plan-du-site.html', page_simple('plan-du-site.html', 'Plan du site', ''.join(c), ''))
+    ecrire_fichier(base, 'plan-du-site.html', page_simple('plan-du-site.html', 'Plan du site', ''.join(c), '', description='Sommaire complet du site, des chapitres aux parties de chaque page',
+                                                          scripts=('assets/js/plan-site.js',)))
 
     # ---------- 404 ----------
     c404 = ('<h1 class="titre">Page introuvable</h1><p class="prose">Cette adresse ne correspond à aucune page du site. '

@@ -27,9 +27,9 @@ NIVEAUX = {
     "Un équilibre séparateur à la Spence": (3, 'fait'),
     "Manipulation des préférences": (2, 'non'),
     "Taux marginal supérieur optimal": (3, 'fait'),
-    "Monopole et perte sèche": (1, 'oui'),
-    "Discrimination du troisième degré": (2, 'oui'),
-    "Nombre d’entreprises dans la ville circulaire": (3, 'oui'),
+    "Monopole et perte sèche": (1, 'fait'),
+    "Discrimination du troisième degré": (2, 'fait'),
+    "Nombre d’entreprises dans la ville circulaire": (3, 'fait'),
     # chapitre 4
     "Modèle OLG et demande de monnaie": (3, 'non'),
     "QCM sur les taux d’intérêt et placements": (1, 'non'),

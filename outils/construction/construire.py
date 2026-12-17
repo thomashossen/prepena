@@ -173,6 +173,9 @@ def main():
     finitions.tout(RACINE_SITE)
     import progression_donnees
     progression_donnees.tout(RACINE_SITE)
+    # majuscules et particules dans le texte (ministère, Assemblée nationale, police, de Gaulle), 16 décembre 2026
+    import majuscules
+    majuscules.tout(RACINE_SITE)
     print(len(pages), 'pages ;', len(ctx.maths), 'formules ;', len(erreurs), 'erreurs KaTeX ;', len(ctx.dessins), 'dessins ;', len(ctx.avert), 'avertissements')
 
 

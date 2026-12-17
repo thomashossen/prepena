@@ -22,7 +22,12 @@ MARQUES = {
     # chapitre 3, section 3.4
     'meilleures-reponses': ('meilleuresReponses', {'jeu': 'poule'}, 'Correspondances de meilleure réponse en stratégies mixtes de quatre jeux à deux joueurs : leurs intersections sont les équilibres de Nash (le jeu et l’un de ses gains peuvent être modifiés)'),
     'jeu-entree': ('jeuEntree', {'mode': 'sans'}, 'Le jeu d’entrée sous forme d’arbre : induction à rebours, crédibilité de la menace de guerre des prix et effet d’un engagement préalable (les gains et le coût de l’engagement peuvent être modifiés)'),
+    'monopole': ('monopole', {'mode': 'monopole'}, 'Équilibre du monopole face à une demande linéaire : perte sèche, indice de Lerner et répercussion d’un impôt unitaire (le coût marginal et l’impôt peuvent être modifiés)'),
     'collusion': ('collusion', {'mode': 'cournot'}, 'Soutenabilité de la collusion dans un oligopole répété : seuil du facteur d’actualisation en concurrence en quantités et en prix (le nombre d’entreprises et le facteur d’actualisation peuvent être modifiés)'),
+    # chapitre 5, section 5.4
+    'hotelling': ('hotelling', {'mode': 'extraction'}, 'La règle de Hotelling et le paradoxe vert : sentiers d’extraction et de prix d’une ressource épuisable, sans taxe et avec une taxe carbone croissante (le taux d’intérêt, le stock, la taxe initiale et son rythme de croissance peuvent être modifiés).'),
+    'dette': ('dette', {}, 'La dynamique du ratio de dette publique : trajectoire sur quarante ans selon le taux d’intérêt apparent, la croissance nominale et le solde primaire, point fixe et solde primaire stabilisant (tous les paramètres peuvent être modifiés).'),
+    'immigration': ('immigration', {'mode': 'court'}, 'L’immigration sur un marché du travail concurrentiel : baisse du salaire à capital donné, transfert des salariés natifs vers le capital et surplus de l’immigration (la part des immigrés, l’élasticité du salaire à l’emploi et l’horizon peuvent être modifiés).'),
     # chapitre 6, section 6.1
     'droit-douane': ('droitDouane', {'instrument': 'droit'}, 'Effets d’un droit de douane dans un petit pays : les consommateurs perdent a+b+c+d, les producteurs gagnent a, l’État perçoit c ; la perte sèche est b+d (le droit, les pentes de l’offre et de la demande et l’instrument peuvent être modifiés)'),
     'ricardo': ('ricardo', {'pays': 'A'}, 'Le modèle ricardien : frontière des possibilités de production, consommations accessibles au prix mondial et partage des gains (la part β et la taille du pays B peuvent être modifiées)'),

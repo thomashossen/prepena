@@ -1824,6 +1824,211 @@
     dessiner(); relancer(zone, dessiner);
   };
 
+  /* ---------- chapitre 3, section 3.4 : équilibre du monopole, perte sèche, indice de Lerner et impôt unitaire ---------- */
+  G.monopole = function (zone, p) {
+    var cad = Cadre(zone), mode = p.mode || 'monopole';
+    cad.choix('Situation', [['monopole', 'Monopole et concurrence'], ['taxe', 'Impôt unitaire sur le monopole']], mode, function (x) { G.monopole(zone, Object.assign({}, p, { mode: x })); });
+    var defs = [
+      { k: 'c', lab: 'Coût marginal à l’origine $c', min: 0, max: 60, step: 1, val: 20, f: function (x) { return fr(x, 0); } },
+      { k: 's', lab: 'Pente du coût marginal $s', min: 0, max: 1, step: 0.05, val: 0, f: function (x) { return fr(x, 2); } }
+    ];
+    if (mode === 'taxe') defs.push({ k: 't', lab: 'Impôt par unité $t', min: 0, max: 40, step: 1, val: 20, f: function (x) { return fr(x, 0); } });
+    var v = cad.curseurs(defs, dessiner);
+    function dessiner() {
+      cad.vider();
+      var a = 100, b = 1, c = v.c, s = v.s, t = mode === 'taxe' ? v.t : 0;
+      var PD = function (q) { return a - b * q; }, RM = function (q) { return a - 2 * b * q; };
+      var CM = function (q) { return c + s * q; }, CMt = function (q) { return c + t + s * q; };
+      var qm = function (k) { return Math.max(0, (a - k) / (2 * b + s)); }, qc = (a - c) / (b + s);
+      var q0 = qm(c), qt = qm(c + t), Q = mode === 'taxe' ? qt : q0, P = PD(Q);
+      var perte = (b + s) / 2 * (qc - Q) * (qc - Q);
+      var lerner = P > 0 ? (P - CM(Q)) / P : 0, invEl = Q > 0 ? b * Q / P : 0;
+      var profit = (P - c - t) * Q - s * Q * Q / 2, recette = t * Q, sc = b * Q * Q / 2;
+      var XM = 100, YM = 105;
+      var R = Repere(cad.hote, { x0: 0, x1: XM, y0: 0, y1: YM, H: p.H || 420, lx: 'quantité $q', ly: 'prix, coût $p', aria: 'Monopole : demande, recette marginale, coût marginal, équilibre du monopole, équilibre concurrentiel et perte sèche' });
+      if (qc > Q + 1e-6) R.aire(PD, CM, Q, qc, C.s1, 0.32);
+      if (Q > 0) R.aire(function () { return P; }, mode === 'taxe' ? CMt : CM, 0, Q, C.pale, 0.35);
+      if (t > 0 && Q > 0) R.aire(CMt, CM, 0, Q, C.s3, 0.14);
+      R.courbe(PD, 0, XM, { stroke: C.s2, 'stroke-width': 2.6 }, 2);
+      R.courbe(RM, 0, a / (2 * b), { stroke: C.s2, 'stroke-width': 2, 'stroke-dasharray': '7 5' }, 2);
+      R.courbe(CM, 0, Math.min(XM, (YM - c) / Math.max(s, 1e-9)), { stroke: C.s3, 'stroke-width': 2.6 }, 2);
+      if (t > 0) R.courbe(CMt, 0, Math.min(XM, (YM - c - t) / Math.max(s, 1e-9)), { stroke: C.encre, 'stroke-width': 1.6, 'stroke-dasharray': '2 4' }, 2);
+      R.etiquette(XM * 0.9, PD(XM * 0.9), '$D', { dx: 6, dy: -6, taille: 14, gras: true, col: C.s2 });
+      R.etiquette(a / (2 * b) * 0.92, RM(a / (2 * b) * 0.92), '$Rm', { dx: 6, dy: -4, taille: 13, gras: true, col: C.s2 });
+      R.etiquette(Math.min(XM, 96), CM(Math.min(XM, 96)), '$Cm', { anchor: 'end', dy: -8, taille: 13, gras: true, col: C.s3 });
+      R.point(qc, PD(qc), C.encre, 5, true);
+      R.etiquette(qc, PD(qc), '$C', { dx: 8, dy: -6, taille: 13, gras: true });
+      if (mode === 'taxe' && t > 0) { R.point(q0, PD(q0), C.gris, 5, true); R.etiquette(q0, PD(q0), '$M_{0}', { dx: 8, dy: -6, taille: 12, col: C.gris }); }
+      R.point(Q, P, C.s1, 6.5);
+      R.etiquette(Q, P, mode === 'taxe' && t > 0 ? '$M_{t}' : '$M', { dx: 8, dy: -8, taille: 13, gras: true, col: C.s1 });
+      R.guide(Q, P, mode === 'taxe' && t > 0 ? '$q_{t}' : '$q^{m}', mode === 'taxe' && t > 0 ? '$p_{t}' : '$p^{m}', C.gris);
+      R.guide(Q, RM(Q) > 0 ? RM(Q) : 0, null, null, C.gris);
+      cad.legende([{ nom: 'demande', col: C.s2 }, { nom: 'recette marginale', col: C.s2, tirets: true }, { nom: 'coût marginal', col: C.s3 }]
+        .concat(t > 0 ? [{ nom: 'coût marginal augmenté de l’impôt', col: C.encre, tirets: true }, { nom: 'recettes de l’impôt', col: C.s3 }] : [])
+        .concat([{ nom: 'profit (hors coûts fixes)', col: C.pale }, { nom: 'perte sèche', col: C.s1 }]));
+      var tx = '<span><em>Monopole</em> ' + htmlMath('$q^{m}') + ' = <b>' + fr(Q, 1) + '</b>, ' + htmlMath('$p^{m}') + ' = <b>' + fr(P, 1) + '</b> ; <em>concurrence</em> ' + htmlMath('$q^{c}') + ' = ' + fr(qc, 1) + ', ' + htmlMath('$p^{c}') + ' = ' + fr(PD(qc), 1) + '</span>'
+        + '<span><em>Indice de Lerner</em> <b>' + fr(100 * lerner, 1) + ' %</b>' + (t > 0 ? ' (sur le coût hors impôt)' : ' = ' + htmlMath('1/|ε|') + ' = ' + fr(100 * invEl, 1) + ' %') + ' ; <em>perte sèche</em> <b>' + fr(perte, 1) + '</b> ; <em>profit</em> ' + fr(profit, 0) + ' ; <em>surplus des consommateurs</em> ' + fr(sc, 0) + (t > 0 ? ' ; <em>recettes</em> ' + fr(recette, 0) : '') + '</span>';
+      var reg;
+      if (mode === 'monopole') reg = 'Le monopoleur égalise recette marginale et coût marginal : il vend ' + fr(qc - Q, 1) + ' unités de moins qu’en concurrence, à un prix supérieur de ' + fr(P - PD(qc), 1) + '. Les unités non produites valent pour les acheteurs plus que leur coût : leur valeur perdue est la perte sèche. L’élasticité de la demande au point M est ' + fr(1 / Math.max(invEl, 1e-9), 2) + ' en valeur absolue : le monopoleur produit toujours dans la partie élastique.';
+      else if (t === 0) reg = 'Sans impôt, l’équilibre est celui du monopole. Faites varier l’impôt pour mesurer sa répercussion sur le prix.';
+      else reg = 'L’impôt relève le coût marginal de ' + fr(t, 0) + ' : le prix passe de ' + fr(PD(q0), 1) + ' à ' + fr(P, 1) + ', soit une répercussion de ' + fr(100 * (P - PD(q0)) / t, 0) + ' % de l’impôt' + (s === 0 ? ', la moitié avec une demande linéaire et un coût marginal constant' : ', moins de la moitié lorsque le coût marginal est croissant') + '. L’impôt aggrave la perte sèche du monopole, car il réduit encore une production déjà trop faible.';
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Demande inverse ' + htmlMath('100 − $q$') + ', coût marginal ' + htmlMath('$c$ + $s$$q$') + '.</span>');
+      R.survol([{ nom: 'prix de demande', f: PD, col: C.s2 }, { nom: 'recette marginale', f: RM, col: C.s2 }, { nom: 'coût marginal', f: CM, col: C.s3 }], { fx: function (x) { return htmlMath('$q') + ' = ' + fr(x, 0); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- règle de Hotelling et paradoxe vert (5.4.1.2) ---------- */
+  G.hotelling = function (zone, p) {
+    var cad = Cadre(zone), mode = p.mode || 'extraction';
+    cad.choix('Afficher', [['extraction', 'Extraction au cours du temps'], ['prix', 'Prix payé par les acheteurs']], mode, function (x) { G.hotelling(zone, Object.assign({}, p, { mode: x })); });
+    var v = cad.curseurs([
+      { k: 'r', lab: 'Taux d’intérêt $r', min: 0.01, max: 0.08, step: 0.005, val: 0.03, f: function (x) { return fr(100 * x, 1) + ' %'; } },
+      { k: 'S', lab: 'Stock initial $S_{0}', min: 600, max: 3000, step: 50, val: 1500, f: function (x) { return fr(x, 0); } },
+      { k: 't0', lab: 'Taxe carbone initiale', min: 0, max: 30, step: 1, val: 5, f: function (x) { return fr(x, 0); } },
+      { k: 'th', lab: 'Croissance annuelle de la taxe $θ', min: 0, max: 0.15, step: 0.005, val: 0.08, f: function (x) { return fr(100 * x, 1) + ' %'; } }
+    ], dessiner);
+    var a = 100, b = 1, c = 10, dt = 0.05;
+    function sentier(r, S, t0, th) {
+      // rente λ e^{rt} ; q = (a − c − τ(t) − λ e^{rt}) / b tant que q > 0 ; λ tel que l'extraction cumulée égale S
+      function cumul(l) {
+        var t = 0, cum = 0, q;
+        while (t < 400) { q = (a - c - t0 * Math.exp(th * t) - l * Math.exp(r * t)) / b; if (q <= 0) break; cum += q * dt; t += dt; }
+        return { cum: cum, T: t };
+      }
+      var lo = 1e-6, hi = a - c - t0, k, m;
+      if (hi <= 0) return null;
+      for (k = 0; k < 80; k++) { m = (lo + hi) / 2; if (cumul(m).cum > S) lo = m; else hi = m; }
+      var l = (lo + hi) / 2, T = cumul(l).T;
+      return {
+        l: l, T: T,
+        q: function (t) { if (t > T) return 0; return Math.max(0, (a - c - t0 * Math.exp(th * t) - l * Math.exp(r * t)) / b); },
+        p: function (t) { if (t > T) return null; return c + t0 * Math.exp(th * t) + l * Math.exp(r * t); },
+        avant: function (h) { var s = 0, t; for (t = 0; t < Math.min(h, T); t += dt) s += Math.max(0, (a - c - t0 * Math.exp(th * t) - l * Math.exp(r * t)) / b) * dt; return s; }
+      };
+    }
+    function dessiner() {
+      cad.vider();
+      var sans = sentier(v.r, v.S, 0, 0), avec = sentier(v.r, v.S, v.t0, v.th);
+      if (!sans || !avec) { cad.cotes('<span>Taxe initiale trop élevée : aucune extraction n’est rentable.</span>'); return; }
+      var TM = Math.min(220, Math.max(sans.T, avec.T) * 1.08), H = 10;
+      var R;
+      if (mode === 'extraction') {
+        R = Repere(cad.hote, { x0: 0, x1: TM, y0: 0, y1: 100, H: p.H || 400, lx: 'années $t', ly: 'extraction annuelle $q', aria: 'Sentiers d’extraction d’une ressource épuisable avec et sans taxe carbone croissante' });
+        R.aire(function (t) { return t <= H ? avec.q(t) : 0; }, function () { return 0; }, 0, Math.min(H, avec.T), C.s1, 0.16);
+        R.courbe(sans.q, 0, TM, { stroke: C.s2, 'stroke-width': 2.6 }, 400);
+        R.courbe(avec.q, 0, TM, { stroke: C.s1, 'stroke-width': 2.6 }, 400);
+        R.segment(H, 0, H, 100, { stroke: C.gris, 'stroke-width': 1, 'stroke-dasharray': '3 4' }, 'annot');
+        R.etiquette(H, 96, '10 ans', { dx: 5, taille: 12, col: C.gris });
+        R.survol([{ nom: 'sans taxe', f: sans.q, col: C.s2 }, { nom: 'avec taxe croissante', f: avec.q, col: C.s1 }], { fx: function (x) { return 'année ' + fr(x, 0); } });
+      } else {
+        R = Repere(cad.hote, { x0: 0, x1: TM, y0: 0, y1: 105, H: p.H || 400, lx: 'années $t', ly: 'prix payé $p', aria: 'Sentiers de prix d’une ressource épuisable avec et sans taxe carbone croissante' });
+        R.segment(0, c, TM, c, { stroke: C.s3, 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }, 'annot');
+        R.etiquette(TM * 0.98, c, 'coût d’extraction', { anchor: 'end', dy: -6, taille: 12, col: C.s3 });
+        R.segment(0, a, TM, a, { stroke: C.gris, 'stroke-width': 1, 'stroke-dasharray': '3 4' }, 'annot');
+        R.etiquette(TM * 0.02, a, 'prix au-delà duquel la demande s’annule', { dy: -6, taille: 12, col: C.gris });
+        R.courbe(function (t) { return t <= sans.T ? sans.p(t) : null; }, 0, sans.T, { stroke: C.s2, 'stroke-width': 2.6 }, 300);
+        R.courbe(function (t) { return t <= avec.T ? avec.p(t) : null; }, 0, avec.T, { stroke: C.s1, 'stroke-width': 2.6 }, 300);
+        R.survol([{ nom: 'sans taxe', f: sans.p, col: C.s2 }, { nom: 'avec taxe croissante', f: avec.p, col: C.s1 }], { fx: function (x) { return 'année ' + fr(x, 0); } });
+      }
+      cad.legende([{ nom: 'sans taxe', col: C.s2 }, { nom: 'avec taxe croissante', col: C.s1 }]);
+      var d0 = sans.avant(H), d1 = avec.avant(H);
+      var tx = '<span><em>Sans taxe</em> épuisement en <b>' + fr(sans.T, 0) + ' ans</b>, ' + fr(100 * d0 / v.S, 0) + ' % du stock extrait en dix ans ; rente initiale ' + fr(sans.l, 1) + '</span>'
+        + '<span><em>Avec taxe</em> épuisement en <b>' + fr(avec.T, 0) + ' ans</b>, <b>' + fr(100 * d1 / v.S, 0) + ' %</b> du stock extrait en dix ans</span>';
+      var reg;
+      if (v.t0 === 0) reg = 'Sans taxe, la rente croît au taux d’intérêt et l’extraction décroît jusqu’à l’épuisement, atteint quand le prix touche le prix maximal. Ajoutez une taxe pour comparer.';
+      else if (v.th > v.r + 1e-9) reg = 'La taxe croît plus vite que le taux d’intérêt : elle pèse davantage sur la rente future que sur la rente présente, et les propriétaires avancent leur extraction (' + fr(100 * (d1 - d0) / v.S, 0) + ' points de stock en plus au cours des dix premières années). C’est le paradoxe vert de Sinn : la politique climatique annoncée accélère les émissions à court terme.';
+      else reg = 'La taxe croît moins vite que le taux d’intérêt : elle pèse relativement plus sur la rente présente, et l’extraction est retardée. Pour que la taxe ne crée pas de paradoxe vert, son taux ne doit pas croître plus vite que le taux d’intérêt.';
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Demande inverse ' + htmlMath('100 − $q$') + ', coût d’extraction 10, la taxe s’ajoute au coût unitaire.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- immigration et marché du travail (5.4.2.1) ---------- */
+  G.immigration = function (zone, p) {
+    var cad = Cadre(zone), mode = p.mode || 'court';
+    cad.choix('Horizon', [['court', 'Court terme : capital donné'], ['long', 'Long terme : le capital s’ajuste']], mode, function (x) { G.immigration(zone, Object.assign({}, p, { mode: x })); });
+    var v = cad.curseurs([
+      { k: 'm', lab: 'Immigrés pour 100 natifs $M/L', min: 0, max: 30, step: 1, val: 12, f: function (x) { return fr(x, 0); } },
+      { k: 'e', lab: 'Élasticité du salaire à l’emploi $|e|', min: 0.1, max: 1, step: 0.05, val: 0.3, f: function (x) { return fr(x, 2); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var L = 100, M = v.m, e = v.e, w0 = 1;
+      var D = function (x) { return w0 - e * w0 * (x - L) / L; };
+      var Dl = function (x) { return w0 - e * w0 * (x - L - M) / L; };
+      var w1 = mode === 'court' ? D(L + M) : w0, dw = w0 - w1;
+      var R = Repere(cad.hote, { x0: 0, x1: 150, y0: 0.7, y1: 1.2, H: p.H || 400, lx: 'emploi', ly: 'salaire réel', aria: 'Marché du travail : demande de travail, offre des natifs et des immigrés, transfert et surplus de l’immigration', fy: function (y) { return fr(y, 2); } });
+      if (mode === 'court' && M > 0) {
+        R.aire(function () { return w0; }, function () { return w1; }, 0, L, C.s2, 0.28);
+        R.aire(D, function () { return w1; }, L, L + M, C.s1, 0.45);
+        R.aire(function () { return w1; }, function () { return 0; }, L, L + M, C.pale, 0.25);
+      }
+      R.courbe(D, 0, 150, { stroke: C.s3, 'stroke-width': 2.6 }, 2);
+      if (mode === 'long' && M > 0) R.courbe(Dl, 0, 150, { stroke: C.s3, 'stroke-width': 2, 'stroke-dasharray': '7 5' }, 2);
+      R.segment(L, 0.7, L, 1.2, { stroke: C.s2, 'stroke-width': 2.2 });
+      R.etiquette(L, 1.17, '$L', { dx: -14, taille: 13, gras: true, col: C.s2 });
+      if (M > 0) { R.segment(L + M, 0.7, L + M, 1.2, { stroke: C.s1, 'stroke-width': 2.2 }); R.etiquette(L + M, 1.17, '$L+M', { dx: 6, taille: 13, gras: true, col: C.s1 }); }
+      R.point(L, w0, C.encre, 5, true);
+      R.point(L + M, w1, C.s1, 6);
+      R.guide(L + M, w1, null, null, C.gris);
+      R.guide(L, w0, null, null, C.gris);
+      R.etiquette(4, w0, '$w_{0}', { dy: -6, taille: 13, col: C.encre });
+      if (mode === 'court' && M > 0) R.etiquette(4, w1, '$w_{1}', { dy: 16, taille: 13, col: C.s1 });
+      cad.legende([{ nom: 'demande de travail (productivité marginale)', col: C.s3 }].concat(mode === 'long' && M > 0 ? [{ nom: 'demande après ajustement du capital', col: C.s3, tirets: true }] : [])
+        .concat([{ nom: 'offre des natifs', col: C.s2 }, { nom: 'offre totale', col: C.s1 }])
+        .concat(mode === 'court' ? [{ nom: 'transfert des salariés natifs au capital', col: C.s2 }, { nom: 'surplus des natifs', col: C.s1 }, { nom: 'salaires des immigrés', col: C.pale }] : []));
+      var Y = L * w0 / 0.7; // part du travail de 70 %
+      var transfert = L * dw, surplus = 0.5 * M * dw;
+      var tx = mode === 'court'
+        ? '<span><em>Salaire</em> ' + fr(w0, 2) + ' → <b>' + fr(w1, 3) + '</b> (' + fr(-100 * dw / w0, 1) + ' %)</span><span><em>Transfert du travail au capital</em> <b>' + fr(100 * transfert / Y, 2) + ' %</b> du revenu ; <em>surplus des natifs</em> <b>' + fr(100 * surplus / Y, 2) + ' %</b> du revenu</span>'
+        : '<span><em>Salaire</em> inchangé à long terme ; production accrue de ' + fr(100 * M / L, 0) + ' % avec un capital accru dans la même proportion</span>';
+      var reg = mode === 'court'
+        ? 'À capital donné, le salaire baisse de |e| × M/L. Les salariés natifs perdent le rectangle bleu, intégralement gagné par les détenteurs du capital ; les natifs, pris ensemble, gagnent le triangle rouge, égal à ½ |e| s m² du revenu : un effet de redistribution beaucoup plus grand que le gain net. Le revenu est calculé avec une part du travail de 70 %.'
+        : 'Si l’investissement s’ajuste au taux d’intérêt mondial, la demande de travail se déplace avec l’arrivée des immigrés et le salaire retrouve son niveau initial : ni transfert ni surplus à long terme, dans ce modèle à un seul type de travail.';
+      cad.cotes(tx + '<span class="gc-regime">' + reg + '</span>');
+      R.survol([{ nom: 'salaire de demande', f: mode === 'long' ? Dl : D, col: C.s3, fv: function (x) { return fr(x, 3); } }], { fx: function (x) { return 'emploi ' + fr(x, 0); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- dynamique de la dette publique (5.4.4.3) ---------- */
+  G.dette = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'd0', lab: 'Dette initiale (% du PIB)', min: 40, max: 160, step: 1, val: 116, f: function (x) { return fr(x, 0) + ' %'; } },
+      { k: 'r', lab: 'Taux d’intérêt apparent $r', min: 0, max: 6, step: 0.1, val: 2.5, f: function (x) { return fr(x, 1) + ' %'; } },
+      { k: 'g', lab: 'Croissance nominale $g', min: 0, max: 6, step: 0.1, val: 3.5, f: function (x) { return fr(x, 1) + ' %'; } },
+      { k: 's', lab: 'Solde primaire (% du PIB) $s', min: -5, max: 3, step: 0.1, val: -1.5, f: function (x) { return (x > 0 ? '+' : '') + fr(x, 1) + ' %'; } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var N = 40, r = v.r / 100, g = v.g / 100, s = v.s / 100, q = (1 + r) / (1 + g);
+      var traj = [v.d0 / 100];
+      for (var t = 1; t <= N; t++) traj.push(q * traj[t - 1] - s);
+      var D = function (x) { var i = Math.max(0, Math.min(N, Math.round(x))); return 100 * traj[i]; };
+      var ymax = Math.max(180, Math.min(400, Math.ceil(Math.max.apply(null, traj.map(function (y) { return 100 * y; })) / 20) * 20 + 20));
+      var ymin = Math.min(0, Math.floor(Math.min.apply(null, traj.map(function (y) { return 100 * y; })) / 20) * 20);
+      var R = Repere(cad.hote, { x0: 0, x1: N, y0: ymin, y1: ymax, H: p.H || 380, lx: 'années', ly: 'dette publique, % du PIB', aria: 'Trajectoire du ratio de dette publique selon le taux d’intérêt, la croissance et le solde primaire', fy: function (y) { return fr(y, 0); } });
+      var sstar = (r - g) / (1 + g) * v.d0;
+      var fixe = Math.abs(r - g) > 1e-9 ? 100 * (1 + g) * s / (r - g) : null;
+      if (fixe !== null && fixe > ymin && fixe < ymax) { R.segment(0, fixe, N, fixe, { stroke: C.s3, 'stroke-width': 1.6, 'stroke-dasharray': '6 5' }, 'annot'); R.etiquette(N, fixe, 'point fixe ' + fr(fixe, 0) + ' %', { anchor: 'end', dy: -6, taille: 12, col: C.s3 }); }
+      R.segment(0, v.d0, N, v.d0, { stroke: C.gris, 'stroke-width': 1, 'stroke-dasharray': '3 4' }, 'annot');
+      var pts = traj.map(function (y, i) { return [i, 100 * y]; });
+      R.chemin(pts, { stroke: C.s1, 'stroke-width': 2.6, fill: 'none' });
+      R.point(0, v.d0, C.encre, 4.5, true);
+      R.point(N, 100 * traj[N], C.s1, 5.5);
+      cad.legende([{ nom: 'ratio de dette simulé', col: C.s1 }, { nom: 'point fixe (solde constant)', col: C.s3, tirets: true }, { nom: 'niveau initial', col: C.gris, tirets: true }]);
+      var reg;
+      if (Math.abs(r - g) < 1e-9) reg = 'Taux et croissance égaux : le ratio varie chaque année exactement de l’opposé du solde primaire.';
+      else if (r < g) reg = 'Le taux d’intérêt est inférieur à la croissance : quel que soit le niveau initial, le ratio converge vers le point fixe ' + fr(fixe, 0) + ' % — positif tant que le solde primaire est déficitaire. Un déficit primaire durable n’entraîne pas l’explosion de la dette, mais fixe le niveau vers lequel elle tend' + (g - r < 0.005 ? ' ; avec un écart aussi faible entre taux et croissance, la convergence est très lente et le point fixe très élevé.' : '.');
+      else reg = 'Le taux d’intérêt dépasse la croissance (effet « boule de neige ») : le ratio s’éloigne du point fixe' + (fixe !== null ? ' (' + fr(fixe, 0) + ' %)' : '') + ' à un rythme géométrique. Seul un solde primaire au moins égal au solde stabilisant arrête la hausse.';
+      cad.cotes('<span><em>Solde primaire stabilisant</em> au niveau initial <b>' + (sstar > 0 ? '+' : '') + fr(sstar, 2) + ' point de PIB</b> ; <em>dette</em> dans 10 ans <b>' + fr(100 * traj[10], 0) + ' %</b>, dans 40 ans <b>' + fr(100 * traj[N], 0) + ' %</b></span><span class="gc-regime">' + reg + ' Formule : ' + htmlMath('$d_{t+1}$ = (1 + $r$)/(1 + $g$) × $d_{t}$ − $s$') + '.</span>');
+      R.survol([{ nom: 'dette, % du PIB', f: D, col: C.s1, fv: function (x) { return fr(x, 1) + ' %'; } }], { pas: 1, fx: function (x) { return 'année ' + fr(x, 0); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
   function lancer() {
     circuits();
     actifs();
