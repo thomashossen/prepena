@@ -1582,3 +1582,15 @@ R = [
 ]
 # coauteurs de Krugman2016 (Wells) désormais affichés : accord du verbe
 R.append(("comme l'illustre \\cite{Krugman2016}", "comme l'illustrent \\cite{Krugman2016}", 1))
+# demandes de l'auteur du 17 décembre 2026 (21 h 05 à 21 h 07), 1.2.3 : source des cadres (INSEE, enquête Emploi 2024),
+# espaces manquantes avant deux citations, part des femmes cadres (Insee Focus n° 349 : 38 % en 2023, et non en 2024)
+R.append(("les cadres et professions intellectuelles supérieures représentent désormais 23.0~\\%{} des personnes en emploi, part supérieure à celle des ouvriers,",
+          "les cadres et professions intellectuelles supérieures représentent désormais, selon l'\\cite{INSEE2025EmploiSecteurs}, 23.0~\\%{} des personnes en emploi en 2024, part supérieure à celle des ouvriers (18.0~\\%),", 1))
+R.append(("La formulation classique en revient à\\cite{Mannheim1928},", "La formulation classique en revient à \\cite{Mannheim1928},", 1))
+R.append(("par an selon\\cite{Barro1996}:", "par an selon \\cite{Barro1996}:", 1))
+R.append(("la part des femmes parmi les cadres du secteur privé est passée de 23~\\%{} en 1995 à 38~\\%{} en 2024.",
+          "la part des femmes parmi les cadres du secteur privé est passée de 23~\\%{} en 1995 à 38~\\%{} en 2023, selon \\cite{Gerardin2025}.", 1))
+# 1.3 : lien mort vers le guide APA de Lyon 1 (demande de l'auteur, 17 décembre 2026, 21 h 11), remplacé par le guide
+# APA 7e édition des Bibliothèques de l'Université de Montréal (consulté le 17 décembre 2026, mis à jour le 7 décembre 2026)
+R.append(("dont vous trouverez par exemple un guide sur le site \\url{https://portaildoc.univ-lyon1.fr/medias/fichier/guide-bibliographique-normes-apa-7th-zotero_1631113177207-pdf}.",
+          "dont les Bibliothèques de l'Université de Montréal proposent par exemple un guide en français, à jour de la septième édition: \\url{https://boite-outils.bib.umontreal.ca/citer/apa}.", 1))

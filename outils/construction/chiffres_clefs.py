@@ -259,7 +259,7 @@ ch('demo', 'Naissances et décès en France', r'645~000 contre 651~000', r'2025 
    r"La France a enregistré en 2025 645~000 naissances pour 651~000 décès, si bien que le solde naturel est devenu négatif pour la première fois depuis 1945, selon l'\cite{INSEE2026Bilan}.",
    '1.2.3.3', True)
 ch('demo', 'Empreinte carbone de la France', r'571~Mt', r'2025, soit 8.3~tonnes par personne ; émissions des unités résidentes : 398~Mt (5.8~tonnes par personne)',
-   r"L'empreinte carbone de la France remonterait à 571~millions de tonnes en 2025, soit 8.3~tonnes par personne, pour des émissions des unités résidentes de 398~millions de tonnes, selon l'\cite{INSEE2026Empreinte}.",
+   r"L'empreinte carbone de la France atteindrait 571~millions de tonnes en 2025, en baisse de 0.6~\%{} sur un an, soit 8.3~tonnes par personne, pour des émissions des unités résidentes de 398~millions de tonnes, selon l'\cite{INSEE2026Empreinte}.",
    '5.1.1.2', True, r"Un peu plus de la moitié de l'empreinte provient des émissions importées, selon \cite{GrenierLarrieuBaude2026}.")
 ch('demo', 'Valeur de l’action pour le climat (valeur tutélaire du carbone)', r'256~€ la tonne', r'2025, en euros de 2023, contre 187 dans la trajectoire de 2019 ; elle croît ensuite de 3.2~\%{} par an',
    r"La nouvelle trajectoire de la valeur de l'action pour le climat part de 256~euros de 2023 la tonne en 2025, contre 187 dans la trajectoire de 2019, selon l'analyse de \cite{SequeiraReynes2025}.",
@@ -338,7 +338,7 @@ ch('croissance', 'Investissement numérique et croissance', r'0.7 contre 0.1~poi
 ch('emploi', 'Part du tertiaire dans l’emploi', r'76.6~\%', '',
    r"Le tertiaire regroupe 76.6~\%{} des personnes en emploi en 2024, contre 12.6~\%{} pour l'industrie, 6.6~\%{} pour la construction et 2.3~\%{} pour l'agriculture, selon l'\cite{INSEE2025EmploiSecteurs}.", '5.1.2.3')
 ch('emploi', 'Cadres et ouvriers dans l’emploi', r'23~\%{} contre 18~\%', '',
-   r"Les cadres représentent 23.0~\%{} des personnes en emploi, part désormais supérieure à celle des ouvriers, tombée à 18.0~\%, selon l'enquête emploi de l'\cite{INSEE2025Emploi}.", '1.2.3.2')
+   r"Les cadres représentent 23.0~\%{} des personnes en emploi, part désormais supérieure à celle des ouvriers, tombée à 18.0~\%, en 2024, selon l'enquête Emploi exploitée par l'\cite{INSEE2025EmploiSecteurs}.", '1.2.3.2')
 ch('emploi', 'Coût horaire de la main-d’œuvre', r'43.7~€', '',
    r"En 2024, le coût horaire de la main-d'œuvre s'établit à 43.7 euros en France, contre 33.5 euros en moyenne dans l'Union européenne, selon l'\cite{INSEE2025CoutTravail}.", '5.3.3.1')
 ch('emploi', 'SMIC rapporté au salaire médian', r'62.5~\%', '',

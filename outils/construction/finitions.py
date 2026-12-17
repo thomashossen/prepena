@@ -156,12 +156,26 @@ def points_apres_display(soup):
     return n
 
 
+def deballer_blocs(soup):
+    """Une formule centrée enveloppée dans le calage d'une formule en ligne (span.math-tasse, qui prend la largeur de
+    son contenu) se trouvait alignée à gauche (remarque de l'auteur, 17 décembre 2026, 21 h 15, page 1.4.1.3) :
+    l'enveloppe est retirée pour que la formule occupe toute la ligne et soit centrée."""
+    n = 0
+    for t in soup.select('span.math-tasse'):
+        enfants = [c for c in t.children if not (isinstance(c, NavigableString) and not str(c).strip())]
+        if len(enfants) == 1 and getattr(enfants[0], 'name', None) and 'math-bloc' in (enfants[0].get('class') or []):
+            t.unwrap()
+            n += 1
+    return n
+
+
 def traiter_fichier(f):
     h = open(f, encoding='utf-8').read()
     if 'class="katex' not in h:
         return 0
     soup = BeautifulSoup(h, 'html.parser')
-    pts = points_apres_display(soup)
+    db = deballer_blocs(soup)
+    pts = points_apres_display(soup) + db
     dp = deux_points(soup)
     n = coller(soup)
     if n or dp or pts or 'class="colle"' in h:

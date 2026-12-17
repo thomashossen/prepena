@@ -85,6 +85,7 @@ h1.titre .n,h2 .n,h3 .n{color:var(--bordeaux)}
 .prose p{margin:0 0 14px;line-height:31px;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .prose li,.prose dd{line-height:31px}
 .math-tasse{display:inline-block;max-width:100%}
+.math-tasse:has(> .math-bloc){display:block;margin:0 !important}
 .math-bloc{display:block;margin:10px 0;text-align:center;overflow-x:auto;overflow-y:hidden}
 .math-bloc .katex-display{margin:0}
 .prose ul,.prose ol{margin:0 0 14px;padding-left:26px}
@@ -215,6 +216,7 @@ img.dessin-mini{height:auto;max-height:70px;vertical-align:middle}
 :root{--accent:var(--bordeaux);--accent-dark:var(--bordeaux-fonce);--accent-soft:var(--encart);--ink:var(--encre);--ink-2:#3B3732;--muted:var(--gris);--faint:#8A8377;--line:var(--filet);--line-2:var(--filet);--soft:var(--encart);--ok:#1F6B45;--bad:#A3271B;--bad-soft:#F6E3E0;--lh:1.7}
 .colle{white-space:nowrap}
 .math-tasse{display:inline-block;max-width:100%}
+.math-tasse:has(> .math-bloc){display:block;margin:0 !important}
 .prose ol.sousq{list-style:none;padding-left:34px;margin:12px 0 0}
 .prose ol.sousq>li{position:relative}
 .prose ol.sousq>li+li{margin-top:10px}

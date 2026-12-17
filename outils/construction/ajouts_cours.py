@@ -230,6 +230,9 @@ def appliquer(arbres):
     # chapitres 1, 2, 4 et 5 : propositions, focus et « À retenir » rédigés (17 décembre 2026)
     import enrichir_cours
     enrichir_cours.appliquer(pages)
+    # 5.4.1.2 reprise selon le plan voulu par l'auteur (17 décembre 2026, soir) : la page est remplacée
+    import reprise_5412
+    reprise_5412.appliquer(pages)
     # audit de couverture : parties, propositions et focus ajoutés aux pages existantes
     ajouts_audit.apres(pages)
     # ordre définitif des sous-sections (5.4.3 et 5.4.5 échangées), après toutes les passes visant les numéros de construction
