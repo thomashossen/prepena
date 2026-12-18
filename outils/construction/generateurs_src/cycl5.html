@@ -605,7 +605,7 @@ const I18N = {
 
       /* ---------- Q1 ---------- */
       let liste = D.rows.map((z, i) =>
-        `<li>${z.loc} : $\\left(\\frac{${texM(z.v1,1)}}{${texM(z.v0,1)}}\\right)^{\\frac{1}{${D.n}}}-1 \\approx ${texM(z.tcam,2)}~\\%$${i === D.rows.length - 1 ? '.' : ' ;'}</li>`
+        `<li>${z.loc.charAt(0).toUpperCase() + z.loc.slice(1)} : $\\left(\\frac{${texM(z.v1,1)}}{${texM(z.v0,1)}}\\right)^{\\frac{1}{${D.n}}}-1 \\approx ${texM(z.tcam,2)}~\\%$${i === D.rows.length - 1 ? '.' : ' ;'}</li>`
       ).join('');
 
       s += `<div class="calc-box">
@@ -635,33 +635,34 @@ const I18N = {
 
       /* ---------- Q3a ---------- */
       s += `<div class="calc-box">
-        <span class="sol-sub">3.a. Écart de niveau de vie en ${D.y2}</span>
+        <span class="sol-sub">3. Écart de niveau de vie et durée du rattrapage</span>
+        <p><strong>a)</strong> Écart de niveau de vie en ${D.y2}.</p>
         On estime le PIB par habitant des deux régions en ${D.y2} en s'appuyant sur les régimes de croissance déterminés à la première question. Entre ${D.y0} et ${D.y2}, il s'est écoulé ${D.n2} ans. Sachant que le taux de croissance annuel moyen ${D.rich.dePrep} est de ${p2(D.rich.tcam)}&nbsp;% par an et que celui ${D.poor.dePrep} est de ${p2(D.poor.tcam)}&nbsp;%, on estime le PIB par habitant en ${D.y2} à :
         <div class="math-formula">\\[\\begin{aligned}
-        \\text{${D.poor.name}} &: (1+${p2(D.poor.tcam)}\\%)^{${D.n2}} \\times ${texM(D.poor.v0,1)} \\approx ${texM(D.poor.v2,1)}\\\\
-        \\text{${D.rich.name}} &: (1+${p2(D.rich.tcam)}\\%)^{${D.n2}} \\times ${texM(D.rich.v0,1)} \\approx ${texM(D.rich.v2,1)}
+        \\text{${D.poor.name}} &: (1+${texM(D.poor.tcam,2)}\\%)^{${D.n2}} \\times ${texM(D.poor.v0,1)} \\approx ${texM(D.poor.v2,1)}\\\\
+        \\text{${D.rich.name}} &: (1+${texM(D.rich.tcam,2)}\\%)^{${D.n2}} \\times ${texM(D.rich.v0,1)} \\approx ${texM(D.rich.v2,1)}
         \\end{aligned}\\]</div>
         On estime donc le PIB par habitant ${D.rich.dePrep} $\\frac{${texM(D.rich.v2,1)}}{${texM(D.poor.v2,1)}} \\approx ${texM(D.ratio,2)}$ fois plus élevé que celui ${D.poor.dePrep} en ${D.y2}.
-      </div>`;
+      
+        <p style="margin-top:1.4rem;"><strong>b)</strong> Durée du rattrapage avec un taux de ${D.rc1}&nbsp;%.</p>`;
 
       /* ---------- Q3b ---------- */
-      s += `<div class="calc-box">
-        <span class="sol-sub">3.b. Durée du rattrapage avec un taux de ${D.rc1}&nbsp;%</span>
-        On suppose que ${D.rich.det} gardera le même régime de croissance, à savoir ${p2(D.rich.tcam)}&nbsp;% par an. On cherche le nombre d'années $T$ qui permettra ${D.poor.aPrep} de la rattraper. Partant de l'estimation pour ${D.y2}, on veut résoudre $(1+${p2(D.rich.tcam)}\\%)^T \\times ${texM(D.rich.v2,1)} = (1+${D.rc1}\\%)^T \\times ${texM(D.poor.v2,1)}$. Or :
+      s += `
+        On suppose que ${D.rich.det} gardera le même régime de croissance, à savoir ${p2(D.rich.tcam)}&nbsp;% par an. On cherche le nombre d'années $T$ qui permettra ${D.poor.aPrep} de la rattraper. Partant de l'estimation pour ${D.y2}, on veut résoudre l'équation suivante, que l'on transforme par équivalences successives :
         <div class="math-formula">\\[\\begin{aligned}
-        (1+${p2(D.rich.tcam)}\\%)^T \\times ${texM(D.rich.v2,1)} = (1+${D.rc1}\\%)^T \\times ${texM(D.poor.v2,1)}
-        &\\iff ${texM(D.richMult,4)}^T \\times ${texM(D.rich.v2,1)} = ${texM(1+D.rc1/100,2)}^T \\times ${texM(D.poor.v2,1)}\\\\
-        &\\iff \\frac{${texM(D.richMult,4)}^T}{${texM(1+D.rc1/100,2)}^T} = \\frac{${texM(D.poor.v2,1)}}{${texM(D.rich.v2,1)}}\\\\
-        &\\iff \\left(\\frac{${texM(D.richMult,4)}}{${texM(1+D.rc1/100,2)}}\\right)^T = \\frac{${texM(D.poor.v2,1)}}{${texM(D.rich.v2,1)}}\\\\
-        &\\iff T\\ln\\left(\\frac{${texM(D.richMult,4)}}{${texM(1+D.rc1/100,2)}}\\right) = \\ln\\left(\\frac{${texM(D.poor.v2,1)}}{${texM(D.rich.v2,1)}}\\right)\\\\
-        &\\iff T = \\frac{\\ln(${texM(D.poor.v2,1)}) - \\ln(${texM(D.rich.v2,1)})}{\\ln(${texM(D.richMult,4)}) - \\ln(${texM(1+D.rc1/100,2)})} \\approx ${texM(D.T1,2)}
+        &(1+${texM(D.rich.tcam,2)}\\%)^T \\times ${texM(D.rich.v2,1)} = (1+${D.rc1}\\%)^T \\times ${texM(D.poor.v2,1)}\\\\
+        \\iff{}& ${texM(D.richMult,4)}^T \\times ${texM(D.rich.v2,1)} = ${texM(1+D.rc1/100,2)}^T \\times ${texM(D.poor.v2,1)}\\\\
+        \\iff{}& \\frac{${texM(D.richMult,4)}^T}{${texM(1+D.rc1/100,2)}^T} = \\frac{${texM(D.poor.v2,1)}}{${texM(D.rich.v2,1)}}\\\\
+        \\iff{}& \\left(\\frac{${texM(D.richMult,4)}}{${texM(1+D.rc1/100,2)}}\\right)^T = \\frac{${texM(D.poor.v2,1)}}{${texM(D.rich.v2,1)}}\\\\
+        \\iff{}& T\\ln\\left(\\frac{${texM(D.richMult,4)}}{${texM(1+D.rc1/100,2)}}\\right) = \\ln\\left(\\frac{${texM(D.poor.v2,1)}}{${texM(D.rich.v2,1)}}\\right)\\\\
+        \\iff{}& T = \\frac{\\ln(${texM(D.poor.v2,1)}) - \\ln(${texM(D.rich.v2,1)})}{\\ln(${texM(D.richMult,4)}) - \\ln(${texM(1+D.rc1/100,2)})} \\approx ${texM(D.T1,2)}
         \\end{aligned}\\]</div>
         Si le taux de croissance annuel moyen ${D.poor.dePrep} atteint ${D.rc1}&nbsp;% à partir de ${D.y2}, tandis que ${D.rich.det} maintient un taux de ${p2(D.rich.tcam)}&nbsp;%, il faudra donc attendre ${D.y2} + ${D.T1c} = ${D.year1} pour que ${D.poor.det} atteigne le même niveau de vie ${D.rich.quePrep}.
-      </div>`;
+      
+        <p style="margin-top:1.4rem;"><strong>c)</strong> Durée du rattrapage avec un taux de ${D.rc2}&nbsp;%.</p>`;
 
       /* ---------- Q3c ---------- */
-      s += `<div class="calc-box">
-        <span class="sol-sub">3.c. Durée du rattrapage avec un taux de ${D.rc2}&nbsp;%</span>
+      s += `
         Supposons maintenant que ${D.poor.det} affiche un taux de croissance annuel moyen de ${D.rc2}&nbsp;%. En reprenant les calculs de la sous-question précédente après avoir remplacé $${texM(1+D.rc1/100,2)}$ par $${texM(1+D.rc2/100,2)}$, et en conservant les mêmes notations, on obtient :
         <div class="math-formula">\\[ T = \\frac{\\ln(${texM(D.poor.v2,1)}) - \\ln(${texM(D.rich.v2,1)})}{\\ln(${texM(D.richMult,4)}) - \\ln(${texM(1+D.rc2/100,2)})} \\approx ${texM(D.T2,2)} \\]</div>
         Le rattrapage interviendrait alors en ${D.y2} + ${D.T2c} = ${D.year2}, du moins si l'on considère que le PIB par habitant constitue une bonne mesure du niveau de vie.
@@ -783,7 +784,7 @@ const I18N = {
       let s = "";
 
       let liste = D.rows.map((z, i) =>
-        `<li>${z.loc}: $\\left(\\frac{${texM(z.v1,1)}}{${texM(z.v0,1)}}\\right)^{\\frac{1}{${D.n}}}-1 \\approx ${texM(z.tcam,2)}\\%$${i === D.rows.length - 1 ? '.' : ';'}</li>`
+        `<li>${z.loc.charAt(0).toUpperCase() + z.loc.slice(1)}: $\\left(\\frac{${texM(z.v1,1)}}{${texM(z.v0,1)}}\\right)^{\\frac{1}{${D.n}}}-1 \\approx ${texM(z.tcam,2)}\\%$${i === D.rows.length - 1 ? '.' : ';'}</li>`
       ).join('');
 
       s += `<div class="calc-box">
@@ -811,31 +812,32 @@ const I18N = {
       </div>`;
 
       s += `<div class="calc-box">
-        <span class="sol-sub">3.a. Gap in living standards in ${D.y2}</span>
+        <span class="sol-sub">3. Gap in living standards and catch-up time</span>
+        <p><strong>a)</strong> Gap in living standards in ${D.y2}.</p>
         We estimate GDP per capita in both areas in ${D.y2} using the growth regimes found in question 1. ${D.n2} years elapsed between ${D.y0} and ${D.y2}. Given an average annual growth rate of ${p2(D.rich.tcam)}% ${D.rich.loc} and of ${p2(D.poor.tcam)}% ${D.poor.loc}, estimated GDP per capita in ${D.y2} is:
         <div class="math-formula">\\[\\begin{aligned}
-        \\text{${D.poor.name}} &: (1+${p2(D.poor.tcam)}\\%)^{${D.n2}} \\times ${texM(D.poor.v0,1)} \\approx ${texM(D.poor.v2,1)}\\\\
-        \\text{${D.rich.name}} &: (1+${p2(D.rich.tcam)}\\%)^{${D.n2}} \\times ${texM(D.rich.v0,1)} \\approx ${texM(D.rich.v2,1)}
+        \\text{${D.poor.name}} &: (1+${texM(D.poor.tcam,2)}\\%)^{${D.n2}} \\times ${texM(D.poor.v0,1)} \\approx ${texM(D.poor.v2,1)}\\\\
+        \\text{${D.rich.name}} &: (1+${texM(D.rich.tcam,2)}\\%)^{${D.n2}} \\times ${texM(D.rich.v0,1)} \\approx ${texM(D.rich.v2,1)}
         \\end{aligned}\\]</div>
         GDP per capita ${D.rich.loc} is therefore estimated at $\\frac{${texM(D.rich.v2,1)}}{${texM(D.poor.v2,1)}} \\approx ${texM(D.ratio,2)}$ times the level ${D.poor.loc} in ${D.y2}.
-      </div>`;
+      
+        <p style="margin-top:1.4rem;"><strong>b)</strong> Catch-up time at ${D.rc1}%.</p>`;
 
-      s += `<div class="calc-box">
-        <span class="sol-sub">3.b. Catch-up time at ${D.rc1}%</span>
-        Assume ${D.rich.det} keeps the same growth regime, namely ${p2(D.rich.tcam)}% a year. We look for the number of years $T$ allowing ${D.poor.det} to catch up. Starting from the ${D.y2} estimates, we solve $(1+${p2(D.rich.tcam)}\\%)^T \\times ${texM(D.rich.v2,1)} = (1+${D.rc1}\\%)^T \\times ${texM(D.poor.v2,1)}$:
+      s += `
+        Assume ${D.rich.det} keeps the same growth regime, namely ${p2(D.rich.tcam)}% a year. We look for the number of years $T$ allowing ${D.poor.det} to catch up. Starting from the ${D.y2} estimates, we solve the following equation by successive equivalences:
         <div class="math-formula">\\[\\begin{aligned}
-        (1+${p2(D.rich.tcam)}\\%)^T \\times ${texM(D.rich.v2,1)} = (1+${D.rc1}\\%)^T \\times ${texM(D.poor.v2,1)}
-        &\\iff ${texM(D.richMult,4)}^T \\times ${texM(D.rich.v2,1)} = ${texM(1+D.rc1/100,2)}^T \\times ${texM(D.poor.v2,1)}\\\\
-        &\\iff \\frac{${texM(D.richMult,4)}^T}{${texM(1+D.rc1/100,2)}^T} = \\frac{${texM(D.poor.v2,1)}}{${texM(D.rich.v2,1)}}\\\\
-        &\\iff \\left(\\frac{${texM(D.richMult,4)}}{${texM(1+D.rc1/100,2)}}\\right)^T = \\frac{${texM(D.poor.v2,1)}}{${texM(D.rich.v2,1)}}\\\\
-        &\\iff T\\ln\\left(\\frac{${texM(D.richMult,4)}}{${texM(1+D.rc1/100,2)}}\\right) = \\ln\\left(\\frac{${texM(D.poor.v2,1)}}{${texM(D.rich.v2,1)}}\\right)\\\\
-        &\\iff T = \\frac{\\ln(${texM(D.poor.v2,1)}) - \\ln(${texM(D.rich.v2,1)})}{\\ln(${texM(D.richMult,4)}) - \\ln(${texM(1+D.rc1/100,2)})} \\approx ${texM(D.T1,2)}
+        &(1+${texM(D.rich.tcam,2)}\\%)^T \\times ${texM(D.rich.v2,1)} = (1+${D.rc1}\\%)^T \\times ${texM(D.poor.v2,1)}\\\\
+        \\iff{}& ${texM(D.richMult,4)}^T \\times ${texM(D.rich.v2,1)} = ${texM(1+D.rc1/100,2)}^T \\times ${texM(D.poor.v2,1)}\\\\
+        \\iff{}& \\frac{${texM(D.richMult,4)}^T}{${texM(1+D.rc1/100,2)}^T} = \\frac{${texM(D.poor.v2,1)}}{${texM(D.rich.v2,1)}}\\\\
+        \\iff{}& \\left(\\frac{${texM(D.richMult,4)}}{${texM(1+D.rc1/100,2)}}\\right)^T = \\frac{${texM(D.poor.v2,1)}}{${texM(D.rich.v2,1)}}\\\\
+        \\iff{}& T\\ln\\left(\\frac{${texM(D.richMult,4)}}{${texM(1+D.rc1/100,2)}}\\right) = \\ln\\left(\\frac{${texM(D.poor.v2,1)}}{${texM(D.rich.v2,1)}}\\right)\\\\
+        \\iff{}& T = \\frac{\\ln(${texM(D.poor.v2,1)}) - \\ln(${texM(D.rich.v2,1)})}{\\ln(${texM(D.richMult,4)}) - \\ln(${texM(1+D.rc1/100,2)})} \\approx ${texM(D.T1,2)}
         \\end{aligned}\\]</div>
         So if the average annual growth rate ${D.poor.loc} reaches ${D.rc1}% from ${D.y2} onwards, while ${D.rich.det} sustains ${p2(D.rich.tcam)}%, one would have to wait until ${D.y2} + ${D.T1c} = ${D.year1} for ${D.poor.det} to reach the same standard of living as ${D.rich.det}.
-      </div>`;
+      
+        <p style="margin-top:1.4rem;"><strong>c)</strong> Catch-up time at ${D.rc2}%.</p>`;
 
-      s += `<div class="calc-box">
-        <span class="sol-sub">3.c. Catch-up time at ${D.rc2}%</span>
+      s += `
         Now suppose ${D.poor.det} posts an average annual growth rate of ${D.rc2}%. Repeating the previous computation with $${texM(1+D.rc2/100,2)}$ in place of $${texM(1+D.rc1/100,2)}$, and keeping the same notation:
         <div class="math-formula">\\[ T = \\frac{\\ln(${texM(D.poor.v2,1)}) - \\ln(${texM(D.rich.v2,1)})}{\\ln(${texM(D.richMult,4)}) - \\ln(${texM(1+D.rc2/100,2)})} \\approx ${texM(D.T2,2)} \\]</div>
         Catch-up would then occur in ${D.y2} + ${D.T2c} = ${D.year2}, at least if GDP per capita is taken as a good measure of living standards.

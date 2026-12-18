@@ -489,6 +489,13 @@ html header .ctrls, html.kit-plein body header .ctrls { background: transparent 
 :root:root .alpha-list > li::before, :root:root .enum-subsublist > li::before, :root:root .st ol.sub-ol > li::before, :root:root .questions ol ol > li::before,
 :root:root .st ol ol > li::before, :root:root .kit-list ol > li::before, :root:root .q-list ol > li::before, :root:root .question-list ol > li::before,
 :root:root p.kit-sub::before, :root:root p.kit-subnum::before { color: #8A1E2C !important; border-color: #8A1E2C !important; background: transparent !important; }
+/* sous-questions a, b, c des corrigés : lettres entourées en bordeaux, comme dans l'énoncé (demande de l'auteur, 18 décembre 2026, 1 h 33) */
+:root:root:root body .sq { color: #8A1E2C !important; border-color: #8A1E2C !important; }
+/* listes dont une ligne contient une formule haute (fraction) : la lettre entourée suit la ligne de base de la première ligne
+   au lieu de rester collée en haut de l'élément (demande de l'auteur, 18 décembre 2026, 1 h 26) */
+:root:root:root body li.kit-mk-ligne::before { position: relative !important; left: auto !important; top: -1px !important; transform: none !important;
+  display: inline-flex !important; vertical-align: middle !important;
+  margin: 0 var(--kit-mk-gap, 11px) 0 calc(-1 * var(--kit-mk-pad, 33px)) !important; }
 /* numéros des corrigés : mêmes pastilles que l'énoncé */
 :root:root body .kt .rn { background: #8A1E2C !important; color: #fff !important; }
 :root:root body .kt .rl, :root:root:root body .kt .rl { color: #8A1E2C !important; border-color: #8A1E2C !important; }

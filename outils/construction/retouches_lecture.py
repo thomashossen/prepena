@@ -1579,6 +1579,14 @@ R = [
     ("qui font actuellement le choix de travailler des heures supplémentaires voit ces dernières payées", "qui font actuellement le choix de travailler des heures supplémentaires voient ces dernières payées", 1),
     ("l’âge d'ouverture à la retraite sera ainsi porté à 63~ans et trois mois d'ici 2027 (génération~1965) pour atteindre 64~ans en 2030 (générations~1968 et suivantes). Parallèlement, la \\textbf{durée de cotisation} pour bénéficier d'une retraite à taux plein sera portée à 43~ans en 2027, dès la génération née en 1965. L'application de loi dite Touraine",
      "le calendrier initial portait l’âge d'ouverture à 64~ans pour les générations nées à partir de 1968 et la \\textbf{durée de cotisation} requise pour le taux plein à 43~ans (172~trimestres) dès la génération née en 1965, avant que la loi de financement de la sécurité sociale pour 2026 ne suspende ce relèvement jusqu'au 1\\up{er}~janvier~2028 (voir la dernière partie de cette page). L'application de la loi dite Touraine", 1),
+    # 5.1.1.2, tableau de l'indice de performance environnementale : nombre de lignes fusionnées faux (2 au lieu de 1, 3 et 6),
+    # qui décalait les colonnes et créait deux colonnes en trop (remarque de l'auteur, 18 décembre 2026, 1 h 26)
+    ("\\multirow{2}{3.2cm}{\n{\\textbf{Changement climatique}}}", "\\multirow{1}{3.2cm}{\n{\\textbf{Changement climatique}}}", 1),
+    ("& \\multirow{2}{*}{30 \\%}", "& \\multirow{1}{*}{30 \\%}", 1),
+    ("\\multirow{2}{3.2cm}{\n{\\textbf{Santé environnementale}}}", "\\multirow{3}{3.2cm}{\n{\\textbf{Santé environnementale}}}", 1),
+    ("& \\multirow{2}{*}{25 \\%}", "& \\multirow{3}{*}{25 \\%}", 1),
+    ("\\multirow{2}{3.2cm}{\n{\\textbf{Vitalité des écosystèmes}}}", "\\multirow{6}{3.2cm}{\n{\\textbf{Vitalité des écosystèmes}}}", 1),
+    ("& \\multirow{2}{*}{45 \\%}", "& \\multirow{6}{*}{45 \\%}", 1),
 ]
 # coauteurs de Krugman2016 (Wells) désormais affichés : accord du verbe
 R.append(("comme l'illustre \\cite{Krugman2016}", "comme l'illustrent \\cite{Krugman2016}", 1))

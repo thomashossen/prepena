@@ -552,6 +552,26 @@ CORR = {
 }
 
 
+for _c, _l in [
+    # Question 3 : un seul encadré numéroté 3, puis les sous-questions a, b, c (remarque de l'auteur, 18 décembre 2026, 1 h 26)
+    ('cycl5', [
+        ('<span class="sol-sub">3.a. Écart de niveau de vie en ${D.y2}</span>\n',
+         '<span class="sol-sub">3. Écart de niveau de vie et durée du rattrapage</span>\n        <p><strong>a)</strong> Écart de niveau de vie en ${D.y2}.</p>\n', 1),
+        ('</div>`;\n\n      /* ---------- Q3b ---------- */\n      s += `<div class="calc-box">\n        <span class="sol-sub">3.b. Durée du rattrapage avec un taux de ${D.rc1}&nbsp;%</span>\n',
+         '\n        <p style="margin-top:1.4rem;"><strong>b)</strong> Durée du rattrapage avec un taux de ${D.rc1}&nbsp;%.</p>`;\n\n      /* ---------- Q3b ---------- */\n      s += `\n', 1),
+        ('</div>`;\n\n      /* ---------- Q3c ---------- */\n      s += `<div class="calc-box">\n        <span class="sol-sub">3.c. Durée du rattrapage avec un taux de ${D.rc2}&nbsp;%</span>\n',
+         '\n        <p style="margin-top:1.4rem;"><strong>c)</strong> Durée du rattrapage avec un taux de ${D.rc2}&nbsp;%.</p>`;\n\n      /* ---------- Q3c ---------- */\n      s += `\n', 1),
+        ('<span class="sol-sub">3.a. Gap in living standards in ${D.y2}</span>\n',
+         '<span class="sol-sub">3. Gap in living standards and catch-up time</span>\n        <p><strong>a)</strong> Gap in living standards in ${D.y2}.</p>\n', 1),
+        ('</div>`;\n\n      s += `<div class="calc-box">\n        <span class="sol-sub">3.b. Catch-up time at ${D.rc1}%</span>\n',
+         '\n        <p style="margin-top:1.4rem;"><strong>b)</strong> Catch-up time at ${D.rc1}%.</p>`;\n\n      s += `\n', 1),
+        ('</div>`;\n\n      s += `<div class="calc-box">\n        <span class="sol-sub">3.c. Catch-up time at ${D.rc2}%</span>\n',
+         '\n        <p style="margin-top:1.4rem;"><strong>c)</strong> Catch-up time at ${D.rc2}%.</p>`;\n\n      s += `\n', 1),
+    ]),
+]:
+    CORR.setdefault(_c, []).extend(_l)
+
+
 def appliquer(dossier, verbeux=True):
     for code, lst in CORR.items():
         f = os.path.join(dossier, code + '.html')

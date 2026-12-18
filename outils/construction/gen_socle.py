@@ -423,7 +423,7 @@ function boite(titre, corps) { return '<div class="calc-box"><span class="sol-su
 function formule(t) { return '<div class="math-formula">\\[' + t + '\\]</div>'; }
 function methode(corps) { return '<div class="method-box">' + corps + '</div>'; }
 function plusLoin(corps) { return '<div class="persp-box"><span class="sol-sub">Pour aller plus loin</span>' + corps + '</div>'; }
-function sousq(items) { return '<ul class="sub-list">' + items.map((t, i) => '<li>' + String.fromCharCode(97 + i) + ') ' + t + '</li>').join('') + '</ul>'; }
+function sousq(items) { return '<ul class="sub-list">' + items.map(t => '<li>' + t + '</li>').join('') + '</ul>'; }  // lettres a, b, c entourées par la feuille de style
 
 function generateExercise(forceNew = false) {
     if (forceNew) document.getElementById('seed-input').value = "";

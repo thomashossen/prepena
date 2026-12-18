@@ -429,6 +429,13 @@ SOBRE_CSS = """
 :root:root .alpha-list > li::before, :root:root .enum-subsublist > li::before, :root:root .st ol.sub-ol > li::before, :root:root .questions ol ol > li::before,
 :root:root .st ol ol > li::before, :root:root .kit-list ol > li::before, :root:root .q-list ol > li::before, :root:root .question-list ol > li::before,
 :root:root p.kit-sub::before, :root:root p.kit-subnum::before { color: #8A1E2C !important; border-color: #8A1E2C !important; background: transparent !important; }
+/* sous-questions a, b, c des corrigés : lettres entourées en bordeaux, comme dans l'énoncé (demande de l'auteur, 18 décembre 2026, 1 h 33) */
+:root:root:root body .sq { color: #8A1E2C !important; border-color: #8A1E2C !important; }
+/* listes dont une ligne contient une formule haute (fraction) : la lettre entourée suit la ligne de base de la première ligne
+   au lieu de rester collée en haut de l'élément (demande de l'auteur, 18 décembre 2026, 1 h 26) */
+:root:root:root body li.kit-mk-ligne::before { position: relative !important; left: auto !important; top: -1px !important; transform: none !important;
+  display: inline-flex !important; vertical-align: middle !important;
+  margin: 0 var(--kit-mk-gap, 11px) 0 calc(-1 * var(--kit-mk-pad, 33px)) !important; }
 /* numéros des corrigés : mêmes pastilles que l'énoncé */
 :root:root body .kt .rn { background: #8A1E2C !important; color: #fff !important; }
 :root:root body .kt .rl, :root:root:root body .kt .rl { color: #8A1E2C !important; border-color: #8A1E2C !important; }
@@ -689,9 +696,53 @@ CORRIGE_JS = r"""
       if (fin) sp.appendChild(document.createTextNode(fin));
     });
   }
+  /* tableaux : première colonne de libellés assez large pour que chaque libellé tienne sur deux lignes environ,
+     quitte à faire défiler le tableau horizontalement (demande de l'auteur, 18 décembre 2026, 1 h 27) */
+  function libelles(racine) {
+    racine.querySelectorAll('table:not([data-lib])').forEach(function (t) {
+      var rows = t.rows; if (!rows || rows.length < 2) return;
+      var cells = [], max = 0;
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i].cells.length < 3) continue;
+        var c = rows[i].cells[0]; if (!c || c.colSpan > 1) continue;
+        var tx = (c.textContent || '').replace(/\s+/g, ' ').trim();
+        if (/^[\d\s.,%€$+\-\u2212\u00a0\u202f]*$/.test(tx)) continue;
+        cells.push(c); if (tx.length > max) max = tx.length;
+      }
+      t.setAttribute('data-lib', '1');
+      if (max < 28) return;
+      var em = Math.min(20, Math.ceil(max / 2) * 0.52 + 1.2);
+      cells.forEach(function (c) { c.style.minWidth = em + 'em'; c.style.hyphens = 'manual'; c.style.webkitHyphens = 'manual'; });
+    });
+  }
   if (document.readyState !== 'loading') alleger(); else document.addEventListener('DOMContentLoaded', alleger);
+  /* lettres entourées alignées sur la première ligne quand la liste contient des formules hautes */
+  var LISTES_SQ = '.enum-sublist, .kit-sublist, .sub-list, .sub-ol, .alpha-list, .enum-subsublist';
+  function marquesLignes(racine) {
+    racine.querySelectorAll(LISTES_SQ).forEach(function (ul) {
+      if (ul.getAttribute('data-mk')) return;
+      var lis = Array.prototype.filter.call(ul.children, function (li) { return li.tagName === 'LI'; });
+      if (!lis.length) return;
+      var haute = lis.some(function (li) { return li.querySelector('mjx-container:not([display="true"]) mjx-mfrac'); });
+      if (!haute) return;
+      ul.setAttribute('data-mk', '1');
+      lis.forEach(function (li) {
+        var n = li.firstChild;
+        while (n && n.nodeType === 3 && !n.data.trim()) n = n.nextSibling;
+        if (n && n.nodeType === 1 && /^(block|flex|grid|table|list-item)$/.test(getComputedStyle(n).display)) return;
+        var cs = getComputedStyle(li), mk = getComputedStyle(li, '::before');
+        var pad = parseFloat(cs.paddingLeft) || 0, w = parseFloat(mk.width) || 0;
+        if (!pad || !w || mk.position !== 'absolute') return;
+        li.style.setProperty('--kit-mk-pad', pad + 'px');
+        li.style.setProperty('--kit-mk-gap', Math.max(4, pad - w) + 'px');
+        li.classList.add('kit-mk-ligne');
+      });
+    });
+  }
   function tout() {
     ponctuation(document);
+    marquesLignes(document);
+    libelles(document);
     document.querySelectorAll('#sol-content, .sol-card, .card-body').forEach(numeroter);
     perspectives(document);
     var mm = document.querySelector('main') || document.body;
