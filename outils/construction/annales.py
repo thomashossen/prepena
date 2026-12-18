@@ -4,6 +4,7 @@ Données : annales_donnees/epreuves.json, produit par annales_import.py à parti
 """
 import json, os, re, subprocess, unicodedata
 import annales_documents
+import annales_resumes_longs
 from html import escape as esc
 from bs4 import BeautifulSoup
 import warnings
@@ -503,6 +504,10 @@ def doc_html(d, num, replie=False):
         ref += f' <a class="lien-ref" href="{esc(d["lien"])}">lien</a>'
     if d.get('ouvert') and d.get('html'):
         corps = f'<div class="ann-doc-corps">{d["html"]}</div>'
+    elif annales_resumes_longs.resume_long(d.get('ref')):
+        paras = annales_resumes_longs.resume_long(d.get('ref'))
+        corps = ('<div class="ann-resume-long"><p class="ann-resume-t">Résumé du document</p>' + ''.join(f'<p>{x}</p>' for x in paras)
+                 + '<p class="ann-doc-absent">Texte protégé, non reproduit : ce résumé en présente le contenu ; consulter l’original par le lien ci-dessus.</p></div>')
     elif d.get('resume'):
         corps = f'<p class="ann-resume"><span>Résumé</span>{esc(d["resume"])}</p><p class="ann-doc-absent">Texte protégé, non reproduit : consulter l’original.</p>'
     else:
