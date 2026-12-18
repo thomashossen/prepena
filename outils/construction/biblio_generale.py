@@ -132,6 +132,19 @@ def ecrire(base, ecrire_fichier, page_simple, entrees_cours=None, refs_annales=(
     if avant != forcees:
         json.dump(forcees, open(LETTRES, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
         print('lettres APA des clefs du cours modifiées (lettres_generales.json) : relancer construire.py')
+    # Tri unique pour toutes les notices (cours et corrigés), lu sur la notice affichée : auteur(s) dans l'ordre
+    # alphabétique, puis année, puis lettre (a, b… aa), puis titre - lot A5, 18/12/2026
+    def tri_uniforme(it):
+        txt = re.sub(r'\s+', ' ', BeautifulSoup(it['h'], 'html.parser').get_text(' ')).strip()
+        m = re.search(r'\((\d{4})([a-z]{0,2})[,)]', txt)
+        auteur = txt[:m.start()] if m else txt
+        auteur = re.sub(r'[^a-z0-9]+', ' ', _ascii(auteur.replace('’', ' ').replace("'", ' '))).strip()
+        auteur = re.sub(r'^(d|de|du|des|la|le|les|l)\s+', '', auteur)
+        an, lettre = (m.group(1), m.group(2)) if m else ('9999', '')
+        reste = re.sub(r'[^a-z0-9]+', ' ', _ascii(txt[m.end():] if m else '')).strip()
+        return (auteur, an, len(lettre), lettre, reste)
+    for it in lignes:
+        it['tri'] = tri_uniforme(it)
     lignes.sort(key=lambda x: x['tri'])
     gb = {}
     for it in lignes:
@@ -141,6 +154,8 @@ def ecrire(base, ecrire_fichier, page_simple, entrees_cours=None, refs_annales=(
     def ligne(it):
         liens = it['liens'][:8]
         suite = f' et {len(it["liens"]) - 8} autres' if len(it['liens']) > 8 else ''
+        if not liens:
+            return f'<p id="{esc(it["id"])}" class="ref-gen">{it["h"]}</p>'
         return (f'<p id="{esc(it["id"])}" class="ref-gen">{it["h"]} <span style="font-family:var(--sans);font-size:13px;color:var(--gris)">— '
                 + ', '.join(f'<a href="{{{{RACINE}}}}{u}">{esc(lab)}</a>' for u, lab in liens) + suite + '</span></p>')
     ordre = sorted(gb, key=lambda l: (l == '#', l))

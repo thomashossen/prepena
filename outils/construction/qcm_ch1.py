@@ -113,7 +113,7 @@ Q = {
 ],
 '1.1.2.3': [
     ("Chez Keynes, qu’est-ce que le taux d’intérêt ?",
-     "Le prix de la renonciation à la liquidité, fixé par l’offre de monnaie et la préférence pour la liquidité",
+     "La récompense de la renonciation à la liquidité, fixée par l’offre de monnaie et la préférence pour la liquidité",
      ["Le prix qui égalise l’épargne et l’investissement", "La récompense de l’abstinence du prêteur", "La productivité marginale physique du capital"],
      "Keynes fait du taux d’intérêt une variable monétaire, à rebours de la théorie classique des fonds prêtables."),
     ("Quels sont les trois motifs de détention de la monnaie selon Keynes ?",

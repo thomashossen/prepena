@@ -214,6 +214,9 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
     for ch in chapitres:
         for k in ch.get('cites', []):
             par_cle.setdefault(k, [])
+            # citée dans l'introduction du chapitre : la page d'accueil du chapitre figure parmi les pages qui citent
+            if ch['url'] not in [u for u, _ in par_cle[k]]:
+                par_cle[k].append((ch['url'], f"Introduction du chapitre {ch['num']}"))
     import biblio_generale
     entrees_bib = [{'k': k, 'tri': bib.cle_tri(k), 'h': bib.notice(k), 'liens': par_cle[k]}
                    for k in sorted(par_cle, key=bib.cle_tri) if k in bib.ent]

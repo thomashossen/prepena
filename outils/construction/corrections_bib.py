@@ -4023,3 +4023,64 @@ if 'HossenGauthier2024' in NOUVELLES:
 # lot A3 ter : Young (1991) n'est pas numérisé ; lien vers la page Wikipédia qui documente le ratio et en attribue la
 # première publication à T. W. Young dans Futures en 1991 (choix de l'auteur du site, 18/12/2026)
 LIENS_LOT_A3['Young1991'] = {'url': 'https://en.wikipedia.org/wiki/Calmar_ratio'}
+
+# ---------- Lot A4 (18 décembre 2026) : derniers doublons ----------
+# même page vivante de l'INSEE, du ministère de la Transition écologique, même émission de France Culture : une seule notice
+CLES_FUSIONNEES.update({
+    'INSEE2025Chomage': 'INSEEChomageEssentiel2026',     # insee.fr/fr/statistiques/4805248 (mise à jour d'août 2026)
+    'INSEEcroiss': 'INSEE2026SeriePIB',                   # insee.fr/fr/statistiques/2830613 (base 2020, 29/05/2026)
+    'Ecologie2025ZAN': 'Ecologie2026Artificialisation',   # ecologie.gouv.fr/politiques-publiques/artificialisation-sols
+    'FranceCulture2022Immigration': 'Auriol2022',         # même épisode d'« Entendez-vous l'éco ? » (11 avril 2022)
+})
+# la décision de 2021 a son propre texte : JORF (Légifrance) plutôt que la page de la mesure en vigueur, déjà citée en 2026
+if 'HCSF2021Credit' in NOUVELLES:
+    NOUVELLES['HCSF2021Credit']['howpublished'] = 'Journal officiel de la République française'
+    NOUVELLES['HCSF2021Credit']['note'] = '\\url{https://www.legifrance.gouv.fr/eli/decision/2021/9/29/ECOT2128607S/jo/texte}'
+# Lot A4 : points en suspens vérifiés (BIS, Crossref) - à reporter dans le .tex
+CORRECTIONS_LOT_A4 = {
+    # « Banking in the shadow of Bitcoin? » est le BIS Working Paper n° 1013 (le n° 1012 porte sur le Mexique)
+    'Auer2022': {'volume': '1013'},
+    # l'article paraît dans le Journal of Management, 43(1), 39-58 (et non dans Strategy Science)
+    'Adner2017': {'journal': 'Journal of Management', 'volume': '43', 'number': '1', 'pages': '39--58',
+                  'doi': '10.1177/0149206316678451', 'note': ''},
+    # version publiée en 2003 dans la Review of Economics of the Household (le document de travail NBER date de 2002)
+    'Pollak2003': {'journal': 'Review of Economics of the Household', 'volume': '1', 'number': '', 'pages': '111--141',
+                   'doi': '10.1023/A:1021803615737', 'note': ''},
+    # titre exact (Crossref) et numéro d'article
+    'Vecchiato2019LowCostHealthcareItaly': {'title': 'Understanding the Low Cost Business Model in Healthcare Service Provision: A Comparative Case Study in Italy',
+                                             'pages': '112572'},
+}
+_appliquer_avant_lot_a4 = appliquer
+
+
+def appliquer(bib):
+    _appliquer_avant_lot_a4(bib)
+    for k, ch in CORRECTIONS_LOT_A4.items():
+        if k in bib.ent:
+            bib.ent[k].update(ch)
+# Lot A4 : sources primaires du chapitre 1 (diversification de Deleplace et Lavialle)
+NOUVELLES['Xenophon1897'] = {'type': 'book', 'author': '{Xénophon}', 'year': '1897',
+    'title': 'The Economist', 'publisher': 'Macmillan', 'address': 'Londres',
+    'url': 'https://www.gutenberg.org/ebooks/1173'}            # trad. H. G. Dakyns, Project Gutenberg
+NOUVELLES['Aristote1874'] = {'type': 'book', 'author': '{Aristote}', 'year': '1874',
+    'title': 'La Politique', 'publisher': 'Ladrange', 'address': 'Paris',
+    'url': 'https://fr.wikisource.org/wiki/La_Politique/Livre_I'}  # trad. J. Barthélemy-Saint-Hilaire, 3e éd.
+NOUVELLES['ThomasAquin1920'] = {'type': 'book', 'author': '{Thomas d’Aquin}', 'year': '1920',
+    'title': 'Summa Theologica, IIa-IIae, questions 77 et 78', 'publisher': 'Burns, Oates and Washbourne', 'address': 'Londres',
+    'url': 'https://www.newadvent.org/summa/3077.htm'}         # trad. des dominicains de la province anglaise
+
+# Lot A5 : un seul libellé pour le ministère de l'Économie, quelle que soit sa dénomination du moment
+# (« et des Finances », « et des Finances publiques », « …, des Finances et de la Souveraineté industrielle[, énergétique]
+# et numérique ») - choix éditorial de l'auteur du site, 18/12/2026
+_MIN_ECO = re.compile(r"^\{?\s*Minist[eè]re de l(?:['’]|\\')\s*(?:\\'E|É|\{\\'E\})conomie\b", re.S)
+_appliquer_avant_lot_a5 = appliquer
+
+
+def appliquer(bib):
+    _appliquer_avant_lot_a5(bib)
+    for k, e in bib.ent.items():
+        a = e.get('author', '')
+        if _MIN_ECO.match(a.strip()) and 'fédéral' not in a:
+            e['author'] = '{Ministère de l’Économie}'
+# coquille du titre (Faciléco)
+CORRECTIONS_LOT_A4['MEF2012'] = {'title': 'Faciléco : les fonctions de l’entreprise'}

@@ -215,3 +215,10 @@ CORRECTIONS += [
      'Conseil de l’Union européenne (2024). Réexamen de la gouvernance économique : le Conseil adopte une réforme des règles budgétaires.'),
 ]
 _CORR = [(_brut(m), _marque(r)) for m, r in CORRECTIONS]
+
+# Lot A5 : même libellé « Ministère de l’Économie » dans les notices des corrigés (auteur ou éditeur)
+CORRECTIONS += [
+    (r'Minist[eè]re de l[’\']Économie(?:, des Finances et de la Souveraineté industrielle(?:, énergétique)? et numérique| et des Finances(?: publiques)?)(?=\s*[.,<])',
+     'Ministère de l’Économie'),
+]
+_CORR = [(_brut(m), _marque(r)) for m, r in CORRECTIONS]

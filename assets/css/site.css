@@ -464,6 +464,9 @@ a.lien-court{font-variant:small-caps;letter-spacing:.04em;font-size:.95em}
 .ann-doc-corps table{border-collapse:collapse;font-family:var(--sans);font-size:13.5px}
 .ann-doc-corps td,.ann-doc-corps th{border:1px solid var(--filet);padding:4px 8px;vertical-align:top}
 .doc-inter{font-family:var(--sans);font-weight:600;font-size:15px}
+.ann-doc-corps p.doc-inter{margin:18px 0 8px;line-height:1.4}
+.ann-doc-corps p.doc-inter:first-child{margin-top:6px}
+.ann-doc-corps>p.doc-note{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--gris);margin:2px 0 12px}
 .ann-resume{margin:8px 16px 4px;font-size:15.5px;line-height:1.55}
 .ann-resume span{display:inline-block;margin-right:8px;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
 .ann-doc .ann-doc-absent{margin:0 16px 12px}

@@ -1665,3 +1665,34 @@ R.append((r"gagnant en particulier du terrain dans le Tiers monde selon \cite{Ho
 # conflits 320.1 ; 12220 soins de santé de base 255.2 ; 13040 lutte contre les MST, dont le VIH 199.6. Remplace Hossen (2022).
 R.append((r"C'est pourquoi les financements du PNUD sont principalement utilisés pour la gestion et la réforme des systèmes de sécurité (656.4~millions de dollars en 2016), le contrôle des maladies sexuellement transmissibles (483.5~millions de dollars en 2016) et la décentralisation et le soutien aux gouvernements infranationaux (505.8~millions de dollars en 2016), comme le rappelle \cite{Hossen2016}.",
           r"C'est pourquoi les dépenses du PNUD, soit 4.9~milliards de dollars en 2025 selon les données que publie le \cite{PNUD2026IATI}, vont d'abord à la politique environnementale (329~millions de dollars), aux services sociaux de base (327~millions de dollars) et à la consolidation de la paix et à la prévention des conflits (320~millions de dollars), devant les soins de santé de base (255~millions de dollars) et la lutte contre les maladies sexuellement transmissibles, dont le VIH (200~millions de dollars).", 1))
+
+# Lot A4 : part des chômeurs dans l'ensemble des 15-24 ans en 2025 = 8.5 % (INSEE, L'essentiel sur le chômage, août 2026) ;
+# 7.7 % est le taux de chômage moyen de 2025, pas cette part
+R.append((r"la part des jeunes chômeurs retombe à 7.7~\%{} en 2025", r"la part des jeunes chômeurs retombe à 8.5~\%{} en 2025", 1))
+
+# ---------- Lot A4 : chapitre 1, sources primaires à la place de Deleplace et Lavialle (2017) quand la phrase décrit un texte ----------
+# Xénophon, Économique ; Aristote, Politique, livre I, chap. III (acquisition naturelle et commerce, usure « la plus contraire à la
+# nature ») ; Thomas d'Aquin, Somme, IIa-IIae, q. 77 (juste prix) et q. 78 (usure) ; Ricardo (1817), préface et chap. VI ;
+# Smith (1776), livre IV, chap. 9 (système de liberté naturelle, trois devoirs du souverain) ; Montchrestien (1615), titre du Traicté
+R += [
+    (r"dans son ouvrage \emph{L’économique}, Xénophon aborde", r"dans son ouvrage \emph{L’économique}, \cite{Xenophon1897} aborde", 1),
+    (r"Xénophon réduit l'économie à l'administration domestique (\emph{oïkos}) [\cite{Deleplace2018}]",
+     r"Xénophon réduit l'économie à l'administration domestique (\emph{oïkos}) [\cite{Xenophon1897}]", 1),
+    (r"comme contraire à la nature [\cite{Deleplace2018}]", r"comme contraire à la nature [\cite{Aristote1874}]", 1),
+    (r"rejette l'usure [\cite{Deleplace2018}]", r"rejette l'usure [\cite{ThomasAquin1920}]", 1),
+    (r"Comme le mentionnent \cite{Deleplace2018},  pour Aristote, l'économie se limite",
+     r"Au livre~I de la \emph{Politique}, \cite{Aristote1874} limite l'économie", 1),
+    (r"Comme le rappellent \cite{Deleplace2018}, Ricardo s’attache à analyser",
+     r"Dès la préface de ses \emph{Principes}, \cite{Ricardo1817} s’attache à analyser", 1),
+    (r"non comme un agent permanent de direction de l’économie, comme l’analysent \cite{Deleplace2018}.",
+     r"non comme un agent permanent de direction de l’économie: dans le système de liberté naturelle, \cite{Smith1776} ne confie au souverain que trois devoirs, la défense, la justice et certains ouvrages et établissements publics (livre~IV, chapitre~9).", 1),
+    (r"le début de la constitution de ce que l’on appellera plus tard l’\textbf{économie politique}.",
+     r"le début de la constitution de ce que l’on appellera plus tard l’\textbf{économie politique}, expression qui figure dès 1615 dans le titre du \emph{Traicté} de \cite{Montchrestien1615}.", 1),
+]
+
+# Lot A4 : relecture des citations restantes
+R += [
+    (r"si bien que \cite{Marx1859} peuvent voir", r"si bien que \cite{Marx1859} peut voir", 1),            # Marx seul auteur
+    (r"\emph{Capitalisme, socialisme et démocratie} (\cite{Schumpeter1942}) livre enfin",                       # citation intégrée
+     r"Avec \emph{Capitalisme, socialisme et démocratie}, \cite{Schumpeter1942} livre enfin", 1),
+]

@@ -3,6 +3,7 @@
 Données : annales_donnees/epreuves.json, produit par annales_import.py à partir de l'archive Word de l'auteur.
 """
 import json, os, re, subprocess, unicodedata
+import annales_documents
 from html import escape as esc
 from bs4 import BeautifulSoup
 import warnings
@@ -584,14 +585,14 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
         if s.get('support'):
             docs = s['support'].get('docs') or []
             for j, d in enumerate(docs, 1):
-                h.append(doc_html(d, j if len(docs) > 1 else None))
+                h.append(doc_html(annales_documents.traiter(d, f"{ep['id']}#s{s['n']}-{j}"), j if len(docs) > 1 else None))
         h.append('</div></div>')
     docs = ep.get('documents') or []
     if docs:
         h.append('<h3>Dossier documentaire</h3><div class="ann-dossier">'
                  '<p class="ann-support"><button type="button" class="b-lien" data-deplier>Tout déplier</button></p>')
-        for d in docs:
-            h.append(doc_html(d, d['k'], replie=True))
+        for d in annales_documents.deplacer_notes(docs):
+            h.append(doc_html(annales_documents.traiter(d, f"{ep['id']}#{d['k']}"), d['k'], replie=True))
         h.append('</div>')
     elif ep['type'] in ('note', 'dossier'):
         h.append('<p class="ann-support">Le dossier documentaire de ce sujet n’a pas pu être reconstitué document par document ; il n’est pas reproduit ici.</p>')
