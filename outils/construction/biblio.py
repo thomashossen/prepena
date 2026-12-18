@@ -118,7 +118,8 @@ def urls(e):
         out += re.findall(r'\\url\{([^}]*)\}', v)
         if f == 'url' and v and not v.startswith('\\url'):
             out.append(v.strip())
-    return [u.strip() for u in out if u.strip()]
+    # « \% » et « \_ » échappés dans ref.bib : adresse inopérante si on les garde (relevé le 18 décembre 2026)
+    return [re.sub(r'\\([%_&#])', r'\1', u.strip()) for u in out if u.strip()]
 
 
 def _noms(auth):

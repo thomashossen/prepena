@@ -33,6 +33,11 @@ def main():
     # compléments rédigés pour le site (parties et pages ajoutées, 16 décembre 2026)
     import ajouts_cours
     arbres = ajouts_cours.appliquer(arbres)
+    # doublons de références : une seule clef par document (18 décembre 2026)
+    for obj_, k_ in retouches._champs(arbres):
+        v_ = obj_.get(k_) if isinstance(obj_, dict) else obj_[k_]
+        if isinstance(v_, str) and '\\cite' in v_:
+            obj_[k_] = corrections_bib.fusionner_cles(v_, bib)
     # accord du verbe avec le nombre d'auteurs cités (« comme le rappellent Smith (1776) » → « rappelle »)
     import accords_cites
     n_acc = []
@@ -210,6 +215,9 @@ def main():
     # numéros de toutes les figures, figures interactives et tableaux, et index pour la recherche (17 décembre 2026, 22 h 00)
     import numeros_figures
     numeros_figures.tout(RACINE_SITE)
+    # citations des questions de compréhension reliées à la bibliographie de la page (18 décembre 2026)
+    import liens_qcm
+    liens_qcm.tout(RACINE_SITE)
     # fiches imprimables par chapitre : synthèse, interrogation, feuille de problèmes (17 décembre 2026, 22 h 31)
     import fiches
     fiches.tout(RACINE_SITE)

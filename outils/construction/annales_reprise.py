@@ -42,6 +42,8 @@ def _ref(r):
     auteur et de la même année dans un corrigé : 2026a, 2026b, comme le veut l'APA)."""
     b = _bib()
     cle, _, lettre = r.partition('@')
+    import corrections_bib
+    cle = corrections_bib.CLES_FUSIONNEES.get(cle, cle)   # doublons fusionnés (18 décembre 2026)
     if cle in b.ent:
         h = b.notice(cle)
         if lettre:

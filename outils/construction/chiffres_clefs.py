@@ -338,7 +338,7 @@ ch('croissance', 'Investissement numérique et croissance', r'0.7 contre 0.1~poi
 ch('emploi', 'Part du tertiaire dans l’emploi', r'76.6~\%', '',
    r"Le tertiaire regroupe 76.6~\%{} des personnes en emploi en 2024, contre 12.6~\%{} pour l'industrie, 6.6~\%{} pour la construction et 2.3~\%{} pour l'agriculture, selon l'\cite{INSEE2025EmploiSecteurs}.", '5.1.2.3')
 ch('emploi', 'Cadres et ouvriers dans l’emploi', r'23~\%{} contre 18~\%', '',
-   r"Les cadres représentent 23.0~\%{} des personnes en emploi, part désormais supérieure à celle des ouvriers, tombée à 18.0~\%, en 2024, selon l'enquête Emploi exploitée par l'\cite{INSEE2025EmploiSecteurs}.", '1.2.3.2')
+   r"Les cadres représentent 23.8~\%{} des personnes en emploi, part désormais supérieure à celle des ouvriers, tombée à 17.5~\%, en 2025, selon l'enquête Emploi exploitée par l'\cite{INSEE2026Professions}.", '1.2.3.2')
 ch('emploi', 'Coût horaire de la main-d’œuvre', r'43.7~€', '',
    r"En 2024, le coût horaire de la main-d'œuvre s'établit à 43.7 euros en France, contre 33.5 euros en moyenne dans l'Union européenne, selon l'\cite{INSEE2025CoutTravail}.", '5.3.3.1')
 ch('emploi', 'SMIC rapporté au salaire médian', r'62.5~\%', '',

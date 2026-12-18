@@ -179,3 +179,39 @@ def completer(t):
         if ' ' + cle + ' ' in n:
             return t.rstrip() + ' ' + adr
     return t
+
+# Lot A3 (18 décembre 2026) : références des corrigés restées sans adresse ; chaque lien a été vérifié (DOI Crossref,
+# PDF de l'éditeur ou notice de catalogue dont l'auteur, le titre et l'année concordent)
+ADRESSES.update({
+    'distributive politics and economic growth': 'https://doi.org/10.2307/2118470',
+    'finance solidaire publication pedagogique': 'https://www.banque-france.fr/system/files/2025-04/mda_finance-solidaire-VF.pdf',
+    'the brussels effect how the european union rules the world': 'https://doi.org/10.1093/oso/9780190088583.001.0001',
+    'prost c 2015 ameliorer': 'https://cae-eco.fr/static/pdf/cae-note024.pdf',
+    'trends in income inequality and its impact on economic growth': 'https://doi.org/10.1787/5jxrjncwxv6j-en',
+    'le nouvel interventionnisme economique europeen': 'https://www.calameo.com/books/0011913871c16286306de',
+    'biens publics charite privee': 'https://econ.lse.ac.uk/staff/clandais/cgi-bin/Articles/CEP48-BiensPublics.pdf',
+    'income distribution and macroeconomics': 'https://doi.org/10.2307/2297811',
+    'the governance of global value chains': 'https://doi.org/10.1080/09692290500049805',
+    'alimenter les villes par les circuits courts': 'https://doi.org/10.4000/geocarrefour.9581',
+    'ralle p 2003 les nouvelles theories de la croissance': 'https://catalogue.bnf.fr/ark:/12148/cb390762331',
+    'in search of homo economicus': 'https://doi.org/10.1257/aer.91.2.73',
+    'independent commission on banking 2011 final report recommendations': 'http://bankingcommission.s3.amazonaws.com/wp-content/uploads/2010/07/ICB-Final-Report.pdf',
+    'jevons w s 1865 the coal question': 'https://archive.org/details/bub_gb_gAAKAAAAIAAJ',
+    'kaldor n 1957 a model of economic growth': 'https://doi.org/10.2307/2227704',
+    'reforming the structure of the eu banking sector final report': 'https://finance.ec.europa.eu/system/files/2016-10/liikanen-report-02102012_en.pdf',
+    'shadow economies around the world what did we learn over the last 20 years': 'https://doi.org/10.5089/9781484338636.001',
+    'technical changes and the rate of profit': 'https://www.econbiz.de/Record/10002589627',
+    'le grand recueil enquete sur les besoins de financement': 'https://avise.org/sites/default/files/media/document/Grand-Recueil_VF.pdf',
+    '2014 redistribution inequality and growth': 'https://doi.org/10.5089/9781484352076.006',
+    'say j b 1803 traite': 'https://catalogue.bnf.fr/ark:/12148/cb313071031',
+})
+_CLES = sorted(((_norm(k), v) for k, v in ADRESSES.items()), key=lambda kv: -len(kv[0]))
+
+# doublons avec la bibliographie du cours (même adresse, titre rédigé autrement) : notice alignée sur celle du cours
+# pour que la bibliographie générale n'en garde qu'une (lot A3)
+CORRECTIONS += [
+    (r'Banque de France\.? \(2025[^)]*\)\.\s*Défaillances d’entreprises \(novembre 2025\)', 'Banque de France (2025). Défaillances d’entreprises - 2025-11'),
+    (r'Conseil de l’Union européenne\.? \(2024[^)]*\)\.\s*Réforme de la gouvernance économique : le Conseil adopte la réforme du cadre budgétaire de l’UE\s*\.',
+     'Conseil de l’Union européenne (2024). Réexamen de la gouvernance économique : le Conseil adopte une réforme des règles budgétaires.'),
+]
+_CORR = [(_brut(m), _marque(r)) for m, r in CORRECTIONS]
