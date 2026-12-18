@@ -383,6 +383,8 @@ details.ann-det>summary::marker{content:''}
 .ann-diff{color:var(--bordeaux);letter-spacing:1px;margin-left:6px;text-transform:none}
 .ann-q{font-family:var(--sans);font-size:18px;font-weight:600;line-height:1.4;margin:4px 0 0}
 .ann-q2{font-style:italic;margin:6px 0 0}
+.ann-q.ann-q-long{font-size:16px;font-weight:500;line-height:1.55;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.ann-q.ann-q-long+.ann-q-long{margin-top:10px}
 .ann-enonce-texte{margin-top:10px}
 .ann-enonce-texte p{margin:0 0 8px}
 .ann-support{font-family:var(--sans);font-size:14px;color:var(--gris);margin:8px 0 0}

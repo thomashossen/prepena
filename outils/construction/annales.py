@@ -174,12 +174,19 @@ def rendre_formules(pages_html):
 
 # ----------------------------------------------------------------------------- pages
 def ann_label(ep):
-    an = ep['annees']
-    if ep['officielle']:
-        return ep['label']
-    if len(an) == 1:
-        return f"{ep['label']} · {an[0]}"
-    return f"{ep['label']} · {', '.join(map(str, an[:-1]))} et {an[-1]}"
+    # Concours blancs : plus de millésime (demande de l'auteur, 18/12/2026) ; les sessions officielles gardent le leur
+    return ep['label']
+
+
+def numeroter_cb(d):
+    """Renumérote les concours blancs de chaque concours en une seule suite (n° 1, 2, 3…), sans millésime,
+    dans l'ordre chronologique de leur dernière proposition puis de leur numéro d'origine ; les adresses des pages ne changent pas."""
+    for k in {e['concours'] for e in d['epreuves']}:
+        cbs = sorted((e for e in d['epreuves'] if e['concours'] == k and not e['officielle']),
+                     key=lambda e: (max(e['annees']), e['cb'] or 0, e['id']))
+        for i, e in enumerate(cbs, 1):
+            e['cb_n'] = i
+            e['label'] = f'Concours blanc n° {i}'
 
 
 def meta(ep, conc):
@@ -233,7 +240,7 @@ def lier(t):
     t = re.sub(r'(https?://\s?\S+)((?:\s+(?=[\w/#?=&%.~+-]*[/_#=?][\w/#?=&%.~+-]*(?:\s|$))[\w/#?=&%.~+-]+)+)',
                lambda m: m.group(1) + re.sub(r'\s+', '', m.group(2)), t)
     for m in re.finditer(r'(?:URL\s*:\s*|Accessible\s*(?:sur|:)\s*:?\s*|Document complet accessible sur\s*|PDF accessible sur\s*)?(https?://\s?[^\s«»]+)', t):
-        out.append(esc(t[pos:m.start()]).rstrip(' .,;:'))
+        out.append(esc(t[pos:m.start()].rstrip(' .,;:')))
         u = re.sub(r'\s', '', m.group(1)).rstrip('.,;)')
         lab = 'doi' if 'doi.org' in u else ('pdf' if u.lower().endswith('.pdf') else 'lien')
         out.append(f' <a class="lien-ref" href="{esc(u)}">{lab}</a>')
@@ -509,7 +516,8 @@ def doc_html(d, num, replie=False):
     elif annales_resumes_longs.resume_long(d.get('ref'), d.get('_cle')):
         paras = annales_resumes_longs.resume_long(d.get('ref'), d.get('_cle'))
         corps = ('<div class="ann-resume-long"><p class="ann-resume-t">Résumé du document</p>' + ''.join(f'<p>{x}</p>' for x in paras)
-                 + '<p class="ann-doc-absent">Texte protégé, non reproduit : ce résumé en présente le contenu ; consulter l’original par le lien ci-dessus.</p></div>')
+                 + '<p class="ann-doc-absent">Texte protégé, non reproduit : ce résumé en présente le contenu'
+                 + (' ; consulter l’original par le lien ci-dessus.' if d.get('lien') else '.') + '</p></div>')
     elif d.get('resume'):
         corps = f'<p class="ann-resume"><span>Résumé</span>{esc(d["resume"])}</p><p class="ann-doc-absent">Texte protégé, non reproduit : consulter l’original.</p>'
     else:
@@ -552,7 +560,7 @@ BIB_ANNALES = []   # références de tous les corrigés, reprises dans la biblio
 
 def ann_court(ep):
     """Étiquette courte d'une épreuve pour la bibliographie générale : « CB1 2027 », « 2026 »."""
-    return (f"CB{ep['cb']} " if ep.get('cb') else '') + str(ep['annee'])
+    return f"CB{ep['cb_n']}" if ep.get('cb_n') else str(ep['annee'])
 
 
 def page_epreuve(ep, conc, glos_aff, ident, auteurs):
@@ -560,16 +568,29 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
     titre = f"{court} · {ann_label(ep)}"
     an = ep['annees']
     prop = ''
-    if not ep['officielle']:
-        prop = 'Proposé en ' + (str(an[0]) if len(an) == 1 else ', '.join(map(str, an[:-1])) + ' et ' + str(an[-1]))
     h = [f'<nav class="fil" aria-label="Fil d’Ariane"><a href="../annales.html">Annales</a> › <a href="../annales.html#c-{ep["concours"]}">{esc(court)}</a></nav>',
          f'<h1 class="titre">{esc(ep["label"])}</h1>',
          f'<p class="ann-meta">{"<strong>" + esc(court) + "</strong> · " if not nom.startswith(court) else ""}{esc(nom)}<br>{esc(meta(ep, conc))}{"<br>" + prop if prop else ""}</p>']
     # énoncé
     h.append('<section class="ann-enonce" id="enonce"><h2>Énoncé</h2>')
+    def _n(x):
+        return re.sub(r'\W+', '', (x or '').lower())
+    titres = {_n(s['titre']) for s in ep['sujets']}
+    # INSP : le vrai sujet (mise en situation « Vous êtes chargé(e) de mission… ») remplace le thème dans l'encadré ;
+    # le rappel réglementaire de l'épreuve et la ligne « Note opérationnelle… Durée » sont omis (demande de l'auteur, 18/12/2026)
+    mise_en_situation = []
+    if ep['concours'] == 'insp':
+        mise_en_situation = [c for c in ep.get('consigne') or []
+                             if re.match(r'(?i)^(vous|en tant que)', c)]
     for c in ep.get('consigne') or []:
         if re.match(r'(?i)^réponse à des', c) or (c.upper() == c and re.search(r'[A-Z]{3}', c)):
             continue   # bandeaux en capitales de la copie Word (« ADMINISTRATEUR TERRITORIAL (CONCOURS EXTERNE)… »)
+        if _n(c) in titres or c in mise_en_situation:
+            continue   # sujet recopié dans la consigne (INET interne) ou repris dans l'encadré (INSP)
+        if re.search(r'(?i)questions? doi(?:t|vent) être traitée|ne devra(?:it)? pas excéder', c):
+            continue   # rappels jugés inutiles (demande de l'auteur, 18/12/2026)
+        if ep['concours'] == 'insp' and re.match(r'(?i)^(l’épreuve a pour objet|note opérationnelle, à partir|documents joints)', c):
+            continue
         if re.match(r'(?i)^(l’épreuve|vous|en tant que|à partir|a partir|le candidat|les .* questions|chaque réponse)', c) or len(c) > 60:
             h.append(f'<p class="ann-consigne">{esc(c)}</p>')
     plusieurs = len(ep['sujets']) > 1
@@ -577,16 +598,21 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
         tete = f'<span class="pastille">{s["n"]}</span>' if plusieurs else ''
         pts = f'<span class="ann-pts">{s["points"]}{NB}points</span>' if s.get('points') else ''
         diff = ''
-        if s.get('difficulte'):
+        if s.get('difficulte') and ep['concours'] != 'ifp':
             d = s['difficulte']
             diff = f' <span class="ann-diff" title="Difficulté{NB}: {DIFF.get(d, "")}">{"★" * d}{"☆" * (4 - d)}</span>'
         lab = '' if plusieurs else 'Sujet'
         ligne = (lab + pts + diff).strip()
         ligne = f'<div class="ann-sujet-t">{ligne}</div>' if ligne else ''
-        h.append(f'<div class="ann-sujet">{tete}<div class="ann-sujet-c">{ligne}'
-                 f'<p class="ann-q">{esc(s["titre"])}</p>')
-        if s.get('question') and s['question'] != s['titre']:
-            h.append(f'<p class="ann-q2">{esc(s["question"])}</p>')
+        if mise_en_situation and not plusieurs:
+            q = ''.join(f'<p class="ann-q ann-q-long">{esc(c)}</p>' for c in mise_en_situation)
+        elif ep['concours'] == 'cfp' and s.get('question'):
+            q = f'<p class="ann-q">{esc(s["question"])}</p>'   # CFP : la seule question, sans l'intitulé du thème du programme
+        else:
+            q = f'<p class="ann-q">{esc(s["titre"])}</p>'
+            if s.get('question') and s['question'] != s['titre']:
+                q += f'<p class="ann-q2">{esc(s["question"])}</p>'
+        h.append(f'<div class="ann-sujet">{tete}<div class="ann-sujet-c">{ligne}{q}')
         if s.get('enonce'):
             h.append(f'<div class="ann-enonce-texte">{numeroter(s["enonce"])}</div>')
         if s.get('support'):
@@ -652,6 +678,7 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
             os.remove(os.path.join(base, 'annales', f_ + '.html'))
     import annales_reprise
     print(annales_reprise.appliquer(d), 'corrigés d’annales repris (étape 4 ter)')
+    numeroter_cb(d)
     conc = {c[0]: c for c in d['concours']}
     # termes du glossaire : intitulé et clefs du cours, en minuscules
     glos = []
@@ -698,7 +725,7 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
         eps = [e for e in d['epreuves'] if e['concours'] == k]
         if not eps:
             continue
-        eps.sort(key=lambda e: (not e['officielle'], -max(e['annees']), e['cb'] or 0, e['id']))
+        eps.sort(key=lambda e: (not e['officielle'], -max(e['annees']) if e['officielle'] else e['cb_n'], e['id']))
         corps.append(f'<section class="ann-concours" id="c-{k}"><h2>{esc(c[1])}<span class="ann-nom">{esc(c[2])}</span></h2>'
                      f'<p class="ann-nature">{esc(c[3])}</p><ul class="ann-liste">')
         for e in eps:

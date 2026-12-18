@@ -102,6 +102,33 @@ for _e in ('inet-int-cb2-2027', 'insp-cb2-2027'):
     REFS_DOC[_e + '#5'] = (_GONC, 'https://journals.openedition.org/geocarrefour/9581')
 
 
+# DGCCRF : documents d'appui des sujets n° 2 (clef « id#s2-j »), références mises au format, sources vérifiées le 18/12/2026
+_DG = {
+    'dgccrf-cb3-2027#s2-1': ('Bissuel, B. (2021, 10 novembre). Emmanuel Macron met la valeur travail au centre de son action. <em>Le Monde</em>.',
+                             'https://www.lemonde.fr/politique/article/2021/11/10/emmanuel-macron-met-la-valeur-travail-au-centre-de-son-action_6101617_823448.html'),
+    'dgccrf-cb6-2027#s2-1': ('de Rocquigny, T. (2022, 11 avril). L’immigration profite-t-elle à l’économie ? [Émission de radio]. <em>Entendez-vous l’éco ?</em>, France Culture (extraits retranscrits).',
+                             'https://www.radiofrance.fr/franceculture/podcasts/entendez-vous-l-eco/l-immigration-profite-t-elle-a-l-economie-9018042'),
+    'dgccrf-gea-cb1-2026#s2-1': ('Sénat (2023, 5 avril). Audition de M. Sébastien Arbola, directeur général-adjoint d’Engie. Mission d’information sur le développement d’une filière de biocarburants, carburants synthétiques durables et hydrogène vert (extraits).',
+                                 'https://www.senat.fr/compte-rendu-commissions/20230403/mi_biocarburants.html'),
+    'dgccrf-gea-cb2-2026#s2-1': ('Présentation de Natixis (texte de l’énoncé, qui cite entre crochets ses sources, notamment le Document d’enregistrement universel 2023 de Natixis).', None),
+    'dgccrf-gea-cb1-2027#s2-1': ('Shein, le géant de l’« ultra fast-fashion », se voit infliger une amende record en France. (2025, 3 juillet). <em>Le Monde</em>.',
+                                 'https://www.lemonde.fr/economie/article/2025/07/03/shein-le-geant-de-l-ultra-fast-fashion-se-voit-infliger-une-amende-record-en-france-de-40-millions-d-euros-pour-pratiques-commerciales-trompeuses_6617686_3234.html'),
+    'dgccrf-gea-cb1-2027#s2-2': ('Greenwashing : la DGCCRF durcit le ton. (2025, 6 octobre). <em>The Good</em>.',
+                                 'https://www.thegood.fr/2025/10/greenwashing-la-dgccrf-durcit-le-ton/'),
+    'dgccrf-gea-cb1-2027#s2-3': ('Nomos (2025, 20 octobre). La Direction générale de la concurrence, de la consommation et de la répression des fraudes (DGCCRF) réaffirme son rôle dans la transition écologique avec la publication de trois communiqués. <em>Nomos Paris</em>.',
+                                 'https://www.nomosparis.com/la-direction-generale-de-la-concurrence-de-la-consommation-et-de-la-repression-des-fraudes-dgccrf-reaffirme-son-role-dans-la-transition-ecologique-avec-la-publication-de-trois-communiques/'),
+    'dgccrf-gea-cb2-2027#s2-1': ('IREDIC (2025, 29 octobre). Les pouvoirs renforcés de la DGCCRF dans l’espace numérique. <em>IREDIC</em>.',
+                                 'https://iredic.fr/2025/10/29/les-pouvoirs-renforces-de-la-dgccrf-dans-lespace-numerique/'),
+    'dgccrf-gea-cb2-2027#s2-2': ('Autorité de la concurrence (2025, 6 novembre). L’Autorité de la concurrence sanctionne Doctolib à hauteur de 4,665 millions d’euros pour avoir abusé de sa position dominante [Communiqué de presse].',
+                                 'https://www.autoritedelaconcurrence.fr/fr/communiques-de-presse/lautorite-de-la-concurrence-sanctionne-doctolib-hauteur-de-4-665-000-euros'),
+    'dgccrf-gea-cb2-2027#s2-3': ('Autorité de la concurrence (2026, 8 janvier). 2025 : une année d’action soutenue pour l’Autorité de la concurrence.',
+                                 'https://www.autoritedelaconcurrence.fr/fr/article/2025-une-annee-daction-soutenue-pour-lautorite-de-la-concurrence'),
+    'dgccrf-gea-cb3-2027#s2-1': ('Le géant du luxe LVMH confronté à une diminution inédite de son activité. (2024, 16 octobre). <em>Le Monde</em>.', None),
+    'dgccrf-gea-cb4-2027#s2-1': ('Monoprix : pourquoi Casino investit des centaines de millions d’euros sur cette enseigne. (2024, novembre). Article de presse que l’énoncé attribue au <em>Monde</em> ; la publication d’origine n’a pas été retrouvée.', None),
+}
+REFS_DOC.update(_DG)
+
+
 # Corrections de contenu avérées : (clef de document « id#k », texte exact, remplacement)
 CONTENU = [
     # Le graphique (source : Citepa, Secten 2022) montre les émissions territoriales par secteur, non l'empreinte carbone (604 Mt en 2021, SDES).
@@ -109,6 +136,14 @@ CONTENU = [
      '<strong>Émissions de gaz à effet de serre par secteur en France, 1990-2021</strong>'),
     # L'empreinte carbone 2021 se compose de 78 % de CO2, 15 % de CH4 et 7 % de N2O (SDES, 2022) : « NO2 » est une coquille.
     ('insp-cb2-2025#3', '15\xa0% de CH4 et 7\xa0% de NO2', '15\xa0% de CH4 et 7\xa0% de N2O'),
+]
+
+
+# Passages retirés après mise en forme, quel que soit le dossier (demandes de l'auteur, 18/12/2026)
+RETRAITS = [
+    # France Stratégie, NA 97 : intitulé du tableau, coupé en deux paragraphes
+    r'<p[^>]*>\s*Contributions à la redistribution hors retraites en France et en médiane européenne[\s\xa0\u202f]*:?\s*</p>\s*'
+    r'<p[^>]*>\s*effets totaux, effets de volume et effet de ciblage\s*</p>',
 ]
 
 
@@ -374,6 +409,14 @@ def _orphelines(soup):
         p.decompose()
 
 
+def _source_tete(soup):
+    """Ligne « Source : … https://… » placée en tête du document : elle répète la référence et son lien, déjà affichés."""
+    for p in soup.find_all(['p'], recursive=False)[:3]:
+        t = _txt(p)
+        if re.match(r'(?i)sources?\s*:', t) and 'http' in t:
+            p.decompose()
+
+
 def _parasites(soup):
     for p in soup.find_all(['p', 'li'], recursive=True):
         t = _txt(p)
@@ -436,11 +479,21 @@ def nettoyer(h, cle=''):
     _notes_fin(soup)
     _vides(soup)
     _fusionner(soup)
+    _source_tete(soup)
     _classer(soup)
     _orphelines(soup)
     s = str(soup)
     for a, b in APPELS.get(cle, ()):
         s = re.sub(r'(?<![\w])' + re.escape(a) + r'(?=[\s,.;:)»’<]|$)', b.replace('\\', r'\\'), s)
+    for r_ in RETRAITS:
+        s = re.sub(r_, '', s)
+    # renvois à des figures que le document ne reproduit pas (aucune image) : retirés (demande de l'auteur, 18/12/2026)
+    if '<img' not in s and '<table' not in s:
+        _leg = set(re.findall(r'>\s*Figure[\s\xa0\u202f]*(\d+)', s))
+        def _renvoi(m):
+            nums = re.findall(r'\d+', m.group(0))
+            return m.group(0) if any(n in _leg for n in nums) else ''
+        s = re.sub(r'\s*\((?:<em>)?(?:voir )?figures?[\s\xa0\u202f][^()<]{0,40}(?:</em>)?\)', _renvoi, s)
     s = re.sub(r'>([^<]*)<', lambda m: '>' + _chimie(m.group(1)) + '<', s)
     s = re.sub(r'[ \t]{2,}', ' ', s)
     s = re.sub(r'\s+([,.])(?=\s|<|$)', r'\1', s)
@@ -462,6 +515,13 @@ def _article_es(cle):
         ARTICLE_ES = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'annales_donnees', 'doc_allegre2021.html'),
                           encoding='utf-8').read()
     h = ARTICLE_ES
+    # renvois aux figures (non reproduites) et à l'annexe en ligne, retirés (demande de l'auteur, 18/12/2026)
+    h = re.sub(r'[\x08\s]*Lien vers l’Annexe en ligne[\s\u202f]*:[\s\u202f]*\S+?(?=</p>)', '', h)
+    h = re.sub(r'\s*\((?:voir )?Annexes? en ligne[^()]*\)', '', h)
+    h = re.sub(r',\s*voir Annexe en ligne[\s\u202f]*C\d\)', ')', h)
+    h = re.sub(r'\(figures?[\s\u202f][IVX]+(?:-[AB])?(?:(?:, | et )[IVX]+(?:-[AB])?)*(?: et |, )(tableau[^)]*)\)', r'(\1)', h)
+    h = re.sub(r'\s*\(figures?[\s\u202f][IVX]+(?:-[AB])?(?:(?:, | et )[IVX]+(?:-[AB])?)*\)', '', h)
+    h = h.replace('\x08', '')
     if cle.startswith('inet-int'):
         i = h.index('pour cette configuration de revenu.')
         h = h[:h.index('</p>', i) + 4]
