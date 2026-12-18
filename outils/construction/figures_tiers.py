@@ -360,7 +360,10 @@ def carnet():
         tables.append(f'<table class="gt-carnet {cls}"><caption>{titre}</caption><thead><tr><th>Prix (€)</th><th>Quantité (BTC)</th>'
                       f'<th>Cumul (BTC)</th></tr></thead><tbody>{"".join(lignes)}</tbody></table>')
     return figure(f'{graphe}<div class="gt-carnet-t">{"".join(tables)}</div>', 'gt-fig-carnet',
-                  'Carnet d’ordres reconstitué à partir de la capture de la plateforme Kraken (28 janvier 2021, 21 h 22) : meilleure offre (ask) à 27 066,8 euros, meilleure demande (bid) à 27 066,7 euros ; les lettres A à D renvoient à la lecture qui accompagne la figure.')
+                  'Carnet d’ordres reconstitué à partir de la capture de la plateforme Kraken (28 janvier 2021, 21 h 22) : meilleure offre (ask) à 27 066,8 euros, meilleure demande (bid) à 27 066,7 euros. '
+                  '<strong>Lecture :</strong> (A) 0,91317906 bitcoin est proposé au prix de 27 078,8 euros ; (B) 9,91149689 BTC sont proposés au prix de 27 071,9 euros ou moins ; '
+                  '(C) on demande 1,432779779 bitcoin au prix de 27 060,0 euros ; (D) on demande 1,00252 bitcoin au prix de 27 065,3 euros ou plus. '
+                  'Par ailleurs, le prix <em>mid</em> est égal à la moyenne entre l’<em>ask</em> et le <em>bid</em> : c’est un prix artificiel qui n’existe donc pas à proprement parler.')
 
 
 # ------------------------------------------------------------------ 2.1.2.2 Mintzberg
@@ -497,24 +500,29 @@ def arbre_mille_pattes():
 
 
 def arbre_nature():
-    W, H = 720, 300
+    W, H = 720, 334
     s = []
     N, A, B = (360, 30), (170, 120), (550, 120)
     s += [_arete(*N, *A, lab='A (1/2)', cote='g'), _arete(*N, *B, lab='B (1/2)', cote='d')]
     s.append(f'<line x1="{A[0] + 17}" y1="{A[1]}" x2="{B[0] - 17}" y2="{B[1]}" stroke="{GRIS}" stroke-width="1.4" stroke-dasharray="5 5"/>')
-    for P in (A, B):
+    # gains sous chaque feuille : joueur 1 en haut, joueur 2 en bas (remarque de l'auteur, 18 décembre 2026, 0 h 32) ;
+    # u1 = s1², u2 = s1 s2 pour le type A et (s1 s2)² pour le type B
+    for P, typ in ((A, 'A'), (B, 'B')):
         enf = [(P[0] - 72, 212), (P[0], 212), (P[0] + 72, 212)]
-        for (q, lab, c) in zip(enf, ('-2', '0', '1'), ('g', 'g', 'd')):
+        for (q, lab, c, s1) in zip(enf, ('-2', '0', '1'), ('g', 'g', 'd'), (-2, 0, 1)):
             s.append(_arete(*P, *q, lab=lab, cote=c))
-            for dx in (-22, 0, 22):
+            for dx, s2 in zip((-22, 0, 22), (-2, 0, 1)):
                 s.append(_arete(*q, q[0] + dx, 280, r2=0))
+                u1, u2 = s1 * s1, (s1 * s2 if typ == 'A' else (s1 * s2) ** 2)
+                s.append(T(q[0] + dx, 297, str(u1), 13, 'middle', S1))
+                s.append(T(q[0] + dx, 315, str(u2), 13, 'middle', S2))
         s.append(f'<line x1="{enf[0][0] + 17}" y1="212" x2="{enf[2][0] - 17}" y2="212" stroke="{GRIS}" stroke-width="1.4" stroke-dasharray="5 5"/>')
         for q in enf:
             s.append(_noeud(*q, 'J_2'))
     for P in (A, B):
         s.append(_noeud(*P, 'J_1'))
     s.append(_noeud(*N, 'N'))
-    return figure(svg(W, H, ''.join(s), 'Forme extensive : la nature tire le type du joueur 2, puis le joueur 1 et le joueur 2 choisissent sans observer ce qui précède ; ensembles d’information en pointillé'))
+    return figure(svg(W, H, ''.join(s), 'Forme extensive : la nature tire le type du joueur 2, puis le joueur 1 et le joueur 2 choisissent sans observer ce qui précède ; ensembles d’information en pointillé ; sous chaque feuille, gain du joueur 1 en haut et du joueur 2 en bas'))
 
 
 # ------------------------------------------------------------------ 6.1.2.2 modèle ricardien

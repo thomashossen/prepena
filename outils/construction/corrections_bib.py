@@ -3025,6 +3025,8 @@ NOUVELLES.update({
     'Oaxaca1973': {'type': 'article', 'author': 'Oaxaca, Ronald', 'year': '1973', 'title': 'Male-Female Wage Differentials in Urban Labor Markets',
         'journal': 'International Economic Review', 'volume': '14', 'number': '3', 'pages': '693--709',
         'note': _u('https://ideas.repec.org/a/ier/iecrev/v14y1973i3p693-709.html')},
+    'Bowley1924': {'type': 'book', 'author': 'Bowley, Arthur Lyon', 'year': '1924', 'title': 'The Mathematical Groundwork of Economics',
+        'publisher': 'Clarendon Press', 'address': 'Oxford'},
     'Blinder1973': {'type': 'article', 'author': 'Blinder, Alan S.', 'year': '1973', 'title': 'Wage Discrimination: Reduced Form and Structural Estimates',
         'journal': 'Journal of Human Resources', 'volume': '8', 'number': '4', 'pages': '436--455', 'doi': '10.2307/144855'},
 })

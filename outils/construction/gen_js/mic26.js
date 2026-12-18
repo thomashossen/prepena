@@ -63,7 +63,6 @@ const GEN = {
         + `<p>Le surplus total vaut $W(N) = \\frac{N\\times ${al}^{2}}{2(N + 1)} - N\\times ${F}$, et l’entrée de la $N$-ième entreprise l’accroît de $\\frac{${al}^{2}}{2N(N + 1)} - ${F}$. Ce gain social dépasse le profit de l’entrant, $\\frac{${al}^{2}}{2(N + 1)^{2}} - ${F}$, car l’entrée abaisse le prix au bénéfice des consommateurs, gain que l’entrant ne s’approprie pas. Le nombre optimal est le plus grand $N$ tel que $N(N + 1) \\leq \\frac{${al}^{2}}{2\\times ${F}} = ${texN(al * al / (2 * F), 2)}$, soit <b>${Ns} entreprise${Ns > 1 ? 's' : ''}</b>.</p>`
         + `<p>${Ns > Ne ? 'L’entrée est donc insuffisante' : 'Les deux nombres coïncident ici, mais l’entrée ne peut jamais être excessive'} lorsque les prix sont concurrentiels. Avec une concurrence à la Cournot, au contraire, l’entrant prend une partie de ses ventes à ses concurrents sans accroître d’autant la production totale, et l’entrée libre peut devenir excessive : c’est le résultat de Mankiw et Whinston (1986).</p>`));
     }
-    S.push(plusLoin('<p>Le sujet d’origine compare ensuite cet oligopole à un monopole naturel à coût marginal constant, puis étudie la régulation d’un monopole en information complète et incomplète : ces questions sont traitées dans la page consacrée au monopole naturel et aux services publics.</p>'));
     return { contexte: contexte, tableau: '', info: '', questions: questions, corrige: S.join('') };
   }
 };

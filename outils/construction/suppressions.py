@@ -5,6 +5,12 @@ import re
 SUPPRIMER = [
     # focus « Le regard d'un insider de la finance » (demande de l'auteur, 17 décembre 2026, 22 h 11)
     ('2.4.2.2', r"(?:\\medskip\s*)?\\begin\{focus\}\s*\\textbf\{Le regard d[’']un \\emph\{insider\}.*?\\end\{focus\}"),
+    # barème de l'impôt et solution restés après le retrait de l'exercice « Capacité d'emprunt », couvert par le problème
+    # mcaf4 (remarque de l'auteur, 18 décembre 2026, 0 h 50)
+    ('4.1.3.3', r"\\begin\{table\}(?:(?!\\end\{table\}).)*?Tranches de revenus annuels.*?\\end\{table\}\s*\\begin\{proof\}\[Solution\].*?\\end\{proof\}"),
+    # paragraphe « Lecture » de la figure du carnet d'ordres : repris dans la note de la figure, en petit sans empattement,
+    # à la suite du commentaire (demande de l'auteur, 18 décembre 2026, 1 h 00 ; figures_tiers.carnet)
+    ('4.2.2.2', r"\{\\footnotesize\s*\\textbf\{Lecture\s*:?\}.*?à proprement parler\.\}"),
 ]
 
 

@@ -395,6 +395,8 @@
     if (/^\d+$/.test(v)) u.searchParams.set('n', v); else u.searchParams.delete('n');
     var sel = b.querySelector('.pb-niv'), g = b.querySelector('.pb-g-niv');
     if (sel && g && !g.hidden && sel.selectedIndex > 0) u.searchParams.set('niv', sel.value); else u.searchParams.delete('niv');
+    Array.prototype.slice.call(u.searchParams.keys()).filter(function (k) { return k.indexOf('o_') === 0; }).forEach(function (k) { u.searchParams.delete(k); });
+    b.querySelectorAll('.pb-opt').forEach(function (s) { u.searchParams.set('o_' + s.getAttribute('data-opt'), s.value); });
     u.hash = b.id;
     return u.toString();
   }
@@ -406,6 +408,7 @@
     var inp = b.querySelector('.pb-n'), sel = b.querySelector('.pb-niv');
     if (n && /^\d+$/.test(n) && actif) { src += '&n=' + n; inp.value = n; }
     if (nivUrl && /^[\w-]+$/.test(nivUrl) && actif) src += '&niv=' + nivUrl;
+    if (actif) url.searchParams.forEach(function (v, k) { if (/^o_[\w-]+$/.test(k) && /^[\w.,-]+$/.test(v)) src += '&' + k + '=' + encodeURIComponent(v); });
     f.src = src;
     function dire(m) { try { f.contentWindow.postMessage(m, '*'); } catch (e) { } }
     function generer() { var v = (inp.value || '').trim(); if (/^\d+$/.test(v)) { dire({ kitGenerate: v }); noter(b); } }
@@ -437,6 +440,21 @@
           g.hidden = false;
         }
         if (sel && d.kitNivVal !== undefined) sel.value = d.kitNivVal;
+      }
+      /* autres réglages du générateur : une liste par réglage, à la suite du niveau */
+      if (d.kitOpts && d.kitOpts.length && !b.getAttribute('data-opts')) {
+        b.setAttribute('data-opts', '1');
+        var ref = b.querySelector('.pb-g-niv');
+        d.kitOpts.forEach(function (o) {
+          var lab = document.createElement('label'); lab.className = 'pb-g pb-g-opt';
+          if (o.lab) lab.appendChild(document.createTextNode(o.lab));
+          var s = document.createElement('select'); s.className = 'pb-opt'; s.setAttribute('data-opt', o.id); s.setAttribute('aria-label', o.lab || o.id);
+          o.opts.forEach(function (x) { var op = document.createElement('option'); op.value = x[0]; op.textContent = x[1]; s.appendChild(op); });
+          s.value = o.val;
+          s.addEventListener('change', function () { try { f.contentWindow.postMessage({ kitOpt: [o.id, s.value] }, '*'); } catch (e) { } noter(b); });
+          lab.appendChild(s);
+          if (ref && ref.parentNode) { ref.parentNode.insertBefore(lab, ref.nextSibling); ref = lab; }
+        });
       }
       if (d.kitSeed && /^\d+$/.test(String(d.kitSeed))) {
         if (document.activeElement !== inp) inp.value = d.kitSeed;

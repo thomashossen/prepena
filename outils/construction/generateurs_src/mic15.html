@@ -617,7 +617,7 @@ function toggleSol() {
 }
 
 /* Générateur mic15 : jeu simultané et jeu séquentiel, induction à rebours, menaces non crédibles et valeur de l'engagement
-   (situations reprises des exercices du cours de théorie des jeux de l'auteur) */
+   */
 const GEN = {
   construire: function (o) {
     const niv = (!o.niveau || o.niveau === 'auto') ? pick(['1', '2']) : o.niveau;
@@ -694,7 +694,6 @@ const GEN = {
         + tab([''].concat(strats.map(nomS)), rows, 'Le premier gain est celui du meneur.')
         + `<p>Ses équilibres de Nash en stratégies pures sont : ${eqs.map(([i, s]) => `(« ${h.a[i]} », « ${nomS(s)} »)`).join(' ; ')}. Seul (« ${h.a[i1]} », « ${nomS(s1)} ») est parfait en sous-jeux ; ${eqs.length > 1 ? 'les autres reposent sur une réponse que le suiveur n’aurait pas intérêt à jouer si le meneur choisissait l’autre branche : c’est une menace (ou une promesse) non crédible, qui ne coûte rien puisqu’elle n’est jamais mise à l’épreuve.' : 'ici, il n’y a pas d’autre équilibre de Nash, et la question de la crédibilité ne se pose pas.'}</p>`));
     }
-    S.push(plusLoin('<p>Ces situations reprennent les exercices du cours de théorie des jeux de l’auteur (choix de capacité, systèmes informatiques, épargne et aide entre générations, choix de normes). Le cas de la génération âgée illustre le « dilemme du samaritain » : si la génération jeune ne peut s’empêcher d’aider, ses aînés ont intérêt à dilapider, et c’est la capacité de s’engager à ne pas aider qui les incite à épargner.</p>'));
     return { contexte: contexte, tableau: tableau, info: '', questions: questions, corrige: S.join('') };
   }
 };

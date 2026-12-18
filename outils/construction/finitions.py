@@ -333,11 +333,27 @@ def aligner_nombres(soup):
         lignes = tab.find_all('tr')
         simple = not tab.find(attrs={'colspan': True}) and not tab.find(attrs={'rowspan': True})
         colonnes = {}
+        # colonne effective de chaque cellule, compte tenu des cellules fusionnées verticalement (rowspan) : la cellule
+        # « 0 » d'une ligne qui suit « Joueur 1 » (rowspan=3) est en deuxième colonne, et non en première
+        occupe, eff = {}, {}
+        for i, tr in enumerate(lignes):
+            col = 0
+            for c in tr.find_all(['td', 'th'], recursive=False):
+                while (i, col) in occupe:
+                    col += 1
+                eff[id(c)] = col
+                rs, cs = int(c.get('rowspan', 1) or 1), int(c.get('colspan', 1) or 1)
+                for di in range(rs):
+                    for dj in range(cs):
+                        occupe[(i + di, col + dj)] = True
+                col += cs
         for tr in lignes:
             cels = tr.find_all(['td', 'th'], recursive=False)
             for j, c in enumerate(cels):
-                if j == 0 or c.name != 'td':
+                if eff.get(id(c), j) == 0 or c.name != 'td':
                     continue
+                if j == 0 and 'col-decalee' not in (c.get('class') or []):
+                    c['class'] = (c.get('class') or []) + ['col-decalee']   # premier élément de sa ligne, mais pas en première colonne
                 txt = c.get_text()
                 vide = not txt.strip()
                 num = not vide and not c.find(class_=re.compile('katex')) and bool(NUM_CEL.match(txt))
@@ -424,9 +440,60 @@ def nombres_tableaux(racine):
     return n
 
 
+def retenir_en_dernier(racine):
+    """Le cadre « À retenir » reste le dernier bloc de la page, après les exercices et les problèmes placés en fin de
+    page (remarque de l'auteur, 18 décembre 2026, 1 h 07) : s'il est suivi d'un exercice ou d'un problème, il est
+    déplacé juste avant les questions de compréhension (ou la bibliographie)."""
+    n = 0
+    for f in glob.glob(os.path.join(racine, 'chapitre-*', '*.html')):
+        b = os.path.basename(f)
+        if b in ('index.html', 'fiche-synthese.html', 'interrogation.html', 'feuille-problemes.html'):
+            continue
+        h = open(f, encoding='utf-8').read()
+        if 'bloc retenir' not in h or ('class="probleme"' not in h and 'class="exercice"' not in h):
+            continue
+        soup = BeautifulSoup(h, 'html.parser')
+        main = soup.select_one('main')
+        rets = main.select('section.bloc.retenir') if main else []
+        if not rets:
+            continue
+        r = rets[-1]
+        # borne : bloc des questions de compréhension, ou bibliographie, ou navigation
+        borne = None
+        for el in main.children:
+            if not getattr(el, 'name', None):
+                continue
+            if (el.name == 'div' and el.find('h2', string=lambda t: t and 'Questions de compréhension' in t)) or \
+               (el.name == 'section' and 'biblio' in (el.get('class') or [])) or el.name == 'nav':
+                borne = el
+                break
+        suivants = []
+        for el in r.find_all_next():
+            if borne is not None and (el is borne or borne in el.parents):
+                break
+            c = el.get('class') or []
+            if el.name == 'section' and ('probleme' in c or 'exercice' in c):
+                suivants.append(el)
+        if not suivants:
+            continue
+        r.extract()
+        enveloppe = soup.new_tag('div', attrs={'class': 'prose'})
+        enveloppe.append(r)
+        if borne is not None:
+            borne.insert_before(enveloppe)
+        else:
+            main.append(enveloppe)
+        open(f, 'w', encoding='utf-8').write(str(soup))
+        n += 1
+    if n:
+        print(n, 'cadres « À retenir » replacés après les exercices et les problèmes')
+    return n
+
+
 def tout(racine):
     racine = os.path.abspath(racine)
     tildes(racine)
+    retenir_en_dernier(racine)
     nombres_tableaux(racine)
     na = 0
     for f in glob.glob(os.path.join(racine, '**/*.html'), recursive=True):

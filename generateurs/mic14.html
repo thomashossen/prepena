@@ -733,7 +733,7 @@ function toggleSol() {
 }
 
 /* Générateur mic14 : jeux sous forme normale, dominance, équilibres de Nash en stratégies pures et mixtes
-   (situations reprises des exercices du cours de théorie des jeux de l'auteur) */
+   */
 const GEN = {
   construire: function (o) {
     const niv = (!o.niveau || o.niveau === 'auto') ? pick(['1', '2']) : o.niveau;
@@ -790,7 +790,14 @@ const GEN = {
     if (niv === '2') questions.push('Éliminer itérativement les stratégies strictement dominées. À quel jeu se ramène-t-on ?');
     else questions.push('Un joueur a-t-il une stratégie strictement dominante ? Que peut-on en déduire ?');
     questions.push('Déterminer les meilleures réponses de chaque joueur et les équilibres de Nash en stratégies pures.');
-    questions.push('Déterminer les équilibres de Nash en stratégies mixtes du jeu' + (niv === '2' ? ' réduit' : '') + '.');
+    {
+      const [l0, l1] = red.L, [k0, k1] = red.Cc;
+      questions.push(`On note $p$ la probabilité que le joueur ${h.n1} joue « ${S1[l0]} » (et $1-p$ celle qu’il joue « ${S1[l1]} ») et $q$ la probabilité que le joueur ${h.n2} joue « ${S2[k0]} » (et $1-q$ celle qu’il joue « ${S2[k1]} »)${niv === '2' ? ', dans le jeu réduit' : ''}.` + sousq([
+        `Selon la valeur de $q$, quand le joueur ${h.n1} préfère-t-il « ${S1[l0]} » à « ${S1[l1]} », et inversement ? Selon la valeur de $p$, quand le joueur ${h.n2} préfère-t-il « ${S2[k0]} » à « ${S2[k1]} », et inversement ?`,
+        'En déduire, et écrire précisément, la correspondance de meilleure réponse de chaque joueur.',
+        'Tracer les deux correspondances dans le plan $(p, q)$ et en déduire tous les équilibres de Nash du jeu, en stratégies pures et en stratégies mixtes.'
+      ]));
+    }
     questions.push('Les équilibres trouvés sont-ils des optimums de Pareto ? Commenter.');
     const S = [];
     const { L, Cc, etapes } = red;
@@ -819,28 +826,79 @@ const GEN = {
     S.push(boite('2. Meilleures réponses et équilibres en stratégies pures',
       `<p>Meilleures réponses du joueur ${h.n1} : ${[...Array(nc).keys()].map(j => `face à « ${S2[j]} », « ${S1[br1(j)]} »`).join(' ; ')}. Meilleures réponses du joueur ${h.n2} : ${[...Array(nl).keys()].map(i => `face à « ${S1[i]} », « ${S2[br2(i)]} »`).join(' ; ')}.</p>`
       + `<p>${purs.length === 0 ? 'Aucun profil n’est une meilleure réponse mutuelle : le jeu n’a pas d’équilibre de Nash en stratégies pures.' : (purs.length === 1 ? 'Un seul profil est une meilleure réponse mutuelle : ' : 'Les profils qui sont des meilleures réponses mutuelles sont : ') + purs.map(([i, j]) => `(${S1[i]}, ${S2[j]}), de gains ${cell(i, j)}`).join(' ; ')}${purs.length ? '.' : ''}${niv === '2' && purs.length ? (purs.length > 1 ? ' Ils appartiennent tous' : ' Il appartient') + ' au jeu réduit, ce qui illustre le fait que l’élimination itérée ne retire aucune stratégie d’équilibre.' : ''}</p>`));
-    // question 3 : stratégies mixtes du jeu 2 × 2 (réduit)
+    // question 3 : meilleures réponses en stratégies mixtes du jeu 2 × 2 (réduit), graphique et équilibres
+    // (demande de l'auteur, 18 décembre 2026, 0 h 23 : préférences selon la probabilité adverse, correspondance écrite, graphique)
     const [r0, r1] = L, [c0, c1] = Cc;
-    const dq = (A[r0][c0] - A[r1][c0]) - (A[r0][c1] - A[r1][c1]), nq = A[r1][c1] - A[r0][c1];
-    const dp = (B[r0][c0] - B[r0][c1]) - (B[r1][c0] - B[r1][c1]), np = B[r1][c1] - B[r1][c0];
+    const a1 = A[r0][c0] - A[r1][c0], b1 = A[r0][c1] - A[r1][c1];   // écart de gain du joueur 1 face à c0, puis face à c1
+    const a2 = B[r0][c0] - B[r0][c1], b2 = B[r1][c0] - B[r1][c1];   // écart de gain du joueur 2 face à r0, puis face à r1
+    const dq = a1 - b1, nq = -b1, dp = a2 - b2, np = -b2;           // q* = nq / dq, p* = np / dp
     const qv = dq !== 0 ? nq / dq : -1, pv = dp !== 0 ? np / dp : -1;
-    let t3;
-    if (qv > 0 && qv < 1 && pv > 0 && pv < 1) {
+    const int1 = qv > 0 && qv < 1, int2 = pv > 0 && pv < 1;
+    const coef = c => (c === 1 ? '' : c + '\\,');
+    const mr = (J, Jadv, v, prob, a, b, d, n, s0, s1, sadv0, g0, g1) => {
+      const D = `\\Delta_{${J}}(${v})`;
+      let t = `<p>Si le joueur ${Jadv} joue « ${sadv0} » avec la probabilité $${v}$, le joueur ${J} obtient en espérance $${g0}$ en jouant « ${s0} » et $${g1}$ en jouant « ${s1} ». Notons $${D}$ l’écart entre ces deux gains espérés :</p>`
+        + formule(`${D} = ${tx(a)}\\,${v} + ${tx(b)}\\,(1-${v}) = ${b} ${d >= 0 ? '+' : '-'} ${coef(Math.abs(d))}${v}`);
+      let cas;
+      if (a > 0 && b > 0) {
+        t += `<p>Cet écart vaut $${b}$ pour $${v} = 0$ et $${a}$ pour $${v} = 1$ ; fonction affine de $${v}$, il est donc strictement positif sur tout l’intervalle $[0,1]$ : le joueur ${J} préfère toujours « ${s0} », quelle que soit la probabilité choisie par l’autre joueur.</p>`;
+        cas = `\\mathrm{MR}_{${J}}(${v}) = \\{1\\}\\quad\\text{pour tout } ${v}\\in[0,1]`;
+      } else if (a < 0 && b < 0) {
+        t += `<p>Cet écart vaut $${b}$ pour $${v} = 0$ et $${a}$ pour $${v} = 1$ ; fonction affine de $${v}$, il est donc strictement négatif sur tout l’intervalle $[0,1]$ : le joueur ${J} préfère toujours « ${s1} », quelle que soit la probabilité choisie par l’autre joueur.</p>`;
+        cas = `\\mathrm{MR}_{${J}}(${v}) = \\{0\\}\\quad\\text{pour tout } ${v}\\in[0,1]`;
+      } else {
+        const vs = frac(n, d), inc = d > 0;
+        t += `<p>Cet écart est ${inc ? 'croissant' : 'décroissant'} en $${v}$ et s’annule en $${v}^{*} = ${vs}$. Le joueur ${J} préfère donc strictement « ${inc ? s0 : s1} » lorsque $${v} > ${vs}$ et strictement « ${inc ? s1 : s0} » lorsque $${v} < ${vs}$ ; lorsque $${v} = ${vs}$, ses deux stratégies lui rapportent le même gain espéré, et toute probabilité $${prob}$ est une meilleure réponse.</p>`;
+        cas = `\\mathrm{MR}_{${J}}(${v}) = \\begin{cases} \\{${inc ? 0 : 1}\\} & \\text{si } 0 \\le ${v} < ${vs} \\\\ [0,1] & \\text{si } ${v} = ${vs} \\\\ \\{${inc ? 1 : 0}\\} & \\text{si } ${vs} < ${v} \\le 1 \\end{cases}`;
+      }
+      return [t, `<p>La correspondance de meilleure réponse du joueur ${J} associe à chaque valeur de $${v}$ l’ensemble des probabilités $${prob}$ qui maximisent son gain espéré, $\\{1\\}$ désignant la stratégie pure « ${s0} » et $\\{0\\}$ la stratégie pure « ${s1} » :</p>` + formule(cas)];
+    };
+    const e1 = (x0, x1, v) => `${tx(x0)}\\,${v} + ${tx(x1)}\\,(1-${v})`;
+    const t3a = mr(h.n1, h.n2, 'q', 'p', a1, b1, dq, nq, S1[r0], S1[r1], S2[c0], e1(A[r0][c0], A[r0][c1], 'q'), e1(A[r1][c0], A[r1][c1], 'q'));
+    const t3b = mr(h.n2, h.n1, 'p', 'q', a2, b2, dp, np, S2[c0], S2[c1], S1[r0], e1(B[r0][c0], B[r1][c0], 'p'), e1(B[r0][c1], B[r1][c1], 'p'));
+    // équilibres : profils purs (communs au jeu complet et au jeu réduit) et équilibre complètement mixte éventuel
+    const eqs = purs.map(([i, j]) => ({ p: i === r0 ? 1 : 0, q: j === c0 ? 1 : 0, lab: `(${S1[i]}, ${S2[j]})` }));
+    if (int1 && int2) eqs.push({ p: pv, q: qv, mixte: true });
+    const graphe = (() => {
+      const W = 400, H = 380, ml = 58, mr_ = 26, mt = 34, mb = 56, Wp = W - ml - mr_, Hp = H - mt - mb;
+      const X = x => ml + x * Wp, Y = y => mt + (1 - y) * Hp;
+      const pl = pts => pts.map(([x, y]) => X(x).toFixed(1) + ',' + Y(y).toFixed(1)).join(' ');
+      let g = `<rect x="${X(0)}" y="${Y(1)}" width="${Wp}" height="${Hp}" fill="none" stroke="#C9C1B4" stroke-width="1"/>`;
+      g += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1) + 12}" y2="${Y(0)}" stroke="#3B3732"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(1) - 12}" stroke="#3B3732"/>`;
+      const tick = (x, y, lab, axe) => axe === 'p'
+        ? `<text x="${X(x)}" y="${Y(0) + 18}" text-anchor="middle" font-size="12" fill="#5E584F">${lab}</text>`
+        : `<text x="${X(0) - 8}" y="${Y(y) + 4}" text-anchor="end" font-size="12" fill="#5E584F">${lab}</text>`;
+      g += tick(0, 0, '0', 'p') + tick(1, 0, '1', 'p') + tick(0, 1, '1', 'q');
+      if (int2) g += `<line x1="${X(pv)}" y1="${Y(0)}" x2="${X(pv)}" y2="${Y(1)}" stroke="#C9C1B4" stroke-dasharray="3 4"/>` + tick(pv, 0, numN(pv, 2), 'p');
+      if (int1) g += `<line x1="${X(0)}" y1="${Y(qv)}" x2="${X(1)}" y2="${Y(qv)}" stroke="#C9C1B4" stroke-dasharray="3 4"/>` + tick(0, qv, numN(qv, 2), 'q');
+      const P1 = int1 ? (dq > 0 ? [[0, 0], [0, qv], [1, qv], [1, 1]] : [[1, 0], [1, qv], [0, qv], [0, 1]]) : (a1 > 0 ? [[1, 0], [1, 1]] : [[0, 0], [0, 1]]);
+      const P2 = int2 ? (dp > 0 ? [[0, 0], [pv, 0], [pv, 1], [1, 1]] : [[0, 1], [pv, 1], [pv, 0], [1, 0]]) : (a2 > 0 ? [[0, 1], [1, 1]] : [[0, 0], [1, 0]]);
+      g += `<polyline points="${pl(P1)}" fill="none" stroke="#8A1E2C" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+      g += `<polyline points="${pl(P2)}" fill="none" stroke="#2C6DB5" stroke-width="2.6" stroke-dasharray="8 5" stroke-linejoin="round"/>`;
+      eqs.forEach(e => { g += `<circle cx="${X(e.p)}" cy="${Y(e.q)}" r="6" fill="#1D1B18" stroke="#FFFDF8" stroke-width="2"/>`; });
+      g += `<text x="${X(1) + 14}" y="${Y(0) + 4}" font-size="13" font-style="italic" fill="#1D1B18">p</text>`;
+      g += `<text x="${X(0)}" y="${Y(1) - 18}" text-anchor="middle" font-size="13" font-style="italic" fill="#1D1B18">q</text>`;
+      g += `<text x="${X(0.5)}" y="${H - 14}" text-anchor="middle" font-size="11.5" fill="#5E584F">p : probabilité que le joueur ${h.n1} joue « ${S1[r0]} »</text>`;
+      return `<div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Correspondances de meilleure réponse des deux joueurs" style="display:block;max-width:440px;width:100%;margin:0 auto">${g}</svg>`
+        + `<div class="table-caption">Meilleure réponse du joueur ${h.n1} (trait plein bordeaux) et du joueur ${h.n2} (tirets bleus) ; q est la probabilité que le joueur ${h.n2} joue « ${S2[c0]} ». Les points noirs, intersections des deux correspondances, sont les équilibres de Nash.</div></div>`;
+    })();
+    let t3c;
+    const desc = e => e.mixte ? `l’équilibre en stratégies mixtes $(p^{*}, q^{*}) = \\left(${frac(np, dp)}, ${frac(nq, dq)}\\right)$` : `l’équilibre en stratégies pures ${e.lab}, au point $(p, q) = (${e.p}, ${e.q})$`;
+    if (int1 && int2) {
       const g1n = A[r0][c0] * nq + A[r0][c1] * (dq - nq), g2n = B[r0][c0] * np + B[r1][c0] * (dp - np);
-      t3 = `<p>Soit $p$ la probabilité que le joueur ${h.n1} joue « ${S1[r0]} » et $q$ celle que le joueur ${h.n2} joue « ${S2[c0]} ». Un joueur n’accepte de tirer au sort entre deux stratégies que si elles lui rapportent le même gain espéré : s’il en préférait strictement une, il la jouerait avec certitude. C’est le principe d’indifférence. Si le joueur ${h.n2} joue « ${S2[c0]} » avec la probabilité $q$, le gain espéré du joueur ${h.n1} vaut, lorsqu’il joue « ${S1[r0]} », $${tx(A[r0][c0])}\\,q + ${tx(A[r0][c1])}\\,(1 - q)$, et lorsqu’il joue « ${S1[r1]} », $${tx(A[r1][c0])}\\,q + ${tx(A[r1][c1])}\\,(1 - q)$. La probabilité $q$ doit égaliser ces deux gains :</p>`
-        + formule(`${lin(A[r0][c0], A[r0][c1], 'q')} = ${lin(A[r1][c0], A[r1][c1], 'q')} \\iff q^{*} = ${frac(nq, dq)}`)
-        + `<p>De même, la probabilité $p$ avec laquelle le joueur ${h.n1} joue « ${S1[r0]} » doit rendre le joueur ${h.n2} indifférent entre « ${S2[c0]} » et « ${S2[c1]} », dont les gains espérés valent $${tx(B[r0][c0])}\\,p + ${tx(B[r1][c0])}\\,(1 - p)$ et $${tx(B[r0][c1])}\\,p + ${tx(B[r1][c1])}\\,(1 - p)$ :</p>`
-        + formule(`${lin(B[r0][c0], B[r1][c0], 'p')} = ${lin(B[r0][c1], B[r1][c1], 'p')} \\iff p^{*} = ${frac(np, dp)}`)
-        + `<p>L’équilibre en stratégies mixtes fait jouer « ${S1[r0]} » au joueur ${h.n1} avec la probabilité ${numN(pv, 3)} et « ${S2[c0]} » au joueur ${h.n2} avec la probabilité ${numN(qv, 3)} ; les gains espérés valent $${frac(g1n, dq)}$ et $${frac(g2n, dp)}$. Chaque probabilité est déterminée par les gains de l’adversaire, et non par ceux du joueur lui-même.</p>`;
+      t3c = `<p>Les deux correspondances se coupent en ${eqs.length === 1 ? 'un seul point' : eqs.length + ' points'} : ${eqs.map(desc).join(' ; ')}. Un profil est un équilibre de Nash si, et seulement si, chaque probabilité est une meilleure réponse à l’autre, c’est-à-dire si le point $(p, q)$ appartient aux deux graphes.</p>`
+        + `<p>À l’équilibre en stratégies mixtes, le joueur ${h.n1} joue « ${S1[r0]} » avec la probabilité ${numN(pv, 3)} et le joueur ${h.n2} joue « ${S2[c0]} » avec la probabilité ${numN(qv, 3)} ; les gains espérés valent $${frac(g1n, dq)}$ et $${frac(g2n, dp)}$. Un joueur n’accepte de tirer au sort que s’il est indifférent entre ses deux stratégies : c’est le principe d’indifférence. La probabilité de chaque joueur est donc fixée par les gains de son adversaire, qu’elle doit rendre indifférent, et non par ses propres gains.</p>`;
     } else {
-      t3 = `<p>${purs.length === 1 ? 'Dans le jeu ' + (niv === '2' ? 'réduit' : '') + ', au moins un joueur a une stratégie qui reste strictement meilleure quelle que soit la probabilité choisie par l’autre, si bien qu’aucun équilibre complètement mixte n’existe : l’équation d’indifférence n’a pas de solution dans l’intervalle $]0,1[$. L’unique équilibre est l’équilibre en stratégies pures trouvé ci-dessus.' : 'L’équation d’indifférence n’a pas de solution dans l’intervalle $]0,1[$ : il n’existe pas d’équilibre complètement mixte.'}</p>`;
+      t3c = `<p>${niv === '2' ? 'Dans le jeu réduit, au' : 'Au'} moins un joueur a une stratégie strictement dominante : sa correspondance de meilleure réponse est constante, et les deux graphes ne se coupent qu’en un point, ${eqs.length ? desc(eqs[0]) : 'l’équilibre en stratégies pures'}, trouvé à la question 2. Il n’existe pas d’équilibre complètement mixte : l’écart de gain de ce joueur ne s’annule pour aucune probabilité de l’intervalle $]0,1[$.</p>`;
     }
-    S.push(boite('3. Stratégies mixtes', t3));
+    S.push(boite('3. Stratégies mixtes et correspondances de meilleure réponse', `<p><strong>a)</strong> Commençons par le joueur ${h.n1}.</p>` + t3a[0] + `<p>Passons au joueur ${h.n2}.</p>` + t3b[0]
+      + `<p><strong>b)</strong> On en déduit les deux correspondances de meilleure réponse.</p>` + t3a[1] + t3b[1]
+      + `<p><strong>c)</strong> Le graphique suivant représente les deux correspondances, celle du joueur ${h.n1} donnant $p$ en fonction de $q$, celle du joueur ${h.n2} donnant $q$ en fonction de $p$ :</p>` + graphe + t3c
+      + methode('<p>Une correspondance de meilleure réponse associe à chaque stratégie de l’adversaire un ensemble de meilleures réponses, réduit à un point sauf au seuil d’indifférence, où il devient tout l’intervalle $[0,1]$. Un équilibre de Nash est un point fixe du couple des deux correspondances, et c’est l’existence d’un tel point fixe que garantit le théorème de Nash.</p>')));
     // question 4 : Pareto
     const paretoDom = (i, j) => { for (let k = 0; k < nl; k++) for (let l = 0; l < nc; l++) if (A[k][l] >= A[i][j] && B[k][l] >= B[i][j] && (A[k][l] > A[i][j] || B[k][l] > B[i][j])) return [k, l]; return null; };
     const t4 = purs.map(([i, j]) => { const d = paretoDom(i, j); return d ? `L’équilibre (${S1[i]}, ${S2[j]}) n’est pas un optimum de Pareto : le profil (${S1[d[0]]}, ${S2[d[1]]}), de gains ${cell(d[0], d[1])}, améliore le sort d’au moins un joueur sans dégrader celui de l’autre.` : `L’équilibre (${S1[i]}, ${S2[j]}) est un optimum de Pareto : aucun autre profil n’améliore le sort d’un joueur sans dégrader celui de l’autre.`; }).join(' ');
     S.push(boite('4. Efficacité', `<p>${t4 || 'Il n’y a pas d’équilibre en stratégies pures à examiner.'}</p>` + methode('<p>L’équilibre de Nash est une notion de stabilité individuelle, et non d’efficacité collective : le dilemme du prisonnier en est l’exemple type, où chacun a intérêt à dévier d’un profil pourtant meilleur pour tous. Lorsque plusieurs équilibres coexistent, la théorie ne dit pas lequel sera joué ; une convention, une communication préalable ou un point focal peuvent les départager.</p>')));
-    S.push(plusLoin('<p>Ces exercices reprennent les situations du cours de théorie des jeux de l’auteur (concurrence publicitaire, choix technologique, lobbying, témoins d’une agression). Les tirs au but au football, étudiés par Chiappori, Levitt et Groseclose (2002) et par Palacios-Huerta (2003), montrent que des joueurs professionnels choisissent leur côté avec les probabilités d’un équilibre en stratégies mixtes.</p>'));
     return { contexte: contexte, tableau: tableau, info: '', questions: questions, corrige: S.join('') };
   }
 };
@@ -2564,10 +2622,27 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
   var vNiv = P.get('niv');
   if (niv && vNiv && Array.prototype.some.call(niv.options, function (o) { return o.value === vNiv; })) niv.value = vNiv;
   function seed() { var s = (disp && disp.textContent || '').trim(); return /^\d+$/.test(s) ? s : (inp && inp.value || '').trim(); }
+  /* autres réglages du générateur (type d'option, nombre de pas, cas étudié…) : listes reprises dans la barre de la page,
+     à côté du numéro (demandes de l'auteur, 18 décembre 2026, 1 h 04 à 1 h 09) */
+  var hdr = document.querySelector('header');
+  var opts = hdr ? Array.prototype.filter.call(hdr.querySelectorAll('select'), function (s) { return s.id && s.id !== 'opt-niveau'; }) : [];
+  opts.forEach(function (s) { var v = P.get('o_' + s.id); if (v !== null && Array.prototype.some.call(s.options, function (o) { return o.value === v; })) s.value = v; });
+  function libelle(s) {
+    var g = s.closest('.ctrl-g'), l = g && g.querySelector('.ctrl-lbl'), t = l ? l.textContent : '';
+    if (!t) { var lab = document.querySelector('label[for="' + s.id + '"]') || s.closest('label'); t = lab ? lab.textContent : (s.getAttribute('aria-label') || ''); }
+    return t.replace(/\s*:\s*$/, '').replace(/\s+/g, ' ').trim();
+  }
+  /* paramètres numériques (structure juridique, par exemple) : le bloc « Modifier les paramètres » reste dans le cadre, en tête */
+  function parametresNumeriques() {
+    if (!hdr || !hdr.querySelector('input[type="number"]:not(#seed-input)')) return;
+    var det = hdr.querySelector('details.kit-params'), main = document.querySelector('main');
+    if (det && main && det.parentNode !== main) main.insertBefore(det, main.firstChild);
+  }
   function envoyer(m) { if (window.parent !== window) { try { window.parent.postMessage(m, '*'); } catch (e) { } } }
   function annoncer() {
     var m = { kitPret: 1, kitSeed: seed() };
     if (niv) { m.kitNiveaux = Array.prototype.map.call(niv.options, function (o) { return [o.value, o.textContent.trim()]; }); m.kitNivVal = niv.value; }
+    if (opts.length) m.kitOpts = opts.map(function (s) { return { id: s.id, lab: libelle(s), opts: Array.prototype.map.call(s.options, function (o) { return [o.value, o.textContent.replace(/\s+/g, ' ').trim()]; }), val: s.value }; });
     envoyer(m);
   }
   window.addEventListener('message', function (ev) {
@@ -2578,10 +2653,20 @@ root.DocxExport = { build: buildDocx, mathmlToOmml: mathmlToOmml, zip: zip, _W: 
       if (inp) inp.value = seed();
       if (typeof generateExercise === 'function') generateExercise(false);
     }
+    if (d.kitOpt && d.kitOpt.length === 2) {
+      var so = document.getElementById(d.kitOpt[0]);
+      if (so && opts.indexOf(so) >= 0) {
+        so.value = d.kitOpt[1];
+        try { so.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) { }
+        if (inp) inp.value = seed();
+        if (typeof generateExercise === 'function') generateExercise(false);
+      }
+    }
     if (d.kitPdf && typeof openPdfModal === 'function') openPdfModal();
     if (d.kitWord && typeof exportWord === 'function') exportWord();
   });
-  if (document.readyState === 'complete') setTimeout(annoncer, 200); else window.addEventListener('load', function () { setTimeout(annoncer, 200); });
+  if (document.readyState === 'complete') setTimeout(function () { parametresNumeriques(); annoncer(); }, 200);
+  else window.addEventListener('load', function () { setTimeout(function () { parametresNumeriques(); annoncer(); }, 200); });
   var tg = document.getElementById('toggle-btn'), sc = document.getElementById('sol-card');
   function etiquette() { if (!tg) return; var t = (sc && sc.classList.contains('visible') ? '\u25BE ' : '\u25B8 ') + 'Corrigé'; if (tg.textContent !== t) tg.textContent = t; }
   if (tg && window.MutationObserver) {

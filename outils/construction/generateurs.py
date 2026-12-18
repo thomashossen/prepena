@@ -285,10 +285,27 @@ BARRE_JS = r"""
   var vNiv = P.get('niv');
   if (niv && vNiv && Array.prototype.some.call(niv.options, function (o) { return o.value === vNiv; })) niv.value = vNiv;
   function seed() { var s = (disp && disp.textContent || '').trim(); return /^\d+$/.test(s) ? s : (inp && inp.value || '').trim(); }
+  /* autres réglages du générateur (type d'option, nombre de pas, cas étudié…) : listes reprises dans la barre de la page,
+     à côté du numéro (demandes de l'auteur, 18 décembre 2026, 1 h 04 à 1 h 09) */
+  var hdr = document.querySelector('header');
+  var opts = hdr ? Array.prototype.filter.call(hdr.querySelectorAll('select'), function (s) { return s.id && s.id !== 'opt-niveau'; }) : [];
+  opts.forEach(function (s) { var v = P.get('o_' + s.id); if (v !== null && Array.prototype.some.call(s.options, function (o) { return o.value === v; })) s.value = v; });
+  function libelle(s) {
+    var g = s.closest('.ctrl-g'), l = g && g.querySelector('.ctrl-lbl'), t = l ? l.textContent : '';
+    if (!t) { var lab = document.querySelector('label[for="' + s.id + '"]') || s.closest('label'); t = lab ? lab.textContent : (s.getAttribute('aria-label') || ''); }
+    return t.replace(/\s*:\s*$/, '').replace(/\s+/g, ' ').trim();
+  }
+  /* paramètres numériques (structure juridique, par exemple) : le bloc « Modifier les paramètres » reste dans le cadre, en tête */
+  function parametresNumeriques() {
+    if (!hdr || !hdr.querySelector('input[type="number"]:not(#seed-input)')) return;
+    var det = hdr.querySelector('details.kit-params'), main = document.querySelector('main');
+    if (det && main && det.parentNode !== main) main.insertBefore(det, main.firstChild);
+  }
   function envoyer(m) { if (window.parent !== window) { try { window.parent.postMessage(m, '*'); } catch (e) { } } }
   function annoncer() {
     var m = { kitPret: 1, kitSeed: seed() };
     if (niv) { m.kitNiveaux = Array.prototype.map.call(niv.options, function (o) { return [o.value, o.textContent.trim()]; }); m.kitNivVal = niv.value; }
+    if (opts.length) m.kitOpts = opts.map(function (s) { return { id: s.id, lab: libelle(s), opts: Array.prototype.map.call(s.options, function (o) { return [o.value, o.textContent.replace(/\s+/g, ' ').trim()]; }), val: s.value }; });
     envoyer(m);
   }
   window.addEventListener('message', function (ev) {
@@ -299,10 +316,20 @@ BARRE_JS = r"""
       if (inp) inp.value = seed();
       if (typeof generateExercise === 'function') generateExercise(false);
     }
+    if (d.kitOpt && d.kitOpt.length === 2) {
+      var so = document.getElementById(d.kitOpt[0]);
+      if (so && opts.indexOf(so) >= 0) {
+        so.value = d.kitOpt[1];
+        try { so.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) { }
+        if (inp) inp.value = seed();
+        if (typeof generateExercise === 'function') generateExercise(false);
+      }
+    }
     if (d.kitPdf && typeof openPdfModal === 'function') openPdfModal();
     if (d.kitWord && typeof exportWord === 'function') exportWord();
   });
-  if (document.readyState === 'complete') setTimeout(annoncer, 200); else window.addEventListener('load', function () { setTimeout(annoncer, 200); });
+  if (document.readyState === 'complete') setTimeout(function () { parametresNumeriques(); annoncer(); }, 200);
+  else window.addEventListener('load', function () { setTimeout(function () { parametresNumeriques(); annoncer(); }, 200); });
   var tg = document.getElementById('toggle-btn'), sc = document.getElementById('sol-card');
   function etiquette() { if (!tg) return; var t = (sc && sc.classList.contains('visible') ? '\u25BE ' : '\u25B8 ') + 'Corrigé'; if (tg.textContent !== t) tg.textContent = t; }
   if (tg && window.MutationObserver) {
@@ -378,6 +405,10 @@ SOBRE_CSS = """
 :root:root:root body #question-text, :root:root:root body #question-text p { font-style: normal !important; }
 /* interligne constant malgré les exposants (1er, XXIe, no) : l'exposant ne doit pas agrandir sa ligne
    (demande de l'auteur, 17 décembre 2026, 23 h 50) */
+/* légendes en petit sans empattement sous les tableaux et graphiques : de l'air avant le texte qui suit, et blocs titrés
+   (« Dossier 1 », « Dossier 2 »…) mieux séparés (demandes de l'auteur, 18 décembre 2026, 0 h 53 et 0 h 55) */
+:root:root:root body p[style*="color:var(--text-muted)"][style*="font-style:italic"], :root:root:root body .table-caption { margin-bottom: 1.3rem !important; }
+:root:root:root body .calc-box:not(.kn):not(.kl):not(:first-child) { margin-top: 2.2rem !important; }
 :root:root:root body sup { font-size: .72em !important; line-height: 0 !important; vertical-align: baseline !important; position: relative !important; top: -.48em !important; }
 /* « Pour aller plus loin » en rouge du site, comme « ▸ Corrigé » (demande de l'auteur, 17 décembre 2026, 21 h 48) */
 :root:root:root body main .persp-box .sol-sub, :root:root:root body .persp-box > .sol-sub { color: #8A1E2C !important; }

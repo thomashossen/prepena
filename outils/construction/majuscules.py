@@ -26,6 +26,8 @@ R_DOM = re.compile(r"\b(ministères?|ministres?|Ministères?|Ministres?)" + ESP 
 # particules françaises seulement : les particules flamandes ou néerlandaises gardent leur capitale (De Grauwe, De Loecker)
 NOMS_FR = r"(?:Gaulle|La Brosse|La Raudière|Sèze|Singly|Larosière|Villepin|Tocqueville|Gouges|Boisguilbert|Montchrestien|Gournay|Galhau)\b"
 R_PART = re.compile(r"([a-zà-ÿ,;(’'] " + TAGS_SANS_ITAL + r")De (?=" + NOMS_FR + r")")
+# particule allemande « von » : minuscule dans le corps de la phrase (« selon von Stackelberg (1934) »)
+R_VON = re.compile(r"([a-zà-ÿ,;(’'] " + TAGS_SANS_ITAL + r")Von (?=[A-ZÀ-Ý])")
 FIXES = [
     (re.compile(r"Assemblée Nationale"), "Assemblée nationale"),
     (re.compile(r"\b([Pp]réfet|[Pp]réfecture|[Pp]réfets|[Pp]réfectures|[Oo]fficiers?|[Cc]ommissaires?|[Cc]oncours|[Dd]irecteur|[Ll]ieutenants?) de Police\b"), r"\1 de police"),
@@ -68,6 +70,7 @@ def corriger(s, compte=None):
         return m.group(1) + ' ' + m.group(2) + m.group(3) + m.group(4).upper() + m.group(5)
     s = R_DOM.sub(dom, s)
     s = R_PART.sub(lambda m: m.group(1) + 'de ', s)
+    s = R_VON.sub(lambda m: m.group(1) + 'von ', s)
     s = R_BLOC.sub(lambda m: m.group(1) + m.group(2)[0].upper() + m.group(2)[1:], s)
     s = R_BLOC_D.sub(lambda m: m.group(1) + 'D', s)
     s = _phrase(s)

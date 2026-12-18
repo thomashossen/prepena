@@ -465,6 +465,10 @@ html header .ctrls, html.kit-plein body header .ctrls { background: transparent 
 :root:root:root body #question-text, :root:root:root body #question-text p { font-style: normal !important; }
 /* interligne constant malgré les exposants (1er, XXIe, no) : l'exposant ne doit pas agrandir sa ligne
    (demande de l'auteur, 17 décembre 2026, 23 h 50) */
+/* légendes en petit sans empattement sous les tableaux et graphiques : de l'air avant le texte qui suit, et blocs titrés
+   (« Dossier 1 », « Dossier 2 »…) mieux séparés (demandes de l'auteur, 18 décembre 2026, 0 h 53 et 0 h 55) */
+:root:root:root body p[style*="color:var(--text-muted)"][style*="font-style:italic"], :root:root:root body .table-caption { margin-bottom: 1.3rem !important; }
+:root:root:root body .calc-box:not(.kn):not(.kl):not(:first-child) { margin-top: 2.2rem !important; }
 :root:root:root body sup { font-size: .72em !important; line-height: 0 !important; vertical-align: baseline !important; position: relative !important; top: -.48em !important; }
 /* « Pour aller plus loin » en rouge du site, comme « ▸ Corrigé » (demande de l'auteur, 17 décembre 2026, 21 h 48) */
 :root:root:root body main .persp-box .sol-sub, :root:root:root body .persp-box > .sol-sub { color: #8A1E2C !important; }
