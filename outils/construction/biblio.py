@@ -169,14 +169,33 @@ def _noms(auth):
                     break
             last, first = ' '.join(w[idx:]), ' '.join(w[:idx])
         last, first = texte(last), texte(first)
-        ini = ' '.join(x[0] + '.' if not x.endswith('.') else x for x in re.split(r'[\s]+', first) if x and x[0].isalpha())
-        ini = re.sub(r'(\w)\.-(\w)', r'\1.-\2.', ini)
-        if '-' in first and ini:
-            ini = '-'.join(y[0] + '.' for y in first.split('-') if y)
+        # Initiale du seul premier prénom (les initiales des prénoms suivants sont omises pour que chaque auteur soit cité
+        # partout sous la même forme : « Hossen, T. » et non tantôt « Hossen, T. P. ») ; un prénom composé garde ses deux
+        # initiales (« J.-P. »). Lot A6, 18/12/2026.
+        prem = next((x for x in re.split(r'[\s]+', first) if x and x[0].isalpha()), '')
+        if '-' in prem.strip('.'):
+            ini = '-'.join(y[0] + '.' for y in prem.split('-') if y and y[0].isalpha())
+        else:
+            ini = (prem[0] + '.') if prem and not re.fullmatch(r'[A-ZÀ-ÖØ-Ý][a-z]?\.', prem) else prem
         if jr:
             ini = ini + ', ' + texte(jr)
         res.append((last, ini, False))
     return res
+
+
+_INI = r'[A-ZÀ-ÖØ-Ý][a-z]?\.'
+
+
+def initiale_unique(h):
+    """Dans la partie auteurs d'une notice APA (avant « (année »), ne garde que l'initiale du premier prénom :
+    « Hossen, T. P. et Gauthier, T. » → « Hossen, T. et Gauthier, T. » ; « J.-P. » est conservé."""
+    m = re.search(r'\((?:\d{4}|s\. d\.)', h)
+    if not m:
+        return h
+    a, r = h[:m.start()], h[m.start():]
+    a = re.sub(r'(,\s+' + _INI + r'(?:-' + _INI + r')?)(?:\s*' + _INI + r')+(?=[\s,&;)]|$)', r'\1', a)
+    a = re.sub(r'\b(' + _INI + r')(?:\s+' + _INI + r')+(?=\s+[A-ZÀ-ÖØ-Ý][a-zà-ÿ])', r'\1', a)   # « J. M. Keynes »
+    return a + r
 
 
 def lettre_apa(i):

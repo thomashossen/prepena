@@ -4084,3 +4084,30 @@ def appliquer(bib):
             e['author'] = '{Ministère de l’Économie}'
 # coquille du titre (Faciléco)
 CORRECTIONS_LOT_A4['MEF2012'] = {'title': 'Faciléco : les fonctions de l’entreprise'}
+
+# Lot A6 (18/12/2026) : doublons masqués par des variantes de forme (initiales, majuscules, lien PDF ou DOI) dans la bibliographie
+# générale ; on garde la notice éditeur (DOI ou page officielle). Guillaumin : l'ouvrage Dunod ISBN 9782100793259 (Macroéconomie,
+# collection Licence) est de Cyriac Guillaumin et paru le 2 septembre 2020 (fiche éditeur/distributeur), non de « Guillaume » en 2018.
+CLES_FUSIONNEES.update({
+    'UE2022Reg1854': 'ReglementUE2022Energie',
+    'dixitpindyck1994': 'DixitPindyck1994',
+    'gawer2014': 'gawercusumano2014',
+    'Guth1982': 'GuthSchmittbergerSchwarze1982',
+    'DuEtAl2018': 'DuTepperVerdelhan2018',
+    'wright1936': 'Wright1936',
+    'ISA95Std': 'ISA95',
+    'FranceStrategie2023FiscaliteCapital': 'FranceStrategie2023ISF',
+})
+CORRECTIONS_LOT_A6 = {
+    'Guillaumin2019': {'author': 'Guillaumin, Cyriac', 'year': '2020', 'address': 'Paris'},
+    'Guillaumin2019b': {'author': 'Guillaumin, Cyriac', 'year': '2020', 'address': 'Paris'},
+    'Guillaumin2020': {'author': 'Guillaumin, Cyriac'},
+}
+_appliquer_avant_lot_a6 = appliquer
+
+
+def appliquer(bib):
+    _appliquer_avant_lot_a6(bib)
+    for k, ch in CORRECTIONS_LOT_A6.items():
+        if k in bib.ent:
+            bib.ent[k].update(ch)

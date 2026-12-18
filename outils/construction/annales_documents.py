@@ -50,6 +50,9 @@ REFS = [
      'Bureau, B., Duquerroy, A., Giorgi, J., Lé, M., Scott, S. et Vinas, F. (2021, juillet). L’impact de la crise sanitaire sur la situation financière '
      'des entreprises en 2020 : une analyse sur données individuelles. Banque de France, <em>Document de travail</em>, 824 (extraits). Accessible sur '
      'https://www.banque-france.fr/fr/publications-et-statistiques/publications/limpact-de-la-crise-sanitaire-sur-la-situation-financiere-des-entreprises-en-2020-une-analyse-sur'),
+    (r'humanitaire/1410',
+     'Chojnicki, X. (2012, novembre). Idées reçues sur l’immigration : une lecture économique. <em>Humanitaire. Enjeux, pratiques, '
+     'débats</em>, 33. https://journals.openedition.org/humanitaire/1410'),
     (r'revue-d-economie-politique-2001-4',
      'Jayet, H., Ragot, L. et Rajaonarison, D. (2001). L’immigration : quels effets économiques ? <em>Revue d’économie politique</em>, 111(4), '
      '565–596. https://doi.org/10.3917/redp.114.0565'),
@@ -84,6 +87,21 @@ REFS = [
 ]
 _REFS = [(re.compile(m), r) for m, r in REFS]
 
+# Références rétablies document par document (clef « épreuve#k ») : dans les énoncés des CB2 2027 INET interne et INSP, les textes
+# des documents 3 à 5 ne correspondent pas aux références qui les annoncent (vérifié sur les sources en ligne le 18 décembre 2026) :
+# le document 3 reproduit Le Labo de l’ESS (2021, tome 2), le document 4 la page du CCFD-Terre Solidaire, le document 5 l’article de
+# Gonçalves, Morganti et Blanquart (2014) ; le texte de l’étude PIPAME n’y figure pas. Le passage du document 2 n’a pas été retrouvé.
+_LABO = 'Le Labo de l’ESS (2021). Les circuits courts économiques et solidaires. https://www.lelabo-ess.org/system/files/2021-01/cc_tome_2_vf_web.pdf'
+_CCFD = 'CCFD-Terre Solidaire (2024, 28 août, dernière mise à jour). Le circuit court, un élément essentiel de la souveraineté alimentaire. Page thématique « Circuits courts : équité et qualité ».'
+_GONC = 'Gonçalves, A., Morganti, E. et Blanquart, C. (2014). Alimenter les villes par les circuits courts : le défi de la conciliation des politiques publiques et des logiques d’acteurs. <em>Géocarrefour</em>, 89(4).'
+REFS_DOC = {}
+for _e in ('inet-int-cb2-2027', 'insp-cb2-2027'):
+    REFS_DOC[_e + '#2'] = (_LABO + ' (extrait attribué par l’énoncé à ce document ; le passage n’y a pas été retrouvé, source à confirmer)', None)
+    REFS_DOC[_e + '#3'] = (_LABO, None)
+    REFS_DOC[_e + '#4'] = (_CCFD, 'https://ccfd-terresolidaire.org/combat/souverainete-alimentaire/circuit-court/')
+    REFS_DOC[_e + '#5'] = (_GONC, 'https://journals.openedition.org/geocarrefour/9581')
+
+
 # Corrections de contenu avérées : (clef de document « id#k », texte exact, remplacement)
 CONTENU = [
     # Le graphique (source : Citepa, Secten 2022) montre les émissions territoriales par secteur, non l'empreinte carbone (604 Mt en 2021, SDES).
@@ -102,16 +120,17 @@ def _chimie(t):
 
 def ref(r):
     """Référence corrigée (motif connu), sinon nettoyée : fragments de texte surligné, adresse répétée."""
+    import biblio as _bb
     for m, nouv in _REFS:
         if m.search(r):
-            return nouv
+            return _bb.initiale_unique(nouv)
     r = re.sub(r'#(?::~:|%3A~%3A)text\S*', '', r)
     r = re.sub(r'(https?://\S+)\s+\1', r'\1', r)
     def double(m):
         u, v = m.group(1), m.group(2)
         return v if v.startswith(u) else (u if u.startswith(v) else m.group(0))
     r = re.sub(r'(https?://\S+)\s+(https?://\S+)', double, r)
-    return r
+    return _bb.initiale_unique(r)
 
 
 # ---------------------------------------------------------------- mise en forme des documents reproduits
@@ -490,7 +509,10 @@ def deplacer_notes(docs):
 def traiter(d, cle=''):
     """Copie du document avec référence corrigée et corps nettoyé."""
     d = dict(d)
-    if d.get('ref'):
+    d['_cle'] = cle
+    if cle in REFS_DOC:
+        d['ref'], d['lien'] = REFS_DOC[cle]
+    elif d.get('ref'):
         d['ref'] = ref(d['ref'])
     if d.get('ouvert') and d.get('html'):
         d['html'] = nettoyer(d['html'], cle)

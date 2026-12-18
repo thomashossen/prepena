@@ -442,14 +442,383 @@ RESUMES = [
         "nationales, valeurs manquantes, données de crimes déclarés sensibles aux pratiques policières et aux préjugés (qui peuvent "
         "accroître le signalement des faits commis par des immigrés), définitions différentes des infractions selon les pays.",
     ]),
+    # ------------------------------------------------------------------ INET interne 2027, CB1 : fraude et redistribution
+    (r'Lutte contre la fraude fiscale, une nouvelle année record', [
+        "Ce communiqué du syndicat Solidaires Finances publiques, publié le 24 février 2023, réagit à l’annonce par Gabriel Attal, "
+        "alors ministre des Comptes publics, d’un montant record de 14,6 milliards d’euros mis en recouvrement au titre de la fraude "
+        "fiscale en 2022, dont 9 milliards concernant les entreprises et 2,2 milliards la TVA. Le syndicat regrette de ne pas disposer "
+        "des chiffres détaillés ni du rapport d’activité de l’administration, et formule plusieurs réserves.",
+        "D’abord, il s’agit de montants mis en recouvrement, non de sommes effectivement encaissées par l’État. Ensuite, les lois "
+        "Essoc et « fraude » de 2018 ont développé les règlements transactionnels entre administration et entreprises : ils permettent "
+        "de récupérer une partie des montants, mais au prix de pertes importantes pour les finances publiques et d’une inégalité de "
+        "traitement entre contribuables. Par ailleurs, la hausse des redressements de TVA serait en partie mécanique, le nombre "
+        "d’entreprises assujetties étant passé d’environ 6,0 millions en 2018 à 7,6 millions en 2021 ; le Conseil des prélèvements "
+        "obligatoires relève même une baisse des droits de TVA rappelés, les encaissements de 2021 étant inférieurs de 15 % à ceux de "
+        "2018.",
+        "Le syndicat conteste aussi l’apport de l’intelligence artificielle : en 2021, les contrôles programmés par l’exploration de "
+        "données représentaient 45 % des contrôles mais à peine 9 % des redressements, ce qui plaide selon lui pour l’expertise des "
+        "agents et leur connaissance du tissu fiscal local. La facturation électronique ne réglerait pas la fraude à la TVA et pose déjà "
+        "des difficultés (plateformes privées, sous-effectifs, inquiétudes sur le contrôle).",
+        "Enfin, Solidaires reproche au Gouvernement de cibler d’abord la fraude sociale, qui relève surtout du travail non déclaré et "
+        "vise des populations précaires. Selon un rapport de l’Union syndicale Solidaires et d’Attac, elle représenterait 20 à 25 "
+        "milliards d’euros, contre 80 à 100 milliards pour la fraude et l’évasion fiscales selon les estimations du syndicat. Celui-ci "
+        "réclame des moyens humains, juridiques et techniques, avant le nouveau plan anti-fraude annoncé pour avril 2023. Le document, "
+        "militant, invite à distinguer montants notifiés et recouvrés et à discuter les ordres de grandeur de la fraude.",
+    ]),
+    (r'Tax evasion\. Corruptionary', [
+        "Cette fiche du glossaire de Transparency International (2023), traduite, définit deux notions souvent confondues. La fraude "
+        "fiscale consiste à ne pas payer ou à sous-payer illégalement l’impôt, en général par une fausse déclaration ou une absence de "
+        "déclaration : sous-évaluation des revenus, bénéfices ou plus-values, ou surévaluation des déductions. Elle expose à des "
+        "sanctions pénales ou civiles. L’évasion (ou optimisation) fiscale est au contraire légale : elle cherche à réduire l’impôt en "
+        "exploitant une lacune ou une exception des règles, ou une interprétation imprévue du code fiscal, en respectant la lettre de la "
+        "loi mais pas son esprit. L’intention étant difficile à prouver, la frontière entre les deux est souvent floue.",
+        "L’organisation souligne que la fraude est facilitée par des structures d’entreprise complexes et opaques et par la "
+        "dissimulation des propriétaires réels. Elle recommande des registres publics obligatoires des bénéficiaires effectifs des "
+        "sociétés et des fiducies (trusts), afin de suivre plus facilement les flux d’argent illicite. Le document fournit les "
+        "définitions de base pour distinguer fraude, évasion et optimisation, et l’argument de la transparence comme instrument de "
+        "lutte.",
+    ]),
+    # ------------------------------------------------------------------ INET interne 2027, CB2 : circuits courts (voir aussi RESUMES_DOC)
+    (r'Circuits courts alimentaires : enjeux économiques et solidaires', [
+        "Cet extrait d’une note d’analyse du think tank belge Pour la Solidarité (2015) présente l’essor des circuits courts "
+        "alimentaires en Belgique et dans toute l’Europe. Leur intérêt tient à la diversité de leurs formes et des enjeux auxquels ils "
+        "répondent : lutte contre le réchauffement climatique, la pauvreté et le gaspillage, développement de l’économie et de l’emploi "
+        "locaux, apprentissage.",
+        "Le document en donne une définition : un circuit court comporte au plus un intermédiaire entre producteur et consommateur, "
+        "sauf en restauration collective où il peut y en avoir davantage. Il recouvre la vente directe (à la ferme, par cueillette, en "
+        "paniers, en point de vente collectif, sur les marchés, à domicile) et la vente indirecte (restaurants, artisans comme bouchers "
+        "et boulangers, grandes surfaces, épiceries solidaires). La proximité géographique et relationnelle en est un critère essentiel.",
+        "L’économie sociale et solidaire contribue à leur développement, par une démarche participative et démocratique qui répond à la "
+        "fois aux enjeux sociaux, environnementaux et économiques. La note conclut que les débouchés économiques des circuits courts "
+        "sont nombreux mais encore largement sous-exploités, ce qui justifie leur promotion comme instruments de la transition.",
+    ]),
+    (r'Optimiser sa logistique pour faire des économies d’échelle', [
+        "Cet article de l’hebdomadaire L’Action agricole picarde (12 février 2024) présente l’accompagnement proposé par la Chambre "
+        "d’agriculture de la Somme sur la logistique des circuits courts, souvent sous-estimée alors qu’elle pèse lourd en temps et en "
+        "argent. Selon le projet Olico-Seine (2016-2018), une exploitation consacre en moyenne 8 heures par semaine à livrer 16 points de "
+        "vente ; la moitié des agriculteurs enquêtés ne connaissent pas leurs coûts logistiques et un quart ne les estiment "
+        "qu’approximativement. Pour 66 % d’entre eux, les coûts de livraison dépassent la moitié des recettes du trajet, et 60 % ont déjà "
+        "réorganisé leur activité pour les réduire.",
+        "L’article rappelle que la logistique ne se limite pas au transport, à l’emballage et au stockage : elle englobe les flux "
+        "matériels, d’information et financiers. Un maraîcher qui livre lui-même affronte les mêmes enjeux que la grande distribution, à "
+        "petite échelle. Dans la Somme, la logistique des circuits courts est surtout assurée par les producteurs, selon deux schémas : "
+        "en étoile (livraisons au plus près du lieu de production) ou en tournées (plusieurs clients sur un trajet).",
+        "La Chambre propose un diagnostic logistique, à partir de 365 euros hors taxes, en quatre étapes : état des lieux et évaluation "
+        "des coûts, cartographie des points de livraison et coût des tournées, préconisations, suivi un an après. La mutualisation des "
+        "livraisons entre producteurs est encouragée, avec une vigilance réglementaire : transporter les marchandises d’autrui suppose "
+        "en principe la qualification de transporteur, mais l’entraide agricole permet de transporter les produits d’une autre "
+        "exploitation, avec partage des frais et dans un rayon inférieur à 100 km, sous réserve des règles sanitaires, de traçabilité, de "
+        "transport sous température dirigée (ATP) et d’assurance. Un partenariat avec la plateforme La Charrette, réseau social de la "
+        "logistique locale, offre une réduction sur l’abonnement. Le document illustre le poids des coûts logistiques, l’absence "
+        "d’économies d’échelle des petits producteurs et l’intérêt de la mutualisation.",
+    ]),
+    # ------------------------------------------------------------------ INET interne 2027, CB4 : ajustement budgétaire
+    (r'2025 Article IV Mission Concluding Statement', [
+        "Cet extrait de la déclaration de fin de mission du FMI sur la France (consultation au titre de l’article IV, 22 mai 2025) "
+        "salue l’engagement du Gouvernement de ramener le déficit public sous 3 % du PIB d’ici 2029, à condition qu’il repose sur des "
+        "mesures crédibles et sur la poursuite des réformes structurelles favorables à la productivité.",
+        "Les services du FMI recommandent un effort structurel concentré en début de période, de 1,1 point de PIB en 2026, puis "
+        "d’environ 0,9 point par an à moyen terme, ce qui rejoint les plans des autorités et permettrait de sortir de la procédure pour "
+        "déficit excessif fin 2029. Selon leur analyse de soutenabilité, cette trajectoire réduirait nettement les risques, le solde "
+        "primaire stabilisant la dette étant atteint en 2027.",
+        "Le FMI met en garde contre un ajustement fondé sur les impôts : le taux de prélèvements français étant parmi les plus élevés "
+        "de l’Union européenne, un assainissement durable par la fiscalité, de l’ampleur requise, pèserait sur la confiance des "
+        "entreprises, la consommation et la croissance potentielle. Les mesures fiscales devraient plutôt réduire les dépenses fiscales "
+        "inefficaces et lutter contre l’évasion, en améliorant l’équité ; des recettes exceptionnelles et temporaires peuvent aider à "
+        "amorcer l’effort. L’essentiel doit venir de la maîtrise et de l’efficacité des dépenses, à tous les niveaux (État, sécurité "
+        "sociale, collectivités locales), en préservant l’investissement favorable à la croissance et les plus vulnérables. Enfin, les "
+        "réformes structurelles soutiennent l’assainissement : une hausse de 0,3 point de la croissance potentielle réduirait à long "
+        "terme la dette publique de près de 10 points de PIB. Le document illustre la doctrine d’une consolidation par la dépense, "
+        "graduelle mais précoce.",
+    ]),
+    (r'Études économiques de l’OCDE : France 2024', [
+        "Cet extrait de l’Étude économique de l’OCDE sur la France (juillet 2024) plaide pour une réduction plus nette de la dette "
+        "publique par la maîtrise de la dépense. La France est le pays de l’OCDE où les dépenses publiques sont les plus élevées "
+        "rapportées au PIB, et elles dépassent la moyenne dans toutes les grandes catégories sauf l’éducation. L’OCDE recommande de "
+        "contenir la masse salariale publique, de rationaliser la protection sociale et la santé, les dépenses des collectivités "
+        "locales et les dépenses fiscales, de veiller à ce que les dépenses de retraite restent compatibles avec la baisse de la dette, "
+        "de rendre contraignantes les lois de programmation des finances publiques et d’appliquer pleinement les conclusions des revues "
+        "de dépenses. Les marges dégagées financeraient l’éducation, le numérique et la transition écologique.",
+        "Les projections sont préoccupantes : même si le déficit primaire passait de 3,9 % du PIB en 2023 à 0,5 % en 2030 et restait à "
+        "ce niveau, la dette atteindrait 150 % du PIB en 2060, voire près de 170 % si les taux d’intérêt montaient davantage que prévu ; "
+        "le Gouvernement vise pour sa part un solde primaire de −0,3 % du PIB en 2027. L’orientation budgétaire, expansionniste en 2023, "
+        "le resterait jusqu’en 2025 avec un assainissement de 1,6 point de PIB sur deux ans, rythme jugé approprié tant que le PIB reste "
+        "inférieur à son potentiel.",
+        "Les recommandations portent aussi sur la fiscalité, réduire celle du travail et supprimer les impôts de production distorsifs "
+        "une fois l’équilibre retrouvé, en basculant vers des assiettes larges et la fiscalité environnementale, et sur la productivité : "
+        "diffusion du numérique, baisse des obstacles réglementaires élevés, concurrence dans les services et soutien à l’innovation. "
+        "Le document résume la position des organisations internationales en faveur d’un ajustement graduel par la dépense, combiné à "
+        "des réformes de croissance.",
+    ]),
+    # ------------------------------------------------------------------ INET interne 2027, CB5 : immigration
+    (r'Chojnicki, X\., Docquier, F\. et Ragot|Chojni ?cki, Frédéric', [
+        "Cet extrait d’un article de Xavier Chojnicki, Frédéric Docquier et Lionel Ragot (<em>Revue économique</em>, 2005) utilise un "
+        "modèle d’équilibre général calculable pour évaluer si l’immigration peut alléger le coût du vieillissement en France, sur la "
+        "période 2000-2100. Le modèle intègre les finances publiques, les marchés du travail et du capital et les choix éducatifs.",
+        "Dans le scénario de référence (36 000 immigrés nets de plus de 15 ans par an), la part des immigrés passe de 8,5 % de la "
+        "population en 2000 à 5,8 % en 2100 ; leur qualification progresse (15,6 % de diplômés du supérieur en 2000, plus de 28 % en "
+        "2100) mais reste inférieure à celle des natifs. Allongement de la vie, faible fécondité et vieillissement des générations du "
+        "baby-boom font baisser la population d’âge actif dès 2010 et doubler le ratio de dépendance entre 2000 et 2050. Les transferts "
+        "publics passeraient de 32,4 % à environ 36 % du PIB en 2060, les pensions de 11,6 % à 15,1 % du PIB en 2040, et le taux de "
+        "prélèvement sur les salaires de 41,3 % à 49,5 % en 2060 pour stabiliser la dette ; le PIB par habitant continue néanmoins de "
+        "croître grâce au progrès technique et à la hausse des qualifications.",
+        "Une première variante, l’« immigration de remplacement », stabilise la population active à son niveau de 2010 : il faudrait "
+        "multiplier presque par quatre les entrées nettes (133 000 par an vers 2010-2020, 160 000 en 2040, environ 100 000 ensuite), la "
+        "part des immigrés atteignant 12,3 % en 2050 et la population étant supérieure de 21,5 % en 2100. Le ratio de dépendance ne "
+        "baisse que de 3,8 points en 2050, contre une hausse de 16 points due au vieillissement ; les transferts reculent de 0,5 à 0,9 "
+        "point de PIB et le taux de prélèvement de 1 à 1,5 point, soit environ un tiers du coût du vieillissement. Une seconde variante, "
+        "l’« immigration choisie », donne aux nouveaux venus la structure de qualification des natifs : le capital humain par travailleur "
+        "augmente de 1,6 % en 2050 et le gain fiscal est un peu plus fort à moyen terme (0,2 à 0,3 point), mais s’inverse après 2060, "
+        "la fécondité plus faible et la longévité plus élevée des qualifiés l’emportant.",
+        "Les auteurs concluent que l’immigration ne réduit le fardeau fiscal du vieillissement que de moins d’un tiers, au prix de flux "
+        "très importants et d’une forte transformation démographique. Les natifs gagnent toutefois en bien-être dans les deux variantes, "
+        "de 1 à 2 % pour les générations nées après 2000, quel que soit leur niveau de qualification.",
+    ]),
+    (r'humanitaire/1410|Idées reçues sur l’immigration', [
+        "Dans cet article publié en 2012 dans la revue <em>Humanitaire</em>, l’économiste Xavier Chojnicki confronte aux données "
+        "plusieurs idées reçues sur l’immigration, au sortir d’une campagne électorale où celle-ci était accusée d’aggraver chômage et "
+        "déficits. La France accueillerait chaque année environ 200 000 migrants, soit 3,1 pour mille de sa population, l’un des taux les "
+        "plus faibles de l’OCDE après le Japon. Le solde migratoire, qui tient compte des départs, est plus parlant : passé d’environ "
+        "40 000 personnes par an en 1990 à 100 000 en 2003-2004, il était redescendu à 75 000 en 2010, soit 1,2 pour mille. Au recensement "
+        "de 2008, la France comptait 5,2 millions d’immigrés (8,4 % de la population), bien moins que l’Australie (21,9 %), le Canada, "
+        "l’Espagne, les États-Unis ou l’Allemagne (13,1 %) ; l’immigration n’expliquerait qu’environ 20 % de la croissance de la "
+        "population, le solde naturel faisant le reste.",
+        "Sur le marché du travail, l’auteur rappelle que l’effet de l’immigration est très modéré. Le raisonnement simple, qui voit "
+        "dans l’immigration un choc d’offre faisant baisser les salaires ou monter le chômage en cas de rigidités, néglige la "
+        "complémentarité entre immigrés et natifs, les effets sur la demande et l’investissement ; la concurrence s’exerce surtout entre "
+        "anciennes et nouvelles vagues d’immigrés.",
+        "Quant aux finances publiques, l’idée d’un coût élevé repose sur la plus faible qualification, le chômage et la taille des "
+        "familles des immigrés ; mais leur concentration aux âges actifs (55 % ont entre 25 et 55 ans, contre 40 % de la population) "
+        "compense ce surcoût : leur contribution nette au budget public était positive en 2005, d’environ 3,9 milliards d’euros, mais "
+        "inférieure à 0,5 % du PIB. Ni un durcissement ni une ouverture de la politique migratoire ne résoudraient donc les déficits, "
+        "le chômage ou le vieillissement.",
+        "L’auteur plaide pour « désinstrumentaliser » l’immigration et pour un débat apaisé, par exemple au sein d’un organe indépendant, "
+        "en tirant les leçons des politiques sélectives étrangères et de l’échec français opposant immigration « choisie » et « subie ». "
+        "Il souligne les difficultés d’intégration (chômage des immigrés deux fois plus élevé) et conclut que l’économie ne permet pas de "
+        "définir un « bon » niveau d’immigration : le défi tient autant aux politiques d’intégration qu’aux politiques migratoires.",
+    ]),
+    # ------------------------------------------------------------------ INET interne 2027, CB6 : régulation des cryptoactifs
+    (r'l’AMF veut harmoniser le PSAN', [
+        "Cet article du Journal du Coin (août 2023) annonce le durcissement des règles françaises applicables aux prestataires de "
+        "services sur actifs numériques (PSAN) pour les aligner sur le règlement européen MiCA. Les conditions d’enregistrement sont déjà "
+        "exigeantes et l’agrément, plus strict, n’avait été obtenu que par Forge, filiale de la Société Générale. Le 10 août 2023, "
+        "l’Autorité des marchés financiers a publié des modifications du livre VII de son règlement général pour aligner, dès le 1er "
+        "janvier 2024, les obligations des PSAN agréés sur celles des prestataires de services sur crypto-actifs prévues par MiCA, "
+        "applicable aux émetteurs de stablecoins à partir de juin 2024.",
+        "L’enregistrement devient « renforcé » : dispositifs de sécurité et de contrôle interne, gestion des conflits d’intérêts, "
+        "information claire et non trompeuse, tarifs publics, séparation des actifs des clients et de ceux de l’entreprise, interdiction "
+        "d’utiliser les avoirs des clients sans leur accord exprès, convention écrite avec les clients, système informatique résilient. "
+        "Les entreprises enregistrées avant le 1er janvier 2024 bénéficient d’une clause d’antériorité (« clause du grand-père ») ; "
+        "l’enregistrement renforcé devient obligatoire pour les nouveaux acteurs qui fournissent l’un des quatre services concernés.",
+        "L’auteur souligne que la mise en conformité sera plus lourde pour les entreprises, mais qu’elles disposent au moins de textes "
+        "législatifs clairs, contrairement aux États-Unis où la SEC agirait au cas par cas sans cadre réglementaire précis. Le document "
+        "montre le passage d’une régulation nationale pionnière (loi Pacte) à une harmonisation européenne.",
+    ]),
+    (r'l’AMF prête à accélérer sur l’obligation de l’agrément', [
+        "Cet article de La Tribune (janvier 2023) rapporte les vœux de l’Autorité des marchés financiers, dont la présidente, "
+        "Marie-Anne Barbat-Layani, veut en finir avec le « laisser-faire » observé chez certaines plateformes de crypto-actifs, tout en "
+        "restant ouverte à l’innovation. Le contexte est celui de la faillite de FTX, qui a révélé des montages frauduleux et une "
+        "pyramide de Ponzi, et de la chute du bitcoin, passé de plus de 65 000 dollars en 2021 à environ 16 000 dollars.",
+        "Sous la loi Pacte, seul l’enregistrement est obligatoire pour les PSAN ; l’agrément, plus protecteur pour les investisseurs, est "
+        "facultatif et long à obtenir : une cinquantaine d’acteurs sont enregistrés, aucun n’est agréé. Le règlement MiCA rendra "
+        "l’agrément obligatoire dans l’Union en 2024, échéance jugée trop lointaine par des parlementaires qui veulent l’anticiper ; "
+        "l’AMF soutient l’amendement du sénateur Hervé Maurey en ce sens. La présidente de la BCE, Christine Lagarde, souhaite déjà un "
+        "« MiCA 2 » pour couvrir les angles morts du premier texte.",
+        "L’article évoque aussi la taxation des revenus des particuliers et des nouvelles plateformes, et la crainte des entrepreneurs "
+        "d’être désavantagés face à des pays moins exigeants, au point de s’y installer. Il souligne ainsi la tension entre protection des "
+        "investisseurs et compétition entre États pour attirer le secteur.",
+    ]),
+    (r'régulation et de l’imposition des cryptomonnaies une priorité', [
+        "Cet article des Échos (décembre 2022) décrit la vague de régulation et de taxation des cryptoactifs après l’effondrement de "
+        "FTX. L’Italie de Giorgia Meloni prévoit de taxer à 26 % les plus-values en cryptomonnaies supérieures à 2 000 euros, alors "
+        "qu’elle les imposait jusque-là comme des devises, à moins de 10 % ; 2,3 % des Italiens détiendraient des cryptomonnaies, contre "
+        "3,3 % des Français. Le Portugal, réputé favorable au secteur, veut taxer à 28 % les gains de court terme ; l’Inde impose depuis "
+        "avril 30 % sur les gains et 1 % de retenue à la source sur chaque transaction ; Israël étudie la création d’un régulateur et "
+        "une taxation des avoirs détenus à l’étranger.",
+        "Le Royaume-Uni préparerait des mesures pour restreindre la publicité, encadrer les entreprises étrangères et étendre les "
+        "compétences de la Financial Conduct Authority, notamment pour faciliter la liquidation des acteurs défaillants. En France, le "
+        "ministre de l’Économie Bruno Le Maire voulait faire du pays « le camp de base de la finance décentralisée en Europe », tandis que "
+        "la députée européenne Aurore Lalucq appelait à légiférer.",
+        "Les banques centrales et les régulateurs convergent : le gouverneur de la Banque de France juge que les effondrements "
+        "successifs appellent un renforcement de la surveillance, la BCE plaide pour un cadre réglementaire mondial et l’Organisation "
+        "internationale des commissions de valeurs (OICV) juge prioritaire de réguler, en saluant le règlement MiCA comme un point de "
+        "départ. Le document illustre la double logique de protection des investisseurs et de recherche de recettes fiscales.",
+    ]),
+    (r'influenceurs ne pourront plus faire la promotion des cryptomonnaies', [
+        "Cet article du site Tom’s Guide (mars 2023) rend compte de l’adoption à l’unanimité, en première lecture, de la proposition de "
+        "loi encadrant l’activité des influenceurs, portée par les députés Arthur Delaporte (socialiste) et Stéphane Vojetta "
+        "(Renaissance). Parmi les nouvelles règles figure l’encadrement de la promotion des cryptomonnaies sur les réseaux sociaux.",
+        "L’interdiction pure et simple de la publicité pour les cryptoactifs, d’abord envisagée, a été assouplie : les influenceurs "
+        "peuvent promouvoir les prestataires de services sur actifs numériques enregistrés auprès de l’AMF, soit une vingtaine "
+        "d’entreprises dont Binance et Coinhouse, mais plus les plateformes non enregistrées. L’interdiction vise donc les intermédiaires "
+        "plutôt que les cryptomonnaies elles-mêmes, ce qui avantage les acteurs les plus importants. Cet amendement résulte du lobbying "
+        "de l’Association pour le développement des actifs numériques (Adan), dont la présidente jugeait le texte stigmatisant pour une "
+        "communication importante pour la pédagogie ; le rapporteur assure au contraire vouloir soutenir le secteur en renforçant sa "
+        "légitimité, entamée par l’effondrement des cours en 2022.",
+        "L’article note que les NFT ne sont pas concernés par le texte. Il illustre la régulation de la publicité financière et la "
+        "protection des consommateurs face aux produits spéculatifs, ainsi que le rôle des groupes d’intérêt dans la fabrique de la loi.",
+    ]),
+    (r'Crypto-actifs : vers un durcissement législatif et réglementaire', [
+        "Cet article de Société Générale Securities Services (mai 2022) fait le point sur la régulation des crypto-actifs, dont la "
+        "popularité croissante (bitcoin, NFT de marques de luxe, projets des banques centrales) attire start-up spécialisées et acteurs "
+        "financiers traditionnels. Plusieurs pays européens ont légiféré (Allemagne, Luxembourg, Estonie) ; en France, la loi Pacte de "
+        "2019 a créé le statut de prestataire de services sur actifs numériques (PSAN), avec un enregistrement obligatoire pour la "
+        "conservation, l’achat-vente contre monnaie légale, l’échange de crypto-actifs et l’exploitation d’une plateforme, et un "
+        "agrément facultatif pour les autres services.",
+        "Au niveau européen, le projet de règlement MiCA harmonisera les règles : seuls les prestataires agréés pourront exercer, des "
+        "exigences spécifiques s’appliqueront aux stablecoins et certaines offres de finance décentralisée seront limitées. Le « régime "
+        "pilote » permet d’expérimenter les titres financiers émis sur chaîne de blocs ; en matière de lutte contre le blanchiment, la "
+        "Commission a proposé en juillet 2021 d’étendre aux PSAN le règlement sur les transferts de fonds, dans la ligne des travaux du "
+        "GAFI, pour éviter le choix opportuniste de juridiction.",
+        "L’article relève les zones encore floues : la qualification juridique des NFT, que MiCA pourrait exclure sauf s’ils sont émis à "
+        "des fins d’investissement, et les nouveaux services calqués sur la finance traditionnelle (livret en crypto-actifs, "
+        "<em>staking</em> sans garantie de restitution, prêt de crypto-actifs), exclus de MiCA. Il conclut que l’harmonisation mettra les "
+        "acteurs sur un pied d’égalité, mais qu’une réglementation trop restrictive pourrait pousser certains projets vers Dubaï, les "
+        "îles Caïmans, Jersey, le Royaume-Uni ou Singapour.",
+    ]),
+    (r'Benoit-de-Jessey|L’Europe signe-t-elle la mort des cryptos', [
+        "Dans cette chronique publiée par Finyear le 21 avril 2023, Benoît de Jessey commente l’adoption par le Parlement européen, la "
+        "veille, du règlement MiCA et du règlement sur les transferts de fonds (TFR), dans un contexte d’intérêt croissant des "
+        "institutions : stablecoin de la Société Générale (EURCV), hub international de Coinbase aux Bermudes, autorisation par la "
+        "Banque centrale de Russie de paiements internationaux en cryptoactifs ; selon KPMG, un Français sur dix détient des cryptoactifs.",
+        "Il présente MiCA comme le premier cadre juridique harmonisé de ce type, visant à lutter contre le blanchiment et le financement "
+        "du terrorisme et à protéger les investisseurs : enregistrement auprès des autorités, transparence, responsabilité des "
+        "prestataires en cas de défaillance, de piratage ou d’insolvabilité, conservation de l’historique des transactions pendant cinq "
+        "ans. Les émetteurs de stablecoins adossés à des actifs devront détenir des réserves liquides équivalentes, sous la supervision de "
+        "l’Autorité bancaire européenne ; l’impact environnemental des protocoles par preuve de travail est pris en compte à titre "
+        "incitatif. Les stablecoins algorithmiques, la finance décentralisée et les NFT restent hors champ.",
+        "L’auteur juge l’effet ambivalent : un cadre clair rassurera les investisseurs et favorisera la démocratisation, mais les acteurs "
+        "installés hors de l’Union pourraient concurrencer déloyalement ceux qui s’y soumettent, et les transferts entre plateformes "
+        "pourraient s’alourdir. Il cite la présidente de l’Adan, pour qui le respect des règles par tous dépendra de la supervision et des "
+        "sanctions, puis conclut, à titre personnel, que MiCA est une excellente nouvelle qui donnera à l’Union un avantage par la "
+        "confiance, avec une application attendue sous dix-huit mois.",
+    ]),
+    (r'Cryptoactifs : pour une réglementation mondiale', [
+        "Dans ce billet du blog du FMI (9 décembre 2021), Tobias Adrian, Dong He et Aditya Narain constatent que les cryptoactifs "
+        "transforment le système monétaire et financier international, que leurs liens avec la finance réglementée se multiplient et "
+        "que leurs risques pourraient devenir systémiques dans certains pays. Leur capitalisation, près de 2 500 milliards de dollars, "
+        "traduit la valeur des innovations sous-jacentes mais aussi des valorisations peut-être excessives, comme l’a montré la "
+        "vente massive provoquée par l’apparition du variant Omicron.",
+        "Les risques sont multiples : risques opérationnels et d’intégrité des plateformes et portefeuilles, protection des investisseurs, "
+        "réserves insuffisantes et manque de données sur certains stablecoins, et, dans les pays émergents et en développement, "
+        "« cryptoïsation », c’est-à-dire remplacement de la monnaie nationale par des cryptoactifs qui contournent le contrôle des "
+        "changes. Les approches nationales divergent et les prestataires opèrent dans plusieurs pays, ce qui ouvre la voie à l’arbitrage "
+        "réglementaire et à des flux de capitaux déstabilisateurs ; les initiatives des organismes de normalisation, comme les lignes "
+        "directrices du GAFI, manquent de coordination.",
+        "Les auteurs demandent au Conseil de stabilité financière de bâtir un cadre mondial cohérent, fondé sur trois éléments : "
+        "l’agrément des prestataires assurant des fonctions critiques (conservation, transfert, règlement, garde des réserves), avec des "
+        "règles proches de celles des services financiers ; des exigences adaptées aux usages, celles des courtiers pour les placements et "
+        "celles des dépôts bancaires, sous le contrôle de la banque centrale, pour les paiements ; des règles claires pour les "
+        "institutions financières réglementées exposées aux cryptoactifs (fonds propres, liquidité, limites d’exposition). Ils appellent "
+        "aussi à adapter la gestion des flux de capitaux et à renforcer la coopération transfrontière, afin de préserver la stabilité "
+        "financière sans renoncer aux bénéfices de l’innovation.",
+    ]),
     # FIN
 ]
 
 _RES = [(re.compile(m), p) for m, p in RESUMES]
 
 
-def resume_long(ref):
+RESUMES_DOC = {}   # résumés attachés à un document précis (clef « épreuve#k »), prioritaires
+
+
+_CC = {
+    2: [
+        "Cet extrait, consacré aux liens entre circuits courts et environnement, nuance l’idée reçue selon laquelle manger local réduit "
+        "toujours l’empreinte écologique. Le principe reste valable en général : manger local et de saison diminue l’impact climatique "
+        "de l’alimentation. Mais le bilan doit être établi au cas par cas, car les caractéristiques économiques, géographiques et "
+        "climatiques de chaque territoire pèsent dans le calcul.",
+        "Deux limites sont soulignées. Le mode de production (intensif, extensif, conventionnel, raisonné, biologique) compte davantage "
+        "que le transport : des fraises peuvent être cultivées presque partout grâce à la sélection variétale, mais le chauffage des "
+        "serres alourdit fortement leur coût environnemental. Ensuite, la distance ne suffit pas à mesurer l’énergie consommée par le "
+        "transport : le mode de transport, le taux de remplissage des véhicules et les trajets à vide comptent, si bien que les filières "
+        "internationales, qui transportent de gros volumes, sont parfois moins énergivores malgré les distances. Ces réserves ne visent "
+        "pas à disqualifier les circuits courts, mais à identifier les faiblesses qu’une meilleure organisation pourrait corriger.",
+        "Le texte reconnaît ensuite des effets favorables. Les producteurs en circuits courts adoptent souvent des pratiques moins "
+        "intensives, voire l’agriculture biologique, par conviction ou parce que la relation au consommateur change : le goût devient "
+        "le critère principal, plutôt que la conservation ou la standardisation. Les circuits courts favorisent la réintroduction de "
+        "variétés anciennes ou rares, adaptées aux conditions locales et absentes des rayons calibrés de la grande distribution, et "
+        "facilitent la valorisation des pratiques respectueuses de l’environnement grâce à la relation directe entre producteurs et "
+        "consommateurs. L’énoncé attribue ce passage au Labo de l’ESS (2021), dans lequel il n’a pas été retrouvé.",
+    ],
+    3: [
+        "Cet extrait du second tome de l’étude du Labo de l’économie sociale et solidaire sur les circuits courts économiques et "
+        "solidaires (CCES), publié en 2021, analyse leurs effets. Les CCES associent tous les acteurs de l’échange (producteurs, "
+        "transformateurs, distributeurs, consommateurs, épargnants) et prennent en compte ses multiples externalités. Les auteurs "
+        "reconnaissent qu’il manque encore des outils d’évaluation objectifs et proposent un questionnaire d’auto-évaluation.",
+        "Quatre types d’impacts sont distingués. Sur le plan sociétal, l’échange crée des liens de confiance et une communauté "
+        "d’intérêts, transforme producteurs et consommateurs en acteurs impliqués et diffuse des exigences de qualité (traçabilité, "
+        "conditions de travail, gouvernance éthique) ; des travaux de l’INRA montrent que les circuits courts réduisent les inégalités "
+        "alimentaires et soutiennent les agriculteurs fragiles. Sur le plan économique, ils réduisent les coûts d’intermédiation, "
+        "permettent aux producteurs de capter une part de la valeur ajoutée aujourd’hui prise par la distribution, valorisent des "
+        "ressources négligées et créent des emplois non délocalisables. Un cinquième des exploitations agricoles vend tout ou partie de "
+        "sa production en circuit court ; plus petites, elles emploient davantage de main-d’œuvre (10 % de production biologique contre "
+        "2 % en circuit long), pour un revenu par actif comparable et une trésorerie plus régulière. La présence d’un abattoir proche peut "
+        "multiplier par quatre la valeur ajoutée d’un élevage bovin en circuit court ; Détroit illustre l’agriculture urbaine née de la "
+        "crise.",
+        "Sur le plan environnemental, les acteurs intègrent l’origine des ressources, l’énergie, les transports et les déchets ; "
+        "l’exemple de la synergie plastique du bassin roannais, où dix entreprises mutualisent leurs déchets triés par une entreprise "
+        "d’insertion, aurait réduit les impacts de 60 %. Sur le plan territorial, la proximité, géographique ou numérique, favorise la "
+        "coopération et la résilience face aux chocs extérieurs (prix des matières premières, crises sanitaires), que des décideurs "
+        "tournés vers l’exportation ont négligée.",
+        "La dernière partie traite du changement d’échelle, nécessaire pour accroître l’impact mais redouté parce qu’il pourrait "
+        "sacrifier la coopération et la dimension humaine, surtout s’il est imposé de l’extérieur. L’Avise identifie les attentes des "
+        "entreprises sociales (comprendre les concepts, connaître l’écosystème, maîtriser et choisir les stratégies) et le Réseau rural "
+        "français trois leviers : une gouvernance associant tous les acteurs, l’implication et le soutien politique du territoire, "
+        "l’organisation logistique de la production à la distribution.",
+    ],
+    4: [
+        "Cette page thématique de l’ONG CCFD-Terre Solidaire présente les circuits courts comme un levier de souveraineté alimentaire, "
+        "au Nord comme au Sud. Elle les définit par un nombre limité d’intermédiaires entre producteurs et consommateurs et les place au "
+        "cœur de la transition écologique et alimentaire : produits frais, locaux et de saison, soutien à l’économie locale et à "
+        "l’agriculture paysanne.",
+        "Le texte cite des exemples (AMAP, « ruches qui disent oui », coopératives agricoles) qui permettent aux agriculteurs de vendre "
+        "directement, avec une rémunération plus juste et un lien direct avec les consommateurs, et invite ces derniers à privilégier "
+        "marchés, magasins de producteurs, vente à la ferme, cueillette ou paniers. Il prête aux circuits courts plusieurs avantages : "
+        "une empreinte carbone réduite par la baisse des distances, le soutien à l’agriculture biologique et à la biodiversité, la "
+        "création d’emplois et de lien social, la préservation de variétés locales et de races traditionnelles délaissées par la grande "
+        "distribution, la réduction des emballages et une consommation plus responsable.",
+        "L’ONG insiste sur les pays du Sud tournés vers l’agriculture d’exportation, où les circuits courts ont disparu et où les "
+        "paysans sont liés par des contrats d’exclusivité à des firmes agroalimentaires de plus en plus concentrées, dans un rapport de "
+        "force qui leur est défavorable. Elle soutient des projets en Asie, en Afrique, dans le monde arabe et en Amérique latine pour "
+        "redonner aux paysans le choix de leurs débouchés. Le document est un texte de plaidoyer : son affirmation selon laquelle les "
+        "circuits courts réduisent toujours l’empreinte carbone est discutée par d’autres documents du dossier, qui soulignent le poids "
+        "de la logistique.",
+    ],
+    5: [
+        "Cet extrait de l’article d’Amélie Gonçalves, Eleonora Morganti et Corinne Blanquart (<em>Géocarrefour</em>, 2014) examine si "
+        "les circuits courts qui approvisionnent les villes sont compatibles avec les « pôles logistiques alimentaires » (<em>food "
+        "hubs</em>) promus par les politiques de gouvernance alimentaire urbaine. Les auteurs rappellent que les circuits courts, "
+        "définis par un intermédiaire au plus et souvent par une distance de quelques dizaines de kilomètres, recouvrent des formes très "
+        "diverses, ce qui complique l’action publique.",
+        "Trois enjeux justifient l’intérêt pour la logistique. Environnemental : de nombreux travaux montrent que le circuit le plus "
+        "court n’est pas forcément le plus sobre par kilogramme vendu, en raison du taux de chargement, des trajets à vide, de "
+        "l’organisation en tournées et des déplacements des consommateurs ; au-delà de 7,4 km aller-retour pour se rendre au point de "
+        "vente, une tournée de livraison devient préférable. Économique : la commercialisation alourdit le travail des producteurs et "
+        "pèse sur leur rentabilité. Urbain : le transport de marchandises occupe près d’un tiers de la voirie et peut représenter "
+        "jusqu’à 25 % des émissions de gaz à effet de serre en ville. Les <em>food hubs</em>, définis par Morley et al. (2009) et "
+        "expérimentés à Londres, Parme ou aux États-Unis, mutualisent entreposage, groupage, commerce de gros et coordination des flux.",
+        "L’analyse mobilise l’économie des conventions et les « mondes de production » de Salais et Storper (1993), appliqués à 17 "
+        "entretiens et huit couples producteur-distributeur du Nord-Pas-de-Calais. Dans le monde flexible (maraîcher livrant une "
+        "enseigne plusieurs fois par jour, site de commerce en ligne), délais très courts et contacts fréquents rendent le pôle "
+        "logistique difficile à adopter, sauf pour le commerce en ligne. Dans le monde industriel (groupement d’arboriculteurs et "
+        "grande enseigne), la concurrence par les prix et la planification s’y prêtent, mais le distributeur dispose déjà d’une "
+        "logistique optimisée. Dans le monde professionnel (ferme laitière et détaillant), la sous-traitance existe déjà, mais le "
+        "producteur perd le contact avec ses clients. Dans le monde immatériel (vente à la ferme, paniers, magasins de producteurs), "
+        "l’adaptation permanente de l’offre exige des liens directs, même si tous souhaitent réduire des coûts de transport jugés lourds.",
+        "Les auteurs concluent que la compatibilité avec un <em>food hub</em> varie selon le monde de production, et que les obstacles "
+        "ne tiennent pas aux mêmes raisons d’un monde à l’autre : une politique logistique uniforme risquerait donc de manquer sa cible.",
+    ],
+}
+for _e in ('inet-int-cb2-2027', 'insp-cb2-2027'):
+    for _k, _p in _CC.items():
+        RESUMES_DOC[f'{_e}#{_k}'] = _p
+
+
+def resume_long(ref, cle=None):
     """Paragraphes du résumé long d'un document, ou None."""
+    if cle and cle in RESUMES_DOC:
+        return RESUMES_DOC[cle]
     ref = re.sub('[\u00a0\u202f]', ' ', ref or '')
     for m, p in _RES:
         if m.search(ref):

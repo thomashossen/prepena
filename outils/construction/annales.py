@@ -488,6 +488,8 @@ def bibliographie(refs):
         if not t:
             continue
         h = _apa_strict(_une_ref(t))
+        import biblio as _bb
+        h = _bb.initiale_unique(h)
         k = _cle_tri(h)[:80]
         if k in vus:
             continue
@@ -504,8 +506,8 @@ def doc_html(d, num, replie=False):
         ref += f' <a class="lien-ref" href="{esc(d["lien"])}">lien</a>'
     if d.get('ouvert') and d.get('html'):
         corps = f'<div class="ann-doc-corps">{d["html"]}</div>'
-    elif annales_resumes_longs.resume_long(d.get('ref')):
-        paras = annales_resumes_longs.resume_long(d.get('ref'))
+    elif annales_resumes_longs.resume_long(d.get('ref'), d.get('_cle')):
+        paras = annales_resumes_longs.resume_long(d.get('ref'), d.get('_cle'))
         corps = ('<div class="ann-resume-long"><p class="ann-resume-t">Résumé du document</p>' + ''.join(f'<p>{x}</p>' for x in paras)
                  + '<p class="ann-doc-absent">Texte protégé, non reproduit : ce résumé en présente le contenu ; consulter l’original par le lien ci-dessus.</p></div>')
     elif d.get('resume'):
@@ -566,8 +568,8 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
     # énoncé
     h.append('<section class="ann-enonce" id="enonce"><h2>Énoncé</h2>')
     for c in ep.get('consigne') or []:
-        if re.match(r'(?i)^réponse à des', c):
-            continue
+        if re.match(r'(?i)^réponse à des', c) or (c.upper() == c and re.search(r'[A-Z]{3}', c)):
+            continue   # bandeaux en capitales de la copie Word (« ADMINISTRATEUR TERRITORIAL (CONCOURS EXTERNE)… »)
         if re.match(r'(?i)^(l’épreuve|vous|en tant que|à partir|a partir|le candidat|les .* questions|chaque réponse)', c) or len(c) > 60:
             h.append(f'<p class="ann-consigne">{esc(c)}</p>')
     plusieurs = len(ep['sujets']) > 1
@@ -637,9 +639,17 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
     return titre, page
 
 
+SUPPRIMEES = {'dh-cb4-2026', 'dh-cb5-2026', 'dh-cb2-2025'}
+
+
 def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
     """Écrit annales.html et annales/*.html ; renvoie les entrées pour la recherche."""
     d = json.load(open(os.path.join(ICI, 'annales_donnees', 'epreuves.json'), encoding='utf-8'))
+    # Dissertations retirées à la demande de l'auteur (format inadapté), 18/12/2026
+    d['epreuves'] = [e for e in d['epreuves'] if e['id'] not in SUPPRIMEES]
+    for f_ in SUPPRIMEES:
+        if os.path.exists(os.path.join(base, 'annales', f_ + '.html')):
+            os.remove(os.path.join(base, 'annales', f_ + '.html'))
     import annales_reprise
     print(annales_reprise.appliquer(d), 'corrigés d’annales repris (étape 4 ter)')
     conc = {c[0]: c for c in d['concours']}

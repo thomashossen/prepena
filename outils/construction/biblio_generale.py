@@ -72,13 +72,15 @@ def ecrire(base, ecrire_fichier, page_simple, entrees_cours=None, refs_annales=(
         entrees_cours = pickle.load(open(PKL, 'rb'))
     lignes = []                                   # (tri, html de la notice, liens, ident)
     index = {}
+    import biblio as _bb
     for e in entrees_cours:
-        item = {'tri': e['tri'], 'h': e['h'], 'liens': list(e['liens']), 'id': f'ref-{e["k"]}'}
+        item = {'tri': e['tri'], 'h': _bb.initiale_unique(e['h']), 'liens': list(e['liens']), 'id': f'ref-{e["k"]}'}
         lignes.append(item)
         index.setdefault(norm(e['h']), item)
     for it in lignes:
         it['aat'] = aat(it['h'])
     n_ann, n_fus = 0, 0
+    refs_annales = [dict(r, h=_bb.initiale_unique(r['h'])) for r in refs_annales]
     for r in refs_annales:
         n = norm(r['h'])
         if len(n) < 12:
