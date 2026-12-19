@@ -12,6 +12,8 @@ LETTRES = [
     ('insp-cb4-2026#1', 'L’INSEE (2024) estime', 'L’INSEE (2024b) estime', 'INSEE2024EnvAgri@b'),
     ('insp-cb4-2026#1', 'selon l’INSEE (2024), 36 000', 'selon l’INSEE (2024b), 36 000', 'INSEE2024EnvAgri@b'),
     ('insp-cb4-2026#1', 'dont l’INSEE (2024) documente', 'dont l’INSEE (2024b) documente', 'INSEE2024EnvAgri@b'),
+    # Police, « les risques pour l’innovation… » : deux publications de la Commission européenne de 2025
+    ('les risques pour linnovation dune regulation', 'repris par la Commission européenne (2025).', 'repris par la Commission européenne (2025b).', 'CommissionUEI2025@b'),
 ]
 
 

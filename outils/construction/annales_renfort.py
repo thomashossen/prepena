@@ -10,6 +10,15 @@ MODIFS = []
 DISSERT = ('an', 'police', 'dgccrf', 'dgccrf-gea', 'dgddi', 'dh', 'inet-ext', 'inet-int', 'ifp', 'cfp')   # dissertations reprises d'un concours à l'autre
 
 
+class FIN(str):
+    """« ancien » d'un ajout en fin de paragraphe : le début du paragraphe visé."""
+
+
+def A(cle, debut, phrase, refs=()):
+    """Ajoute « phrase » à la fin du paragraphe du corrigé « cle » qui commence par « debut »."""
+    MODIFS.append((cle, FIN(debut), phrase, list(refs)))
+
+
 def R(cle, ancien, nouveau, refs=()):
     MODIFS.append((cle, ancien, nouveau, list(refs)))
 
@@ -22,6 +31,12 @@ def RA(prefixes, ancien, nouveau, refs=()):
 
 def k(concours, titre):
     return f'{concours}|{norm(titre)}'
+
+
+def _contient(p, ancien):
+    if not isinstance(p, str):
+        return False
+    return p.startswith(ancien) if isinstance(ancien, FIN) else ancien in p
 
 
 def appliquer():
@@ -37,13 +52,13 @@ def appliquer():
         # note INSP reprise à l'identique au concours interne de l'INET
         if '#' in cle and cle.startswith('insp-'):
             jumeau = cle.replace('insp-', 'inet-int-', 1)
-            if jumeau in REPRISE and any(isinstance(p, str) and (ancien in p or nouveau in p) for p in REPRISE[jumeau]['p']):
+            if jumeau in REPRISE and any(_contient(p, ancien) or (isinstance(p, str) and nouveau in p) for p in REPRISE[jumeau]['p']):
                 _un(jumeau, ancien, nouveau, refs)
         # même sujet repris dans un autre concours avec le même texte (AN, Police, DGCCRF…) : même renfort
         if cle.split('|')[0] in DISSERT:
             for c in REPRISE:
                 if c != cle and c.split('|')[0] in DISSERT and \
-                        any(isinstance(p, str) and ancien in p for p in REPRISE[c]['p']):
+                        any(_contient(p, ancien) for p in REPRISE[c]['p']):
                     _un(c, ancien, nouveau, refs)
     import renfort_lettres
     renfort_lettres.corriger()
@@ -57,7 +72,12 @@ def _un(cle, ancien, nouveau, refs):
             return   # déjà renforcé (propagation depuis un autre concours)
         trouve = False
         for i, p in enumerate(r['p']):
-            if isinstance(p, str) and ancien in p:
+            if isinstance(ancien, FIN):
+                if isinstance(p, str) and p.startswith(ancien):
+                    r['p'][i] = p.rstrip() + ' ' + nouveau
+                    trouve = True
+                    break
+            elif isinstance(p, str) and ancien in p:
                 r['p'][i] = p.replace(ancien, nouveau, 1)
                 trouve = True
                 break
@@ -81,3 +101,4 @@ import renfort_dgccrf  # noqa: E402,F401
 import renfort_dgddi_dh  # noqa: E402,F401
 import renfort_notes  # noqa: E402,F401
 import renfort_ifp_police2  # noqa: E402,F401
+import renfort_final  # noqa: E402,F401

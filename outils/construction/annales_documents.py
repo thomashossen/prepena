@@ -339,7 +339,8 @@ def _titres_courants(soup):
     c = Counter(_txt(p) for p in ps)
     for p in ps:
         t = _txt(p)
-        if c[t] >= 3 and len(t) < 140 and not NOTE.match(t) and not LEGENDE.match(t):
+        # un paragraphe vide (image seule, tableau) n'est jamais un titre courant
+        if t and not p.find(['img', 'table']) and c[t] >= 3 and len(t) < 140 and not NOTE.match(t) and not LEGENDE.match(t):
             p.decompose()
 
 
@@ -402,7 +403,9 @@ def _orphelines(soup):
         nx, pv = p.find_next_sibling(), p.find_previous_sibling()
         if objet(nx) or objet(pv) or (nx is not None and 'doc-legende' in (nx.get('class') or []) and objet(nx.find_next_sibling())):
             continue
-        while nx is not None and nx.name == 'p' and ('doc-note' in (nx.get('class') or []) or len(_txt(nx)) < 15):
+        if any(objet(x) for x in p.find_next_siblings(limit=3)):
+            continue   # graphique présent un peu plus loin, après une note
+        while nx is not None and nx.name == 'p' and not nx.find('img') and ('doc-note' in (nx.get('class') or []) or len(_txt(nx)) < 15):
             suiv = nx.find_next_sibling()
             nx.decompose()
             nx = suiv

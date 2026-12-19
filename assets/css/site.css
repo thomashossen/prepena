@@ -511,7 +511,7 @@ form.corrige .qcm-q.juste{border-left:4px solid #2E6B3A}
 /* notes opérationnelles : propositions, calendrier, éléments de langage */
 .prop-boite,.cal-boite,.langage-boite{border:1px solid var(--filet2);border-left:3px solid var(--bordeaux);background:var(--papier);padding:14px 18px 12px;margin:22px 0}
 .prop-boite .pb-titre,.cal-boite .pb-titre,.langage-boite .pb-titre{font-family:var(--sans);font-size:15.5px;line-height:1.4;font-weight:600;margin:0 0 8px;color:var(--encre)}
-.prop-boite .pb-n{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--bordeaux);margin-right:10px}
+.prop-boite .pb-n{display:inline-block;width:auto;height:auto;padding:0;border:0;background:none;font:500 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--bordeaux);margin-right:10px;white-space:nowrap;hyphens:none;-webkit-hyphens:none}
 .prop-boite .pb-mesure{margin:0 0 10px}
 .prop-boite .pb-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px;margin:0 0 6px;font-family:var(--sans);font-size:13.5px;line-height:1.45}
 .prop-boite .pb-meta dt{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin:0}

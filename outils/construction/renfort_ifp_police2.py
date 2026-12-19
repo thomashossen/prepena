@@ -33,7 +33,7 @@ R(K('ifp|les facteurs structurels'),
   ['INSEE2025EntreprisesIndustrielles', 'INSEE2016PoidsManufacturier'])
 R(K('police|les risques pour la stabilite des monnaies'),
   "c’est une forme de dollarisation numérique,",
-  "c’est une forme de dollarisation numérique, qui prolonge une dollarisation ancienne : Reinhart et al. (2003) recensaient au début des années 2000 vingt-deux économies où les actifs en devises dépassaient largement la moitié des dépôts ou de la dette publique ;",
+  "c’est une forme numérique de la dollarisation, que Reinhart et al. (2003) observaient déjà dans 22 économies au début des années 2000, et",
   ['Reinhart2003'])
 R(K('police|les crypto actifs institutionnalisation'),
   "et soumet les émetteurs de stablecoins à des exigences de réserves.",

@@ -511,7 +511,9 @@ def doc_html(d, num, replie=False):
     ref = lier(d.get('ref') or '')
     if d.get('lien'):
         ref += f' <a class="lien-ref" href="{esc(d["lien"])}">lien</a>'
-    if d.get('ouvert') and d.get('html'):
+    _vide = d.get('ouvert') and d.get('html') and '<img' not in d['html'] and '<table' not in d['html'] \
+        and len(re.sub(r'<[^>]+>', '', d['html']).strip()) < 200 and d.get('_cle') in annales_resumes_longs.RESUMES_DOC
+    if d.get('ouvert') and d.get('html') and not _vide:
         corps = f'<div class="ann-doc-corps">{d["html"]}</div>'
     elif annales_resumes_longs.resume_long(d.get('ref'), d.get('_cle')):
         paras = annales_resumes_longs.resume_long(d.get('ref'), d.get('_cle'))
