@@ -103,9 +103,7 @@ def _tete(n, titre_chap, nom):
 def synthese(n, titre_chap, titres, pages, cartes):
     h = [_tete(n, titre_chap, 'Fiche de synthèse'),
          _outils([('interrogation.html', 'Interrogation'), ('feuille-problemes.html', 'Feuille de problèmes')], 'Imprimer la fiche'),
-         '<div class="prose fiche-intro"><p>Les points « À retenir » de toutes les pages du chapitre, dans l’ordre du cours. '
-         'Chaque titre mène à la page qui développe les notions ; les références '
-         'renvoient à la bibliographie générale.</p></div>']
+         ]   # texte de présentation retiré (demande de l'auteur, 19/12/2026)
     sec = sous = None
     nb = 0
     for p in pages:
@@ -162,9 +160,6 @@ def interrogation(n, titre_chap, nq):
         _tete(n, titre_chap, 'Interrogation'),
         _outils([('fiche-synthese.html', 'Fiche de synthèse'), ('feuille-problemes.html', 'Feuille de problèmes')], 'Imprimer',
                 '<button class="b-filet" data-tirage type="button">Nouveau tirage</button>'),
-        f'<div class="prose fiche-intro"><p>Dix questions tirées au hasard parmi les {nq} questions de compréhension du chapitre. '
-        'Chaque réponse est corrigée aussitôt et enregistrée dans « Ma progression » ; « Nouveau tirage » propose dix autres questions. '
-        'À l’impression, les questions tiennent sur les premières pages et les réponses, avec leur explication, sur une page séparée.</p></div>',
         f'<div class="fiche-interro" data-chap="chapitre-{n}/"><p class="qcm-score" aria-live="polite"></p><div class="fiche-qcm"></div>'
         '<section class="fiche-reponses"><h2 class="fiche-h2">Réponses</h2><ol class="fiche-rep-liste"></ol></section></div>',
         '<noscript><p>L’interrogation est tirée au hasard par le navigateur : activez JavaScript pour l’afficher.</p></noscript>'])
@@ -220,10 +215,7 @@ def feuille(n, titre_chap, pages):
     h = [_tete(n, titre_chap, 'Feuille de problèmes'),
          _outils([('fiche-synthese.html', 'Fiche de synthèse'), ('interrogation.html', 'Interrogation')], 'Imprimer la feuille',
                  '<button class="b-filet" data-corriges type="button" aria-pressed="false">Ouvrir tous les corrigés</button>'),
-         '<div class="prose fiche-intro"><p>'
-         + (f'Les {len(exos)} exercices du chapitre, dans l’ordre du cours, ' if exos else 'Ce chapitre ne compte pas d’exercice rédigé ; ')
-         + (f'puis ses {len(pbs)} problèmes à numéro, dont chaque tirage renouvelle les valeurs' if pbs else 'il n’a pas de problème à numéro')
-         + '. Les corrigés des exercices sont regroupés à la fin ; à l’impression, ils commencent sur une nouvelle page.</p></div>']
+         ]   # texte de présentation retiré (demande de l'auteur, 19/12/2026)
     if exos:
         h.append('<h2 class="fiche-h2" id="exercices">Exercices</h2>')
         for k, e in enumerate(exos, 1):

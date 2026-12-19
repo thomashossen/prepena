@@ -164,8 +164,7 @@ def ecrire(base, ecrire_fichier, page_simple, entrees_cours=None, refs_annales=(
     items = ''.join(f'<div class="groupe-lettre"><h2 id="b-{"autres" if l == "#" else l}">{l}</h2>' + ''.join(ligne(it) for it in gb[l]) + '</div>' for l in ordre)
     lettres_b = ''.join(f'<a href="#b-{"autres" if l == "#" else l}">{l}</a>' for l in ordre)
     corps = (f'<h1 class="titre">Bibliographie générale</h1>'
-             f'<p class="prose">Toutes les références citées dans le cours et dans les corrigés des annales, avec les pages qui les citent.</p>'
-             f'<label class="saut" for="filtre-bib">Filtrer</label><input id="filtre-bib" class="filtre" type="search" placeholder="Filtrer par auteur, titre ou année" data-filtre=".ref-gen">'
+                          f'<label class="saut" for="filtre-bib">Filtrer</label><input id="filtre-bib" class="filtre" type="search" placeholder="Filtrer par auteur, titre ou année" data-filtre=".ref-gen">'
              f'<nav class="lettres" aria-label="Lettres">{lettres_b}</nav>'
              f'<section class="biblio biblio-generale" style="margin-top:12px">{items}</section>')
     ecrire_fichier(base, 'bibliographie.html', page_simple('bibliographie.html', 'Bibliographie générale', corps, ''))

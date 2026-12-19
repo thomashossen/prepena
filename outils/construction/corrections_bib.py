@@ -775,6 +775,18 @@ NOUVELLES.update({
     'Euronews2026TerresRares': {'type': 'misc', 'author': '{Euronews}', 'year': '2026', 'title': 'L’Europe est-elle en train de perdre la course aux terres rares ?', 'howpublished': 'Euronews, 27 janvier 2026', 'note': '\\url{https://fr.euronews.com/2026/01/27/leurope-est-elle-en-train-de-perdre-la-course-aux-terres-rares}'},
 })
 
+NOUVELLES.update({
+    'Tresor2026PER': {'type': 'misc', 'author': '{Direction générale du Trésor}', 'year': '2026',
+        'title': 'Le Plan d’épargne retraite (PER) franchit le cap des 150 milliards d’euros d’encours', 'howpublished': 'tresor.economie.gouv.fr, 5 juin 2026',
+        'note': '\\url{https://www.tresor.economie.gouv.fr/Articles/2026/06/05/le-plan-d-epargne-retraire-per-franchit-le-cap-des-150-milliards-d-euros-d-encours}'},
+    'CourComptes2024EpargneRetraite': {'type': 'misc', 'author': '{Cour des comptes}', 'year': '2024',
+        'title': 'L’épargne retraite : entre produit financier et complément de retraite, un dispositif coûteux aux objectifs à clarifier', 'howpublished': 'Rapport public thématique, évaluation de politique publique, novembre 2024',
+        'note': '\\url{https://vie-publique.fr/files/rapport/pdf/296122.pdf}'},
+    'ServicePublic2026PER': {'type': 'misc', 'author': '{Service-public.fr}', 'year': '2026',
+        'title': 'Plan d’épargne retraite individuel : de nouvelles règles fiscales en 2026', 'howpublished': 'service-public.gouv.fr, 29 avril 2026',
+        'note': '\\url{https://www.service-public.gouv.fr/particuliers/actualites/A18841}'},
+})
+
 URLS_FR = {
  "hS_5Tn": "https://www.culture.gouv.fr/espace-documentation/departement-des-etudes-de-la-prospective-des-statistiques-et-de-la-documentation-deps/publications/collections-de-synthese/culture-etudes-2007-2026/Cinquante-ans-de-pratiques-culturelles-en-France-CE-2020-2",
  "sia4gL": None,

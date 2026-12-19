@@ -506,6 +506,17 @@ def bibliographie(refs):
     return sortie
 
 
+def _absent_propre(h):
+    """« Document non reproduit : 17 odd. » : texte de remplacement de l'image trop sibyllin retiré,
+    point final doublé corrigé (demande de l'auteur, 19/12/2026)."""
+    def f(m):
+        alt = m.group(1).strip().rstrip('.').strip()
+        if len(re.findall(r'[A-Za-zÀ-ÿ]{3,}', alt)) < 2:
+            return 'Document non reproduit.'
+        return f'Document non reproduit : {alt[:1].lower() + alt[1:] if not alt[:2].isupper() else alt}.'
+    return re.sub(r'Document non reproduit\s*:\s*([^<]*?)\.+(?=\s*<|$)', f, h)
+
+
 def doc_html(d, num, replie=False):
     tete = (f'Document n°{NB}{num}' if num else 'Document')
     ref = lier(d.get('ref') or '')
@@ -518,10 +529,9 @@ def doc_html(d, num, replie=False):
     elif annales_resumes_longs.resume_long(d.get('ref'), d.get('_cle')):
         paras = annales_resumes_longs.resume_long(d.get('ref'), d.get('_cle'))
         corps = ('<div class="ann-resume-long"><p class="ann-resume-t">Résumé du document</p>' + ''.join(f'<p>{x}</p>' for x in paras)
-                 + '<p class="ann-doc-absent">Texte non reproduit : ce résumé en présente le contenu'
-                 + (' ; consulter l’original par le lien ci-dessus.' if d.get('lien') else '.') + '</p></div>')
+                 + '<p class="ann-doc-absent">Texte non reproduit : ce résumé en présente le contenu.</p></div>')   # sans renvoi au lien (demande de l'auteur, 19/12/2026)
     elif d.get('resume'):
-        corps = f'<p class="ann-resume"><span>Résumé</span>{esc(d["resume"])}</p><p class="ann-doc-absent">Texte non reproduit : consulter l’original.</p>'
+        corps = f'<p class="ann-resume"><span>Résumé</span>{esc(d["resume"])}</p><p class="ann-doc-absent">Texte non reproduit.</p>'
     else:
         corps = '<p class="ann-doc-absent">Document non reproduit.</p>'
     if replie:
@@ -584,6 +594,8 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
     if ep['concours'] == 'insp':
         mise_en_situation = [c for c in ep.get('consigne') or []
                              if re.match(r'(?i)^(vous|en tant que)', c)]
+        if ep.get('mise'):   # texte exact du sujet officiel (annales_officiels.py, 19/12/2026)
+            mise_en_situation = ep['mise']
     for c in ep.get('consigne') or []:
         if re.match(r'(?i)^réponse à des', c) or (c.upper() == c and re.search(r'[A-Z]{3}', c)):
             continue   # bandeaux en capitales de la copie Word (« ADMINISTRATEUR TERRITORIAL (CONCOURS EXTERNE)… »)
@@ -601,10 +613,10 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
         _pt = s.get('points') or (re.search(r'\(\s*(\d+)\s*points?\s*\)', s['titre']) or [None, None])[1]
         pts = f'<span class="ann-pts">{_pt}{NB}points</span>' if _pt else ''
         diff = ''
-        if s.get('difficulte') and ep['concours'] != 'ifp':
+        if False and s.get('difficulte'):   # étoiles de difficulté retirées partout (IFP le 18/12, la seule page restante police-cb5-2025 le 19/12/2026)
             d = s['difficulte']
             diff = f' <span class="ann-diff" title="Difficulté{NB}: {DIFF.get(d, "")}">{"★" * d}{"☆" * (4 - d)}</span>'
-        lab = '' if plusieurs else 'Sujet'
+        lab = ''   # « Énoncé » coiffe déjà l'encadré : pas de libellé « Sujet » (demande de l'auteur, 19/12/2026)
         t_aff = s['titre']
         ligne = (lab + pts + diff).strip()
         ligne = f'<div class="ann-sujet-t">{ligne}</div>' if ligne else ''
@@ -614,11 +626,13 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
             q = f'<p class="ann-q">{esc(s["question"])}</p>'   # CFP : la seule question, sans l'intitulé du thème du programme
         else:
             t_aff = s['titre']
-            if ep['concours'].startswith('dgccrf'):
+            if True:   # tous concours (demande de l'auteur, 19/12/2026 ; DGCCRF seule le 18/12)
                 # « Analyse de documents : en vous appuyant… » → la consigne seule ; un titre d'article
                 # suivi du barème (« … ( 7 points ) ») cède la place à la consigne de l'énoncé (demande de l'auteur, 18/12/2026)
                 t_aff = re.sub(r'(?i)^analyse de (?:documents?|textes?)\s*[.:]\s*', '', t_aff)
                 t_aff = t_aff[:1].upper() + t_aff[1:]
+                if ep['id'] == 'dgccrf-gea-cb4-2027':
+                    t_aff = t_aff.replace('l’article du Monde ci-après', 'l’article de Capital ci-après')   # article publié par Capital (19/12/2026)
                 if re.search(r'\(\s*\d+\s*points?\s*\)', t_aff) and s.get('enonce'):
                     t_aff = re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', s['enonce'])).strip()
             q = f'<p class="ann-q">{esc(t_aff)}</p>'
@@ -626,7 +640,7 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
                 q += f'<p class="ann-q2">{esc(s["question"])}</p>'
         h.append(f'<div class="ann-sujet">{tete}<div class="ann-sujet-c">{ligne}{q}')
         if s.get('enonce') and _n(re.sub('<[^>]+>', '', s['enonce'])) not in _n(t_aff) + _n(s['titre']) + _n(s.get('question')):
-            h.append(f'<div class="ann-enonce-texte">{numeroter(s["enonce"])}</div>')   # (consigne déjà reprise dans l'encadré : omise)
+            h.append(f'<div class="ann-enonce-texte">{numeroter(_absent_propre(s["enonce"]))}</div>')   # (consigne déjà reprise dans l'encadré : omise)
         h.append('</div></div>')
     # documents d'appui d'un sujet : hors de l'encadré, en dossier documentaire comme pour l'INSP (demande de l'auteur, 18/12/2026)
     for s in ep['sujets']:
@@ -696,7 +710,16 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
             os.remove(os.path.join(base, 'annales', f_ + '.html'))
     import annales_reprise
     print(annales_reprise.appliquer(d), 'corrigés d’annales repris (étape 4 ter)')
+    import annales_officiels
+    print(annales_officiels.appliquer(d), 'documents ajoutés aux annales réelles de 2026')
     numeroter_cb(d)
+    # intitulés : « Analyse de documents : », « Analyse de textes. » retirés, la consigne vient directement (19/12/2026)
+    for e_ in d['epreuves']:
+        for s_ in e_['sujets']:
+            t_ = re.sub(r'(?i)^analyse de (?:documents?|textes?)\s*[.:]\s*', '', s_['titre'])
+            if e_['id'] == 'dgccrf-gea-cb4-2027':
+                t_ = t_.replace('l’article du Monde ci-après', 'l’article de Capital ci-après')
+            s_['titre'] = t_[:1].upper() + t_[1:]
     conc = {c[0]: c for c in d['concours']}
     # termes du glossaire : intitulé et clefs du cours, en minuscules
     glos = []

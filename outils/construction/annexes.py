@@ -199,7 +199,7 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
         ecrire_fichier(base, f'auteurs/{slug}.html', page_simple(f'auteurs/{slug}.html', nom, ''.join(c), 'auteurs', description=f'{nom} ({a["dates"]})'))
         cartes.append(f'<a class="carte" href="{{{{RACINE}}}}auteurs/{slug}.html" data-nom="{esc(nom.lower())}"><div class="portrait" style="width:56px;height:56px;font-size:18px;flex:none">{portrait.replace("{{RACINE}}", "") if not os.path.exists(img) else portrait}</div>'
                       f'<div class="t">{esc(nom)}</div><div class="d">{esc(a["dates"])}{" · " + str(len(cite)) + " page" + ("s" if len(cite) > 1 else "") if cite else ""}</div></a>')
-    corps = (f'<h1 class="titre">Auteurs</h1><p class="prose">Les grands noms de la pensée économique, de la gestion et de la sociologie mobilisés dans le cours, par ordre chronologique de naissance.</p>'
+    corps = (f'<h1 class="titre">Auteurs</h1>'
              f'<label class="saut" for="filtre-aut">Filtrer</label><input id="filtre-aut" class="filtre" type="search" placeholder="Filtrer par nom" data-filtre=".carte">'
              f'<div class="carte-grille">{"".join(cartes)}</div>')
     ecrire_fichier(base, 'auteurs.html', page_simple('auteurs.html', 'Auteurs', corps, 'auteurs'))
@@ -278,7 +278,7 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
     for p in pages:
         for code, t in p.get('problemes', []):
             ou.setdefault(code, []).append(p)
-    c = ['<h1 class="titre">Problèmes</h1><div class="prose"><p>Des problèmes dont on peut renouveler les valeurs à volonté. Chaque énoncé porte un numéro : il figure dans l’adresse de la page, ce qui permet de retrouver exactement le même sujet, de le partager ou de le refaire plus tard. Le corrigé détaillé s’affiche sous l’énoncé.</p></div>']
+    c = ['<h1 class="titre">Problèmes</h1>']
     for ch in chapitres:
         codes = [code for code in gen if any(pp['chap'] is ch for pp in ou.get(code, []))]
         if not codes:

@@ -63,8 +63,8 @@ REFS = [
      'SDES (2022, novembre). L’empreinte carbone de la France de 1995 à 2021. Ministère de la Transition écologique. Accessible sur '
      'https://www.statistiques.developpement-durable.gouv.fr/lempreinte-carbone-de-la-france-de-1995-2021'),
     (r'statistiques/2015220',
-     'INSEE (2023, février). Immatriculations de voitures particulières neuves par type d’énergie en France métropolitaine (tableau retiré '
-     'depuis du site de l’INSEE ; séries à jour : SDES, https://www.statistiques.developpement-durable.gouv.fr/immatriculations-des-voitures-particulieres-en-2022-forte-baisse-dans-le-neuf-comme-dans-loccasion).'),
+     'INSEE (2023, février). Immatriculations de voitures particulières neuves par type d’énergie en France métropolitaine (tableau depuis retiré '
+     'du site de l’INSEE ; séries à jour publiées par le SDES). Accessible sur https://www.statistiques.developpement-durable.gouv.fr/immatriculations-des-voitures-particulieres-en-2022-forte-baisse-dans-le-neuf-comme-dans-loccasion'),
     (r'cgedd\.fr/prix-immobilier-friggit',
      'Friggit, J. (2023, septembre). Indice du prix des logements rapporté au revenu disponible par ménage. Conseil général de l’environnement '
      'et du développement durable (devenu IGEDD). Accessible sur ' + WB + '20260720141403/https://www.cgedd.fr/prix-immobilier-friggit.pdf (copie archivée)'),
@@ -96,7 +96,7 @@ _CCFD = 'CCFD-Terre Solidaire (2024, 28 août, dernière mise à jour). Le circu
 _GONC = 'Gonçalves, A., Morganti, E. et Blanquart, C. (2014). Alimenter les villes par les circuits courts : le défi de la conciliation des politiques publiques et des logiques d’acteurs. <em>Géocarrefour</em>, 89(4).'
 REFS_DOC = {}
 for _e in ('inet-int-cb2-2027', 'insp-cb2-2027'):
-    REFS_DOC[_e + '#2'] = (_LABO + ' (extrait attribué par l’énoncé à ce document ; le passage n’y a pas été retrouvé, source à confirmer)', None)
+    REFS_DOC[_e + '#2'] = (_LABO + ' (extrait)', None)
     REFS_DOC[_e + '#3'] = (_LABO, None)
     REFS_DOC[_e + '#4'] = (_CCFD, 'https://ccfd-terresolidaire.org/combat/souverainete-alimentaire/circuit-court/')
     REFS_DOC[_e + '#5'] = (_GONC, 'https://journals.openedition.org/geocarrefour/9581')
@@ -110,7 +110,7 @@ _DG = {
                              'https://www.radiofrance.fr/franceculture/podcasts/entendez-vous-l-eco/l-immigration-profite-t-elle-a-l-economie-9018042'),
     'dgccrf-gea-cb1-2026#s2-1': ('Sénat (2023, 5 avril). Audition de M. Sébastien Arbola, directeur général-adjoint d’Engie. Mission d’information sur le développement d’une filière de biocarburants, carburants synthétiques durables et hydrogène vert (extraits).',
                                  'https://www.senat.fr/compte-rendu-commissions/20230403/mi_biocarburants.html'),
-    'dgccrf-gea-cb2-2026#s2-1': ('Présentation de Natixis (texte de l’énoncé, qui cite entre crochets ses sources, notamment le Document d’enregistrement universel 2023 de Natixis).', None),
+    'dgccrf-gea-cb2-2026#s2-1': ('Présentation de Natixis.', None),
     'dgccrf-gea-cb1-2027#s2-1': ('Shein, le géant de l’« ultra fast-fashion », se voit infliger une amende record en France. (2025, 3 juillet). <em>Le Monde</em>.',
                                  'https://www.lemonde.fr/economie/article/2025/07/03/shein-le-geant-de-l-ultra-fast-fashion-se-voit-infliger-une-amende-record-en-france-de-40-millions-d-euros-pour-pratiques-commerciales-trompeuses_6617686_3234.html'),
     'dgccrf-gea-cb1-2027#s2-2': ('Greenwashing : la DGCCRF durcit le ton. (2025, 6 octobre). <em>The Good</em>.',
@@ -123,8 +123,8 @@ _DG = {
                                  'https://www.autoritedelaconcurrence.fr/fr/communiques-de-presse/lautorite-de-la-concurrence-sanctionne-doctolib-hauteur-de-4-665-000-euros'),
     'dgccrf-gea-cb2-2027#s2-3': ('Autorité de la concurrence (2026, 8 janvier). 2025 : une année d’action soutenue pour l’Autorité de la concurrence.',
                                  'https://www.autoritedelaconcurrence.fr/fr/article/2025-une-annee-daction-soutenue-pour-lautorite-de-la-concurrence'),
-    'dgccrf-gea-cb3-2027#s2-1': ('Le géant du luxe LVMH confronté à une diminution inédite de son activité. (2024, 16 octobre). <em>Le Monde</em>.', None),
-    'dgccrf-gea-cb4-2027#s2-1': ('Monoprix : pourquoi Casino investit des centaines de millions d’euros sur cette enseigne. (2024, novembre). Article de presse que l’énoncé attribue au <em>Monde</em> ; la publication d’origine n’a pas été retrouvée.', None),
+    'dgccrf-gea-cb3-2027#s2-1': ('Le géant du luxe LVMH confronté à une diminution inédite de son activité. (2024, 16 octobre). <em>Le Monde</em>.', 'https://www.lemonde.fr/economie/article/2024/10/16/le-geant-du-luxe-lvmh-confronte-a-une-diminution-inedite-de-son-activite_6353514_3234.html'),
+    'dgccrf-gea-cb4-2027#s2-1': ('Monoprix : pourquoi Casino investit des centaines de millions d’euros sur cette enseigne. (2024, novembre). <em>Capital</em> (extrait).', 'https://www.capital.fr/entreprises-marches/monoprix-pourquoi-casino-investit-des-centaines-de-millions-deuros-sur-cette-enseigne-1505458'),
 }
 REFS_DOC.update(_DG)
 
@@ -240,11 +240,11 @@ def _fusionner(soup):
         change = False
         for b in soup.find_all('p'):
             tb = _txt(b)
-            if not tb or b.find('img') or b.find_parent(['table', 'li']) or 'doc-note' in (b.get('class') or []) \
+            if not tb or b.find('img') or b.find_parent(['table', 'li']) or {'doc-note', 'doc-enum'} & set(b.get('class') or []) \
                     or b.find_parent(class_='doc-notes') is not None:
                 continue
             prec = b.find_previous_sibling()
-            if prec is None:
+            if prec is None or 'doc-enum' in (prec.get('class') or []):
                 continue
             if prec.name == 'p' and not prec.find('img'):
                 if _suite(_txt(prec), tb):
@@ -333,15 +333,120 @@ def _br(soup):
 
 
 def _titres_courants(soup):
-    """Supprime titres courants et numéros de page répétés (trois occurrences ou plus)."""
+    """Supprime titres courants et numéros de page répétés (trois occurrences ou plus), y compris les
+    en-têtes et pieds de page dont seul le numéro de page change (« #TrésorEco no 309 Juin 2022 p.2 … »),
+    et ceux que la conversion a collés au début d'un paragraphe (demande de l'auteur, 19/12/2026)."""
     from collections import Counter
     ps = soup.find_all('p', recursive=False)
     c = Counter(_txt(p) for p in ps)
+    def cle(t):
+        return re.sub(r'\d+', '\x00', re.sub(r'\s+', '', t))
+    toutes = [cle(_txt(p)) for p in ps]
+    def admissible(t):
+        return ('\x00' in cle(t) and len(t) >= 20 and re.search(r'[A-Za-zÀ-ÿ]{3}', t)
+                and not re.match(r'(?i)(article|chapitre|section|partie|titre|question|étape|proposition|recommandation|mesure|axe|annexe)\b', t))
+    entetes = set()
     for p in ps:
         t = _txt(p)
-        # un paragraphe vide (image seule, tableau) n'est jamais un titre courant
-        if t and not p.find(['img', 'table']) and c[t] >= 3 and len(t) < 140 and not NOTE.match(t) and not LEGENDE.match(t):
+        if not t or p.find(['img', 'table']) or len(t) >= 140 or NOTE.match(t) or LEGENDE.match(t):
+            continue   # un paragraphe vide (image seule, tableau) n'est jamais un titre courant
+        if c[t] >= 3:
             p.decompose()
+        elif admissible(t):
+            k = cle(t)
+            # même ligne, au numéro de page près, seule ou collée en tête d'un paragraphe : trois fois au moins
+            if sum(1 for x in toutes if x.startswith(k)) >= 3:
+                entetes.add(k)
+                p.decompose()
+    if not entetes:
+        return
+    # en-tête collé au début d'un paragraphe : retiré, le texte qui suit est conservé
+    motifs = []
+    for k in entetes:
+        jetons = [r'\d+' if ch == '\x00' else re.escape(ch) for ch in k]
+        motifs.append(re.compile(r'\s*'.join(jetons)))
+    for p in soup.find_all('p', recursive=False):
+        brut = p.get_text('')
+        for mo in motifs:
+            r = re.match(r'\s*' + mo.pattern, brut)
+            if r and len(brut) - r.end() > 20:
+                reste = r.end()
+                for n in list(p.find_all(string=True)):
+                    if reste <= 0:
+                        break
+                    l = len(str(n))
+                    if l <= reste:
+                        reste -= l
+                        n.replace_with('')
+                    else:
+                        n.replace_with(str(n)[reste:].lstrip())
+                        reste = 0
+                for x in p.find_all(['sup', 'span', 'em', 'strong']):
+                    if not x.get_text() and not x.find('img'):
+                        x.decompose()
+                # phrase coupée par le saut de page : recollée au dernier paragraphe de texte resté en suspens
+                if re.match(r'[a-zà-ÿ]', _txt(p)):
+                    for prec in p.find_previous_siblings(limit=8):
+                        if prec.name != 'p' or prec.find(['img', 'table']) or (prec.get('class') or []):
+                            continue
+                        tp = _txt(prec)
+                        if tp and re.search(r'[A-Za-zÀ-ÿ0-9,’]$', tp) and not LEGENDE.match(tp) and not NOTE.match(tp):
+                            prec.append(' ')
+                            for ch in list(p.contents):
+                                prec.append(ch)
+                            p.decompose()
+                        break
+                break
+
+
+def _titre_tete(soup, reference):
+    """Titre et auteur du document répétés en tête du corps alors que la référence les donne déjà (demande de l'auteur, 19/12/2026)."""
+    if not reference:
+        return
+    def n(x):
+        return re.sub(r'[^0-9a-zà-ÿ]', '', _html.unescape(re.sub('<[^>]+>', '', x)).lower())
+    r = n(reference)
+    def titre(p):
+        t = _txt(p)
+        return (bool(t) and not p.find('table') and len(t) < 200 and len(n(t)) >= 8 and n(t) in r
+                and not re.match(r'(?i)(article|chapitre|section|titre)\s', t))
+    def image_seule(p):
+        return p is not None and p.name == 'p' and p.find('img') is not None and not _txt(p)
+    tete = soup.find_all('p', recursive=False)[:4]
+    for i, p in enumerate(tete):
+        if p.parent is None:
+            continue
+        t = _txt(p)
+        if 'http' in t and not p.find('img'):
+            # notice bibliographique recopiée en tête (« … Document no 1. Banque de France. (2024, 13 mars). … https://… »)
+            mots_t = [m for m in re.findall(r'[A-Za-zÀ-ÿ]{3,}', re.sub(r'https?://\S+', '', t))]
+            if mots_t and sum(n(m) in r for m in mots_t) >= 0.85 * len(mots_t):
+                p.decompose()
+                continue
+        if titre(p):
+            # le bandeau de la publication (image seule) collé au titre recopié part avec lui
+            # (seulement dans un long texte : dans un document fait d'un graphique, l'image est le document)
+            long_texte = len(_txt(soup)) > 2000
+            for v in (p.find_previous_sibling(), p.find_next_sibling()):
+                if long_texte and image_seule(v) and v in tete:
+                    v.decompose()
+            if p.find('img') is not None and not long_texte:
+                for x in p.find_all(string=True):
+                    x.replace_with('')   # graphique et titre dans le même paragraphe : le graphique reste
+            else:
+                p.decompose()   # titre recopié (avec son éventuel bandeau dans le même paragraphe)
+            continue
+        if image_seule(p) and i + 1 < len(tete) and titre(tete[i + 1]) and len(_txt(soup)) > 2000:
+            continue        # traité avec le titre qui suit
+        if not t or p.find(['img', 'table']) or len(t) > 200:
+            break
+        mots = re.findall(r'[A-Za-zÀ-ÿ]{2,}', t)
+        if (1 < len(mots) <= 8 and len(t) < 90 and not re.search(r'[.:;!?,]$', t) and not re.match(r'(?i)(le|la|les|l’)\s', t)
+              and all(m[:1].isupper() or m.lower() in ('de', 'du', 'des', 'et', 'van', 'von', 'la', 'le') for m in mots)
+              and any(len(m) >= 4 and n(m) in r for m in mots) and 2 * sum(n(m) in r for m in mots) >= len(mots)):
+            p.decompose()   # auteurs recopiés (« Grégoire DE WARREN »)
+        else:
+            break
 
 
 def _classer(soup):
@@ -351,7 +456,7 @@ def _classer(soup):
             continue
         t = _txt(p)
         cl = p.get('class') or []
-        if not t or p.find('img'):
+        if not t or p.find('img') or 'doc-enum' in cl:
             continue
         if not re.search(r'[A-Za-zÀ-ÿ]{3}', t) or (t.startswith('(') and t.endswith(')') and len(t) < 30):
             if 'doc-inter' in cl:
@@ -413,11 +518,32 @@ def _orphelines(soup):
 
 
 def _source_tete(soup):
-    """Ligne « Source : … https://… » placée en tête du document : elle répète la référence et son lien, déjà affichés."""
+    """Ligne de source placée en tête du document (« Source : … https://… », « (2022). Fichier : 5576_en.pdf https://… »,
+    « Journal officiel C 153, 2.5.2018, p. 1–6 https://… ») : elle répète la référence et son lien, déjà affichés
+    (demande de l'auteur, 19/12/2026 pour les deux dernières formes)."""
     for p in soup.find_all(['p'], recursive=False)[:3]:
         t = _txt(p)
-        if re.match(r'(?i)sources?\s*:', t) and 'http' in t:
+        if 'http' not in t or p.find('img'):
+            continue
+        sans_url = re.sub(r'https?://\S+', '', t).strip()
+        if re.match(r'(?i)sources?\s*:', t) or (len(t) < 300 and len(sans_url) < 90):
             p.decompose()
+
+
+def _tableaux_enum(soup):
+    """Énumérations « a) … », « b) … » que la conversion a mises chacune dans un tableau d'une ligne et deux cellules :
+    rendues comme une liste ordinaire (demande de l'auteur, 19/12/2026)."""
+    for tab in soup.find_all('table'):
+        lignes = tab.find_all('tr')
+        cel = lignes[0].find_all(['td', 'th']) if len(lignes) == 1 else []
+        if len(cel) != 2 or not re.fullmatch(r'\(?(?:[a-z]|\d{1,2}|[ivx]{1,4})[).]|[–—•-]', _txt(cel[0])):
+            continue
+        p = soup.new_tag('p', attrs={'class': 'doc-enum'})
+        p.append(_txt(cel[0]) + '\u00a0')
+        for c in list(cel[1].contents):
+            p.append(c)
+        cont = tab.parent if tab.parent is not None and tab.parent.name == 'div' and 'tableau' in (tab.parent.get('class') or []) else tab
+        cont.replace_with(p)
 
 
 def _parasites(soup):
@@ -463,7 +589,22 @@ def _vides(soup):
             l.decompose()
 
 
-def nettoyer(h, cle=''):
+
+def _ponct(t):
+    """Espaces insécables du texte des documents (19/12/2026) : avant « ; : ? ! » et le guillemet fermant, après
+    le guillemet ouvrant, dans les milliers et entre un nombre et son unité ou le signe %. Les espaces ordinaires
+    existants sont seuls remplacés ; aucune espace n'est ajoutée là où le texte n'en a pas (textes en anglais)."""
+    if 'http' in t:
+        return t
+    t = re.sub(r'(?<=\S) (?=[;:?!»])', '\u00a0', t)
+    t = re.sub(r'« ', '«\u00a0', t)
+    t = re.sub(r'(?<=\d) (?=\d{3}(?!\d))', '\u202f', t)
+    # « 1.7 million de personnes » : virgule décimale dans un texte français (le « de » écarte les textes anglais)
+    t = re.sub(r'(?<![\d.,])(\d+)\.(\d+)(?=[ \u00a0](?:millions?|milliards?) d[e’])', r'\1,\2', t)
+    t = re.sub(r'(?<=\d) (?=(?:%|‰|€|\$|euros?\b|dollars?\b|milliards?\b|millions?\b|km\b|kg\b|ans\b|points?\b|habitants?\b))', '\u00a0', t)
+    return t
+
+def nettoyer(h, cle='', reference=''):
     if cle in REMPLACEMENTS:
         return REMPLACEMENTS[cle](cle)
     for c, a, b in CONTENU:
@@ -473,6 +614,7 @@ def nettoyer(h, cle=''):
     soup = BeautifulSoup(h, 'html.parser')
     for f in TRAITEMENTS.get(cle, ()):
         f(soup)
+    _tableaux_enum(soup)
     _images(soup)
     _br(soup)
     _incises(soup)
@@ -483,6 +625,7 @@ def nettoyer(h, cle=''):
     _vides(soup)
     _fusionner(soup)
     _source_tete(soup)
+    _titre_tete(soup, reference)
     _classer(soup)
     _orphelines(soup)
     s = str(soup)
@@ -497,7 +640,9 @@ def nettoyer(h, cle=''):
             nums = re.findall(r'\d+', m.group(0))
             return m.group(0) if any(n in _leg for n in nums) else ''
         s = re.sub(r'\s*\((?:<em>)?(?:voir )?figures?[\s\xa0\u202f][^()<]{0,40}(?:</em>)?\)', _renvoi, s)
-    s = re.sub(r'>([^<]*)<', lambda m: '>' + _chimie(m.group(1)) + '<', s)
+    s = re.sub(r'>([^<]*)<', lambda m: '>' + _ponct(_chimie(m.group(1))) + '<', s)
+    # « d’ immigrés » : espace parasite après l'apostrophe d'élision, y compris devant une balise (19/12/2026)
+    s = re.sub(r'(?<![\w])((?:[dlnmstjcDLNMSTJC]|[Qq]u|[Jj]usqu|[Ll]orsqu|[Pp]uisqu)’)[ \u00a0]+(?=(?:<[^>]+>)*[A-Za-zÀ-ÿ])', r'\1', s)
     s = re.sub(r'[ \t]{2,}', ' ', s)
     s = re.sub(r'\s+([,.])(?=\s|<|$)', r'\1', s)
     return s
@@ -578,7 +723,7 @@ def traiter(d, cle=''):
     elif d.get('ref'):
         d['ref'] = ref(d['ref'])
     if d.get('ouvert') and d.get('html'):
-        d['html'] = nettoyer(d['html'], cle)
+        d['html'] = nettoyer(d['html'], cle, d.get('ref') or '')
     return d
 
 
@@ -639,4 +784,91 @@ REFS_DOC.update({
                         'https://art-dev.cnrs.fr/images/Medias/Presse/2023-Ghiotti-A3-Magazine.pdf'),
     'insp-cb5-2025#7': ('Baechler, L. (2012). La bonne gestion de l’eau : un enjeu majeur du développement durable. <em>L’Europe en formation</em>, 365, 3–21.',
                         'https://doi.org/10.3917/eufor.365.0003'),
+})
+
+# Références des documents mises au format APA, liens conservés (demande de l'auteur, 19/12/2026)
+REFS_DOC.update({
+    'dh-cb1-2027#1': ('INSEE (2019, novembre). Redistribution monétaire. Dans <em>France, portrait social</em> (édition 2019).', 'https://www.insee.fr/fr/statistiques/4238399?sommaire=4238781'),
+    'inet-ext-cb1-2027#1': ('INSEE (2019, novembre). Redistribution monétaire. Dans <em>France, portrait social</em> (édition 2019).', 'https://www.insee.fr/fr/statistiques/4238399?sommaire=4238781'),
+    'inet-int-cb1-2027#1': ('INSEE (2019, novembre). Redistribution monétaire. Dans <em>France, portrait social</em> (édition 2019).', 'https://www.insee.fr/fr/statistiques/4238399?sommaire=4238781'),
+    'insp-cb1-2027#1': ('INSEE (2019, novembre). Redistribution monétaire. Dans <em>France, portrait social</em> (édition 2019).', 'https://www.insee.fr/fr/statistiques/4238399?sommaire=4238781'),
+    'dh-cb1-2027#2': ('Projet de loi de finances pour 2023 (2022, décembre). Les niches fiscales les plus coûteuses pour 2023 [graphique établi à partir des données du document]. Assemblée nationale.', 'https://www.assemblee-nationale.fr/dyn/16/dossiers/plf_2023'),
+    'inet-ext-cb1-2027#2': ('Projet de loi de finances pour 2023 (2022, décembre). Les niches fiscales les plus coûteuses pour 2023 [graphique établi à partir des données du document]. Assemblée nationale.', 'https://www.assemblee-nationale.fr/dyn/16/dossiers/plf_2023'),
+    'inet-int-cb1-2027#2': ('Projet de loi de finances pour 2023 (2022, décembre). Les niches fiscales les plus coûteuses pour 2023 [graphique établi à partir des données du document]. Assemblée nationale.', 'https://www.assemblee-nationale.fr/dyn/16/dossiers/plf_2023'),
+    'insp-cb1-2027#2': ('Projet de loi de finances pour 2023 (2022, décembre). Les niches fiscales les plus coûteuses pour 2023 [graphique établi à partir des données du document]. Assemblée nationale.', 'https://www.assemblee-nationale.fr/dyn/16/dossiers/plf_2023'),
+    'dh-cb1-2027#4': ('OCDE (2016, mars). Cadre inclusif pour la mise en œuvre du projet BEPS [note d’information] (extraits).', 'https://www.oecd.org/fr/fiscalite/note-information-cadre-inclusif-pour-la-mise-en-oeuvre-du-projet-beps.pdf'),
+    'inet-ext-cb1-2027#4': ('OCDE (2016, mars). Cadre inclusif pour la mise en œuvre du projet BEPS [note d’information] (extraits).', 'https://www.oecd.org/fr/fiscalite/note-information-cadre-inclusif-pour-la-mise-en-oeuvre-du-projet-beps.pdf'),
+    'inet-int-cb1-2027#4': ('OCDE (2016, mars). Cadre inclusif pour la mise en œuvre du projet BEPS [note d’information] (extraits).', 'https://www.oecd.org/fr/fiscalite/note-information-cadre-inclusif-pour-la-mise-en-oeuvre-du-projet-beps.pdf'),
+    'insp-cb1-2027#4': ('OCDE (2016, mars). Cadre inclusif pour la mise en œuvre du projet BEPS [note d’information] (extraits).', 'https://www.oecd.org/fr/fiscalite/note-information-cadre-inclusif-pour-la-mise-en-oeuvre-du-projet-beps.pdf'),
+    'dh-cb1-2027#5': ('Zucman, G. (2017, novembre). 40\xa0% des profits des multinationales sont délocalisés dans les paradis fiscaux. <em>Le Monde</em> (extraits).', 'https://gabriel-zucman.eu/profits-delocalises/'),
+    'inet-ext-cb1-2027#5': ('Zucman, G. (2017, novembre). 40\xa0% des profits des multinationales sont délocalisés dans les paradis fiscaux. <em>Le Monde</em> (extraits).', 'https://gabriel-zucman.eu/profits-delocalises/'),
+    'inet-int-cb1-2027#5': ('Zucman, G. (2017, novembre). 40\xa0% des profits des multinationales sont délocalisés dans les paradis fiscaux. <em>Le Monde</em> (extraits).', 'https://gabriel-zucman.eu/profits-delocalises/'),
+    'insp-cb1-2027#5': ('Zucman, G. (2017, novembre). 40\xa0% des profits des multinationales sont délocalisés dans les paradis fiscaux. <em>Le Monde</em> (extraits).', 'https://gabriel-zucman.eu/profits-delocalises/'),
+    'dh-cb1-2027#6': ('Oxfam France (2021, décembre). À quoi sert l’impôt\xa0? (extraits).', 'https://www.oxfamfrance.org/inegalites-et-justice-fiscale/a-quoi-sert-limpot/'),
+    'inet-ext-cb1-2027#6': ('Oxfam France (2021, décembre). À quoi sert l’impôt\xa0? (extraits).', 'https://www.oxfamfrance.org/inegalites-et-justice-fiscale/a-quoi-sert-limpot/'),
+    'inet-int-cb1-2027#6': ('Oxfam France (2021, décembre). À quoi sert l’impôt\xa0? (extraits).', 'https://www.oxfamfrance.org/inegalites-et-justice-fiscale/a-quoi-sert-limpot/'),
+    'insp-cb1-2027#6': ('Oxfam France (2021, décembre). À quoi sert l’impôt\xa0? (extraits).', 'https://www.oxfamfrance.org/inegalites-et-justice-fiscale/a-quoi-sert-limpot/'),
+    'dh-cb4-2027#1': ('Comité de Bâle sur le contrôle bancaire (2024, mars). <em>Basel III Monitoring Report</em>. Banque des règlements internationaux.', 'https://www.bis.org/bcbs/publ/d575.htm'),
+    'inet-ext-cb4-2027#1': ('Comité de Bâle sur le contrôle bancaire (2024, mars). <em>Basel III Monitoring Report</em>. Banque des règlements internationaux.', 'https://www.bis.org/bcbs/publ/d575.htm'),
+    'dh-cb4-2027#2': ('Banque centrale européenne (2025, novembre). <em>Financial Stability Review</em> (extraits du chapitre 4, « Non-bank financial sector », et de l’étude spéciale B).', 'https://www.ecb.europa.eu/pub/financial-stability/fsr/html/index.en.html'),
+    'inet-ext-cb4-2027#2': ('Banque centrale européenne (2025, novembre). <em>Financial Stability Review</em> (extraits du chapitre 4, « Non-bank financial sector », et de l’étude spéciale B).', 'https://www.ecb.europa.eu/pub/financial-stability/fsr/html/index.en.html'),
+    'dh-cb4-2027#3': ('Conseil de stabilité financière (2023, décembre). <em>Global Monitoring Report on Non-Bank Financial Intermediation 2023</em> (extraits).', 'https://www.fsb.org/2023/12/global-monitoring-report-on-non-bank-financial-intermediation-2023/'),
+    'inet-ext-cb4-2027#3': ('Conseil de stabilité financière (2023, décembre). <em>Global Monitoring Report on Non-Bank Financial Intermediation 2023</em> (extraits).', 'https://www.fsb.org/2023/12/global-monitoring-report-on-non-bank-financial-intermediation-2023/'),
+    'dh-cb4-2027#5': ('Autorité de contrôle prudentiel et de résolution (2024). <em>Rapport d’activité 2023</em> (extraits).', 'https://www.acpr.banque-france.fr/publications/rapports-annuels/rapport-annuel-2023'),
+    'inet-ext-cb4-2027#5': ('Autorité de contrôle prudentiel et de résolution (2024). <em>Rapport d’activité 2023</em> (extraits).', 'https://www.acpr.banque-france.fr/publications/rapports-annuels/rapport-annuel-2023'),
+    'dh-cb5-2027#1': ('Conseil d’orientation des retraites (2025, juin). Dépenses de retraite et projection jusqu’en 2070. Dans <em>Évolutions et perspectives des retraites en France. Rapport annuel</em> (partie 2, chapitre 1, « Les dépenses du système de retraite »).', 'https://www.vie-publique.fr/rapport/299048-evolutions-et-perspectives-des-retraites-en-france-juin-2025'),
+    'inet-ext-cb5-2027#1': ('Conseil d’orientation des retraites (2025, juin). Dépenses de retraite et projection jusqu’en 2070. Dans <em>Évolutions et perspectives des retraites en France. Rapport annuel</em> (partie 2, chapitre 1, « Les dépenses du système de retraite »).', 'https://www.vie-publique.fr/rapport/299048-evolutions-et-perspectives-des-retraites-en-france-juin-2025'),
+    'dh-cb5-2027#2': ('Conseil d’orientation des retraites (2025, juin). Ressources et structure du financement. Dans <em>Évolutions et perspectives des retraites en France. Rapport annuel</em> (partie 2, chapitre 2, « Les ressources du système de retraite »).', 'https://www.vie-publique.fr/rapport/299048-evolutions-et-perspectives-des-retraites-en-france-juin-2025'),
+    'inet-ext-cb5-2027#2': ('Conseil d’orientation des retraites (2025, juin). Ressources et structure du financement. Dans <em>Évolutions et perspectives des retraites en France. Rapport annuel</em> (partie 2, chapitre 2, « Les ressources du système de retraite »).', 'https://www.vie-publique.fr/rapport/299048-evolutions-et-perspectives-des-retraites-en-france-juin-2025'),
+    'dh-cb5-2027#3': ('Conseil d’orientation des retraites (2025, juin). Évolution des dépenses et des ressources, solde financier et pilotage de l’équilibre. Dans <em>Évolutions et perspectives des retraites en France. Rapport annuel</em> (partie 2, chapitre 3, « Le solde du système de retraite »).', 'https://www.vie-publique.fr/rapport/299048-evolutions-et-perspectives-des-retraites-en-france-juin-2025'),
+    'inet-ext-cb5-2027#3': ('Conseil d’orientation des retraites (2025, juin). Évolution des dépenses et des ressources, solde financier et pilotage de l’équilibre. Dans <em>Évolutions et perspectives des retraites en France. Rapport annuel</em> (partie 2, chapitre 3, « Le solde du système de retraite »).', 'https://www.vie-publique.fr/rapport/299048-evolutions-et-perspectives-des-retraites-en-france-juin-2025'),
+    'dh-cb5-2027#4': ('Conseil d’orientation des retraites (2025, juin). Âge de départ et participation des seniors. Dans <em>Évolutions et perspectives des retraites en France. Rapport annuel</em> (partie 4, chapitre 2, « Les âges de la retraite et les départs anticipés »).', 'https://www.vie-publique.fr/rapport/299048-evolutions-et-perspectives-des-retraites-en-france-juin-2025'),
+    'inet-ext-cb5-2027#4': ('Conseil d’orientation des retraites (2025, juin). Âge de départ et participation des seniors. Dans <em>Évolutions et perspectives des retraites en France. Rapport annuel</em> (partie 4, chapitre 2, « Les âges de la retraite et les départs anticipés »).', 'https://www.vie-publique.fr/rapport/299048-evolutions-et-perspectives-des-retraites-en-france-juin-2025'),
+    'dh-cb5-2027#5': ('Fipeco (2025). Quelles différences entre les retraites en France et dans les grands pays de l’OCDE\xa0? [fiche d’analyse] (extrait de la partie A, « Les dépenses de retraite et leurs déterminants »).', 'https://fipeco.fr/fiche/Quelles-diff%C3%A9rences-entre-les-retraites-en-France-et-dans-les-grands-pays-de-lOCDE-%3F'),
+    'inet-ext-cb5-2027#5': ('Fipeco (2025). Quelles différences entre les retraites en France et dans les grands pays de l’OCDE\xa0? [fiche d’analyse] (extrait de la partie A, « Les dépenses de retraite et leurs déterminants »).', 'https://fipeco.fr/fiche/Quelles-diff%C3%A9rences-entre-les-retraites-en-France-et-dans-les-grands-pays-de-lOCDE-%3F'),
+    'dh-cb5-2027#6': ('Fipeco (2025). Quelles différences entre les retraites en France et dans les grands pays de l’OCDE\xa0? [fiche d’analyse] (extrait de la partie E, « Les niveaux de vie des retraités »).', 'https://fipeco.fr/fiche/Quelles-diff%C3%A9rences-entre-les-retraites-en-France-et-dans-les-grands-pays-de-lOCDE-%3F'),
+    'inet-ext-cb5-2027#6': ('Fipeco (2025). Quelles différences entre les retraites en France et dans les grands pays de l’OCDE\xa0? [fiche d’analyse] (extrait de la partie E, « Les niveaux de vie des retraités »).', 'https://fipeco.fr/fiche/Quelles-diff%C3%A9rences-entre-les-retraites-en-France-et-dans-les-grands-pays-de-lOCDE-%3F'),
+    'dh-cb5-2027#7': ('OCDE (2009). <em>Panorama des pensions 2009\xa0: les systèmes de retraite dans les pays de l’OCDE</em> (extrait de l’éditorial, « Les retraites face à la crise »).', 'https://www.oecd.org/content/dam/oecd/fr/publications/reports/2009/09/pensions-at-a-glance-2009_g1ghab79/pension_glance-2009-fr.pdf'),
+    'inet-ext-cb5-2027#7': ('OCDE (2009). <em>Panorama des pensions 2009\xa0: les systèmes de retraite dans les pays de l’OCDE</em> (extrait de l’éditorial, « Les retraites face à la crise »).', 'https://www.oecd.org/content/dam/oecd/fr/publications/reports/2009/09/pensions-at-a-glance-2009_g1ghab79/pension_glance-2009-fr.pdf'),
+    'inet-int-cb1-2027#9': ('INSEE (2015, décembre). Les prestations sociales et les impôts réduisent les écarts de revenus de 38\xa0% en Île-de-France, mais la pauvreté reste forte.', 'https://www.insee.fr/fr/statistiques/1304112'),
+    'insp-cb1-2027#9': ('INSEE (2015, décembre). Les prestations sociales et les impôts réduisent les écarts de revenus de 38\xa0% en Île-de-France, mais la pauvreté reste forte.', 'https://www.insee.fr/fr/statistiques/1304112'),
+    'inet-int-cb3-2027#3': ('Commission européenne (2020, 1er juillet). Stratégie européenne en matière de compétences en faveur de la compétitivité durable, de l’équité sociale et de la résilience [Agenda européen des compétences, COM(2020) 274 final].', 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52020DC0274'),
+    'insp-cb3-2027#3': ('Commission européenne (2020, 1er juillet). Stratégie européenne en matière de compétences en faveur de la compétitivité durable, de l’équité sociale et de la résilience [Agenda européen des compétences, COM(2020) 274 final].', 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52020DC0274'),
+    'inet-int-cb4-2027#4': ('Conseil d’analyse économique (2024, 24 juillet). Quelle trajectoire pour les finances publiques françaises\xa0? (Note du CAE n°\xa082).', 'https://cae-eco.fr/quelle-trajectoire-pour-les-finances-publiques-francaises'),
+    'insp-cb4-2027#4': ('Conseil d’analyse économique (2024, 24 juillet). Quelle trajectoire pour les finances publiques françaises\xa0? (Note du CAE n°\xa082).', 'https://cae-eco.fr/quelle-trajectoire-pour-les-finances-publiques-francaises'),
+    'inet-int-cb4-2027#6': ('Fonds monétaire international (2025, 22 mai). <em>France\xa0: 2025 Article IV Mission Concluding Statement</em>.', 'https://www.imf.org/en/News/Articles/2025/05/22/CS-France-2025'),
+    'insp-cb4-2027#6': ('Fonds monétaire international (2025, 22 mai). <em>France\xa0: 2025 Article IV Mission Concluding Statement</em>.', 'https://www.imf.org/en/News/Articles/2025/05/22/CS-France-2025'),
+    'inet-int-cb4-2027#7': ('Haut Conseil des finances publiques (2025, 29 janvier). Avis sur le projet de loi de finances et le projet de loi de financement de la sécurité sociale pour 2025.', 'https://www.hcfp.fr/sites/default/files/2025-01/Avis%20PLF_PFSS_2025_amend%C3%A9s.pdf'),
+    'insp-cb4-2027#7': ('Haut Conseil des finances publiques (2025, 29 janvier). Avis sur le projet de loi de finances et le projet de loi de financement de la sécurité sociale pour 2025.', 'https://www.hcfp.fr/sites/default/files/2025-01/Avis%20PLF_PFSS_2025_amend%C3%A9s.pdf'),
+    'inet-int-cb4-2027#10': ('OCDE (2024, juillet). <em>Études économiques de l’OCDE\xa0: France 2024</em>.', 'https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-france-2024_a28c2090-fr.html'),
+    'insp-cb4-2027#10': ('OCDE (2024, juillet). <em>Études économiques de l’OCDE\xa0: France 2024</em>.', 'https://www.oecd.org/fr/publications/etudes-economiques-de-l-ocde-france-2024_a28c2090-fr.html'),
+    'inet-int-cb5-2027#3': ('INSEE (2024). L’essentiel sur… les immigrés et les étrangers [page mise à jour].', 'https://www.insee.fr/fr/statistiques/3633212#flux_radio3'),
+    'insp-cb5-2027#3': ('INSEE (2024). L’essentiel sur… les immigrés et les étrangers [page mise à jour].', 'https://www.insee.fr/fr/statistiques/3633212#flux_radio3'),
+    'insp-cb2-2025#1': ('Ministère de la Transition écologique (2023, août). Développer l’automobile propre et les voitures électriques.', 'https://www.ecologie.gouv.fr/developper-lautomobile-propre-et-voitures-electriques'),
+    'insp-cb2-2025#5': ('Ministère de la Transition écologique (2019, novembre). L’État s’engage pour le véhicule électrique (extraits).', 'https://www.ecologie.gouv.fr/letat-sengage-vehicule-electrique'),
+    'insp-cb2-2025#9': ('ADEME (2017, décembre). Le véhicule électrique dans la transition écologique en France [étude].', 'https://presse.ademe.fr/2017/12/etude-le-vehicule-electrique-dans-la-transition-ecologique-en-france.html'),
+    'insp-cb2-2025#10': ('Ministère de la Transition écologique (2023, janvier). Prime à la conversion, bonus écologique\xa0: toutes les aides en faveur de l’acquisition de véhicules propres (extraits).', 'https://www.ecologie.gouv.fr/prime-conversion-bonus-ecologique-toutes-aides-en-faveur-lacquisition-vehicules-propres'),
+    'insp-cb2-2025#13': ('France Stratégie (2022, octobre). Voiture électrique\xa0: à quel coût\xa0? <em>La Note d’analyse</em>, 115, 1–16.', 'https://www.cairn.info/revue-la-note-d-analyse-2022-10-page-1.htm#no6'),
+    'insp-cb2-2026#1': ('Leclair, B. et Veniez, A. (2024, juin). Les enjeux économiques de l’orientation scolaire et universitaire. Direction générale du Trésor (extrait, p.\xa04-6).', 'https://www.tresor.economie.gouv.fr/Articles/f3203488-80d2-4e1a-923f-fdc5e570fcac/files/6532fa13-4e19-406e-b48e-ee95172a6513'),
+    'insp-cb2-2026#2': ('Direction générale du Trésor (2024). <em>Rapport économique, social et financier</em>, partie 2\xa0: « Bâtir de nouveaux progrès et refonder nos services publics » (extrait, p.\xa019-20).', 'https://www.tresor.economie.gouv.fr/Articles/149b902e-98a5-4d0d-b927-f9a7cb54121e/files/182ec7de-36c8-44ce-b923-8509fda98410'),
+    'insp-cb2-2026#3': ('Martin, R. et Renault, T. (2022). Baisse de la productivité en France\xa0: « échec en maths »\xa0? Conseil d’analyse économique.', 'https://www.cae-eco.fr/baisse-de-la-productivite-en-france-echec-en-maths'),
+    'insp-cb2-2026#4': ('Code de l’éducation (2019-2024). Article D612-1-4 et articles suivants. Légifrance.', 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041678635'),
+    'insp-cb2-2026#7': ('IGPDE (2024, 21 mars). Mobilité sociale\xa0: si l’on misait sur le capital humain\xa0? [transcription d’une Rencontre économique]. Ministère de l’Économie et des Finances.', 'https://www.economie.gouv.fr/igpde-seminaires-conferences/rencontres-economiques/mobilite-sociale-capital-humain'),
+    'insp-cb2-2026#8': ('Ministère de l’Éducation nationale et de la Jeunesse (2023). Choc des savoirs\xa0: une mobilisation générale pour élever le niveau de notre école [dossier de presse] (extraits).', 'https://www.education.gouv.fr/choc-des-savoirs-une-mobilisation-generale-pour-elever-le-niveau-de-notre-ecole-380226'),
+    'insp-cb2-2026#9': ('Attal, G. (2023, 6 décembre). Plan pour rehausser le niveau des élèves [entretien sur France Info, transcription publiée par <em>Vie publique</em>] (extraits).', 'https://www.vie-publique.fr/discours/292286-gabriel-attal-06122023-plan-pour-rehausser-le-niveau-des-eleves'),
+    'insp-cb2-2026#10': ('INSEE (2022). Éducation, formation et compétences. Dans <em>Tableau de bord de l’économie française</em> (extraits).', 'https://www.insee.fr/fr/outil-interactif/5367857/tableau/40_SOC/42_EFC'),
+    'insp-cb3-2025#3': ('INSEE (2020, décembre). PME en France (extraits).', 'https://www.insee.fr/fr/statistiques/4986683?sommaire=4987235'),
+    'insp-cb3-2026#1': ('INSEE (2022, juin). Les conséquences de la crise sanitaire sur les conditions de travail selon les métiers.', 'https://www.insee.fr/fr/statistiques/6453764?sommaire=6453776'),
+    'insp-cb3-2026#3': ('Cour des comptes (2023, juillet). Garantir l’efficacité des aides de l’État aux entreprises pour faire face aux crises [note thématique].', 'https://www.ccomptes.fr/sites/default/files/2023-10/20230707-note-thematique-Aides-État-entreprises-face-aux-crises.pdf'),
+    'insp-cb3-2026#4': ('Ministère de l’Économie, des Finances et de la Souveraineté industrielle et numérique (2021, mai). Made in France, relocalisation industrielle\xa0: où en est-on depuis la crise sanitaire\xa0? (extraits).', 'https://www.economie.gouv.fr/files/files/2023/made_in_france_agence_insign.pdf?v=1699543609'),
+    'insp-cb3-2026#10': ('Cour des comptes (2024, mai). Rapport sur l’application des lois de financement de la sécurité sociale.', 'https://www.ccomptes.fr/fr/documents/69939'),
+    'insp-cb3-2026#12': ('DARES (2022, octobre). La France vit-elle une grande démission\xa0?', 'https://dares.travail-emploi.gouv.fr/publication/la-france-vit-elle-une-grande-demission'),
+    'insp-cb3-2026#13': ('INSEE (2021, décembre). Le secteur de l’hébergement-restauration à travers la crise sanitaire de 2020.', 'https://www.insee.fr/fr/statistiques/5758810?sommaire=5759063'),
+    'insp-cb3-2027#5': ('Inspection générale des affaires sociales (2022, mars). Le développement de la mobilité européenne des apprentis [rapport].', 'https://igas.gouv.fr/sites/igas/files/2024-04/Le%20développement%20de%20la%20mobilité%20européenne%20des%20apprentis.pdf'),
+    'insp-cb4-2026#1': ('Ministère de l’Agriculture (2016, mars). Retrouvez les principales missions du ministère de l’Agriculture.', 'https://agriculture.gouv.fr/retrouvez-les-principales-missions-du-ministere-de-lagriculture'),
+    'insp-cb4-2026#2': ('Centre de ressources pour l’adaptation au changement climatique (s.\xa0d.). Agriculture [dossier thématique].', 'https://www.adaptation-changement-climatique.gouv.fr/dossiers-thematiques/secteurs-d-activites/agriculture'),
+    'insp-cb4-2026#3': ('Antoni, V. et al. (2024, 27 février). L’agriculture face aux enjeux environnementaux (extrait\xa0: « Quels impacts du changement climatique sur l’agriculture\xa0? »). Dans INSEE, <em>Transformations de l’agriculture et des consommations alimentaires</em> (Insee Références, édition 2024).', 'https://www.insee.fr/fr/statistiques/7728899?sommaire=7728903'),
+    'insp-cb4-2026#5': ('Bordet-Gaudin, R., Logeais, C. et Ulrich, A. (2021, octobre). Le niveau de vie des ménages agricoles est plus faible dans les territoires d’élevage. <em>Insee Première</em>, 1876.', 'https://www.insee.fr/fr/statistiques/5434584'),
+    'insp-cb4-2027#11': ('Commission européenne, DG ECFIN (2025, 19 mai). <em>Spring 2025 Economic Forecast</em>\xa0: France (Institutional Paper 318).', 'https://economy-finance.ec.europa.eu/document/download/e9de23c8-b161-40d0-9ad7-e04a25500023_en?filename=ip318_en.pdf#page=116'),
+    'insp-cb5-2027#6': ('Aglietta, M., Blanchet, D. et Héran, F. (2002). <em>Démographie et économie</em> [rapport du Conseil d’analyse économique]. La Documentation française.', 'https://www.cae-eco.fr/staticfiles/pdf/035.pdf'),
 })

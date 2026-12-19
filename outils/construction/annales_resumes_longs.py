@@ -739,7 +739,7 @@ _CC = {
         "le critère principal, plutôt que la conservation ou la standardisation. Les circuits courts favorisent la réintroduction de "
         "variétés anciennes ou rares, adaptées aux conditions locales et absentes des rayons calibrés de la grande distribution, et "
         "facilitent la valorisation des pratiques respectueuses de l’environnement grâce à la relation directe entre producteurs et "
-        "consommateurs. L’énoncé attribue ce passage au Labo de l’ESS (2021), dans lequel il n’a pas été retrouvé.",
+        "consommateurs.",
     ],
     3: [
         "Cet extrait du second tome de l’étude du Labo de l’économie sociale et solidaire sur les circuits courts économiques et "

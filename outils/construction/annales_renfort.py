@@ -64,6 +64,8 @@ def appliquer():
     renfort_lettres.corriger()
     import renfort_dedup
     renfort_dedup.corriger()
+    import renfort_droit   # DGCCRF : un article de droit par paragraphe (19/12/2026)
+    renfort_droit.corriger()
     return len(MODIFS)
 
 

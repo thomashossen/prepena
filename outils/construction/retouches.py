@@ -198,3 +198,59 @@ R.append((r"le plan d'épargne retraite (PER) créé par la \cite{LoiPACTE2019},
 # 0,82 % et 2,9 % relevaient d'une base antérieure. À reporter dans le .tex.
 R.append((r"2.27~\%{} par an entre 1975 et 2007, celui-ci a chuté à 0.82~\%{} sur la période 2008–2022, avec un taux de croissance ayant chuté de 2.9~\%{} durant la crise financière de 2009",
           r"2.33~\%{} par an entre 1975 et 2007, celui-ci a chuté à 0.88~\%{} sur la période 2008–2022, le PIB ayant reculé de 2.8~\%{} durant la crise financière de 2009", 1))
+
+# 5.1.1.1 (étape B, 19 décembre 2026) : les 2 822,5 milliards d'euros du PIB de 2023 publiés par l'INSEE en mai 2024
+# sont des euros courants (valeur), non des euros constants de 2020. À reporter dans le .tex.
+R.append((r"pour s'établir à 2822.5~milliards d'euros constants (base 2020)", r"pour s'établir à 2822.5~milliards d'euros courants", 1))
+# 5.1.2.2 (étape B) : selon la DREES (édition 2023), l'Allemagne consacre 29,2 % de son PIB aux prestations sociales en 2022,
+# et non 29,6 % (valeur de l'Italie). À reporter dans le .tex.
+R.append((r"l'Italie (29.6~\%) et l'Allemagne (29.6~\%)", r"l'Italie (29.6~\%) et l'Allemagne (29.2~\%)", 1))
+# 5.1.2.3 (étape B) : selon France, portrait social 2025 (INSEE, 2025), sur l'enquête Emploi 2024, les hommes de père cadre sont
+# 3,1 fois plus souvent cadres que ceux de père employé ou ouvrier qualifié (« quatre fois » valait pour l'enquête 2021).
+# À reporter dans le .tex.
+R.append((r"confirme sur l'\emph{Enquête emploi 2023} que les personnes dont le père était cadre sont quatre fois plus souvent cadres que les enfants d'employés ou d'ouvriers qualifiés",
+          r"confirme sur l'\emph{Enquête emploi 2024} que les hommes dont le père était cadre sont 3.1~fois plus souvent cadres que ceux dont le père est employé ou ouvrier qualifié", 1))
+# 5.1.2.2 (étape B) : en 2022, la CSG rapporte environ 140 milliards d'euros (141,6 selon Vie publique) et l'impôt sur le revenu
+# des personnes physiques 96,0 milliards avant crédits d'impôt (INSEE, comptes nationaux), et non 121 et 80 milliards (ordres de
+# grandeur antérieurs à 2020). À reporter dans le .tex.
+R.append((r"CSG (121~milliards d’euros de recettes fiscales en 2022) couplée à une augmentation de l'impôt sur le revenu (80~milliards d’euros de recettes fiscales en 2022)",
+          r"CSG (environ 140~milliards d’euros de recettes en 2022) couplée à une augmentation de l'impôt sur le revenu (96~milliards d’euros avant crédits d'impôt en 2022)", 1))
+# 5.2.1.1 (étape B) : chez Gordon (2016), l'entre-deux-guerres appartient à la sous-période 1920-1970, celle de la plus forte
+# croissance de la PGF (1,89 % par an) ; la comparaison était fausse. 0,40 % est le rythme le plus faible depuis 1920.
+# À reporter dans le .tex (deux occurrences).
+R.append((r"entre 2004 et 2014 -- niveau inférieur à celui de l'entre-deux-guerres.", r"entre 2004 et 2014 -- le rythme le plus faible depuis 1920.", 1))
+R.append((r"entre 2004 et 2014, niveau inférieur même à celui de l'entre-deux-guerres.", r"entre 2004 et 2014, le rythme le plus faible depuis 1920.", 1))
+# 5.2.3.2 (étape B) : la source citée (question écrite n° 9340 et réponse du Gouvernement, AN2025ServiceDette) ne contient ni
+# les 25,6 Md€ de 2020, ni les 39,0 Md€ de 2023, ni les 67,6 Md€ (2,3 points de PIB) de 2025, ni les 100 Md€ de 2029, ni les
+# multiplicateurs ; les 67 Md€ « en 2025 » sont une affirmation du député, que la réponse du Gouvernement contredit (80 Md€
+# en 2028, soit 30 Md€ de plus qu'en 2025). Le Sénat donne 53,5 Md€ en LFI 2025 et 58,0 Md€ en PLF 2026 (comptabilité
+# budgétaire). Phrases réécrites sur le seul contenu vérifiable de la source. À reporter dans le .tex (deux passages).
+R.append((r"le service de la dette de l'État, tombé à 25.6~milliards d'euros en 2020 lorsque les taux à dix ans étaient négatifs, atteint environ 67~milliards en 2025 -- 2.3~points de PIB -- et pourrait approcher, voire dépasser, 100~milliards en 2029 à mesure que le stock se refinance aux taux nouveaux, soit une multiplication par 2.4 en six ans, d'après l'\cite{AN2025ServiceDette}:",
+          r"à mesure que le stock se refinance aux taux nouveaux, la charge de la dette de l'État pourrait atteindre 80~milliards d'euros en 2028, soit 30~milliards de plus qu'en 2025, selon la réponse du Gouvernement publiée par l'\cite{AN2025ServiceDette}:", 1))
+R.append((r"la charge de la dette de l'État, ramenée à 25.6~milliards d'euros en 2020 quand les taux à dix ans étaient négatifs, est remontée à 39.0~milliards en 2023, atteindrait 67.6~milliards en 2025 -- soit 2.3~points de PIB --, et pourrait, à trajectoire budgétaire inchangée, franchir 100~milliards d'euros et 3.2~points de PIB dès 2029 selon les projections de la Cour des comptes relayées par l'\cite{AN2025ServiceDette}, soit une multiplication par 2.4 en six ans et par 3.6 depuis 2020 -- au point de devenir, avant la fin de la décennie, le premier poste budgétaire de l'État devant l'éducation nationale, elle-même dotée de 87~milliards d'euros en 2024:",
+          r"la charge de la dette de l'État, que les taux négatifs avaient contenue au début de la décennie, pourrait atteindre 80~milliards d'euros en 2028, soit 30~milliards de plus qu'en 2025, selon la réponse du Gouvernement publiée par l'\cite{AN2025ServiceDette} -- un montant qui approche les 87~milliards d'euros dont était dotée l'éducation nationale en 2024:", 1))
+# 5.4.4.3 (étape B) : 8,3 % est la part artificialisée du territoire français DROM compris (SDES, 2023), alors que 52/39/9 %
+# décrit la métropole (Teruti) ; la part de 6,9 % en 1992 n'est pas vérifiée (6,6 % pour la métropole selon l'INSEE).
+# À reporter dans le .tex.
+R.append((r"La surface artificialisée est passée de 6.9~\%{} du territoire en 1992 à 8.3~\%{} en 2023, les sols agricoles représentant désormais 52~\%{} du territoire métropolitain",
+          r"La surface artificialisée atteint 8.3~\%{} du territoire français en 2023, départements d'outre-mer compris; en métropole, les sols agricoles représentent 52~\%{} du territoire", 1))
+# 5.4.1.3 (étape B) : l'auteur de la notice FMI2025Integration est une personne (Kammer) : « par le » devient « par ».
+R.append((r"évaluées par le \cite{FMI2025Integration}", r"évaluées par \cite{FMI2025Integration}", 1))
+# 5.4 (étape B) : le rapport Draghi chiffre l'investissement supplémentaire à 4,4-4,7 % du PIB de l'Union en 2023.
+R.append((r"750 à 800~Md\euro{} d'investissement annuel supplémentaire, soit 4.7~\%{} du PIB", r"750 à 800~Md\euro{} d'investissement annuel supplémentaire, soit 4.4 à 4.7~\%{} du PIB", 1))
+# Chapitre 6 (étape B) : accords grammaticaux devant des libellés de citation (« Le OMC », « Selon la York et Durante »).
+R.append((r"Le \cite{OMC2026RCM}", r"L'\cite{OMC2026RCM}", 2))
+R.append((r"Selon la \cite{TaxFoundation2026}", r"Selon \cite{TaxFoundation2026}, pour la Tax Foundation", 1))
+# 5.4 (étape B) : articles incompatibles avec les libellés de citation (« la Sénat », « la Légifrance »).
+R.append((r"le tendanciel est supérieur; la \cite{Senat2025PLFSS}", r"le tendanciel est supérieur; le \cite{Senat2025PLFSS}", 1))
+R.append((r"selon la \cite{LOA2025}", r"comme le rappelle la loi d'orientation agricole du 24 mars 2025, consultable sur \cite{LOA2025}", None))
+
+# Lot B2 (19 décembre 2026)
+# 5.1.1.2 : selon l'OIT (2018, 3e éd.), l'emploi informel atteint 67 % dans les pays émergents (et non 69,6 %). Les « 56 % »
+# des salariés correspondent à la part des salariés dans l'emploi mondial, non à leur taux d'informalité : chiffres retirés.
+# À reporter dans le .tex.
+R.append((r"taux d'emploi informel moyen de 69.6~\%, contre seulement 18.3", r"taux d'emploi informel moyen de 67~\%, contre seulement 18.3", 1))
+R.append((r"le BIT estime que 83~\%{} des travailleurs indépendants sont informels, contre 56~\%{} pour les salariés;",
+          r"le BIT observe que les travailleurs indépendants sont bien plus souvent informels que les salariés;", 1))
+# 5.1.2.3 : Valfort (2015) a répondu à 6 231 offres d'emploi ; ce ne sont pas 6 231 candidatures.
+R.append((r"compare 6231~candidatures de profils libanais identiques", r"répond à 6231~offres d'emploi avec des profils libanais identiques", 1))
