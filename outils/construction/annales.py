@@ -596,12 +596,14 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
     plusieurs = len(ep['sujets']) > 1
     for s in ep['sujets']:
         tete = f'<span class="pastille">{s["n"]}</span>' if plusieurs else ''
-        pts = f'<span class="ann-pts">{s["points"]}{NB}points</span>' if s.get('points') else ''
+        _pt = s.get('points') or (re.search(r'\(\s*(\d+)\s*points?\s*\)', s['titre']) or [None, None])[1]
+        pts = f'<span class="ann-pts">{_pt}{NB}points</span>' if _pt else ''
         diff = ''
         if s.get('difficulte') and ep['concours'] != 'ifp':
             d = s['difficulte']
             diff = f' <span class="ann-diff" title="Difficulté{NB}: {DIFF.get(d, "")}">{"★" * d}{"☆" * (4 - d)}</span>'
         lab = '' if plusieurs else 'Sujet'
+        t_aff = s['titre']
         ligne = (lab + pts + diff).strip()
         ligne = f'<div class="ann-sujet-t">{ligne}</div>' if ligne else ''
         if mise_en_situation and not plusieurs:
@@ -609,17 +611,31 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
         elif ep['concours'] == 'cfp' and s.get('question'):
             q = f'<p class="ann-q">{esc(s["question"])}</p>'   # CFP : la seule question, sans l'intitulé du thème du programme
         else:
-            q = f'<p class="ann-q">{esc(s["titre"])}</p>'
+            t_aff = s['titre']
+            if ep['concours'].startswith('dgccrf'):
+                # « Analyse de documents : en vous appuyant… » → la consigne seule ; un titre d'article
+                # suivi du barème (« … ( 7 points ) ») cède la place à la consigne de l'énoncé (demande de l'auteur, 18/12/2026)
+                t_aff = re.sub(r'(?i)^analyse de (?:documents?|textes?)\s*[.:]\s*', '', t_aff)
+                t_aff = t_aff[:1].upper() + t_aff[1:]
+                if re.search(r'\(\s*\d+\s*points?\s*\)', t_aff) and s.get('enonce'):
+                    t_aff = re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', s['enonce'])).strip()
+            q = f'<p class="ann-q">{esc(t_aff)}</p>'
             if s.get('question') and s['question'] != s['titre']:
                 q += f'<p class="ann-q2">{esc(s["question"])}</p>'
         h.append(f'<div class="ann-sujet">{tete}<div class="ann-sujet-c">{ligne}{q}')
-        if s.get('enonce'):
-            h.append(f'<div class="ann-enonce-texte">{numeroter(s["enonce"])}</div>')
-        if s.get('support'):
-            docs = s['support'].get('docs') or []
-            for j, d in enumerate(docs, 1):
-                h.append(doc_html(annales_documents.traiter(d, f"{ep['id']}#s{s['n']}-{j}"), j if len(docs) > 1 else None))
+        if s.get('enonce') and _n(re.sub('<[^>]+>', '', s['enonce'])) not in _n(t_aff) + _n(s['titre']) + _n(s.get('question')):
+            h.append(f'<div class="ann-enonce-texte">{numeroter(s["enonce"])}</div>')   # (consigne déjà reprise dans l'encadré : omise)
         h.append('</div></div>')
+    # documents d'appui d'un sujet : hors de l'encadré, en dossier documentaire comme pour l'INSP (demande de l'auteur, 18/12/2026)
+    for s in ep['sujets']:
+        if s.get('support') and (s['support'].get('docs') or []):
+            docs_s = s['support']['docs']
+            vise = f' (sujet n°{NB}{s["n"]})' if plusieurs else ''
+            h.append(f'<h3>Dossier documentaire{vise}</h3><div class="ann-dossier">'
+                     '<p class="ann-support"><button type="button" class="b-lien" data-deplier>Tout déplier</button></p>')
+            for j, d in enumerate(docs_s, 1):
+                h.append(doc_html(annales_documents.traiter(d, f"{ep['id']}#s{s['n']}-{j}"), j, replie=True))
+            h.append('</div>')
     docs = ep.get('documents') or []
     if docs:
         h.append('<h3>Dossier documentaire</h3><div class="ann-dossier">'

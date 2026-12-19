@@ -158,3 +158,5 @@ import annales_reprise_gestion  # noqa: E402,F401
 import annales_reprise_dgddi  # noqa: E402,F401
 import annales_reprise_dh  # noqa: E402,F401
 import annales_reprise_notes  # noqa: E402,F401
+import annales_renfort  # noqa: E402  (lot C3 : renforcement des corrigés)
+annales_renfort.appliquer()

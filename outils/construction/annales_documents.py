@@ -577,3 +577,63 @@ def traiter(d, cle=''):
     if d.get('ouvert') and d.get('html'):
         d['html'] = nettoyer(d['html'], cle)
     return d
+
+
+# INSP : références des documents protégés reprises au format (lot C2c-2, 18/12/2026)
+REFS_DOC.update({
+    'insp-cb2-2026#6': ('Hendren, N. et Sprung-Keyser, B. (2020, février). <em>A Unified Welfare Analysis of Government Policies</em> [document de travail]. Université Harvard (publié ensuite dans le <em>Quarterly Journal of Economics</em>, 135(3)).',
+                        'https://scholar.harvard.edu/sites/scholar.harvard.edu/files/hendren/files/welfare_vnber.pdf'),
+    'insp-cb3-2026#5': ('France Info (2020, avril). #EtAprès : déménager, démissionner, changer d’alimentation… « Vous nous avez raconté vos envies de changement après la crise du coronavirus » [témoignages]. <em>francetvinfo.fr</em>.',
+                        'https://www.francetvinfo.fr/sante/maladie/coronavirus/etapres-demenager-demissionner-changer-d-alimentation-vous-nous-avez-raconte-vos-envies-de-changement-apres-la-crise-du-coronavirus_3928675.html'),
+    'insp-cb3-2026#7': ('Organisation mondiale de la santé et Organisation internationale du Travail (2022, 2 février). Des changements cruciaux sont nécessaires pour protéger la santé des travailleurs en télétravail [communiqué].',
+                        'https://www.who.int/fr/news/item/02-02-2022-crucial-changes-needed-to-protect-workers-health-while-teleworking'),
+    'insp-cb3-2026#11': ('Organisation internationale du Travail (2022). <em>Rapport mondial sur les salaires 2022-23 : l’impact de l’inflation et du COVID-19 sur les salaires et le pouvoir d’achat</em> (extraits).',
+                         'https://www.ilo.org/fr/publications/flagship-reports/rapport-mondial-sur-les-salaires-2022-23-limpact-de-linflation-et-du-covid-1'),
+    'insp-cb4-2026#4': ('INRAE (2024, février). Résultat économique des exploitations agricoles et revenu des agriculteurs : une très grande hétérogénéité.',
+                        'https://www.inrae.fr/actualites/resultat-economique-exploitations-agricoles-revenu-agriculteurs-tres-grande-heterogeneite'),
+    'insp-cb4-2026#6': ('Pour une autre PAC (2023, juillet). Comprendre la PAC.', 'https://pouruneautrepac.eu/comprendre-la-pac/'),
+    'insp-cb4-2026#7': ('Crise des agriculteurs : ces chiffres qui révèlent l’ampleur du problème. (2024, janvier). <em>Les Échos</em>.',
+                        'https://www.lesechos.fr/industrie-services/conso-distribution/crise-des-agriculteurs-ces-chiffres-qui-revelent-lampleur-du-probleme-2070964'),
+    'insp-cb4-2026#8': ('Bagaoui, R. (1988). <em>L’État et la transformation de la production agricole : le cas de « l’agriculture de groupe » au Saguenay–Lac-Saint-Jean</em>. Université du Québec à Chicoutimi (extraits du résumé).',
+                        'https://doi.org/10.1522/1454254'),
+    'insp-cb4-2026#9': ('Jeunes Agriculteurs (s. d.). Financer son projet.', 'https://www.jeunes-agriculteurs.fr/devenir-agriculteur/financer-son-projet/'),
+    'insp-cb4-2026#10': ('Berthelier, P. et Lipchitz, A. (2005). Quel rôle joue l’agriculture dans la croissance et le développement ? <em>Revue Tiers Monde</em>, 183(3), 603–624 (extraits).',
+                         'https://shs.cairn.info/revue-tiers-monde-2005-3-page-603'),
+})
+
+REFS_DOC.update({
+    'insp-cb2-2025#6': ('Les voitures électriques représentent 12 % des ventes de véhicules neufs, mais moins de 1 % du parc automobile. (2022, 17 octobre). <em>Le Monde</em>, Les Décodeurs.',
+                        'https://www.lemonde.fr/les-decodeurs/article/2022/10/17/les-voitures-electriques-representent-12-des-ventes-de-vehicules-neufs-mais-moins-de-1-du-parc-automobile_6146188_4355770.html'),
+    'insp-cb2-2025#7': ('Statista (2022, octobre). Mobilité électrique : la Norvège mène la charge [infographie].',
+                        'https://fr.statista.com/infographie/17401/parts-de-marche-voitures-electriques-par-pays/'),
+    'insp-cb2-2025#8': ('Comment la loi climat va laminer l’automobile. (2021, 13 avril). <em>Le Point</em>.',
+                        'https://www.lepoint.fr/automobile/comment-la-loi-climat-va-laminer-l-automobile-13-04-2021-2421865_646.php'),
+    'insp-cb2-2025#11': ('Engie (2023, mai). Tout ce que vous avez toujours voulu savoir sur le recyclage des batteries de voiture électrique (extraits). <em>Engie Mobilité verte</em>.',
+                         'https://mobiliteverte.engie.fr/conseils-et-actualites/vehicule-electrique/recyclage-batterie-voiture-electrique.html'),
+    'insp-cb2-2025#12': ('Voitures électriques : le double défi de la recharge. (s. d.). <em>Les Échos</em> (extraits).',
+                         'https://www.lesechos.fr/industrie-services/automobile/voitures-electriques-le-double-defi-de-la-recharge-1941824'),
+    'insp-cb3-2025#6': ('2023, l’année de tous les dangers pour les PME. (2023, janvier). <em>Les Échos</em>.',
+                        'https://business.lesechos.fr/entrepreneurs/gestion-finance/0703008885468-2023-l-annee-de-tous-les-dangers-pour-les-pme-350569.php'),
+    'insp-cb3-2025#7': ('CPME (2022, novembre). Résultats de l’enquête CPME sur la situation de l’emploi et des salaires dans les TPE/PME [communiqué] (extraits).',
+                        'https://www.cpme.fr/espace-presse/communiques-de-presse/resultats-de-lenquete-cpme-sur-la-situation-de-lemploi-et-des-salaires-dans-les-tpepme'),
+    'insp-cb4-2025#2': ('Nexity (2023, juin). L’évolution des prix de l’immobilier sur 10 ans.',
+                        'https://www.nexity.fr/guide-immobilier/conseils-achat/tendance-du-marche/evolution-des-prix-de-l-immobilier-sur-10-ans'),
+    'insp-cb4-2025#3': ('Statista (2023, juin). Indice des prix à la consommation du logement et des énergies en France entre 2018 et 2023.',
+                        'https://fr.statista.com/statistiques/507488/indices-prix-consommation-logement-et-energies-france/'),
+    'insp-cb4-2025#5': ('Notaires de France (2023, mai). Marché immobilier : tendances et évolutions des prix de l’immobilier (avril 2023).',
+                        'https://www.notaires.fr/fr/article/marche-immobilier-tendances-et-evolutions-des-prix-de-limmobilier-avril-2023'),
+    'insp-cb5-2025#1': ('Bien gérer l’eau, ce bien public… et privé. (2015, janvier). <em>La Tribune</em>.',
+                        'https://www.latribune.fr/opinions/tribunes/20150129tribc6700d49c/bien-gerer-l-eau-ce-bien-public-et-prive.html'),
+    'insp-cb5-2025#2': ('Verdier, J. et Viollet, P.-L. (2015). Les tensions sur l’eau en Europe et dans le bassin méditerranéen. Des crises de l’eau d’ici 2050 ? <em>La Houille Blanche</em>, 2015(6) (extraits).',
+                        'https://www.shf-lhb.org/articles/lhb/abs/2015/06/lhb20150075/lhb20150075.html'),
+    'insp-cb5-2025#3': ('Manier, B. (2023, 9 mai). Dans un monde qui a soif, il faut gérer l’eau autrement. <em>Alternatives économiques</em> (extraits).',
+                        'https://www.alternatives-economiques.fr/benedicte-manier/un-monde-a-soif-faut-gerer-leau-autrement/00106806'),
+    'insp-cb5-2025#4': ('Barnett, C. (2022, 15 décembre). Crise de l’eau en Europe : la situation est plus grave que ce que l’on pensait. <em>National Geographic</em>.',
+                        'https://www.nationalgeographic.fr/environnement/2022/12/crise-de-leau-en-europe-la-situation-est-plus-grave-que-ce-que-lon-pensait'),
+    'insp-cb5-2025#5': ('Guillén, R. et Peyret, V. (2023, juin). Ces puces électroniques qui accaparent l’« or bleu » des Alpes. <em>Le Monde diplomatique</em> (extraits).',
+                        'https://www.monde-diplomatique.fr/2023/06/GUILLEN/65863'),
+    'insp-cb5-2025#6': ('Ghiotti, S. et Rivière-Honegger, A. (2023). L’eau douce, gestion d’une ressource menacée : gouvernance de l’eau et dynamiques territoriales. <em>A3 Magazine</em> (extraits).',
+                        'https://art-dev.cnrs.fr/images/Medias/Presse/2023-Ghiotti-A3-Magazine.pdf'),
+    'insp-cb5-2025#7': ('Baechler, L. (2012). La bonne gestion de l’eau : un enjeu majeur du développement durable. <em>L’Europe en formation</em>, 365, 3–21.',
+                        'https://doi.org/10.3917/eufor.365.0003'),
+})
