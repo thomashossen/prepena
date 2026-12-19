@@ -71,7 +71,7 @@ R(P('lentreprise peut elle porter la transition'),
 
 R(P('dhier a aujourdhui'),
   "La croissance des économies industrielles n’a pas buté sur une insuffisance chronique de la demande :",
-  "La croissance des économies industrielles n’a pas buté sur une insuffisance chronique de la demande, même si son rythme dépend de l’offre, la croissance française passant de 2,27 % par an avant 2008 à 0,82 % ensuite selon l’INSEE (2026) :",
+  "La croissance des économies industrielles n’a pas buté sur une insuffisance chronique de la demande, même si son rythme dépend de l’offre, la croissance française passant de 2,33 % par an avant 2008 à 0,88 % ensuite selon l’INSEE (2026) :",
   ['INSEEcroiss'])
 
 R(P('existe t il une taille optimale'),

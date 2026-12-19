@@ -309,7 +309,7 @@ ev(1986, 'france', 'La liberté des prix',
    r"L'ordonnance du 1\textsuperscript{er} décembre 1986, prise par le \cite{Ordonnance1986Prix}, libère les prix. Elle s'inscrit dans la désinflation compétitive engagée en 1983.",
    '5.2.2.3', '', False, r'1\textsuperscript{er} décembre 1986')
 ev(2008.92, 'france', 'Le plan de relance de 2008',
-   r"Le plan de relance annoncé le 4 décembre 2008 mobilise 26 milliards d'euros, soit environ 1.3~\%{} du PIB, que \cite{CourComptes2010Relance} a évalué \emph{ex post}. Le PIB recule en 2009 de 2.9~\%{} selon les séries de l'\cite{INSEE2019PIBLong}.",
+   r"Le plan de relance annoncé le 4 décembre 2008 mobilise 26 milliards d'euros, soit environ 1.3~\%{} du PIB, que \cite{CourComptes2010Relance} a évalué \emph{ex post}. Le PIB recule en 2009 de 2.8~\%{} selon les séries de l'\cite{INSEE2026SeriePIB}.",
    '5.2.2.3', '', False, '4 décembre 2008')
 ev(2020, 'france', 'Le « quoi qu’il en coûte »',
    r"L'activité partielle a couvert jusqu'à 8.4 millions de salariés en avril 2020, pour un coût de 27.1 milliards d'euros sur l'année, selon \cite{Dares2021ActivitePartielle}. Le PIB recule de 7.4~\%{} en 2020 avant de rebondir de 6.9~\%{} en 2021, selon l'\cite{INSEE2026SeriePIB}.",

@@ -65,7 +65,7 @@ R(A('analysez les externalites produites par la finance'),
 
 R(A('expliquez le ralentissement des gains'),
   "Ces explications rendent compte d’un ralentissement durable,",
-  "En France, la croissance est ainsi passée de 2,27 % par an avant 2008 à 0,82 % ensuite, selon l’INSEE (2026). Ces explications rendent compte d’un ralentissement durable,")
+  "En France, la croissance est ainsi passée de 2,33 % par an avant 2008 à 0,88 % ensuite, selon l’INSEE (2026). Ces explications rendent compte d’un ralentissement durable,")
 
 R(A('discutez les effets dune augmentation du salaire minimum'),
   "cette prédiction trouve une pertinence particulière en France, où le salaire minimum est élevé,",

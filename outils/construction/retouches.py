@@ -192,3 +192,9 @@ R.append((_redaction('rbc_5221_fin_ancien.tex'), _redaction('rbc_5221_fin_neuf.t
 # Auteur « République française » remplacé par « Légifrance » (demande de l'auteur, 17 décembre 2026, 13 h 22) :
 # la phrase ne peut plus dire « créé par la Légifrance »
 R.append((r"le plan d'épargne retraite (PER) créé par la \cite{LoiPACTE2019},", r"le plan d'épargne retraite (PER) créé par la loi PACTE du 22 mai 2019, consultable sur \cite{LoiPACTE2019},", 1))
+
+# 5.4.1.2 (étape B, 19 décembre 2026) : moyennes recalculées sur la série annuelle du PIB en volume de l'INSEE, base 2020
+# (moyennes géométriques : 2,33 % sur 1975-2007, 0,88 % sur 2008-2022 ; recul de 2,8 % en 2009). Les valeurs 2,27 %,
+# 0,82 % et 2,9 % relevaient d'une base antérieure. À reporter dans le .tex.
+R.append((r"2.27~\%{} par an entre 1975 et 2007, celui-ci a chuté à 0.82~\%{} sur la période 2008–2022, avec un taux de croissance ayant chuté de 2.9~\%{} durant la crise financière de 2009",
+          r"2.33~\%{} par an entre 1975 et 2007, celui-ci a chuté à 0.88~\%{} sur la période 2008–2022, le PIB ayant reculé de 2.8~\%{} durant la crise financière de 2009", 1))

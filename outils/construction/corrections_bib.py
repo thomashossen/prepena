@@ -764,6 +764,17 @@ NOUVELLES.update({
     'FAIR2026Barometre': {'type': 'misc', 'author': '{FAIR}', 'year': '2026', 'title': 'Baromètre de la finance solidaire 2026', 'howpublished': 'FAIR et La Croix, communiqué du 24 juin 2026', 'note': '\\url{https://www.finance-fair.org/sites/default/files/2026-06/Communiqu%C3%A9%20de%20presse%20-%20Barom%C3%A8tre%20de%20la%20finance%20solidaire%202026%20FAIR%20-%20La%20Croix.pdf}'},
 })
 
+# Lot C3-7 (19 décembre 2026) : sources des chiffres substitués aux chiffres répétés dans un même corrigé
+NOUVELLES.update({
+    'Philippon2015': {'type': 'article', 'author': 'Philippon, Thomas', 'year': '2015', 'title': 'Has the US Finance Industry Become Less Efficient? On the Theory and Measurement of Financial Intermediation', 'journal': 'American Economic Review', 'volume': '105', 'number': '4', 'pages': '1408--1438', 'doi': '10.1257/aer.20120578'},
+    'BDF2026FinancementEntreprises': {'type': 'misc', 'author': '{Banque de France}', 'year': '2026', 'title': 'Financement des entreprises, décembre 2025', 'howpublished': 'Stat Info, 10 février 2026', 'note': '\\url{https://www.banque-france.fr/fr/statistiques/credit/financement-des-entreprises-2025-12}'},
+    'LeveilleOparowski2025': {'type': 'misc', 'author': 'Léveillé, Laurent and Oparowski, Sébastien', 'year': '2025', 'title': 'Le tissu productif français par catégorie d’entreprises en 2023', 'howpublished': 'Insee Focus, n° 372', 'note': '\\url{https://www.insee.fr/fr/statistiques/8675639}'},
+    'ESSFrance2026Conjoncture': {'type': 'misc', 'author': '{ESS France}', 'year': '2026', 'title': 'Conjoncture de l’emploi dans l’économie sociale et solidaire : situation au premier semestre 2025', 'howpublished': 'Observatoire national de l’ESS', 'note': '\\url{https://www.ess-france.org/system/files/2026-01/ESSFRANCE_note_conjoncture%20T2%202025_VF.pdf}'},
+    'SDES2026Immatriculations': {'type': 'misc', 'author': '{SDES}', 'year': '2026', 'title': 'Immatriculations de voitures en 2025 : le marché du neuf baisse, celui de l’occasion résiste', 'howpublished': 'Service des données et études statistiques, ministère de la Transition écologique', 'note': '\\url{https://www.statistiques.developpement-durable.gouv.fr/immatriculations-de-voitures-en-2025-le-marche-du-neuf-baisse-celui-de-loccasion-resiste}'},
+    'INSEE2024SocietesEtat': {'type': 'misc', 'author': '{INSEE}', 'year': '2024', 'title': 'Les sociétés contrôlées majoritairement par l’État en 2022', 'howpublished': 'Chiffres détaillés, 10 septembre 2024', 'note': '\\url{https://www.insee.fr/fr/statistiques/8252208}'},
+    'Euronews2026TerresRares': {'type': 'misc', 'author': '{Euronews}', 'year': '2026', 'title': 'L’Europe est-elle en train de perdre la course aux terres rares ?', 'howpublished': 'Euronews, 27 janvier 2026', 'note': '\\url{https://fr.euronews.com/2026/01/27/leurope-est-elle-en-train-de-perdre-la-course-aux-terres-rares}'},
+})
+
 URLS_FR = {
  "hS_5Tn": "https://www.culture.gouv.fr/espace-documentation/departement-des-etudes-de-la-prospective-des-statistiques-et-de-la-documentation-deps/publications/collections-de-synthese/culture-etudes-2007-2026/Cinquante-ans-de-pratiques-culturelles-en-France-CE-2020-2",
  "sia4gL": None,

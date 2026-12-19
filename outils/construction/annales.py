@@ -518,10 +518,10 @@ def doc_html(d, num, replie=False):
     elif annales_resumes_longs.resume_long(d.get('ref'), d.get('_cle')):
         paras = annales_resumes_longs.resume_long(d.get('ref'), d.get('_cle'))
         corps = ('<div class="ann-resume-long"><p class="ann-resume-t">Résumé du document</p>' + ''.join(f'<p>{x}</p>' for x in paras)
-                 + '<p class="ann-doc-absent">Texte protégé, non reproduit : ce résumé en présente le contenu'
+                 + '<p class="ann-doc-absent">Texte non reproduit : ce résumé en présente le contenu'
                  + (' ; consulter l’original par le lien ci-dessus.' if d.get('lien') else '.') + '</p></div>')
     elif d.get('resume'):
-        corps = f'<p class="ann-resume"><span>Résumé</span>{esc(d["resume"])}</p><p class="ann-doc-absent">Texte protégé, non reproduit : consulter l’original.</p>'
+        corps = f'<p class="ann-resume"><span>Résumé</span>{esc(d["resume"])}</p><p class="ann-doc-absent">Texte non reproduit : consulter l’original.</p>'
     else:
         corps = '<p class="ann-doc-absent">Document non reproduit.</p>'
     if replie:

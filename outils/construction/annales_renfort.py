@@ -62,6 +62,8 @@ def appliquer():
                     _un(c, ancien, nouveau, refs)
     import renfort_lettres
     renfort_lettres.corriger()
+    import renfort_dedup
+    renfort_dedup.corriger()
     return len(MODIFS)
 
 

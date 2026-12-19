@@ -28,7 +28,7 @@ R(I('D’hier à aujourd’hui : dans quelle mesure la loi des débouchés est-e
   ['Bernanke1995'])
 R(I('D’hier à aujourd’hui : dans quelle mesure la loi des débouchés est-elle vérifiée ?'),
   "la croissance du niveau de vie dépend d’abord de la productivité, c’est-à-dire de l’offre,",
-  "la croissance du niveau de vie dépend d’abord de la productivité, c’est-à-dire de l’offre, comme le rappelle le ralentissement français de 2,27 % de croissance annuelle moyenne avant 2008 à 0,82 % ensuite, selon l’INSEE (2026),",
+  "la croissance du niveau de vie dépend d’abord de la productivité, c’est-à-dire de l’offre, comme le rappelle le ralentissement français de 2,33 % de croissance annuelle moyenne avant 2008 à 0,88 % ensuite, selon l’INSEE (2026),",
   ['INSEEcroiss'])
 
 R(I('Les conditions d’efficacité de la politique monétaire'),

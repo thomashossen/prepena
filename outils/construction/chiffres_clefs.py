@@ -325,8 +325,8 @@ ch('entreprises', 'Plan France 2030', r'54~Md€', r'dont environ 27~milliards p
 
 # ------------------------------------------------------------------ cinquante-cinq chiffres ajoutés (17 décembre 2026, 12 h 30),
 # repris de phrases sourcées du cours (demande de l'auteur de 11 h 47 : au moins 150 chiffres)
-ch('croissance', 'Croissance moyenne de la France avant et après 2008', r'2.27~\%{} puis 0.82~\%{} par an', '',
-   r"La croissance moyenne de la France, de 2.27~\%{} par an entre 1975 et 2007, est tombée à 0.82~\%{} sur la période 2008-2022, rappelle l'\cite{INSEEcroiss}.", '5.4.1.2')
+ch('croissance', 'Croissance moyenne de la France avant et après 2008', r'2.33~\%{} puis 0.88~\%{} par an', '',
+   r"La croissance moyenne de la France, de 2.33~\%{} par an entre 1975 et 2007, est tombée à 0.88~\%{} sur la période 2008-2022, d'après la série annuelle du PIB en volume de l'\cite{INSEEcroiss}.", '5.4.1.2')
 ch('croissance', 'Révision de la croissance de 2023', r'0.9 → 1.4~\%', '',
    r"La croissance de 2023, estimée à 0.9~\%{} par le compte provisoire de mai 2024, a été portée à 1.4~\%{} par le compte semi-définitif de mai 2025, rappelle l'\cite{INSEE2026BlogProductivite}.", '5.1.3.1')
 ch('croissance', 'Taux d’utilisation des capacités dans l’industrie', r'76.6~\%', '',
