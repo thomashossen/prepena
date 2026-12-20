@@ -10,8 +10,13 @@ générale. Les textes ne sont pas dans le .tex de l'auteur (à reporter s'il le
 import re
 
 from qrc_oraux_ch1 import QRC_CH1
+from qrc_oraux_ch2 import QRC_CH2
+from qrc_oraux_ch3 import QRC_CH3
+from qrc_oraux_ch4 import QRC_CH4
+from qrc_oraux_ch5 import QRC_CH5
+from qrc_oraux_ch6 import QRC_CH6
 
-QRC = QRC_CH1
+QRC = QRC_CH1 + QRC_CH2 + QRC_CH3 + QRC_CH4 + QRC_CH5 + QRC_CH6
 
 # titre attendu de chaque page cible (contrôle : un renumérotage du plan ne doit pas déplacer une QRC)
 TITRES_ATTENDUS = {}

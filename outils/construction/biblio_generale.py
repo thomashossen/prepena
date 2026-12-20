@@ -140,8 +140,10 @@ def ecrire(base, ecrire_fichier, page_simple, entrees_cours=None, refs_annales=(
         txt = re.sub(r'\s+', ' ', BeautifulSoup(it['h'], 'html.parser').get_text(' ')).strip()
         m = re.search(r'\((\d{4})([a-z]{0,2})[,)]', txt)
         auteur = txt[:m.start()] if m else txt
-        auteur = re.sub(r'[^a-z0-9]+', ' ', _ascii(auteur.replace('’', ' ').replace("'", ' '))).strip()
-        auteur = re.sub(r'^(d|de|du|des|la|le|les|l)\s+', '', auteur)
+        # article initial ignoré (« L’Essentiel », « La Lettre »…), mais pas une initiale suivie d’un autre signe,
+        # comme « L&E Global », classé à L (demande de l’auteur, 20/12/2026, 11 h 49)
+        auteur = re.sub(r"^\s*(?:[ld]\s*['’]\s*|(?:de|du|des|la|le|les)\s+)", '', _ascii(auteur.replace('’', "'")), flags=re.I)
+        auteur = re.sub(r'[^a-z0-9]+', ' ', auteur).strip()
         an, lettre = (m.group(1), m.group(2)) if m else ('9999', '')
         reste = re.sub(r'[^a-z0-9]+', ' ', _ascii(txt[m.end():] if m else '')).strip()
         return (auteur, an, len(lettre), lettre, reste)

@@ -7,7 +7,7 @@ Passe appliquée aux pages produites (HTML), aux données JavaScript et aux inde
 - quantités : Mt (CO2 éq) → millions de tonnes (d'équivalent CO2) ; Md m3 → milliards de mètres cubes ;
 - abréviations latines ou de commodité : cf. → voir ; i.e. → c'est-à-dire ; resp. → respectivement ; p.p. → points de
   pourcentage ; s. d. → sans date ; et suiv. → et suivantes ; scol. → scolarisation ; hab. → habitant ; min. → minimum ;
-  v. 1300 → vers 1300 ; av. J.-C. → avant Jésus-Christ ; de M. / de Mme → de Monsieur / de Madame ; T4 2007 → quatrième
+  v. 1300 → vers 1300 ; av. J.-C. → avant l’ère chrétienne ; de M. / de Mme → de Monsieur / de Madame ; T4 2007 → quatrième
   trimestre 2007, au S2 → au second semestre.
 Restent, par choix éditorial : « et al. » (règle APA du site), les conventions des notices (p., vol., chap., dir., éd.),
 « n° » des textes officiels, les symboles d'unités (%, €, kWh, MWh, TWh, GW, km) et les codes de devises dans les
@@ -75,8 +75,8 @@ REGLES = [
     (re.compile(r"\bpar hab\."), 'par habitant'),
     (re.compile(r"\(PPA" + ESP + r"*\$" + ESP + r"*(\d{4})\)"), r"(PPA, dollars de \1)"),
     (re.compile(r"\(min\." + ESP + r"*ICC"), '(minimum ICC'),
-    (re.compile(r"\bav\." + ESP + r"*J\.-C\."), 'avant Jésus-Christ'),
-    (re.compile(r"\bapr\." + ESP + r"*J\.-C\."), 'après Jésus-Christ'),
+    (re.compile(r"\bav\." + ESP + r"*J\.-C\."), 'avant l’ère chrétienne'),
+    (re.compile(r"\bapr\." + ESP + r"*J\.-C\."), 'de l’ère chrétienne'),
     (re.compile(r"(?:(?<=[\s>\-–])|^)v\." + ESP + r"?(?=\d{3,4}(?:[-–\s]|$))"), 'vers '),
     (re.compile(r"\b(de|à)" + ESP + r"M\." + ESP + r"(?=[A-ZÉ][a-zé])"), r"\1 Monsieur "),
     (re.compile(r"\b(de|à)" + ESP + r"Mme" + ESP), r"\1 Madame "),
