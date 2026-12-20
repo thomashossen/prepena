@@ -240,4 +240,7 @@ def appliquer(arbres):
     ajouts_audit.apres(pages)
     # ordre définitif des sous-sections (5.4.3 et 5.4.5 échangées), après toutes les passes visant les numéros de construction
     ajouts_audit.reordonner(arbres)
+    # QRC tirées des sujets d'oral d'HEC et de l'ESCP (20 décembre 2026), placées d'après les numéros définitifs
+    import qrc_oraux
+    qrc_oraux.appliquer(arbres)
     return arbres

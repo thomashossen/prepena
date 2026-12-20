@@ -4228,3 +4228,229 @@ def appliquer(bib):
     _appliquer_avant_lot_c11(bib)
     if 'SecuriteSociale2026Solde' in bib.ent:
         bib.ent['SecuriteSociale2026Solde']['title'] = 'Le solde des comptes de la Sécurité sociale s’établit à −21,6 milliards d’euros en 2025'
+
+# QRC tirées des oraux HEC et ESCP, lot QRC-1 (20 décembre 2026)
+NOUVELLES.update({
+    'AngloAmerican2026': {'type': 'misc', 'author': '{Anglo American}', 'year': '2026', 'title': 'Anglo American Preliminary Results 2025',
+                          'howpublished': 'Communiqué du 20 février 2026', 'note': '\\url{https://www.angloamerican.com/media/press-releases/2026/20-02-2026}'},
+    'OFB2025Sispea': {'type': 'techreport', 'author': '{Observatoire des services publics d’eau et d’assainissement}', 'year': '2025',
+                      'title': 'Rapport national des données SISPEA, édition de juin 2025 (données 2023)', 'institution': 'Office français de la biodiversité',
+                      'note': '\\url{https://economie.eaufrance.fr/sites/default/files/2025-07/rapport_sispea_2023_resume_vf.pdf}'},
+    'ESMA2026': {'type': 'techreport', 'author': '{ESMA}', 'year': '2026', 'title': 'EU carbon markets 2026', 'institution': 'Autorité européenne des marchés financiers',
+                 'note': '\\url{https://www.esma.europa.eu/sites/default/files/2026-07/ESMA50-481369926-34622_Carbon_markets_report_2026.pdf}'},
+    'Samuelson1971': {'type': 'article', 'author': 'Samuelson, Paul A.', 'year': '1971',
+                      'title': 'Understanding the Marxian notion of exploitation: a summary of the so-called transformation problem between Marxian values and competitive prices',
+                      'journal': 'Journal of Economic Literature', 'volume': '9', 'number': '2', 'pages': '399--431', 'note': '\\url{https://EconPapers.repec.org/RePEc:aea:jeclit:v:9:y:1971:i:2:p:399-431}'},
+    'Mazzucato2018': {'type': 'book', 'author': 'Mazzucato, Mariana', 'year': '2018', 'title': 'The Value of Everything: Making and Taking in the Global Economy',
+                      'publisher': 'Allen Lane', 'address': 'Londres', 'note': ''},
+})
+NOUVELLES.update({
+    'HaskelWestlake2018': {'type': 'book', 'author': 'Haskel, Jonathan and Westlake, Stian', 'year': '2018', 'title': 'Capitalism without Capital: The Rise of the Intangible Economy',
+                           'publisher': 'Princeton University Press', 'address': 'Princeton', 'doi': '10.1515/9781400888320', 'note': ''},
+    'Srnicek2017': {'type': 'book', 'author': 'Srnicek, Nick', 'year': '2017', 'title': 'Platform Capitalism', 'publisher': 'Polity', 'address': 'Cambridge', 'note': ''},
+    'Zuboff2019': {'type': 'book', 'author': 'Zuboff, Shoshana', 'year': '2019', 'title': 'The Age of Surveillance Capitalism: The Fight for a Human Future at the New Frontier of Power',
+                   'publisher': 'PublicAffairs', 'address': 'New York', 'note': ''},
+    'Directive2024Plateformes': {'type': 'misc', 'author': '{Parlement européen et Conseil}', 'year': '2024',
+                                 'title': 'Directive (UE) 2024/2831 du 23 octobre 2024 relative à l’amélioration des conditions de travail dans le cadre du travail via une plateforme',
+                                 'howpublished': 'Journal officiel de l’Union européenne, série L, 11 novembre 2024', 'note': '\\url{https://eur-lex.europa.eu/eli/dir/2024/2831/oj/fra}'},
+    'ConseilUE2027Plateformes': {'type': 'misc', 'author': '{Conseil de l’Union européenne}', 'year': '2027', 'title': 'Règles de l’UE sur le travail via une plateforme',
+                                 'note': '\\url{https://www.consilium.europa.eu/fr/policies/platform-work-eu/}'},
+    'MinEco2026Plateformes': {'type': 'misc', 'author': '{Ministère de l’Économie}', 'year': '2026',
+                              'title': 'Directive européenne sur les travailleurs de plateformes : les propositions de la mission pour sa transposition en droit français',
+                              'howpublished': 'Direction des affaires juridiques, 4 décembre 2026', 'note': '\\url{https://www.economie.gouv.fr/node/3243377}'},
+})
+NOUVELLES.update({
+    'HallSoskice2001': {'type': 'book', 'author': 'Hall, Peter A. and Soskice, David', 'year': '2001', 'title': 'Varieties of Capitalism: The Institutional Foundations of Comparative Advantage',
+                        'publisher': 'Oxford University Press', 'address': 'Oxford', 'note': ''},
+    'Amable2003': {'type': 'book', 'author': 'Amable, Bruno', 'year': '2003', 'title': 'The Diversity of Modern Capitalism', 'publisher': 'Oxford University Press', 'address': 'Oxford',
+                   'note': '\\url{https://ideas.repec.org/b/oxp/obooks/9780199261147.html}'},
+    'AcemogluRobinson2012': {'type': 'book', 'author': 'Acemoglu, Daron and Robinson, James A.', 'year': '2012', 'title': 'Why Nations Fail: The Origins of Power, Prosperity, and Poverty',
+                             'publisher': 'Crown Business', 'address': 'New York', 'note': ''},
+    'Rodrik2007': {'type': 'book', 'author': 'Rodrik, Dani', 'year': '2007', 'title': 'One Economics, Many Recipes: Globalization, Institutions, and Economic Growth',
+                   'publisher': 'Princeton University Press', 'address': 'Princeton', 'note': ''},
+    'Destatis2026': {'type': 'misc', 'author': '{Destatis}', 'year': '2026', 'title': 'Bruttoinlandsprodukt im Jahr 2025 um 0,2 % gewachsen',
+                     'howpublished': 'Statistisches Bundesamt, communiqué n° 017 du 15 janvier 2026', 'note': '\\url{https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/01/PD26_017_811.html}'},
+    'Eurostat2026Emploi': {'type': 'misc', 'author': '{Eurostat}', 'year': '2026', 'title': 'EU’s employment rate grew above 76% in 2025',
+                           'howpublished': 'Eurostat News, 17 avril 2026', 'note': ''},
+    'Eurostat2025Gini': {'type': 'misc', 'author': '{Eurostat}', 'year': '2025', 'title': 'Living conditions in Europe – income distribution and income inequality',
+                         'howpublished': 'Statistics Explained', 'note': '\\url{https://ec.europa.eu/eurostat/statistics-explained/index.php/Living_conditions_in_Europe_-_income_distribution_and_income_inequality}'},
+})
+NOUVELLES.update({
+    'EspingAndersen1990': {'type': 'book', 'author': 'Esping-Andersen, Gøsta', 'year': '1990', 'title': 'The Three Worlds of Welfare Capitalism',
+                           'publisher': 'Princeton University Press', 'address': 'Princeton', 'note': ''},
+    'Nippon2024Nikkei': {'type': 'misc', 'author': '{Nippon.com}', 'year': '2024', 'title': 'Nikkei Index Sets First Record High Since 1989',
+                         'howpublished': 'Japan Data, février 2024', 'note': '\\url{https://www.nippon.com/en/japan-data/h01927/nikkei-index-sets-first-record-high-since-1989.html}'},
+})
+NOUVELLES.update({
+    'CourComptes2021Crise': {'type': 'techreport', 'author': '{Cour des comptes}', 'year': '2021',
+                             'title': 'Les dépenses publiques pendant la crise et le bilan opérationnel de leur utilisation', 'institution': 'Cour des comptes',
+                             'type_rapport': 'Rapport d’enquête, septembre 2021', 'note': '\\url{https://www.vie-publique.fr/rapport/281413-rapport-sur-depenses-publiques-pendant-la-crise-et-le-bilan-operationnel}'},
+    'INSEE2026IP2106': {'type': 'misc', 'author': '{INSEE}', 'year': '2026',
+                     'title': 'Le compte des administrations publiques en 2025 : baisse du déficit avec des recettes croissantes et des dépenses en ralentissement',
+                     'howpublished': 'Insee Première, n° 2106, mai 2026', 'note': '\\url{https://www.insee.fr/fr/statistiques/8997691}'},
+})
+NOUVELLES.update({
+    'Unedic2022ActivitePartielle': {'type': 'techreport', 'author': '{Unédic}', 'year': '2022', 'title': 'Activité partielle : état des lieux et perspectives', 'institution': 'Unédic',
+                                    'note': '\\url{https://www.unedic.org/publications/activite-partielle-etat-des-lieux-et-perspectives}'},
+})
+NOUVELLES.update({
+    'INDEC2026IPC': {'type': 'misc', 'author': '{INDEC}', 'year': '2026', 'title': 'Índice de precios al consumidor, diciembre de 2025',
+                     'howpublished': 'Instituto Nacional de Estadística y Censos, 13 janvier 2026', 'note': ''},
+    'INSEE2026IR78': {'type': 'misc', 'author': '{INSEE}', 'year': '2026',
+                      'title': 'En 2025, le déficit public s’élève à 5,1 % du PIB, la dette publique à 115,6 % du PIB',
+                      'howpublished': 'Informations rapides, n° 78, 27 mars 2026', 'note': '\\url{https://www.insee.fr/fr/statistiques/8956575}'},
+    'Friedman1962': {'type': 'book', 'author': 'Friedman, Milton', 'year': '1962', 'title': 'Capitalism and Freedom', 'publisher': 'University of Chicago Press', 'address': 'Chicago', 'note': ''},
+    'Nozick1974': {'type': 'book', 'author': 'Nozick, Robert', 'year': '1974', 'title': 'Anarchy, State, and Utopia', 'publisher': 'Basic Books', 'address': 'New York', 'note': ''},
+    'Audier2012': {'type': 'book', 'author': 'Audier, Serge', 'year': '2012', 'title': 'Néo-libéralisme(s). Une archéologie intellectuelle', 'publisher': 'Grasset', 'address': 'Paris', 'note': ''},
+    'Slobodian2018': {'type': 'book', 'author': 'Slobodian, Quinn', 'year': '2018', 'title': 'Globalists: The End of Empire and the Birth of Neoliberalism',
+                      'publisher': 'Harvard University Press', 'address': 'Cambridge (MA)', 'note': ''},
+})
+NOUVELLES.update({
+    'FMI2025Argentine': {'type': 'misc', 'author': '{Fonds monétaire international}', 'year': '2025',
+                         'title': 'IMF Executive Board Approves 48-month US$20 billion Extended Arrangement for Argentina',
+                         'howpublished': 'Communiqué de presse n° 25/101, 12 avril 2025',
+                         'note': '\\url{https://www.imf.org/en/news/articles/2025/04/12/pr25101-argentina-imf-executive-board-approves-48-month-usd20-billion-extended-arrangement}'},
+})
+NOUVELLES.update({
+    'CE2025GoogleAdtech': {'type': 'misc', 'author': '{Commission européenne}', 'year': '2025',
+                           'title': 'La Commission inflige à Google une amende d’un montant de 2,95 milliards d’euros pour pratiques abusives dans le domaine des technologies publicitaires en ligne',
+                           'howpublished': 'Communiqué, 5 septembre 2025',
+                           'note': '\\url{https://luxembourg.representation.ec.europa.eu/actualites-et-evenements/actualites/missbrauchliche-praktiken-bei-der-online-werbung-kommission-verhangt-geldbusse-hohe-von-295-2025-09-05_fr}'},
+})
+NOUVELLES.update({
+    'McCandlessWeber1995': {'type': 'article', 'author': 'McCandless, George T. and Weber, Warren E.', 'year': '1995', 'title': 'Some Monetary Facts',
+                            'journal': 'Federal Reserve Bank of Minneapolis Quarterly Review', 'volume': '19', 'number': '3', 'pages': '2--11', 'doi': '10.21034/qr.1931', 'note': ''},
+    'BCE2021M3': {'type': 'misc', 'author': '{Banque centrale européenne}', 'year': '2021', 'title': 'Monetary developments in the euro area: January 2021',
+                  'howpublished': 'Communiqué de presse, 25 février 2021', 'note': '\\url{https://www.ecb.europa.eu/press/stats/md/html/ecb.md2101~71f9287761.en.html}'},
+    'BCE2026M3Dec2025': {'type': 'misc', 'author': '{Banque centrale européenne}', 'year': '2026', 'title': 'Évolutions monétaires dans la zone euro : décembre 2025',
+                  'howpublished': 'Communiqué de presse, 29 janvier 2026, traduction de la Banque de France', 'note': '\\url{https://www.banque-france.fr/system/files/2026-01/041tf26.pdf}'},
+})
+NOUVELLES.update({
+    'GautierEtAl2026': {'type': 'techreport', 'author': 'Gautier, Erwan and Conflitti, Cristina and Enderle, Daniel and Fadejeva, Ludmila and Grimaud, Alex and Gutiérrez, Eduardo and Jouvanceau, Valentin and Menz, Jan-Oliver and Paulus, Alari and Petroulas, Pavlos and Roldan-Blanco, Pau and Wieland, Elisabeth',
+                        'year': '2026', 'title': 'Consumer price stickiness in the euro area during an inflation surge', 'institution': 'Banque centrale européenne',
+                        'type_rapport': 'Working Paper Series, n° 3181, 9 février 2026', 'note': '\\url{https://www.ecb.europa.eu/pub/pdf/scpwps/ecb~44d02b04fd.wp3181en.pdf}'},
+    'Calvo1983': {'type': 'article', 'author': 'Calvo, Guillermo A.', 'year': '1983', 'title': 'Staggered prices in a utility-maximizing framework',
+                  'journal': 'Journal of Monetary Economics', 'volume': '12', 'number': '3', 'pages': '383--398', 'note': ''},
+    'KaplanMollViolante2018': {'type': 'article', 'author': 'Kaplan, Greg and Moll, Benjamin and Violante, Giovanni L.', 'year': '2018', 'title': 'Monetary Policy According to HANK',
+                               'journal': 'American Economic Review', 'volume': '108', 'number': '3', 'pages': '697--743', 'doi': '10.1257/aer.20160042', 'note': ''},
+    'INSEE2024Focus338': {'type': 'misc', 'author': '{INSEE}', 'year': '2024',
+                          'title': 'Consommation et épargne par catégories de ménages en 2022 : les ménages les plus aisés épargnent un quart de leur revenu, les plus modestes n’épargnent pas',
+                          'howpublished': 'Insee Focus, n° 338, novembre 2024', 'note': '\\url{https://www.insee.fr/fr/statistiques/8272803}'},
+})
+NOUVELLES.update({
+    'DDD2025Barometre': {'type': 'techreport', 'author': '{Défenseur des droits}', 'year': '2025',
+                         'title': 'Les évolutions des discriminations dans l’emploi entre 2016 et 2024 : 18e baromètre sur la perception des discriminations dans l’emploi',
+                         'institution': 'Défenseur des droits et Organisation internationale du travail', 'type_rapport': 'Dossier de presse, décembre 2025',
+                         'note': '\\url{https://www.defenseurdesdroits.fr/sites/default/files/2025-12/ddd_EAD-2024_OIT-18_DP_20251204.pdf}'},
+    'Dares2021Testing': {'type': 'misc', 'author': '{Dares}', 'year': '2021',
+                         'title': 'Discrimination à l’embauche des personnes d’origine supposée maghrébine : quels enseignements d’une grande étude par testing ?',
+                         'howpublished': 'Dares Analyses, novembre 2021',
+                         'note': '\\url{https://migrant-integration.ec.europa.eu/system/files/2022-01/Dares%20Analyses_testing_discrimination_embauche.pdf}'},
+})
+NOUVELLES.update({
+    'INSEE2019Recrutement': {'type': 'misc', 'author': '{INSEE}', 'year': '2019', 'title': 'Offres d’emploi et recrutements via Internet',
+                             'howpublished': 'L’économie et la société à l’ère du numérique, Insee Références, édition 2019 (données Dares, enquête Ofer 2016)',
+                             'note': '\\url{https://www.insee.fr/fr/statistiques/4238570}'},
+    'DGAFP2024Desperado': {'type': 'misc', 'author': '{Direction générale de l’administration et de la fonction publique}', 'year': '2024',
+                           'title': 'Connaître et mesurer la diversité dans la fonction publique : rapport final du projet de recherche DESPERADO V (25 octobre 2024)',
+                           'note': '\\url{https://www.fonction-publique.gouv.fr/devenir-agent-public/choisir-le-service-public/prevention-des-discriminations-et-promotion-de-la-diversite-dans-la-fonction-publique/connaitre-et-mesurer-la-diversite-dans-la-fonction-publique}'},
+})
+NOUVELLES.update({
+    'GordonDahl2013': {'type': 'article', 'author': 'Gordon, Roger and Dahl, Gordon B.', 'year': '2013', 'title': 'Views among Economists: Professional Consensus or Point-Counterpoint?',
+                       'journal': 'American Economic Review', 'volume': '103', 'number': '3', 'pages': '629--635', 'doi': '10.1257/aer.103.3.629', 'note': ''},
+    'ClarkCenter2018Tariffs': {'type': 'misc', 'author': '{Kent A. Clark Center for Global Markets}', 'year': '2018', 'title': 'Steel and Aluminum Tariffs',
+                               'howpublished': 'US Economic Experts Panel, mars 2018', 'note': '\\url{https://kentclarkcenter.org/?p=3782}'},
+})
+NOUVELLES.update({
+    'MinTravail2026Smic': {'type': 'misc', 'author': '{Ministère du Travail et des Solidarités}', 'year': '2026',
+                           'title': 'SMIC : une augmentation au 1er décembre 2026, quelles conséquences sur les salaires ?', 'howpublished': 'Code du travail numérique',
+                           'note': '\\url{https://code.travail.gouv.fr/actualite/smic-une-augmentation-au-1er-decembre-2026-quelles-consequences-sur-les-salaires}'},
+    'GroupeExpertsSmic2026': {'type': 'techreport', 'author': '{Groupe d’experts sur le Smic}', 'year': '2026', 'title': 'Salaire minimum interprofessionnel de croissance : rapport du Groupe d’experts',
+                              'institution': 'Haut-commissariat à la stratégie et au plan', 'type_rapport': 'Rapport annuel, 27 novembre 2026', 'note': ''},
+})
+NOUVELLES.update({
+    'Nobel2019Economie': {'type': 'misc', 'author': '{Fondation Nobel}', 'year': '2019',
+                          'title': 'The Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2019: Abhijit Banerjee, Esther Duflo and Michael Kremer', 'note': ''},
+    'JPAL2025Chiffres': {'type': 'misc', 'author': '{J-PAL}', 'year': '2025', 'title': 'J-PAL by the numbers 2025', 'howpublished': 'Abdul Latif Jameel Poverty Action Lab',
+                         'note': '\\url{https://www.povertyactionlab.org/2025/by-the-numbers}'},
+    'AngristPischke2010': {'type': 'article', 'author': 'Angrist, Joshua D. and Pischke, Jörn-Steffen', 'year': '2010',
+                           'title': 'The Credibility Revolution in Empirical Economics: How Better Research Design Is Taking the Con out of Econometrics',
+                           'journal': 'Journal of Economic Perspectives', 'volume': '24', 'number': '2', 'pages': '3--30', 'doi': '10.1257/jep.24.2.3', 'note': ''},
+    'Camerer2016': {'type': 'article', 'author': 'Camerer, Colin F. and Dreber, Anna and Forsell, Eskil and Ho, Teck-Hua and Huber, Jürgen and Johannesson, Magnus and Kirchler, Michael and others',
+                    'year': '2016', 'title': 'Evaluating replicability of laboratory experiments in economics', 'journal': 'Science', 'volume': '351', 'number': '6280',
+                    'pages': '1433--1436', 'doi': '10.1126/science.aaf0918', 'note': ''},
+})
+NOUVELLES.update({
+    'JPAL2025Reseau': {'type': 'misc', 'author': '{J-PAL}', 'year': '2025', 'title': 'Celebrating a J-PAL milestone', 'howpublished': 'Abdul Latif Jameel Poverty Action Lab, blog',
+                       'note': '\\url{https://www.povertyactionlab.org/blog/2-10-25/celebrating-j-pal-milestone}'},
+    'BCE2022Projections': {'type': 'article', 'author': 'Chahad, Mohammed and Hofmann-Drahonsky, Anna-Camilla and Meunier, Baptiste and Page, Adrian and Tirpák, Marcel', 'year': '2022',
+                           'title': 'What explains recent errors in the inflation projections of Eurosystem and ECB staff?', 'journal': 'ECB Economic Bulletin', 'number': '3',
+                           'note': '\\url{https://www.ecb.europa.eu/pub/economic-bulletin/focus/2022/html/ecb.ebbox202203_05~6d1fb8f5b0.en.html}'},
+})
+NOUVELLES.update({
+    'DREES2026Suicide': {'type': 'article', 'author': 'Hazo, Jean-Baptiste and Aubain, Lucile and Cadillac, Manon', 'year': '2026',
+                         'title': 'Le suicide, trois fois plus fréquent chez les hommes, deux fois plus chez les plus modestes', 'journal': 'Études et Résultats', 'number': '1364',
+                         'note': '\\url{https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260129-suicide-hommes-modestes-france}'},
+    'SPF2025Suicide': {'type': 'misc', 'author': '{Santé publique France}', 'year': '2025', 'title': 'Conduites suicidaires en France : bilan 2024',
+                       'howpublished': 'Bulletin national de surveillance annuelle des conduites suicidaires, 10 octobre 2025',
+                       'note': '\\url{https://www.santepubliquefrance.fr/sante-mentale/suicides-et-tentatives-de-suicide/bulletin-national/conduites-suicidaires-en-france-bilan-2024}'},
+    'INSEE2025Etrangers': {'type': 'article', 'author': '{INSEE}', 'year': '2025', 'title': 'En 2024, 6,0 millions d’étrangers vivent en France, 0,9 million y sont nés',
+                           'journal': 'Insee Première', 'number': '2076', 'note': '\\url{https://www.insee.fr/fr/statistiques/8651304}'},
+    'AlesinaMianoStantcheva2023': {'type': 'article', 'author': 'Alesina, Alberto and Miano, Armando and Stantcheva, Stefanie', 'year': '2023', 'title': 'Immigration and Redistribution',
+                                   'journal': 'The Review of Economic Studies', 'volume': '90', 'number': '1', 'pages': '1--39', 'doi': '10.1093/restud/rdac011', 'note': ''},
+    'BignonGautier2026': {'type': 'article', 'author': 'Bignon, Vincent and Gautier, Erwan', 'year': '2026',
+                          'title': 'Les Français et l’inflation : les séquelles de l’épisode inflationniste de 2022-2023', 'journal': 'Bulletin de la Banque de France', 'number': '265',
+                          'note': '\\url{https://www.banque-france.fr/fr/publications-et-statistiques/publications/les-francais-et-linflation-les-sequelles-de-lepisode-inflationniste-de-2022-2023}'},
+})
+NOUVELLES.update({
+    'ONS2025Suicide': {'type': 'techreport', 'author': '{Observatoire national du suicide}', 'year': '2025',
+                       'title': 'Suicide : mal-être croissant des jeunes femmes et fin de vie. Penser les conduites suicidaires aux prismes de l’âge et du genre',
+                       'institution': 'Drees', 'type_rapport': '6e rapport', 'note': '\\url{https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-02/Synth%C3%A8se.pdf}'},
+    'INSEE2023MobiliteSociale': {'type': 'incollection', 'author': '{INSEE}', 'year': '2023', 'title': 'Mobilité sociale', 'booktitle': 'France, portrait social, édition 2023',
+                                 'note': '\\url{https://www.insee.fr/fr/statistiques/7666845}'},
+    'INSEE2025Mobilite': {'type': 'article', 'author': '{INSEE}', 'year': '2025', 'title': 'L’ascension sociale est plus fréquente pour les salariés que pour les indépendants',
+                          'journal': 'Insee Première', 'number': '2068', 'note': '\\url{https://www.insee.fr/fr/statistiques/8618361}'},
+    'DabetEpiphanePersonnaz2024': {'type': 'article', 'author': 'Dabet, Gaëlle and Épiphane, Dominique and Personnaz, Elsa', 'year': '2024',
+                                   'title': 'Origine sociale, diplôme et insertion : la force des liens', 'journal': 'Céreq Bref', 'number': '452',
+                                   'note': '\\url{https://www.cereq.fr/sites/default/files/2024-11/C%C3%A9req%20Bref%20452.pdf}'},
+})
+NOUVELLES.update({
+    'INSEE2026Professions': {'type': 'incollection', 'author': '{INSEE}', 'year': '2026', 'title': 'Professions et secteurs d’activité',
+                             'booktitle': 'Emploi, chômage, revenus du travail', 'note': '\\url{https://www.insee.fr/fr/statistiques/8733043}'},
+    'INSEE2020Cadres': {'type': 'misc', 'author': '{INSEE}', 'year': '2020', 'title': 'Les cadres : de plus en plus de femmes', 'note': '\\url{https://www.insee.fr/fr/statistiques/4768237}'},
+    'Apec2026Barometre': {'type': 'techreport', 'author': '{Apec}', 'year': '2026', 'title': 'Baromètre 2026 de la rémunération des cadres', 'institution': 'Association pour l’emploi des cadres', 'note': ''},
+    'Apec2025Inegalites': {'type': 'techreport', 'author': '{Apec}', 'year': '2025', 'title': 'Inégalités femmes-hommes chez les cadres', 'institution': 'Association pour l’emploi des cadres',
+                           'note': '\\url{https://corporate.apec.fr/files/live/sites/corporate/files/Nos%20etudes/PDF/Inegalites%20femmes-hommes.pdf}'},
+    'Apec2025Metiers': {'type': 'techreport', 'author': '{Apec}', 'year': '2025', 'title': 'Les rémunérations des cadres dans 111 familles de métiers, édition 2025', 'institution': 'Association pour l’emploi des cadres',
+                        'note': '\\url{https://corporate.apec.fr/files/live/sites/corporate/files/Nos%20etudes/PDF/Les%20remunerations%20des%20cadres%20dans%20111%20familles%20de%20metiers%202025.pdf}'},
+    'ANI2020Cadres': {'type': 'misc', 'author': '{Partenaires sociaux}', 'year': '2020', 'title': 'Accord national interprofessionnel du 28 février 2020 portant diverses orientations pour les cadres',
+                      'note': '\\url{https://www.medef.com/uploads/media/default/0019/23/12947-ani-encadrement-du-28022020.pdf}'},
+    'CodeTravailL3121_58': {'type': 'misc', 'author': '{République française}', 'year': '2016', 'title': 'Code du travail, article L3121-58 (version en vigueur depuis le 10 août 2016)',
+                            'howpublished': 'Code du travail numérique', 'note': '\\url{https://code.travail.gouv.fr/code-du-travail/l3121-58}'},
+})
+NOUVELLES.update({
+    'FranceStrategie2020Cadres': {'type': 'misc', 'author': '{France Stratégie}', 'year': '2020', 'title': 'Quelle évolution des cadres depuis vingt ans ?', 'howpublished': 'Communiqué de presse, 2 juillet 2020',
+                                  'note': '\\url{https://www.strategie-plan.gouv.fr/files/files/Presse/CP%202020/2020-07-02_Quelle%20%C3%A9volution%20des%20cadres%20depuis%2020%20ans.pdf}'},
+})
+NOUVELLES.update({
+    'RiegRousset2026': {'type': 'article', 'author': 'Rieg, Christelle and Rousset, Arnaud', 'year': '2026',
+                        'title': 'Niveau de vie et pauvreté en 2024 : les niveaux de vie augmentent sans freiner les inégalités', 'journal': 'Insee Première', 'number': '2117',
+                        'note': '\\url{https://www.insee.fr/fr/statistiques/9019316}'},
+    'INSEE2026PauvreteDurable': {'type': 'article', 'author': '{INSEE}', 'year': '2026', 'title': 'En quinze ans, des épisodes de pauvreté monétaire plus durables',
+                                 'journal': 'Insee Première', 'number': '2129', 'note': '\\url{https://www.insee.fr/fr/statistiques/9058410}'},
+    'CEVIPOF2026Confiance': {'type': 'techreport', 'author': '{CEVIPOF}', 'year': '2026', 'title': 'Baromètre de la confiance politique, vague 17',
+                             'institution': 'Sciences Po', 'note': '\\url{https://www.sciencespo.fr/cevipof/fr/actualites/barometre-de-la-confiance-politique-cevipof-2026-la-confiance-s-effondre-en-politique-la-proximite-fait-figure-de-refuge/}'},
+    'LoiLamy2014': {'type': 'misc', 'author': '{Légifrance}', 'year': '2014', 'title': 'Loi n° 2014-173 du 21 février 2014 de programmation pour la ville et la cohésion urbaine, article 1er',
+                    'note': '\\url{https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000028636809}'},
+    'BanqueTerritoires2024QPV': {'type': 'misc', 'author': '{Banque des Territoires}', 'year': '2024',
+                                 'title': 'Nouveaux quartiers prioritaires de la politique de la ville : des tailles différentes, des spécificités communes',
+                                 'note': '\\url{https://www.banquedesterritoires.fr/nouveaux-quartiers-prioritaires-de-la-politique-de-la-ville-des-tailles-differentes-des}'},
+})
+NOUVELLES.update({
+    'INSEE2025ECRT': {'type': 'incollection', 'author': '{INSEE}', 'year': '2025', 'title': 'Vue d’ensemble', 'booktitle': 'Emploi, chômage, revenus du travail, édition 2025',
+                      'note': '\\url{https://www.insee.fr/fr/statistiques/fichier/8376894/ECRT2025-VE.pdf}'},
+})
+NOUVELLES.update({
+    'INSEE2024Descendants': {'type': 'article', 'author': 'Roussel, Philippe', 'year': '2024', 'title': 'Les descendants d’immigrés s’élèvent plus souvent dans l’échelle sociale que les personnes sans ascendance migratoire',
+                             'journal': 'Insee Première', 'number': '2006', 'note': '\\url{https://www.insee.fr/fr/statistiques/8229690}'},
+})
