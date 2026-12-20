@@ -657,7 +657,7 @@ const I18N = {
         <table class="exam-table">
             <tr><th style="width:65%;">Donnée</th><th style="width:35%;">Valeur</th></tr>
             <tr class="sec-row"><td colspan="2">Prévisions d'activité</td></tr>
-            <tr><td class="txt-left">Chiffre d'affaires de l'exercice N</td><td class="amt">${fmtNb(D.CA0,0)} M€</td></tr>
+            <tr><td class="txt-left">Chiffre d'affaires de l'exercice N</td><td class="amt">${fmtNb(D.CA0,0)} millions d’euros</td></tr>
             <tr><td class="txt-left">Taux de croissance annuel du CA (horizon explicite)</td><td class="amt">${fmtNb(D.g_pct,1)} %</td></tr>
             <tr><td class="txt-left">Taux de marge d'EBIT (supposé constant)</td><td class="amt">${fmtNb(D.m_pct,1)} %</td></tr>
             <tr><td class="txt-left">Dotations aux amortissements (en % du CA)</td><td class="amt">${fmtNb(D.da_pct,1)} %</td></tr>
@@ -666,8 +666,8 @@ const I18N = {
             <tr><td class="txt-left">Taux de croissance à l'infini (au-delà de l'horizon explicite)</td><td class="amt">${fmtNb(D.ginfPct,1)} %</td></tr>
             <tr><td class="txt-left">Taux normal de l'impôt sur les sociétés</td><td class="amt">${fmtNb(D.ISPct,0)} %</td></tr>
             <tr class="sec-row"><td colspan="2">Structure financière et coût du capital</td></tr>
-            <tr><td class="txt-left">Capitalisation boursière actuelle</td><td class="amt">${fmtNb(D.E0,0)} M€</td></tr>
-            <tr><td class="txt-left">Dette financière nette</td><td class="amt">${fmtNb(D.D0,0)} M€</td></tr>
+            <tr><td class="txt-left">Capitalisation boursière actuelle</td><td class="amt">${fmtNb(D.E0,0)} millions d’euros</td></tr>
+            <tr><td class="txt-left">Dette financière nette</td><td class="amt">${fmtNb(D.D0,0)} millions d’euros</td></tr>
             <tr><td class="txt-left">Nombre d'actions en circulation</td><td class="amt">${fmtNb(D.Nshares,0)} millions</td></tr>
             <tr><td class="txt-left">Taux d'intérêt sans risque</td><td class="amt">${fmtNb(D.rfPct,1)} %</td></tr>
             <tr><td class="txt-left">Prime de risque de marché</td><td class="amt">${fmtNb(D.prmPct,1)} %</td></tr>
@@ -731,7 +731,7 @@ const I18N = {
         <span class="sol-sub">4. Valeur d'entreprise</span>
         Chaque flux est actualisé au coût moyen pondéré du capital, à raison d'une année d'actualisation par année d'écart avec la date d'évaluation ; la valeur terminale, établie en fin d'horizon explicite, est actualisée sur la même durée que le dernier flux prévisionnel :
         ${discountTable(D)}
-        La valeur d'entreprise, somme des valeurs actualisées des flux explicites et de la valeur terminale actualisée, s'établit donc à <strong>${fmtNb(D.EV,0)} M€</strong>.
+        La valeur d'entreprise, somme des valeurs actualisées des flux explicites et de la valeur terminale actualisée, s'établit donc à <strong>${fmtNb(D.EV,0)} millions d’euros</strong>.
       </div>`;
 
       /* ---------- 5. Valeur des CP et par action ---------- */
@@ -1019,7 +1019,7 @@ function computeModel(n) {
 }
 
 function generateOnce(n) {
-    const CA0 = randInt(30, 90) * 10;                   // 300..900 M€
+    const CA0 = randInt(30, 90) * 10;                   // 300..900 millions d’euros
     const g_pct = randInt(3, 8);                         // croissance du CA, periode explicite
     const m_pct = randInt(10, 20);                       // marge d'EBIT (constante)
     const da_pct = randInt(3, 6);                        // D&A en % du CA

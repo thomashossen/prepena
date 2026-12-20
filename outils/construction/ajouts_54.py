@@ -281,7 +281,7 @@ AJOUTS_PARTIES = [
     ('5.4.1.3', 'fin', "Sécurité économique et réarmement: la compétitivité européenne à l'épreuve de la puissance", P5413_SECURITE),
     ('5.4.2.1', 'fin', "Points à retenir", P5421_RETENIR),
     ('5.4.2.2', 'fin', "Le système de retraite en 2026: diagnostic et options", P5422_2026),
-    ('5.4.2.2', 'fin', "Focus: le plan d'épargne retraite", P5422_PER),
+    ('5.4.2.2', 'fin', "Le plan épargne retraite (PER)", P5422_PER),
     ('5.4.2.2', 'fin', "Points à retenir", P5422_RETENIR),
 ]
 

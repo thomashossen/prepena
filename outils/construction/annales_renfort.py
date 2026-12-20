@@ -66,6 +66,8 @@ def appliquer():
     renfort_dedup.corriger()
     import renfort_droit   # DGCCRF : un article de droit par paragraphe (19/12/2026)
     renfort_droit.corriger()
+    import renfort_libelles   # libellés d'auteur alignés sur la bibliographie (19/12/2026)
+    renfort_libelles.corriger()
     return len(MODIFS)
 
 

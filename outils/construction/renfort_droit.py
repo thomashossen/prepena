@@ -7,6 +7,7 @@ ceux des paragraphes du corrigé après tous les autres renforts ; un indice abs
 arrête la construction, rien n'est ajouté en silence. La référence est intégrée à la phrase, jamais entre
 parenthèses."""
 import annales_reprise as R
+import droit_sources
 
 DROIT = {
     'dgccrf|pourquoi la france sest elle desindustrialisee': {
@@ -42,7 +43,7 @@ DROIT = {
         0: "L’article 13 de la Déclaration des droits de l’homme et du citoyen de 1789 veut que la contribution commune soit également répartie entre tous les citoyens, en raison de leurs facultés.",
         2: "L’article 197 du code général des impôts organise cette progressivité, avec un barème de l’impôt sur le revenu dont le taux marginal atteint 45 %.",
         4: "Le prélèvement forfaitaire de 12,8 % sur les revenus du capital, prévu à l’article 200 A du code général des impôts, illustre le choix d’alléger la taxation de l’épargne.",
-        6: "Le revenu de solidarité active tient compte de cet arbitrage : l’article L. 262-1 du code de l’action sociale et des familles en fait à la fois un revenu minimum et une incitation à l’exercice d’une activité professionnelle.",
+        6: "Le revenu de solidarité active tient compte de cet arbitrage : l’article L. 262-1 du code de l’action sociale et des familles lui assigne à la fois d’assurer des moyens convenables d’existence et de favoriser l’insertion sociale et professionnelle.",
         8: "Le onzième alinéa du préambule de la Constitution de 1946 garantit d’ailleurs à tous la protection de la santé, la sécurité matérielle, le repos et les loisirs.",
         10: "L’article L. 111-1 du code de l’éducation fait de l’éducation la première priorité nationale et charge le service public de l’éducation de contribuer à l’égalité des chances.",
         12: "La contribution exceptionnelle sur les hauts revenus, prévue à l’article 223 sexies du code général des impôts, prolonge cette progressivité au sommet de la distribution.",
@@ -56,14 +57,14 @@ DROIT = {
     },
     'dgccrf|existe t il une taille optimale dentreprise': {
         0: "Ces catégories sont définies par l’article 51 de la loi n° 2008-776 du 4 août 2008 de modernisation de l’économie et par son décret d’application n° 2008-1354.",
-        2: "Le droit encadre cette croissance : l’article L. 430-2 du code de commerce soumet au contrôle de l’Autorité de la concurrence les concentrations dont les parties réalisent ensemble plus de 150 millions d’euros de chiffre d’affaires mondial.",
+        2: "Le droit encadre cette croissance : l’article L. 430-2 du code de commerce soumet au contrôle de l’Autorité de la concurrence, dans sa rédaction en vigueur depuis le 29 novembre 2026, les concentrations dont les parties réalisent ensemble plus de 250 millions d’euros de chiffre d’affaires mondial, dont au moins 80 millions d’euros en France pour deux d’entre elles.",
         4: "Les seuils sociaux pèsent aussi sur la taille : l’article L. 2311-2 du code du travail impose un comité social et économique à partir de onze salariés, et la loi PACTE de 2019 a regroupé la plupart des seuils à onze, cinquante et deux cent cinquante salariés.",
         5: "L’article L. 420-2 du code de commerce prohibe d’ailleurs l’abus de position dominante, ce qui borne les avantages qu’une entreprise peut tirer de sa taille.",
     },
     'dgccrf|emmanuel macron met la valeur travail au centre de son action 7 points': {
         0: "L’article L. 5422-1 du code du travail réserve l’allocation d’assurance aux personnes involontairement privées d’emploi, aptes au travail, à la recherche d’un emploi et justifiant d’une durée minimale d’activité.",
         2: "Le décret n° 2023-33 du 26 janvier 2023 a ainsi introduit la modulation de la durée d’indemnisation selon la conjoncture, réduite de 25 % lorsque le chômage est bas.",
-        4: "L’article L. 5411-6-1 du code du travail encadre d’ailleurs l’offre raisonnable d’emploi, qui tient compte de la qualification et du salaire antérieur du demandeur.",
+        4: "L’article L. 5411-6-1 du code du travail encadre d’ailleurs l’offre raisonnable d’emploi, définie par la nature et les caractéristiques de l’emploi recherché, la zone géographique privilégiée et le salaire attendu.",
         5: "La loi n° 2023-1196 du 18 décembre 2023 pour le plein emploi a prolongé cette orientation, en inscrivant automatiquement les demandeurs d’emploi et les bénéficiaires du RSA auprès de France Travail.",
     },
     'dgccrf|va t on vers une de mondialisation': {
@@ -75,8 +76,8 @@ DROIT = {
     'dgccrf|limmigration profite t elle a leconomie': {
         0: "L’article L. 421-1 du code de l’entrée et du séjour des étrangers et du droit d’asile délivre la carte de séjour « salarié » à l’étranger titulaire d’un contrat de travail à durée indéterminée.",
         2: "L’article L. 1132-1 du code du travail interdit en outre toute discrimination à l’embauche ou dans la rémunération en raison de l’origine.",
-        4: "L’article L. 435-4 du code de l’entrée et du séjour des étrangers et du droit d’asile, issu de la loi du 26 janvier 2024, permet ainsi l’admission au séjour de travailleurs exerçant dans des métiers en tension.",
-        5: "L’article L. 5221-2 du code du travail subordonne l’exercice d’une activité salariée par un étranger à la détention d’une autorisation de travail.",
+        4: "L’article L. 435-4 du code de l’entrée et du séjour des étrangers et du droit d’asile, issu de la loi du 26 janvier 2024, permet ainsi, à titre expérimental jusqu’au 31 décembre 2026, l’admission exceptionnelle au séjour de travailleurs exerçant dans des métiers en tension.",
+        5: "L’article L. 5221-2 du code du travail subordonne l’entrée en France d’un étranger en vue d’y exercer une profession salariée à la présentation d’un contrat de travail visé par l’administration ou d’une autorisation de travail.",
     },
     'dgccrf|la regulation des geants du numerique entre necessite et craintes pour linnovation': {
         0: "L’article 30 du règlement (UE) 2022/1925 sur les marchés numériques permet à la Commission d’infliger aux contrôleurs d’accès des amendes pouvant atteindre 10 % de leur chiffre d’affaires mondial.",
@@ -87,7 +88,7 @@ DROIT = {
     'dgccrf|leconomie sociale et solidaire peut elle etre une alternative au capitalisme': {
         0: "L’article 1er de la loi n° 2014-856 du 31 juillet 2014 exige des entreprises de l’ESS un but autre que le seul partage des bénéfices, une gouvernance démocratique et des réserves impartageables.",
         2: "L’article 2 de la même loi définit l’utilité sociale, condition d’accès des sociétés commerciales à l’ESS.",
-        4: "La règle « une personne, une voix » découle de l’article 9 de la loi n° 47-1775 du 10 septembre 1947 portant statut de la coopération.",
+        4: "La règle « une personne, une voix » découle de la loi n° 47-1775 du 10 septembre 1947 portant statut de la coopération, qui attribue une voix à chaque membre coopérateur à l’assemblée générale.",
         6: "L’article L. 312-1 du code de l’action sociale et des familles énumère les établissements sociaux et médico-sociaux, souvent associatifs, que l’article L. 313-1 soumet à autorisation.",
         8: "L’article L. 3332-17-1 du code du travail réserve l’agrément « entreprise solidaire d’utilité sociale », qui ouvre l’accès à l’épargne salariale solidaire, aux entreprises qui respectent des conditions de rémunération et de rentabilité.",
         10: "L’article L. 210-10 du code de commerce offre d’ailleurs aux sociétés capitalistes le statut de société à mission, qui les rapproche des objectifs de l’ESS.",
@@ -124,7 +125,7 @@ DROIT = {
         13: "Le règlement (UE) 2024/1781 sur l’écoconception des produits durables étend enfin ces exigences à la plupart des biens vendus dans l’Union.",
     },
     'dgccrf|la guerre commerciale sino americaine est elle terminee': {
-        0: "Une grande partie de ces droits a été décidée en vertu de l’International Emergency Economic Powers Act de 1977, qui permet au président américain de réguler les échanges en cas d’urgence nationale.",
+        0: "Une grande partie de ces droits avait été décidée en vertu de l’International Emergency Economic Powers Act de 1977, jusqu’à ce que la Cour suprême juge, le 20 février 2026, que cette loi d’urgence n’autorise pas le président à instituer des droits de douane.",
         2: "Le droit américain encadre aussi ces mesures : la section 122 du Trade Act de 1974 plafonne à 15 % et à 150 jours les surtaxes destinées à corriger un déséquilibre de la balance des paiements.",
         4: "La section 301 du Trade Act de 1974 autorise le représentant américain au commerce à riposter aux pratiques étrangères jugées déraisonnables ou discriminatoires.",
         6: "La section 232 du Trade Expansion Act de 1962, invoquée pour l’acier et l’aluminium, permet aussi de restreindre les importations qui menaceraient la sécurité nationale.",
@@ -140,13 +141,13 @@ DROIT = {
         2: "L’article 197 du code général des impôts fixe le barème progressif de l’impôt sur le revenu, dont les taux vont de 0 à 45 %.",
         4: "L’article 13 de la Déclaration de 1789, qui répartit la contribution commune en raison des facultés de chacun, fonde l’exigence d’équité verticale.",
         5: "Le Conseil constitutionnel contrôle cette progressivité au regard du même article 13, qui interdit une charge excessive au regard des facultés contributives.",
-        7: "L’article L. 262-1 du code de l’action sociale et des familles fait ainsi du revenu de solidarité active un minimum de ressources ciblé sur les ménages modestes.",
+        7: "L’article L. 262-1 du code de l’action sociale et des familles donne ainsi au revenu de solidarité active l’objet d’assurer à ses bénéficiaires des moyens convenables d’existence et de lutter contre la pauvreté.",
         8: "L’article L. 136-1 du code de la sécurité sociale soumet à la contribution sociale généralisée les revenus d’activité et de remplacement, que les articles suivants étendent aux revenus du patrimoine.",
-        10: "L’article 256 du code général des impôts soumet à la TVA les livraisons de biens et les prestations de services effectuées à titre onéreux.",
-        12: "L’article 278 du code général des impôts fixe le taux normal de TVA à 20 %, que des taux réduits complètent pour les produits de première nécessité.",
+        10: "L’article 256 du code général des impôts, repris à droit constant dans le code des impositions sur les biens et services à compter du 1er janvier 2027, soumet à la TVA les livraisons de biens et les prestations de services effectuées à titre onéreux.",
+        12: "L’article 278 du code général des impôts, repris à droit constant dans le code des impositions sur les biens et services à compter du 1er janvier 2027, fixe le taux normal de TVA à 20 %, que des taux réduits complètent pour les produits de première nécessité.",
         13: "L’article 223 sexies du code général des impôts institue la contribution exceptionnelle sur les hauts revenus.",
         15: "L’article 219 du code général des impôts fixe le taux normal de l’impôt sur les sociétés à 25 %.",
-        16: "Les articles 223 VR et suivants du code général des impôts transposent l’impôt minimum mondial de 15 % sur les bénéfices des grands groupes.",
+        16: "Les articles 223 VJ et suivants du code général des impôts transposent l’impôt minimum mondial de 15 % sur les bénéfices des grands groupes.",
         17: "L’article 14 de la Déclaration de 1789 reconnaît enfin aux citoyens le droit de constater la nécessité de la contribution publique et d’en suivre l’emploi.",
     },
     'dgccrf|intelligence artificielle et marche du travail': {
@@ -166,9 +167,9 @@ DROIT = {
     'dgccrf-gea|forces et faiblesses de lorganisation taylorienne du travail': {
         0: "Cette organisation s’exerce aujourd’hui dans le cadre de l’article L. 4121-1 du code du travail, qui oblige l’employeur à protéger la santé physique et mentale des travailleurs.",
         2: "L’article L. 3121-18 du code du travail limite la durée quotidienne de travail effectif à dix heures, ce qui borne l’intensification du travail à la chaîne.",
-        4: "Le salaire au rendement reste permis, mais le salaire minimum de croissance, institué par l’article L. 3231-2 du code du travail, s’impose quel que soit le mode de rémunération.",
+        4: "Le salaire au rendement reste permis, mais le salaire minimum de croissance, dont l’article L. 3231-2 du code du travail définit les finalités, s’impose quel que soit le mode de rémunération.",
         6: "L’article L. 3121-27 du code du travail fixe la durée légale du travail à trente-cinq heures par semaine, aboutissement d’une réduction du temps de travail que ces gains de productivité ont permise.",
-        8: "L’article L. 4163-1 du code du travail recense ainsi les facteurs de risques professionnels, dont le travail répétitif, qui ouvrent droit au compte professionnel de prévention.",
+        8: "L’article L. 4161-1 du code du travail range ainsi le travail répétitif parmi les facteurs de risques professionnels, et l’article L. 4163-1 en fait l’un de ceux qui ouvrent droit au compte professionnel de prévention.",
         10: "L’article L. 4121-2 du code du travail impose d’ailleurs à l’employeur d’adapter le travail à l’homme, en limitant le travail monotone et le travail cadencé.",
         12: "L’article L. 2312-8 du code du travail impose de consulter le comité social et économique sur l’organisation du travail et l’introduction de nouvelles technologies.",
         13: "L’article L. 1222-9 du code du travail encadre désormais le télétravail, l’une des formes d’organisation qui s’écartent le plus du modèle taylorien.",
@@ -187,8 +188,8 @@ DROIT = {
         0: "L’article L. 232-6-3 du code de commerce, issu de l’ordonnance n° 2023-1142 du 6 décembre 2023, a transposé cette obligation de rapport de durabilité.",
         2: "L’article 1833 du code civil impose d’ailleurs que la société soit gérée dans son intérêt social, en prenant en considération les enjeux sociaux et environnementaux de son activité.",
         4: "L’article 1835 du code civil permet aux sociétés d’inscrire dans leurs statuts une raison d’être, qui formalise cet engagement envers les parties prenantes.",
-        6: "L’article L. 533-22-1 du code monétaire et financier impose aux investisseurs institutionnels de publier la manière dont ils prennent en compte les critères environnementaux, sociaux et de gouvernance.",
-        8: "L’article L. 225-102-4 du code de commerce impose aux plus grandes sociétés un plan de vigilance couvrant les atteintes aux droits humains et à l’environnement.",
+        6: "L’article L. 533-22-1 du code monétaire et financier impose aux sociétés de gestion de portefeuille de publier leur politique de prise en compte des critères environnementaux, sociaux et de qualité de gouvernance.",
+        8: "L’article L. 225-102-1 du code de commerce, qui reprend depuis le 1er janvier 2025 le devoir de vigilance, impose aux plus grandes sociétés un plan de vigilance couvrant les atteintes aux droits humains et à l’environnement.",
         10: "L’article L. 121-2 du code de la consommation sanctionne les allégations environnementales trompeuses, ce qui expose l’écoblanchiment à des poursuites.",
         12: "L’article L. 210-10 du code de commerce permet aux sociétés de se déclarer société à mission, sous le contrôle d’un organisme tiers indépendant.",
         13: "Le règlement (UE) 2019/2088 sur la publication d’informations en matière de durabilité dans le secteur financier renforce enfin la transparence attendue par les investisseurs.",
@@ -198,7 +199,7 @@ DROIT = {
         4: "L’article L. 1222-4 du code du travail interdit de collecter des informations sur un salarié par un dispositif qui ne lui a pas été préalablement annoncé.",
         6: "L’article L. 6223-5 du code du travail confie la formation de l’apprenti à un maître d’apprentissage, dont l’accompagnement suppose une part de travail sur site.",
         8: "L’article L. 1222-9 précise aussi que le télétravailleur a les mêmes droits que le salarié qui exécute son travail dans les locaux de l’entreprise.",
-        10: "L’article L. 1222-11 du code du travail permet à l’employeur d’imposer le télétravail en cas de circonstances exceptionnelles, notamment de menace d’épidémie.",
+        10: "L’article L. 1222-11 du code du travail permet, en cas de circonstances exceptionnelles, notamment de menace d’épidémie, de considérer le télétravail comme un aménagement du poste rendu nécessaire pour assurer la continuité de l’activité.",
         12: "L’article L. 2242-17 du code du travail inscrit le droit à la déconnexion parmi les thèmes de la négociation sur l’égalité professionnelle et la qualité de vie au travail.",
         13: "L’accord national interprofessionnel du 26 novembre 2020 complète enfin l’article L. 1222-9 en précisant les conditions de mise en œuvre du télétravail.",
     },
@@ -209,7 +210,7 @@ DROIT = {
         6: "Le règlement (UE) 2023/1781 sur les semi-conducteurs vise à porter à 20 % la part de l’Union dans la production mondiale de puces d’ici à 2030.",
         8: "L’article L. 442-1 du code de commerce sanctionne la rupture brutale d’une relation commerciale établie, ce qui encadre le changement de fournisseurs.",
         10: "L’article L. 441-8 du code de commerce impose une clause de renégociation des prix dans les contrats de plus de trois mois portant sur des produits dont les prix dépendent des cours des matières premières.",
-        12: "L’article L. 441-10 prévoit à cet égard des pénalités de retard au moins égales à trois fois le taux d’intérêt légal, qui renchérissent les impayés.",
+        12: "L’article L. 441-10 prévoit à cet égard des pénalités de retard, qui renchérissent les impayés.",
         13: "Le règlement (UE) 2024/1252 sur les matières premières critiques invite enfin les grandes entreprises à évaluer les risques de leur chaîne d’approvisionnement.",
     },
     'dgccrf-gea|la strategie des entreprises face a la reglementation europeenne': {
@@ -228,41 +229,41 @@ DROIT = {
         6: "L’article L. 420-5 du code de commerce prohibe les prix abusivement bas qui ont pour objet ou pour effet d’éliminer un concurrent, ce qui limite les stratégies de pénétration.",
         8: "L’article L. 112-1-1 du code de la consommation impose que toute annonce de réduction de prix indique le prix antérieur, le plus bas pratiqué au cours des trente derniers jours.",
         10: "L’article L. 420-1 du code de commerce interdit aux concurrents de s’entendre sur les prix, ce qui oblige chaque entreprise à fixer seule sa politique tarifaire.",
-        12: "L’article L. 442-5 du code de commerce interdit la revente à perte, dont le seuil est relevé de 10 % pour les denrées alimentaires.",
-        13: "L’article L. 441-1 du code de commerce impose enfin la communication des conditions générales de vente, socle de la négociation commerciale.",
+        12: "L’article L. 442-5 du code de commerce interdit la revente à perte.",
+        13: "L’article L. 441-1 du code de commerce impose enfin la communication des conditions générales de vente à tout acheteur professionnel qui en fait la demande, socle de la négociation commerciale.",
     },
     'dgccrf-gea|analyse de documents en vous appuyant sur les documents fournis et vos connaissances vous analyserez les enjeux et les limites de la regulation des pratiques commerciales des plateformes numeriques par la dgccrf dans un contexte de transformation numerique de leconomie': {
         0: "L’article L. 121-2 du code de la consommation qualifie de trompeuses les pratiques qui reposent sur des allégations fausses relatives au prix ou aux caractéristiques du produit.",
-        2: "L’article L. 111-7 du code de la consommation impose aux opérateurs de plateforme en ligne une information loyale, claire et transparente sur les modalités de classement des offres.",
+        2: "L’article L. 111-7 du code de la consommation impose aux fournisseurs de place de marché en ligne et de comparateur en ligne une information loyale, claire et transparente sur les modalités de classement des offres.",
         4: "L’article L. 521-3-1 du code de la consommation permet à la DGCCRF d’ordonner le déréférencement ou le blocage d’une interface en ligne qui enfreint la loi.",
         5: "Le règlement (UE) 2017/2394 sur la coopération entre autorités de protection des consommateurs organise cette action coordonnée à l’échelle européenne.",
     },
     'dgccrf-gea|analyse de textes en vous appuyant sur les documents fournis et vos connaissances vous analyserez comment le renforcement des pouvoirs de la dgccrf et lintensification de laction de lautorite de la concurrence traduisent une adaptation de la regulation economique aux defis poses par la numerisation de leconomie tout en interrogeant les limites et les risques de ces evolutions pour lequilibre entre protection des consommateurs et liberte dentreprendre': {
         0: "L’article L. 511-3 du code de la consommation habilite les agents de la DGCCRF à rechercher et constater les infractions aux règles qui protègent les consommateurs.",
         2: "L’article L. 464-2 du code de commerce permet à l’Autorité de la concurrence d’infliger des sanctions pouvant atteindre 10 % du chiffre d’affaires mondial.",
-        4: "L’article L. 462-5 du code de commerce permet aussi à l’Autorité de se saisir d’office, ce qui pourrait accélérer son intervention.",
+        4: "L’article L. 462-5 du code de commerce permet aussi à l’Autorité de se saisir d’office, sur proposition du rapporteur général, ce qui pourrait accélérer son intervention.",
         5: "L’article 8 de la Déclaration de 1789, qui exige des peines strictement et évidemment nécessaires, encadre ces pouvoirs de sanction au nom de la proportionnalité.",
     },
     'dgccrf-gea|analyse de documents en vous appuyant notamment sur larticle du monde ci apres vous identifierez et analyserez la strategie de lentreprise lvmh': {
         0: "L’article L. 233-3 du code de commerce définit le contrôle d’une société, notion qui structure ce groupe de maisons détenues majoritairement.",
         2: "L’article L. 711-1 du code de la propriété intellectuelle protège la marque, actif central de cette stratégie, et le règlement (UE) 2022/720 encadre la distribution sélective.",
         4: "L’article L. 716-4 du code de la propriété intellectuelle sanctionne la contrefaçon, menace directe pour la valeur de ces marques.",
-        5: "L’article L. 420-1 du code de commerce borne enfin ce contrôle de la distribution, en interdisant notamment d’imposer aux distributeurs leurs prix de revente.",
+        5: "L’article L. 420-1 du code de commerce borne enfin ce contrôle de la distribution, en prohibant les ententes qui font obstacle à la fixation des prix par le libre jeu du marché, comme l’imposition de prix de revente.",
     },
     'dgccrf-gea|analyse de documents en vous appuyant notamment sur larticle du monde ci apres vous identifierez et analyserez la strategie de lentreprise monoprix': {
         0: "Cette restructuration a été conduite dans le cadre d’une procédure de sauvegarde accélérée, régie par les articles L. 628-1 et suivants du code de commerce.",
         2: "L’article L. 752-1 du code de commerce soumet à autorisation d’exploitation commerciale les magasins de plus de 1 000 mètres carrés, ce qui protège en partie les implantations de centre-ville.",
-        4: "L’article L. 441-3 du code de commerce encadre la convention annuelle conclue avec les fournisseurs, qui détermine une part des prix pratiqués.",
+        4: "L’article L. 441-3 du code de commerce encadre la convention écrite conclue avec les fournisseurs pour un, deux ou trois ans, qui détermine une part des prix pratiqués.",
         5: "L’article L. 442-5 du code de commerce et le relèvement du seuil de revente à perte contraignent aussi les prix que l’enseigne peut pratiquer.",
     },
     'dgccrf-gea|analyse de documents a partir de lextrait de laudition au senat de sebastien arbola directeur general adjoint dengie du mercredi 5 avril 2023 et de vos propres connaissances vous presenterez les enjeux du secteur de lenergie pour lentreprise engie en france et en europe': {
-        0: "L’article L. 100-4 du code de l’énergie fixe l’objectif d’au moins 10 % de gaz renouvelable dans la consommation de gaz en 2030.",
+        0: "L’article L. 100-4 du code de l’énergie fixe l’objectif de porter à au moins 10 % la part des énergies renouvelables dans la consommation de gaz en 2030.",
         2: "L’article L. 100-1 du code de l’énergie assigne à la politique énergétique la sécurité d’approvisionnement et la lutte contre le changement climatique, ce qui oriente ces investissements.",
         4: "Ces certificats de production de biogaz ont été créés par la loi n° 2021-1104 du 22 août 2021 portant lutte contre le dérèglement climatique.",
         5: "La directive (UE) 2023/2413 sur les énergies renouvelables fixe enfin à l’Union un objectif d’au moins 42,5 % d’énergies renouvelables en 2030.",
     },
     'dgccrf-gea|analyse de documents a partir des documents ci dessous proposez une analyse des forces des faiblesses des opportunites et des menaces que doit prendre en compte natixis': {
-        0: "L’article L. 512-106 du code monétaire et financier a créé l’organe central BPCE, auquel sont affiliés les réseaux des Banques populaires et des Caisses d’épargne.",
+        0: "L’article L. 512-106 du code monétaire et financier institue l’organe central du groupe BPCE, auquel sont affiliés les réseaux des Banques populaires et des Caisses d’épargne.",
         2: "L’article L. 511-1 du code monétaire et financier définit les établissements de crédit, statut dont relève Natixis au sein du groupe.",
         4: "L’article 92 du règlement (UE) n° 575/2013 impose aux banques des ratios minimaux de fonds propres, dont un ratio de fonds propres de base de catégorie 1 de 4,5 %.",
         5: "Le règlement (UE) 2019/2088 impose enfin aux acteurs financiers de publier des informations sur la durabilité de leurs produits, ce qui conditionne leur développement dans la finance verte.",
@@ -277,7 +278,7 @@ DROIT = {
 
 
 def corriger():
-    n = 0
+    n = nb = 0
     for cle, ajouts in DROIT.items():
         if cle not in R.REPRISE:
             raise KeyError(f'renfort_droit : corrigé introuvable : {cle[:80]}')
@@ -290,4 +291,9 @@ def corriger():
                 continue
             ps[i] = (p[:-4].rstrip() + ' ' + phrase + '</p>') if p.endswith('</p>') else (p.rstrip() + ' ' + phrase)
             n += 1
-    print('DROIT :', n, 'références juridiques ajoutées aux corrigés DGCCRF')
+        refs = R.REPRISE[cle]['refs']
+        for notice in droit_sources.notices(cle, list(ajouts.values())):
+            if notice not in refs:
+                refs.append(notice)
+                nb += 1
+    print('DROIT :', n, 'références juridiques ajoutées aux corrigés DGCCRF ;', nb, 'notices Légifrance, EUR-Lex et autres en bibliographie')

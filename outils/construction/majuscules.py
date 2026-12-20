@@ -92,6 +92,8 @@ def tout(racine):
             open(f, 'w', encoding='utf-8').write(u)
             modifies.append(f)
     print(len(modifies), 'fichiers corrigés pour les majuscules (ministère, Assemblée nationale, police, particules)')
+    import abreviations   # pas d'abréviations dans le texte (20 décembre 2026)
+    abreviations.tout(racine)
     return modifies
 
 

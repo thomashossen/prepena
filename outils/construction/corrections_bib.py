@@ -4165,3 +4165,66 @@ def appliquer(bib):
     for k, ch in CORRECTIONS_LOT_A6.items():
         if k in bib.ent:
             bib.ent[k].update(ch)
+
+# Lot C10 (19/12/2026), demandes de l'auteur : « Pour les liens service-public […] préfère Direction de l'information légale
+# et administrative », « Organisation des Nations unies pour l'alimentation et l'agriculture —> FAO », « Actu-juridique —> Actu
+# juridique », et « supprime également les parties page / série / … consulté le (date) ».
+_AUT_C10 = [
+    (re.compile(r"^\{?\s*(?:Entreprendre[ .])?Service[- .]?[Pp]ublic(?:\.(?:gouv\.)?fr)?\s*\}?$"), '{Direction de l’information légale et administrative}'),
+    (re.compile(r"^\{?\s*Organisation des Nations unies pour l(?:['’]|\\')alimentation et l(?:['’]|\\')agriculture\s*\}?$", re.I), '{FAO}'),
+    (re.compile(r"^\{?\s*Actu-?\s?[Jj]uridique\s*\}?$"), '{Actu juridique}'),
+    (re.compile(r"^\{?\s*FMI\s*\}?$"), '{Fonds monétaire international}'),
+    (re.compile(r"^\{?\s*Observatoire français des conjonctures économiques\s*(?:\(OFCE\))?\s*\}?$"), '{OFCE}'),
+    (re.compile(r"^\{?\s*IRIS\s*\}?$"), '{Institut de relations internationales et stratégiques}'),
+    (re.compile(r"^\{?\s*Ministère de la Transition écologique et solidaire\s*\}?$"), '{Ministère de la Transition écologique}'),
+]
+_CONSULTE_C10 = [
+    re.compile(r"(?:,\s*|^)(?:page|série|fiche de lecture)?\s*(?:consulté|consultée|vérifiée|vérifié)e?s? le [^,;]*", re.I),
+    re.compile(r",?\s*mise? à jour le [^,;]*", re.I),
+    re.compile(r",?\s*(?:page|série|base de données en ligne)?,?\s*consulté(?:e|es|s)? en [^,;]*", re.I),
+    re.compile(r"\s*\(Direction de l(?:['’])information\s+légale et administrative\)"),
+    re.compile(r"^Page\.?$"),
+    re.compile(r"^Page (?:institutionnelle|ministérielle|d’information|d'information|de présentation|thématique|mise à jour)\b[^;]*$"),
+]
+
+
+def nettoyer_mentions_c10(t):
+    """Retire d'une mention de publication les dates de consultation et les descriptions de page (« Page ministérielle… »)."""
+    for r in _CONSULTE_C10:
+        t = r.sub('', t)
+    return re.sub(r'\s{2,}', ' ', t).strip(' ,;')
+
+
+_appliquer_avant_lot_c10 = appliquer
+
+
+def appliquer(bib):
+    _appliquer_avant_lot_c10(bib)
+    for k, e in bib.ent.items():
+        a = e.get('author', '')
+        if a:
+            e['author'] = a = a.replace('Direction générale des finances publiques', 'Direction générale des Finances publiques')
+        for r, nouveau in _AUT_C10:
+            if a and r.match(a.strip()):
+                e['author'] = nouveau
+        for champ in ('howpublished', 'note', 'journal', 'publisher', 'organization'):
+            v = e.get(champ)
+            if not isinstance(v, str):
+                continue
+            v = re.sub(r'Actu-[Jj]uridique', 'Actu juridique', v)
+            v = v.replace('Direction générale des finances publiques', 'Direction générale des Finances publiques')
+            if champ in ('howpublished', 'note'):
+                v = nettoyer_mentions_c10(v)
+            if v:
+                e[champ] = v
+            else:
+                e.pop(champ)
+
+# Lot C11 (20/12/2026) : titre avec formule LaTeX brute et abréviation (« $-21.6$~Md\euro{} ») ; pas d'abréviation sur le site
+_appliquer_avant_lot_c11 = appliquer
+
+
+def appliquer(bib):
+    _appliquer_avant_lot_c11(bib)
+    if 'SecuriteSociale2026Solde' in bib.ent:
+        bib.ent['SecuriteSociale2026Solde']['title'] = 'Le solde des comptes de la Sécurité sociale s’établit à −21,6 milliards d’euros en 2025'

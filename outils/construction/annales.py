@@ -225,7 +225,7 @@ def grille_html(ep, s, typ, glos_aff, ident, auteurs):
         att.append('<dt>Notions mobilisées</dt><dd>' + ' · '.join(
             f'<a class="notion" data-terme="{esc(CLE_G.get(k, k))}" href="../glossaire.html#{ident(k)}">{esc(aff)}</a>' for k, aff in nk) + '</dd>')
     au = auteurs_cites(s['corrige'], s['refs'], auteurs)
-    if au:
+    if False and au:   # Lot C10 (19/12/2026) : « enlève la partie Auteurs cités »
         att.append('<dt>Auteurs cités</dt><dd>' + ' · '.join(f'<a href="../auteurs/{sl}.html">{esc(n)}</a>' for n, sl in au) + '</dd>')
     attendus = f'<dl class="g-attendus">{"".join(att)}</dl>' if att else ''
     return (f'<div class="grille" data-grille="{esc(cle)}"><p class="g-consigne">Relisez votre copie critère par critère, puis comparez-la aux attendus du corrigé.</p>'
@@ -448,10 +448,46 @@ def _apa_strict(h):
     return h
 
 
+_LIB_C10 = [
+    (r'(?:Entreprendre[ .])?Service[- .]?[Pp]ublic(?:\.(?:gouv\.)?fr)?', 'Direction de l’information légale et administrative'),
+    (r'Organisation des Nations unies pour l’alimentation et l’agriculture', 'FAO'),
+    (r'Actu-[Jj]uridique', 'Actu juridique'),
+    (r'Direction générale des finances publiques', 'Direction générale des Finances publiques'),
+    (r'FMI', 'Fonds monétaire international'),
+    (r'Observatoire français des conjonctures économiques', 'OFCE'),
+    (r'IRIS', 'Institut de relations internationales et stratégiques'),
+    (r'Ministère de la Transition écologique et solidaire', 'Ministère de la Transition écologique'),
+]
+
+
+def libelles_c10(h):
+    """Lot C10 (19/12/2026) : mêmes libellés d'auteur dans les appels de citation et les notices des corrigés."""
+    for motif, nouveau in _LIB_C10:
+        h = re.sub(r'(<a class="cite"[^>]*>|<p id="bib-[^"]*">)' + motif + r'(?=\.? \()', lambda m: m.group(1) + nouveau, h)
+    h = re.sub(r'\s*\((?:site web |page |série )?consulté(?:e)? le [^)<]*\)', '', h)
+    h = re.sub(r',\s*(?:page |série )?consulté(?:e)? le \d{1,2}(?:er)? \w+ \d{4}', '', h)
+    return h
+
+
+def _epurer_c10(t):
+    """Lot C10 (19/12/2026) : DILA pour Service-public, FAO, Actu juridique ; pas de date de consultation en bibliographie."""
+    t = re.sub(r'^(?:Entreprendre[ .])?Service[- .]?[Pp]ublic(?:\.(?:gouv\.)?fr)?(?= \(\d{4}|\. \(\d{4})', 'Direction de l’information légale et administrative', t)
+    t = re.sub(r'^Organisation des Nations unies pour l’alimentation et l’agriculture(?= \(\d{4}|\. \(\d{4})', 'FAO', t)
+    t = re.sub(r'^FMI(?= \(\d{4})', 'Fonds monétaire international', t)
+    t = re.sub(r'^Observatoire français des conjonctures économiques(?: \(OFCE\))?(?= \(\d{4})', 'OFCE', t)
+    t = re.sub(r'^IRIS(?= \(\d{4})', 'Institut de relations internationales et stratégiques', t)
+    t = t.replace('Ministère de la Transition écologique et solidaire', 'Ministère de la Transition écologique')
+    t = t.replace('Direction générale des finances publiques', 'Direction générale des Finances publiques')
+    t = t.replace('Actu-juridique', 'Actu juridique').replace('Actu-Juridique', 'Actu juridique')
+    t = re.sub(r'\s*\((?:site web |page |série )?consulté(?:e)? le [^)]*\)', '', t)
+    t = re.sub(r',\s*(?:page |série )?consulté(?:e)? le [^.,;]*', '', t)
+    return t
+
+
 def bibliographie(refs):
     morceaux = []
     for r in refs:
-        t = _vers_marques(r)
+        t = _epurer_c10(_vers_marques(r))
         if not t or len(t) < 12:
             continue
         # deux références collées : coupure après une adresse suivie d'un nouvel auteur daté
@@ -676,6 +712,8 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
         bib = bibliographie(s['refs'])
         if bib:
             corps = lier_citations(corps, bib, s['n'])
+            import droit_sources
+            corps = droit_sources.lier(corps, bib, s['n'])   # textes juridiques des corrigés DGCCRF (19/12/2026)
             corps, bib = garder_citees(corps, bib, s['n'])
         for b in bib:
             BIB_ANNALES.append({'h': b, 'u': f'annales/{ep["id"]}.html#{ancre}',
@@ -757,6 +795,7 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
         if f.endswith('.html'):
             os.remove(os.path.join(base, 'annales', f))
     for u, h in pages.items():
+        h = libelles_c10(h)
         ecrire_fichier(base, u, page_simple(u, titres[u], h, 'annales', scripts=('assets/js/annales.js',), katex=True))
     # index
     corps = ['<h1 class="titre">Annales</h1>',
@@ -781,5 +820,7 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
     n_s = sum(len(e['sujets']) for e in d['epreuves'])
     n_q = sum(len(e.get('qcm') or []) for e in d['epreuves'])
     print(len(d['epreuves']), 'épreuves d’annales,', n_s, 'sujets corrigés,', n_q, 'questions de QCM,', err, 'erreurs KaTeX')
+    for it in BIB_ANNALES:
+        it['h'] = re.sub(r'^<p id="bib-x">|</p>$', '', libelles_c10('<p id="bib-x">' + it['h'] + '</p>'))
     json.dump(BIB_ANNALES, open(os.path.join(ICI, 'travail', 'annales_biblio.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     return recherche
