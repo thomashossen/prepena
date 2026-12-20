@@ -4624,3 +4624,157 @@ NOUVELLES.update({'VDem2026': {'type': 'techreport', 'author': 'Nord, Marina and
 NOUVELLES.update({'PrzeworskiEtAl2000': {'type': 'book', 'author': 'Przeworski, Adam and Alvarez, Michael E. and Cheibub, José Antonio and Limongi, Fernando', 'year': '2000', 'title': 'Democracy and Development: Political Institutions and Well-Being in the World, 1950--1990', 'publisher': 'Cambridge University Press'}})
 NOUVELLES.update({'Pew2025Religions': {'type': 'techreport', 'author': '{Pew Research Center}', 'year': '2025', 'title': 'How the Global Religious Landscape Changed from 2010 to 2020', 'institution': 'Pew Research Center', 'number': '9 juin 2025', 'doi': '10.58094/fj71-ny11', 'note': '\\url{https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/}'}, 'ViePublique2025Laicite': {'type': 'misc', 'author': '{Vie publique}', 'year': '2025', 'title': 'L’essentiel de la loi du 9 décembre 1905 de séparation des Églises et de l’État', 'howpublished': 'vie-publique.fr, fiche thématique', 'note': '\\url{https://www.vie-publique.fr/fiches/271400-la-loi-du-9-decembre-1905-de-separation-des-eglises-et-de-letat}'}, 'BeckerWoessmann2009': {'type': 'article', 'author': 'Becker, Sascha O. and Woessmann, Ludger', 'year': '2009', 'title': 'Was Weber Wrong? A Human Capital Theory of Protestant Economic History', 'journal': 'Quarterly Journal of Economics', 'volume': '124', 'number': '2', 'pages': '531--596', 'doi': '10.1162/qjec.2009.124.2.531'}, 'BarroMcCleary2003': {'type': 'article', 'author': 'Barro, Robert J. and McCleary, Rachel M.', 'year': '2003', 'title': 'Religion and Economic Growth across Countries', 'journal': 'American Sociological Review', 'volume': '68', 'number': '5', 'pages': '760--781', 'doi': '10.2307/1519761'}, 'GuisoSapienzaZingales2003': {'type': 'article', 'author': 'Guiso, Luigi and Sapienza, Paola and Zingales, Luigi', 'year': '2003', 'title': 'People’s Opium? Religion and Economic Attitudes', 'journal': 'Journal of Monetary Economics', 'volume': '50', 'number': '1', 'pages': '225--282', 'doi': '10.1016/S0304-3932(02)00202-7'}, 'Kuran2011': {'type': 'book', 'author': 'Kuran, Timur', 'year': '2011', 'title': 'The Long Divergence: How Islamic Law Held Back the Middle East', 'publisher': 'Princeton University Press'}, 'Cantoni2015': {'type': 'article', 'author': 'Cantoni, Davide', 'year': '2015', 'title': 'The Economic Effects of the Protestant Reformation: Testing the Weber Hypothesis in the German Lands', 'journal': 'Journal of the European Economic Association', 'volume': '13', 'number': '4', 'pages': '561--598', 'doi': '10.1111/jeea.12117'}, 'Iyer2016': {'type': 'article', 'author': 'Iyer, Sriya', 'year': '2016', 'title': 'The New Economics of Religion', 'journal': 'Journal of Economic Literature', 'volume': '54', 'number': '2', 'pages': '395--441', 'doi': '10.1257/jel.54.2.395'}})
 NOUVELLES.update({'Woodberry2012': {'type': 'article', 'author': 'Woodberry, Robert D.', 'year': '2012', 'title': 'The Missionary Roots of Liberal Democracy', 'journal': 'American Political Science Review', 'volume': '106', 'number': '2', 'pages': '244--274', 'doi': '10.1017/S0003055412000093'}, 'Iannaccone1998': {'type': 'article', 'author': 'Iannaccone, Laurence R.', 'year': '1998', 'title': 'Introduction to the Economics of Religion', 'journal': 'Journal of Economic Literature', 'volume': '36', 'number': '3', 'pages': '1465--1495'}})
+
+# Lot C12 (20 décembre 2026) : accents LaTeX en accolades ({'e}, {`a}…) mal rendus
+# et directions écrites en toutes lettres (DGCCRF, DGFiP).
+_appliquer_avant_lot_c12 = appliquer
+
+_ACC_C12 = {"'": {'e': 'é', 'E': 'É', 'a': 'á', 'i': 'í', 'o': 'ó', 'u': 'ú', 'c': 'ć'},
+            '`': {'e': 'è', 'E': 'È', 'a': 'à', 'A': 'À', 'u': 'ù', 'i': 'ì', 'o': 'ò'},
+            '^': {'e': 'ê', 'a': 'â', 'i': 'î', 'o': 'ô', 'u': 'û'},
+            '"': {'e': 'ë', 'i': 'ï', 'u': 'ü', 'o': 'ö', 'a': 'ä'}}
+
+def _accents_c12(v):
+    import re as _re
+    def rep(m):
+        return _ACC_C12.get(m.group(1), {}).get(m.group(2), m.group(0))
+    v = _re.sub(r"\{\\?([`'^\"])\{?([A-Za-z])\}?\}", rep, v)
+    v = _re.sub(r"\\([`'^\"])\{?([A-Za-z])\}?", rep, v)
+    return v
+
+_AUTEURS_C12 = {
+    '{DGCCRF}': '{Direction générale de la concurrence, de la consommation et de la répression des fraudes}',
+    '{DGFiP}': '{Direction générale des Finances publiques}',
+    '{DGFIP}': '{Direction générale des Finances publiques}',
+}
+
+def appliquer(bib):
+    _appliquer_avant_lot_c12(bib)
+    for k, e in bib.ent.items():
+        for f, v in list(e.items()):
+            if isinstance(v, str) and f not in ('note', 'url', 'doi') and ('{' in v or '\\' in v):
+                nv = _accents_c12(v)
+                if nv != v:
+                    e[f] = nv
+        a = e.get('author')
+        if isinstance(a, str) and a.strip() in _AUTEURS_C12:
+            e['author'] = _AUTEURS_C12[a.strip()]
+
+
+# Lot QRC-liens (20 décembre 2026) : liens manquants des notices citées par les QRC,
+# et fusion des doublons BibTeX repérés dans le lot QRC-1.
+LIENS_QRC = {'AllenMorrisShin2006': ('doi', '10.1093/rfs/hhj036'), 'ArslanalpEichengreenSimpsonBell2022': ('doi', '10.5089/9798400204746.001.a001'), 'BernankeGertlerGilchrist1999': ('doi', '10.3386/w6455'), 'BernankeGertlerWatson1997': ('doi', '10.2307/2534702'), 'BlanchardQuah1989': ('doi', '10.3386/w2737'), 'BlanchardWatson1982': ('doi', '10.3386/w0945'), 'BloomCanningSevilla2003': ('doi', '10.7249/mr1274'), 'BordoSchwartz1984': ('doi', '10.7208/chicago/9780226066929.001.0001'), 'BrezaKaurShamdasani2018': ('doi', '10.1093/qje/qjx041'), 'BrunoSachs1985': ('doi', '10.4159/harvard.9780674493049'), 'BulowRogoff1989': ('doi', '10.3386/w2623'), 'Calvo1983': ('doi', '10.1016/0304-3932(83)90060-0'), 'CardMasMorettiSaez2012': ('doi', '10.1257/aer.102.6.2981'), 'CheminWasmer2009': ('doi', '10.1086/605426'), 'ChenChevalierRossiOehlsen2019': ('doi', '10.1086/702171'), 'ClarkJM1940': ('doi', '10.2307/1246698'), 'ColliardHoffmann2017': ('doi', '10.1111/jofi.12510'), 'CovalJurekStafford2009': ('doi', '10.1257/jep.23.1.3'), 'CramerKrueger2016': ('doi', '10.1257/aer.p20161002'), 'CreponKramarz2002': ('doi', '10.1086/342807'), 'DeLongSummers2012': ('doi', '10.1353/eca.2012.0000'), 'DharmapalaHines2009': ('doi', '10.1016/j.jpubeco.2009.07.005'), 'Easterlin1974': ('doi', '10.1016/b978-0-12-205050-3.50008-7'), 'EasterlyKraay2000': ('doi', '10.1016/s0305-750x(00)00068-1'), 'Goodhart1989': ('doi', '10.1007/978-1-349-20175-4'), 'GortonMetrick2012': ('doi', '10.1016/j.jfineco.2011.03.016'), 'GruberWise1999': ('doi', '10.7208/chicago/9780226309996.001.0001'), 'Heller1998': ('doi', '10.2307/1342203'), 'IrwinSanders2011': ('doi', '10.1093/aepp/ppq032'), 'JohannesenZucman2014': ('doi', '10.1257/pol.6.1.65'), 'Jones1995': ('doi', '10.1086/262002'), 'KahnemanDeaton2010': ('doi', '10.1073/pnas.1011492107'), 'Kaldor1939': ('doi', '10.2307/2967593'), 'KaplanViolanteWeidner2014': ('doi', '10.1353/eca.2014.0002'), 'KatzKrueger2019': ('doi', '10.1177/0019793918820008'), 'Kholodilin2024': ('doi', '10.1016/j.jhe.2024.101983'), 'Kopczuk2013': ('doi', '10.1016/b978-0-444-53759-1.00006-6'), 'Kremer1993': ('doi', '10.2307/2118405'), 'Krueger2002SDRM': ('doi', '10.5089/9781589061217.054.ch001'), 'LazonickOSullivan2000': ('doi', '10.1080/030851400360541'), 'LernerTufano2011': ('doi', '10.1146/annurev.financial.050808.114326'), 'Loutskina2011': ('doi', '10.1016/j.jfineco.2011.02.005'), 'Merton1992': ('doi', '10.1111/j.1745-6622.1992.tb00214.x'), 'Rajan2005': ('doi', '10.3386/w11728'), 'Ramsey1928': ('doi', '10.2307/2224098'), 'Simon1981': ('doi', '10.1515/9780691261201'), 'AlesinaSpolaore2003': ('doi', '10.7551/mitpress/6261.001.0001'), 'AlesinaSpolaoreWacziarg2000': ('doi', '10.1257/aer.90.5.1276'), 'BeberPagano2013': ('doi', '10.1111/j.1540-6261.2012.01802.x'), 'Becker1965': ('doi', '10.2307/2228949'), 'BeckerTomes1986': ('doi', '10.1086/298118'), 'BernankeJames1991': ('doi', '10.3386/w3488'), 'Hirshleifer1983': ('doi', '10.1007/bf00141070'), 'KaplanRodrik2002': ('doi', '10.7208/chicago/9780226185057.003.0009'), 'Milward1977': ('doi', '10.1525/9780520341401'), 'Pindyck2013': ('doi', '10.1257/jel.51.3.860'), 'Rawls1971': ('doi', '10.4159/9780674042605'), 'Rose2006': ('doi', '10.1016/j.jjie.2006.06.008'), 'Shiller1981': ('doi', '10.3386/w0456'), 'Shin2009': ('doi', '10.1111/j.1468-0297.2008.02239.x'), 'SmithV1962': ('doi', '10.1086/258660'), 'StevensonWolfers2008': ('doi', '10.3386/w14282'), 'Stiglitz1989Tax': ('doi', '10.1007/bf00122795'), 'TangXiong2012': ('doi', '10.2469/faj.v68.n6.5'), 'Tirole1985': ('doi', '10.2307/1913232'), 'Umlauf1993': ('doi', '10.1016/0304-405x(93)90005-v'), 'Weitzman2009': ('doi', '10.1162/rest.91.1.1'), 'Wilson1999': ('doi', '10.1086/ntj41789394'), 'KeysEtAl2010': ('doi', '10.1162/qjec.2010.125.1.307'), 'Porter1990': ('doi', '10.1007/978-1-349-11336-1'), 'Atkinson2005Review': ('url', 'http://eprints.lse.ac.uk/33553/'), 'Audier2012': ('url', 'https://hal.science/halshs-03991052v1'), 'Barrett2003': ('doi', '10.1093/0199286094.001.0001'), 'Becker1960': ('url', 'https://ideas.repec.org/h/nbr/nberch/2387.html'), 'BlanchardGali2010': ('doi', '10.7208/chicago/9780226278872.003.0008'), 'Coyle2014': ('doi', '10.1515/9781400873630'), 'DarvasMartinRagot2018': ('url', 'https://sciencespo.hal.science/hal-03391927'), 'Dasgupta2021': ('url', 'https://www.gov.uk/government/publications/final-report-the-economics-of-biodiversity-the-dasgupta-review'), 'DewatripontTirole1994': ('url', 'https://EconPapers.repec.org/RePEc:ulb:ulbeco:2013/9539'), 'Eichengreen2007': ('doi', '10.2307/j.ctt7rpfs'), 'Flyvbjerg2003': ('doi', '10.1017/cbo9781107050891'), 'Harrison1998': ('doi', '10.1017/cbo9780511523632'), 'KaulGrunbergStern1999': ('doi', '10.1093/0195130529.001.0001'), 'Kuran2011': ('doi', '10.1515/9781400836017'), 'PrzeworskiEtAl2000': ('doi', '10.1017/cbo9780511804946'), 'Rajan2010': ('doi', '10.1515/9781400839803'), 'Rodrik2007': ('doi', '10.1515/9781400829354'), 'Ross2012': ('doi', '10.1515/9781400841929'), 'Slobodian2018': ('doi', '10.4159/9780674919808'), 'Turner2015': ('doi', '10.1515/9781400873326'), 'Gollier2012': ('doi', '10.1515/9781400845408'), 'Keynes1923Tract': ('doi', '10.1007/978-1-349-00813-1'), 'NelsonPhelps1966': ('url', 'https://cowles.yale.edu/sites/default/files/files/pub/d01/d0189.pdf'), 'ScharfsteinStein1990': ('url', 'https://dspace.mit.edu/handle/1721.1/2213'), 'Silber1983': ('url', 'https://econpapers.repec.org/RePEc:aea:aecrev:v:73:y:1983:i:2:p:89-95'), 'Tobin1978': ('url', 'https://econpapers.repec.org/RePEc:eej:eeconj:v:4:y:1978:i:3-4:p:153-159'), 'AlganCahuc2007': ('url', 'http://EconPapers.repec.org/RePEc:cpm:opuscl:09'), 'LayardNickellJackman1991': ('url', 'https://researchonline.lse.ac.uk/id/eprint/1733/'), 'OstryEtAl2010': ('doi', '10.5089/9781462347513.004'), 'Quinet2013': ('url', 'https://shs.hal.science/halshs-01059484'), 'Sinn2007': ('url', 'https://econpapers.repec.org/bookchap/mtptitles/0262512602.htm'), 'Williamson1994': ('url', 'https://www.piie.com/bookstore/estimating-equilibrium-exchange-rates'), 'Nagel1995': ('url', 'https://www.parisschoolofeconomics.eu/docs/guesnerie-roger/nagel95.pdf'), 'Iannaccone1998': ('url', 'http://www.colorado.edu/Economics/morey/4999Ethics/Religion/Iannaccone1998_Edward.pdf'), 'GrossmanStiglitz1980': ('url', 'http://www.dklevine.com/archive/refs41908.pdf'), 'AdmatiHellwig2013': ('doi', '10.1515/9781400851195'), 'HallSoskice2001': ('doi', '10.1093/0199247757.001.0001'), 'DeLongEtAl1990': ('doi', '10.1111/j.1540-6261.1990.tb03695.x'), 'Galbraith1952': ('doi', '10.4159/harvard.9780674333048'), 'Hayek1945': ('doi', '10.4324/9780203991718'), 'Pigou1933': ('doi', '10.4324/9780203041536'), 'IPBES2019': ('doi', '10.5281/zenodo.3831673'), 'AcemogluRobinson2012': ('url', 'https://www.penguinrandomhouse.com/books/205014/why-nations-fail-by-daron-acemoglu-and-james-a-robinson/'), 'CahucKramarz2004': ('url', 'https://www.vie-publique.fr/rapport/27046-de-la-precarite-la-mobilite-vers-une-securite-sociale-professionnelle'), 'CourComptes2025Dutreil': ('url', 'https://www.ccomptes.fr/fr/publications/le-pacte-dutreil-un-dispositif-fiscal-en-forte-croissance-mieux-cibler'), 'CreponDesplatz2001': ('url', 'https://www.insee.fr/fr/statistiques/1376044'), 'DGCCRF2025Rapport': ('url', 'https://www.economie.gouv.fr/dgccrf/actualites/la-dgccrf-en-action-bilan-de-lactivite-2024-et-perspectives-2025'), 'WHR2026': ('url', 'https://worldhappiness.report/ed/2026/'), 'LHortyMartinMayer2019': ('url', 'https://cae-eco.fr/static/pdf/cae-note049v4.pdf'), 'Keynes1930': ('url', 'https://www.hetwebsite.net/het/texts/keynes/keynes1930grandchildren.htm'), 'Laffer2004': ('url', 'https://www.heritage.org/taxes/report/the-laffer-curve-past-present-and-future'), 'Miran2024': ('url', 'https://www.hudsonbaycapital.com/documents/FG/hudsonbay/research/638199_A_Users_Guide_to_Restructuring_the_Global_Trading_System.pdf'), 'ONU2025BBNJ': ('url', 'https://www.un.org/bbnjagreement/sites/default/files/2024-08/Text%20of%20the%20Agreement%20in%20French.pdf'), 'NordhausTobin1972': ('url', 'https://www.nber.org/system/files/chapters/c7620/c7620.pdf'), 'ONeill2001': ('url', 'https://www.goldmansachs.com/insights/archive/building-better.html'), 'OTAN2025LaHaye': ('url', 'https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2025/06/25/the-hague-summit-declaration?selectedLocale=fr'), 'Zhou2009': ('url', 'https://www.bis.org/review/r090402c.pdf'), 'FriedmanStigler1946': ('url', 'https://fee.org/resources/roofs-or-ceilings-the-current-housing-problem/'), 'CDB2022KunmingMontreal': ('url', 'https://www.cbd.int/doc/decisions/cop-15/cop-15-dec-04-fr.pdf'), 'Nobel2019Economie': ('url', 'https://www.nobelprize.org/prizes/economic-sciences/2019/summary/'), 'CE2007Flexicurite': ('url', 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:52007DC0359'), 'CE2011TTF': ('url', 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:52011PC0594'), 'CE2023BEFIT': ('url', 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:52023PC0532'), 'Directive2022SalairesMinimaux': ('url', 'https://eur-lex.europa.eu/eli/dir/2022/2041/oj'), 'UE2024Restauration': ('url', 'https://eur-lex.europa.eu/eli/reg/2024/1991/oj'), 'Loi1881Gratuite': ('url', 'https://education.gouv.fr/media/10058/download'), 'CodeCivil16': ('url', 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006419320'), 'CTL3231': ('url', 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006902832'), 'CSSL841': ('url', 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031087627'), 'CodeCivil1246': ('url', 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033019109'), 'CodeCommerceL22109': ('url', 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048535206'), 'CodeCivil912': ('url', 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006435530'), 'CodeCommerceL420': ('url', 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006231970'), 'CodeSSL1111': ('url', 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042223830'), 'CodeEnvL2101': ('url', 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046783899'), 'CGI2380A': ('url', 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037526841'), 'CGI779': ('url', 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026292566'), 'CMFL1411': ('url', 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019306203'), 'CGI235terZD': ('url', 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053543343'), 'Loi1993BdF': ('url', 'https://www.legifrance.gouv.fr/eli/loi/1993/8/4/93-980/jo/texte'), 'Decret2012Remunerations': ('url', 'https://www.legifrance.gouv.fr/eli/decret/2012/7/26/2012-915/jo/texte'), 'LPFP2012Art17': ('url', 'https://www.legifrance.gouv.fr/eli/loi/2012/12/31/2012-1558/jo/texte'), 'LoiPME2005Art60': ('url', 'https://www.legifrance.gouv.fr/eli/loi/2005/8/2/2005-882/jo/texte'), 'LoiSas2015': ('url', 'https://www.legifrance.gouv.fr/eli/loi/2015/4/13/2015-411/jo/texte'), 'LoiMacron2015': ('url', 'https://www.legifrance.gouv.fr/eli/loi/2015/8/6/2015-990/jo/texte'), 'Loi2017Hydrocarbures': ('url', 'https://www.legifrance.gouv.fr/eli/loi/2017/12/30/2017-1839/jo/texte'), 'LoiVigilance2017': ('url', 'https://www.legifrance.gouv.fr/eli/loi/2017/3/27/2017-399/jo/texte'), 'LoiElan2018Art140': ('url', 'https://www.legifrance.gouv.fr/eli/loi/2018/11/23/2018-1021/jo/texte'), 'Loi2018Ferroviaire': ('url', 'https://www.legifrance.gouv.fr/eli/loi/2018/6/27/2018-515/jo/texte'), 'LoiPacte2019Art11': ('url', 'https://www.legifrance.gouv.fr/eli/loi/2019/5/22/2019-486/jo/texte'), 'LoiTSN2019': ('url', 'https://www.legifrance.gouv.fr/eli/loi/2019/7/24/2019-759/jo/texte'), 'LoiLPR2020': ('url', 'https://www.legifrance.gouv.fr/eli/loi/2020/12/24/2020-1674/jo/texte'), 'Loi2020Autonomie': ('url', 'https://www.legifrance.gouv.fr/eli/loi/2020/8/7/2020-992/jo/texte'), 'Decret2025HCSP': ('url', 'https://www.legifrance.gouv.fr/eli/decret/2025/5/23/2025-450/jo/texte'), 'Loi2025Finances': ('url', 'https://www.legifrance.gouv.fr/eli/loi/2025/2/14/2025-127/jo/texte'), 'LFSS2025Art18': ('url', 'https://www.legifrance.gouv.fr/eli/loi/2025/2/28/2025-199/jo/texte'), 'Decret2026RGDU': ('url', 'https://www.legifrance.gouv.fr/eli/decret/2026/6/12/2026-509/jo/texte'), 'Loi2026Rapports': ('url', 'https://www.legifrance.gouv.fr/eli/loi/2026/11/21/2026-1072/jo/texte')}
+
+CLES_FUSIONNEES.update({
+    'Pisani2023': 'PisaniMahfouz2023', 'BIS2025ZZ': 'BRI2025stat', 'Kahneman1979': 'KahnemanTversky1979',
+    'INSEE2025Industrie': 'INSEE2025EntreprisesIndustrielles', 'RiegRousset2026': 'INSEE2026NiveauVie2024',
+    'I4CE2025Panorama': 'I4CE2025', 'INSEE2026IR78': 'INSEE2026APU', 'AdlC2026Bilan2025': 'ADLC2026Bilan',
+    'TFUE2012': 'TFUE2016', 'CE2026PIIECBatteries': 'CE2019PIIECBatteries', 'HCSP2025Decret': 'Decret2025HCSP',
+})
+
+_appliquer_avant_lot_qrc_liens = appliquer
+
+def appliquer(bib):
+    _appliquer_avant_lot_qrc_liens(bib)
+    for k, (genre, val) in LIENS_QRC.items():
+        e = bib.ent.get(k)
+        if e is None:
+            continue
+        if e.get('doi') or '\\url{' in (e.get('note') or '') or e.get('url'):
+            continue
+        if genre == 'doi':
+            e['doi'] = val
+        else:
+            e['note'] = '\\url{' + val + '}'
+
+# Lot QRC-liens, suite : doublons repérés par adresse identique.
+CLES_FUSIONNEES.update({
+    'AN2026Reglement': 'Juvin2026PLRG', 'FMI2026RapportAnnuelAnnexes': 'FMI2026Rapport',
+    'DirectiveMIF2014': 'Directive2014MiFID2', 'INSEE2026CN': 'INSEE2026IR51',
+    'INSEE2026PersistPauvrete': 'INSEE2026PauvreteDurable', 'ec_vat_gap': 'CE2025VATGap',
+})
+
+_appliquer_avant_lot_qrc_liens2 = appliquer
+
+def appliquer(bib):
+    _appliquer_avant_lot_qrc_liens2(bib)
+    e = bib.ent.get('LaevenValencia2013')
+    if e is not None:
+        e['note'] = ''
+        e.pop('url', None)
+        e['doi'] = '10.1057/imfer.2013.12'
+    e = bib.ent.get('INSEE2026PauvreteDurable')
+    if e is not None:
+        e['howpublished'] = 'Insee Première, n° 2129, octobre 2026'
+
+# Lot liens bibliographiques (20 décembre 2026) : références restées sans lien. Chaque adresse a été vérifiée
+# (page de l'éditeur, DOI, Légifrance, site de l'institution ou numérisation de l'édition citée).
+LIENS_BIB2 = {
+    'Apec2026Barometre': ('url', 'https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/barometre-2026-de-la-remuneration-des-cadres.html'),
+    'ARPE2026Bilan': ('url', 'https://www.arpe.gouv.fr/actualites/plateformes-de-livraison-larpe-publie-son-analyse-2026-des-indicateurs-dactivite/'),
+    'Baudrillard1970': ('url', 'https://www.gallimard.fr/catalogue/la-societe-de-consommation/9782070323494'),
+    'Cass2020Uber': ('url', 'https://www.legifrance.gouv.fr/juri/id/JURITEXT000042025162'),
+    'Dupuit1844': ('doi', '10.3406/rfeco.1995.978'),
+    'Eichengreen2008': ('doi', '10.1515/9781400828814'),
+    'Eichengreen2011': ('url', 'https://ideas.repec.org/b/oxp/obooks/9780199596713.html'),
+    'Emmanuel1969': ('url', 'https://search.worldcat.org/title/489636074'),
+    'EspingAndersen1990': ('url', 'https://press.princeton.edu/node/28277'),
+    'Eurostat2026Emploi': ('url', 'https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20260417-1'),
+    'Ewald1986': ('url', 'https://www.grasset.fr/livre/letat-providence-9782246307310/'),
+    'Friedman1948': ('url', 'https://miltonfriedman.hoover.org/internal/media/dispatcher/214916/full'),
+    'Friedman1955': ('url', 'https://www.edchoice.org/about/legacy/articles/the-role-of-government-in-education/'),
+    'Friedman1962': ('url', 'https://www.press.uchicago.edu/ucp/books/book/chicago/C/bo68666099.html'),
+    'Friedman1969': ('url', 'https://www.routledge.com/The-Optimum-Quantity-of-Money/Friedman/p/book/9781412804776'),
+    'FrobelHeinrichsKreye1980': ('url', 'https://assets.cambridge.org/97805212/87203/frontmatter/9780521287203_frontmatter.pdf'),
+    'Galbraith1958': ('url', 'https://archive.org/details/affluentsociety00galb_7'),
+    'GroupeExpertsSmic2026': ('url', 'https://www.strategie-plan.gouv.fr/groupe-dexperts-sur-le-smic'),
+    'HCC2026RA': ('url', 'https://www.hautconseilclimat.fr/publications/dangers-climatiques-la-france-face-a-ses-responsabilites/'),
+    'Hayek1948Competition': ('url', 'https://press.uchicago.edu/ucp/books/book/chicago/I/bo26122439.html'),
+    'INDEC2026IPC': ('url', 'https://www.indec.gob.ar/uploads/informesdeprensa/ipc_01_266741F036E8.pdf'),
+    'Kelton2020': ('url', 'https://www.hachettebookgroup.com/titles/stephanie-kelton/the-deficit-myth/9781541736191/?lens=publicaffairs'),
+    'Keynes1940': ('url', 'https://fraser.stlouisfed.org/title/pay-war-6021'),
+    'Kornai1980': ('url', 'https://archive.org/details/economicsofshort0000korn'),
+    'Kuznets1946': ('url', 'https://www.nber.org/books-and-chapters/national-product-1869'),
+    'Ordonnance1945SS': ('url', 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000698857/'),
+    'Loi1974Energie': ('url', 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000888776'),
+    'Loi1982Planification': ('url', 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000691991/'),
+    'Loi1988FCC': ('url', 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000509065'),
+    'Vernimmen2026Retours': ('url', 'https://www.vernimmen.net/Lire/Lettre_Vernimmen/Lettre_233.html'),
+    'LindbeckSnower1988': ('url', 'https://mitpress.mit.edu/9780262620741/the-insider-outsider-theory-of-employment-and-unemployment/'),
+    'Littlechild1983': ('url', 'https://www.eprg.group.cam.ac.uk/s-littlechild-report-regulation-of-british-telecommunications-profitability-1983/'),
+    'Mazzucato2018': ('url', 'https://www.penguin.co.uk/books/280466/the-value-of-everything-by-mazzucato-mariana/9780141980768'),
+    'Mundell1957': ('url', 'https://www.jstor.org/stable/i304604'),
+    'Nozick1974': ('url', 'https://www.hachettebookgroup.com/titles/robert-nozick/anarchy-state-and-utopia/9780465051007/?lens=basic-books'),
+    'OSM2026Barometre': ('url', 'https://entreprisesamission.org/wp-content/uploads/2026/03/9e-Barometre.pdf'),
+    'Okun1962': ('url', 'https://cowles.yale.edu/node/142137'),
+    'Olson1982': ('url', 'https://yalebooks.yale.edu/book/9780300254068/the-rise-and-decline-of-nations/'),
+    'Paugam1991': ('doi', '10.3917/puf.paug.2009.01'),
+    'PessisTopcuBonneuil2013': ('url', 'https://www.editionsladecouverte.fr/une_autre_histoire_des__trente_glorieuses_-9782707175472'),
+    'Proxinvest2026': ('url', 'https://www.proxinvest.com/2026/11/19/publication-du-rapport-annuel-proxinvest-sur-les-remunerations-des-dirigeants-5/'),
+    'Rodrik1997': ('url', 'https://www.piie.com/bookstore/has-globalization-gone-too-far'),
+    'Rosanvallon1995': ('url', 'https://www.seuil.com/ouvrage/la-nouvelle-question-sociale-repenser-l-etat-providence-pierre-rosanvallon/9782020220309'),
+    'Srnicek2017': ('url', 'https://www.politybooks.com/bookdetail?book_slug=platform-capitalism--9781509504862'),
+    'SternFeldman2004': ('url', 'https://www.minneapolisfed.org/article/2008/too-big-to-fail-the-hazards-of-bank-bailouts-20080501'),
+    'Stoleru1974': ('url', 'https://editions.flammarion.com/vaincre-la-pauvrete-dans-les-pays-riches/9782080607607'),
+    'Supiot1999': ('url', 'https://editions.flammarion.com/au-dela-de-lemploi/9782082125260'),
+    'Thornton1802': ('url', 'https://oll.libertyfund.org/titles/2041'),
+    'Titmuss1970': ('url', 'https://policy.bristoluniversitypress.co.uk/the-gift-relationship-reissue'),
+    'vanAgtmael2007': ('url', 'https://www.simonandschuster.com/books/The-Emerging-Markets-Century/Antoine-van-Agtmael/9781416548225'),
+    'Zuboff2019': ('url', 'https://www.hachettebookgroup.com/titles/shoshana-zuboff/the-age-of-surveillance-capitalism/9781610395694/?lens=publicaffairs'),
+    'Zucman2013': ('url', 'https://www.seuil.com/ouvrage/la-richesse-cachee-des-nations-gabriel-zucman/9782021375688'),
+}
+
+_appliquer_avant_lot_liens_bib2 = appliquer
+
+def appliquer(bib):
+    _appliquer_avant_lot_liens_bib2(bib)
+    for k, (genre, val) in LIENS_BIB2.items():
+        e = bib.ent.get(k)
+        if e is None:
+            continue
+        if e.get('doi') or '\\url{' in (e.get('note') or '') or e.get('url'):
+            continue
+        if genre == 'doi':
+            e['doi'] = val
+        else:
+            e['note'] = '\\url{' + val + '}'

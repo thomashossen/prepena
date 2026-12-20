@@ -222,3 +222,16 @@ CORRECTIONS += [
      'Ministère de l’Économie'),
 ]
 _CORR = [(_brut(m), _marque(r)) for m, r in CORRECTIONS]
+
+# Lot liens bibliographiques (20 décembre 2026) : références des corrigés restées sans adresse (adresses vérifiées)
+ADRESSES.update({
+    'formation employeur un eclairage inedit sur les tres petites entreprises': 'https://ideas.repec.org/p/hal/journl/halshs-05377123.html',
+    'universel 2023 natixis paris': 'https://natixis.groupebpce.com/wp-content/uploads/2024/03/NATIXIS_URD2023_FR_2024_03_15.pdf',
+    'code general des impots article 200': 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053543932',
+    '75 1334 du 31 decembre 1975': 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000889241/',
+    '86 912 du 6 aout 1986': 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000317767',
+    'the coal question': 'https://oll.libertyfund.org/titles/jevons-the-coal-question',
+    'sebastien arbola directeur general adjoint': 'https://www.senat.fr/compte-rendu-commissions/20230403/mi_biocarburants.html',
+    'measuring the transaction sector in the american economy': 'https://www.nber.org/books-and-chapters/long-term-factors-american-economic-growth/measuring-transaction-sector-american-economy-1870-1970',
+})
+_CLES = sorted(((_norm(k), v) for k, v in ADRESSES.items()), key=lambda kv: -len(kv[0]))
