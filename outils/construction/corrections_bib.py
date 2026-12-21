@@ -6015,3 +6015,53 @@ CORRECTIONS.setdefault('Allen2000', {}).update({'author': 'Allen, Robert C.', 't
 CORRECTIONS.setdefault('Allen2005', {}).update({'type': 'techreport', 'title': 'English and Welsh agriculture, 1300–1850: Output, inputs, and income',
     'institution': 'Nuffield College, Université d’Oxford', 'type_rapport': 'Document de travail', 'journal': '', 'volume': '', 'number': '', 'pages': ''})
 CORRECTIONS['Kilian2009']['editor'] = 'Fry, Renée and Jones, Callum and Kent, Christopher'
+# Relecture de 6.1.2 (21 décembre 2026, 23 h) : gains statiques de l'ouverture du Japon (abstract de l'article, AER et RePEc)
+NOUVELLES.update({'BernhofenBrown2005': {'type': 'article', 'author': 'Bernhofen, Daniel M. and Brown, John C.', 'year': '2005',
+    'title': 'An Empirical Assessment of the Comparative Advantage Gains from Trade: Evidence from Japan',
+    'journal': 'American Economic Review', 'volume': '95', 'number': '1', 'pages': '208--225', 'doi': '10.1257/0002828053828491'}})
+
+# Étoffage de 6.1.2.1 (21 décembre 2026, 23 h 15) : références vérifiées (Crossref pour Balassa 1965 et Ruffin 2002)
+NOUVELLES.update({
+    'Torrens1815': {'type': 'book', 'author': 'Torrens, Robert', 'year': '1815', 'title': 'An Essay on the External Corn Trade',
+                    'publisher': 'J. Hatchard'},
+    'Ruffin2002': {'type': 'article', 'author': 'Ruffin, Roy J.', 'year': '2002', 'title': 'David Ricardo’s Discovery of Comparative Advantage',
+                   'journal': 'History of Political Economy', 'volume': '34', 'number': '4', 'pages': '727--748', 'doi': '10.1215/00182702-34-4-727'},
+    'Haberler1930': {'type': 'article', 'author': 'Haberler, Gottfried', 'year': '1930',
+                     'title': 'Die Theorie der komparativen Kosten und ihre Auswertung für die Begründung des Freihandels',
+                     'journal': 'Weltwirtschaftliches Archiv', 'volume': '32', 'pages': '349--370'},
+    'Balassa1965': {'type': 'article', 'author': 'Balassa, Bela', 'year': '1965', 'title': 'Trade Liberalisation and “Revealed” Comparative Advantage',
+                    'journal': 'The Manchester School', 'volume': '33', 'number': '2', 'pages': '99--123', 'doi': '10.1111/j.1467-9957.1965.tb00050.x'},
+    'Trefler1993': {'type': 'article', 'author': 'Trefler, Daniel', 'year': '1993', 'title': 'International Factor Price Differences: Leontief was Right!',
+                    'journal': 'Journal of Political Economy', 'volume': '101', 'number': '6', 'pages': '961--987', 'doi': '10.1086/261911'},
+    'HidalgoEtAl2007': {'type': 'article', 'author': 'Hidalgo, César A. and Klinger, Bailey and Barabási, Albert-László and Hausmann, Ricardo', 'year': '2007',
+                        'title': 'The Product Space Conditions the Development of Nations', 'journal': 'Science', 'volume': '317', 'number': '5837',
+                        'pages': '482--487', 'doi': '10.1126/science.1144581'},
+    'Redding1999': {'type': 'article', 'author': 'Redding, Stephen', 'year': '1999', 'title': 'Dynamic Comparative Advantage and the Welfare Effects of Trade',
+                    'journal': 'Oxford Economic Papers', 'volume': '51', 'number': '1', 'pages': '15--39', 'doi': '10.1093/oep/51.1.15'},
+    'Stern1962': {'type': 'article', 'author': 'Stern, Robert M.', 'year': '1962', 'title': 'British and American Productivity and Comparative Costs in International Trade',
+                  'journal': 'Oxford Economic Papers', 'volume': '14', 'number': '3', 'pages': '275--296'},
+    'Balassa1963': {'type': 'article', 'author': 'Balassa, Bela', 'year': '1963', 'title': 'An Empirical Demonstration of Classical Comparative Cost Theory',
+                    'journal': 'Review of Economics and Statistics', 'volume': '45', 'number': '3', 'pages': '231--238'},
+    'Donaldson2018': {'type': 'article', 'author': 'Donaldson, Dave', 'year': '2018', 'title': 'Railroads of the Raj: Estimating the Impact of Transportation Infrastructure',
+                      'journal': 'American Economic Review', 'volume': '108', 'number': '4--5', 'pages': '899--934', 'doi': '10.1257/aer.20101199'},
+})
+
+# Étoffage de 6.1.3 (21 décembre 2026, 23 h 15) : références et statistiques vérifiées en ligne
+NOUVELLES.update({
+    'GreenstoneHornbeckMoretti2010': {'type': 'article', 'author': 'Greenstone, Michael and Hornbeck, Richard and Moretti, Enrico', 'year': '2010',
+        'title': 'Identifying Agglomeration Spillovers: Evidence from Winners and Losers of Large Plant Openings', 'journal': 'Journal of Political Economy',
+        'volume': '118', 'number': '3', 'pages': '536--598', 'doi': '10.1086/653714'},
+    'HansonXiang2004': {'type': 'article', 'author': 'Hanson, Gordon H. and Xiang, Chong', 'year': '2004', 'title': 'The Home-Market Effect and Bilateral Trade Patterns',
+        'journal': 'American Economic Review', 'volume': '94', 'number': '4', 'pages': '1108--1129', 'doi': '10.1257/0002828042002714'},
+    'HeadMayerRies2010': {'type': 'article', 'author': 'Head, Keith and Mayer, Thierry and Ries, John', 'year': '2010', 'title': 'The Erosion of Colonial Trade Linkages after Independence',
+        'journal': 'Journal of International Economics', 'volume': '81', 'number': '1', 'pages': '1--14', 'doi': '10.1016/j.jinteco.2010.01.002'},
+    'ReddingSturm2008': {'type': 'article', 'author': 'Redding, Stephen J. and Sturm, Daniel M.', 'year': '2008', 'title': 'The Costs of Remoteness: Evidence from German Division and Reunification',
+        'journal': 'American Economic Review', 'volume': '98', 'number': '5', 'pages': '1766--1797', 'doi': '10.1257/aer.98.5.1766'},
+    'OMC2023AD': {'type': 'misc', 'author': '{OMC}', 'year': '2023', 'title': 'Anti-dumping Initiations by Exporter, 01/01/1995 - 30/06/2023',
+        'howpublished': 'Statistiques sur les mesures antidumping', 'note': '\\url{https://www.wto.org/english/tratop_e/adp_e/AD_InitiationsByExp.pdf}'},
+    'DGDDI2026Operateurs': {'type': 'misc', 'author': '{Direction générale des douanes et droits indirects}', 'year': '2026',
+        'title': 'Les opérateurs du commerce extérieur de la France, année 2025', 'howpublished': 'Le chiffre du commerce extérieur, études thématiques',
+        'note': '\\url{https://lekiosque.finances.gouv.fr/fichiers/etudes/thematiques/A2025_operateurs.pdf}'},
+    'DGTresor2026Allemagne': {'type': 'misc', 'author': '{Direction générale du Trésor}', 'year': '2026', 'title': 'Les relations économiques entre la France et l’Allemagne',
+        'howpublished': 'Service économique régional de Berlin', 'note': '\\url{https://www.tresor.economie.gouv.fr/Pays/DE/les-relations-economiques-entre-la-france-et-l-allemagne-2}'},
+})

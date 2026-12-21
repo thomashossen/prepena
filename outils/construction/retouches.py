@@ -242,7 +242,7 @@ R.append((r"évaluées par le \cite{FMI2025Integration}", r"évaluées par \cite
 # 5.4 (étape B) : le rapport Draghi chiffre l'investissement supplémentaire à 4,4-4,7 % du PIB de l'Union en 2023.
 R.append((r"750 à 800~Md\euro{} d'investissement annuel supplémentaire, soit 4.7~\%{} du PIB", r"750 à 800~Md\euro{} d'investissement annuel supplémentaire, soit 4.4 à 4.7~\%{} du PIB", 1))
 # Chapitre 6 (étape B) : accords grammaticaux devant des libellés de citation (« Le OMC », « Selon la York et Durante »).
-R.append((r"Le \cite{OMC2026RCM}", r"L'\cite{OMC2026RCM}", 2))
+R.append((r"Le \cite{OMC2026RCM}", r"L'\cite{OMC2026RCM}", 1))   # la seconde occurrence (6.2.2.1.4) a été réécrite le 21 décembre 2026
 R.append((r"Selon la \cite{TaxFoundation2026}", r"Selon \cite{TaxFoundation2026}, pour la Tax Foundation", 1))
 # 5.4 (étape B) : articles incompatibles avec les libellés de citation (« la Sénat », « la Légifrance »).
 R.append((r"le tendanciel est supérieur; la \cite{Senat2025PLFSS}", r"le tendanciel est supérieur; le \cite{Senat2025PLFSS}", 1))

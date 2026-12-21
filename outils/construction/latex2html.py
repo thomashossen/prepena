@@ -206,6 +206,16 @@ class Conv:
     # ---------- formules ----------
     def math(self, tex, display=False):
         tex = tex.strip()
+        # aucune équation encadrée (règle de l'auteur, 21 décembre 2026, 23 h 11) : \boxed{X}, \fbox{X}, \framebox{X} -> X
+        while True:
+            m_ = re.search(r'\\(boxed|fbox|framebox)\s*\{', tex)
+            if not m_:
+                break
+            i_, prof_ = m_.end(), 1
+            while i_ < len(tex) and prof_:
+                prof_ += {'{': 1, '}': -1}.get(tex[i_], 0)
+                i_ += 1
+            tex = tex[:m_.start()] + tex[m_.end():i_ - 1] + tex[i_:]
         if display:
             tex = re.sub(r'(\\\\|\s)*$', '', tex)
             tex = re.sub(r'[.,;]\s*$', '', tex)

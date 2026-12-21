@@ -490,8 +490,31 @@ def retenir_en_dernier(racine):
     return n
 
 
+ELISION_CITE = re.compile(r'(?<![\w’\'])(de|De|que|Que|puisque|lorsque) (<a class="cite"[^>]*>)(?=[AEIOUÉÈÊÎÔÂ][a-zéèêëàâîïôûüç])')
+
+
+def elisions_cites(racine):
+    """Élision devant un auteur cité commençant par une voyelle (étape B, 21 décembre 2026) : « de Aghion et al. »
+    devient « d’Aghion et al. », « que Olson » « qu’Olson ». Les sigles (INSEE, OCDE…) sont exclus par l'exigence
+    d'une minuscule en deuxième lettre : ils appellent un article (« de l’INSEE »), que pose integration_cites."""
+    n = 0
+    for f in glob.glob(os.path.join(racine, '**/*.html'), recursive=True):
+        if '/outils/' in f or '/assets/' in f or '/generateurs/' in f:
+            continue
+        h = open(f, encoding='utf-8').read()
+        if 'class="cite"' not in h:
+            continue
+        h2, k = ELISION_CITE.subn(lambda m: m.group(1)[:-1] + '’' + m.group(2), h)
+        if k:
+            open(f, 'w', encoding='utf-8').write(h2)
+            n += k
+    return n
+
+
 def tout(racine):
     racine = os.path.abspath(racine)
+    ne = elisions_cites(racine)
+    print(ne, 'élisions devant un auteur cité (« d’Aghion », « qu’Olson »)')
     tildes(racine)
     retenir_en_dernier(racine)
     nombres_tableaux(racine)
