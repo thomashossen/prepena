@@ -36,6 +36,7 @@ def main():
     # inversion des pages 5.4.2.3 et 5.4.2.4 et échange de deux parties (21 décembre 2026)
     import reorg_542
     arbres = reorg_542.appliquer(arbres)
+    arbres = reorg_542.deplacer_focus(arbres)
     arbres = reorg_542.retenir_en_dernier(arbres)
     # doublons de références : une seule clef par document (18 décembre 2026)
     for obj_, k_ in retouches._champs(arbres):

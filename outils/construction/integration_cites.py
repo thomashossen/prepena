@@ -37,6 +37,11 @@ INTROS = ["d'après {a}", "selon {a}", "comme l'indique {a}", "comme le rapporte
 INTROS_THEORIE = ["selon {a}", "comme l'explique {a}", "d'après {a}", "comme le montre {a}"]
 
 ARTICLES.update({
+    'Agence nationale de la cohésion des territoires': "l'",
+    'Direction générale des entreprises': "la",
+    'Préfecture de la région Auvergne-Rhône-Alpes': "la",
+    'La finance pour tous': '',
+    'Option Finance': '',
     'Observatoire français des drogues et des tendances addictives': "l'",
     'Ministère de l’Agriculture': 'le',
     "Ministère de l'Agriculture": 'le',

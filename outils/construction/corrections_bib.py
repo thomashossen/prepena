@@ -5467,3 +5467,73 @@ NOUVELLES.update({
         'howpublished': 'Blog de l’OCDE, 12 mai 2026',
         'note': '\\url{https://www.oecd.org/fr/blogs/2026/05/globalisation-isnt-dead-its-reconfiguring-new-insights-from-oecd-trade-in-value-added-data.html}'},
 })
+
+# Lot du 21 décembre 2026 (après-midi) : étoffage de 5.4.3 (références vérifiées sur Crossref et sur les sites des éditeurs)
+NOUVELLES.update({
+    'AnneBraunGuesdon2022': {'type': 'article', 'author': 'Anne-Braun, Jonas and Guesdon, Tristan', 'year': '2022',
+        'title': 'La fiscalité sur l’énergie peut-elle devenir acceptable ?', 'journal': 'Revue de l’OFCE', 'number': '176',
+        'pages': '55--85', 'note': '\\url{https://www.ofce.sciences-po.fr/pdf/revue/02-176OFCE.pdf}'},
+    'AMF2025Barometre': {'type': 'misc', 'author': '{AMF}', 'year': '2025',
+        'title': 'Baromètre AMF de l’épargne et de l’investissement 2025', 'howpublished': 'Autorité des marchés financiers, 17 décembre 2025',
+        'note': '\\url{https://www.amf-france.org/fr/actualites-publications/publications/rapports-etudes-et-analyses/barometre-amf-de-lepargne-et-de-linvestissement-2025}'},
+    'OptionFinance2025Titrisation': {'type': 'misc', 'author': '{Option Finance}', 'year': '2025',
+        'title': 'La Commission européenne dévoile des mesures pour relancer la titrisation', 'howpublished': 'Option Finance, 20 juin 2025',
+        'note': '\\url{https://www.optionfinance.fr/actualites/la-commission-europeenne-devoile-des-mesures-pour-relancer-la-titrisation.html}'},
+    'OCDE2026PensionsOutlook': {'type': 'misc', 'author': '{OCDE}', 'year': '2026',
+        'title': 'OECD Pensions Outlook 2026: Are We Saving Enough for Retirement?', 'howpublished': 'Éditions OCDE, Paris, novembre 2026',
+        'note': '\\url{https://www.oecd.org/en/publications/oecd-pensions-outlook-2026_a51aa775-en/full-report.html}'},
+    'OCDE2025PanoramaRetraites': {'type': 'misc', 'author': '{OCDE}', 'year': '2025',
+        'title': 'Pensions at a Glance 2025: OECD and G20 Indicators, chapitre « Assets earmarked for retirement »', 'howpublished': 'Éditions OCDE, Paris',
+        'note': '\\url{https://www.oecd.org/en/publications/pensions-at-a-glance-2025_e40274c1-en/full-report/assets-earmarked-for-retirement_089c3f13}'},
+    'Zerbib2019': {'type': 'article', 'author': 'Zerbib, Olivier David', 'year': '2019',
+        'title': 'The effect of pro-environmental preferences on bond prices: Evidence from green bonds', 'journal': 'Journal of Banking \\& Finance',
+        'volume': '98', 'pages': '39--60', 'doi': '10.1016/j.jbankfin.2018.10.012'},
+    'Flammer2021': {'type': 'article', 'author': 'Flammer, Caroline', 'year': '2021', 'title': 'Corporate green bonds',
+        'journal': 'Journal of Financial Economics', 'volume': '142', 'number': '2', 'pages': '499--516', 'doi': '10.1016/j.jfineco.2021.01.010'},
+    'FinancePourTous2025Fitch': {'type': 'misc', 'author': '{La finance pour tous}', 'year': '2025',
+        'title': 'Agences de notation : la dégradation de la note de la France par Fitch a-t-elle un impact ?', 'howpublished': 'Institut pour l’éducation financière du public, 17 septembre 2025',
+        'note': '\\url{https://www.lafinancepourtous.com/2025/09/17/agences-de-notation-la-degradation-de-la-note-de-la-france-par-fitch-a-t-elle-un-impact/}'},
+    'FinancePourTous2025SP': {'type': 'misc', 'author': '{La finance pour tous}', 'year': '2025',
+        'title': 'Agences de notation : S&P dégrade la note de la France et rejoint Fitch', 'howpublished': 'Institut pour l’éducation financière du public, 20 octobre 2025',
+        'note': '\\url{https://www.lafinancepourtous.com/2025/10/20/agences-de-notation-sp-degrade-la-note-de-la-france-et-rejoint-fitch/}'},
+    'BanqueTerritoires2025CFP': {'type': 'misc', 'author': '{Banque des territoires}', 'year': '2025',
+        'title': 'CFP 2028-2034 : Ursula von der Leyen renverse la table', 'howpublished': 'Localtis, 16 juillet 2025',
+        'note': '\\url{https://banquedesterritoires.fr/cfp-2028-2034-ursula-von-der-leyen-renverse-la-table}'},
+})
+NOUVELLES.update({
+    'ANCT2026Rapport': {'type': 'misc', 'author': '{Agence nationale de la cohésion des territoires}', 'year': '2026',
+        'title': 'Rapport annuel 2025', 'howpublished': 'ANCT, diffusé par Vie publique',
+        'note': '\\url{https://www.vie-publique.fr/files/rapport/pdf/304202.pdf}'},
+    'DGE2025TerritoiresIndustrie': {'type': 'misc', 'author': '{Direction générale des entreprises}', 'year': '2025',
+        'title': 'Temps II du programme Territoires d’industrie : bilan à 1 an', 'howpublished': 'Communiqué du 12 mars 2025',
+        'note': '\\url{https://www.entreprises.gouv.fr/espace-presse/temps-ii-du-programme-territoires-dindustrie-bilan-1}'},
+    'PrefAURA2026CPER': {'type': 'misc', 'author': '{Préfecture de la région Auvergne-Rhône-Alpes}', 'year': '2026',
+        'title': 'Les contrats de plan État-Région (CPER et CPIER)', 'howpublished': 'Page mise à jour le 11 mai 2026',
+        'note': '\\url{https://www.prefectures-regions.gouv.fr/auvergne-rhone-alpes/Region-et-institutions/L-action-de-l-Etat/Amenagement-du-territoire-logement-transport-numerique/Amenagement-du-territoire/Les-Contrats-de-plan-Etat-Region}'},
+    'Senat2024ANCT': {'type': 'misc', 'author': 'de La Provôté, Sonia and Brulin, Céline', 'year': '2024',
+        'title': 'ANCT : 18 mois après le rapport du Sénat, poursuite d’un dialogue exigeant',
+        'howpublished': 'Rapport d’information n° 126 (2024-2025), délégation aux collectivités territoriales et à la décentralisation du Sénat, 7 novembre 2024',
+        'note': '\\url{https://www.senat.fr/rap/r24-126/r24-126-syn.pdf}'},
+})
+# « IGEDD et Friggit (2026) » rendait mal « Jacques Friggit de l'IGEDD (2026) » : l'IGEDD seule en auteur (21 décembre 2026)
+CORRECTIONS['IGEDD2026Friggit'] = {'author': '{IGEDD}'}
+NOUVELLES.update({
+    'IGEDDFriggitFAQ': {'type': 'misc', 'author': '{IGEDD}',
+        'title': '« Courbe de Friggit » et « tunnel de Friggit », qu’est-ce que c’est ?', 'howpublished': 'Foire aux questions, Inspection générale de l’environnement et du développement durable',
+        'note': '\\url{https://www.igedd.developpement-durable.gouv.fr/courbe-de-friggit-and-tunnel-de-friggit-what-is-it-a3586.html}'},
+    'Friggit2024Senat': {'type': 'misc', 'author': 'Friggit, Jacques', 'year': '2024',
+        'title': 'Loyers, prix des logements et revenu par ménage depuis les années 1960',
+        'howpublished': 'Note pour la mission d’information du Sénat sur la crise du logement, IGEDD, 24 janvier 2024',
+        'note': '\\url{https://www.igedd.developpement-durable.gouv.fr/IMG/pdf/prix-immobilier-friggit-senat-2024_cle568311.pdf}'},
+})
+NOUVELLES.update({
+    'Drouhin2007': {'type': 'article', 'author': 'Drouhin, Nicolas', 'year': '2007', 'title': 'Choix intertemporel et loi psychologique fondamentale',
+        'journal': 'Recherches économiques de Louvain', 'volume': '73', 'number': '3', 'pages': '273--292', 'doi': '10.3917/rel.733.0273'},
+    'DynanSkinnerZeldes2004': {'type': 'article', 'author': 'Dynan, Karen E. and Skinner, Jonathan and Zeldes, Stephen P.', 'year': '2004',
+        'title': 'Do the Rich Save More?', 'journal': 'Journal of Political Economy', 'volume': '112', 'number': '2', 'pages': '397--444', 'doi': '10.1086/381475'},
+    'INSEE2018Mesange': {'type': 'misc', 'author': '{INSEE}', 'year': '2018', 'title': 'Le modèle de simulation macroéconomique Mésange',
+        'howpublished': 'Page de présentation, mise à jour le 5 septembre 2018', 'note': '\\url{https://www.insee.fr/fr/information/3605738}'},
+    'BourgeoisFavetto2024': {'type': 'misc', 'author': 'Bourgeois, Alexandre and Favetto, Benjamin', 'year': '2024',
+        'title': 'Construction d’intervalles de confiance et relecture du passé avec le modèle Mésange', 'howpublished': 'Document de travail de l’Insee n° 2024-07, 30 avril 2024',
+        'note': '\\url{https://www.insee.fr/fr/statistiques/fichier/version-html/8181884/DT2024-07.pdf}'},
+})

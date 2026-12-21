@@ -386,6 +386,8 @@ def lier_citations(corps, bib, n):
         for nom in noms[:1] + [auteurs.strip()]:
             for variante in (nom, nom.split()[-1] if nom.split() else nom):
                 index.setdefault((_cle_nom(variante), an.group(1)), i)
+                # « ministère de l’Agriculture » : le dernier mot sans l'élision (21 décembre 2026)
+                index.setdefault((_cle_nom(re.sub(r"^[a-zA-Z][’']", '', variante)), an.group(1)), i)
     if not motifs and not index:
         return corps
     soup = BeautifulSoup(corps, 'html.parser')
@@ -715,6 +717,10 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
         corps = s.get('timbre', '') + numeroter(re.sub(r'<p class="proposition">(?:<strong>)?(Proposition\s*\d+\s*\.?)(?:</strong>)?',
                                               r'<p class="proposition"><strong>\1</strong>', s['corrige']))
         bib = bibliographie(s['refs'])
+        # auteurs uniformisés dans le texte avant le rattachement des citations à la bibliographie (21 décembre 2026)
+        import majuscules as _maj
+        for _r, _rep in _maj.MINISTERES:
+            corps = _r.sub(_rep, corps)
         if bib:
             corps = lier_citations(corps, bib, s['n'])
             import droit_sources

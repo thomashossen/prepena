@@ -528,6 +528,11 @@ SUBSTITUER.append(('6.3.3.3', r"Le FMI, institution centrale du système présen
 # Lot du 21 décembre 2026 (après-midi) : 5.1.3.1 et 5.1.3.2 (TEE, TES, révisions, iPhone), dans etoffage_513
 import etoffage_513 as _e513
 _e513.ajouter(AJOUTS, SUBSTITUER, FUSIONS)
+import etoffage_543 as _e543   # 5.4.3 étoffée (21 décembre 2026, 14 h 18)
+_e543.ajouter(SUBSTITUER)
+_e543.ajouter_5342(AJOUTS)
+_e543.ajouter_5442(AJOUTS, None)
+_e543.ajouter_513_514(AJOUTS, SUBSTITUER, ORDRE, _e513.FUSION_PARTIES)
 
 _BLOC_PROP = re.compile(r'\\begin\{proposition\}.*?\\end\{proposition\}\s*(?:\\begin\{proof\}.*?\\end\{proof\})?', re.S)
 _BLOC_FOCUS = re.compile(r'\\begin\{focus\}.*?\\end\{focus\}', re.S)
@@ -654,9 +659,9 @@ def appliquer(arbres):
                 trouve = True
         if not trouve:
             raise ValueError(f"étoffage : fragment introuvable en {pid} : {ancien[:60]}")
+    _e513.fusionner_parties(pages)   # avant ORDRE et FUSIONS, qui portent sur les parties réunies
     for pid, debut, ordre in ORDRE:
         _reordonner(_partie(pages[pid], debut), ordre, pid, debut)
-    _e513.fusionner_parties(pages)
     for pid, debut, groupes in FUSIONS:
         _fusionner(_partie(pages[pid], debut), groupes, pid, debut)
     return arbres

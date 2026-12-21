@@ -128,3 +128,45 @@ def retenir_en_dernier(arbres):
                     faits.append(pg['id'])
     print('cadres « À retenir » reportés en fin de page :', ', '.join(faits) or 'aucun')
     return arbres
+
+
+# Déplacements de cadres « focus » (demandes de l'auteur du 21 décembre 2026, 13 h 00 et 13 h 01), numéros définitifs :
+# (page, début du titre du focus, cible) ; cible = ('fin', début du titre de la partie) ou
+# ('apres', début du titre de la partie, début du paragraphe après lequel placer le focus).
+FOCUS_DEPLACES = [
+    ('5.4.4.2', "Le dispositif Pinel", ('apres', "Politiques publiques du logement", "L'effort public consacré au logement")),
+    ('5.4.4.2', "Les interdictions de louer les passoires", ('fin', "Formation des prix immobiliers")),
+]
+
+
+def deplacer_focus(arbres):
+    pages = {p['id']: p for ch in arbres for se in ch.get('sections', []) for su in se.get('sous', []) for p in su.get('pages', [])}
+    for pid, titre, cible in FOCUS_DEPLACES:
+        motif = re.compile(r'\n?\\begin\{focus\}\s*\\textbf\{' + re.escape(titre) + r'.*?\\end\{focus\}\n?', re.S)
+        trouves = [part for part in pages[pid]['parties'] if motif.search(part[1])]
+        if len(trouves) != 1:
+            raise SystemExit(f'reorg_542 : focus « {titre} » introuvable ou en double en {pid}')
+        part = trouves[0]
+        m = motif.search(part[1])
+        bloc = m.group(0).strip()
+        part[1] = (part[1][:m.start()].rstrip() + '\n\n' + part[1][m.end():].lstrip()).rstrip() + '\n'
+        dest = [p for p in pages[pid]['parties'] if p[0].startswith(cible[1])]
+        if len(dest) != 1:
+            raise SystemExit(f'reorg_542 : partie « {cible[1]} » introuvable en {pid}')
+        q = dest[0]
+        if cible[0] == 'fin':
+            q[1] = _inserer_avant_retenir(q[1], bloc)
+        else:
+            i = q[1].find(cible[2])
+            j = q[1].find('\n\n', i)
+            if i < 0:
+                raise SystemExit(f'reorg_542 : paragraphe « {cible[2][:40]} » introuvable en {pid}')
+            q[1] = q[1].rstrip() + '\n\n' + bloc + '\n' if j < 0 else q[1][:j] + '\n\n' + bloc + q[1][j:]
+    return arbres
+
+
+def _inserer_avant_retenir(texte, bloc):
+    m = _RET.search(texte)
+    if m:
+        return texte[:m.start()].rstrip() + '\n\n' + bloc + '\n\n' + texte[m.start():]
+    return texte.rstrip() + '\n\n' + bloc + '\n'
