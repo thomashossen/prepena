@@ -533,6 +533,7 @@ _e543.ajouter(SUBSTITUER)
 _e543.ajouter_5342(AJOUTS)
 _e543.ajouter_5442(AJOUTS, None)
 _e543.ajouter_513_514(AJOUTS, SUBSTITUER, ORDRE, _e513.FUSION_PARTIES)
+_e543.ajouter_514_suite(AJOUTS, SUBSTITUER)
 
 _BLOC_PROP = re.compile(r'\\begin\{proposition\}.*?\\end\{proposition\}\s*(?:\\begin\{proof\}.*?\\end\{proof\})?', re.S)
 _BLOC_FOCUS = re.compile(r'\\begin\{focus\}.*?\\end\{focus\}', re.S)

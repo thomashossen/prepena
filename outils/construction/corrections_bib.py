@@ -5537,3 +5537,17 @@ NOUVELLES.update({
         'title': 'Construction d’intervalles de confiance et relecture du passé avec le modèle Mésange', 'howpublished': 'Document de travail de l’Insee n° 2024-07, 30 avril 2024',
         'note': '\\url{https://www.insee.fr/fr/statistiques/fichier/version-html/8181884/DT2024-07.pdf}'},
 })
+NOUVELLES.update({
+    'NelsonPlosser1982': {'type': 'article', 'author': 'Nelson, Charles R. and Plosser, Charles I.', 'year': '1982',
+        'title': 'Trends and random walks in macroeconomic time series: Some evidence and implications', 'journal': 'Journal of Monetary Economics',
+        'volume': '10', 'number': '2', 'pages': '139--162', 'doi': '10.1016/0304-3932(82)90012-5'},
+    'CampbellDeaton1989': {'type': 'article', 'author': 'Campbell, John and Deaton, Angus', 'year': '1989', 'title': 'Why is Consumption So Smooth?',
+        'journal': 'The Review of Economic Studies', 'volume': '56', 'number': '3', 'pages': '357--373', 'doi': '10.2307/2297552'},
+    'Lucas1967': {'type': 'article', 'author': 'Lucas, Robert E., Jr.', 'year': '1967', 'title': 'Adjustment Costs and the Theory of Supply',
+        'journal': 'Journal of Political Economy', 'volume': '75', 'number': '4', 'pages': '321--334', 'doi': '10.1086/259289'},
+    'Gould1968': {'type': 'article', 'author': 'Gould, John P.', 'year': '1968', 'title': 'Adjustment Costs in the Theory of Investment of the Firm',
+        'journal': 'The Review of Economic Studies', 'volume': '35', 'number': '1', 'pages': '47--55', 'doi': '10.2307/2974406'},
+    'AkerlofDickensPerry1996': {'type': 'article', 'author': 'Akerlof, George A. and Dickens, William T. and Perry, George L.', 'year': '1996',
+        'title': 'The Macroeconomics of Low Inflation', 'journal': 'Brookings Papers on Economic Activity', 'volume': '1996', 'number': '1',
+        'pages': '1--76', 'doi': '10.2307/2534646'},
+})
