@@ -666,7 +666,7 @@ ev(1996.14, 'france', 'Le plan Juppé et les lois de financement de la sécurit�
    '5.3.1.2', '', False, '22 février 1996')
 ev(1999.57, 'france', 'La couverture maladie universelle',
    r"La loi du 27 juillet 1999 crée la couverture maladie universelle, selon la \cite{SecuSociale2021Dates}.",
-   '5.4.2.3', '', False, '27 juillet 1999')
+   '5.4.2.4', '', False, '27 juillet 1999')
 ev(2003.64, 'france', 'La réforme des retraites de 2003',
    r"La loi du 21 août 2003 réforme les retraites en jouant sur la durée de cotisation et les départs anticipés, selon la \cite{SecuSociale2021Dates}.",
    '5.4.2.2', '', False, '21 août 2003')
@@ -678,7 +678,7 @@ ev(2010.86, 'france', 'L’âge légal porté à 62 ans',
    '5.4.2.2', '', False, '9 novembre 2010')
 ev(2020.6, 'france', 'La cinquième branche',
    r"La loi du 7 août 2020 crée un cinquième risque de la sécurité sociale, l'autonomie, géré par la CNSA, selon la \cite{SecuSociale2021Dates}.",
-   '5.4.2.3', '', False, '7 août 2020')
+   '5.4.2.4', '', False, '7 août 2020')
 # --- cycles du GATT (OMC) ---
 ev(1950.5, 'commerce', 'L’abandon de la charte de La Havane',
    r"Le gouvernement américain annonce en 1950 qu'il ne demandera pas au Congrès de ratifier la charte de La Havane, ce qui met fin au projet d'Organisation internationale du commerce, retrace l'\cite{OMC2026Cycles}.",
@@ -964,7 +964,7 @@ ev(1962.5, 'pensee', 'Arrow et l’incitation à innover',
    '3.4.3.3', 'kenneth-arrow')
 ev(1963.9, 'pensee', 'Arrow et l’économie de la santé',
    r"\cite{Arrow1963} analyse les particularités du marché des soins: incertitude sur la maladie et sur l'efficacité des traitements, asymétrie d'information entre le médecin et le patient. Il fonde l'économie de la santé.",
-   '5.4.2.4', 'kenneth-arrow')
+   '5.4.2.3', 'kenneth-arrow')
 ev(1965.9, 'pensee', 'Diamond et la dette publique',
    r"\cite{Diamond1965} étudie la dette publique dans un modèle à générations imbriquées. Il montre que la dette réduit le stock de capital et qu'une économie concurrentielle peut accumuler trop de capital.",
    '5.2.3.2')

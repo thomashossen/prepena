@@ -113,7 +113,17 @@ def deplacer(pages):
         m = motif.search(part[1])
         bloc = m.group(0).strip() + '\n'
         part[1] = part[1][:m.start()].rstrip() + '\n\n' + part[1][m.end():].lstrip()
-        if '|' in cible:
+        if '<' in cible:
+            pid, ancre = cible.split('<', 1)
+            cibles = [q for q in pages[pid]['parties'] if ancre in q[1]]
+            if len(cibles) != 1 or cibles[0][1].count(ancre) != 1:
+                raise SystemExit(f'qrc_oraux : ancre « {ancre[:40]} » absente ou non unique en {pid} ({label})')
+            q = cibles[0]
+            i = q[1].find(ancre)
+            j = q[1].rfind('\n\n', 0, i)
+            j = 0 if j < 0 else j + 2
+            q[1] = q[1][:j] + bloc + '\n' + q[1][j:]
+        elif '|' in cible:
             pid, ancre = cible.split('|', 1)
             cibles = [q for q in pages[pid]['parties'] if ancre in q[1]]
             if len(cibles) != 1 or cibles[0][1].count(ancre) != 1:
@@ -150,7 +160,7 @@ DEPLACER += [
     ('oral-5-3-3-3-ecarts-chomage-europe', '5.4.1.3.1'),
     ('ecart-croissance-qrc', '5.4.1.3:intro'),
     ('oral-5-4-1-3-modele-allemand', '5.4.1.3.2'),
-    # la seconde insérée après le même paragraphe vient se placer avant la première
-    ('actioncollective-qrc', '5.3.3.3|Il en résulte un paradoxe institutionnel unique'),
-    ('oral-5-3-3-3-role-syndicats', '5.3.3.3|Il en résulte un paradoxe institutionnel unique'),
+    # juste avant le paragraphe « Il en résulte… » (13 h 22) : rôle des syndicats, puis logique d'action collective
+    ('oral-5-3-3-3-role-syndicats', '5.3.3.3<Il en résulte un paradoxe institutionnel unique'),
+    ('actioncollective-qrc', '5.3.3.3<Il en résulte un paradoxe institutionnel unique'),
 ]

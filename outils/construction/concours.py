@@ -33,7 +33,7 @@ CONCOURS = [
             ('Microéconomie · La concurrence imparfaite', ['3.4', '3.3.2', '2.1.1.1', '2.2.1.2', '2.2.3.2'], '',
              ''),
             ('Microéconomie · Économie publique et défaillances de marché', ['3.3'], '', ''),
-            ('Économie de la santé (écrit n° 4)', ['5.4.2.4', '5.4.2.3'], '', ''),
+            ('Économie de la santé (écrit n° 4)', ['5.4.2.3', '5.4.2.4'], '', ''),
         ],
     },
     {

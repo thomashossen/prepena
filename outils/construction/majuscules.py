@@ -56,8 +56,23 @@ def _phrase(s):
     return R_PHRASE.sub(rep, s)
 
 
+# Intitulés de ministères uniformisés (demande de l'auteur, 21 décembre 2026, 13 h 44) : « ministère de l'Agriculture »
+# et « ministère de l'Éducation nationale » tout court, quel que soit l'intitulé du gouvernement du moment.
+MINISTERES = [
+    (re.compile(r"([Mm]inistère de l[’'])Agriculture(?:,\s+de\s+l[’']Agro-?alimentaire\s+et\s+de\s+la\s+(?:Souveraineté\s+alimentaire|Forêt)|\s+et\s+de\s+la\s+Souveraineté\s+alimentaire)"), r"\1Agriculture"),
+    # sigles développés lorsqu'ils servent d'auteur à une citation « Sigle (année) » (13 h 49 à 13 h 53)
+    (re.compile(r"\bSDES(?:,\s+[Mm]inistère\s+de\s+la\s+Transition\s+écologique)?(?=\s+\(\d{4})"), "Service des données et études statistiques"),
+    (re.compile(r"\bOMC(?=\s+\(\d{4})"), "Organisation mondiale du commerce"),
+    (re.compile(r"\bOFDT(?=\s+\(\d{4})"), "Observatoire français des drogues et des tendances addictives"),
+    (re.compile(r"Vie-publique\.fr"), "Vie publique"),
+    (re.compile(r"([Mm]inistère de l[’'])Éducation\s+nationale\s+et\s+de\s+la\s+Jeunesse"), r"\1Éducation nationale"),
+]
+
+
 def corriger(s, compte=None):
     n0 = s
+    for r, rep in MINISTERES:
+        s = r.sub(rep, s)
     for r, rep in FIXES:
         s = r.sub(rep, s)
     s = R_MIN.sub(lambda m: m.group(1) + m.group(2).lower(), s)

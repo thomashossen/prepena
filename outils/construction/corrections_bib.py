@@ -3036,6 +3036,28 @@ def appliquer(bib):
         if a.strip('{} ').lower() in ('insee', 'institut national de la statistique et des études économiques',
                                       'insee – institut national de la statistique et des études économiques'):
             e['author'] = '{INSEE}'
+    # auteurs institutionnels développés et uniformisés (21 décembre 2026, 13 h 49 à 13 h 53)
+    AUTEURS_UNIFORMES = {
+        'SDES, Ministère de la Transition écologique': 'Service des données et études statistiques',
+        'SDES': 'Service des données et études statistiques',
+        'SDES (Service des données et études statistiques)': 'Service des données et études statistiques',
+        'Vie-publique.fr': 'Vie publique',
+        'OMC': 'Organisation mondiale du commerce',
+        'OFDT': 'Observatoire français des drogues et des tendances addictives',
+        'Council of the Union européenne': 'Conseil de l’Union européenne',
+    }
+    for e in bib.ent.values():
+        a = re.sub(r'\s+', ' ', e.get('author') or '').strip()
+        if a.strip('{} ') in AUTEURS_UNIFORMES and a.startswith('{') and a.endswith('}') and a.count('{') == 1:
+            e['author'] = '{' + AUTEURS_UNIFORMES[a.strip('{} ')] + '}'
+    # intitulés de ministères uniformisés (21 décembre 2026, 13 h 44)
+    import majuscules as _maj
+    for e in bib.ent.values():
+        a = re.sub(r'\s+', ' ', e.get('author') or '')
+        for r_, rep_ in _maj.MINISTERES:
+            a = r_.sub(rep_, a)
+        if a != re.sub(r'\s+', ' ', e.get('author') or ''):
+            e['author'] = a
 # Reger et Huff (1993) : coquille dans le nom de la revue (« Strategric »), relevée le 17 décembre 2026 en vérifiant 2.2.1.2
 CORRECTIONS['reger1993'] = {'journal': 'Strategic Management Journal'}
 # 2.3.1.3 Les travaux d'inventaire, page remontée de 2.3.2.5 et étoffée (demande de l'auteur, 17 décembre 2026, 21 h 31) ;

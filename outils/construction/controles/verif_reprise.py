@@ -1,10 +1,11 @@
 import sys,re; sys.path.insert(0,'/home/claude/prepena/outils/construction')
 import annales_reprise as A
 from bs4 import BeautifulSoup
+import sys as _s; _s.path.insert(0, 'outils/construction'); import majuscules as _M   # texte tel qu'il est publié
 b=A._bib()
 def lab(r):
     h=A._ref(r) if not r.startswith('@') else r
-    t=BeautifulSoup(h,'html.parser').get_text(' ')
+    t=_M.corriger(BeautifulSoup(h,'html.parser').get_text(' '))
     m=re.search(r'\((\d{4}[a-z]?)[,)]',t)
     if not m: return None
     au=t[:m.start()].strip()
@@ -23,7 +24,7 @@ for k,v in A.REPRISE.items():
     blocs=v['p']
     for i in range(len(blocs)-1):
         if isinstance(blocs[i],tuple) and isinstance(blocs[i+1],tuple) and blocs[i+1][0]<=blocs[i][0]+0 or (isinstance(blocs[i],tuple) and isinstance(blocs[i+1],tuple)): print('TITRES CONSECUTIFS',k[:50]); pb+=1
-    txt=' '.join(A.texte_blocs(blocs))
+    txt=_M.corriger(' '.join(A.texte_blocs(blocs)))
     for m in CIT.finditer(txt):
         an=m.group(2); mot=m.group(1).split()[-1].lower()
         cands=[l for l in labs if l and l[1]==an]

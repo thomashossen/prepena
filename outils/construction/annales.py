@@ -531,6 +531,11 @@ def bibliographie(refs):
         if not t:
             continue
         h = _apa_strict(_une_ref(t))
+        # auteurs institutionnels développés et uniformisés (demandes de l'auteur, 21 décembre 2026)
+        for _a, _b in ((r'SDES(?:, Ministère de la Transition écologique| \(Service des données et études statistiques\))?', 'Service des données et études statistiques'),
+                       (r'Vie-publique\.fr', 'Vie publique'), (r'OMC', 'Organisation mondiale du commerce'),
+                       (r'OFDT', 'Observatoire français des drogues et des tendances addictives')):
+            h = re.sub(r'^((?:<[^>]+>)*)' + _a + r'(?=\.?\s*\()', lambda m_, b_=_b: m_.group(1) + b_, h)
         import biblio as _bb
         h = _bb.initiale_unique(h)
         k = _cle_tri(h)[:80]

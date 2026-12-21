@@ -37,6 +37,11 @@ INTROS = ["d'après {a}", "selon {a}", "comme l'indique {a}", "comme le rapporte
 INTROS_THEORIE = ["selon {a}", "comme l'explique {a}", "d'après {a}", "comme le montre {a}"]
 
 ARTICLES.update({
+    'Observatoire français des drogues et des tendances addictives': "l'",
+    'Ministère de l’Agriculture': 'le',
+    "Ministère de l'Agriculture": 'le',
+    'Ministère de l’Éducation nationale': 'le',
+    "Ministère de l'Éducation nationale": 'le',
     'La Lettre Vernimmen': '',
     'Norges Bank': 'la',
     'BOFiP-Impôts': 'le',
@@ -203,8 +208,9 @@ SPECIAUX = [
     ("Le règlement européen sur le travail forcé \\cite{UE2024TravailForce} prévoit",
      "Le règlement européen sur le travail forcé, publié par l'\\cite{UE2024TravailForce}, prévoit"),
     ("en 2027 \\cite{CE2026AutomneFrance} relèvent", "en 2027, selon la \\cite{CE2026AutomneFrance}, relèvent"),
+    # l'effet porte le nom de l'auteur cité : « l'effet Penrose (1955) » (décision de l'auteur, 21 décembre 2026)
     ("mise en évidence de l'effet \\cite{OpenEditions2013},",
-     "mise en évidence de l'effet Penrose, que décrit \\cite{OpenEditions2013},"),
+     "mise en évidence de l'effet \\cite{OpenEditions2013}{},"),
     ("plusieurs années par le baromètre \\cite{FAIR2025barometre}.",
      "plusieurs années par le baromètre de la finance solidaire que publie, avec FAIR, \\cite{FAIR2025barometre}."),
     ("keynésienne -- pour laquelle \\cite{Keynes1936} définit",
@@ -290,7 +296,8 @@ def _suspecte(avant, apres):
     mots = nu.split()
     d = mots[-1]
     dl = d.lower().strip('«»')
-    if dl in GOUVERNE or dl in INCISE or dl in APPOSITION or dl in APPOSITION_DERNIER or re.search(r"[’']$", d) or re.search(r"(’|')[A-ZÀ-Ý][\wÀ-ÿ-]*$", d):
+    base = re.sub(r"^(l|d|qu)[’']", '', dl)
+    if base in APPOSITION_DERNIER or dl in GOUVERNE or dl in INCISE or dl in APPOSITION or dl in APPOSITION_DERNIER or re.search(r"[’']$", d) or re.search(r"(’|')[A-ZÀ-Ý][\wÀ-ÿ-]*$", d):
         return False
     if dl.endswith('ant') or (d[:1].isupper() and not d.isupper()):
         return False

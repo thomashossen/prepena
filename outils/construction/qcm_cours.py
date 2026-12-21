@@ -21,6 +21,10 @@ def _fmt(t):
     return re.sub(r'\*([^*]+)\*', r'<em>\1</em>', t)
 
 
+# inversion des pages 5.4.2.3 et 5.4.2.4 (reorg_542, 21 décembre 2026) : les questions suivent leur page
+Q['5.4.2.3'], Q['5.4.2.4'] = Q['5.4.2.4'], Q['5.4.2.3']
+
+
 def html(pid):
     qs = Q.get(pid)
     if not qs:
