@@ -6065,3 +6065,30 @@ NOUVELLES.update({
     'DGTresor2026Allemagne': {'type': 'misc', 'author': '{Direction générale du Trésor}', 'year': '2026', 'title': 'Les relations économiques entre la France et l’Allemagne',
         'howpublished': 'Service économique régional de Berlin', 'note': '\\url{https://www.tresor.economie.gouv.fr/Pays/DE/les-relations-economiques-entre-la-france-et-l-allemagne-2}'},
 })
+
+# Page 6.3.2.3 étoffée (21 décembre 2026, 23 h 29) : sources vérifiées en ligne
+NOUVELLES.update({
+    'AsdrubaliSorensenYosha1996': {'type': 'article', 'author': 'Asdrubali, Pierfederico and Sørensen, Bent E. and Yosha, Oved', 'year': '1996',
+        'title': 'Channels of Interstate Risk Sharing: United States 1963–1990', 'journal': 'Quarterly Journal of Economics',
+        'volume': '111', 'number': '4', 'pages': '1081--1110', 'doi': '10.2307/2946708'},
+    'Bundesbank2012Target2': {'type': 'misc', 'author': '{Deutsche Bundesbank}', 'year': '2012', 'title': 'Recent developments with regard to TARGET2 balances',
+        'howpublished': 'Monthly Report, décembre 2012',
+        'note': '\\url{https://bundesbank.de/resource/blob/626858/fbe642db01dab1cef4b3ea10f2ef59ab/472B63F073F071307366337C94F8C870/2012-12-mb-target2-balance-data.pdf}'},
+    'Eurostat2022Inflation': {'type': 'misc', 'author': '{Eurostat}', 'year': '2022', 'title': 'Annual inflation up to 10.6% in the euro area',
+        'howpublished': 'Euro indicators, 17 novembre 2022', 'note': '\\url{https://ec.europa.eu/eurostat/documents/2995521/15265521/2-17112022-AP-EN.pdf/}'},
+    'Eurostat2026Chomage': {'type': 'misc', 'author': '{Eurostat}', 'year': '2026', 'title': 'Euro area unemployment at 6.2%',
+        'howpublished': 'Euro indicators, 30 janvier 2026', 'note': '\\url{https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/3-30012026-bp}'},
+    'BCE2026HistoireUEM': {'type': 'misc', 'author': '{Banque centrale européenne}', 'year': '2026', 'title': 'L’Union économique et monétaire',
+        'howpublished': 'Histoire de la BCE', 'note': '\\url{https://www.ecb.europa.eu/ecb/history/emu/html/index.fr.html}'},
+    'CVCE2003Delors': {'type': 'misc', 'author': '{CVCE}', 'year': '2003', 'title': 'Le rapport Delors',
+        'howpublished': 'Centre virtuel de la connaissance sur l’Europe',
+        'note': '\\url{https://www.cvce.eu/content/publication/2003/3/31/f1161a20-ab95-444b-87c0-784e0e204ffc/publishable_fr.pdf}'},
+})
+NOUVELLES.update({
+    'BahmaniOskooeeRatha2004': {'type': 'article', 'author': 'Bahmani-Oskooee, Mohsen and Ratha, Artatrana', 'year': '2004',
+        'title': 'The J-Curve: A literature review', 'journal': 'Applied Economics', 'volume': '36', 'number': '13',
+        'pages': '1377--1398', 'doi': '10.1080/0003684042000201794'},
+    'BahmaniOskooeeRatha2004JEF': {'type': 'article', 'author': 'Bahmani-Oskooee, Mohsen and Ratha, Artatrana', 'year': '2004',
+        'title': 'The J-curve dynamics of U.S. bilateral trade', 'journal': 'Journal of Economics and Finance', 'volume': '28',
+        'number': '1', 'pages': '32--38', 'doi': '10.1007/BF02761452'},
+})
