@@ -71,8 +71,16 @@ GRAPHES = {
     '40936695f3f4': ('solow2', {}),
     # inégalités
     '8dd916895a27': ('lorenz', {'points': [[0, 0], [0.1, 0.035], [0.2, 0.085], [0.3, 0.145], [0.4, 0.215], [0.5, 0.295], [0.6, 0.385], [0.7, 0.485], [0.8, 0.6], [0.9, 0.745], [1, 1]], 'tableau': True}),
+    # sélecteur d'années (21 décembre 2026) : parts du revenu disponible équivalent par décile et du dernier vingtile,
+    # Eurostat, enquête EU-SILC, table ilc_di01 (mise à jour du 8 décembre 2026) ; indice de Gini publié : table ilc_di12.
+    # L'année est celle de l'enquête ; les revenus portent sur l'année civile précédente.
     'ed9eb25252cd': ('lorenz', {'points': [[0, 0], [0.1, 0.035], [0.2, 0.085], [0.3, 0.145], [0.4, 0.215], [0.5, 0.295], [0.6, 0.385], [0.7, 0.485], [0.8, 0.6], [0.9, 0.745], [0.95, 0.83], [1, 1]],
-                            'gini': True, 'nomDonnees': 'Revenus des ménages (France, 2011)'}),
+                            'gini': True, 'nomDonnees': 'Revenus des ménages (France, 2011)', 'defaut': 0,
+                            'series': [
+                                {'nom': 'France, enquête 2025 (Eurostat)', 'gini': 0.304, 'points': [[0, 0], [0.1, 0.031], [0.2, 0.0821], [0.3, 0.1441], [0.4, 0.2162], [0.5, 0.2983], [0.6, 0.3904], [0.7, 0.4935], [0.8, 0.6116], [0.9, 0.7538], [0.95, 0.8238], [1, 1]]},
+                                {'nom': 'France, enquête 2020 (Eurostat)', 'gini': 0.292, 'points': [[0, 0], [0.1, 0.033], [0.2, 0.086], [0.3, 0.15], [0.4, 0.224], [0.5, 0.307], [0.6, 0.399], [0.7, 0.502], [0.8, 0.62], [0.9, 0.761], [0.95, 0.829], [1, 1]]},
+                                {'nom': 'France, enquête 2015 (Eurostat)', 'gini': 0.292, 'points': [[0, 0], [0.1, 0.037], [0.2, 0.09], [0.3, 0.153], [0.4, 0.225], [0.5, 0.306], [0.6, 0.397], [0.7, 0.499], [0.8, 0.615], [0.9, 0.754], [0.95, 0.824], [1, 1]]},
+                                {'nom': 'Revenus des ménages (France, 2011)', 'points': [[0, 0], [0.1, 0.035], [0.2, 0.085], [0.3, 0.145], [0.4, 0.215], [0.5, 0.295], [0.6, 0.385], [0.7, 0.485], [0.8, 0.6], [0.9, 0.745], [0.95, 0.83], [1, 1]]}]}),
     # entreprise
     '474cf6be50da': ('couts', {'mode': 'recette'}),
     '7b28fdd136d7': ('couts', {'mode': 'moyen'}),

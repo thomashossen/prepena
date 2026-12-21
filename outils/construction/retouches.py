@@ -100,6 +100,9 @@ PAGE_REF = re.compile(r',?\s*pages?~\\pageref\{[^}]*\}(--\\pageref\{[^}]*\})?')
 # relecture intégrale (décembre 2026) : corrections page par page, dans un fichier séparé
 import retouches_lecture as _rl
 R += _rl.R
+# actualisation des tableaux du chapitre 5 (21 décembre 2026)
+import actualisation_tableaux as _at
+R += _at.R
 
 def _champs(arbres):
     for ch in arbres:

@@ -454,10 +454,20 @@
 
   /* ---------- courbe de Lorenz (déciles) et indice de Gini ---------- */
   G.lorenz = function (zone, p) {
-    var cad = Cadre(zone), pts = p.points, mode = 'donnees';
+    var cad = Cadre(zone), pts = p.points, mode = 'donnees', serie = null;
     var v = { a: 2.2 };
     if (p.gini) {
-      cad.choix('Répartition', [['donnees', p.nomDonnees || 'Données'], ['pareto', 'Loi de Pareto (paramètre réglable)']], 'donnees', function (m) { mode = m; reg.hidden = m !== 'pareto'; dessiner(); });
+      /* plusieurs jeux de données (sélecteur d'années, 21 décembre 2026) : p.series = [{ nom, points, gini }] */
+      var jeux = p.series || [{ nom: p.nomDonnees || 'Données', points: p.points }];
+      var opts = jeux.map(function (s, i) { return ['d' + i, s.nom]; });
+      var defaut = 'd' + (p.defaut != null ? p.defaut : 0);
+      serie = jeux[+defaut.slice(1)]; pts = serie.points;
+      opts.push(['pareto', 'Loi de Pareto (paramètre réglable)']);
+      cad.choix('Répartition', opts, defaut, function (m) {
+        if (m === 'pareto') mode = 'pareto';
+        else { mode = 'donnees'; serie = jeux[+m.slice(1)]; pts = serie.points; }
+        reg.hidden = m !== 'pareto'; dessiner();
+      });
       var rr = cad.curseurs([{ k: 'a', lab: 'Paramètre $α$ (plus il est élevé, plus la répartition est égale)', min: 1.1, max: 5, step: 0.05, val: 2.2, f: function (x) { return fr(x, 2); } }], dessiner);
       v = rr;
       var reg = zone.querySelector('.gc-reglages .gc-c:not(.gc-choix)'); if (reg) reg.hidden = true;
@@ -483,7 +493,7 @@
       R.courbe(L, 0, 1, { stroke: C.s1, 'stroke-width': 3 }, mode === 'pareto' ? 300 : 1000);
       if (mode === 'donnees') pts.forEach(function (q) { if (q[0] > 0 && q[0] < 1) R.point(q[0], q[1], C.s1, 3.5); });
       cad.legende([{ nom: 'courbe de Lorenz', col: C.s1 }, { nom: 'égalité parfaite', col: C.encre, tirets: true }]);
-      cad.cotes((p.gini ? '<span><em>Indice de Gini</em> G = A / (A + B) = <b>' + fr(gini, 2) + '</b></span>' : '') +
+      cad.cotes((p.gini ? '<span><em>Indice de Gini</em> G = A / (A + B) = <b>' + fr(gini, 2) + '</b>' + (mode === 'donnees' && serie && serie.gini != null ? ' (calculé sur les déciles ; indice publié : ' + fr(serie.gini, 3) + ')' : '') + '</span>' : '') +
         (mode === 'donnees' ? '<span>Les 50 % les plus modestes perçoivent ' + fr(100 * L(0.5), 1) + ' % des revenus ; les 10 % les plus aisés, ' + fr(100 * (1 - L(0.9)), 1) + ' %.</span>' : '<span>Les 50 % les plus modestes perçoivent ' + fr(100 * L(0.5), 1) + ' % des revenus.</span>'));
       R.survol([{ nom: 'des revenus', f: L, col: C.s1, fv: function (y) { return fr(100 * y, 1) + ' %'; } }], {
         fx: function (x) { return 'les ' + fr(100 * x, 0) + ' % les plus modestes'; },

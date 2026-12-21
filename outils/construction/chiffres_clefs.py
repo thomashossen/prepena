@@ -69,8 +69,8 @@ ch('emploi', 'Chômeurs (BIT) et inscrits à France Travail', r'2.6 contre 5.7~m
 ch('emploi', 'Apprentis', r'1~million', r'1~048~800 fin 2025 ; 889~400 entrées en 2024, contre environ 300~000 avant la réforme de 2018',
    r"Les entrées en apprentissage sont passées d'environ 300~000 par an avant la réforme de 2018 à 889~400 en 2024, portant le nombre d'apprentis à 1~048~800 en fin d'année, d'après la \cite{DARES2026Apprentissage}.",
    '5.3.3.3', True)
-ch('emploi', 'SMIC mensuel brut', r'1~867~€', r'depuis le 1\textsuperscript{er} juin 2026 (hausse automatique de 2.41~\%), après 1~823.03~€ au 1\textsuperscript{er} janvier 2026',
-   r"La revalorisation automatique du 1\textsuperscript{er} juin 2026, de 2.41~\%, porte le SMIC mensuel brut à 1~867.02 euros, d'après le \cite{InfoGouv2026SMICJuin}. De plus, il avait été porté à 1~823.03 euros au 1\textsuperscript{er} janvier 2026, selon le \cite{InfoGouv2025SMIC}.",
+ch('emploi', 'SMIC mensuel brut', r'1~897~€', r'depuis le 1\textsuperscript{er} décembre 2026 (hausse de 1.6~\%, coup de pouce compris), après 1~867.02~€ au 1\textsuperscript{er} juin 2026',
+   r"Le décret du 25~novembre 2026 porte le SMIC mensuel brut à 1~897.35 euros au 1\textsuperscript{er} décembre 2026, soit une hausse de 1.6~\%, selon la \cite{DILA2026SmicDec}. Il avait été porté à 1~867.02 euros au 1\textsuperscript{er} juin 2026 par la revalorisation automatique de 2.41~\%, d'après le \cite{InfoGouv2026SMICJuin}, et à 1~823.03 euros au 1\textsuperscript{er} janvier 2026, selon le \cite{InfoGouv2025SMIC}.",
    '5.1.2.2', True)
 ch('emploi', 'Salaire net moyen dans le secteur privé (équivalent temps plein)', r'2~733~€', r'2024 : 4~630~€ pour les cadres, 1~940~€ pour les employés, 2~050~€ pour les ouvriers',
    r"Le salaire net moyen en équivalent temps plein du secteur privé atteint 2~733 euros par mois en 2024, en hausse de 0.8~\%{} en euros constants, selon l'\cite{INSEE2025Salaires2024}.",

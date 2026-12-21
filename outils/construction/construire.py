@@ -38,6 +38,19 @@ def main():
         v_ = obj_.get(k_) if isinstance(obj_, dict) else obj_[k_]
         if isinstance(v_, str) and '\\cite' in v_:
             obj_[k_] = corrections_bib.fusionner_cles(v_, bib)
+    # citations intégrées à la phrase (21 décembre 2026) : plus de citation posée en parenthèse ni de \citep
+    import integration_cites
+    j_int = []
+    for obj_, k_ in retouches._champs(arbres):
+        v_ = obj_.get(k_) if isinstance(obj_, dict) else obj_[k_]
+        if isinstance(v_, str) and '\\cite' in v_:
+            obj_[k_] = integration_cites.integrer(v_, bib, j_int, obj_.get('id', '') if isinstance(obj_, dict) else '')
+    print(len([x for x in j_int if x[0] != 'ERREUR']), 'citations intégrées à la phrase ;', len([x for x in j_int if x[0] == 'ERREUR']), 'erreurs d\'intégration')
+    for x_ in j_int:
+        if x_[0] == 'ERREUR':
+            print('INTEGRATION', x_)
+    import json as _json
+    _json.dump(j_int, open('/tmp/integration_cites.json', 'w'), ensure_ascii=False, indent=0)
     # accord du verbe avec le nombre d'auteurs cités (« comme le rappellent Smith (1776) » → « rappelle »)
     import accords_cites
     n_acc = []

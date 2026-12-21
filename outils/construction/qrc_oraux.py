@@ -38,9 +38,24 @@ def appliquer(arbres):
         if ident in vus:
             raise SystemExit(f'qrc_oraux : identifiant en double {ident}')
         vus.add(ident)
+        # identifiant à cinq niveaux (« 5.1.2.3.2 ») : QRC placée en fin de la partie désignée (demande de l'auteur, 21 décembre 2026)
+        num_partie = None
+        if pid.count('.') == 4:
+            pid, num_partie = pid.rsplit('.', 1)
+            num_partie = int(num_partie)
         if pid not in pages:
             raise SystemExit(f'qrc_oraux : page {pid} introuvable ({ident})')
         p = pages[pid]
+        if num_partie is not None:
+            if num_partie > len(p['parties']):
+                raise SystemExit(f'qrc_oraux : partie {pid}.{num_partie} introuvable ({ident})')
+            part = p['parties'][num_partie - 1]
+            if '\\begin{retenir}' in part[1]:
+                i = part[1].find('\\begin{retenir}')
+                part[1] = part[1][:i] + _bloc(ident, titre, texte) + '\n' + part[1][i:]
+            else:
+                part[1] = part[1].rstrip() + '\n\n' + _bloc(ident, titre, texte)
+            continue
         attendu = TITRES_ATTENDUS.get(pid)
         if attendu and attendu not in p['titre']:
             raise SystemExit(f'qrc_oraux : la page {pid} est « {p["titre"]} », et non « {attendu} »')
