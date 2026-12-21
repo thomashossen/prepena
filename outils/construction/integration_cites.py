@@ -24,12 +24,12 @@ exemple notamment aussi également ainsi""".split())
 # noms qui annoncent une apposition (« pour le cabinet X », « le baromètre X ») : la citation est déjà intégrée
 APPOSITION = set("""cabinet institut office baromètre agence site journal quotidien hebdomadaire revue magazine ministère observatoire
 économiste économistes sociologue sociologues historien historienne historiens philosophe auteur auteurs chercheur chercheurs chercheuse
-think-tank organisme association fédération syndicat groupe fondation plateforme laboratoire statisticien statisticiens démographe juriste
+think-tank organisme association fédération syndicat groupe fondation laboratoire statisticien statisticiens démographe juriste
 politiste anthropologue géographe psychologue mathématicien physicien écrivain romancier banquier ingénieur assureur cabinets médecin penseur
 physiocrate rapporteur rapporteure président présidente ministre député députée sénateur sénatrice gouverneur gouverneure directeur directrice
-institutions organisations recherche think-tanks""".split())
+recherche think-tanks""".split())
 # noms qui n'annoncent une apposition que s'ils précèdent immédiatement la citation (« par le règlement X »)
-APPOSITION_DERNIER = set("""rapport étude enquête ouvrage note règlement directive loi décret traité ordonnance arrêté code programme
+APPOSITION_DERNIER = set("""institutions organisations plateforme rapport étude enquête ouvrage note règlement directive loi décret traité ordonnance arrêté code programme
 centre service commission conseil autorité cour fonds sondage blog média travaux livre article""".split())
 
 ARTICLES = {}      # rempli par la table plus bas : auteur institutionnel → article (« l' », « la », « le », « les », « »)
@@ -37,6 +37,12 @@ INTROS = ["d'après {a}", "selon {a}", "comme l'indique {a}", "comme le rapporte
 INTROS_THEORIE = ["selon {a}", "comme l'explique {a}", "d'après {a}", "comme le montre {a}"]
 
 ARTICLES.update({
+    'La Lettre Vernimmen': '',
+    'Norges Bank': 'la',
+    'BOFiP-Impôts': 'le',
+    'URSSAF': "l'",
+    'Climate Action 100+': '',
+    'Eurofound': '',
     'Communautés européennes': 'les',
     'Santander': '',
     'Défenseur des droits': 'le',
@@ -188,7 +194,33 @@ SPECIAUX = [
     ("Le \\og colbertisme high-tech\\fg{} [\\cite{Cohen1992}] a favorisé",
      "Le \\og colbertisme high-tech\\fg{}, selon l'expression de \\cite{Cohen1992}, a favorisé"),
     ("vérifie [\\cite{Nanterre2019}]:", "vérifie la relation suivante, que présente \\cite{Nanterre2019}:"),
+    ("le règlement européen relatif au système européen des comptes \\cite{UE2013SEC2010} considère",
+     "le règlement européen relatif au système européen des comptes, adopté par le \\cite{UE2013SEC2010}, considère"),
+    ("actionnaire majoritaire \\cite{Decret2012Remunerations} a rendu",
+     "actionnaire majoritaire, par un décret publié par \\cite{Decret2012Remunerations}, a rendu"),
+    ("la directive de 2022 sur des salaires minimaux adéquats \\cite{Directive2022SalairesMinimaux} incite",
+     "la directive de 2022 sur des salaires minimaux adéquats, adoptée par le \\cite{Directive2022SalairesMinimaux}, incite"),
+    ("Le règlement européen sur le travail forcé \\cite{UE2024TravailForce} prévoit",
+     "Le règlement européen sur le travail forcé, publié par l'\\cite{UE2024TravailForce}, prévoit"),
+    ("en 2027 \\cite{CE2026AutomneFrance} relèvent", "en 2027, selon la \\cite{CE2026AutomneFrance}, relèvent"),
+    ("mise en évidence de l'effet \\cite{OpenEditions2013},",
+     "mise en évidence de l'effet Penrose, que décrit \\cite{OpenEditions2013},"),
+    ("plusieurs années par le baromètre \\cite{FAIR2025barometre}.",
+     "plusieurs années par le baromètre de la finance solidaire que publie, avec FAIR, \\cite{FAIR2025barometre}."),
+    ("keynésienne -- pour laquelle \\cite{Keynes1936} définit",
+     "keynésienne -- dans laquelle \\cite{Keynes1936} définit"),
+    ("conduit par le groupe de recherche \\cite{Autonomy2023UK4DW},",
+     "conduit par le groupe de recherche Autonomy, dont \\cite{Autonomy2023UK4DW} présentent les résultats,"),
 ]
+# documents juridiques nommés juste avant la citation : « par la directive X » devient « par la directive publiée par l'X »
+LEGAL = {'règlement': 'publié', 'traité': 'publié', 'décret': 'publié', 'code': 'publié', 'directive': 'publiée', 'loi': 'publiée',
+         'ordonnance': 'publiée'}
+# noms suivis d'un auteur institutionnel : « les données X » devient « les données de X »
+DE_NOMS = set("données notations chiffres estimations statistiques projections prévisions calculs enquêtes".split())
+# mots qui, après la citation, montrent qu'elle est posée en incise au milieu de la phrase
+FIN_CHIFFRE = set("""euros dollars points pib heures ans emploi ajoutée disponible lucratif janvier février mars avril mai juin juillet août
+septembre octobre novembre décembre""".split())
+SUITE_INCISE = set("et ou mais alors puis tandis qui dont soit avant après contre".split())
 
 
 def _auteur(bib, k):
@@ -248,7 +280,9 @@ def _suspecte(avant, apres):
     """Citation posée en parenthèse : précédée d'un mot ordinaire, suivie d'une ponctuation ou de la fin."""
     if not re.match(r'\s*([,.;:)]|$|\\\\|\n)', apres):
         return False
-    ligne = re.split(r'\n\s*\n|\\item|\\par\b', avant)[-1]
+    ligne = re.split(r'\n\s*\n|\\item|\\par\b|\\footnote\{', avant)[-1]
+    if re.search(r'\\(begin|end|section|subsection|paragraph|textbf|label)\{[^}]*\}\s*$', ligne):
+        return False
     nu = re.sub(r'\\(emph|textit|textbf|og|fg)\b\{?', '', ligne)
     nu = re.sub(r'[{}]', '', nu).rstrip()
     if not nu or not re.search(r'[\wÀ-ÿ%»0-9’\']$', nu):
@@ -256,11 +290,13 @@ def _suspecte(avant, apres):
     mots = nu.split()
     d = mots[-1]
     dl = d.lower().strip('«»')
-    if dl in GOUVERNE or dl in INCISE or dl in APPOSITION or dl in APPOSITION_DERNIER or re.search(r"[’']$", d) or re.search(r"(’|')[\wÀ-ÿ-]+$", d):
+    if dl in GOUVERNE or dl in INCISE or dl in APPOSITION or dl in APPOSITION_DERNIER or re.search(r"[’']$", d) or re.search(r"(’|')[A-ZÀ-Ý][\wÀ-ÿ-]*$", d):
         return False
     if dl.endswith('ant') or (d[:1].isupper() and not d.isupper()):
         return False
     clause = re.split(r'[,.;:!?«»()]', nu)[-1].lower()
+    # « selon l'\cite{Y} » plus haut dans la proposition gouverne une autre citation
+    clause = re.sub(r"(selon|d’après|d'après|comme l[’']indique|comme le rapporte)\s+(l[’']|la |le |les )?\\cite\w+", ' ', clause)
     if re.search(r"(^|\s)(comme|selon|d’après|d'après|que|ainsi que|tel que|telle que)(\s|$)", clause) or re.search(r"(^|\s)qu[’']", clause):
         return False
     # apposition : « le groupe de recherche X », « par le rapporteur X » (nom d'annonce parmi les derniers mots, précédé d'un déterminant)
@@ -273,6 +309,10 @@ def _suspecte(avant, apres):
     return True
 
 
+def ic_institution(bib, k):
+    return _institution(_auteur(bib, k))
+
+
 def integrer(t, bib, journal, lieu=''):
     if '\\cite' not in t:
         return t
@@ -281,23 +321,63 @@ def integrer(t, bib, journal, lieu=''):
         if a_ in t:
             t = t.replace(a_, b_)
             journal.append((lieu, 'spécial', a_[:80], b_[:80]))
+    # redondance : « selon l'INSEE, … \cite{X} » devient « selon l'\cite{X}, … »
+    for k_ in sorted(set(re.findall(r'\\cite\{([^},]+)\}', t))):
+        nom_ = _auteur(bib, k_).strip('{}').split(' and ')[0].split(',')[0].strip()
+        if not nom_ or len(nom_) < 3:
+            continue
+        motif = re.compile(r"(selon|d’après|d'après)(\s+)(l[’']|la |le |les )?" + re.escape(nom_) + r"\b((?:[^.;!?]|\.(?=\d))*?)\s*\\cite\{" + re.escape(k_) + r"\}")
+        m_ = motif.search(t)
+        if m_ and '\\cite' not in m_.group(4):
+            rempl = m_.group(1) + m_.group(2) + (m_.group(3) or '') + '\\cite{' + k_ + '}' + m_.group(4)
+            journal.append((lieu, k_, m_.group(0)[:90], rempl[:90]))
+            t = t[:m_.start()] + rempl + t[m_.end():]
     for m in CITE.finditer(t):
         if m.group(1):
             p, cles = 'p', m.group(1)
         else:
             p, cles = m.group(2), m.group(3)
         avant, apres = t[:m.start()], t[m.end():]
-        if ',' in cles:
-            k = cles.split(',')[0].strip()
-        else:
-            k = cles.strip()
-        if p == 'p':
-            # \citep : jamais de parenthèse ; retirer « ( » et « ) » qui l'entourent éventuellement
-            pass
-        elif not _suspecte(avant, apres):
-            continue
+        k = cles.split(',')[0].strip()
         debut = m.start()
-        # espace(s) et parenthèse ouvrante éventuelle avant la citation
+        mots_av = re.sub(r'[{}]', '', avant[-200:]).split()
+        dernier = mots_av[-1].lower() if mots_av else ''
+        mot_suiv = (re.match(r'\s*([\wÀ-ÿ’\']+)', apres) or [None, ''])[1].lower() if re.match(r'\s*[a-zà-ÿ]', apres) else ''
+        art = None
+        if p != 'p' and (dernier in LEGAL or dernier in DE_NOMS) and ic_institution(bib, k):
+            try:
+                art = _article(bib, k)
+            except KeyError as ex:
+                journal.append(('ERREUR', lieu, str(ex)))
+                continue
+        # « par la directive \cite{X} » : document juridique nommé juste avant la citation
+        if p != 'p' and dernier in LEGAL and art is not None and re.match(r'\s*([,.;:)}]|--|$)', apres):
+            pref = {'': '', "l'": "l'", 'la': 'la ', 'le': 'le ', 'les': 'les '}[art]
+            nouveau = f" {LEGAL[dernier]} par {pref}\\cite{{{cles}}}"
+            coupe = pos + re.search(r'\s*$', t[pos:debut]).start()
+            journal.append((lieu, k, t[max(0, coupe - 90):coupe].replace('\n', ' '), nouveau))
+            sortie.append(t[pos:coupe] + nouveau)
+            pos = m.end(); n += 1
+            continue
+        # « les données \cite{X} suggèrent » : « les données de X »
+        if p != 'p' and dernier in DE_NOMS and art is not None:
+            nom0 = _auteur(bib, k).strip('{}')
+            de = {'': ("d'" if re.match(r'[AEIOUYÉÈaeiouyéè]', nom0) else 'de '), "l'": "de l'", 'la': 'de la ', 'le': 'du ', 'les': 'des '}[art]
+            nouveau = f" {de}\\cite{{{cles}}}"
+            coupe = pos + re.search(r'\s*$', t[pos:debut]).start()
+            journal.append((lieu, k, t[max(0, coupe - 90):coupe].replace('\n', ' '), nouveau))
+            sortie.append(t[pos:coupe] + nouveau)
+            pos = m.end(); n += 1
+            continue
+        milieu = False
+        if p == 'p':
+            pass
+        elif _suspecte(avant, apres):
+            pass
+        elif mot_suiv in SUITE_INCISE and (re.search(r'\d', dernier) or dernier.strip('~') in FIN_CHIFFRE) and _suspecte(avant, ', ' + apres):
+            milieu = True
+        else:
+            continue
         mm = re.search(r'\s*\(?\s*$', t[pos:debut])
         coupe = pos + mm.start() if mm else debut
         fin = m.end()

@@ -525,6 +525,10 @@ SUBSTITUER.append(('6.3.3.3', r"Le FMI, institution centrale du système présen
 
 # ---------------------------------------------------------------------------------------------------------------
 
+# Lot du 21 décembre 2026 (après-midi) : 5.1.3.1 et 5.1.3.2 (TEE, TES, révisions, iPhone), dans etoffage_513
+import etoffage_513 as _e513
+_e513.ajouter(AJOUTS, SUBSTITUER, FUSIONS)
+
 _BLOC_PROP = re.compile(r'\\begin\{proposition\}.*?\\end\{proposition\}\s*(?:\\begin\{proof\}.*?\\end\{proof\})?', re.S)
 _BLOC_FOCUS = re.compile(r'\\begin\{focus\}.*?\\end\{focus\}', re.S)
 
@@ -652,6 +656,7 @@ def appliquer(arbres):
             raise ValueError(f"étoffage : fragment introuvable en {pid} : {ancien[:60]}")
     for pid, debut, ordre in ORDRE:
         _reordonner(_partie(pages[pid], debut), ordre, pid, debut)
+    _e513.fusionner_parties(pages)
     for pid, debut, groupes in FUSIONS:
         _fusionner(_partie(pages[pid], debut), groupes, pid, debut)
     return arbres

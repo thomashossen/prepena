@@ -420,7 +420,7 @@ QRC_CH5 = [
     ('5.1.4.3', 'oral-5-1-4-3-pouvoir-achat', 'Le pouvoir d’achat : instrument ou objectif de la politique économique ?', POUVOIR_ACHAT),
     ('5.2.2.1.1', 'oral-5-2-1-1-pib-potentiel', 'Définition et intérêt du concept de PIB potentiel', PIB_POTENTIEL),
     ('5.2.1.3', 'oral-5-2-1-3-connaissance-croissance', 'En quoi la connaissance est-elle un moteur de la croissance économique ?', CONNAISSANCE),
-    ('5.2.2.3', 'oral-5-2-2-3-crise-petroliere-1973', 'Qu’a-t-on appris de la crise pétrolière de 1973 ?', CHOC_1973),
+    ('5.2.2.3|Le système de Bretton Woods, qui assurait', 'oral-5-2-2-3-crise-petroliere-1973', 'Qu’a-t-on appris de la crise pétrolière de 1973 ?', CHOC_1973),
     ('5.2.2.3', 'oral-5-2-2-3-economie-de-guerre', 'Quelles sont les caractéristiques d’une économie de guerre ?', ECO_GUERRE),
     ('5.2.3.1', 'oral-5-2-3-1-stagnation-seculaire', 'Le concept de « stagnation séculaire »', STAGNATION),
     ('5.2.3.1', 'oral-5-2-3-1-crises-repartition-revenus', 'Les crises trouvent-elles leur origine dans la répartition des revenus ?', CRISES_REPARTITION),
