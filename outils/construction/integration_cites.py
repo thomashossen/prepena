@@ -37,6 +37,7 @@ INTROS = ["d'après {a}", "selon {a}", "comme l'indique {a}", "comme le rapporte
 INTROS_THEORIE = ["selon {a}", "comme l'explique {a}", "d'après {a}", "comme le montre {a}"]
 
 ARTICLES.update({
+    'Communautés européennes': 'les',
     'Santander': '',
     'Défenseur des droits': 'le',
     'Centre Inffo': 'le',

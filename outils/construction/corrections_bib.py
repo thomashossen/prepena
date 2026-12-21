@@ -5388,3 +5388,28 @@ NOUVELLES.update({
         'title': 'La confirmation du gel du point d’indice plombe un peu plus le climat social dans la fonction publique', 'howpublished': 'Acteurs publics, 18 septembre 2026',
         'note': '\\url{https://acteurspublics.fr/articles/la-confirmation-du-gel-du-point-dindice-plombe-un-peu-plus-le-climat-dans-la-fonction-publique/}'},
 })
+
+# 5.2.2.3.3 étoffée (21 décembre 2026)
+NOUVELLES.update({
+    'Gerbet2003Ratification': {'type': 'misc', 'author': 'Gerbet, Pierre', 'year': '2003', 'title': 'Une ratification difficile',
+        'howpublished': 'Centre virtuel de la connaissance sur l’Europe (CVCE)',
+        'note': '\\url{https://www.cvce.eu/content/publication/2003/10/16/a6cda0c1-d0cb-489e-8bed-e31a522724e5/publishable_fr.pdf}'},
+    'CE1993SME': {'type': 'misc', 'author': '{Communautés européennes}', 'year': '1993',
+        'title': 'Communiqué des ministres des Finances et des gouverneurs des banques centrales des États membres de la CE sur le SME (2 août 1993)',
+        'howpublished': 'Bulletin des Communautés européennes, 1993, n° 7/8, p. 22, document reproduit par le CVCE',
+        'note': '\\url{https://webintra.cvce.eu/content/prepublication/2005/9/8/742e5976-1e40-4e37-affa-e463f007d53c/publishable_fr.pdf}'},
+    'UE1998Conversion': {'type': 'misc', 'author': '{Conseil de l’Union européenne}', 'year': '1998',
+        'title': 'Règlement (CE) n° 2866/98 du Conseil du 31 décembre 1998 concernant les taux de conversion entre l’euro et les monnaies des États membres adoptant l’euro',
+        'howpublished': 'Journal officiel des Communautés européennes, L 359, 31 décembre 1998, p. 1-2',
+        'note': '\\url{https://eur-lex.europa.eu/eli/reg/1998/2866/oj}'},
+    'Dares2000RTT': {'type': 'misc', 'author': '{Dares}', 'year': '2000',
+        'title': 'Les conventions de réduction du temps de travail de 1998 à 2000 : embaucher, maintenir les rémunérations, se réorganiser',
+        'howpublished': 'Premières synthèses, n° 45.2, novembre 2000',
+        'note': '\\url{https://www.dares.travail-emploi.gouv.fr/sites/default/files/adf7b419e8c71db37c9365a1f611591b/Dares_Les%20conventions%20de%20r%C3%A9duction%20du%20temps%20de%20travail%20de%201998%20%C3%A0%202000%20embaucher%2C%20maintenir%20les%20r%C3%A9mun%C3%A9rations%2C%20se%20r%C3%A9organiser%20.pdf}'},
+    'LoiAubry2Art19': {'type': 'misc', 'author': '{Légifrance}', 'year': '2000',
+        'title': 'Loi n° 2000-37 du 19 janvier 2000 relative à la réduction négociée du temps de travail',
+        'note': '\\url{https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000001905388}'},
+    'ViePublique2017LF2018': {'type': 'misc', 'author': '{Vie publique}', 'year': '2017', 'title': 'Loi du 30 décembre 2017 de finances pour 2018',
+        'howpublished': 'Panorama des lois',
+        'note': '\\url{https://www.vie-publique.fr/loi/20779-budget-projet-de-loi-de-finances-pour-2018}'},
+})

@@ -403,7 +403,7 @@ En conclusion, les mécanismes de marché peuvent, dans certaines limites et sou
 QRC_CH5 = [
     ('5.1.1.1', 'oral-5-1-1-1-comptabilite-nationale', 'La comptabilité nationale fournit-elle une représentation et une mesure satisfaisantes de l’activité économique ?', COMPTA_NAT),
     ('5.1.1.2', 'oral-5-1-1-2-indicateurs-bien-etre', 'Quels indicateurs synthétiques pour mesurer le bien-être ?', BIEN_ETRE),
-    ('5.1.2.3.2', 'oral-5-1-1-3-trente-glorieuses', 'Les Trente Glorieuses, une période ou un mythe ?', TRENTE_GLORIEUSES),
+    ('5.2.2.3.2', 'oral-5-1-1-3-trente-glorieuses', 'Les Trente Glorieuses, une période ou un mythe ?', TRENTE_GLORIEUSES),
     ('5.1.1.3', 'oral-5-1-1-3-taille-pays-croissance', 'Taille des pays et croissance économique', TAILLE_PAYS),
     ('5.1.2.1.2', 'oral-5-1-2-1-heriter-en-france', 'Hériter en France', HERITER),
     ('5.1.2.1', 'oral-5-1-2-1-lutte-pauvrete', 'Quelle politique de lutte contre la pauvreté ?', PAUVRETE),
@@ -418,7 +418,7 @@ QRC_CH5 = [
     ('5.1.4.2', 'oral-5-1-4-2-theories-investissement', 'Comment la théorie économique explique-t-elle les comportements d’investissement des agents économiques ?', INVEST_THEORIE),
     ('5.1.4.3', 'oral-5-1-4-3-a-qui-profite-deflation', 'À qui profite la déflation ?', DEFLATION),
     ('5.1.4.3', 'oral-5-1-4-3-pouvoir-achat', 'Le pouvoir d’achat : instrument ou objectif de la politique économique ?', POUVOIR_ACHAT),
-    ('5.2.1.1', 'oral-5-2-1-1-pib-potentiel', 'Définition et intérêt du concept de PIB potentiel', PIB_POTENTIEL),
+    ('5.2.2.1.1', 'oral-5-2-1-1-pib-potentiel', 'Définition et intérêt du concept de PIB potentiel', PIB_POTENTIEL),
     ('5.2.1.3', 'oral-5-2-1-3-connaissance-croissance', 'En quoi la connaissance est-elle un moteur de la croissance économique ?', CONNAISSANCE),
     ('5.2.2.3', 'oral-5-2-2-3-crise-petroliere-1973', 'Qu’a-t-on appris de la crise pétrolière de 1973 ?', CHOC_1973),
     ('5.2.2.3', 'oral-5-2-2-3-economie-de-guerre', 'Quelles sont les caractéristiques d’une économie de guerre ?', ECO_GUERRE),
