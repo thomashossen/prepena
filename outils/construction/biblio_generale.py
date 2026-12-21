@@ -127,6 +127,23 @@ def ecrire(base, ecrire_fichier, page_simple, entrees_cours=None, refs_annales=(
             it['tri'] = (tete, an, len(L), L)
             if not it['id'].startswith('ref-ann-'):
                 forcees[it['id'][4:]] = L
+    # lettres des notices juridiques des corrigés (« Légifrance », « Union européenne ») : transmises à droit_sources
+    # (lettres_annales.json), pour que les corrigés citent ces textes avec la même lettre (21 décembre 2026)
+    lettres_ann = {}
+    for (_, an), its in groupes.items():
+        for it in its:
+            if it['aat'] and it['aat'][0] in ('legifrance', 'unioneuropeenne') and len(its) > 1:
+                m_ = re.search(r'\((\d{4})([a-z]{0,2})[,)]', BeautifulSoup(it['h'], 'html.parser').get_text(' '))
+                if m_ and m_.group(2):
+                    lettres_ann[f"{it['aat'][0]}|{an}|{it['aat'][3][:80]}"] = m_.group(2)
+    f_ann = os.path.join(ICI, 'lettres_annales.json')
+    try:
+        avant_ann = json.load(open(f_ann, encoding='utf-8'))
+    except (OSError, ValueError):
+        avant_ann = None
+    if avant_ann != lettres_ann:
+        json.dump(lettres_ann, open(f_ann, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
+        print('lettres APA des notices juridiques des corrigés modifiées (lettres_annales.json) : relancer construire.py')
     try:
         avant = json.load(open(LETTRES, encoding='utf-8'))
     except (OSError, ValueError):

@@ -703,14 +703,95 @@ AUTRES = [
 ]
 
 
+_RE_FR = re.compile(r'^(?P<t>.+?)\.\s*\((?P<a>\d{4})\)\.\s*(?:Journal officiel de la République française|Légifrance)\.?\s*(?P<r>.*)$')
+_RE_UE = re.compile(r'^(?P<t>.+?)\.\s*\((?P<a>\d{4})\)\.\s*(?P<j>Journal officiel de l’Union européenne|Journal officiel des Communautés européennes)(?P<n>, [^.]+)?\.\s*(?P<r>.*)$')
+
+
+# Titres complets des textes de l'Union (demande de l'auteur, 21 décembre 2026, 13 h 48 et 13 h 54), relevés sur EUR-Lex
+# ou repris des notices du cours.
+TITRES_UE = {
+    '952/2013': 'Règlement (UE) n° 952/2013 du Parlement européen et du Conseil du 9 octobre 2013 établissant le code des douanes de l’Union',
+    '2021/691': 'Règlement (UE) 2021/691 du Parlement européen et du Conseil du 28 avril 2021 relatif au Fonds européen d’ajustement à la mondialisation en faveur des travailleurs licenciés (FEM) et abrogeant le règlement (UE) n° 1309/2013',
+    '2016/1037': 'Règlement (UE) 2016/1037 du Parlement européen et du Conseil du 8 juin 2016 relatif à la défense contre les importations qui font l’objet de subventions de la part de pays non membres de l’Union européenne',
+    '2022/2560': 'Règlement (UE) 2022/2560 du Parlement européen et du Conseil du 14 décembre 2022 relatif aux subventions étrangères faussant le marché intérieur',
+    '2024/1252': 'Règlement (UE) 2024/1252 du Parlement européen et du Conseil du 11 avril 2024 établissant un cadre visant à garantir un approvisionnement sûr et durable en matières premières critiques',
+    '2023/2675': 'Règlement (UE) 2023/2675 du Parlement européen et du Conseil du 22 novembre 2023 relatif à la protection de l’Union et de ses États membres contre la coercition économique exercée par des pays tiers',
+    '2408/92': 'Règlement (CEE) n° 2408/92 du Conseil du 23 juillet 1992 concernant l’accès des transporteurs aériens communautaires aux liaisons aériennes intracommunautaires',
+    '1008/2008': 'Règlement (CE) n° 1008/2008 du Parlement européen et du Conseil du 24 septembre 2008 établissant des règles communes pour l’exploitation de services aériens dans la Communauté',
+    '261/2004': 'Règlement (CE) n° 261/2004 du Parlement européen et du Conseil du 11 février 2004 établissant des règles communes en matière d’indemnisation et d’assistance des passagers en cas de refus d’embarquement et d’annulation ou de retard important d’un vol',
+    '2022/1925': 'Règlement (UE) 2022/1925 du Parlement européen et du Conseil du 14 septembre 2022 relatif aux marchés contestables et équitables dans le secteur numérique (règlement sur les marchés numériques)',
+    '2022/2065': 'Règlement (UE) 2022/2065 du Parlement européen et du Conseil du 19 octobre 2022 relatif à un marché unique des services numériques (règlement sur les services numériques)',
+    '2024/1689': 'Règlement (UE) 2024/1689 du Parlement européen et du Conseil du 13 juin 2024 établissant des règles harmonisées concernant l’intelligence artificielle (règlement sur l’intelligence artificielle)',
+    '2019/452': 'Règlement (UE) 2019/452 du Parlement européen et du Conseil du 19 mars 2019 établissant un cadre pour le filtrage des investissements directs étrangers dans l’Union',
+    '2016/679': 'Règlement (UE) 2016/679 du Parlement européen et du Conseil du 27 avril 2016 relatif à la protection des personnes physiques à l’égard du traitement des données à caractère personnel et à la libre circulation de ces données (règlement général sur la protection des données)',
+    '2020/852': 'Règlement (UE) 2020/852 du Parlement européen et du Conseil du 18 juin 2020 sur l’établissement d’un cadre visant à favoriser les investissements durables',
+    '2022/2464': 'Directive (UE) 2022/2464 du Parlement européen et du Conseil du 14 décembre 2022 modifiant le règlement (UE) n° 537/2014 et les directives 2004/109/CE, 2006/43/CE et 2013/34/UE en ce qui concerne la publication d’informations en matière de durabilité par les entreprises',
+    '2019/2088': 'Règlement (UE) 2019/2088 du Parlement européen et du Conseil du 27 novembre 2019 sur la publication d’informations en matière de durabilité dans le secteur des services financiers',
+    '2017/2394': 'Règlement (UE) 2017/2394 du Parlement européen et du Conseil du 12 décembre 2017 sur la coopération entre les autorités nationales chargées de veiller à l’application de la législation en matière de protection des consommateurs',
+    '2022/720': 'Règlement (UE) 2022/720 de la Commission du 10 mai 2022 concernant l’application de l’article 101, paragraphe 3, du traité sur le fonctionnement de l’Union européenne à des catégories d’accords verticaux et de pratiques concertées',
+    '2023/1781': 'Règlement (UE) 2023/1781 du Parlement européen et du Conseil du 13 septembre 2023 établissant un cadre de mesures pour renforcer l’écosystème européen des semi-conducteurs (règlement sur les semi-conducteurs)',
+    '2024/1781': 'Règlement (UE) 2024/1781 du Parlement européen et du Conseil du 13 juin 2024 établissant un cadre pour la fixation des exigences en matière d’écoconception applicables aux produits durables',
+    '2003/87/CE': 'Directive 2003/87/CE du Parlement européen et du Conseil du 13 octobre 2003 établissant un système d’échange de quotas d’émission de gaz à effet de serre dans la Communauté',
+    '2023/2413': 'Directive (UE) 2023/2413 du Parlement européen et du Conseil du 18 octobre 2023 modifiant la directive (UE) 2018/2001, le règlement (UE) 2018/1999 et la directive 98/70/CE en ce qui concerne la promotion de l’énergie produite à partir de sources renouvelables',
+    '575/2013': 'Règlement (UE) n° 575/2013 du Parlement européen et du Conseil du 26 juin 2013 concernant les exigences prudentielles applicables aux établissements de crédit et aux entreprises d’investissement',
+    '139/2004': 'Règlement (CE) n° 139/2004 du Conseil du 20 janvier 2004 relatif au contrôle des concentrations entre entreprises',
+    '2024/2754': 'Règlement d’exécution (UE) 2024/2754 de la Commission du 29 octobre 2024 instituant un droit compensateur définitif sur les importations de véhicules électriques à batterie neufs conçus pour le transport de personnes originaires de la République populaire de Chine',
+}
+TITRES_UE['2013/952'] = TITRES_UE['952/2013']   # _ue() écrivait « n° 2013/952 » : numéro inversé
+TITRES_UE['2013/575'] = TITRES_UE['575/2013']
+
+
+def _reformer(notice):
+    """Auteur institutionnel en tête de notice (demande de l'auteur, 21 décembre 2026, 13 h 42 à 13 h 54) : « Légifrance »
+    pour les textes français, « Union européenne » pour ceux de l'Union, le titre complet du texte venant ensuite."""
+    m = _RE_FR.match(notice)
+    if m:
+        return f"Légifrance. ({m['a']}). {m['t']}." + (f" {m['r']}" if m['r'] else '')
+    m = _RE_UE.match(notice)
+    if m:
+        t = m['t']
+        num = re.search(r'(\d{2,4}/\d+(?:/CE)?)', t)
+        if num and num.group(1) in TITRES_UE:
+            t = TITRES_UE[num.group(1)]
+        return f"Union européenne. ({m['a']}). {t}. {m['j']}{m['n'] or ''}." + (f" {m['r']}" if m['r'] else '')
+    return notice
+
+
+def _notice_article(code, art, lid):
+    # trait d'union insécable dans le numéro : la typographie des notices change sinon « 121-2 » en intervalle « 121–2 »
+    return f"Légifrance. (2026). {art.replace('-', '\u2011')} du {code[0].lower() + code[1:]}. {LEGI}{lid}"
+
+
+def _cle_lettre(n):
+    """Clef commune avec biblio_generale.aat : auteur, année et début du titre réduits à leurs lettres et chiffres."""
+    import unicodedata
+    m = re.match(r'^(Légifrance|Union européenne)\. \((\d{4})\)\. (.*?)(?:\s+https?://\S+)?$', n)
+    if not m:
+        return None
+    red = lambda t: re.sub(r'[^a-z0-9]+', '', unicodedata.normalize('NFKD', t.lower()).encode('ascii', 'ignore').decode())
+    return f"{red(m.group(1))}|{m.group(2)}|{red(m.group(3))[:80]}"
+
+
+def _avec_lettre(n):
+    """Lettre a, b… attribuée par la bibliographie générale (lettres_annales.json), qui classe ensemble les notices du
+    cours et des corrigés de même auteur et de même année ; sans lettre tant que le fichier n'existe pas."""
+    import json, os
+    try:
+        lettres = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lettres_annales.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        return n
+    l = lettres.get(_cle_lettre(n) or '')
+    return re.sub(r'^(Légifrance|Union européenne)\. \((\d{4})\)', lambda m: f"{m.group(1)}. ({m.group(2)}{l})", n) if l else n
+
+
 def notices(cle, phrases):
     """Notices des textes cités par les phrases ajoutées à un corrigé : articles de codes (Légifrance), puis autres textes."""
-    # trait d'union insécable dans le numéro : la typographie des notices change sinon « 121-2 » en intervalle « 121–2 »
-    out = [f"{art.replace('-', '\u2011')} du {code[0].lower() + code[1:]}. (2026). Légifrance. {LEGI}{lid}" for code, art, lid in ARTICLES.get(cle, [])]
+    out = [_avec_lettre(_notice_article(code, art, lid)) for code, art, lid in ARTICLES.get(cle, [])]
     texte = ' '.join(phrases)
     for motif, notice in AUTRES:
-        if re.search(motif, texte) and notice not in out:
-            out.append(notice)
+        n = _avec_lettre(_reformer(notice))
+        if re.search(motif, texte) and n not in out:
+            out.append(n)
     return out
 
 
@@ -719,41 +800,102 @@ def _plat(h):
     return re.sub(r'\s+', ' ', t).strip()
 
 
+_PREFIXE = re.compile(r'^(Légifrance|Union européenne)\.?\s*\(\d{4}[a-z]{0,2}\)\.\s*')
+
+
 def _ancre(notice_texte):
     """Motif qui repère, dans le texte du corrigé, le passage renvoyant à cette notice (None si la notice n'est pas juridique)."""
-    m = re.match(r'Article ((?:[LRD]\. )?\S+(?: (?:bis|ter|quater|sexies|terdecies[-‑]0|[A-Z]{1,2}))*) du code ', notice_texte)
+    t0 = _PREFIXE.sub('', notice_texte)
+    m = re.match(r'Article ((?:[LRD]\. )?\S+(?: (?:bis|ter|quater|sexies|terdecies[-‑]0|[A-Z]{1,2}))*) du code ', t0)
     if m:
         num = re.escape(m.group(1).replace('\u2011', '-').replace('–', '-')).replace(r'\ ', r'\s').replace(r'\-', '[-‑–]')
         return r'\barticles?\s' + num + r'(?![\w-])'
     norme = lambda t: re.sub(r'\.?\s*\(', ' (', t)[:40]
     for motif, notice in AUTRES:
-        if norme(_plat(notice)) == norme(notice_texte):
+        if norme(_PREFIXE.sub('', _plat(_reformer(notice)))) == norme(t0):
             return motif
     return None
 
 
+# Intitulés abrégés qui suivent le nom d'un texte dans les corrigés (« article 127 du traité sur le fonctionnement de
+# l'Union européenne », « règlement (UE) 2022/1925 sur les marchés numériques ») : la mention « accessible sur… »
+# se place après eux pour ne pas couper le nom du texte.
+SUFFIXES = sorted([
+    'sur le fonctionnement de l’Union européenne', 'sur l’Union européenne',
+    'relatif à la protection contre la coercition économique',
+    'relative à la lutte contre le gaspillage et à l’économie circulaire',
+    'sur l’écoconception des produits durables', 'portant statut de la coopération',
+    'relative à l’industrie verte', 'sur la coopération entre autorités de protection des consommateurs',
+    'de la Commission', 'sur les marchés numériques', 'sur les services numériques', 'sur l’intelligence artificielle',
+    'sur la publication d’informations en matière de durabilité dans le secteur financier',
+    'relatif à la défense contre les importations qui font l’objet de subventions',
+    'sur les matières premières critiques', 'sur les semi-conducteurs',
+    'portant lutte contre le dérèglement climatique et renforcement de la résilience face à ses effets',
+    'portant lutte contre le dérèglement climatique', 'sur les énergies renouvelables',
+], key=len, reverse=True)
+
+
 def lier(corps, bib, n):
-    """Rend cliquable, dans le corrigé, le premier renvoi à chaque texte juridique de la bibliographie, pour que la notice
-    soit citée comme les autres (une référence non citée est retirée de la bibliographie du corrigé)."""
+    """Rattache, dans le corrigé, le premier renvoi à chaque texte juridique de la bibliographie à sa notice. Pour les
+    textes français et ceux de l'Union (21 décembre 2026, 13 h 42 à 13 h 54), le nom du texte reste dans la phrase et
+    il est suivi de « accessible sur Légifrance (année) » ou de « accessible sur le Journal officiel de l'Union
+    européenne (année) », seule la clef étant cliquable ; pour les autres textes, le renvoi lui-même devient cliquable.
+    Une référence non citée est retirée de la bibliographie du corrigé."""
+    morceaux = re.split(r'(<a\b[^>]*>.*?</a>|<[^>]+>)', corps, flags=re.S)
+    insertions = {}
     for i, h in enumerate(bib, 1):
-        motif = _ancre(_plat(h))
+        t = _plat(h)
+        motif = _ancre(t)
         if not motif or f'href="#bib-{n}-{i}"' in corps:
             continue
-        morceaux = re.split(r'(<a\b[^>]*>.*?</a>|<[^>]+>)', corps, flags=re.S)
+        mlab = re.match(r'^(Légifrance|Union européenne)\.?\s*\((\d{4}[a-z]{0,2})\)', t)
+        ma = re.match(r'^(?:Légifrance|Union européenne)\.?\s*\(\d{4}[a-z]{0,2}\)\.\s*Article .*? du (code [^.]*)\.', t)
         for j, m in enumerate(morceaux):
             if m.startswith('<'):
                 continue
             r = re.search(motif, m, flags=re.I)
-            if r:
+            if not r and ma and motif.startswith(r'\barticles?\s'):
+                # article cité dans une énumération (« articles L. 4121-1 et L. 4121-2 du code du travail »)
+                r = re.search(r'(?:(?<=\set\s)|(?<=,\s))' + motif[len(r'\barticles?\s'):], m)
+            if not r:
+                continue
+            if not mlab:
                 deb = r.start()
                 avant = re.search(r'(?:règlement|directive)(?: d’exécution)?(?: \((?:UE|CE|CEE)\))?(?: n°)?\s*$', m[:deb], flags=re.I)
                 if avant and re.match(r'[\d/]+(?:/CE)?$', r.group(0)):
                     deb = avant.start()
                 morceaux[j] = m[:deb] + f'<a class="cite" href="#bib-{n}-{i}">{m[deb:r.end()]}</a>' + m[r.end():]
-                corps = ''.join(morceaux)
                 break
-            if False:
-                morceaux[j] = m[:r.start()] + f'<a class="cite" href="#bib-{n}-{i}">{r.group(0)}</a>' + m[r.end():]
-                corps = ''.join(morceaux)
-                break
-    return corps
+            fin = r.end()
+            reste = m[fin:]
+            if ma:
+                mm = re.match(r'(?:(?:\s*,\s*|\s+et\s+)(?:[LRD]\.\s?)?\d[\d‑–-]*(?:\s(?:bis|ter|quater|sexies|[A-Z]{1,2}))*)*\s+du\s+'
+                              + re.escape(ma.group(1)), reste, flags=re.I)
+            else:
+                mm = re.match(r'(?:\s+de\s+l[’\']Union\s+européenne)?(?:\s+(?:du|des)\s+\d{1,2}(?:er)?\s+[a-zéû]+\s+\d{4})?', reste)
+            if mm:
+                fin += mm.end()
+            # intitulé abrégé qui fait partie du nom du texte : la mention « accessible sur… » vient après lui
+            ms = re.match(r',?\s+(?:' + '|'.join(re.escape(x) for x in SUFFIXES) + ')', m[fin:])
+            if ms:
+                fin += ms.end()
+            insertions.setdefault((j, fin), []).append((i, mlab.group(1), mlab.group(2)))
+            break
+    for (j, fin), items in sorted(insertions.items(), key=lambda x: (x[0][0], -x[0][1])):
+        m = morceaux[j]
+        auteur = items[0][1]
+        if len(items) == 1:
+            lien = f'<a class="cite" href="#bib-{n}-{items[0][0]}">{auteur} ({items[0][2]})</a>'
+        else:
+            lien = auteur + ' (' + ', '.join(f'<a class="cite" href="#bib-{n}-{i}">{y}</a>' for i, _, y in items) + ')'
+        s_ = 's' if len(items) > 1 else ''
+        if auteur == 'Union européenne':
+            if len(items) == 1:
+                lien = f'<a class="cite" href="#bib-{n}-{items[0][0]}">Union européenne ({items[0][2]})</a>'
+            ins = f', accessible{s_} sur le Journal officiel de l’' + lien
+        else:
+            ins = f', accessible{s_} sur ' + lien
+        if not re.match(r'\s*(?:[,.;:)!?»]|$)', m[fin:]):
+            ins += ','
+        morceaux[j] = m[:fin] + ins + m[fin:]
+    return ''.join(morceaux)

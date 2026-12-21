@@ -56,7 +56,7 @@ GRAPHES = {
                           _p('C1', 'Prime $C_{1}', 1, 25, 0.5, 14), _p('C2', 'Prime $C_{2}', 1, 25, 0.5, 5)],
                          [{'x': 'K1', 'lab': '$K_{1}'}, {'x': 'K2', 'lab': '$K_{2}'}], 'Bear spread : call vendu au prix K1 et call acheté au prix K2', 'bear spread'),
     # IS/LM (5.5 à 5.11)
-    'df0ade4d8edb': ('islm', {'base': True, 'budget': [-7, 5], 'd': 0, 'labBudget': 'Position de la courbe IS (niveau de la demande)', 'aria': 'Équilibre IS/LM et les trois segments de la courbe LM'}),
+    'df0ade4d8edb': ('islm', {'base': True, 'budget': [-7.5, 6.5], 'd': 0, 'labBudget': 'Position de la courbe IS (niveau de la demande)', 'aria': 'Équilibre IS/LM et les trois segments de la courbe LM'}),
     'e9aa1ca9a28b': ('islm', {'budget': [0, 3], 'd': 2, 'labBudget': 'Ampleur de la relance budgétaire (déplacement de IS)', 'aria': 'Politique budgétaire expansionniste dans le modèle IS/LM'}),
     '918b4d37e2bf': ('islm', {'budget': [-3, 0], 'd': -2, 'labBudget': 'Ampleur de la restriction budgétaire (déplacement de IS)', 'aria': 'Politique budgétaire restrictive dans le modèle IS/LM'}),
     'db26c4afac93': ('islm', {'monnaie': [0, 3], 'c': 2, 'aria': 'Politique monétaire expansionniste dans le modèle IS/LM'}),

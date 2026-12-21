@@ -314,56 +314,78 @@
     dessiner(); relancer(zone, dessiner);
   };
 
-  /* ---------- IS/LM (IS : i = 10 + d − Y ; LM : trappe à i = 2, phase normale i = Y − c, cas classique Y = 8 + c) ---------- */
+  /* ---------- IS/LM (IS : i = 10 + d − Y ; LM : trappe à i = 2, phase normale i = Y − c, cas classique Y = 7 + c) ----------
+     Curseur « situation de départ » (21 décembre 2026) : il déplace IS avant la politique étudiée, pour partir de la trappe à
+     liquidité, de la phase normale ou du cas classique ; un déplacement de LM la translate parallèlement (même pente). */
   G.islm = function (zone, p) {
-    var cad = Cadre(zone), defs = [];
+    var cad = Cadre(zone), defs = [], V = 7;
+    var NOM = { trappe: 'trappe à liquidité', normal: 'phase « normale »', classique: 'cas classique' };
+    function IS(d) { return function (Y) { return 10 + d - Y; }; }
+    function LM(c) { return function (Y) { return Y <= 2 + c ? 2 : (Y <= V + c ? Y - c : NaN); }; }
+    function eq(d, c) {
+      var Y = (10 + d + c) / 2, i = (10 + d - c) / 2, reg = 'normal';
+      if (i < 2) { i = 2; Y = 8 + d; reg = 'trappe'; } else if (Y > V + c) { Y = V + c; i = 10 + d - Y; reg = 'classique'; }
+      return { Y: Y, i: i, reg: reg };
+    }
+    var depart = !p.base && (p.budget || p.monnaie);
+    if (depart) defs.push({ k: 'd0', lab: 'Situation de départ', min: -7.5, max: 6.5, step: 0.25, val: 0, f: function (x) { var e = eq(x, 0); return Math.abs(e.Y - V) < 1e-9 ? 'coude entre phase normale et cas classique' : (Math.abs(e.i - 2) < 1e-9 && e.reg === 'normal' ? 'coude entre trappe et phase normale' : NOM[e.reg]); } });
     if (p.budget) defs.push({ k: 'd', lab: p.labBudget || 'Politique budgétaire : déplacement de IS', min: p.budget[0], max: p.budget[1], step: 0.25, val: p.d || 0, f: function (x) { return (x > 0 ? '+' : '') + fr(x, 2); } });
     if (p.monnaie) defs.push({ k: 'c', lab: 'Politique monétaire : déplacement de LM', min: p.monnaie[0], max: p.monnaie[1], step: 0.25, val: p.c || 0, f: function (x) { return (x > 0 ? '+' : '') + fr(x, 2); } });
     var v = cad.curseurs(defs, dessiner);
-    function IS(d) { return function (Y) { return 10 + d - Y; }; }
-    function LM(c) { return function (Y) { return Y <= 2 + c ? 2 : (Y <= 8 + c ? Y - c : NaN); }; }
-    function eq(d, c) {
-      var Y = (10 + d + c) / 2, i = (10 + d - c) / 2, reg = 'normal';
-      if (i < 2) { i = 2; Y = 8 + d; reg = 'trappe'; } else if (Y > 8 + c) { Y = 8 + c; i = 10 + d - Y; reg = 'classique'; }
-      return { Y: Y, i: i, reg: reg };
-    }
     function tracerLM(R, c, st) {
-      R.chemin([[0, 2], [2 + c, 2], [8 + c, 8], [8 + c, 13]].map(function (q) { return [Math.max(0, q[0]), q[0] < 0 ? 2 : q[1]]; }), st);
+      // segment horizontal (trappe), segment de pente 1 (phase normale), segment vertical (cas classique) ; si le coude de la
+      // trappe sort du repère (c < −2), LM coupe l'axe des ordonnées en i = −c, sans changer de pente
+      var pts = 2 + c >= 0 ? [[0, 2], [2 + c, 2], [V + c, V], [V + c, 13]] : [[0, -c], [V + c, V], [V + c, 13]];
+      R.chemin(pts, st);
     }
+    var COM = {
+      budget: {
+        trappe: 'En trappe à liquidité, le taux d’intérêt reste à son plancher : la politique budgétaire joue à plein, sans effet d’éviction, et le revenu varie du montant intégral du déplacement de IS.',
+        normal: 'Dans la phase « normale », le taux d’intérêt varie dans le même sens que la dépense publique : l’effet d’éviction est partiel et, avec les pentes retenues ici, le revenu ne varie que de la moitié du déplacement de IS.',
+        classique: 'Dans le cas classique, LM est verticale : la politique budgétaire ne modifie que le taux d’intérêt, l’éviction est totale et le revenu reste inchangé.'
+      },
+      monnaie: {
+        trappe: 'En trappe à liquidité, la monnaie supplémentaire est thésaurisée et le taux d’intérêt ne peut plus baisser : la politique monétaire est inopérante, le revenu ne change pas.',
+        normal: 'Dans la phase « normale », la politique monétaire fait varier le taux d’intérêt, donc l’investissement et le revenu : elle est efficace.',
+        classique: 'Dans le cas classique, la monnaie ne sert qu’aux transactions : le revenu varie du montant intégral du déplacement de LM, la politique monétaire est pleinement efficace.'
+      }
+    };
     function dessiner() {
       cad.vider();
+      var d0 = depart ? v.d0 : 0;
       var d = p.budget ? v.d : (p.d || 0), c = p.monnaie ? v.c : (p.c || 0);
-      var choc = (d !== 0 || c !== 0) && !p.base;
+      var choc = (d !== 0 || c !== 0) && !p.base, D = d0 + d;
       var R = Repere(cad.hote, { x0: 0, x1: 12, y0: 0, y1: 12, H: p.H || 400, xt: false, yt: false, g: 30, lx: 'revenu $Y', ly: 'taux d’intérêt $i', aria: p.aria || 'Modèle IS/LM' });
-      var E0 = eq(p.base ? d : 0, p.base ? c : 0), E1 = eq(d, c);
+      var E0 = p.base ? eq(d, c) : eq(d0, 0), E1 = p.base ? E0 : eq(D, c);
       var leg = [];
       if (choc) {
-        R.courbe(IS(0), 0, 10, { stroke: C.s2, 'stroke-width': 2, 'stroke-dasharray': '7 5', 'stroke-opacity': 0.7 });
-        tracerLM(R, 0, { stroke: C.s1, 'stroke-width': 2, 'stroke-dasharray': '7 5', 'stroke-opacity': 0.7 });
-        leg.push({ nom: 'IS et LM initiales', col: C.pale, tirets: true });
+        if (d) R.courbe(IS(d0), 0, 10 + d0, { stroke: C.s2, 'stroke-width': 2, 'stroke-dasharray': '7 5', 'stroke-opacity': 0.7 });
+        if (c) tracerLM(R, 0, { stroke: C.s1, 'stroke-width': 2, 'stroke-dasharray': '7 5', 'stroke-opacity': 0.7 });
+        leg.push({ nom: d && c ? 'IS et LM initiales' : (d ? 'IS initiale' : 'LM initiale'), col: C.pale, tirets: true });
       }
-      R.courbe(IS(d), 0, 10 + d, { stroke: C.s2, 'stroke-width': 3 });
+      var Dt = p.base ? d : D;
+      R.courbe(IS(Dt), 0, 10 + Dt, { stroke: C.s2, 'stroke-width': 3 });
       tracerLM(R, c, { stroke: C.s1, 'stroke-width': 3 });
       leg.unshift({ nom: choc && d ? 'IS après la politique budgétaire' : 'IS', col: C.s2 }, { nom: choc && c ? 'LM après la politique monétaire' : 'LM', col: C.s1 });
       cad.legende(leg);
-      R.etiquette(Math.min(10 + d, 11.6) - 0.15, IS(d)(Math.min(10 + d, 11.6)) + 0.45, d && choc ? 'IS′' : 'IS', { anchor: 'end', col: C.s2, gras: true });
-      R.etiquette(8 + c + 0.2, 11.4, c && choc ? 'LM′' : 'LM', { col: C.s1, gras: true });
-      if (p.base) {
-        R.etiquette(Math.max(0.3, (2 + c) / 2), 2, 'trappe à liquidité', { anchor: 'middle', dy: 18, taille: 11.5, col: C.gris });
-        R.etiquette(8 + c, 9.7, 'cas classique', { anchor: 'end', dx: -8, taille: 11.5, col: C.gris });
-        R.etiquette((2 + c + 8 + c) / 2 + 0.3, (2 + 8) / 2, 'phase « normale »', { anchor: 'start', dx: 8, taille: 11.5, col: C.gris });
-      }
+      var xl = Math.max(0.6, Math.min(10 + Dt, 11.6) - 0.15);
+      R.etiquette(xl, Math.min(11.5, IS(Dt)(xl) + 0.45), d && choc ? 'IS′' : 'IS', { anchor: 'end', col: C.s2, gras: true });
+      R.etiquette(V + c + 0.2, 11.4, c && choc ? 'LM′' : 'LM', { col: C.s1, gras: true });
+      var gl = { taille: 11, col: C.gris };
+      if (2 + c > 0.6) R.etiquette(Math.max(0.3, (2 + c) / 2), 2, 'trappe', Object.assign({ anchor: 'middle', dy: 16 }, gl));
+      R.etiquette(V + c, 9.7, 'cas classique', Object.assign({ anchor: 'end', dx: -8 }, gl));
+      R.etiquette((Math.max(2 + c, 0) + V + c) / 2 + 0.3, (Math.max(2, -c) + V) / 2, 'phase « normale »', Object.assign({ anchor: 'start', dx: 12, dy: 16 }, gl));
       if (choc) {
         R.guide(E0.Y, E0.i, '$Y^{*}_{0}', '$i^{*}_{0}');
         R.guide(E1.Y, E1.i, Math.abs(E1.Y - E0.Y) > 0.2 ? '$Y^{*}_{1}' : null, Math.abs(E1.i - E0.i) > 0.2 ? '$i^{*}_{1}' : null);
         R.point(E0.Y, E0.i, C.pale, 5);
         if (d && !c && Math.abs(d) > 0.1) {
-          var Ys = 10 + d - E0.i;
+          var Ys = 10 + D - E0.i;
           if (Math.abs(Ys - E1.Y) > 0.15) {
             R.point(Ys, E0.i, C.s2, 4.5, true);
             R.segment(E0.Y, E0.i, Ys, E0.i, { stroke: C.pale, 'stroke-width': 1.2, 'stroke-dasharray': '2 3' }, 'annot');
             R.etiquette(Ys, E0.i, '$Y_{1}', { anchor: 'middle', dy: -10, col: C.s2, taille: 12.5 });
-            R.fleche(Ys, E0.i - 0.0, E1.Y + (Ys > E1.Y ? 0.18 : -0.18), E1.i, C.gris, 1.3);
+            R.fleche(Ys, E0.i, E1.Y + (Ys > E1.Y ? 0.18 : -0.18), E1.i, C.gris, 1.3);
           }
         }
         if (c && !d && Math.abs(c) > 0.1) {
@@ -374,19 +396,23 @@
       } else {
         R.guide(E1.Y, E1.i, '$Y^{*}', '$i^{*}'); R.point(E1.Y, E1.i, C.s1, 6);
       }
-      var REG = { trappe: 'trappe à liquidité : la politique monétaire est inopérante, la politique budgétaire pleinement efficace', normal: 'phase « normale » de LM : politiques budgétaire et monétaire sont toutes deux efficaces (la relance budgétaire subit une éviction partielle)', classique: 'cas classique : la politique budgétaire ne fait que relever le taux (éviction totale)' };
+      var REG = { trappe: 'trappe à liquidité : la politique monétaire est inopérante, la politique budgétaire pleinement efficace', normal: 'phase « normale » de LM : politiques budgétaire et monétaire sont toutes deux efficaces (la relance budgétaire subit une éviction partielle)', classique: 'cas classique : la politique budgétaire ne fait que relever le taux (éviction totale), la politique monétaire est pleinement efficace' };
       var t = '';
       if (choc) {
         var dY = E1.Y - E0.Y, di = E1.i - E0.i;
         t = '<span><em>Revenu</em> ' + fr(E0.Y, 2) + ' → <b>' + fr(E1.Y, 2) + '</b> (' + (dY >= 0 ? '+' : '') + fr(dY, 2) + ')</span><span><em>Taux d’intérêt</em> ' + fr(E0.i, 2) + ' → <b>' + fr(E1.i, 2) + '</b> (' + (di >= 0 ? '+' : '') + fr(di, 2) + ')</span>';
-        if (d && !c) { var ev = (10 + d - E0.i) - E1.Y; if (Math.abs(ev) > 0.01) t += '<span><em>Effet d’éviction</em> ' + fr(Math.abs(ev), 2) + ' (à taux inchangé, le revenu aurait atteint ' + fr(10 + d - E0.i, 2) + ')</span>'; }
-        t += '<span class="gc-regime">Équilibre final en ' + REG[E1.reg] + '.</span>';
+        if (d && !c) { var ev = (10 + D - E0.i) - E1.Y; if (Math.abs(ev) > 0.01) t += '<span><em>Effet d’éviction</em> ' + fr(Math.abs(ev), 2) + ' (à taux inchangé, le revenu aurait atteint ' + fr(10 + D - E0.i, 2) + ')</span>'; }
+        var pol = d && !c ? 'budget' : (c && !d ? 'monnaie' : null);
+        var com = '';
+        if (E0.reg === E1.reg) com = 'Départ et arrivée en ' + NOM[E1.reg] + '. ' + (pol ? COM[pol][E1.reg] : REG[E1.reg].charAt(0).toUpperCase() + REG[E1.reg].slice(1) + '.');
+        else com = 'Départ en ' + NOM[E0.reg] + ', arrivée en ' + NOM[E1.reg] + ' : la politique fait changer l’économie de régime, et son effet combine les deux cas. ' + (pol ? COM[pol][E1.reg] : '');
+        t += '<span class="gc-regime">' + com + '</span>';
       } else {
         t = '<span><em>Équilibre</em> ' + htmlMath('$Y^{*}') + ' = ' + fr(E1.Y, 2) + ', ' + htmlMath('$i^{*}') + ' = ' + fr(E1.i, 2) + '</span><span class="gc-regime">' + REG[E1.reg].charAt(0).toUpperCase() + REG[E1.reg].slice(1) + '.</span>';
       }
       cad.cotes(t);
-      var series = [{ nom: choc && d ? 'IS′' : 'IS', f: IS(d), col: C.s2 }, { nom: choc && c ? 'LM′' : 'LM', f: LM(c), col: C.s1 }];
-      if (choc) { if (d) series.push({ nom: 'IS initiale', f: IS(0), col: C.pale }); if (c) series.push({ nom: 'LM initiale', f: LM(0), col: C.pale }); }
+      var series = [{ nom: choc && d ? 'IS′' : 'IS', f: IS(Dt), col: C.s2 }, { nom: choc && c ? 'LM′' : 'LM', f: LM(c), col: C.s1 }];
+      if (choc) { if (d) series.push({ nom: 'IS initiale', f: IS(d0), col: C.pale }); if (c) series.push({ nom: 'LM initiale', f: LM(0), col: C.pale }); }
       R.survol(series, { fx: function (x) { return htmlMath('$Y') + ' = ' + fr(x, 2); }, pas: 0.05 });
     }
     dessiner(); relancer(zone, dessiner);

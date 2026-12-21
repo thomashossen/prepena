@@ -160,6 +160,8 @@ DEPLACER += [
     ('oral-5-3-3-3-ecarts-chomage-europe', '5.4.1.3.1'),
     ('ecart-croissance-qrc', '5.4.1.3:intro'),
     ('oral-5-4-1-3-modele-allemand', '5.4.1.3.2'),
+    ('oral-5-1-4-1-critiques-consommation-keynesienne', '5.1.4.1.1'),   # 15 h 19
+    ('oral-5-1-4-3-pouvoir-achat', '5.1.4.3.1'),   # 15 h 26
     # juste avant le paragraphe « Il en résulte… » (13 h 22) : rôle des syndicats, puis logique d'action collective
     ('oral-5-3-3-3-role-syndicats', '5.3.3.3<Il en résulte un paradoxe institutionnel unique'),
     ('actioncollective-qrc', '5.3.3.3<Il en résulte un paradoxe institutionnel unique'),
