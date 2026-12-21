@@ -276,6 +276,9 @@ class Biblio:
         pub = esc(texte(e.get('publisher', '') or e.get('institution', '') or e.get('school', '') or e.get('organization', ''), sup=True))
         hp = e.get('howpublished', '')
         hp = '' if '\\url' in hp else esc(texte(hp, sup=True))
+        # APA 7 (21 décembre 2026) : pas de lieu d'édition après l'éditeur (« Seuil, Paris » devient « Seuil »)
+        _VILLES = r'(Paris|Londres|London|New York|NY|Genève|Geneva|Cambridge|Oxford|Boston|Chicago|Princeton|Bruxelles|Brussels|Lyon|Amsterdam|Berlin|Washington|Washington,? D\.? ?C\.?|Leyde|Rome|Madrid|Montréal|Québec|Lausanne|Bâle|Berne|Zurich|Vienne|Stockholm|Tokyo|New Haven|Baltimore|Philadelphie|Englewood Cliffs|Homewood|Reading|Harmondsworth|Basingstoke|Abingdon|Cheltenham|Northampton|Hoboken|Thousand Oaks|Los Angeles|San Francisco|Stanford|Berkeley|Ithaca)'
+        pub = re.sub(r'(?<=\S),\s*' + _VILLES + r'(?:\s*\([^)]*\))?\s*$', '', pub)
         tete = f'{esc(aut)} ({esc(date)}). ' if aut else ''
         if typ == 'article':
             corps = f'{titre}. <i>{rev}</i>' if rev else f'<i>{titre}</i>'

@@ -606,6 +606,8 @@ def bibliographie(refs):
         import biblio as _bb
         h = _bb.initiale_unique(h)
         h = _lettre_juridique(h)
+        # APA 7 (21 décembre 2026) : pas de lieu d'édition après l'éditeur (« Dunod, Paris. » devient « Dunod. »)
+        h = re.sub(r'(?<=[\w)]), (?:Paris|Londres|London|New York|Genève|Geneva|Bruxelles|Cambridge|Oxford|Boston|Chicago|Princeton|Washington)\.(?=\s*(?:<a |$))', '.', h)
         # texte juridique : titre en romain, comme dans les notices du cours (« <i>Article L</i>. 123-12 » corrigé)
         if re.match(r'\s*(?:Légifrance|Union européenne)\.? \(\d{4}[a-z]{0,2}\)\.\s*(?:<i>)?\s*(?:Articles?|Loi|Décret|Ordonnance|Code|Arrêté|Règlement|Directive|Décision)\b',
                     re.sub(r'</?(?!i\b)[^>]+>', '', h)):

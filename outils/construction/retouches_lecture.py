@@ -1706,3 +1706,32 @@ R.append(("chryshédonisme", "chrysohédonisme", 2))
 # loi des débouchés rattachée au texte de Say (1803, livre I, chapitres XXI-XXII « Des débouchés »)
 R.append(("écartant ainsi la possibilité de crises de surproduction, comme le mentionnent \\cite{Deleplace2018}.",
           "écartant ainsi la possibilité d'une crise générale de surproduction, thèse que \\cite{Say1803} expose dans les chapitres consacrés aux débouchés de la première édition de son \\emph{Traité d'économie politique}.", 1))
+# Diversification des sources de 1.1.1.1 et 1.1.1.2 (21 décembre 2026, 21 h 31) : sources primaires vérifiées
+# Oresme : De moneta, trad. Johnson (1956) ; la monnaie appartient à la communauté, toute mutation suppose son accord
+R.append(("Comme l'analysent \\cite{Deleplace2018}, Oresme, dans son ouvrage \\emph{De l’origine, nature et mutation des monnaies}, développe une théorie de la monnaie comme instrument d'échange dont la valeur repose sur l'accord des marchands, s'opposant ainsi à la vision selon laquelle la monnaie serait une création du pouvoir politique; Buridan, quant à lui, approfondit",
+          "Oresme, dans son traité \\emph{De l’origine, nature et mutation des monnaies}, rédigé vers 1355, fait de la monnaie un instrument d'échange qui appartient à la communauté et non au prince: selon \\cite{Oresme1956}, qui consacre ses chapitres VI, XV et XXII à ces questions, le prince ne saurait tirer profit de ses mutations, et toute modification nécessaire de la monnaie relève de la communauté, à rebours de la doctrine royale qui en faisait une prérogative du souverain; Buridan, quant à lui, approfondit selon \\cite{Deleplace2018}", 1))
+# Physiocratie : Maximes générales de Quesnay (1767), maximes V, XIII et XXV
+R.append(("conformément à cet ordre naturel, comme l'analysent \\cite{Deleplace2018}.",
+          "conformément à cet ordre naturel: la cinquième des maximes de \\cite{Quesnay1767} veut que l'impôt soit \\og établi immédiatement sur le produit net des biens-fonds\\fg.", 1))
+R.append(("Comme l'analysent \\cite{Deleplace2018}, alors que les mercantilistes", "Alors que les mercantilistes", 1))
+R.append(("tout en laissant les forces économiques agir librement selon les lois naturelles.",
+          "tout en laissant les forces économiques agir librement selon les lois naturelles: \\cite{Quesnay1767} demande que chacun soit libre de cultiver dans son champ les productions de son choix (maxime XIII) et \\og qu’on maintienne l’entière liberté du commerce\\fg{} (maxime XXV).", 1))
+# Prix naturel et prix de marché : Smith (1776), livre I, chapitre VII
+R.append(("vers lesquels les prix de marché tendent, comme l'expliquent \\cite{Deleplace2018}.",
+          "vers lesquels les prix de marché tendent, distinction que \\cite{Smith1776} établit au chapitre VII du livre I de la \\emph{Richesse des nations}.", 1))
+# Biens non reproductibles : Ricardo (1817), chapitre I, section 1, les met lui-même à part de la valeur travail
+R.append(("Comme l'expliquent \\cite{Deleplace2018}, cette approche permet de résoudre des problèmes que la théorie classique ne pouvait expliquer, comme la détermination des prix des biens non reproductibles, tels que les œuvres d’art ou les terrains, dont la valeur ne dépend pas de la quantité de travail nécessaire à leur production:",
+          "Cette approche intègre à la théorie de la valeur des biens que la théorie classique laissait de côté: \\cite{Ricardo1817} reconnaissait lui-même, dès le premier chapitre de ses \\emph{Principes}, que la valeur de certaines marchandises non reproductibles, statues et tableaux rares, livres et monnaies anciens, vins d'un cru limité, est déterminée par leur seule rareté et ne dépend pas de la quantité de travail nécessaire à leur production:", 1))
+# Règle de la balance du commerce : Mun (1664), chapitre II
+R.append(("excédentaire: comme le mentionnent \\cite{Deleplace2018}, ce rôle se matérialise",
+          "excédentaire, conformément à la règle que formule \\cite{Mun1664} au chapitre II de son traité: vendre chaque année aux étrangers plus, en valeur, que l'on ne consomme de leurs marchandises. Ce rôle se matérialise", 1))
+
+# Étape A, fin (21 décembre 2026, 22 h 14) : 2.2.2.1, chiffres absents du texte d'Antràs (2020).
+# Le document de travail (NBER w28115) ne donne aucun chiffre pour la part du commerce lié aux chaînes de valeur
+# ni pour les IDE (graphiques 2 et 4 non étiquetés) : on reprend ses constats qualitatifs.
+R.append((r"la part des exportations d’un pays qui traverse au moins deux frontières a chuté de 52~\%{} en 2007 à 48~\%{} en 2015, ce qui suggère",
+          r"la part des exportations d’un pays qui traverse au moins deux frontières, qui avait fortement progressé pendant l’hypermondialisation de 1986 à 2008, a stagné, voire reculé, depuis la Grande Récession, ce qui suggère", 1))
+R.append((r"les flux entrants d’investissements directs étrangers (IDE) ont ainsi chuté de 5.5~\%{} du PIB mondial en 2008 à moins de 1~\%{} en 2018, comme le souligne \cite{Antras2020}.",
+          r"les flux entrants d’investissements directs étrangers (IDE) et d’investissements de portefeuille, rapportés au PIB mondial, avaient culminé juste avant la Grande Récession et restaient en 2018 loin d’avoir retrouvé ce sommet, comme le souligne \cite{Antras2020}.", 1))
+# OFCE1986 devient Muet, Fonteneau et Milewski (1986) : accord du verbe et suppression de l'article (21 décembre 2026)
+R.append((r"comme le rappelle l'\cite{OFCE1986}", r"comme le rappellent \cite{OFCE1986}", 1))

@@ -138,7 +138,10 @@ def scinder(s, sep):
 
 def typo_fr(t):
     """Typographie française sur un texte brut (sans balises)."""
-    t = re.sub(r'(?<=[^\s\u00a0(\[«/])\s*([:;!?])(?=[\s\u00a0)\]»,.<]|$)', NBSP + r'\1', t)
+    # espace insécable avant « : ; ! ? », sauf le point-virgule qui clôt une entité HTML (« &gt; », « &#8239; ») : sinon
+    # « A &gt; rD » devenait « A > ; rD » (demande de l'auteur, 21 décembre 2026)
+    t = re.sub(r'(?<=[^\s\u00a0(\[«/])\s*([:;!?])(?=[\s\u00a0)\]»,.<]|$)',
+               lambda m: m.group(0) if m.group(1) == ';' and not m.group(0)[:-1] and re.search(r'&#?\w+$', t[:m.start()]) else NBSP + m.group(1), t)
     t = re.sub(r'(\d)\s+(%|€|‰)', r'\1' + NBSP + r'\2', t)
     t = re.sub(r'(?<![\d.])(\d+)\.(\d+)(?![\d.])', r'\1,\2', t)  # décimale française (pas 5.2.1)
     t = re.sub(r'(?i)\b(article|le|du|au|un)(\s|\u00a0)49,3\b(?![\d,]|[\s\u00a0]*%)', r'\1\g<2>49.3', t)  # article 49.3 de la Constitution

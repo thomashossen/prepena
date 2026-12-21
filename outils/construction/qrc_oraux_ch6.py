@@ -202,8 +202,8 @@ En conclusion, la religion peut favoriser le développement économique, par les
 
 QRC_CH6 = [
     ('6.1.1.1', 'oral-6-1-1-1-division-internationale-travail', 'La division internationale du travail s’est-elle modifiée depuis les années 1970 ?', DIT),
-    ('6.1.1.2', 'oral-6-1-1-2-ide-commerce', 'Investissements directs à l’étranger et commerce international : complémentarité ou substitution ?', IDE_COMMERCE),
-    ('6.1.1.2', 'oral-6-1-1-2-taux-mondial-impot-societes', 'Les enjeux de la mise en place d’un taux mondial pour l’impôt sur les sociétés', IMPOT_MONDIAL),
+    ('6.1.1.2.1', 'oral-6-1-1-2-ide-commerce', 'Investissements directs à l’étranger et commerce international : complémentarité ou substitution ?', IDE_COMMERCE),
+    ('6.1.1.2.2', 'oral-6-1-1-2-taux-mondial-impot-societes', 'Les enjeux de la mise en place d’un taux mondial pour l’impôt sur les sociétés', IMPOT_MONDIAL),
     ('6.1.3.2', 'oral-6-1-3-2-economie-competitive', 'Qu’est-ce qu’une économie compétitive ?', COMPETITIVE),
     ('6.2.1.3', 'oral-6-2-1-3-commerce-climat', 'Comment mettre le commerce international au service du climat ?', COMMERCE_CLIMAT),
     ('6.2.2.2', 'oral-6-2-2-2-clauses-sociales', 'Faut-il instaurer des clauses sociales dans le commerce international ?', CLAUSES_SOCIALES),

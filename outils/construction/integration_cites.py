@@ -38,6 +38,9 @@ INTROS_THEORIE = ["selon {a}", "comme l'explique {a}", "d'après {a}", "comme le
 
 ARTICLES.update({
     'Thomas d’Aquin': '',
+    'The Economist': '',
+    'Bureau du recensement des États-Unis': 'le',
+    'Business France': '',
     'Agence nationale de la cohésion des territoires': "l'",
     'Direction générale des entreprises': "la",
     'Préfecture de la région Auvergne-Rhône-Alpes': "la",
@@ -70,6 +73,7 @@ ARTICLES.update({
     'Haut Conseil de stabilité financière': 'le',
     'Ministère de la Transition écologique': 'le',
     'Ministère de l’Enseignement supérieur et de la Recherche, SIES': 'le',
+    'Ministère de l’Enseignement supérieur et de la Recherche': 'le',
     'Ministère de l’Économie': 'le',
     'Ministère des Finances de Norvège': 'le',
     'Ministère des Finances du Japon': 'le',
