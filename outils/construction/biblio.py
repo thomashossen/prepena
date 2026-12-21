@@ -301,6 +301,10 @@ class Biblio:
                 corps = f'<i>{titre}</i> ({lab}{esc(num)}).' + (f' {pub}.' if pub else '')
             else:
                 corps = f'<i>{titre}</i>' + (f' [{lab.strip()}]' if lab else '') + '.' + (f' {pub}.' if pub else '')
+        elif typ == 'juridique':
+            # texte de loi ou acte de l'Union (21 décembre 2026) : titre en romain, comme dans les corrigés ; pour les actes
+            # de l'Union, la référence au Journal officiel
+            corps = f'{titre}.' + (f' {hp}.' if hp and 'Journal officiel de l' in hp else '')
         else:
             corps = f'<i>{titre}</i>.' + (f' {pub}.' if pub else '') + (f' {hp}.' if hp else '')
         if not aut:
@@ -310,6 +314,7 @@ class Biblio:
         doi = texte(e.get('doi', ''))
         us = [u for u in us if re.match(r'(https?://|www\.)', u)]
         for u in us[:1]:
+            u = re.sub(r'\s+', '', u)            # adresse coupée à la ligne dans ref.bib (« …/espace-epargnants/ comprendre-… »)
             if u.startswith('www.'):
                 u = 'https://' + u
             lab = 'pdf' if re.search(r'\.pdf($|[?#])', u, re.I) else ('doi' if 'doi.org/' in u else 'lien')

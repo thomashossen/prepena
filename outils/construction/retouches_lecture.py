@@ -1696,3 +1696,13 @@ R += [
     (r"\emph{Capitalisme, socialisme et démocratie} (\cite{Schumpeter1942}) livre enfin",                       # citation intégrée
      r"Avec \emph{Capitalisme, socialisme et démocratie}, \cite{Schumpeter1942} livre enfin", 1),
 ]
+
+# Étape A, sources de l'histoire de la pensée (21 décembre 2026, soir) : le juste prix rattaché au texte de Thomas d'Aquin
+# (Somme théologique, IIa-IIae, q. 77, a. 1) et à l'analyse de Lapidus (1994) plutôt qu'au seul manuel de Deleplace et Lavialle
+R.append(("Comme l'ajoutent \\cite{Deleplace2018}, Thomas d'Aquin développe également la notion de \\og \\textbf{juste prix}\\fg, qui doit être fixé non seulement en fonction des intérêts des parties prenantes d'une transaction, mais aussi en tenant compte de la justice sociale: le prix d'un bien doit ainsi être déterminé par un consensus général qui reflète une évaluation morale, garantissant que personne ne soit lésé dans l'échange.",
+          "Thomas d'Aquin développe également la notion de \\og \\textbf{juste prix}\\fg: dans la question 77 de la \\emph{Somme théologique}, \\cite{ThomasAquin1920} tient pour injuste en soi de vendre une chose plus cher qu'elle ne vaut, ou de l'acheter moins cher, tout en admettant que ce prix ne se fixe pas avec une précision mathématique et résulte d'une certaine estimation. \\cite{Lapidus1994} montre que ce juste prix est une norme de justice commutative, fondée sur les besoins des échangistes ainsi que sur le travail et les dépenses engagés, et non sur le jeu de l'offre et de la demande: lorsque les deux parties sont vertueuses et bien informées, le prix qu'elles conviennent est le juste prix, et personne n'est lésé dans l'échange.", 1))
+# « chrysohédonisme » (amour de l'or), et non « chryshédonisme »
+R.append(("chryshédonisme", "chrysohédonisme", 2))
+# loi des débouchés rattachée au texte de Say (1803, livre I, chapitres XXI-XXII « Des débouchés »)
+R.append(("écartant ainsi la possibilité de crises de surproduction, comme le mentionnent \\cite{Deleplace2018}.",
+          "écartant ainsi la possibilité d'une crise générale de surproduction, thèse que \\cite{Say1803} expose dans les chapitres consacrés aux débouchés de la première édition de son \\emph{Traité d'économie politique}.", 1))

@@ -2,7 +2,7 @@
 
 Une citation posée comme une parenthèse en fin de proposition (« … les héritiers réservataires \\cite{X}, et … »),
 ou une \\citep, devient un complément rédigé : « …, d'après X », « …, selon X », « …, comme l'indique X » ;
-pour un texte de loi publié par Légifrance : « …, aux termes de l'article 912 du code civil publié par Légifrance (2027a) ».
+pour un texte de loi publié par Légifrance : « …, aux termes de l'article 912 du code civil publié par Légifrance (2007) ».
 Le choix de l'article devant un auteur institutionnel (« l'INSEE », « la Cour des comptes ») suit la table ARTICLES.
 Appliqué au texte LaTeX à la construction, avant l'accord des verbes (accords_cites)."""
 import re
@@ -37,6 +37,7 @@ INTROS = ["d'après {a}", "selon {a}", "comme l'indique {a}", "comme le rapporte
 INTROS_THEORIE = ["selon {a}", "comme l'explique {a}", "d'après {a}", "comme le montre {a}"]
 
 ARTICLES.update({
+    'Thomas d’Aquin': '',
     'Agence nationale de la cohésion des territoires': "l'",
     'Direction générale des entreprises': "la",
     'Préfecture de la région Auvergne-Rhône-Alpes': "la",

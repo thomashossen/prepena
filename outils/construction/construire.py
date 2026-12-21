@@ -56,6 +56,20 @@ def main():
             print('INTEGRATION', x_)
     import json as _json
     _json.dump(j_int, open('/tmp/integration_cites.json', 'w'), ensure_ascii=False, indent=0)
+    if os.environ.get('PREPENA_DUMP'):
+        import pickle as _pk
+        _pk.dump(arbres, open(os.environ['PREPENA_DUMP'], 'wb'))
+        print('arbres enregistrés :', os.environ['PREPENA_DUMP'])
+        return
+    # textes juridiques : « nom du texte, accessible sur Légifrance (année) » (21 décembre 2026)
+    import juridique_cours
+    j_jur = []
+    for obj_, k_ in retouches._champs(arbres):
+        v_ = obj_.get(k_) if isinstance(obj_, dict) else obj_[k_]
+        if isinstance(v_, str) and '\\cite' in v_:
+            obj_[k_] = juridique_cours.reecrire(v_, bib, j_jur, obj_.get('id', '') if isinstance(obj_, dict) else '')
+    print(len(j_jur), 'citations de textes juridiques réécrites')
+    _json.dump(j_jur, open('/tmp/juridique_cours.json', 'w'), ensure_ascii=False, indent=0)
     # accord du verbe avec le nombre d'auteurs cités (« comme le rappellent Smith (1776) » → « rappelle »)
     import accords_cites
     n_acc = []

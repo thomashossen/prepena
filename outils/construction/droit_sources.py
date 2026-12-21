@@ -724,7 +724,7 @@ TITRES_UE = {
     '2024/1689': 'Règlement (UE) 2024/1689 du Parlement européen et du Conseil du 13 juin 2024 établissant des règles harmonisées concernant l’intelligence artificielle (règlement sur l’intelligence artificielle)',
     '2019/452': 'Règlement (UE) 2019/452 du Parlement européen et du Conseil du 19 mars 2019 établissant un cadre pour le filtrage des investissements directs étrangers dans l’Union',
     '2016/679': 'Règlement (UE) 2016/679 du Parlement européen et du Conseil du 27 avril 2016 relatif à la protection des personnes physiques à l’égard du traitement des données à caractère personnel et à la libre circulation de ces données (règlement général sur la protection des données)',
-    '2020/852': 'Règlement (UE) 2020/852 du Parlement européen et du Conseil du 18 juin 2020 sur l’établissement d’un cadre visant à favoriser les investissements durables',
+    '2020/852': 'Règlement (UE) 2020/852 du Parlement européen et du Conseil du 18 juin 2020 sur l’établissement d’un cadre visant à favoriser les investissements durables et modifiant le règlement (UE) 2019/2088',
     '2022/2464': 'Directive (UE) 2022/2464 du Parlement européen et du Conseil du 14 décembre 2022 modifiant le règlement (UE) n° 537/2014 et les directives 2004/109/CE, 2006/43/CE et 2013/34/UE en ce qui concerne la publication d’informations en matière de durabilité par les entreprises',
     '2019/2088': 'Règlement (UE) 2019/2088 du Parlement européen et du Conseil du 27 novembre 2019 sur la publication d’informations en matière de durabilité dans le secteur des services financiers',
     '2017/2394': 'Règlement (UE) 2017/2394 du Parlement européen et du Conseil du 12 décembre 2017 sur la coopération entre les autorités nationales chargées de veiller à l’application de la législation en matière de protection des consommateurs',
@@ -759,7 +759,13 @@ def _reformer(notice):
 
 def _notice_article(code, art, lid):
     # trait d'union insécable dans le numéro : la typographie des notices change sinon « 121-2 » en intervalle « 121–2 »
-    return f"Légifrance. (2026). {art.replace('-', '\u2011')} du {code[0].lower() + code[1:]}. {LEGI}{lid}"
+    # année de dernière révision de l'article (annees_articles.py, décision du 21 décembre 2026)
+    import annees_articles
+    an = annees_articles.ANNEES.get(lid)
+    if an is None:
+        print(f'ATTENTION article sans année de révision : {code}, {art} ({lid})')
+        an = 2027
+    return f"Légifrance. ({an}). {art.replace('-', '\u2011')} du {code[0].lower() + code[1:]}. {LEGI}{lid}"
 
 
 def _cle_lettre(n):

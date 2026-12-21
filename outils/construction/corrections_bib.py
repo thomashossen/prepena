@@ -5551,3 +5551,80 @@ NOUVELLES.update({
         'title': 'The Macroeconomics of Low Inflation', 'journal': 'Brookings Papers on Economic Activity', 'volume': '1996', 'number': '1',
         'pages': '1--76', 'doi': '10.2307/2534646'},
 })
+
+
+# textes juridiques en double dans le cours (21 décembre 2026, notices « Union européenne »)
+CLES_FUSIONNEES.update({'Directive2022SalairesMinimaux': 'Directive2022Salaires', 'UE2022Reglement720': 'UE2022Verticaux',
+                        'CE1998Conversion': 'UE1998Conversion', 'Reglement2022Energie': 'ReglementUE2022Energie'})
+
+# notices juridiques du cours (21 décembre 2026) : auteur « Légifrance » ou « Union européenne », titre complet
+_appliquer_avant_juridique = appliquer
+
+
+def appliquer(bib):
+    _appliquer_avant_juridique(bib)
+    import juridique_cours
+    juridique_cours.normaliser(bib)
+
+# focus Ramsey-Cass-Koopmans et exercice Diamond (5.2.1.3, 21 décembre 2026) ; références vérifiées sur Crossref et EconBiz
+NOUVELLES.update({
+    'Cass1965': {'type': 'article', 'author': 'Cass, David', 'year': '1965', 'title': 'Optimum Growth in an Aggregative Model of Capital Accumulation',
+        'journal': 'Review of Economic Studies', 'volume': '32', 'number': '3', 'pages': '233--240', 'doi': '10.2307/2295827'},
+    'Koopmans1965': {'type': 'incollection', 'author': 'Koopmans, Tjalling C.', 'year': '1965', 'title': 'On the Concept of Optimal Economic Growth',
+        'booktitle': 'The Econometric Approach to Development Planning', 'pages': '225--287', 'publisher': 'North-Holland',
+        'note': '\\url{https://elischolar.library.yale.edu/cowles-discussion-paper-series/392}'},
+    'AbelMankiwSummersZeckhauser1989': {'type': 'article', 'author': 'Abel, Andrew B. and Mankiw, N. Gregory and Summers, Lawrence H. and Zeckhauser, Richard J.',
+        'year': '1989', 'title': 'Assessing Dynamic Efficiency: Theory and Evidence', 'journal': 'Review of Economic Studies',
+        'volume': '56', 'number': '1', 'pages': '1--19', 'doi': '10.2307/2297746'},
+})
+NOUVELLES.update({'AndreBarrauRenaud2026': {'type': 'misc', 'author': 'André, Mathias and Barrau, Alexis and Renaud, Thomas', 'year': '2026',
+    'title': 'Revenus des ménages élargis à l’ensemble de l’économie en 2023 : la redistribution opérée par les pouvoirs publics nationaux rehausse le niveau de vie élargi des ménages au prix d’un endettement public',
+    'howpublished': 'Insee Analyses, n° 118, INSEE, avril 2026', 'note': '\\url{https://www.insee.fr/fr/statistiques/8974371}'}})
+
+# exercice Fischer (5.3.2.3, 21 décembre 2026) ; référence vérifiée (EconPapers, JSTOR 1828335)
+NOUVELLES.update({'Fischer1977': {'type': 'article', 'author': 'Fischer, Stanley', 'year': '1977',
+    'title': 'Long-Term Contracts, Rational Expectations, and the Optimal Money Supply Rule', 'journal': 'Journal of Political Economy',
+    'volume': '85', 'number': '1', 'pages': '191--205', 'doi': '10.1086/260551'}})
+
+# article 200 du CGI : année de dernière révision (loi no 2026-103, art. 28) ; d’abord mise en 2027 (décision de l'auteur, 21 décembre 2026,
+# 18 h 29), avec l'adresse de l'article sur Légifrance
+NOUVELLES['Legifrance2026CGI200'].update({'year': '2026', 'note': '\\url{https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044983156}'})
+
+# Articles de codes du cours : année de dernière révision de l'article (décision de l'auteur, 21 décembre 2026), d'après la
+# base LEGI (jeux louisbrulenaudet/code-*, @socialgouv/legi-data) ; article 200 du CGI modifié par l'article 28 de la loi
+# no 2026-103 du 19 février 2026 ; article 235 ter ZD du CGI : version issue de la loi de finances pour 2026.
+for _k, _an in {'CodeCivil912': '2007', 'CodeCommerceL420': '2019', 'CodeEnvL2101': '2022', 'CodeSSL1111': '2020',
+                'CGI2380A': '2018', 'CMFL1411': '2008', 'CGI235terZD': '2026', 'CGI779': '2013'}.items():
+    NOUVELLES[_k]['year'] = _an
+
+# DOI vérifiés sur Crossref (api.crossref.org, titre, volume et pages comparés à la notice), 21 décembre 2026
+for _k, _doi in {'AcemogluAkcigitAlpBloomKerr2018': '10.1257/aer.20130470', 'AcerbiTasche2002': '10.1016/S0378-4266(02)00283-2',
+                 'AghionHowitt1992': '10.2307/2951599', 'Akerlof1970': '10.2307/1879431', 'AlesinaSummers1993': '10.2307/2077833',
+                 'AkramEtAl2008': '10.1016/j.jinteco.2008.07.004'}.items():
+    LIENS_AJOUTES.setdefault(_k, {})['doi'] = _doi
+CORRECTIONS.setdefault('AghionHowitt1992', {})['pages'] = '323--351'
+# Ahmed et Calice (2024) : volume 132, article 106624 selon Crossref (la notice portait 130 et 106583)
+CORRECTIONS.setdefault('Ahmed2024', {}).update({'volume': '132', 'pages': '106624', 'doi': '10.1016/j.econmod.2023.106624'})
+for _k, _doi in {'AcemogluPischke1999': '10.1111/1468-0297.00405', 'AutorDornHanson2013': '10.1257/aer.103.6.2121',
+                 'AutorLevyMurnane2003': '10.1162/003355303322552801'}.items():
+    LIENS_AJOUTES.setdefault(_k, {})['doi'] = _doi
+
+# Étape A, suite (21 décembre 2026, soir)
+# Garibaldi (1994) : l'édition de 1994 s'intitule « Stratégie concurrentielle : choisir et gagner » (Les Éditions d'Organisation,
+# BnF FRBNF35741038) ; « Analyse stratégique » est le titre des éditions de 2001 (Éditions d'Organisation) et 2008 (Eyrolles)
+CORRECTIONS.setdefault('Gouillart1999', {}).update({'title': 'Stratégie concurrentielle : choisir et gagner', 'publisher': 'Les Éditions d’Organisation'})
+LIENS_AJOUTES['Gouillart1999'] = {'url': 'https://catalogue.bnf.fr/ark:/12148/cb357410381'}
+NOUVELLES.update({
+    'Lapidus1994': {'type': 'article', 'author': 'Lapidus, André', 'year': '1994',
+                    'title': 'Norm, Virtue and Information: Individual Behaviour and the Just Price in Thomas Aquinas’ Summa Theologica',
+                    'journal': 'European Journal of the History of Economic Thought', 'volume': '1', 'number': '3', 'pages': '435--473',
+                    'note': '\\url{https://hal-paris1.archives-ouvertes.fr/hal-00344928}'},
+})
+# titres français : virgule décimale (« 197,1 milliards », « 6,8 % ») et formule LaTeX visible retirée (« ($+0.5 %$) »)
+CORRECTIONS.setdefault('DEPP2025DIE', {})['title'] = 'En 2024, 197,1 milliards d’euros consacrés à l’éducation, soit 6,8 % du PIB'
+CORRECTIONS.setdefault('INSEE2026PrixLogements', {})['title'] = 'Au quatrième trimestre 2025, les prix des logements anciens sont en hausse (+0,5 %)'
+CORRECTIONS.setdefault('Eurostat2010PIB2009', {})['title'] = 'Estimations rapides pour le quatrième trimestre 2009 : le PIB de la zone euro et celui de l’UE27 en hausse de 0,1 %'
+CORRECTIONS.setdefault('INSEE2022PIB', {})['title'] = 'En 2022, le déficit public s’élève à 4,7 % du PIB, la dette publique à 111,6 % du PIB'
+NOUVELLES['Say1803'] = {'type': 'book', 'author': 'Say, Jean-Baptiste', 'year': '1803',
+                        'title': 'Traité d’économie politique', 'publisher': 'Deterville', 'address': 'Paris',
+                        'note': '\\url{https://fr.wikisource.org/wiki/Trait%C3%A9_d%E2%80%99%C3%A9conomie_politique}'}

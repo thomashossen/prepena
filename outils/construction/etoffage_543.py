@@ -126,3 +126,137 @@ Ici, $W=100+\frac{50}{1.05}\approx147.62$.
         r"une forte sensibilité aux flux de trésorerie. L'écart tient aussi à la mesure: le $q$ est calculé à partir des cours de bourse, qui ne reflètent la valeur fondamentale du capital que si les marchés sont efficients au sens de \cite{Fama1970}, c'est-à-dire si les prix intègrent toute l'information disponible. \cite{Keynes1936} en doutait, comparant la Bourse à un concours de beauté où chacun cherche à deviner l'opinion moyenne plutôt que la valeur des entreprises: si les cours s'écartent durablement des fondamentaux, le $q$ observé guide mal l'investissement, et les dirigeants peuvent rationnellement l'ignorer."))
     SUBSTITUER.append(('5.1.4.3', r"sans effet sur les taux réels.",
         r"sans effet sur les taux réels. Une inflation trop faible a toutefois aussi un coût: \cite{AkerlofDickensPerry1996} soutiennent que les salaires nominaux baissent rarement, si bien qu'une inflation nulle empêche d'ajuster à la baisse les salaires réels des entreprises et des secteurs en difficulté autrement qu'en réduisant l'emploi; une inflation modérée lubrifie ainsi l'ajustement du marché du travail, ce qui justifie, avec la proximité de la borne zéro des taux nominaux, une cible positive plutôt qu'une stabilité absolue des prix."))
+
+
+def ajouter_drouhin_521(AJOUTS):
+    """Focus et exercice tirés des polycopiés de modélisation macroéconomique de Nicolas Drouhin (chapitre 6,
+    croissance avec épargne endogène), demande de l'auteur du 21 décembre 2026 (15 h 45). Rédaction propre, appuyée sur
+    les textes originaux : Ramsey (1928), Cass (1965), Koopmans (1965), Diamond (1965), Abel et al. (1989)."""
+    AJOUTS.append(('5.2.1.3', "La règle d’or de l’épargne", ('avant', r'\begin{retenir}'), r"""
+\begin{focus}
+\textbf{Épargne optimale et règle d'or modifiée : le modèle de Ramsey, Cass et Koopmans.} La règle d'or indique le taux d'épargne qui maximise la consommation à l'état stationnaire, mais elle ne dit pas s'il est souhaitable d'y aller : atteindre un stock de capital plus élevé suppose de sacrifier la consommation des générations présentes pendant toute la transition. \cite{Ramsey1928} a posé le problème de l'épargne optimale, que \cite{Cass1965} et \cite{Koopmans1965} ont intégré au modèle de Solow en rendant l'épargne endogène : une dynastie, ou un planificateur bienveillant, choisit la trajectoire de consommation qui maximise la somme actualisée des utilités de ses membres, $\int_0^{+\infty}e^{-(\rho-n)t}\,u(c_t)\,dt$ avec $u(c)=\frac{c^{1-\theta}}{1-\theta}$, où $\rho$ est le taux de préférence pour le présent et $\frac{1}{\theta}$ l'élasticité de substitution intertemporelle, sous la contrainte d'accumulation du modèle de Solow, $\dot{\widetilde{k}}=f(\widetilde{k})-\widetilde{c}-(\delta+\gamma+n)\widetilde{k}$, dans laquelle l'épargne n'est plus une fraction fixe du revenu mais ce qui reste une fois la consommation choisie.
+
+La solution obéit à la règle de Keynes-Ramsey, version continue de la condition d'Euler : la consommation par tête croît d'autant plus vite que le rendement net du capital dépasse le taux de préférence pour le présent, $\frac{\dot{c}}{c}=\frac{f'(\widetilde{k})-\delta-\rho}{\theta}$, soit, par unité de travail efficace, $\frac{\dot{\widetilde{c}}}{\widetilde{c}}=\frac{f'(\widetilde{k})-\delta-\rho-\theta\gamma}{\theta}$. L'état stationnaire vérifie donc la règle d'or modifiée, $f'(\widetilde{k}^*)=\delta+\rho+\theta\gamma$, à comparer avec la règle d'or de Solow, $f'(\widetilde{k}_{or})=\delta+\gamma+n$. La condition de transversalité, qui garantit que l'utilité intertemporelle est finie, impose $\rho-n>(1-\theta)\gamma$, c'est-à-dire $\rho+\theta\gamma>\gamma+n$ : la productivité marginale du capital est plus élevée, donc le stock de capital plus faible, qu'à la règle d'or. L'impatience justifie de ne pas sacrifier la consommation présente jusqu'au point qui maximiserait la consommation de long terme, et l'économie optimale n'accumule jamais trop de capital : la suraccumulation, possible dans le modèle de Solow dès que $s>\alpha$, est exclue. L'unique trajectoire optimale est le sentier selle qui mène à l'état stationnaire ; les autres trajectoires épuisent le capital en un temps fini ou violent la condition de transversalité.
+
+Avec la fonction Cobb-Douglas $f(\widetilde{k})=\widetilde{k}^{\alpha}$, le taux d'épargne de l'état stationnaire vaut $s^*=\alpha\,\frac{\delta+\gamma+n}{\delta+\rho+\theta\gamma}$, toujours inférieur à la règle d'or $s=\alpha$. Pour $\alpha=\frac{1}{3}$, $\delta=5~\%$, $\gamma=2~\%$, $n=1~\%$, $\rho=2~\%$ et $\theta=2$, la règle d'or modifiée donne $f'(\widetilde{k}^*)=11~\%$, d'où $\widetilde{k}^*\approx5.28$ et $s^*\approx24.2~\%$, contre $\widetilde{k}_{or}\approx8.51$ et $s=33.3~\%$ à la règle d'or, pour une consommation de long terme inférieure de 3~\% seulement ($1.32$ contre $1.36$ par unité de travail efficace). Le résultat ne vaut que pour des agents à horizon infini : dans le modèle à générations imbriquées de \cite{Diamond1965}, où chaque génération épargne pour sa seule retraite, l'équilibre peut au contraire suraccumuler le capital. \cite{AbelMankiwSummersZeckhauser1989} proposent un critère applicable aux données, une économie étant dynamiquement efficace si les revenus du capital excèdent durablement l'investissement, et concluent que les États-Unis et les grands pays de l'OCDE vérifient ce critère sur la période qu'ils étudient.
+\end{focus}
+
+\begin{exercice}\label{diamond-efficacite-dynamique}\niveau{3}
+\noindent \textbf{Générations imbriquées et efficacité dynamique.} Dans une économie à générations imbriquées, chaque individu vit deux périodes d'environ trente ans : jeune, il offre une unité de travail, perçoit le salaire $w_t$, consomme $c_{1,t}$ et épargne $s_t$ ; vieux, il consomme son épargne et ses intérêts, $c_{2,t+1}=(1+r_{t+1})\,s_t$. Il maximise $U=\ln c_{1,t}+\frac{1}{1+\theta}\ln c_{2,t+1}$. La population jeune croît au taux $n$ par génération. La production par jeune est $y_t=k_t^{\alpha}$, le capital se déprécie entièrement en une génération et les marchés sont concurrentiels, si bien que $w_t=(1-\alpha)k_t^{\alpha}$ et $1+r_t=\alpha k_t^{\alpha-1}$. L'épargne des jeunes finance le capital de la période suivante : $(1+n)\,k_{t+1}=s_t$.
+\begin{enumerate}[leftmargin=*]
+\item Calculer l'épargne d'un jeune en fonction de son salaire.
+\item En déduire la dynamique du capital par jeune, son état stationnaire $k^*$ et le facteur d'intérêt $1+r^*$.
+\item À l'état stationnaire, la production se partage entre la consommation des jeunes, celle des vieux et le capital des jeunes de la génération suivante : $k^{\alpha}=c_1+\frac{c_2}{1+n}+(1+n)k$. Montrer que la consommation totale par jeune est maximale lorsque $1+r=1+n$ (règle d'or), puis que l'équilibre suraccumule le capital si et seulement si $\alpha<\frac{1}{3+\theta}$.
+\item Une génération dure trente ans ; la préférence pour le présent est de 1~\% par an et la population croît de 0.5~\% par an. Calculer $\theta$, $n$ et le taux d'intérêt annuel d'équilibre pour $\alpha=\frac{1}{3}$ puis pour $\alpha=\frac{1}{4}$. Conclure.
+\end{enumerate}
+\end{exercice}
+
+\begin{proof}[Solution]
+\begin{enumerate}[leftmargin=*]
+\item En reportant $c_{1,t}=w_t-s_t$ et $c_{2,t+1}=(1+r_{t+1})s_t$ dans l'utilité, la condition du premier ordre en $s_t$ s'écrit $\frac{1}{w_t-s_t}=\frac{1}{1+\theta}\,\frac{1}{s_t}$, soit $(1+\theta)s_t=w_t-s_t$ et $s_t=\frac{w_t}{2+\theta}$. Avec l'utilité logarithmique, l'effet de revenu et l'effet de substitution d'une variation du taux d'intérêt se compensent : le jeune épargne une part fixe de son salaire.
+\item En reportant l'épargne et le salaire dans l'équilibre du marché du capital, on obtient $(1+n)k_{t+1}=\frac{(1-\alpha)k_t^{\alpha}}{2+\theta}$, soit $k_{t+1}=\frac{1-\alpha}{(1+n)(2+\theta)}\,k_t^{\alpha}$. Comme $0<\alpha<1$, cette suite converge vers l'unique état stationnaire strictement positif, obtenu en posant $k_{t+1}=k_t=k^*$ :
+$$k^*=\left(\frac{1-\alpha}{(1+n)(2+\theta)}\right)^{\frac{1}{1-\alpha}}$$
+On en déduit $(k^*)^{\alpha-1}=\frac{(1+n)(2+\theta)}{1-\alpha}$, puis le facteur d'intérêt d'équilibre :
+$$1+r^*=\alpha\,(k^*)^{\alpha-1}=\frac{\alpha(1+n)(2+\theta)}{1-\alpha}$$
+\item La consommation totale par jeune vaut $C(k)=c_1+\frac{c_2}{1+n}=k^{\alpha}-(1+n)k$. Cette fonction est strictement concave ; elle est maximale lorsque sa dérivée s'annule, $\alpha k^{\alpha-1}=1+n$, c'est-à-dire lorsque le facteur d'intérêt $1+r$ égale le facteur de croissance de la population $1+n$. Au-delà de ce stock de capital, $C$ décroît : réduire le capital accroîtrait la consommation de toutes les générations, c'est l'inefficacité dynamique. L'équilibre suraccumule donc le capital si et seulement si $1+r^*<1+n$, soit $\frac{\alpha(1+n)(2+\theta)}{1-\alpha}<1+n$, c'est-à-dire $\alpha(2+\theta)<1-\alpha$, ou encore $\alpha<\frac{1}{3+\theta}$. L'épargne des jeunes ne dépend pas du rendement social du capital, mais de leur seul besoin de financer leur retraite : rien ne garantit qu'elle s'arrête à la règle d'or.
+\item Sur trente ans, $1+\theta=1.01^{30}\approx1.348$, soit $\theta\approx0.348$, et $1+n=1.005^{30}\approx1.161$, soit $n\approx0.161$ ; le seuil d'inefficacité vaut $\frac{1}{3+\theta}\approx0.299$. Pour $\alpha=\frac{1}{3}$, $1+r^*=\frac{1}{2}\times1.161\times2.348\approx1.363$ par génération, soit un taux annuel de $1.363^{1/30}-1\approx1.04~\%$, supérieur à la croissance de 0.5~\% de la population : l'équilibre est dynamiquement efficace. Pour $\alpha=\frac{1}{4}$, $1+r^*=\frac{1}{3}\times1.161\times2.348\approx0.909$, soit un taux annuel d'environ $-0.32~\%$, inférieur à $n$ : l'économie suraccumule le capital. Dans ce cas, comme l'ont montré \cite{Samuelson1958} et \cite{Diamond1965}, un transfert des jeunes vers les vieux, tel qu'une retraite par répartition ou une dette publique, réduit l'épargne et améliore le bien-être de toutes les générations ; le critère empirique d'\cite{AbelMankiwSummersZeckhauser1989}, selon lequel les revenus du capital excèdent l'investissement dans les grandes économies, suggère toutefois que le premier cas est le plus proche de la réalité.
+\end{enumerate}
+\end{proof}
+"""))
+
+
+def corriger_5133(SUBSTITUER):
+    """Relecture de 5.1.3.3.3 (21 décembre 2026) : chiffres vérifiés (DREES, édition 2025 ; SDES, compte du logement
+    2025 ; Nations unies, SEEA) ; la redistribution élargie est rattachée à sa source primaire, Insee Analyses n° 118."""
+    SUBSTITUER.append(('5.1.3.3', r"Selon l'\cite{INSEE2026Redistribution}, cette redistribution élargie conduit 56~\%{} des personnes à recevoir plus qu'elles ne versent, pour un gain moyen de 23\,900~euros par an:",
+        r"Selon \cite{AndreBarrauRenaud2026}, cette redistribution élargie fait de 56~\%{} des personnes des bénéficiaires nets en 2023, pour un gain moyen de 23\,900~euros par an et par unité de consommation, et les transferts en nature individualisables expliquent à eux seuls 51~\%{} de la réduction des inégalités qu'elle opère:"))
+
+
+def ajouter_drouhin_suite(AJOUTS):
+    """Exercices tirés des chapitres 9, 11 et 12 des polycopiés de modélisation macroéconomique de Nicolas Drouhin
+    (demande de l'auteur du 21 décembre 2026, 18 h 29 : « Exploite Drouhin »). Rédaction propre, calculs refaits,
+    appuyée sur les articles originaux : Poole (1970), Fischer (1977), McDonald et Solow (1981), Obstfeld et Rogoff (1996)."""
+    # 1. Poole (1970) : choix de l'instrument de la politique monétaire (chapitre 12 de Drouhin)
+    AJOUTS.append(('5.3.2.2', "Retour sur la politique monétaire", 'fin', r"""
+\begin{exercice}\label{poole-instrument-monetaire}\niveau{2}
+\noindent \textbf{Taux d'intérêt ou masse monétaire ? Le choix de l'instrument selon Poole.} Le niveau des prix est fixe et normalisé ($p=0$). L'économie est décrite par une version aléatoire du modèle IS/LM, en logarithmes : $y=c-a\,i+\varepsilon_{IS}$ et $m=h\,y-k\,i+\varepsilon_{LM}$, avec $a$, $h$ et $k$ strictement positifs. Les chocs réel $\varepsilon_{IS}$ et monétaire $\varepsilon_{LM}$ sont indépendants, de moyenne nulle et de variances $\sigma_{IS}^2$ et $\sigma_{LM}^2$. La banque centrale doit fixer son instrument avant d'observer les chocs ; elle cherche à minimiser la variance de la production $\sigma_y^2$.
+\begin{enumerate}[leftmargin=*]
+\item La banque centrale fixe le taux d'intérêt $i=\bar{\imath}$ et laisse la masse monétaire s'ajuster. Calculer $\sigma_y^2$.
+\item Elle fixe la masse monétaire $m=\bar{m}$ et laisse le taux d'intérêt s'ajuster. Exprimer $y$ en fonction des chocs, puis $\sigma_y^2$.
+\item Montrer que le ciblage de la masse monétaire est préférable si et seulement si $\sigma_{LM}^2<h\left(h+\frac{2k}{a}\right)\sigma_{IS}^2$. Que retenir des deux cas polaires où un seul type de choc existe ?
+\item On prend $a=1$, $h=0.5$ et $k=0.5$, avec $\sigma_{IS}^2=1$. Comparer les deux instruments pour $\sigma_{LM}^2=4$ puis pour $\sigma_{LM}^2=0.25$, et commenter le choix des banques centrales depuis les années 1980.
+\end{enumerate}
+\end{exercice}
+
+\begin{proof}[Solution]
+\begin{enumerate}[leftmargin=*]
+\item Avec un taux fixé, la courbe LM est horizontale : l'équation IS donne directement $y=c-a\bar{\imath}+\varepsilon_{IS}$. Le choc monétaire est entièrement absorbé par la masse monétaire, qui s'ajuste pour maintenir le taux, et seul le choc réel affecte la production : $\sigma_y^2=\sigma_{IS}^2$.
+\item L'équation LM donne $i=\frac{h\,y+\varepsilon_{LM}-\bar{m}}{k}$. En reportant dans IS, on obtient $y\left(1+\frac{ah}{k}\right)=c+\frac{a}{k}\bar{m}-\frac{a}{k}\varepsilon_{LM}+\varepsilon_{IS}$, soit, en multipliant par $k$ :
+$$y=\frac{k\,c+a\,\bar{m}+k\,\varepsilon_{IS}-a\,\varepsilon_{LM}}{ah+k}$$
+Les chocs étant indépendants, la variance de la production vaut $\sigma_y^2=\frac{k^2\sigma_{IS}^2+a^2\sigma_{LM}^2}{(ah+k)^2}$. Le choc réel est amorti, puisque $\frac{k}{ah+k}<1$ : la hausse du taux qu'il provoque freine la demande. Le choc monétaire, en revanche, se transmet à la production.
+\item Le ciblage de la masse monétaire l'emporte si $k^2\sigma_{IS}^2+a^2\sigma_{LM}^2<(ah+k)^2\sigma_{IS}^2$. En développant $(ah+k)^2=a^2h^2+2ahk+k^2$, la condition devient $a^2\sigma_{LM}^2<(a^2h^2+2ahk)\sigma_{IS}^2$, soit, en divisant par $a^2$, $\sigma_{LM}^2<h\left(h+\frac{2k}{a}\right)\sigma_{IS}^2$. Si les chocs sont uniquement monétaires ($\sigma_{IS}^2=0$), le ciblage du taux annule la variance de la production et doit être préféré ; s'ils sont uniquement réels ($\sigma_{LM}^2=0$), le ciblage de la masse monétaire donne $\sigma_y^2=\left(\frac{k}{ah+k}\right)^2\sigma_{IS}^2<\sigma_{IS}^2$ et l'emporte. C'est le principe de \cite{Poole1970} : l'instrument optimal dépend de l'origine des chocs, et non d'une préférence doctrinale pour l'un ou l'autre.
+\item On a $ah+k=1$ et le seuil vaut $h\left(h+\frac{2k}{a}\right)=0.5\times1.5=0.75$. Le ciblage du taux donne toujours $\sigma_y^2=1$. Pour $\sigma_{LM}^2=4$, le ciblage de la masse monétaire donne $\sigma_y^2=0.25+4=4.25$ : le taux est de loin préférable. Pour $\sigma_{LM}^2=0.25$, il donne $0.25+0.25=0.5$ : la masse monétaire l'emporte. L'instabilité de la demande de monnaie, accrue par les innovations financières des années 1980, a rendu la courbe LM plus volatile que la courbe IS, ce qui explique que les banques centrales aient abandonné les objectifs de masse monétaire au profit du pilotage d'un taux d'intérêt directeur.
+\end{enumerate}
+\end{proof}
+"""))
+    # 2. Fischer (1977) : contrats pluripériodiques et efficacité de la politique monétaire (chapitre 12 de Drouhin)
+    AJOUTS.append(('5.3.2.3', "La courbe d’offre agrégée (AS)", 'fin', r"""
+\begin{exercice}\label{fischer-contrats-echelonnes}\niveau{3}
+\noindent \textbf{Contrats de salaires et efficacité de la politique monétaire : le modèle de Fischer.} Toutes les variables sont en logarithmes. La demande agrégée s'écrit $y_t=m_t-p_t-v_t$, où $m_t$ est la masse monétaire et $v_t$ un choc de demande qui suit un processus autorégressif $v_t=\rho\,v_{t-1}+\eta_t$, avec $|\rho|<1$ et $\eta_t$ un bruit blanc de variance $\sigma_\eta^2$. Les salaires nominaux sont fixés à l'avance de façon à stabiliser le salaire réel anticipé, et les anticipations sont rationnelles : $E_{t-j}p_t$ désigne l'espérance de $p_t$ conditionnelle à l'information disponible en $t-j$. La banque centrale suit la règle connue de tous $m_t=b\,v_{t-1}$.
+\begin{enumerate}[leftmargin=*]
+\item Contrats d'une période : l'offre est $y_t=p_t-E_{t-1}p_t$. Calculer $E_{t-1}p_t$, puis montrer que $y_t=-\frac{\eta_t}{2}$. Que dire de la politique monétaire ?
+\item Contrats de deux périodes : la moitié des salaires est fixée en $t-2$, l'autre en $t-1$, et l'offre devient $y_t=p_t-\frac{1}{2}\left(E_{t-1}p_t+E_{t-2}p_t\right)$. Calculer $E_{t-2}p_t$ et $E_{t-1}p_t$, puis montrer que $y_t=-\frac{\eta_t}{2}+\frac{b-\rho}{3}\,\eta_{t-1}$.
+\item En déduire la variance de la production, la règle $b$ qui la minimise et le gain de stabilisation par rapport à une politique passive ($b=0$) pour $\rho=0.6$.
+\end{enumerate}
+\end{exercice}
+
+\begin{proof}[Solution]
+\begin{enumerate}[leftmargin=*]
+\item En égalisant offre et demande, $p_t-E_{t-1}p_t=m_t-p_t-v_t$, d'où $p_t=\frac{1}{2}\left(m_t-v_t+E_{t-1}p_t\right)$. En prenant l'espérance en $t-1$, et comme $m_t=b\,v_{t-1}$ est connu à cette date, $E_{t-1}p_t=\frac{1}{2}\left(m_t-\rho\,v_{t-1}+E_{t-1}p_t\right)$, soit $E_{t-1}p_t=m_t-\rho\,v_{t-1}$. L'erreur d'anticipation vaut alors $p_t-E_{t-1}p_t=\frac{1}{2}\left(m_t-v_t-E_{t-1}p_t\right)=-\frac{1}{2}\left(v_t-\rho\,v_{t-1}\right)=-\frac{\eta_t}{2}$, et la production $y_t=-\frac{\eta_t}{2}$ ne dépend pas de $b$. Toute règle connue est incorporée dans les salaires : seule la composante imprévisible du choc a des effets réels. C'est la proposition d'inefficacité de \cite{Sargent1975}.
+\item L'équilibre s'écrit $2p_t=m_t-v_t+\frac{1}{2}\left(E_{t-1}p_t+E_{t-2}p_t\right)$. En $t-2$, $m_t$ n'est pas connu, mais $E_{t-2}m_t=b\rho\,v_{t-2}$ et $E_{t-2}v_t=\rho^2v_{t-2}$ ; l'espérance de l'équation donne $2E_{t-2}p_t=(b\rho-\rho^2)v_{t-2}+E_{t-2}p_t$, soit $E_{t-2}p_t=(b-\rho)\rho\,v_{t-2}$. En $t-1$, on obtient $\frac{3}{2}E_{t-1}p_t=(b-\rho)v_{t-1}+\frac{1}{2}E_{t-2}p_t$ ; en remplaçant $v_{t-1}$ par $\rho\,v_{t-2}+\eta_{t-1}$, il vient $E_{t-1}p_t=(b-\rho)\rho\,v_{t-2}+\frac{2}{3}(b-\rho)\eta_{t-1}$. Notons $S_t=\frac{1}{2}\left(E_{t-1}p_t+E_{t-2}p_t\right)=(b-\rho)\rho\,v_{t-2}+\frac{1}{3}(b-\rho)\eta_{t-1}$. L'équilibre donne $p_t=\frac{1}{2}(m_t-v_t+S_t)$ et donc $y_t=p_t-S_t=\frac{1}{2}(m_t-v_t-S_t)$. Or $m_t-v_t=(b-\rho)\rho\,v_{t-2}+(b-\rho)\eta_{t-1}-\eta_t$, d'où $m_t-v_t-S_t=\frac{2}{3}(b-\rho)\eta_{t-1}-\eta_t$ et $y_t=-\frac{\eta_t}{2}+\frac{b-\rho}{3}\,\eta_{t-1}$.
+\item Les chocs étant indépendants, $\sigma_y^2=\sigma_\eta^2\left[\frac{1}{4}+\frac{(b-\rho)^2}{9}\right]$, minimale pour $b=\rho$ : la banque centrale accroît la masse monétaire après un choc de demande négatif à hauteur de sa persistance. La variance tombe alors à $\frac{\sigma_\eta^2}{4}$, le niveau atteint avec des contrats d'une période. Pour $\rho=0.6$, une politique passive donne $\sigma_y^2=(0.25+0.04)\,\sigma_\eta^2=0.29\,\sigma_\eta^2$ : la règle optimale réduit la variance de la production d'environ 14~\%. La politique monétaire redevient efficace malgré les anticipations rationnelles, parce que la banque centrale réagit au choc $\eta_{t-1}$ alors que la moitié des salaires, fixée en $t-2$, ne peut plus en tenir compte : c'est le résultat de \cite{Fischer1977}, qui fonde le rôle stabilisateur de la politique monétaire dans les modèles nouveaux keynésiens.
+\end{enumerate}
+\end{proof}
+"""))
+    # 3. McDonald et Solow (1981) : droit à gérer ou négociation efficace (chapitre 9 de Drouhin)
+    AJOUTS.append(('5.3.3.1', "Salaires et imperfections de marché", ('avant', r'\begin{retenir}'), r"""
+\begin{exercice}\label{droit-a-gerer-negociation-efficace}\niveau{3}
+\noindent \textbf{Droit à gérer ou négociation efficace ?} Une entreprise produit $F(L)=2\sqrt{L}$ avec $L$ salariés ; le prix du bien vaut 1 et son profit est $\Pi=2\sqrt{L}-wL$. Un syndicat neutre au risque maximise la rente totale de ses membres $V=L\,(w-\underline{w})$, où $\underline{w}>0$ est le salaire de réserve (revenu de repli).
+\begin{enumerate}[leftmargin=*]
+\item Calculer l'emploi et le salaire concurrentiels.
+\item Droit à gérer avec syndicat monopole : le syndicat fixe $w$, puis l'entreprise choisit l'emploi sur sa courbe de demande de travail. Calculer $w$ et $L$.
+\item Négociation efficace : salaire et emploi sont négociés ensemble. Montrer que les contrats efficaces, sur lesquels la courbe d'isoprofit est tangente à la courbe d'indifférence du syndicat, vérifient $F'(L)=\underline{w}$. Calculer le salaire issu d'une négociation de Nash où le syndicat a un pouvoir de négociation $\gamma\in[0,1]$, l'emploi étant fixé à ce niveau.
+\item Comparer les deux issues pour $\gamma=1$. Pourquoi les contrats efficaces sont-ils rares en pratique ?
+\end{enumerate}
+\end{exercice}
+
+\begin{proof}[Solution]
+\begin{enumerate}[leftmargin=*]
+\item L'entreprise égalise productivité marginale et salaire : $F'(L)=\frac{1}{\sqrt{L}}=w$, d'où la demande de travail $L=\frac{1}{w^2}$. À l'équilibre concurrentiel, le salaire égale le salaire de réserve : $w=\underline{w}$ et $L=\frac{1}{\underline{w}^2}$.
+\item Le syndicat maximise $V(w)=\frac{w-\underline{w}}{w^2}$. La dérivée $V'(w)=\frac{w^2-2w(w-\underline{w})}{w^4}=\frac{2\underline{w}-w}{w^3}$ s'annule pour $w=2\underline{w}$, positive avant et négative après : c'est un maximum. L'emploi vaut $L=\frac{1}{4\underline{w}^2}$, quatre fois moins qu'en concurrence.
+\item La pente d'une courbe d'indifférence du syndicat s'obtient en différenciant $L(w-\underline{w})=\text{constante}$ : $\frac{dw}{dL}=-\frac{w-\underline{w}}{L}$. Celle d'une courbe d'isoprofit s'obtient en différenciant $F(L)-wL=\text{constante}$ : $\frac{dw}{dL}=\frac{F'(L)-w}{L}$. Leur égalité donne $-(w-\underline{w})=F'(L)-w$, soit $F'(L)=\underline{w}$ : la courbe des contrats est verticale, à l'emploi concurrentiel $L=\frac{1}{\underline{w}^2}$, quel que soit le salaire. Le salaire ne fait que partager le surplus $F(L)-\underline{w}L=\frac{2}{\underline{w}}-\frac{1}{\underline{w}}=\frac{1}{\underline{w}}$. La négociation de Nash maximise $\left[L(w-\underline{w})\right]^{\gamma}\Pi^{1-\gamma}$ ; à emploi donné, elle attribue au syndicat la fraction $\gamma$ du surplus : $L(w-\underline{w})=\frac{\gamma}{\underline{w}}$, d'où $w-\underline{w}=\gamma\underline{w}$ et $w=(1+\gamma)\,\underline{w}$.
+\item Pour $\gamma=1$, la négociation efficace donne le même salaire, $2\underline{w}$, que le droit à gérer, mais un emploi quatre fois plus élevé : le syndicat capte tout le surplus, sa rente passant de $\frac{1}{4\underline{w}}$ à $\frac{1}{\underline{w}}$, tandis que le profit tombe de $2\sqrt{L}-wL=\frac{1}{\underline{w}}-\frac{1}{2\underline{w}}=\frac{1}{2\underline{w}}$ à zéro. Le droit à gérer est inefficace au sens de Pareto, comme l'ont montré \cite{McDonaldSolow1981} : le surplus total n'y vaut que $\frac{1}{4\underline{w}}+\frac{1}{2\underline{w}}=\frac{3}{4\underline{w}}$, contre $\frac{1}{\underline{w}}$ sur la courbe des contrats, si bien que le contrat efficace associé à $\gamma=\frac{1}{2}$, soit $w=1.5\,\underline{w}$ et $L=\frac{1}{\underline{w}^2}$, laisse à l'entreprise le même profit, $\frac{1}{2\underline{w}}$, et double la rente du syndicat. Les contrats efficaces sont pourtant rares, car ils ne sont pas crédibles : une fois le salaire fixé au-dessus de $\underline{w}$, l'entreprise a intérêt à réduire l'emploi jusqu'à sa courbe de demande. Ils supposent donc des clauses d'effectifs vérifiables, qu'on observe surtout dans des secteurs très syndiqués ; en France, la négociation de branche porte sur les salaires et laisse l'emploi à la décision de l'employeur, ce qui correspond au droit à gérer.
+\end{enumerate}
+\end{proof}
+"""))
+    # 4. Approche intertemporelle à deux pays (chapitre 11 de Drouhin)
+    AJOUTS.append(('6.3.1.1', "L’approche intertemporelle du solde courant", 'fin', r"""
+\begin{exercice}\label{deux-pays-taux-mondial}\niveau{2}
+\noindent \textbf{Deux pays, un taux d'intérêt mondial.} Deux pays, H et F, vivent deux périodes et reçoivent des dotations exogènes de bien : $(y_1^H,y_2^H)=(100,130)$ et $(y_1^F,y_2^F)=(100,100)$. Dans chaque pays, un ménage représentatif maximise $U=\ln c_1+\beta\ln c_2$, avec $\beta=0.95$, sous la contrainte budgétaire intertemporelle $c_1+\frac{c_2}{1+r}=y_1+\frac{y_2}{1+r}$.
+\begin{enumerate}[leftmargin=*]
+\item Montrer que $c_1=\frac{W}{1+\beta}$, où $W=y_1+\frac{y_2}{1+r}$ est la richesse du ménage, et en déduire son épargne de première période.
+\item En autarcie, l'épargne nationale est nulle. Calculer le taux d'intérêt d'autarcie de chaque pays.
+\item Les deux pays s'ouvrent aux mouvements de capitaux. Calculer le taux d'intérêt mondial qui annule la somme des épargnes, puis le solde courant de chaque pays en première période.
+\item Vérifier que les deux pays gagnent à l'ouverture et commenter le sens des flux de capitaux.
+\end{enumerate}
+\end{exercice}
+
+\begin{proof}[Solution]
+\begin{enumerate}[leftmargin=*]
+\item La condition d'Euler, $\frac{1}{c_1}=\beta(1+r)\frac{1}{c_2}$, donne $c_2=\beta(1+r)c_1$. En reportant dans la contrainte, $c_1(1+\beta)=W$, d'où $c_1=\frac{W}{1+\beta}$. L'épargne vaut $s=y_1-c_1=\frac{\beta y_1-\frac{y_2}{1+r}}{1+\beta}$.
+\item L'épargne est nulle si $\beta y_1=\frac{y_2}{1+r}$, soit $1+r_A=\frac{y_2}{\beta y_1}$. Pour H, $1+r_A^H=\frac{130}{95}\approx1.368$ ; pour F, $1+r_A^F=\frac{100}{95}\approx1.053$. Le pays H, dont le revenu croît de 30~\%, souhaiterait emprunter pour consommer dès aujourd'hui une partie de son revenu futur : son taux d'autarcie est plus élevé.
+\item La somme des épargnes s'annule si $\beta(y_1^H+y_1^F)=\frac{y_2^H+y_2^F}{1+r}$, d'où $1+r=\frac{230}{0.95\times200}\approx1.211$. Le taux mondial, d'environ 21~\% sur la période, est compris entre les deux taux d'autarcie. La richesse de H vaut $W^H=100+\frac{130}{1.211}\approx207.39$, d'où $c_1^H\approx106.35$ et une épargne de $-6.35$ : H emprunte 6,35 et son solde courant est déficitaire de ce montant ; symétriquement, F épargne 6,35 et dégage un excédent courant.
+\item Pour H, $c_2^H=\beta(1+r)c_1^H\approx122.31$ et $U^H\approx9.2330$, contre $\ln100+0.95\ln130\approx9.2293$ en autarcie. Pour F, $c_1^F\approx93.65$, $c_2^F\approx107.69$ et $U^F\approx8.9848$, contre $1.95\ln100\approx8.9801$. Les deux pays gagnent à l'échange intertemporel, comme dans un échange de biens : F prête au taux mondial, supérieur à son taux d'autarcie, et H emprunte à un taux inférieur au sien. Les capitaux vont du pays dont le revenu croît lentement vers celui dont le revenu croît vite, comme le montrent \cite{Obstfeld1996} ; le déficit courant de H n'est pas un signe de faiblesse, mais l'anticipation d'une croissance qui permettra de rembourser.
+\end{enumerate}
+\end{proof}
+"""))

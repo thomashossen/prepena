@@ -374,6 +374,32 @@ def lier_citations(corps, bib, n):
             l = re.escape(lab).replace(r'\ et\ ', r'\s+et\s+(?:l[ae]\s+|l’)?').replace(r'\ ', r'\s+')
             motifs.append((re.compile(r'(?<![\wÀ-ÿ])' + l + r'\s*\(' + re.escape(an) + r'\)', re.I), i))
             motifs.append((re.compile(r'(?<![\wÀ-ÿ])' + l + r',\s*' + re.escape(an) + r'(?=\s*[;),])', re.I), i))
+    # notice juridique lettrée (« Légifrance (2026d) ») seule de son auteur et de son année dans le corrigé : la
+    # citation « Légifrance (2026) » du texte la rejoint et reçoit la lettre (21 décembre 2026)
+    lettre_de = {}
+    _bases = {}
+    for i, b in enumerate(bib, 1):
+        labs, an = libelles(b)
+        if an and labs and len(an) > 4:
+            _bases.setdefault((labs[0], an[:4]), []).append((i, labs, an))
+    ambigus = []                     # (motif, [(rang, jetons du titre)]) : plusieurs notices juridiques de même année
+    _norm = lambda x: re.sub(r'[\s\u00a0\u202f]+', ' ', x.replace('\u2011', '-').replace('–', '-')).lower()
+    for (lab0, base), lst in _bases.items():
+        if lab0 not in ('Légifrance', 'Union européenne'):
+            continue
+        for i, labs, an in lst:
+            lettre_de[i] = (base, an[4:])
+        rx = [re.compile(r'(?<![\wÀ-ÿ])' + re.escape(lab).replace(r'\ ', r'\s+') + r'\s*\(' + base + r'\)', re.I) for lab in lst[0][1]]
+        if len(lst) == 1:
+            motifs.extend((r_, lst[0][0]) for r_ in rx)
+        else:
+            # la citation rejoint la notice dont le numéro d'acte, l'article ou la date figure juste avant elle
+            cands_ = []
+            for i, labs, an in lst:
+                titre = _norm(BeautifulSoup(bib[i - 1], 'html.parser').get_text(' '))
+                jetons = re.findall(r'\d{4}-\d+|\d{4}/\d+|l\. ?\d[\d-]*\d|\d{1,2}(?:er)? [a-zéû]+ \d{4}', titre.split(')', 1)[-1])
+                cands_.append((i, jetons))
+            ambigus.extend((r_, cands_) for r_ in rx)
     # repli : correspondance sur le seul nom de famille, comme auparavant
     index = {}
     for i, b in enumerate(bib, 1):
@@ -399,6 +425,12 @@ def lier_citations(corps, bib, n):
         for rx, i in motifs:
             for m in rx.finditer(texte):
                 cands.append((m.start(), m.end(), i))
+        for rx, lst_ in ambigus:
+            for m in rx.finditer(texte):
+                avant = _norm(texte[max(0, m.start() - 300):m.start()])
+                pos_ = sorted(((max([avant.rfind(j) for j in jetons] or [-1]), i) for i, jetons in lst_), reverse=True)
+                if pos_ and pos_[0][0] >= 0 and (len(pos_) == 1 or pos_[1][0] < pos_[0][0]):
+                    cands.append((m.start(), m.end(), pos_[0][1]))
         for m in list(narratif.finditer(texte)) + list(entre.finditer(texte)):
             i = index.get((_cle_nom(m.group(1)), m.group(3)))
             if i:
@@ -411,7 +443,10 @@ def lier_citations(corps, bib, n):
             if a < pos:
                 continue
             morceaux.append(esc_txt(texte[pos:a]))
-            morceaux.append(f'<a class="cite" href="#bib-{n}-{i}">{esc_txt(re.sub(r" &amp; | & ", " et ", texte[a:z]))}</a>')
+            _txt = texte[a:z]
+            if i in lettre_de:
+                _txt = re.sub(r'(?<!\d)' + lettre_de[i][0] + r'(?![\da-z])', lettre_de[i][0] + lettre_de[i][1], _txt, count=1)
+            morceaux.append(f'<a class="cite" href="#bib-{n}-{i}">{esc_txt(re.sub(r" &amp; | & ", " et ", _txt))}</a>')
             pos = z
         morceaux.append(esc_txt(texte[pos:]))
         return ''.join(morceaux)
@@ -486,6 +521,26 @@ def _epurer_c10(t):
     return t
 
 
+def _lettre_juridique(h):
+    """Notice « Légifrance (2019). … » ou « Union européenne (2019). … » d'un corrigé : même lettre a, b… que dans la
+    bibliographie générale (lettres_annales.json), comme les notices de droit_sources (21 décembre 2026)."""
+    import json, unicodedata
+    corps = re.sub(r'<a class="lien-ref"[^>]*>[^<]*</a>', '', h)
+    txt = re.sub(r'\s+', ' ', BeautifulSoup(corps, 'html.parser').get_text(' ')).strip()
+    m = re.match(r'(Légifrance|Union européenne)\.? \((\d{4})\)\. (.*?)(?:\s+https?://\S+)?$', txt)
+    if not m:
+        return h
+    try:
+        lettres = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lettres_annales.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        return h
+    red = lambda x: re.sub(r'[^a-z0-9]+', '', unicodedata.normalize('NFKD', x.lower()).encode('ascii', 'ignore').decode())
+    l = lettres.get(f"{red(m.group(1))}|{m.group(2)}|{red(m.group(3))[:80]}")
+    if not l:
+        return h
+    return re.sub(r'(' + m.group(1) + r'\.? \()' + m.group(2) + r'\)', lambda x: x.group(1) + m.group(2) + l + ')', h, count=1)
+
+
 def bibliographie(refs):
     morceaux = []
     for r in refs:
@@ -538,8 +593,23 @@ def bibliographie(refs):
                        (r'Vie-publique\.fr', 'Vie publique'), (r'OMC', 'Organisation mondiale du commerce'),
                        (r'OFDT', 'Observatoire français des drogues et des tendances addictives')):
             h = re.sub(r'^((?:<[^>]+>)*)' + _a + r'(?=\.?\s*\()', lambda m_, b_=_b: m_.group(1) + b_, h)
+        # actes de l'Union notés en anglais ou au nom du Parlement et du Conseil : auteur « Union européenne » et titre
+        # officiel complet en français, comme les notices de droit_sources (21 décembre 2026)
+        _pl = re.sub(r'<[^>]+>', '', h)
+        _mu = re.match(r'\s*(?:Parlement européen et (?:du )?Conseil|European Parliament and (?:the )?Council|Union européenne)\.?\s*\((\d{4})[a-z]?\)\.\s*'
+                       r'(?:Regulation|Règlement|Directive)\s*\((?:EU|UE)\)\s*(?:No\s*|n°\s*)?(\d{4}/\d+)', _pl)
+        if _mu:
+            import droit_sources as _ds
+            if _mu.group(2) in _ds.TITRES_UE:
+                _liens = ' '.join(re.findall(r'<a class="lien-ref"[^>]*>[^<]*</a>', h))
+                h = f'Union européenne ({_mu.group(1)}). {_ds.TITRES_UE[_mu.group(2)]}. Journal officiel de l’Union européenne.' + (' ' + _liens if _liens else '')
         import biblio as _bb
         h = _bb.initiale_unique(h)
+        h = _lettre_juridique(h)
+        # texte juridique : titre en romain, comme dans les notices du cours (« <i>Article L</i>. 123-12 » corrigé)
+        if re.match(r'\s*(?:Légifrance|Union européenne)\.? \(\d{4}[a-z]{0,2}\)\.\s*(?:<i>)?\s*(?:Articles?|Loi|Décret|Ordonnance|Code|Arrêté|Règlement|Directive|Décision)\b',
+                    re.sub(r'</?(?!i\b)[^>]+>', '', h)):
+            h = re.sub(r'</?i>', '', h)
         k = _cle_tri(h)[:80]
         if k in vus:
             continue
@@ -725,6 +795,9 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
             corps = lier_citations(corps, bib, s['n'])
             import droit_sources
             corps = droit_sources.lier(corps, bib, s['n'])   # textes juridiques des corrigés DGCCRF (19/12/2026)
+            # anciennes tournures (« publiée par Légifrance (2025) », « consultable sur … ») : « , accessible sur … , »
+            corps = re.sub(r'(?:,\s*|\s+)(?:publiée?s?\s+par|consultables?\s+sur)\s+(<a class="cite"[^>]*>Légifrance[^<]*</a>)(\s*)(?=(.))',
+                           lambda m_: ', accessible sur ' + m_.group(1) + ('' if re.match(r'[,.;:)!?»]', m_.group(3)) else ',') + m_.group(2), corps)
             corps, bib = garder_citees(corps, bib, s['n'])
         for b in bib:
             BIB_ANNALES.append({'h': b, 'u': f'annales/{ep["id"]}.html#{ancre}',

@@ -89,7 +89,7 @@ PLACEMENT = {
     'cycl10': [('5.3.3.2', 'conjoncturel et chômage structurel')],
     'cro1': [('5.4.1.2', "préservation de l'environnement")],
     'cro2': [('5.4.2.1', 'effets économiques ambivalents')],
-    'cro3': [('5.4.2.2', 'retraite en 2026')],
+    'cro3': [('5.4.2.2', 'retraite en tension')],
     'cro6': [('5.4.3.3', "L'arithmétique de la dette")],
     'cro4': [('5.4.4.1', 'comme investissement en capital humain')],
     'cro5': [('5.4.4.2', 'Politiques publiques du logement')],

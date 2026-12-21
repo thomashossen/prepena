@@ -548,7 +548,7 @@ A('insp-officiel-2026-troisième-concours#1',
   ['BDF2026Financement'])  # [50]
 A('insp-officiel-2026-troisième-concours#1',
   'À coût budgétaire inchangé, transformer une partie de la réd',
-  'La réduction d’impôt actuelle, égale à 66 % des dons dans la limite de 20 % du revenu imposable selon l’article 200 du code général des impôts publié par Légifrance (2026), est en effet mal perçue par les donateurs.',
+  'La réduction d’impôt actuelle, égale à 66 % des dons dans la limite de 20 % du revenu imposable selon l’article 200 du code général des impôts, accessible sur Légifrance (2026), est en effet mal perçue par les donateurs.',
   ['Legifrance2026CGI200'])  # [51]
 A('police|a laide du document et de vos connaissances expliquez le concept de raisonnement a la marge chez le producteur et de maximisation du profit',
   'Une entreprise qui hésite à produire une unité supplémentair',
