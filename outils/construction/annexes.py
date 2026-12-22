@@ -46,6 +46,38 @@ def monogramme(nom):
     return (w[0][0] + w[-1][0]) if len(w) > 1 else w[0][:2]
 
 
+def ecrire_qrc(base, ecrire_fichier, page_simple, qrcs, chapitres):
+    """Page des questions à réponse courte."""
+    # barre fixe : chapitres et thématique, comme sur la page Annales (demande de l'auteur du 22 décembre 2026, 15 h 36)
+    import qrc_themes
+    nb_theme = {}
+    for q in qrcs:
+        q['themes'] = qrc_themes.themes(html.unescape(q['titre']), q['page'])
+        for t in q['themes']:
+            nb_theme[t] = nb_theme.get(t, 0) + 1
+    if qrc_themes.inutiles():
+        print('QRC : règles de thème sans question :', qrc_themes.inutiles())
+    corps = [f'<h1 class="titre">Questions à réponse courte</h1>',
+             # phrase de présentation retirée (demande de l'auteur, 17 décembre 2026, 23 h 28)
+             '<div class="ann-barre" data-nom="question"><div class="ann-filtre" hidden><label for="ann-theme">Thématique</label>'
+             '<select id="ann-theme"><option value="">Toutes</option>' + ''.join(
+                 f'<option value="{k}">{esc(t)} ({nb_theme[k]})</option>' for k, t in qrc_themes.THEMES if nb_theme.get(k)) + '</select>'
+             '<span class="ann-compte" role="status"></span></div>'
+             '<nav class="ann-chips" aria-label="Chapitres">' + ''.join(
+                 f'<a href="#ch-{ch["num"]}">Chapitre {ch["num"]}</a>' for ch in chapitres if any(q['chap'] == ch['num'] for q in qrcs)) + '</nav></div>',
+             '<p><button type="button" class="b-plein" data-qrc-hasard>Tirer une question au hasard</button></p>']
+    for ch in chapitres:
+        qs = [q for q in qrcs if q['chap'] == ch['num']]
+        if not qs:
+            continue
+        corps.append(f'<section class="ann-concours qrc-chapitre" id="ch-{ch["num"]}"><h2>Chapitre {ch["num"]} · {esc(ch["titre"])}</h2><ul class="liste-pages">')
+        for q in qs:
+            corps.append(f'<li class="qrc-s" data-t="{" ".join(q["themes"])}" data-q="{q["id"]}"><a href="{{{{RACINE}}}}{q["url"]}#{q["id"]}"><span class="n">{q["page"]}</span>{esc(q["titre"])}</a>'
+                         + (' <span class="etiquette">corrigé en préparation</span>' if q['vide'] else '') + '</li>')
+        corps.append('</ul></section>')
+    ecrire_fichier(base, 'qrc.html', page_simple('qrc.html', 'Questions à réponse courte', ''.join(corps), 'qrc', scripts=('assets/js/annales-liste.js',)))
+
+
 def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_fichier, extraire_termes, lettre):
     textes = {}
     for url, titre, doc in rendus:
@@ -133,19 +165,7 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
     for p in pages:
         for q in p['qrcs']:
             qrcs.append({'id': q['id'], 'titre': re.sub(r'<[^>]+>', '', q['titre']), 'url': p['url'], 'page': p['id'], 'chap': p['chap']['num'], 'vide': q['vide']})
-    corps = [f'<h1 class="titre">Questions à réponse courte</h1>',
-             # phrase de présentation retirée (demande de l'auteur, 17 décembre 2026, 23 h 28)
-             '<p><button type="button" class="b-plein" data-qrc-hasard>Tirer une question au hasard</button></p>']
-    for ch in chapitres:
-        qs = [q for q in qrcs if q['chap'] == ch['num']]
-        if not qs:
-            continue
-        corps.append(f'<h2>Chapitre {ch["num"]} · {esc(ch["titre"])}</h2><ul class="liste-pages">')
-        for q in qs:
-            corps.append(f'<li><a href="{{{{RACINE}}}}{q["url"]}#{q["id"]}"><span class="n">{q["page"]}</span>{esc(q["titre"])}</a>'
-                         + (' <span class="etiquette">corrigé en préparation</span>' if q['vide'] else '') + '</li>')
-        corps.append('</ul>')
-    ecrire_fichier(base, 'qrc.html', page_simple('qrc.html', 'Questions à réponse courte', ''.join(corps), 'qrc'))
+    ecrire_qrc(base, ecrire_fichier, page_simple, qrcs, chapitres)
 
     # ---------- auteurs ----------
     auteurs = list(csv.DictReader(open(os.path.join(base, 'assets/portraits/portraits.csv'), encoding='utf-8')))

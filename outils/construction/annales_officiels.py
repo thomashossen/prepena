@@ -292,9 +292,23 @@ def police(d):
                 s['titre'] = POLICE_TITRES[cle]
 
 
+def _gea():
+    import annales_reprise_gea_off as gea
+    out = {}
+    for an, docs in gea.DOCS.items():
+        out[f'dgccrf-gea-officiel-{an}'] = docs
+        for j, (_, _, res) in enumerate(docs, 1):
+            R.RESUMES_DOC[f'dgccrf-gea-officiel-{an}#s1-{j}'] = res
+    return out
+
+
+GEA_DOCS = {}
+
+
 def appliquer(d):
     """Ajoute les dossiers aux épreuves ; renvoie le nombre de documents ajoutés."""
     n = 0
+    GEA_DOCS.update(_gea())
     police(d)
     for e in d['epreuves']:
         if e['id'] == 'dgccrf-gea-officiel-2026':
@@ -304,6 +318,9 @@ def appliquer(d):
             s2['titre'] = 'La politique de prix\u00a0: stratégies, fixation des prix de vente et des marges en 2025 (sans document)'
             s1['support'] = {'mots': [], 'docs': [_doc(j, r, l) for j, (r, l) in enumerate(DGCCRF_DOCS, 1)]}
             n += len(DGCCRF_DOCS)
+        if e['id'] in GEA_DOCS:
+            e['sujets'][0]['support'] = {'mots': [], 'docs': [_doc(j, r, l) for j, (r, l, _) in enumerate(GEA_DOCS[e['id']], 1)]}
+            n += len(GEA_DOCS[e['id']])
         if e['id'] in DGCCRF_ECO_DOCS:
             docs_ = DGCCRF_ECO_DOCS[e['id']]
             e['sujets'][1]['support'] = {'mots': [], 'docs': [_doc(j, r, l) for j, (r, l) in enumerate(docs_, 1)]}

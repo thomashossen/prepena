@@ -42,9 +42,9 @@ DGDDI = [
     (2026, 'Déséquilibres macro-économiques et régulation', 'international monnaie budget', ''),
     (2025, 'Le retour de l’inflation est-il un problème ou une solution ?', 'monnaie', ''),
     (2024, 'Immigration, marché du travail et croissance économique', 'travail croissance', ''),
-    (2023, 'Faut-il craindre un retour du protectionnisme ?', 'international', 'https://youtu.be/ZW90xXyMFFI'),
-    (2022, 'Relance économique et dette publique', 'budget', 'https://youtu.be/HLbdg0uZp1c'),
-    (2021, 'Faut-il ré-industrialiser l’économie française ?', 'entreprise territoires', 'https://youtu.be/pZ7G94gHzlw'),
+    (2023, 'Faut-il craindre un retour du protectionnisme ?', 'international', ''),
+    (2022, 'Relance économique et dette publique', 'budget', ''),
+    (2021, 'Faut-il ré-industrialiser l’économie française ?', 'entreprise territoires', ''),
     (2020, 'Dette, taux négatifs : un risque à terme ?', 'budget monnaie', ''),
     (2019, 'Quels sont les enjeux de la financiarisation de l’économie ?', 'monnaie entreprise', ''),
     (2018, 'Redistribution et croissance économique', 'inegalites croissance', ''),
@@ -83,7 +83,10 @@ IFP_FIG = ('<figure class="ann-figure"><img src="../assets/img/annales/ifp-2026-
            '<figcaption>Document du sujet : évolution des inégalités de revenus avant et après redistribution depuis 1996, d’après l’INSEE. Champ : personnes (hors ménage étudiant) '
            'vivant dans un logement ordinaire en France métropolitaine. Lecture : l’écart entre le revenu plancher des 10 % des ménages les plus aisés et le revenu plafond des 10 % des ménages '
            'les plus modestes était de 3,41 en 2021 après prélèvement des impôts directs et versement des prestations sociales. Graphique retracé par lecture du document, l’original n’étant disponible que sous forme de photographie.</figcaption></figure>')
-IFP2026 = [
+IFP2026_SCHEMA = ('<figure class="ann-figure"><img src="../assets/img/annales/ifp-2026-relance-schema.svg" '
+                  'alt="Schéma : relance par la demande, puis augmentation des dépenses publiques, augmentation des revenus disponibles, hausse des dépenses d’investissement et de consommation, '
+                  'augmentation de la production, nouveaux revenus dont augmentation des recettes publiques" loading="lazy"><figcaption>Schéma du sujet, redessiné.</figcaption></figure>')
+IFP2027 = [
     dict(titre='Pourquoi la stabilité des prix est-elle un objectif important des banques centrales ? Quelles sont les limites de cette politique ?', themes='monnaie'),
     dict(titre='Selon Joseph Stiglitz, « la mondialisation peut être une force bénéfique pour le monde entier, mais elle n’a pas été gérée de manière équitable ». '
                'Quels sont les avantages et les limites de la mondialisation économique et financière pour les pays ?', themes='international'),
@@ -102,7 +105,13 @@ def questions():
     """Épreuves en questions : DGCCRF 2018 à 2025, IFP et CFP 2026."""
     for an, qs in DGCCRF:
         yield epreuve('dgccrf', an, [{'titre': t, 'points': p, 'themes': th} for t, p, th in qs], type_='questions', duree=3, coef=1)
-    yield epreuve('ifp', 2026, IFP2026, type_='questions', duree=2.5, coef=3, label='Concours 2026, épreuves de décembre 2025', suffixe='-qrc',
+    import annales_reprise_gea_off as gea
+    for an, (lab, qs) in gea.SUJETS.items():
+        yield epreuve('dgccrf-gea', an, [dict(q) for q in qs], type_='questions', duree=3, coef=1, label=lab)
+    import annales_reprise_an_off as anof
+    for an, suf, lab, cons, qs in anof.SUJETS:
+        yield epreuve('an', an, [dict(q) for q in qs], type_='questions', duree=4, coef=4, label=lab, suffixe=suf, consigne=cons)
+    yield epreuve('ifp', 2027, IFP2027, type_='questions', duree=2.5, coef=3, label='Concours 2027',
                   consigne=['Analyse économique, questions à réponses courtes. Les quatre questions doivent être traitées, en 30 lignes au maximum chacune.'])
     yield epreuve('cfp', 2026, CFP2026, type_='questions', duree=2, coef=2, label='Session de janvier 2026',
                   consigne=['Sciences économiques et sociales, questions à réponses courtes. Les trois questions doivent être traitées, en 20 lignes au maximum chacune. '

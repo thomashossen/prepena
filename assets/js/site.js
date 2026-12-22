@@ -336,7 +336,11 @@
   document.querySelectorAll('[data-qrc-hasard]').forEach(function (b) {
     b.addEventListener('click', function () {
       if (!D.qrc.length) return;
-      var q = D.qrc[Math.floor(Math.random() * D.qrc.length)];
+      // page QRC filtrée par thématique : le tirage se fait parmi les questions affichées
+      var vus = Array.prototype.slice.call(document.querySelectorAll('.qrc-s:not([hidden])')).map(function (l) { return l.getAttribute('data-q'); });
+      var lot = vus.length ? D.qrc.filter(function (x) { return vus.indexOf(x.id) >= 0; }) : D.qrc;
+      if (!lot.length) lot = D.qrc;
+      var q = lot[Math.floor(Math.random() * lot.length)];
       location.href = RAC + q.url + '?entrainer=' + encodeURIComponent(q.id) + '#' + q.id;
     });
   });

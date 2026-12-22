@@ -1542,6 +1542,7 @@ R = [
     ('Définie juridiquement par la \\cite{LoiESS2014} autour de trois principes', "Définie juridiquement par la loi du 31~juillet 2014 relative à l'économie sociale et solidaire, publiée sur \\cite{LoiESS2014}, autour de trois principes", 1),
     ("L'article~186 de la \\cite{LFI2025} a institué", "L'article~186 de la loi de finances pour 2025, publiée sur \\cite{LFI2025}, a institué", 1),
     ('dont le règlement (UE) de 2023/2831 de \\cite{ReglementDeMinimis2023} a porté', 'dont le règlement (UE) 2023/2831 de la \\cite{ReglementDeMinimis2023} a porté', 1),
+    ('Ainsi, \\cite{Andre2021b} ont montré', 'Ainsi, \\cite{Andre2021} ont montré', 1),
     ('selon les statistiques des \\cite{Douanes2025Operateurs};', 'selon les statistiques de la \\cite{Douanes2025Operateurs};', 1),
     ("de \\cite{Baumol1967}, mais dont l'application princeps porte précisément sur les arts.", "de \\cite{Baumol1967}, dont l'application princeps, due à Baumol et Bowen dès 1966, porte précisément sur les arts.", 1),
     ('selon le \\cite{JournalDesArts2024PaysLoire}.', 'selon \\cite{JournalDesArts2024PaysLoire}.', 1),

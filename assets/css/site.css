@@ -369,7 +369,8 @@ p.fi-titre,.fi-titre{font-family:var(--sans);font-weight:600;font-size:17px;line
 .ann-chips a.vide{opacity:.4;pointer-events:none}
 html:has(.ann-barre){scroll-padding-top:0}
 .ann-concours{margin:0 0 34px;scroll-margin-top:calc(var(--barre-h) + var(--ann-h,90px) + 14px)}
-.ann-concours[hidden],.ann-liste li[hidden],.ann-s[hidden]{display:none}
+.ann-concours[hidden],.ann-liste li[hidden],.ann-s[hidden],.qrc-s[hidden]{display:none}
+.qrc-chapitre h2{margin-bottom:8px}
 @media (max-width:760px){   /* téléphone : l'en-tête du site défile, la barre des annales reste seule en haut */
   body:has(.ann-barre) .barre{position:static}
   .ann-barre{top:0}
@@ -1207,3 +1208,5 @@ nav.fiches-chapitre a:hover{color:var(--bordeaux)}
 
 /* images des documents des sujets officiels */
 .ann-figure{margin:16px 0}.ann-figure img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;background:var(--papier);border:1px solid var(--filet);border-radius:4px}.ann-figure figcaption{font:400 13px/1.5 var(--sans);color:var(--gris);text-align:center;margin-top:8px}
+/* une institution citée ne se coupe pas en fin de ligne (« IN-SEE ») */
+a.cite{hyphens:manual;-webkit-hyphens:manual}

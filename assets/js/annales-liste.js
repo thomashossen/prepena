@@ -1,4 +1,4 @@
-/* Prép’ENA — liste des annales : barre fixe des concours et filtre par thématique. */
+/* Prép’ENA — listes des annales et des QRC : barre fixe (concours ou chapitres) et filtre par thématique. */
 (function () {
   'use strict';
   var barre = document.querySelector('.ann-barre');
@@ -9,7 +9,8 @@
   var sections = Array.prototype.slice.call(document.querySelectorAll('.ann-concours'));
   var choix = barre.querySelector('#ann-theme');
   var compte = barre.querySelector('.ann-compte');
-  var sujets = Array.prototype.slice.call(document.querySelectorAll('.ann-s'));
+  var sujets = Array.prototype.slice.call(document.querySelectorAll('.ann-s, .qrc-s'));
+  var nom = barre.getAttribute('data-nom') || 'sujet';
   barre.querySelector('.ann-filtre').hidden = false;
 
   function hauteur() { racine.style.setProperty('--ann-h', barre.offsetHeight + 'px'); }
@@ -23,8 +24,8 @@
     });
     sections.forEach(function (sec) {
       var reste = 0;
-      sec.querySelectorAll('.ann-liste > li').forEach(function (li) {
-        li.hidden = !li.querySelector('.ann-s:not([hidden])');
+      sec.querySelectorAll('.ann-liste > li, .qrc-s').forEach(function (li) {
+        if (!li.classList.contains('qrc-s')) li.hidden = !li.querySelector('.ann-s:not([hidden])');
         if (!li.hidden) reste += 1;
       });
       sec.hidden = !reste;
@@ -34,7 +35,7 @@
         if (reste) a.removeAttribute('aria-disabled'); else a.setAttribute('aria-disabled', 'true');
       });
     });
-    compte.textContent = n + ' sujet' + (n > 1 ? 's' : '');
+    compte.textContent = n + ' ' + nom + (n > 1 ? 's' : '');
     choix.classList.toggle('actif', !!t);
   }
   function memoriser() {

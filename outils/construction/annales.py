@@ -80,6 +80,11 @@ DIFF = {1: 'sujet accessible, en deçà des exigences habituelles', 2: 'difficul
 
 
 
+def _intitule(s):
+    """Intitulé d'un sujet dans les listes : pour le CFP, le sujet seul, sans le thème du programme qui le précède (demande de l'auteur, 22/12/2026)."""
+    return s.get('intitule') or s['titre']
+
+
 def _sans_bareme(titre):
     """Titre affiché sans le barème final « ( 7 points ) » (demande de l'auteur, 22 décembre 2026, 1 h 32)."""
     return re.sub(r'\s*\(\s*\d+\s*points?\s*\)\s*$', '', titre or '')
@@ -819,7 +824,7 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
             corps += ('<section class="biblio ann-biblio"><h3 class="biblio-titre">Bibliographie du corrigé</h3>'
                       + ''.join(f'<p id="bib-{s["n"]}-{i}">{b}</p>' for i, b in enumerate(bib, 1)) + '</section>')
         h.append(f'<section class="ann-corrige" id="{ancre}"><h2>{t2}</h2>'
-                 + (f'<p class="ann-titre-rappel">{esc(_sans_bareme(s["titre"]))}</p>' if plusieurs else '') +
+                 + (f'<p class="ann-titre-rappel">{esc(_sans_bareme(_intitule(s)))}</p>' if plusieurs else '') +
                  f'<details class="ann-det"><summary>Afficher le corrigé</summary>'
                  + ('' if s.get('repris') else
                     '<p class="ann-avert">Rédigé hors des conditions de l’épreuve, ce corrigé est plus développé qu’une copie en temps limité : il montre ce vers quoi tendre.</p>') +
@@ -835,8 +840,8 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
 # libellés courts des concours dans la barre fixe de la page Annales
 CHIPS = {'aam': 'AAM', 'an': 'AN et Sénat', 'dgccrf': 'DGCCRF économie', 'dgccrf-gea': 'DGCCRF gestion', 'dh': 'FPH · DH', 'd3s': 'FPH · D3S'}
 
-# ifp-officiel-2026 : ancien format de l'épreuve (3 h, coefficient 5), retiré à la demande de l'auteur le 22/12/2026
-SUPPRIMEES = {'dh-cb4-2026', 'dh-cb5-2026', 'dh-cb2-2025', 'ifp-officiel-2026'}
+# ifp-officiel-2026-qrc : devenu ifp-officiel-2027 (22/12/2026) ; ifp-officiel-2026, retiré à tort le même jour, est rétabli
+SUPPRIMEES = {'dh-cb4-2026', 'dh-cb5-2026', 'dh-cb2-2025', 'ifp-officiel-2026-qrc'}
 
 
 def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
@@ -848,6 +853,14 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
     for e in d['epreuves']:
         if e['concours'] == 'ifp' and not e.get('officielle'):
             e['duree'], e['coef'] = 2.5, 3
+        if e['concours'] == 'an' and not e.get('officielle'):
+            e['coef'] = 4   # coefficient de l'épreuve à l'Assemblée nationale et au Sénat (brochures des concours)
+        if e['concours'] == 'cfp' and not e.get('officielle'):
+            for s in e['sujets']:
+                s['intitule'] = s['titre'].split('. ', 1)[-1]
+        if e['id'] == 'ifp-officiel-2026':
+            e['duree'], e['coef'], e['label'] = 2.5, 3, 'Concours 2026'
+            e['consigne'] = ['Analyse économique, questions à réponses courtes. Les quatre questions doivent être traitées, dans l’ordre choisi par le candidat, en 20 lignes au maximum chacune.']
     for f_ in SUPPRIMEES:
         if os.path.exists(os.path.join(base, 'annales', f_ + '.html')):
             os.remove(os.path.join(base, 'annales', f_ + '.html'))
@@ -855,6 +868,10 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
     print(annales_reelles.ajouter(d), 'sujets réels ajoutés aux annales')
     import annales_reprise
     print(annales_reprise.appliquer(d), 'corrigés d’annales repris (étape 4 ter)')
+    for e in d['epreuves']:
+        if e['id'] == 'ifp-officiel-2026':   # schéma de la question n° 1 redessiné, l'intitulé d'origine rétabli (après l'appariement des corrigés par le titre)
+            e['sujets'][0]['titre'] = 'Identifiez et expliquez le principe illustré par le schéma ci-dessous. Quelle en est la limite en économie ouverte ?'
+            e['sujets'][0]['enonce'] = annales_reelles.IFP2026_SCHEMA
     import annales_officiels
     print(annales_officiels.appliquer(d), 'documents ajoutés aux annales réelles de 2026')
     numeroter_cb(d)
@@ -895,7 +912,7 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
         pages[u] = h
         titres[u] = t
         for s in ep['sujets']:
-            recherche.append({'t': _sans_bareme(s['titre']), 'u': u + (f'#sujet-{s["n"]}' if len(ep['sujets']) > 1 else ''), 'c': f'{c[1]} · {ann_label(ep)}'})
+            recherche.append({'t': _sans_bareme(_intitule(s)), 'u': u + (f'#sujet-{s["n"]}' if len(ep['sujets']) > 1 else ''), 'c': f'{c[1]} · {ann_label(ep)}'})
     pages, err = rendre_formules(pages)
     os.makedirs(os.path.join(base, 'annales'), exist_ok=True)
     for f in os.listdir(os.path.join(base, 'annales')):
@@ -928,7 +945,7 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
         corps.append(f'<section class="ann-concours" id="c-{k}"><h2>{esc(c[1])}<span class="ann-nom">{esc(c[2])}</span></h2>'
                      f'<p class="ann-nature">{esc(c[3])}</p><ul class="ann-liste">')
         for e in eps:
-            sj = ''.join(f'<span class="ann-s" data-t="{" ".join(s["_themes"])}">{esc(_sans_bareme(s["titre"]))}</span>' for s in e['sujets'])
+            sj = ''.join(f'<span class="ann-s" data-t="{" ".join(s["_themes"])}">{esc(_sans_bareme(_intitule(s)))}</span>' for s in e['sujets'])
             if e['type'] == 'qcm':
                 themes = list(dict.fromkeys(q['theme'] for q in e['qcm']))
                 sj = f'<span class="ann-s">{len(e["qcm"])} questions : {esc(", ".join(t.lower() if i else t for i, t in enumerate(themes)))}</span>'
