@@ -623,6 +623,37 @@ def elisions_cites(racine):
     return n
 
 
+MILLIERS = re.compile(r'(?<![\d,.\u00a0\u202f])\d{1,3}(?: \d{3})+(?!\d)')
+
+
+def milliers(racine):
+    """« 3 887 » ne se coupe plus en fin de ligne dans le texte courant : espace fine insécable entre les groupes de
+    trois chiffres, comme dans les annales importées (22 décembre 2026). Formules, scripts et zones de saisie exclus."""
+    n = 0
+    for f in glob.glob(os.path.join(racine, '**/*.html'), recursive=True):
+        if '/outils/' in f or '/assets/' in f or '/generateurs/' in f:
+            continue
+        h = open(f, encoding='utf-8').read()
+        sortie, saut, k = [], None, 0
+        for bout in re.split(r'(<[^>]+>)', h):
+            if bout.startswith('<'):
+                m = re.match(r'<(/?)(script|style|textarea|annotation|pre|code)\b', bout)
+                if m:
+                    saut = None if m.group(1) else (saut or m.group(2))
+                sortie.append(bout)
+            elif saut or ' ' not in bout:
+                sortie.append(bout)
+            else:
+                b2, j = MILLIERS.subn(lambda m: m.group(0).replace(' ', '\u202f'), bout)
+                k += j
+                sortie.append(b2)
+        if k:
+            open(f, 'w', encoding='utf-8').write(''.join(sortie))
+            n += k
+    print(n, 'nombres du texte rendus insécables (« 3 887 »)')
+    return n
+
+
 def tout(racine):
     racine = os.path.abspath(racine)
     ne = elisions_cites(racine)
@@ -657,6 +688,7 @@ def tout(racine):
     for f in fichiers:
         total += traiter_fichier(f)
     print(total, 'signes de ponctuation solidarisés avec leur formule')
+    milliers(racine)
     if VIRGULES:
         print(len(VIRGULES), 'formules centrées annoncées par une virgule (à remettre dans la phrase) :')
         for x in VIRGULES:

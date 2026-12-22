@@ -20,6 +20,7 @@ def epreuve(concours, annee, sujets, type_='dissertation', duree=None, coef=None
 
 CONCOURS = [
     (['aam', 'Affaires maritimes', 'Administrateur des affaires maritimes', 'Sciences économiques : composition sans document.'], 'insp'),
+    (['d3s', 'D3S', 'Directeur d’établissement sanitaire, social et médico-social (EHESP)', 'Sciences économiques : composition ou note opérationnelle à partir d’un dossier.'], 'dh'),
 ]
 
 AAM = [
@@ -126,10 +127,14 @@ def ajouter(d):
         if e['id'] not in ids:
             d['epreuves'].append(e)
             n += 1
-    for e in questions():
+    import annales_fph   # directeur d'hôpital et D3S 2025 et 2026 : épreuves, documents résumés, mises en situation
+    for e in [*questions(), *annales_fph.epreuves()]:
         if e['id'] not in ids:
             d['epreuves'].append(e)
             n += 1
+    for c in d['concours']:   # le concours interne de directeur d'hôpital demande une note depuis 2025
+        if c[0] == 'dh':
+            c[3] = 'Sciences économiques : composition ou note opérationnelle à partir d’un dossier.'
     for e in d['epreuves']:   # barème de la session 2026, d'après le sujet publié
         if e['id'] == 'dgccrf-officiel-2026':
             for s, p in zip(e['sujets'], ('12', '8')):

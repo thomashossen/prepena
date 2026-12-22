@@ -720,8 +720,8 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
     if ep['concours'] == 'insp':
         mise_en_situation = [c for c in ep.get('consigne') or []
                              if re.match(r'(?i)^(vous|en tant que)', c)]
-        if ep.get('mise'):   # texte exact du sujet officiel (annales_officiels.py, 19/12/2026)
-            mise_en_situation = ep['mise']
+    if ep.get('mise'):   # texte exact du sujet officiel (annales_officiels.py, 19/12/2026 ; annales_fph.py, 22/12/2026)
+        mise_en_situation = ep['mise']
     for c in ep.get('consigne') or []:
         if re.match(r'(?i)^réponse à des', c) or (c.upper() == c and re.search(r'[A-Z]{3}', c)):
             continue   # bandeaux en capitales de la copie Word (« ADMINISTRATEUR TERRITORIAL (CONCOURS EXTERNE)… »)
@@ -833,9 +833,10 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
 
 
 # libellés courts des concours dans la barre fixe de la page Annales
-CHIPS = {'aam': 'AAM', 'an': 'AN et Sénat', 'dgccrf': 'DGCCRF économie', 'dgccrf-gea': 'DGCCRF gestion', 'dh': 'FPH'}
+CHIPS = {'aam': 'AAM', 'an': 'AN et Sénat', 'dgccrf': 'DGCCRF économie', 'dgccrf-gea': 'DGCCRF gestion', 'dh': 'FPH · DH', 'd3s': 'FPH · D3S'}
 
-SUPPRIMEES = {'dh-cb4-2026', 'dh-cb5-2026', 'dh-cb2-2025'}
+# ifp-officiel-2026 : ancien format de l'épreuve (3 h, coefficient 5), retiré à la demande de l'auteur le 22/12/2026
+SUPPRIMEES = {'dh-cb4-2026', 'dh-cb5-2026', 'dh-cb2-2025', 'ifp-officiel-2026'}
 
 
 def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
@@ -843,6 +844,10 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
     d = json.load(open(os.path.join(ICI, 'annales_donnees', 'epreuves.json'), encoding='utf-8'))
     # Dissertations retirées à la demande de l'auteur (format inadapté), 18/12/2026
     d['epreuves'] = [e for e in d['epreuves'] if e['id'] not in SUPPRIMEES]
+    # IFP : écrit n° 2 rénové, 2 h 30 et coefficient 3 (arrêté du 1er juillet 2024, à partir de la session 2026)
+    for e in d['epreuves']:
+        if e['concours'] == 'ifp' and not e.get('officielle'):
+            e['duree'], e['coef'] = 2.5, 3
     for f_ in SUPPRIMEES:
         if os.path.exists(os.path.join(base, 'annales', f_ + '.html')):
             os.remove(os.path.join(base, 'annales', f_ + '.html'))
