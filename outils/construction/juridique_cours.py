@@ -396,6 +396,10 @@ def reecrire(t, bib, journal, lieu=''):
             base = phrase[:intro[0]] if intro else phrase
             nouveau = base.rstrip().rstrip(',') + ', selon ' + D + ', ' + M + ('' if suite_ponct else ',')
             cas = 'ajout du nom'
+        # la majuscule de début de phrase est conservée (« Le règlement de la Commission… »)
+        _i, _j = phrase.lstrip(), nouveau.lstrip()
+        if _i and _j and _i[0].isupper() and _j[0].islower():
+            nouveau = nouveau[:len(nouveau) - len(_j)] + _j[0].upper() + _j[1:]
         out.append(avant[:dp] + nouveau)
         journal.append((cas, lieu, re.sub(r'\s+', ' ', phrase[-200:]) + ' \\cite{' + k + '}', re.sub(r'\s+', ' ', nouveau[-320:]) + '‖' + apres[:40]))
         pos = m.end()

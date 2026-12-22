@@ -54,9 +54,15 @@
     var W = Math.round(Math.min(720, Math.max(300, hote.clientWidth || 640)));
     var etroit = W < 460;
     var H = Math.round((o.H || 400) * (etroit ? 0.92 : 1) * Math.min(1, Math.max(0.8, W / 640)));
-    var g = o.g !== undefined ? o.g : (o.yt === false ? 26 : 50), d = o.d !== undefined ? o.d : 22, h = 26, b = o.xt === false ? 30 : 44;
+    var g = o.g !== undefined ? o.g : (o.yt === false ? 26 : 50), d = o.d !== undefined ? o.d : 22, h = 26, b = o.xt === false ? 30 : 44, reduite = false;
+    if (o.iso) {   // repère orthonormé (o.iso : hauteur maximale) : une unité a la même longueur sur les deux axes, donc les angles et les aires sont justes
+      var rap = (o.y1 - o.y0) / (o.x1 - o.x0);
+      H = Math.round(h + b + (W - g - d) * rap);
+      if (H > o.iso) { H = o.iso; W = Math.round(g + d + (H - h - b) / rap); reduite = true; }
+    }
     var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', role: 'img', 'aria-label': o.aria || '', 'font-family': SANS, focusable: 'false' });
     svg.style.display = 'block'; svg.style.overflow = 'visible';
+    if (reduite) { svg.style.maxWidth = W + 'px'; svg.style.margin = '0 auto'; }
     hote.appendChild(svg);
     var X = function (x) { return g + (x - o.x0) / (o.x1 - o.x0) * (W - g - d); };
     var Y = function (y) { return H - b - (y - o.y0) / (o.y1 - o.y0) * (H - b - h); };
@@ -65,7 +71,7 @@
     var cid = 'gc' + Math.random().toString(36).slice(2, 8);
     el('rect', { x: g, y: h - 4, width: W - g - d, height: H - b - h + 4 }, el('clipPath', { id: cid }, el('defs', {}, svg)));
     var gGrille = el('g', {}, svg), gAires = el('g', { 'clip-path': 'url(#' + cid + ')' }, svg), gTrace = el('g', { 'clip-path': 'url(#' + cid + ')' }, svg),
-      gAnnot = el('g', {}, svg), gSurvol = el('g', {}, svg);
+      gLignes = el('g', { 'clip-path': 'url(#' + cid + ')' }, svg), gAnnot = el('g', {}, svg), gSurvol = el('g', {}, svg);
     var xt = o.xt === false ? [] : (o.xt || graduations(o.x0, o.x1, etroit ? 4 : 6)), yt = o.yt === false ? [] : (o.yt || graduations(o.y0, o.y1, 5));
     xt.forEach(function (t) {
       if (t !== o.x0) el('line', { x1: X(t), y1: Y(o.y0), x2: X(t), y2: Y(o.y1), stroke: C.grille, 'stroke-width': 1 }, gGrille);
@@ -76,11 +82,50 @@
       var ty = el('text', { x: g - 7, y: Y(t) + 4, 'text-anchor': 'end', 'font-size': 12, fill: C.gris }, gGrille); ty.textContent = o.fy ? o.fy(t) : fr(t);
     });
     var y0ax = (o.y0 < 0 && o.y1 > 0) ? 0 : o.y0;
-    el('line', { x1: X(o.x0), y1: Y(y0ax), x2: X(o.x1), y2: Y(y0ax), stroke: C.axe, 'stroke-width': 1.2 }, gGrille);
-    el('line', { x1: X(o.x0), y1: Y(o.y0), x2: X(o.x0), y2: Y(o.y1), stroke: C.axe, 'stroke-width': 1.2 }, gGrille);
-    if (o.lx) texte(el('text', { x: X(o.x1), y: H - 4, 'text-anchor': 'end', 'font-size': 12.5, fill: C.encre }, gGrille), o.lx);
-    if (o.ly) texte(el('text', { x: Math.max(2, g - 44), y: 13, 'text-anchor': 'start', 'font-size': 12.5, fill: C.encre }, gGrille), o.ly);
+    if (!o.nu) {
+      el('line', { x1: X(o.x0), y1: Y(y0ax), x2: X(o.x1), y2: Y(y0ax), stroke: C.axe, 'stroke-width': 1.2 }, gGrille);
+      el('line', { x1: X(o.x0), y1: Y(o.y0), x2: X(o.x0), y2: Y(o.y1), stroke: C.axe, 'stroke-width': 1.2 }, gGrille);
+    }
+    // titre d'axe plus long que le dessin : il se décale, puis se réduit, pour rester dans le cadre
+    function dansCadre(e) {
+      try {
+        var q = e.getBBox(); if (!q.width) return e;
+        if (q.width > W - 4) { e.setAttribute('font-size', Math.max(9.5, parseFloat(e.getAttribute('font-size')) * (W - 6) / q.width).toFixed(2)); q = e.getBBox(); }
+        var sx = q.x < 2 ? 2 - q.x : (q.x + q.width > W - 2 ? W - 2 - q.x - q.width : 0), sy = q.y < 0 ? -q.y : (q.y + q.height > H ? H - q.y - q.height : 0);
+        if (sx) e.setAttribute('x', parseFloat(e.getAttribute('x')) + sx);
+        if (sy) e.setAttribute('y', parseFloat(e.getAttribute('y')) + sy);
+      } catch (er) { /* hors document */ }
+      return e;
+    }
+    var titreX = null, decale = false, boites = [];
+    if (o.lx) titreX = dansCadre(texte(el('text', { x: X(o.x1), y: H - 4, 'text-anchor': 'end', 'font-size': 12.5, fill: C.encre }, gGrille), o.lx));
+    if (o.ly) dansCadre(texte(el('text', { x: Math.max(2, g - 44), y: 13, 'text-anchor': 'start', 'font-size': 12.5, fill: C.encre }, gGrille), o.ly));
 
+    // valeur inscrite sous l'axe à l'endroit du titre : le titre descend d'une ligne
+    function sousAxe(e) {
+      try {
+        if (!titreX || decale) return;
+        var q = e.getBBox(), t = titreX.getBBox();
+        if (q.width && q.x < t.x + t.width + 3 && q.x + q.width > t.x - 3 && q.y + q.height > t.y + 1) {
+          decale = true; titreX.setAttribute('y', parseFloat(titreX.getAttribute('y')) + 14); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + (H + 14));
+        }
+      } catch (er) { /* hors document */ }
+    }
+    var souslaxe = [];
+    function ecarter(e) {
+      try {
+        var q = e.getBBox(), x = q.x, k = 0;
+        if (!q.width) return e;
+        for (; k < 4; k++) {
+          var v = souslaxe.filter(function (o_) { return Math.abs(o_.y - q.y) < 8 && x < o_.x + o_.w + 1 && x + q.width > o_.x - 1; })[0];
+          if (!v) break;
+          x = q.x + q.width / 2 >= v.x + v.w / 2 ? v.x + v.w + 2 : v.x - q.width - 2;
+        }
+        if (k && k < 4 && x > 0 && x + q.width < W) e.setAttribute('x', parseFloat(e.getAttribute('x')) + x - q.x); else x = q.x;
+        souslaxe.push({ x: x, y: q.y, w: q.width });
+      } catch (er) { /* hors document */ }
+      return e;
+    }
     var R = { svg: svg, X: X, Y: Y, Xi: Xi, Yi: Yi, W: W, H: H, o: o, etroit: etroit, zone: { g: g, d: d, h: h, b: b } };
     R.chemin = function (pts, st) {
       var p = '', prem = true;
@@ -102,14 +147,25 @@
       for (i = N; i >= 0; i--) { x = a + (bb - a) * i / N; p += 'L' + X(x).toFixed(1) + ' ' + Y(bas(x)).toFixed(1) + ' '; }
       return el('path', { d: p + 'Z', fill: fill, 'fill-opacity': op || 0.1, stroke: 'none' }, gAires);
     };
-    R.segment = function (x1, y1, x2, y2, st, couche) { return el('line', Object.assign({ x1: X(x1), y1: Y(y1), x2: X(x2), y2: Y(y2), 'stroke-width': 2, 'stroke-linecap': 'round' }, st || {}), couche === 'annot' ? gAnnot : gTrace); };
+    R.segment = function (x1, y1, x2, y2, st, couche) { return el('line', Object.assign({ x1: X(x1), y1: Y(y1), x2: X(x2), y2: Y(y2), 'stroke-width': 2, 'stroke-linecap': 'round' }, st || {}), couche === 'annot' ? gLignes : gTrace); };
     R.point = function (x, y, col, rr, creux) {
+      var px = X(x), py = Y(y);
+      if (!isFinite(px) || !isFinite(py)) return null;
+      var ex = px < g - 1 ? -1 : (px > W - d + 1 ? 1 : 0), ey = py < h - 5 ? -1 : (py > H - b + 1 ? 1 : 0);
+      if (ex || ey) {   // valeur hors de l'échelle : une flèche au bord du graphique, tournée vers le point, au lieu d'un point sur le texte
+        var L = (rr || 5) + 4, bx = Math.max(g + 1, Math.min(W - d - 1, px)), by = Math.max(h - 3, Math.min(H - b - 1, py)), n = Math.sqrt(ex * ex + ey * ey), ux = ex / n, uy = ey / n;
+        var tri = el('path', { d: 'M' + bx + ' ' + by + ' L' + (bx - L * 1.3 * ux - L * 0.75 * uy) + ' ' + (by - L * 1.3 * uy + L * 0.75 * ux) + ' L' + (bx - L * 1.3 * ux + L * 0.75 * uy) + ' ' + (by - L * 1.3 * uy - L * 0.75 * ux) + ' Z', fill: creux ? C.fond : (col || C.s1), stroke: creux ? (col || C.s1) : C.fond, 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, gAnnot);
+        el('title', {}, tri).textContent = 'Point hors de l’échelle du graphique';
+        return tri;
+      }
       return el('circle', { cx: X(x), cy: Y(y), r: rr || 5, fill: creux ? C.fond : (col || C.s1), stroke: creux ? (col || C.s1) : C.fond, 'stroke-width': 2 }, gAnnot);
     };
     /* étiquette : opts {col, anchor, dx, dy, taille, fond (pastille claire), gras} */
     R.etiquette = function (x, y, t, op) {
       op = op || {};
-      var px = X(x) + (op.dx || 0), py = Y(y) + (op.dy || 0);
+      var ax = X(x), ay = Y(y);
+      if (ax < 0 || ax > W || ay < 0 || ay > H) { ax = Math.max(g, Math.min(W - d, ax)); ay = Math.max(h, Math.min(H - b, ay)); }   // point hors de l'échelle : l'étiquette suit la flèche au bord
+      var px = ax + (op.dx || 0), py = ay + (op.dy || 0);
       var e = texte(el('text', { x: px, y: py, 'text-anchor': op.anchor || 'start', 'font-size': op.taille || 13, fill: op.col || C.encre, 'font-weight': op.gras ? 600 : undefined }, gAnnot), t);
       // l'étiquette reste dans le cadre du graphique : pas au-dessus du bord supérieur, pas au-delà des bords gauche et droit
       try {
@@ -117,6 +173,17 @@
         if (bc.x < g + 2) sx = g + 2 - bc.x; else if (bc.x + bc.width > W - d - 2) sx = W - d - 2 - bc.x - bc.width;
         if (bc.y < h + 2) sy = h + 2 - bc.y; else if (bc.y + bc.height > H - 2) sy = H - 2 - bc.y - bc.height;
         if (sx || sy) { e.setAttribute('x', px + sx); e.setAttribute('y', py + sy); }
+        // deux étiquettes ne se recouvrent pas : la seconde monte ou descend d'une ligne, puis de deux
+        var q = { x: bc.x + sx, y: bc.y + sy, w: bc.width, h: bc.height };
+        if (op.fond !== false && q.w) {
+          var libre = function (yy) { return boites.every(function (k) { return Math.min(q.x + q.w, k.x + k.w) - Math.max(q.x, k.x) < 2 || Math.min(yy + q.h, k.y + k.h) - Math.max(yy, k.y) < 3; }); };
+          if (!libre(q.y)) [-1, 1, -2, 2].some(function (k) {
+            var yy = q.y + k * (q.h - 1);
+            if (yy < h - 2 || yy + q.h > H - 2 || !libre(yy)) return false;
+            e.setAttribute('y', py + sy + yy - q.y); q.y = yy; return true;
+          });
+        }
+        if (q.w) boites.push(q);
       } catch (er) { /* hors document */ }
       if (op.fond !== false) {
         try {
@@ -130,20 +197,20 @@
     /* repères pointillés vers les axes, avec libellés sur les axes */
     R.guide = function (x, y, labX, labY, col) {
       var st = { stroke: col || C.pale, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' };
-      if (labX !== null) el('line', Object.assign({ x1: X(x), y1: Y(y), x2: X(x), y2: Y(y0ax) }, st), gAnnot);
-      if (labY !== null) el('line', Object.assign({ x1: X(x), y1: Y(y), x2: X(o.x0), y2: Y(y) }, st), gAnnot);
-      if (labX) texte(el('text', { x: X(x), y: Y(y0ax) + (y0ax === o.y0 ? 30 : 16), 'text-anchor': 'middle', 'font-size': 12.5, fill: C.encre }, gAnnot), labX);
-      if (labY) {
+      if (labX !== null) el('line', Object.assign({ x1: X(x), y1: Y(y), x2: X(x), y2: Y(y0ax) }, st), gLignes);
+      if (labY !== null) el('line', Object.assign({ x1: X(x), y1: Y(y), x2: X(o.x0), y2: Y(y) }, st), gLignes);
+      if (labX && X(x) >= g - 1 && X(x) <= W - d + 1) sousAxe(ecarter(dansCadre(texte(el('text', { x: X(x), y: Y(y0ax) + (y0ax === o.y0 ? Math.min(30, b - 6) : 16), 'text-anchor': 'middle', 'font-size': 12.5, fill: C.encre }, gAnnot), labX))));
+      if (labY && Y(y) >= h - 5 && Y(y) <= H - b + 1) {
         if (yt.length) {   // axe gradué : libellé dans le graphique, au-dessus du pointillé, pour ne pas chevaucher les graduations
           var ly_ = texte(el('text', { x: X(o.x0) + 6, y: Y(y) - 5, 'text-anchor': 'start', 'font-size': 12.5, fill: C.encre }, gAnnot), labY);
           try { var bb_ = ly_.getBBox(); gAnnot.insertBefore(el('rect', { x: bb_.x - 2, y: bb_.y, width: bb_.width + 4, height: bb_.height, rx: 2, fill: C.fond, 'fill-opacity': 0.85 }), ly_); } catch (er) { /* hors document */ }
-        } else texte(el('text', { x: X(o.x0) - 7, y: Y(y) + 4, 'text-anchor': 'end', 'font-size': 12.5, fill: C.encre }, gAnnot), labY);
+        } else dansCadre(texte(el('text', { x: X(o.x0) - 7, y: Y(y) + 4, 'text-anchor': 'end', 'font-size': 12.5, fill: C.encre }, gAnnot), labY));
       }
     };
     R.fleche = function (x1, y1, x2, y2, col, ep) {
       var a = X(x1), bq = Y(y1), c = X(x2), dd = Y(y2), ang = Math.atan2(dd - bq, c - a), L = 8;
-      el('line', { x1: a, y1: bq, x2: c, y2: dd, stroke: col || C.encre, 'stroke-width': ep || 1.6, 'stroke-linecap': 'round' }, gAnnot);
-      el('path', { d: 'M' + c + ' ' + dd + ' L' + (c - L * Math.cos(ang - 0.45)) + ' ' + (dd - L * Math.sin(ang - 0.45)) + ' L' + (c - L * Math.cos(ang + 0.45)) + ' ' + (dd - L * Math.sin(ang + 0.45)) + ' Z', fill: col || C.encre }, gAnnot);
+      el('line', { x1: a, y1: bq, x2: c, y2: dd, stroke: col || C.encre, 'stroke-width': ep || 1.6, 'stroke-linecap': 'round' }, gLignes);
+      el('path', { d: 'M' + c + ' ' + dd + ' L' + (c - L * Math.cos(ang - 0.45)) + ' ' + (dd - L * Math.sin(ang - 0.45)) + ' L' + (c - L * Math.cos(ang + 0.45)) + ' ' + (dd - L * Math.sin(ang + 0.45)) + ' Z', fill: col || C.encre }, gLignes);
     };
     /* survol : séries [{nom, f, col}] lues à l'abscisse du pointeur ; fx formate l'abscisse */
     R.survol = function (series, op) {
@@ -234,6 +301,7 @@
     };
   }
   function relancer(zone, dessiner) {
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(function () { dessiner(); });   // les libellés ont été mesurés avec une police de remplacement
     var l = zone.clientWidth, t = null;
     window.addEventListener('resize', function () {
       clearTimeout(t);
@@ -507,7 +575,7 @@
     function dessiner() {
       cad.vider();
       var L = mode === 'pareto' ? Lp : Ld;
-      var R = Repere(cad.hote, { x0: 0, x1: 1, y0: 0, y1: 1, H: p.H || 420, xt: [0, 0.2, 0.4, 0.6, 0.8, 1], yt: [0, 0.2, 0.4, 0.6, 0.8, 1], fx: function (t) { return fr(100 * t, 0) + ' %'; }, fy: function (t) { return fr(100 * t, 0) + ' %'; }, lx: 'part cumulée de la population', ly: 'part cumulée des revenus', aria: 'Courbe de Lorenz' });
+      var R = Repere(cad.hote, { x0: 0, x1: 1, y0: 0, y1: 1, iso: 470, xt: [0, 0.2, 0.4, 0.6, 0.8, 1], yt: [0, 0.2, 0.4, 0.6, 0.8, 1], fx: function (t) { return fr(100 * t, 0) + ' %'; }, fy: function (t) { return fr(100 * t, 0) + ' %'; }, lx: 'part cumulée de la population', ly: 'part cumulée des revenus', aria: 'Courbe de Lorenz' });
       var I = 0, N = 400; for (var i = 0; i < N; i++) I += (L(i / N) + L((i + 1) / N)) / 2 / N;
       var gini = 1 - 2 * I;
       if (p.gini) {
@@ -716,7 +784,7 @@
         bandes.push(R.aire(function () { return ymax; }, function () { return 0; }, deb, q.fin, i % 2 ? '#E9E2D4' : '#FFFFFF', i % 2 ? 0.45 : 0));
         if (i < ph.length - 1) R.segment(q.fin, 0, q.fin, ymax, { stroke: '#CFC6B6', 'stroke-width': 1, 'stroke-dasharray': '4 4' });
         var mil = (deb + q.fin) / 2;
-        q.court.forEach(function (ligne, l) { R.etiquette(mil, ymax, ligne, { anchor: 'middle', dy: 14 + 13 * l, taille: R.etroit ? 10 : 11.5, col: C.gris, fond: false, gras: l === 0 }); });
+        q.court.forEach(function (ligne, l) { R.etiquette(mil, ymax, ligne, { anchor: 'middle', dy: 14 + 13 * l + (R.etroit && i % 2 === 0 ? 28 : 0), taille: R.etroit ? 10 : 11.5, col: C.gris, fond: false, gras: l === 0 }); });
         deb = q.fin;
       });
       R.courbe(f, 0, 10, { stroke: C.s1, 'stroke-width': 3 }, 300);
@@ -1156,8 +1224,8 @@
     cad.choix('Instrument', [['droit', 'Droit de douane'], ['contingent', 'Contingent, licences aux importateurs'], ['autolimitation', 'Autolimitation des exportations']], inst, function (x) { inst = x; dessiner(); });
     var v = cad.curseurs([
       { k: 't', lab: 'Droit de douane ou équivalent tarifaire $t', min: 0, max: 30, step: 0.5, val: 8, f: function (x) { return fr(x, 1); } },
-      { k: 'beta', lab: 'Sensibilité de la demande au prix $β', min: 0.5, max: 2, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } },
-      { k: 'delta', lab: 'Sensibilité de l’offre au prix $δ', min: 0.5, max: 2, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } }
+      { k: 'beta', lab: 'Sensibilité de la demande au prix $β', min: 0.8, max: 2, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } },
+      { k: 'delta', lab: 'Sensibilité de l’offre au prix $δ', min: 0.5, max: 1.2, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } }
     ], dessiner);
     function dessiner() {
       cad.vider();
@@ -1169,7 +1237,7 @@
       var te = Math.min(v.t, tmax), prohib = v.t >= tmax - 1e-9, Pt = Pw + te;
       var Qs = S(Pw), Qd = D(Pw), Qs1 = S(Pt), Qd1 = D(Pt);
       var a = te * (Qs + Qs1) / 2, b = (Qs1 - Qs) * te / 2, c = te * (Qd1 - Qs1), d = (Qd - Qd1) * te / 2;
-      var rng = Pa - Pw, y0 = Math.max(0, Pw - 1.3 * rng), xm = Qd * 1.28, ym = Pa + 1.3 * rng;
+      var rng = Pa - Pw, y0 = Math.max(0, Pw - 1.3 * rng), xm = Math.max(Qd, Qs) * 1.28, ym = Pa + 1.3 * rng;
       var R = Repere(cad.hote, { x0: 0, x1: xm, y0: y0, y1: ym, H: 400, xt: [], yt: [], g: 64, lx: 'quantité $Q', ly: 'prix $P', aria: 'Droit de douane dans un petit pays : offre et demande intérieures, prix mondial et décomposition des surplus' });
       var colC = inst === 'autolimitation' ? C.pale : C.s3;
       if (te > 0.05) {
@@ -1200,7 +1268,7 @@
         }
       }
       var nomC = inst === 'droit' ? 'recettes douanières (État)' : (inst === 'contingent' ? 'rente des détenteurs de licences' : 'rente des exportateurs étrangers');
-      cad.legende([{ nom: 'gain des producteurs $a', col: C.s2 }, { nom: 'pertes sèches $b et $d', col: C.s1 }, { nom: nomC + ' $c', col: colC }]);
+      cad.legende([{ nom: 'gain des producteurs $a', col: C.s2 }, { nom: 'pertes sèches $b$ et $d', col: C.s1 }, { nom: nomC + ' $c', col: colC }]);
       var perte = b + d + (inst === 'autolimitation' ? c : 0), formule = (be + de) * te * te / 2;
       var reg;
       if (te <= 0.05) reg = 'Libre-échange : le prix intérieur est le prix mondial et le bien-être national est maximal, comme l’établit la proposition qui suit la figure.';
@@ -1283,7 +1351,7 @@
     ], dessiner);
     function dessiner() {
       cad.vider();
-      var px = v.px, py = v.py, Rv = v.R, al = v.al, XM = 64, YM = 64;
+      var px = v.px, py = v.py, Rv = v.R, al = v.al, XM = Math.max(64, Math.min(78, Rv / px * 1.04)), YM = Math.max(64, Math.min(78, Rv / py * 1.04));
       var R = Repere(cad.hote, { x0: 0, x1: XM, y0: 0, y1: YM, H: p.H || 420, lx: 'quantité de bien $x', ly: 'quantité de bien $y', aria: 'Droite de budget, courbes d’indifférence et panier optimal' });
       var budget = function (x) { var y = (Rv - px * x) / py; return y < -1e-9 ? null : y; };
       var U, ic, xs, ys, seg = null, tms = null, reg;
@@ -1605,7 +1673,7 @@
       var icB = function (u) { return function (x) { return x >= TX ? null : lim(TY - Math.pow(u / Math.pow(TX - x, b), 1 / (1 - b))); }; };
       var ka = a / (1 - a), kb = b / (1 - b);
       var contrat = function (x) { return TY * kb * x / (ka * (TX - x) + kb * x); };
-      var R = Repere(cad.hote, { x0: 0, x1: TX, y0: 0, y1: TY, H: p.H || 440, xt: [2, 4, 6, 8, 10, 12], yt: [2, 4, 6, 8, 10, 12], lx: 'bien $x$ de A (B : depuis la droite)', ly: 'bien $y$ de A', aria: 'Boîte d’Edgeworth : dotation, courbes d’indifférence, lentille des échanges mutuellement avantageux, courbe des contrats et équilibre concurrentiel' });
+      var R = Repere(cad.hote, { x0: 0, x1: TX, y0: 0, y1: TY, iso: 480, xt: [2, 4, 6, 8, 10, 12], yt: [2, 4, 6, 8, 10, 12], lx: 'bien $x$ de A (B : depuis la droite)', ly: 'bien $y$ de A', aria: 'Boîte d’Edgeworth : dotation, courbes d’indifférence, lentille des échanges mutuellement avantageux, courbe des contrats et équilibre concurrentiel' });
       var hA = icA(UA), hB = icB(UB);
       R.aire(function (x) { var u = hB(x), l = hA(x); return (u === null || l === null) ? 0 : Math.max(u, l); }, function (x) { var l = hA(x); return l === null ? 0 : l; }, 0.02, TX - 0.02, C.s1, 0.12);
       R.segment(TX, 0, TX, TY, { stroke: C.axe, 'stroke-width': 1.2 }); R.segment(0, TY, TX, TY, { stroke: C.axe, 'stroke-width': 1.2 });
@@ -1793,7 +1861,7 @@
       var a = function (i, j) { return M[i][j][0]; }, b = function (i, j) { return M[i][j][1]; };
       var d1 = function (q) { return q * (a(0, 0) - a(1, 0)) + (1 - q) * (a(0, 1) - a(1, 1)); };   // avantage de la ligne 1
       var d2 = function (pp) { return pp * (b(0, 0) - b(0, 1)) + (1 - pp) * (b(1, 0) - b(1, 1)); }; // avantage de la colonne 1
-      var R = Repere(cad.hote, { x0: 0, x1: 1, y0: 0, y1: 1, H: p.H || 400, xt: [0, 0.25, 0.5, 0.75, 1], yt: [0, 0.25, 0.5, 0.75, 1], fx: function (x) { return fr(x, 2); }, fy: function (y) { return fr(y, 2); },
+      var R = Repere(cad.hote, { x0: 0, x1: 1, y0: 0, y1: 1, iso: 470, xt: [0, 0.25, 0.5, 0.75, 1], yt: [0, 0.25, 0.5, 0.75, 1], fx: function (x) { return fr(x, 2); }, fy: function (y) { return fr(y, 2); },
         lx: 'probabilité $p que le joueur 1 joue « ' + D.l1[0] + ' »', ly: 'probabilité $q que le joueur 2 joue « ' + D.l2[0] + ' »', aria: 'Correspondances de meilleure réponse en stratégies mixtes et équilibres de Nash' });
       var seuil = function (f) { var f0 = f(0), f1 = f(1); if (f0 === f1) return null; var s = f0 / (f0 - f1); return (s > 0 && s < 1) ? s : null; };
       var qs = seuil(d1), ps = seuil(d2);
@@ -2080,7 +2148,7 @@
       var traj = [v.d0 / 100];
       for (var t = 1; t <= N; t++) traj.push(q * traj[t - 1] - s);
       var D = function (x) { var i = Math.max(0, Math.min(N, Math.round(x))); return 100 * traj[i]; };
-      var ymax = Math.max(180, Math.min(400, Math.ceil(Math.max.apply(null, traj.map(function (y) { return 100 * y; })) / 20) * 20 + 20));
+      var ymax = Math.max(180, (Math.ceil(Math.max.apply(null, traj.map(function (y) { return 100 * y; })) / 20) * 20 + 20));
       var ymin = Math.min(0, Math.floor(Math.min.apply(null, traj.map(function (y) { return 100 * y; })) / 20) * 20);
       var R = Repere(cad.hote, { x0: 0, x1: N, y0: ymin, y1: ymax, H: p.H || 380, lx: 'années', ly: 'dette publique, % du PIB', aria: 'Trajectoire du ratio de dette publique selon le taux d’intérêt, la croissance et le solde primaire', fy: function (y) { return fr(y, 0); } });
       var sstar = (r - g) / (1 + g) * v.d0;
@@ -2517,8 +2585,8 @@
       for (t = -79; t <= N; t++) { Y *= 1 + (t <= 4 ? g1 : g2); K0 = K; K = K0 + v.l * (vv * Y - K0); if (t >= 0) { Ys.push(Y); Is.push(K - K0); } }
       var y4 = Ys[4], i4 = Is[4]; Ys = Ys.map(function (z) { return 100 * z / y4; }); Is = Is.map(function (z) { return 100 * z / i4; });
       var hi = Math.max(150, Math.ceil(Math.max.apply(null, Is.concat(Ys)) / 25) * 25), lo = Math.min(0, Math.floor(Math.min.apply(null, Is) / 25) * 25);
-      var R = Repere(cad.hote, { x0: 0, x1: N, y0: lo, y1: Math.min(350, hi), H: p.H || 380, lx: 'années', ly: 'indices, année 4 = 100', aria: 'Production et investissement net lorsque la croissance change, selon le principe de l’accélérateur' });
-      R.segment(4.5, lo, 4.5, hi, { stroke: C.gris, 'stroke-width': 1.1, 'stroke-dasharray': '3 4' }, 'annot'); R.etiquette(4.5, Math.min(350, hi), 'choc', { dx: 5, dy: 14, taille: 12, col: C.gris });
+      var R = Repere(cad.hote, { x0: 0, x1: N, y0: lo, y1: hi, H: p.H || 380, lx: 'années', ly: 'indices, année 4 = 100', aria: 'Production et investissement net lorsque la croissance change, selon le principe de l’accélérateur' });
+      R.segment(4.5, lo, 4.5, hi, { stroke: C.gris, 'stroke-width': 1.1, 'stroke-dasharray': '3 4' }, 'annot'); R.etiquette(4.5, hi, 'choc', { dx: 5, dy: 14, taille: 12, col: C.gris });
       R.chemin(Ys.map(function (y, i) { return [i, y]; }), { stroke: C.s2, 'stroke-width': 2.6 });
       R.chemin(Is.map(function (y, i) { return [i, y]; }), { stroke: C.s1, 'stroke-width': 2.6 });
       Is.forEach(function (y, i) { R.point(i, y, C.s1, 3); });
@@ -2697,10 +2765,10 @@
     var v = cad.curseurs(defs, dessiner);
     function dessiner() {
       cad.vider();
-      var M = 250, R, tx, reg;
+      var M = mode === 'conso' && v.C0 + v.c * v.Y > 245 ? 300 : 250, R, tx, reg;
       if (mode === 'conso') {
         var C1 = function (y) { return v.C0 + v.c * y; }, seuil = v.C0 / (1 - v.c), S = v.Y - C1(v.Y);
-        R = Repere(cad.hote, { x0: 0, x1: M, y0: 0, y1: M, H: p.H || 400, lx: 'revenu disponible $Y_{d}', ly: 'consommation $C', aria: 'Fonction de consommation keynésienne, seuil d’épargne nulle et propension moyenne à consommer' });
+        R = Repere(cad.hote, { x0: 0, x1: M, y0: 0, y1: M, iso: 470, lx: 'revenu disponible $Y_{d}', ly: 'consommation $C', aria: 'Fonction de consommation keynésienne, seuil d’épargne nulle et propension moyenne à consommer' });
         R.aire(function (x) { return x; }, C1, Math.min(M, seuil), M, C.s2, 0.13); R.aire(C1, function (x) { return x; }, 0, Math.min(M, seuil), C.s3, 0.16);
         R.segment(0, 0, M, M, { stroke: C.gris, 'stroke-width': 1.4, 'stroke-dasharray': '6 5' });
         R.segment(0, v.C0, M, C1(M), { stroke: C.s1, 'stroke-width': 2.8 });
@@ -2715,7 +2783,7 @@
       } else {
         var pente = v.c * (1 - v.t) - v.m, k = 1 / (1 - pente), A = 100 * (1 - pente), Y1 = 100 + k * v.g, D0 = function (y) { return A + pente * y; }, D1 = function (y) { return A + v.g + pente * y; };
         var X = Math.max(180, Math.min(320, Math.ceil((Y1 + 30) / 20) * 20)); if (Y1 < 0) Y1 = 0;
-        R = Repere(cad.hote, { x0: 0, x1: X, y0: 0, y1: X, H: p.H || 400, lx: 'production $Y', ly: 'demande globale', aria: 'Équilibre keynésien à quarante-cinq degrés et multiplicateur des dépenses publiques' });
+        R = Repere(cad.hote, { x0: 0, x1: X, y0: 0, y1: X, iso: 470, lx: 'production $Y', ly: 'demande globale', aria: 'Équilibre keynésien à quarante-cinq degrés et multiplicateur des dépenses publiques' });
         R.segment(0, 0, X, X, { stroke: C.gris, 'stroke-width': 1.4, 'stroke-dasharray': '6 5' });
         R.courbe(D0, 0, X, { stroke: C.s2, 'stroke-width': 1.8, 'stroke-dasharray': '6 5', 'stroke-opacity': 0.75 }, 2); R.courbe(D1, 0, X, { stroke: C.s1, 'stroke-width': 2.8 }, 2);
         if (v.g !== 0) { var y = 100, n, pts = [[100, 100]]; for (n = 0; n < 12; n++) { pts.push([y, D1(y)]); y = D1(y); pts.push([y, y]); } R.chemin(pts, { stroke: C.s3, 'stroke-width': 1.6 }); }
@@ -2814,7 +2882,7 @@
     function dessiner() {
       cad.vider();
       var f1 = function (N) { return N <= 0 ? 99 : v.A / 2 / Math.sqrt(N); }, Ns = Math.pow(v.A / 2 / v.w, 2), N = Math.min(v.N, Ns), m = f1(N), X = v.A * Math.sqrt(N), sal = v.w * N, prof = Math.max(0, N * (m - v.w)), rente = X - N * m;
-      var R = Repere(cad.hote, { x0: 0, x1: 3600, y0: 0, y1: 6, H: p.H || 400, lx: 'travailleurs employés $N', ly: 'produit du travailleur supplémentaire, en blé', aria: 'Partage du produit entre salaires, profits et rente selon l’emploi agricole chez Ricardo' });
+      var R = Repere(cad.hote, { x0: 0, x1: 3600, y0: 0, y1: Math.max(6, 1.1 * m), H: p.H || 400, lx: 'travailleurs employés $N', ly: 'produit du travailleur supplémentaire, en blé', aria: 'Partage du produit entre salaires, profits et rente selon l’emploi agricole chez Ricardo' });
       R.aire(f1, function () { return m; }, 0.5, N, C.s3, 0.2); R.aire(function () { return m; }, function () { return v.w; }, 0, N, C.s2, 0.18); R.aire(function () { return v.w; }, function () { return 0; }, 0, N, C.s1, 0.16);
       R.courbe(f1, 20, 3600, { stroke: C.s3, 'stroke-width': 2.6 }, 400);
       R.segment(0, v.w, 3600, v.w, { stroke: C.s1, 'stroke-width': 1.8, 'stroke-dasharray': '6 5' }); R.etiquette(3560, v.w, 'salaire naturel', { anchor: 'end', dy: -7, taille: 12, col: C.s1 });
@@ -3216,7 +3284,7 @@
       } else {
         var w = function (x) { x /= 100; if (x <= 0) return 0; if (x >= 1) return 100; var a = Math.pow(x, v.g); return 100 * a / Math.pow(a + Math.pow(1 - x, v.g), 1 / v.g); }, lo = 1, hi = 99, i, mm;
         for (i = 0; i < 50; i++) { mm = (lo + hi) / 2; if (w(mm) > mm) lo = mm; else hi = mm; }
-        R = Repere(cad.hote, { x0: 0, x1: 100, y0: 0, y1: 100, H: p.H || 400, lx: 'probabilité objective, en %', ly: 'poids dans la décision, en %', aria: 'Fonction de pondération des probabilités de la théorie des perspectives' });
+        R = Repere(cad.hote, { x0: 0, x1: 100, y0: 0, y1: 100, iso: 470, lx: 'probabilité objective, en %', ly: 'poids dans la décision, en %', aria: 'Fonction de pondération des probabilités de la théorie des perspectives' });
         R.segment(0, 0, 100, 100, { stroke: C.gris, 'stroke-width': 1.3, 'stroke-dasharray': '4 4' }); R.courbe(w, 0, 100, { stroke: C.s1, 'stroke-width': 2.8 }, 400); R.guide(v.q, w(v.q), null, null, C.pale); R.point(v.q, w(v.q), C.s1, 6.5);
         cad.legende([{ nom: 'poids de décision', col: C.s1 }, { nom: 'probabilités non déformées', col: C.gris, tirets: true }]);
         tx = '<span><em>Une probabilité de ' + fr(v.q, 0) + '\u00a0%</em> pèse comme <b>' + fr(w(v.q), 0) + '\u00a0%</b></span>' + (v.g < 0.99 ? '<span><em>Surpondération jusqu’à</em> ' + fr(lo, 0) + '\u00a0%</span>' : '');
@@ -3382,16 +3450,22 @@
     ], dessiner);
     function dessiner() {
       cad.vider();
-      var R = Repere(cad.hote, { x0: -4, x1: 4, y0: -3, y1: 3, H: p.H || 430, lx: '$x', ly: '$y', aria: 'Image du carré unité par une matrice d’ordre deux' });
+      var R = Repere(cad.hote, { x0: -4, x1: 4, y0: -3, y1: 3, iso: 480, lx: '$x', ly: '$y', aria: 'Image du carré unité par une matrice d’ordre deux' });
       var D = v.a * v.d - v.b * v.c, P = [[0, 0], [v.a, v.c], [v.a + v.b, v.c + v.d], [v.b, v.d], [0, 0]];
-      el('path', { d: P.map(function (q, i) { return (i ? 'L' : 'M') + R.X(q[0]) + ' ' + R.Y(q[1]); }).join(' ') + 'Z', fill: D >= 0 ? C.s2 : C.s1, 'fill-opacity': 0.16, stroke: D >= 0 ? C.s2 : C.s1, 'stroke-width': 1.6 }, R.svg);
+      R.chemin(P, { fill: D >= 0 ? C.s2 : C.s1, 'fill-opacity': 0.16, stroke: D >= 0 ? C.s2 : C.s1, 'stroke-width': 1.6 });
       R.chemin([[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]], { stroke: C.gris, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' });
+      var tr = v.a + v.d, disc = tr * tr - 4 * D, reel = disc > -1e-9, l1 = (tr + Math.sqrt(Math.max(0, disc))) / 2, l2 = (tr - Math.sqrt(Math.max(0, disc))) / 2, homo = Math.abs(v.b) < 1e-9 && Math.abs(v.c) < 1e-9 && Math.abs(v.a - v.d) < 1e-9;
+      if (reel && !homo) [l1, l2].forEach(function (l, i) {   // directions propres : vecteurs portés par ces droites, seulement allongés, raccourcis ou retournés
+        var x = Math.abs(v.b) > 1e-9 ? v.b : (Math.abs(v.c) > 1e-9 ? l - v.d : (Math.abs(l - v.a) < 1e-9 ? 1 : 0)), y = Math.abs(v.b) > 1e-9 ? l - v.a : (Math.abs(v.c) > 1e-9 ? v.c : (Math.abs(l - v.a) < 1e-9 ? 0 : 1)), n = Math.sqrt(x * x + y * y) || 1;
+        R.segment(-6 * x / n, -6 * y / n, 6 * x / n, 6 * y / n, { stroke: C.encre, 'stroke-width': 1.1, 'stroke-dasharray': '2 5' });
+      });
       R.fleche(0, 0, v.a, v.c, C.s2, 2.4); R.fleche(0, 0, v.b, v.d, C.s3, 2.4);
       R.etiquette(v.a, v.c, '($a$, $c$)', { dx: 8, dy: 16, col: C.s2, gras: true }); R.etiquette(v.b, v.d, '($b$, $d$)', { dx: 8, dy: -8, col: C.s3, gras: true });
-      cad.legende([{ nom: 'carré de départ', col: C.gris, tirets: true }, { nom: 'image de (1, 0), première colonne', col: C.s2 }, { nom: 'image de (0, 1), seconde colonne', col: C.s3 }]);
+      cad.legende([{ nom: 'carré de départ', col: C.gris, tirets: true }, { nom: 'image de (1, 0), première colonne', col: C.s2 }, { nom: 'image de (0, 1), seconde colonne', col: C.s3 }].concat(reel && !homo ? [{ nom: 'directions propres', col: C.encre, tirets: true }] : []));
       var reg = Math.abs(D) < 0.02 ? 'Le déterminant est nul : les deux colonnes sont proportionnelles, le carré est écrasé sur une droite et la matrice n’a pas d’inverse. Plusieurs points de départ ont la même image, on ne peut pas revenir en arrière.'
         : 'L’aire du carré est multipliée par ' + fr(Math.abs(D), 2) + (D < 0 ? ', et l’image est retournée, puisque le déterminant est négatif.' : '.') + ' La matrice est inversible : la transformation inverse divise les aires par le même nombre.';
-      cad.cotes(bloc('Déterminant', fr(D, 2), ', soit ' + htmlMath('$a$ × $d$ − $b$ × $c')) + bloc('Trace', fr(v.a + v.d, 1)) + bloc('Rang', Math.abs(D) < 0.02 ? (v.a || v.b || v.c || v.d ? '1' : '0') : '2') + regime(reg + ' Les colonnes de la matrice sont les images des deux vecteurs de base.'));
+      cad.cotes(bloc('Déterminant', fr(D, 2), ', soit ' + htmlMath('$a$ × $d$ − $b$ × $c')) + bloc('Trace', fr(v.a + v.d, 1)) + bloc('Rang', Math.abs(D) < 0.02 ? (v.a || v.b || v.c || v.d ? '1' : '0') : '2') + bloc('Valeurs propres', !reel ? 'aucune réelle' : (Math.abs(l1 - l2) < 0.005 ? fr(l1, 2) + ' (double)' : fr(l1, 2) + ' et ' + fr(l2, 2)))
+        + regime(reg + ' Les colonnes de la matrice sont les images des deux vecteurs de base. ' + (!reel ? 'La matrice fait tourner tous les vecteurs du plan : aucune direction n’est conservée.' : (homo ? 'Tous les vecteurs sont multipliés par le même nombre : toutes les directions sont propres.' : 'Un vecteur porté par une direction propre ne change pas de droite : il est seulement multiplié par la valeur propre.'))));
     }
     dessiner(); relancer(zone, dessiner);
   };
@@ -3433,10 +3507,14 @@
     function dessiner() {
       cad.vider();
       var inc = 12 * Math.PI / 180, a = inc + v.t * Math.PI / 180, ux = Math.cos(inc), uy = Math.sin(inc), y1 = v.n * Math.cos(a), y2 = v.n * Math.sin(a), h = v.n * Math.cos(v.t * Math.PI / 180);
-      var larg = Math.min(720, Math.max(300, cad.hote.clientWidth || 640)), R = Repere(cad.hote, { x0: -1, x1: 6, y0: -0.6, y1: 5.2, H: Math.round(larg * 0.74), xt: false, yt: false, aria: 'Projection orthogonale d’un vecteur sur une droite' });
-      R.segment(-1, -uy / ux, 6, 6 * uy / ux, { stroke: C.axe, 'stroke-width': 1.6 });
+      var R = Repere(cad.hote, { x0: -1.2, x1: 6, y0: -0.4, y1: 5.1, iso: 470, nu: true, xt: false, yt: false, aria: 'Projection orthogonale d’un vecteur sur une droite' });
+      R.segment(-1.2, -1.2 * uy / ux, 6, 6 * uy / ux, { stroke: C.axe, 'stroke-width': 1.6 });
       R.segment(y1, y2, v.h * ux, v.h * uy, { stroke: C.s3, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }); R.point(v.h * ux, v.h * uy, C.s3, 5);
       R.segment(y1, y2, h * ux, h * uy, { stroke: C.s1, 'stroke-width': 2.2 });
+      if (v.n * Math.sin(v.t * Math.PI / 180) > 0.6) {   // marque de l’angle droit au pied de la projection
+        var k = 0.24, sg = h > k ? -1 : 1, ax = h * ux + sg * k * ux, ay = h * uy + sg * k * uy;
+        R.chemin([[ax, ay], [ax - k * uy, ay + k * ux], [h * ux - k * uy, h * uy + k * ux]], { stroke: C.s1, 'stroke-width': 1.5 });
+      }
       R.fleche(0, 0, y1, y2, C.encre, 2.4); R.fleche(0, 0, h * ux, h * uy, C.s2, 3);
       R.etiquette(y1, y2, '$y', { dx: 8, dy: -4, gras: true }); R.etiquette(h * ux, h * uy, 'projection', { dy: 22, col: C.s2, gras: true, anchor: 'middle' });
       var dp = v.n * Math.sin(v.t * Math.PI / 180), de = Math.sqrt(Math.pow(y1 - v.h * ux, 2) + Math.pow(y2 - v.h * uy, 2)), r2 = Math.pow(Math.cos(v.t * Math.PI / 180), 2);
@@ -3483,7 +3561,7 @@
       cad.vider();
       var f = function (x) { return v.a * x + v.b; }, l = Math.abs(1 - v.a) > 1e-9 ? v.b / (1 - v.a) : null, S = [v.u], i, x = v.u, P = [[v.u, 0]];
       for (i = 0; i < 24; i++) { P.push([x, f(x)], [f(x), f(x)]); x = f(x); S.push(x); if (Math.abs(x) > 1e4) break; }
-      var R = Repere(cad.hote, { x0: -20, x1: 200, y0: -20, y1: 200, H: p.H || 430, lx: '$u_{n}', ly: '$u_{n+1}', aria: 'Diagramme en escalier d’une suite arithmético-géométrique' });
+      var R = Repere(cad.hote, { x0: -20, x1: 200, y0: -20, y1: 200, iso: 480, lx: '$u_{n}', ly: '$u_{n+1}', aria: 'Diagramme en escalier d’une suite arithmético-géométrique' });
       R.segment(-20, -20, 200, 200, { stroke: C.gris, 'stroke-width': 1.4, 'stroke-dasharray': '6 5' }); R.courbe(f, -20, 200, { stroke: C.s2, 'stroke-width': 2.6 }, 2);
       R.chemin(P, { stroke: C.s1, 'stroke-width': 1.8 }); R.point(v.u, 0, C.s1, 5); R.etiquette(v.u, 0, '$u_{0}', { dx: 8, dy: -8, col: C.s1, gras: true });
       if (l !== null && l > -20 && l < 200) { R.point(l, l, C.encre, 6); R.etiquette(l, l, 'point fixe ' + fr(l, 1), { dx: 10, dy: 18, gras: true }); }
@@ -3523,8 +3601,29 @@
   };
 
   /* ---------- de la sécante à la tangente (1.4.2.3) ---------- */
+  function tangenteUsuelle(zone, cad, fn) {
+    var D = { carre: ['$x^{2}$', function (x) { return x * x; }, function (x) { return 2 * x; }, -1, 9, 1], exp: ['exp($x$)', Math.exp, Math.exp, -1, 16, 1], ln: ['ln($x$)', Math.log, function (x) { return 1 / x; }, -2.5, 2.5, -1], racine: ['√$x$', Math.sqrt, function (x) { return 0.5 / Math.sqrt(x); }, -0.5, 2.5, -1] }[fn], f = D[1];
+    var v = cad.curseurs([
+      { k: 'x', lab: 'Point $a', min: 0.2, max: 2.5, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } },
+      { k: 'h', lab: 'Écart $h', min: 0.01, max: 1.5, step: 0.01, val: 1, f: function (x) { return fr(x, 2); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var a = v.x, b = v.x + v.h, s = (f(b) - f(a)) / v.h, m = D[2](a);
+      var R = Repere(cad.hote, { x0: 0, x1: 4, y0: D[3], y1: D[4], H: 400, lx: '$x', ly: '$f$($x$)', aria: 'Sécante et tangente à la courbe d’une fonction usuelle' });
+      R.courbe(function (x) { return f(a) + s * (x - a); }, 0, 4, { stroke: C.s3, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }, 2); R.courbe(function (x) { return f(a) + m * (x - a); }, 0, 4, { stroke: C.s1, 'stroke-width': 2 }, 2);
+      R.courbe(f, 0.001, 4, { stroke: C.s2, 'stroke-width': 2.8 }, 600); R.point(b, f(b), C.s3, 5); R.point(a, f(a), C.s1, 6);
+      cad.legende([{ nom: D[0], col: C.s2 }, { nom: 'tangente en $a', col: C.s1 }, { nom: 'sécante entre $a$ et $a$ + $h', col: C.s3, tirets: true }]);
+      cad.cotes(bloc('Taux d’accroissement', fr(s, 3)) + bloc('Dérivée', fr(m, 3))
+        + regime((v.h < 0.05 ? 'Les deux droites se confondent presque : la dérivée est la limite du taux d’accroissement lorsque l’écart tend vers zéro. ' : 'Les deux pentes diffèrent de ' + fr(Math.abs(s - m), 3) + '. Réduisez l’écart pour voir la sécante rejoindre la tangente. ') + (D[5] > 0 ? 'La fonction est convexe : sa courbe reste au-dessus de ses tangentes. ' : 'La fonction est concave : sa courbe reste au-dessous de ses tangentes. ') + 'Au voisinage du point, la tangente est la droite la plus proche de la courbe.'));
+      R.survol([{ nom: D[0], f: function (x) { return x > 0 ? f(x) : null; }, col: C.s2 }, { nom: 'tangente', f: function (x) { return f(a) + m * (x - a); }, col: C.s1 }], {});
+    }
+    dessiner(); relancer(zone, dessiner);
+  }
   G.tangente = function (zone, p) {
-    var cad = Cadre(zone);
+    var cad = Cadre(zone), fn = p.fn || 'cout';
+    cad.choix('Fonction', [['cout', 'Coût total de production'], ['carre', 'x²'], ['exp', 'exp(x)'], ['ln', 'ln(x)'], ['racine', '√x']], fn, function (x) { G.tangente(zone, { fn: x }); });
+    if (fn !== 'cout') { tangenteUsuelle(zone, cad, fn); return; }
     var v = cad.curseurs([
       { k: 'x', lab: 'Quantité produite $q', min: 0.5, max: 9, step: 0.1, val: 3, f: function (x) { return fr(x, 1); } },
       { k: 'h', lab: 'Production supplémentaire $h', min: 0.01, max: 3, step: 0.01, val: 1.5, f: function (x) { return fr(x, 2); } }
@@ -3621,7 +3720,7 @@
     ], dessiner);
     function dessiner() {
       cad.vider();
-      var Q = function (x, y) { return v.a * x * x + 2 * v.b * x * y + v.c * y * y; }, R = Repere(cad.hote, { x0: -3, x1: 3, y0: -2.4, y1: 2.4, H: p.H || 420, lx: '$x', ly: '$y', aria: 'Courbes de niveau d’une forme quadratique' });
+      var Q = function (x, y) { return v.a * x * x + 2 * v.b * x * y + v.c * y * y; }, R = Repere(cad.hote, { x0: -3, x1: 3, y0: -2.4, y1: 2.4, iso: 470, lx: '$x', ly: '$y', aria: 'Courbes de niveau d’une forme quadratique' });
       var N = 60, niv = [-6, -4, -2.5, -1.5, -0.8, -0.3, 0, 0.3, 0.8, 1.5, 2.5, 4, 6], dx = 6 / N, dy = 4.8 / N;
       niv.forEach(function (z) {   // carrés marchants
         var d = '', i, j;
@@ -3681,6 +3780,44 @@
       var moyp = (1 - w) * A.s + w * B.s;
       cad.cotes(bloc('Rendement attendu', pc(mu(w))) + bloc('Écart-type', pc(sg(w, v.r)), ', contre ' + pc(moyp) + ' en moyenne pondérée') + bloc('Part qui réduit le plus le risque', pc(100 * ws, 0))
         + regime(v.r > 0.99 ? 'Les deux actifs évoluent ensemble : le risque du portefeuille est la moyenne des risques, la diversification n’apporte rien.' : (ws > 0.005 ? 'Ajouter un peu d’actif risqué réduit le risque total, tout en augmentant le rendement attendu. Les pertes de l’un sont en partie compensées par les gains de l’autre, d’autant plus que la corrélation est faible.' : 'La corrélation est trop forte pour que l’actif risqué réduise le risque total. Le portefeuille reste moins risqué que la moyenne pondérée des deux.') + ' Rendements et risques illustratifs.'));
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- lois usuelles, espérance et dispersion (1.4.3.5) ---------- */
+  G.lois = function (zone, p) {
+    var cad = Cadre(zone), loi = p.loi || 'binomiale', e0 = function (x) { return fr(x, 0); }, e1 = function (x) { return fr(x, 1); }, e2 = function (x) { return fr(x, 2); };
+    cad.choix('Loi', [['binomiale', 'Binomiale'], ['poisson', 'Poisson'], ['uniforme', 'Uniforme'], ['normale', 'Normale'], ['exponentielle', 'Exponentielle']], loi, function (x) { G.lois(zone, { loi: x }); });
+    var v = cad.curseurs({
+      binomiale: [{ k: 'n', lab: 'Nombre d’épreuves $n', min: 1, max: 30, step: 1, val: 10, f: e0 }, { k: 'p', lab: 'Probabilité de succès $p', min: 0.05, max: 0.95, step: 0.05, val: 0.3, f: e2 }],
+      poisson: [{ k: 'l', lab: 'Nombre moyen d’événements $λ', min: 0.5, max: 15, step: 0.5, val: 3, f: e1 }],
+      uniforme: [{ k: 'a', lab: 'Borne inférieure $a', min: 0, max: 5, step: 0.5, val: 2, f: e1 }, { k: 'c', lab: 'Largeur de l’intervalle $b$ − $a', min: 1, max: 10, step: 0.5, val: 6, f: e1 }],
+      normale: [{ k: 'm', lab: 'Espérance $μ', min: -5, max: 5, step: 0.5, val: 0, f: e1 }, { k: 's', lab: 'Écart-type $σ', min: 0.5, max: 4, step: 0.1, val: 1.5, f: e1 }],
+      exponentielle: [{ k: 'l', lab: 'Paramètre $λ', min: 0.1, max: 2, step: 0.1, val: 0.5, f: e1 }]
+    }[loi], dessiner);
+    function dessiner() {
+      cad.vider();
+      var disc = loi === 'binomiale' || loi === 'poisson', lf = [0], i, m, va, f, a, b, hi, dans, txt;
+      for (i = 1; i <= 80; i++) lf.push(lf[i - 1] + Math.log(i));
+      if (loi === 'binomiale') { m = v.n * v.p; va = m * (1 - v.p); a = 0; b = v.n; f = function (k) { return k < 0 || k > v.n ? 0 : Math.exp(lf[v.n] - lf[k] - lf[v.n - k] + k * Math.log(v.p) + (v.n - k) * Math.log(1 - v.p)); }; txt = 'La loi binomiale compte les succès obtenus en ' + v.n + (v.n > 1 ? ' épreuves indépendantes de même probabilité' : ' seule épreuve') + ', comme le nombre de clients qui remboursent leur prêt. Sa variance est la plus grande lorsque le succès et l’échec sont aussi probables.'; }
+      if (loi === 'poisson') { m = v.l; va = v.l; a = 0; b = Math.ceil(v.l + 4 * Math.sqrt(v.l)) + 1; f = function (k) { return k < 0 ? 0 : Math.exp(-v.l + k * Math.log(v.l) - lf[k]); }; txt = 'La loi de Poisson compte des événements rares et indépendants pendant une durée donnée, comme les pannes ou les sinistres. Son espérance et sa variance sont égales : des données plus dispersées que leur moyenne ne la suivent pas.'; }
+      if (loi === 'uniforme') { m = v.a + v.c / 2; va = v.c * v.c / 12; a = -1; b = 16; f = function (x) { return x >= v.a && x <= v.a + v.c ? 1 / v.c : 0; }; txt = 'Aucune valeur de l’intervalle n’est plus probable qu’une autre. La densité est l’inverse de la largeur, puisque l’aire totale est égale à un.'; }
+      if (loi === 'normale') { m = v.m; va = v.s * v.s; a = -12; b = 12; f = function (x) { return phi((x - m) / v.s) / v.s; }; txt = 'L’espérance déplace la cloche, l’écart-type l’étale. Un peu plus de deux valeurs sur trois se trouvent toujours à moins d’un écart-type de l’espérance, et 95\u00a0% à moins de deux.'; }
+      if (loi === 'exponentielle') { m = 1 / v.l; va = m * m; a = 0; b = 15; f = function (x) { return x < 0 ? 0 : v.l * Math.exp(-v.l * x); }; txt = 'La loi exponentielle mesure une durée sans vieillissement : la probabilité que l’attente se termine dans l’heure ne dépend pas du temps déjà passé. Les valeurs courtes sont les plus fréquentes, mais quelques durées très longues relèvent la moyenne.'; }
+      var s = Math.sqrt(va), k;
+      if (disc) { hi = 0; dans = 0; for (k = a; k <= Math.max(b, 60); k++) { hi = Math.max(hi, f(k)); if (Math.abs(k - m) <= s + 1e-9) dans += f(k); } hi *= 1.12; }
+      else { hi = loi === 'normale' ? Math.max(0.3, 1.1 * phi(0) / v.s) : (loi === 'uniforme' ? Math.max(0.3, 1.15 / v.c) : Math.max(0.55, 1.08 * v.l)); dans = loi === 'normale' ? 2 * PhiN(1) - 1 : (loi === 'uniforme' ? 1 / Math.sqrt(3) : 1 - Math.exp(-2)); }
+      var R = Repere(cad.hote, { x0: disc ? -0.7 : a, x1: disc ? b + 0.7 : b, y0: 0, y1: hi, H: 390, g: 56, lx: disc ? 'valeur $k' : 'valeur $x', ly: disc ? 'probabilité' : 'densité', xt: disc ? graduations(0, b, 6).filter(function (t) { return t === Math.round(t); }) : undefined, aria: 'Probabilités ou densité d’une loi usuelle, espérance et écart-type' });
+      if (disc) { var w = Math.min(46, Math.max(3, (R.X(1) - R.X(0)) * 0.72)); for (k = 0; k <= b; k++) el('rect', { x: R.X(k) - w / 2, y: R.Y(f(k)), width: w, height: R.Y(0) - R.Y(f(k)), fill: C.s2, 'fill-opacity': Math.abs(k - m) <= s + 1e-9 ? 0.55 : 0.22 }, R.svg); }
+      else {
+        var g = Math.max(a, loi === 'normale' ? a : (loi === 'uniforme' ? v.a : 0), m - s), d = Math.min(b, m + s);
+        R.aire(f, function () { return 0; }, g, d, C.s2, 0.2);
+        if (loi === 'uniforme') R.chemin([[a, 0], [v.a, 0], [v.a, 1 / v.c], [v.a + v.c, 1 / v.c], [v.a + v.c, 0], [b, 0]], { stroke: C.s2, 'stroke-width': 2.8 }); else R.courbe(f, a, b, { stroke: C.s2, 'stroke-width': 2.8 }, 500);
+      }
+      R.segment(m, 0, m, hi, { stroke: C.s1, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' });
+      cad.legende([{ nom: disc ? 'probabilité (en foncé, à moins d’un écart-type)' : 'densité (aire colorée : à moins d’un écart-type)', col: C.s2 }, { nom: 'espérance', col: C.s1, tirets: true }]);
+      cad.cotes(bloc('Espérance', fr(m, 2)) + bloc('Variance', fr(va, 2)) + bloc('Écart-type', fr(s, 2)) + bloc('Probabilité à moins d’un écart-type de l’espérance', pc(100 * dans, 1)) + regime(txt));
+      R.survol([disc ? { nom: 'probabilité', f: function (x) { return f(Math.round(x)); }, col: C.s2, fv: function (y) { return pc(100 * y, 2); } } : { nom: 'densité', f: f, col: C.s2, fv: function (y) { return fr(y, 3); } }], disc ? { pas: 1, fx: function (x) { return String(Math.round(x)); } } : {});
     }
     dessiner(); relancer(zone, dessiner);
   };
@@ -3811,7 +3948,7 @@
     function dessiner() {
       cad.vider();
       var W = function (b) { return 100 * (b - b * b / 2 - v.r * v.s * b * b / 2) / 0.5; }, bs = 1 / (1 + v.r * v.s), b = v.b / 100;
-      var R = Repere(cad.hote, { x0: 0, x1: 100, y0: Math.min(0, Math.max(-100, Math.floor(W(1) / 20) * 20)), y1: 110, H: p.H || 380, lx: 'part variable, en %', ly: 'surplus de la relation, en % du maximum', aria: 'Surplus créé selon la part variable de la rémunération' });
+      var R = Repere(cad.hote, { x0: 0, x1: 100, y0: Math.min(0, Math.max(-100, Math.floor(W(1) / 20) * 20), Math.max(-500, Math.floor(1.08 * W(b) / 20) * 20)), y1: 110, H: p.H || 380, lx: 'part variable, en %', ly: 'surplus de la relation, en % du maximum', aria: 'Surplus créé selon la part variable de la rémunération' });
       R.segment(0, 100, 100, 100, { stroke: C.gris, 'stroke-width': 1.2, 'stroke-dasharray': '5 4' }); R.etiquette(2, 100, 'effort observable', { dy: -6, col: C.gris });
       R.courbe(function (x) { return W(x / 100); }, 0, 100, { stroke: C.s1, 'stroke-width': 2.8 }); R.guide(100 * bs, W(bs), '', null); R.point(100 * bs, W(bs), C.encre, 5.5); R.etiquette(100 * bs, W(bs), 'optimum ' + fr(100 * bs, 0) + ' %', { dy: -12, anchor: 'middle', gras: true }); R.point(v.b, W(b), C.s2, 7);
       cad.cotes('<span><em>Effort fourni</em> <b>' + fr(100 * b, 0) + '\u00a0%</b> du maximum utile</span><span><em>Prime de risque à verser</em> <b>' + fr(100 * v.r * v.s * b * b, 0) + '\u00a0%</b> du surplus maximal</span><span><em>Surplus obtenu</em> <b>' + fr(W(b), 0) + '\u00a0%</b></span>'
@@ -3833,7 +3970,7 @@
       // l'usager d'indice i (de 1 à 0) valorise le réseau i·a·n ; adhésion voulue n' = 1 − p/(a n)
       var f = function (n) { return n <= 0 ? 0 : Math.max(0, 1 - v.p / (v.a * n)); }, D = 1 - 4 * v.p / v.a, lo = D >= 0 ? (1 - Math.sqrt(D)) / 2 : null, hi = D >= 0 ? (1 + Math.sqrt(D)) / 2 : null, P = [], n = v.n / 100, i;
       for (i = 0; i < 30; i++) { P.push([100 * n, i ? 100 * n : 0], [100 * n, 100 * f(n)]); n = f(n); P.push([100 * n, 100 * n]); if (n === 0) break; }
-      var R = Repere(cad.hote, { x0: 0, x1: 100, y0: 0, y1: 100, H: p.H || 410, lx: 'adhérents attendus, en %', ly: 'adhérents effectifs, en %', aria: 'Adhésion à une plateforme selon le nombre d’adhérents attendus' });
+      var R = Repere(cad.hote, { x0: 0, x1: 100, y0: 0, y1: 100, iso: 470, lx: 'adhérents attendus, en %', ly: 'adhérents effectifs, en %', aria: 'Adhésion à une plateforme selon le nombre d’adhérents attendus' });
       R.segment(0, 0, 100, 100, { stroke: C.gris, 'stroke-width': 1.4, 'stroke-dasharray': '6 5' }); R.courbe(function (x) { return 100 * f(x / 100); }, 0.1, 100, { stroke: C.s2, 'stroke-width': 2.8 }, 500); R.chemin(P, { stroke: C.s1, 'stroke-width': 1.8 });
       if (lo !== null) { R.point(100 * lo, 100 * lo, C.s3, 6); R.etiquette(100 * lo, 100 * lo, 'masse critique ' + fr(100 * lo, 0) + ' %', { dx: 10, dy: 16, gras: true, col: C.s3 }); R.point(100 * hi, 100 * hi, C.encre, 6); R.etiquette(100 * hi, 100 * hi, 'équilibre haut ' + fr(100 * hi, 0) + ' %', { dx: -10, dy: -10, anchor: 'end', gras: true }); }
       R.point(v.n, 0, C.s1, 5);
@@ -3874,7 +4011,7 @@
     ], dessiner);
     function dessiner() {
       cad.vider();
-      var h = v.c * v.i / 100, A = function (q) { return v.D / q * v.S; }, B = function (q) { return q / 2 * h; }, T = function (q) { return A(q) + B(q); }, qs = Math.sqrt(2 * v.D * v.S / h), X1 = Math.max(2500, Math.min(6000, qs * 1.6)), hi = Math.min(T(qs) * 3, Math.max(T(v.Q) * 1.15, T(qs) * 2.2));
+      var h = v.c * v.i / 100, A = function (q) { return v.D / q * v.S; }, B = function (q) { return q / 2 * h; }, T = function (q) { return A(q) + B(q); }, qs = Math.sqrt(2 * v.D * v.S / h), X1 = Math.max(2500, Math.min(6000, qs * 1.6)), hi = Math.min(T(qs) * 7, Math.max(T(v.Q) * 1.15, T(qs) * 2.2));
       var R = Repere(cad.hote, { x0: 0, x1: X1, y0: 0, y1: hi, H: p.H || 400, g: 60, lx: 'quantité commandée $Q', ly: 'coût annuel, en euros', aria: 'Coût de commande, coût de possession et coût total selon la quantité commandée' });
       R.courbe(A, 20, X1, { stroke: C.s2, 'stroke-width': 2 }, 400); R.courbe(B, 0, X1, { stroke: C.s3, 'stroke-width': 2 }, 2); R.courbe(T, 20, X1, { stroke: C.s1, 'stroke-width': 2.8 }, 400);
       if (qs < X1) { R.guide(qs, T(qs), '', null); R.point(qs, T(qs), C.encre, 6); R.etiquette(qs, T(qs), '$Q^{*}$ = ' + fr(qs, 0), { dy: -12, anchor: 'middle', gras: true }); } R.point(v.Q, T(v.Q), C.s1, 6.5);
@@ -3984,7 +4121,7 @@
     ], dessiner);
     function dessiner() {
       cad.vider();
-      var T = Math.max(220, v.s + v.k + 10), R = Repere(cad.hote, { x0: 0, x1: T, y0: 0, y1: 4, H: p.H || 290, yt: false, g: 8, lx: 'jours depuis la livraison du fournisseur', aria: 'Cycle d’exploitation : stockage, crédit client et crédit fournisseur' });
+      var T = Math.max(220, v.s + v.k + 10), R = Repere(cad.hote, { x0: 0, x1: T, y0: 0, y1: 4.4, H: p.H || 310, yt: false, g: 8, lx: 'jours depuis la livraison du fournisseur', aria: 'Cycle d’exploitation : stockage, crédit client et crédit fournisseur' });
       function barre(a, b, y, col, t) { if (b - a < 0.01) return; el('rect', { x: R.X(a), y: R.Y(y + 0.62), width: R.X(b) - R.X(a), height: R.Y(y) - R.Y(y + 0.62), rx: 3, fill: col, 'fill-opacity': 0.8 }, R.svg); R.etiquette((a + b) / 2, y + 0.7, t, { dy: -3, anchor: 'middle', taille: 12.5, col: col, gras: true }); }
       barre(0, v.s, 2.7, C.s3, 'stock ' + v.s + ' j'); barre(v.s, v.s + v.k, 2.7, C.s2, 'crédit client ' + v.k + ' j'); barre(0, v.f, 1.5, C.gris, 'crédit fournisseur ' + v.f + ' j');
       var cy = v.s + v.k - v.f; if (cy > 0) barre(v.f, v.s + v.k, 0.3, C.s1, 'à financer ' + cy + ' j'); else if (cy < 0) barre(v.s + v.k, v.f, 0.3, '#0F8C78', 'trésorerie d’avance ' + (-cy) + ' j');
@@ -4079,7 +4216,7 @@
       var r = Math.abs(v.s - 1) < 0.02 ? 0 : 1 - 1 / v.s, a = v.a;
       var U = function (x, y) { return r === 0 ? Math.pow(x, a) * Math.pow(y, 1 - a) : Math.pow(a * Math.pow(x, r) + (1 - a) * Math.pow(y, r), 1 / r); };
       var Yc = function (u) { return function (x) { if (r === 0) return Math.pow(u / Math.pow(x, a), 1 / (1 - a)); var t = (Math.pow(u, r) - a * Math.pow(x, r)) / (1 - a); return t <= 0 ? (r > 0 ? 0 : null) : Math.pow(t, 1 / r); }; };
-      var R = Repere(cad.hote, { x0: 0, x1: 12, y0: 0, y1: 12, H: p.H || 420, lx: 'quantité de $x$', ly: 'quantité de $y$', aria: 'Courbes d’indifférence et taux marginal de substitution' });
+      var yv = Yc(5)(v.x), R = Repere(cad.hote, { x0: 0, x1: 12, y0: 0, y1: yv && yv > 11 ? Math.min(45, 1.12 * yv) : 12, H: p.H || 420, lx: 'quantité de $x$', ly: 'quantité de $y$', aria: 'Courbes d’indifférence et taux marginal de substitution' });
       [3, 7, 9].forEach(function (u) { R.courbe(Yc(u), 0.05, 12, { stroke: C.pale, 'stroke-width': 1.4 }, 600); }); R.courbe(Yc(5), 0.05, 12, { stroke: C.s2, 'stroke-width': 2.8 }, 800);
       var y = Yc(5)(v.x), ok = y !== null && y > 0.02, T = ok ? a / (1 - a) * Math.pow(y / v.x, 1 - r) : 0;
       if (ok) { R.segment(v.x - 3, y + 3 * T, v.x + 3, y - 3 * T, { stroke: C.s1, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }); R.guide(v.x, y, '', ''); R.point(v.x, y, C.s1, 6.5); }
@@ -4100,7 +4237,7 @@
     function dessiner() {
       cad.vider();
       var A = 10, F = function (L) { return A * Math.pow(v.K, 1 - v.b) * Math.pow(L, v.b); }, m = function (L) { return v.b * F(L) / L; }, M = function (L) { return F(L) / L; }, L = Math.pow(v.b * A / v.w, 1 / (1 - v.b)) * v.K, X1 = 20;
-      var R = Repere(cad.hote, { x0: 0, x1: X1, y0: 0, y1: 24, H: p.H || 390, lx: 'nombre de salariés', ly: 'unités produites par salarié', aria: 'Productivité moyenne et marginale du travail' });
+      var R = Repere(cad.hote, { x0: 0, x1: X1, y0: 0, y1: Math.max(24, L <= X1 ? 1.15 * M(L) : 0), H: p.H || 390, lx: 'nombre de salariés', ly: 'unités produites par salarié', aria: 'Productivité moyenne et marginale du travail' });
       R.courbe(M, 0.05, X1, { stroke: C.s2, 'stroke-width': 2.2 }, 500); R.courbe(m, 0.05, X1, { stroke: C.s1, 'stroke-width': 2.8 }, 500); R.segment(0, v.w, X1, v.w, { stroke: C.encre, 'stroke-width': 1.4, 'stroke-dasharray': '6 4' });
       if (L <= X1) { R.guide(L, M(L), '', null); R.point(L, v.w, C.s1, 6.5); R.point(L, M(L), C.s2, 5); R.etiquette(L, v.w, 'embauche ' + fr(L, 1), { dx: 10, dy: -10, gras: true, col: C.s1 }); }
       cad.legende([{ nom: 'productivité moyenne', col: C.s2 }, { nom: 'productivité marginale', col: C.s1 }, { nom: 'salaire réel', col: C.encre, tirets: true }]);
@@ -4143,7 +4280,7 @@
     function dessiner() {
       cad.vider();
       var P = [['vent et soleil', v.v, 2, VERT3], ['hydraulique au fil de l’eau', 6, 5, '#5AA9C9'], ['nucléaire', v.n, 12, C.s2], ['gaz', 13, v.g / 0.55 + 0.37 * v.c, C.s3], ['charbon', 2, 45 + 0.9 * v.c, '#6B5B4B'], ['fioul et pointe', 12, 190 + 0.7 * v.c, C.s1]].filter(function (c) { return c[1] > 0; }).sort(function (a, b) { return a[2] - b[2]; });
-      var tot = P.reduce(function (a, c) { return a + c[1]; }, 0), q = 0, marg = null, rente = 0, X1 = 105; P.forEach(function (c) { if (marg === null && q + c[1] >= v.D) marg = c; q += c[1]; });
+      var tot = P.reduce(function (a, c) { return a + c[1]; }, 0), q = 0, marg = null, rente = 0, X1 = Math.max(105, Math.ceil((tot + 2) / 5) * 5); P.forEach(function (c) { if (marg === null && q + c[1] >= v.D) marg = c; q += c[1]; });
       var prix = marg ? marg[2] : null, hi = Math.max(260, (prix || 0) * 1.2, P[P.length - 1][2] * 1.1), R = Repere(cad.hote, { x0: 0, x1: X1, y0: 0, y1: hi, H: p.H || 400, g: 54, lx: 'puissance appelée, en GW', ly: 'coût marginal, en €/MWh', aria: 'Centrales classées par coût marginal croissant' });
       q = 0; P.forEach(function (c) { var u = Math.max(0, Math.min(c[1], v.D - q)); el('rect', { x: R.X(q), y: R.Y(c[2]), width: Math.max(0, R.X(q + c[1]) - R.X(q) - 1), height: Math.max(2, R.Y(0) - R.Y(c[2])), fill: c[3], 'fill-opacity': 0.75 }, R.svg); if (marg) rente += u * (prix - c[2]); q += c[1]; });
       R.segment(v.D, 0, v.D, hi, { stroke: C.encre, 'stroke-width': 2.4 }); if (marg) { R.segment(0, prix, v.D, prix, { stroke: C.encre, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }); R.point(v.D, prix, C.encre, 6); R.etiquette(v.D, prix, 'prix ' + fr(prix, 0) + ' €/MWh', { dx: -9, dy: -10, anchor: 'end', gras: true }); }
@@ -4271,7 +4408,7 @@
       cad.vider();
       var f = function (pr) { return v.b * Math.min(pr, 1) / 2; }, P = [], q = v.b / 2, i, n = 0; P.push([q, 0]);
       for (i = 0; i < 25; i++) { P.push([q, f(q)], [f(q), f(q)]); if (Math.abs(f(q) - q) < 0.002) break; q = f(q); n++; }
-      var R = Repere(cad.hote, { x0: 0, x1: 1.4, y0: 0, y1: 1.4, H: p.H || 410, lx: 'prix proposé $p$', ly: 'prix que les acheteurs acceptent de payer', aria: 'Prix proposé et disposition à payer sur le marché des voitures d’occasion' });
+      var R = Repere(cad.hote, { x0: 0, x1: 1.4, y0: 0, y1: 1.4, iso: 470, lx: 'prix proposé $p$', ly: 'prix que les acheteurs acceptent de payer', aria: 'Prix proposé et disposition à payer sur le marché des voitures d’occasion' });
       R.segment(0, 0, 1.4, 1.4, { stroke: C.gris, 'stroke-width': 1.4, 'stroke-dasharray': '6 5' }); R.courbe(f, 0, 1.4, { stroke: C.s2, 'stroke-width': 2.8 }, 280); R.chemin(P, { stroke: C.s1, 'stroke-width': 1.9 }); R.point(v.b / 2, 0, C.s1, 5);
       var ok = v.b >= 2, fin = ok ? v.b / 2 : 0; R.point(fin, fin, C.encre, 7); R.etiquette(fin, fin, ok ? 'toutes les voitures' : 'marché disparu', { dx: ok ? -10 : 12, dy: ok ? -8 : -12, anchor: ok ? 'end' : 'start', gras: true });
       cad.legende([{ nom: 'valeur moyenne des voitures offertes', col: C.s2 }, { nom: 'prix proposé', col: C.gris, tirets: true }, { nom: 'ajustement du prix', col: C.s1 }]);
@@ -4354,9 +4491,9 @@
       cad.vider();
       var c = 40, A = 60, n = v.n, m = n - 1, qa = A / (n + 1), Pa = 100 - n * qa;
       function ap(e) { var ce = c - e, S = (m - 1) * c + ce, qf = (100 - (m + 1) * ce + S) / (m + 1), qo = (100 - (m + 1) * c + S) / (m + 1); if (qo < 0) { qo = 0; qf = (100 - ce) / 2; } var Q = qf + (m - 1) * qo; return { qf: qf, qo: qo, P: 100 - Q, pf: (100 - Q - ce) * qf, HH: 10000 * (qf * qf + (m - 1) * qo * qo) / (Q * Q) }; }
-      var B1 = ap(v.e), dp = function (e) { return 100 * (ap(e).P / Pa - 1); }, dg = function (e) { return 100 * (ap(e).pf / (2 * qa * qa) - 1); }, seuil = A / (n + 1), lo = Math.min(-30, dp(40) * 1.1, dg(0) * 1.1), hi = Math.max(60, Math.min(160, dg(40)));
+      var B1 = ap(v.e), dp = function (e) { return 100 * (ap(e).P / Pa - 1); }, dg = function (e) { return 100 * (ap(e).pf / (2 * qa * qa) - 1); }, seuil = A / (n + 1), lo = Math.min(-30, dp(40) * 1.1, dg(0) * 1.1), hi = Math.max(60, Math.min(160, dg(40)), 1.12 * dg(v.e));
       var R = Repere(cad.hote, { x0: 0, x1: 40, y0: lo, y1: hi, H: p.H || 390, lx: 'baisse du coût marginal de l’entité $e$, en euros', ly: 'variation, en %', aria: 'Effet d’une fusion sur le prix et le profit selon les gains d’efficacité' });
-      R.courbe(dg, 0, 40, { stroke: C.s2, 'stroke-width': 2.4 }); R.courbe(dp, 0, 40, { stroke: C.s1, 'stroke-width': 2.8 }); R.segment(seuil, lo, seuil, hi, { stroke: C.gris, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }); R.etiquette(seuil, hi, 'seuil ' + fr(seuil, 1) + ' €', { dx: 6, dy: 16, col: C.gris }); R.point(v.e, dp(v.e), C.s1, 6.5); R.point(v.e, dg(v.e), C.s2, 6.5);
+      R.courbe(dg, 0, 40, { stroke: C.s2, 'stroke-width': 2.4 }); R.courbe(dp, 0, 40, { stroke: C.s1, 'stroke-width': 2.8 }); R.segment(seuil, lo, seuil, hi, { stroke: C.gris, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }); R.etiquette(seuil, hi, 'seuil' + (R.X(seuil) - R.X(0) > 78 ? ' ' + fr(seuil, 1) + ' €' : ''), { anchor: 'end', dx: -6, dy: 16, col: C.gris }); R.point(v.e, dp(v.e), C.s1, 6.5); R.point(v.e, dg(v.e), C.s2, 6.5);
       cad.legende([{ nom: 'prix payé par les clients', col: C.s1 }, { nom: 'profit des entreprises fusionnées', col: C.s2 }]);
       cad.cotes('<span><em>Prix</em> <b>' + euro(Pa, 1) + '</b> avant, <b>' + euro(B1.P, 1) + '</b> après</span><span><em>Indice de concentration</em> <b>' + fr(10000 / n, 0) + '</b> avant, <b>' + fr(B1.HH, 0) + '</b> après</span><span><em>Profit des entreprises fusionnées</em> <b>' + signe(dg(v.e), 0) + '\u00a0%</b></span>'
         + '<span class="gc-regime">' + (v.e > seuil + 0.01 ? 'Le gain d’efficacité dépasse la marge d’avant la fusion : le prix baisse malgré la concentration. L’autorité peut autoriser l’opération, si ce gain est prouvé et propre à la fusion.' : 'Le prix augmente. Il faudrait que le coût de l’entité baisse de plus de ' + fr(seuil, 1) + ' euros, soit la marge réalisée avant la fusion, pour que les clients n’y perdent pas.') + (dg(v.e) < 0 ? ' L’opération n’est même pas rentable : les concurrents augmentent leur production pendant que l’entité réduit la sienne.' : '') + ' Concurrence en quantités, demande <i>P</i> = 100 − <i>Q</i>, coût de 40 euros.</span>');
@@ -4395,7 +4532,7 @@
     ], dessiner);
     function dessiner() {
       cad.vider();
-      var i = v.i / 100, A = function (n) { return v.b * n; }, B_ = function (n) { return i * v.Y / (2 * n); }, T = function (n) { return A(n) + B_(n); }, ns = Math.sqrt(i * v.Y / (2 * v.b)), X1 = Math.max(40, Math.ceil(ns * 1.8 / 10) * 10, v.n + 5), hi = Math.max(T(ns) * 2.4, Math.min(T(v.n) * 1.1, T(ns) * 5));
+      var i = v.i / 100, A = function (n) { return v.b * n; }, B_ = function (n) { return i * v.Y / (2 * n); }, T = function (n) { return A(n) + B_(n); }, ns = Math.sqrt(i * v.Y / (2 * v.b)), X1 = Math.max(40, Math.ceil(ns * 1.8 / 10) * 10, v.n + 5), hi = Math.max(T(ns) * 2.4, Math.min(T(v.n) * 1.1, T(ns) * 8));
       var R = Repere(cad.hote, { x0: 0, x1: X1, y0: 0, y1: hi, H: p.H || 390, g: 54, lx: 'nombre de retraits par an $n$', ly: 'coût annuel, en euros', aria: 'Coût des retraits et intérêts perdus' });
       R.courbe(A, 0, X1, { stroke: C.s3, 'stroke-width': 2 }, 2); R.courbe(B_, 0.3, X1, { stroke: C.s2, 'stroke-width': 2 }, 400); R.courbe(T, 0.3, X1, { stroke: C.s1, 'stroke-width': 2.8 }, 400); R.guide(ns, T(ns), '', null); R.point(ns, T(ns), C.encre, 6); R.etiquette(ns, T(ns), '$n^{*}$ = ' + fr(ns, 0), { dy: -12, anchor: 'middle', gras: true }); R.point(v.n, T(v.n), C.s1, 6.5);
       cad.legende([{ nom: 'coût des retraits', col: C.s3 }, { nom: 'intérêts perdus', col: C.s2 }, { nom: 'total', col: C.s1 }]);
@@ -4448,9 +4585,9 @@
     ], dessiner);
     function dessiner() {
       cad.vider();
-      var f = function (l) { return 100 * (v.k - l) / (v.w / 100 * (100 - l)); }, S = f(v.l), S0 = f(0), hi = Math.max(20, Math.ceil(S0 / 5) * 5 + 2), z = Math.max(0, v.k), seuil = (v.k - 0.105 * v.w) / (1 - 0.105 * v.w / 100);
-      var R = Repere(cad.hote, { x0: 0, x1: 10, y0: -5, y1: hi, H: p.H || 390, lx: 'perte, en % des actifs', ly: 'ratio de solvabilité, en % des actifs pondérés', aria: 'Ratio de solvabilité selon la perte subie' });
-      R.aire(function () { return hi; }, function () { return 10.5; }, 0, 10, VERT3, 0.07); R.aire(function () { return 0; }, function () { return -5; }, 0, 10, C.s1, 0.12); R.segment(0, 10.5, 10, 10.5, { stroke: VERT3, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }); R.etiquette(9.9, 10.5, 'exigence de Bâle III, 10,5 %', { dy: -7, anchor: 'end', col: VERT3 });
+      var f = function (l) { return 100 * (v.k - l) / (v.w / 100 * (100 - l)); }, S = f(v.l), S0 = f(0), hi = Math.max(20, Math.ceil(S0 / 5) * 5 + 2), z = Math.max(0, v.k), seuil = (v.k - 0.105 * v.w) / (1 - 0.105 * v.w / 100), bas = Math.min(-5, Math.floor(S / 5) * 5 - 3);
+      var R = Repere(cad.hote, { x0: 0, x1: 10, y0: bas, y1: hi, H: p.H || 390, lx: 'perte, en % des actifs', ly: 'ratio de solvabilité, en % des actifs pondérés', aria: 'Ratio de solvabilité selon la perte subie' });
+      R.aire(function () { return hi; }, function () { return 10.5; }, 0, 10, VERT3, 0.07); R.aire(function () { return 0; }, function () { return bas; }, 0, 10, C.s1, 0.12); R.segment(0, 10.5, 10, 10.5, { stroke: VERT3, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }); R.etiquette(9.9, 10.5, 'exigence de Bâle III, 10,5 %', { dy: -7, anchor: 'end', col: VERT3 });
       R.courbe(f, 0, 10, { stroke: C.s2, 'stroke-width': 2.8 }); R.point(v.l, S, S < 0 ? C.s1 : C.s2, 7);
       var vend = S < 10.5 && S > 0 ? (100 - v.l) - (v.k - v.l) / (0.105 * v.w / 100) : 0;
       cad.cotes('<span><em>Ratio</em> <b>' + pct(S0) + '</b> avant, <b>' + pct(S) + '</b> après</span><span><em>Levier</em> <b>' + fr((100 - v.l) / Math.max(0.01, v.k - v.l), 0) + '</b> euros d’actifs par euro de fonds propres</span>' + (vend > 0.5 ? '<span><em>Actifs à vendre pour revenir à la norme</em> <b>' + pct(vend, 0) + '</b> du bilan</span>' : '')
@@ -4600,7 +4737,7 @@
     function dessiner() {
       cad.vider();
       var K = 100, r = v.r / 100, s = v.v / 100, d1 = function (S) { return (Math.log(S / K) + (r + s * s / 2) * v.T) / (s * Math.sqrt(v.T)); }, F = function (S) { var d = d1(S); return S * PhiN(d) - K * Math.exp(-r * v.T) * PhiN(d - s * Math.sqrt(v.T)); }, I = function (S) { return Math.max(0, S - K); }, c = F(v.S), D = PhiN(d1(v.S));
-      var R = Repere(cad.hote, { x0: 50, x1: 150, y0: 0, y1: 65, H: p.H || 400, lx: 'cours du sous-jacent', ly: 'valeur du *call* de prix d’exercice 100'.replace(/\*/g, ''), aria: 'Prix d’un call européen selon le cours du sous-jacent' });
+      var R = Repere(cad.hote, { x0: 50, x1: 150, y0: 0, y1: Math.max(65, 1.08 * c), H: p.H || 400, lx: 'cours du sous-jacent', ly: 'valeur du *call* de prix d’exercice 100'.replace(/\*/g, ''), aria: 'Prix d’un call européen selon le cours du sous-jacent' });
       R.aire(F, I, 50, 150, C.s3, 0.22); R.courbe(I, 50, 150, { stroke: C.gris, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }, 200); R.courbe(F, 50, 150, { stroke: C.s2, 'stroke-width': 2.8 }); R.segment(v.S - 16, c - 16 * D, v.S + 16, c + 16 * D, { stroke: C.s1, 'stroke-width': 2 }); R.point(v.S, c, C.s1, 6.5); R.etiquette(v.S, c, fr(c, 1), { dx: -9, dy: -10, anchor: 'end', gras: true, col: C.s1 });
       cad.legende([{ nom: 'prix de l’option', col: C.s2 }, { nom: 'valeur à l’échéance', col: C.gris, tirets: true }, { nom: 'tangente, pente Δ', col: C.s1 }, { nom: 'valeur temps', col: C.s3 }]);
       cad.cotes('<span><em>Prix du call</em> <b>' + fr(c, 2) + '</b></span><span><em>Delta</em> <b>' + fr(D, 2) + '</b></span><span><em>Valeur temps</em> <b>' + fr(c - I(v.S), 2) + '</b></span><span><em>Put de même exercice</em> <b>' + fr(c - v.S + K * Math.exp(-r * v.T), 2) + '</b></span><span><em>Pour un point de volatilité de plus</em> <b>+' + fr(v.S * phi(d1(v.S)) * Math.sqrt(v.T) / 100, 2) + '</b></span>'
@@ -5036,8 +5173,32 @@
     window.addEventListener('scroll', cacher, { passive: true });
   }
 
+  /* Figures fixes : largeur en pixels tirée de la colonne. Sur iPhone, Safari garde parfois la largeur d'une mise en page
+     antérieure et le dessin déborde à droite ; la largeur explicite l'oblige à le redessiner à la bonne taille. */
+  function tailles() {
+    document.querySelectorAll('.gd-tiers svg.gt-svg').forEach(function (s) {
+      var c = s.parentElement, m = c && c.closest('main'), v = s.viewBox && s.viewBox.baseVal;
+      if (!c || !c.clientWidth || !v || !v.width) return;
+      var L = Math.min(c.clientWidth, m ? m.clientWidth : c.clientWidth, parseFloat(s.style.maxWidth) || 1e4);
+      if (Math.abs(parseFloat(s.style.width) - L) < 0.5 && Math.abs(s.getBoundingClientRect().width - L) < 1) return;
+      s.style.width = L + 'px'; s.style.height = (L * v.height / v.width).toFixed(2) + 'px';
+    });
+  }
+  function suivreTailles() {
+    if (!document.querySelector('.gd-tiers svg.gt-svg')) return;
+    var att = 0, plus = function () { cancelAnimationFrame(att); att = requestAnimationFrame(tailles); };
+    tailles();
+    ['load', 'resize', 'orientationchange', 'pageshow'].forEach(function (e) { window.addEventListener(e, plus); });
+    document.addEventListener('toggle', plus, true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(plus);
+    if (window.ResizeObserver) { var o = new ResizeObserver(plus); document.querySelectorAll('.gd-tiers').forEach(function (d) { o.observe(d); }); }
+    window.addEventListener('beforeprint', function () { document.querySelectorAll('.gd-tiers svg.gt-svg').forEach(function (s) { s.style.width = ''; s.style.height = ''; }); });
+    window.addEventListener('afterprint', plus);
+  }
+
   function lancer() {
     infobulles();
+    suivreTailles();
     circuits();
     actifs();
     document.querySelectorAll('.graphe[data-graphe]').forEach(function (z) {

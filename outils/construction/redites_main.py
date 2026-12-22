@@ -134,7 +134,6 @@ RECRIRE = [
     ("négociées à l'Organisation mondiale du commerce, contre", 'négociées dans le cadre multilatéral, contre'),
     ("et l'OCDE a ramené en juillet", "et l'organisation a ramené en juillet"),
     ("Les données de l'OCDE invitent", 'Les données disponibles invitent'),
-    ('alors que le Parlement européen a saisi', 'alors que les eurodéputés ont saisi'),
     ('Les lignes de crédit modulables du Fonds monétaire international, accordées', 'Les lignes de crédit modulables du Fonds, accordées'),
     ('en 1944, le Fonds monétaire international a pour objet', r'en 1944, le \cite{FMI1944Statuts} a pour objet'),
     (r'de ses statuts, publiés par le \cite{FMI1944Statuts}, de', 'de ses statuts, de'),

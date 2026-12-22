@@ -27,7 +27,7 @@ PLACEMENT = {
     'fin5': [('2.3.2.3', 'Les ratios financiers')],
     'gest1': [('2.3.2.4', 'Seuil de rentabilité et point mort')],
     'gest2': [('2.3.2.4', 'Seuil de rentabilité et point mort')],
-    'gest3': [('2.3.2.4', 'Seuil de rentabilité et point mort')],
+    'gest3': [('2.3.2.4', 'Une typologie des charges')],   # coût marginal : remonté (22 décembre 2026, 20 h 10)
     'gest4': [('2.3.2.4', 'imputation rationnelle')],
     'gest8': [('2.3.2.4', 'imputation rationnelle')],
     'cpt1': [('2.3.1.2', 'régularisations de charges')],

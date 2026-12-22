@@ -1117,9 +1117,15 @@ ev(2024.82, 'commerce', 'Les droits européens sur les véhicules électriques c
 ev(2025.57, 'commerce', 'L’accord entre l’Union européenne et les États-Unis',
    r"L'accord du 27 juillet 2025 fixe un droit de 15~\%{} sur la plupart des produits européens, comme le retrace la \cite{Douane2026Historique}. L'aéronautique en est dispensée, ce qui explique la stabilité des exportations françaises en 2025.",
    '6.1.1.3', '', True, '27 juillet 2025')
-ev(2026.07, 'commerce', 'L’accord avec l’Inde',
-   r"L'accord de libre-échange entre l'Union européenne et l'Inde est conclu le 27 janvier 2026, selon la \cite{CommissionEuropeenne2026Accords}. L'Union applique alors 45 accords avec 80 partenaires, et cherche à diversifier ses débouchés face aux droits américains.",
-   '6.2.2.3', '', False, '27 janvier 2026')
+ev(2026.96, 'commerce', 'L’accord avec l’Inde',
+   r"Conclu le 27 janvier 2026, l'accord de libre-échange entre l'Union européenne et l'Inde est signé à Bruxelles le 16 décembre, comme le rapporte \cite{IntelliNews2026Inde}. D'après le \cite{Conseil2026Inde}, il couvre environ 180~milliards d'euros d'échanges annuels et épargnerait environ 4~milliards d'euros de droits par an aux exportateurs européens.",
+   '6.2.2.3', '', False, '16 décembre 2026')
+ev(2026.46, 'commerce', 'L’accord tarifaire avec les États-Unis approuvé',
+   r"Le 16 juin 2026, le Parlement européen adopte, par 440 voix contre 151 et 50 abstentions, le règlement qui supprime les droits européens sur les produits industriels américains. Selon le \cite{PE2026Turnberry}, ces préférences expirent à la fin de 2029 et peuvent être suspendues si les États-Unis dépassent le plafond de 15~\%.",
+   '6.2.2.3', '', True, '16 juin 2026')
+ev(2026.89, 'commerce', 'Le rapprochement entre le Royaume-Uni et l’Union',
+   r"Le sommet du 20 novembre 2026 crée un espace sanitaire et phytosanitaire commun et raccorde les deux marchés du carbone, comme l'explique la \cite{Lords2026Sommet}. Le Royaume-Uni s'aligne en contrepartie sur les règles européennes concernées.",
+   '6.2.3.3', '', True, '20 novembre 2026')
 ev(1914.5, 'france', 'L’impôt sur le revenu',
    r"L'impôt sur le revenu est créé en 1914. Progressif et modulé par le quotient familial, il est prélevé à la source depuis 2019 et a rapporté 92.6~milliards d'euros en 2025, selon \cite{ViePublique2026IR}.",
    '5.3.1.2', '', True, '1914')

@@ -106,7 +106,8 @@ def placer(pages):
         p, marque = cibles[0], f'@@GRAPHE-{clef}@@'
         x = p[1]
         if position == 'fin':
-            p[1] = x.rstrip() + '\n\n' + marque + '\n'
+            k = x.find('\\begin{retenir}')   # « À retenir » reste toujours en dernier
+            p[1] = x.rstrip() + '\n\n' + marque + '\n' if k < 0 else x[:k].rstrip() + '\n\n' + marque + '\n\n' + x[k:]
             continue
         if position[0] == 'prop':
             try:

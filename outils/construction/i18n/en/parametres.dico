@@ -1,0 +1,115 @@
+Lancement technologique ⟶ Technology trigger
+Lancement ⟶ Technology
+technologique ⟶ trigger
+Une percée technique ou une démonstration attire l’attention ; il n’existe encore ni produit utilisable ni preuve de rentabilité. ⟶ A technical breakthrough or a demonstration attracts attention; there is as yet neither a usable product nor proof of profitability.
+Pic des attentes exagérées ⟶ Peak of inflated expectations
+Pic des attentes ⟶ Peak of inflated
+exagérées ⟶ expectations
+La publicité des premiers succès suscite un emballement : les attentes dépassent largement ce que la technologie peut livrer à court terme. ⟶ Publicity around early successes creates a frenzy: expectations far exceed what the technology can deliver in the short run.
+Creux de la désillusion ⟶ Trough of disillusionment
+Creux de la ⟶ Trough of
+désillusion ⟶ disillusionment
+Les expériences déçoivent, l’intérêt retombe, les fournisseurs se concentrent ou disparaissent ; l’investissement ne se poursuit que si les survivants améliorent leur offre. ⟶ Experiments disappoint, interest wanes, suppliers consolidate or disappear; investment continues only if the survivors improve their products.
+Pente de l’illumination ⟶ Slope of enlightenment
+Pente de ⟶ Slope of
+l’illumination ⟶ enlightenment
+Les usages rentables se précisent, des produits de deuxième et de troisième génération apparaissent et les entreprises prudentes lancent des projets pilotes. ⟶ Profitable uses become clearer, second- and third-generation products appear and cautious firms launch pilot projects.
+Plateau de productivité ⟶ Plateau of productivity
+Plateau de ⟶ Plateau of
+productivité ⟶ productivity
+L’adoption se généralise : les critères de viabilité sont clairs et la technologie s’intègre aux pratiques courantes. ⟶ Adoption becomes widespread: the criteria of viability are clear and the technology becomes part of everyday practice.
+Recherche et développement ⟶ Research and development
+Première levée de fonds des jeunes pousses ⟶ First round of start-up funding
+Produits de première génération, chers et demandant beaucoup de personnalisation ⟶ First-generation products, expensive and requiring extensive customisation
+Les premiers adoptants commencent à investir ⟶ Early adopters begin to invest
+Le battage médiatique commence ⟶ Media hype begins
+Prolifération des fournisseurs ⟶ Suppliers proliferate
+L’activité dépasse le cercle des premiers adoptants ⟶ Activity spreads beyond early adopters
+La presse négative apparaît ⟶ Negative press begins
+Consolidation des fournisseurs et faillites ⟶ Supplier consolidation and failures
+Deuxième et troisième tours de financement en capital-risque ⟶ Second and third rounds of venture capital funding
+Produits de deuxième génération, premiers services associés ⟶ Second-generation products, first related services
+Moins de 5 % du public potentiel a pleinement adopté l’innovation ⟶ Less than 5% of the potential audience has fully adopted the innovation
+Produits de troisième génération, prêts à l’emploi, suites de produits ⟶ Third-generation, out-of-the-box products, product suites
+Les méthodes et les bonnes pratiques se diffusent ⟶ Methodologies and best practices spread
+Début de la forte croissance : 20 à 30 % du public potentiel a adopté l’innovation ⟶ High-growth phase begins: 20 to 30% of the potential audience has adopted the innovation
+IA générative (Gartner, juin 2025) ⟶ Generative AI (Gartner, June 2025)
+29 décembre 2023 ⟶ 29 December 2023
+31 décembre 2024 ⟶ 31 December 2024
+31 décembre 2025 ⟶ 31 December 2025
+21 décembre 2026 ⟶ 21 December 2026
+L’extrémité courte est inversée : emprunter à un an coûte plus cher qu’à dix ans, car les investisseurs attendent une baisse des taux directeurs. ⟶ The short end is inverted: borrowing for one year costs more than for ten years, because investors expect key interest rates to fall.
+Les taux directeurs ont commencé à baisser : le taux à un an a perdu un point, tandis que les taux longs ont monté. La courbe redevient croissante à partir de deux ans. ⟶ Key interest rates have begun to fall: the one-year rate has lost one point, while long-term rates have risen. The curve slopes upwards again from two years onwards.
+C’est la courbe la plus pentue des quatre : les taux courts restent bas, les taux longs continuent de monter. ⟶ This is the steepest of the four curves: short-term rates remain low, long-term rates continue to rise.
+Après trois relèvements des taux directeurs en 2026, toute la courbe s’est déplacée vers le haut d’environ un point, un peu plus aux échéances courtes. ⟶ After three increases in key interest rates in 2026, the whole curve has shifted upwards by about one point, slightly more at short maturities.
+Courbe des taux de l’État français fin 2023, fin 2024, fin 2025 et le 21 décembre 2026 ⟶ French government yield curve at the end of 2023, 2024 and 2025 and on 21 December 2026
+Taux publiés par la Banque de France ; entre deux maturités publiées, la courbe est interpolée. Le dernier jour coté de 2023 est le 29 décembre. ⟶ Rates published by the Banque de France; between two published maturities, the curve is interpolated. The last trading day of 2023 is 29 December.
+call acheté ⟶ long call
+Prix d’exercice $K ⟶ Strike price $K
+Prime $π ⟶ Premium $π
+Gain net à l’échéance de l’achat d’un call ⟶ Net payoff at expiry of buying a call
+achat d’un call ⟶ long call
+call vendu ⟶ short call
+Gain net à l’échéance de la vente d’un call ⟶ Net payoff at expiry of selling a call
+vente d’un call ⟶ short call
+put acheté ⟶ long put
+Gain net à l’échéance de l’achat d’un put ⟶ Net payoff at expiry of buying a put
+achat d’un put ⟶ long put
+put vendu ⟶ short put
+Gain net à l’échéance de la vente d’un put ⟶ Net payoff at expiry of selling a put
+vente d’un put ⟶ short put
+action achetée ⟶ long share
+Cours initial de l’action $S_{0} ⟶ Initial share price $S_{0}
+Prime du put $π ⟶ Put premium $π
+Protective put : action achetée et put acheté ⟶ Protective put: long share and long put
+action vendue à découvert ⟶ share sold short
+Prime du call $π ⟶ Call premium $π
+Protective call : vente à découvert et call acheté ⟶ Protective call: short share and long call
+Covered call : action achetée et call vendu ⟶ Covered call: long share and short call
+Covered put : vente à découvert et put vendu ⟶ Covered put: short share and short put
+Prime du call $C ⟶ Call premium $C
+Prime du put $P ⟶ Put premium $P
+Straddle : call et put achetés au même prix d’exercice ⟶ Straddle: long call and long put with the same strike price
+Prix d’exercice du put $K_{P} ⟶ Put strike price $K_{P}
+Prix d’exercice du call $K_{C} ⟶ Call strike price $K_{C}
+Strangle : put et call achetés à des prix d’exercice différents ⟶ Strangle: long put and long call with different strike prices
+call acheté ($K_{1}$) ⟶ long call ($K_{1}$)
+call vendu ($K_{2}$) ⟶ short call ($K_{2}$)
+Prix d’exercice $K_{1} ⟶ Strike price $K_{1}
+Prix d’exercice $K_{2} ⟶ Strike price $K_{2}
+Prime $C_{1} ⟶ Premium $C_{1}
+Prime $C_{2} ⟶ Premium $C_{2}
+Bull spread : call acheté au prix K1 et call vendu au prix K2 ⟶ Bull spread: long call at strike K1 and short call at strike K2
+call vendu ($K_{1}$) ⟶ short call ($K_{1}$)
+call acheté ($K_{2}$) ⟶ long call ($K_{2}$)
+Bear spread : call vendu au prix K1 et call acheté au prix K2 ⟶ Bear spread: short call at strike K1 and long call at strike K2
+Revenus des ménages (France, 2011) ⟶ Household income (France, 2011)
+France, enquête 2025 (Eurostat) ⟶ France, 2025 survey (Eurostat)
+France, enquête 2020 (Eurostat) ⟶ France, 2020 survey (Eurostat)
+France, enquête 2015 (Eurostat) ⟶ France, 2015 survey (Eurostat)
+Position de la courbe IS (niveau de la demande) ⟶ Position of the IS curve (level of demand)
+Équilibre IS/LM et les trois segments de la courbe LM ⟶ IS/LM equilibrium and the three segments of the LM curve
+Ampleur de la relance budgétaire (déplacement de IS) ⟶ Size of the fiscal stimulus (shift of IS)
+Politique budgétaire expansionniste dans le modèle IS/LM ⟶ Expansionary fiscal policy in the IS/LM model
+Ampleur de la restriction budgétaire (déplacement de IS) ⟶ Size of the fiscal contraction (shift of IS)
+Politique budgétaire restrictive dans le modèle IS/LM ⟶ Contractionary fiscal policy in the IS/LM model
+Politique monétaire expansionniste dans le modèle IS/LM ⟶ Expansionary monetary policy in the IS/LM model
+Politique monétaire restrictive dans le modèle IS/LM ⟶ Contractionary monetary policy in the IS/LM model
+Relance budgétaire (déplacement de IS) ⟶ Fiscal stimulus (shift of IS)
+Policy mix expansionniste concerté ⟶ Coordinated expansionary policy mix
+Policy mix contradictoire ⟶ Conflicting policy mix
+exportations et importations, en % du PIB ⟶ exports and imports, in % of GDP
+Commerce rapporté au PIB de 1970 à 2024 ⟶ Trade as a share of GDP from 1970 to 2024
+monde ⟶ world
+Chine ⟶ China
+États-Unis ⟶ United States
+population vivant avec moins de 3 dollars par jour, en % ⟶ population living on less than $3 a day, in %
+Part de la population mondiale en situation d’extrême pauvreté de 1981 à 2024 ⟶ Share of the world population living in extreme poverty from 1981 to 2024
+part de la population mondiale ⟶ share of the world population
+milliards de dollars courants ⟶ billions of current dollars
+Envois de fonds, investissements directs et aide publique reçus par les pays en développement de 1990 à 2025 ⟶ Remittances, direct investment and official aid received by developing countries from 1990 to 2025
+envois de fonds des migrants ⟶ migrants’ remittances
+investissements directs ⟶ direct investment
+aide publique au développement ⟶ official development assistance
+ % ⟶ %
+ Md$ ⟶  billion dollars

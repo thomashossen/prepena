@@ -1,0 +1,78 @@
+On rejette (H₀) ⟶ We reject (H₀)
+On ne rejette pas (H₀) ⟶ We do not reject (H₀)
+Produit de deux matrices ⟶ Product of two matrices
+On considère les matrices \\(\\textbf{A}= ⟶ Consider the matrices \\(\\textbf{A}=
+\\) et \\(\\textbf{B}= ⟶ \\) and \\(\\textbf{B}=
+\\). Calculer les coefficients de \\(\\textbf{C}=\\textbf{AB}\\). ⟶ \\). Compute the coefficients of \\(\\textbf{C}=\\textbf{AB}\\).
+Le coefficient \\(c_{i,j}\\) est le produit de la ligne \\(i\\) de \\(\\textbf{A}\\) par la colonne \\(j\\) de \\(\\textbf{B}\\). Par exemple, \\(c_{1,1}= ⟶ The coefficient \\(c_{i,j}\\) is the product of row \\(i\\) of \\(\\textbf{A}\\) and column \\(j\\) of \\(\\textbf{B}\\). For example, \\(c_{1,1}=
+On obtient : ⟶ We obtain:
+Inverse d’une matrice 2 × 2 ⟶ Inverse of a 2 × 2 matrix
+Soit \\(\\textbf{A}= ⟶ Let \\(\\textbf{A}=
+\\). Calculer son déterminant, puis les coefficients de \\(\\textbf{A}^{-1}\\) (fractions acceptées, par exemple 3/4). ⟶ \\). Compute its determinant, then the coefficients of \\(\\textbf{A}^{-1}\\) (fractions accepted, for example 3/4).
+On a \\(\\det(\\textbf{A})=ad-bc= ⟶ We have \\(\\det(\\textbf{A})=ad-bc=
+\\neq 0\\), donc \\(\\textbf{A}\\) est inversible et : ⟶ \\neq 0\\), so \\(\\textbf{A}\\) is invertible and:
+Déterminant d’une matrice 3 × 3 ⟶ Determinant of a 3 × 3 matrix
+Calculer le déterminant de \\(\\textbf{A}= ⟶ Compute the determinant of \\(\\textbf{A}=
+En développant selon la première ligne : ⟶ Expanding along the first row:
+Le déterminant est nul : la matrice n’est pas inversible. ⟶ The determinant is zero: the matrix is not invertible.
+Le déterminant est non nul : la matrice est inversible. ⟶ The determinant is non-zero: the matrix is invertible.
+Valeurs propres d’une matrice symétrique ⟶ Eigenvalues of a symmetric matrix
+\\). Déterminer ses deux valeurs propres \\(\\lambda_1>\\lambda_2\\). ⟶ \\). Determine its two eigenvalues \\(\\lambda_1>\\lambda_2\\).
+Les valeurs propres sont les racines du polynôme caractéristique \\(\\det(\\textbf{A}-\\lambda\\textbf{I})=\\lambda^2-\\operatorname{tr}(\\textbf{A})\\lambda+\\det(\\textbf{A})\\), avec \\(\\operatorname{tr}(\\textbf{A})= ⟶ The eigenvalues are the roots of the characteristic polynomial \\(\\det(\\textbf{A}-\\lambda\\textbf{I})=\\lambda^2-\\operatorname{tr}(\\textbf{A})\\lambda+\\det(\\textbf{A})\\), with \\(\\operatorname{tr}(\\textbf{A})=
+\\) et \\(\\det(\\textbf{A})= ⟶ \\) and \\(\\det(\\textbf{A})=
+Donc \\(\\lambda_1= ⟶ Hence \\(\\lambda_1=
+\\) et \\(\\lambda_2= ⟶ \\) and \\(\\lambda_2=
+\\). La matrice étant symétrique réelle, elle est diagonalisable dans une base orthonormée. ⟶ \\). Since the matrix is real and symmetric, it is diagonalisable in an orthonormal basis.
+Vecteur propre d’une matrice symétrique ⟶ Eigenvector of a symmetric matrix
+\\), qui admet \\(\\lambda= ⟶ \\), which has \\(\\lambda=
+\\) pour valeur propre. Déterminer le réel \\(y\\) tel que \\(\\textbf{u}=(1,y)^T\\) soit un vecteur propre associé. ⟶ \\) as an eigenvalue. Determine the real number \\(y\\) such that \\(\\textbf{u}=(1,y)^T\\) is an associated eigenvector.
+On résout \\((\\textbf{A}-\\lambda\\textbf{I})\\textbf{u}=\\textbf{0}\\). La première ligne donne \\(( ⟶ We solve \\((\\textbf{A}-\\lambda\\textbf{I})\\textbf{u}=\\textbf{0}\\). The first row gives \\((
+y=0\\), soit \\(y= ⟶ y=0\\), that is, \\(y=
+Le vecteur \\((1, ⟶ The vector \\((1,
+)^T\\) engendre le sous-espace propre ; on le normalise si l’on veut une base orthonormée. ⟶ )^T\\) spans the eigenspace; it is normalised if an orthonormal basis is wanted.
+Dérivées partielles en un point ⟶ Partial derivatives at a point
+Soit \\( ⟶ Let \\(
+\\). Calculer \\(\\frac{\\partial f}{\\partial x}( ⟶ \\). Compute \\(\\frac{\\partial f}{\\partial x}(
+)\\) et \\(\\frac{\\partial^2 f}{\\partial x\\,\\partial y}\\). ⟶ )\\) and \\(\\frac{\\partial^2 f}{\\partial x\\,\\partial y}\\).
+Au point \\(( ⟶ At the point \\((
+)\\), on trouve \\( ⟶ )\\), we find \\(
+\\) et \\( ⟶ \\) and \\(
+\\). La dérivée croisée vaut \\( ⟶ \\). The cross derivative equals \\(
+\\) en tout point. ⟶ \\) at every point.
+Point critique et nature de l’extremum ⟶ Critical point and nature of the extremum
+Un minimum ⟶ A minimum
+Un maximum ⟶ A maximum
+Un point selle ⟶ A saddle point
+\\). Déterminer son unique point critique \\((x^*,y^*)\\) et sa nature. ⟶ \\). Determine its unique critical point \\((x^*,y^*)\\) and its nature.
+Les conditions du premier ordre donnent le système : ⟶ The first-order conditions give the system:
+dont la solution est \\(( ⟶ whose solution is \\((
+)\\). Le hessien vaut \\(\\det\\begin{pmatrix} ⟶ )\\). The Hessian determinant equals \\(\\det\\begin{pmatrix}
+ : il est négatif, c’est un point selle. ⟶ : it is negative, so this is a saddle point.
+ : il est positif, c’est un extremum, et \\(\\frac{\\partial^2 f}{\\partial x^2}= ⟶ : it is positive, so this is an extremum, and \\(\\frac{\\partial^2 f}{\\partial x^2}=
+>0\\) : c’est un minimum. ⟶ >0\\): this is a minimum.
+<0\\) : c’est un maximum. ⟶ <0\\): this is a maximum.
+Espérance et variance d’une combinaison linéaire ⟶ Expected value and variance of a linear combination
+On a \\(\\mathbb E[X]= ⟶ We have \\(\\mathbb E[X]=
+\\) et \\(\\textbf{Cov}(X,Y)= ⟶ \\) and \\(\\textbf{Cov}(X,Y)=
+\\). Soit \\(Z= ⟶ \\). Let \\(Z=
+\\). Calculer \\(\\mathbb E[Z]\\) et \\(\\textbf{Var}(Z)\\). ⟶ \\). Compute \\(\\mathbb E[Z]\\) and \\(\\textbf{Var}(Z)\\).
+Par linéarité de l’espérance, \\(\\mathbb E[Z]= ⟶ By linearity of the expected value, \\(\\mathbb E[Z]=
+\\). La constante ne modifie pas la variance : ⟶ \\). The constant does not change the variance:
+Variance par la formule de König-Huygens ⟶ Variance using the König-Huygens formula
+La variable \\(X\\) prend les valeurs \\( ⟶ The variable \\(X\\) takes the values \\(
+\\) avec les probabilités \\( ⟶ \\) with probabilities \\(
+\\). Calculer \\(\\mathbb E[X]\\), \\(\\mathbb E[X^2]\\) puis \\(\\textbf{Var}(X)\\). ⟶ \\). Compute \\(\\mathbb E[X]\\), \\(\\mathbb E[X^2]\\) and then \\(\\textbf{Var}(X)\\).
+Par la formule de König-Huygens, \\(\\textbf{Var}(X)=\\mathbb E[X^2]-\\mathbb E[X]^2= ⟶ By the König-Huygens formula, \\(\\textbf{Var}(X)=\\mathbb E[X^2]-\\mathbb E[X]^2=
+<p class="ftitre">Exercice indisponible :  ⟶ <p class="ftitre">Exercise unavailable: 
+<button type="submit" class="bouton">Vérifier</button> ⟶ <button type="submit" class="bouton">Check</button>
+<button type="button" class="lien-bouton" data-a="corrige">Voir le corrigé</button> ⟶ <button type="button" class="lien-bouton" data-a="corrige">See the solution</button>
+<button type="button" class="lien-bouton" data-a="autre">Autre énoncé</button></form> ⟶ <button type="button" class="lien-bouton" data-a="autre">Another version</button></form>
+ · <button type="button" class="lien-bouton" style="min-height:0;font-size:12.5px" data-a="lien">Copier le lien de cet énoncé</button></div> ⟶  · <button type="button" class="lien-bouton" style="min-height:0;font-size:12.5px" data-a="lien">Copy the link to this version</button></div>
+Tout est juste. ⟶ All correct.
+Aucune réponse juste ⟶ No correct answer
+ réponse ⟶  correct answer
+ sur  ⟶  out of 
+. Les cases en rouge sont à revoir. ⟶ . The boxes in red need another look.
+Lien copié ⟶ Link copied
+Lien de cette variante : ⟶ Link to this version:
+§' juste' + (n > 1 ? 's' : '') ⟶ ''

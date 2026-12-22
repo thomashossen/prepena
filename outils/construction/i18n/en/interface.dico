@@ -1,0 +1,152 @@
+## Scripts de l'interface. « § » : morceau de code remplacé avant la traduction des littéraux.
+§['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] ⟶ ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+§return 'du ' + a.getDate() + (a.getDate() === 1 ? 'er' : '') + ' au ' + jourMois(b); ⟶ return 'from ' + a.getDate() + ' to ' + jourMois(b);
+§return 'du ' + jourMois(a) + ' au ' + jourMois(b); ⟶ return 'from ' + jourMois(a) + ' to ' + jourMois(b);
+§return d.getDate() + (d.getDate() === 1 ? 'er' : '') + NB + MOIS[d.getMonth()]; ⟶ return d.getDate() + NB + MOIS[d.getMonth()];
+§ok + ' juste' + (ok > 1 ? 's' : '') + ' sur ' + rep ⟶ ok + ' correct out of ' + rep
+§' restante' + (qs.length - rep > 1 ? 's' : '') + ')' ⟶ ' left)'
+§' restante' + (reste > 1 ? 's' : '') + ')' ⟶ ' left)'
+§' bonne' + (bons > 1 ? 's' : '') + ' réponse' + (bons > 1 ? 's' : '') + ' sur ' ⟶ ' correct answer' + (bons === 1 ? '' : 's') + ' out of '
+§' bonne' + (ok > 1 ? 's' : '') + ' réponse' + (ok > 1 ? 's' : '') + ' sur ' ⟶ ' correct answer' + (ok === 1 ? '' : 's') + ' out of '
+§pl(errs.length, 'question manquée', 'questions manquées') + ' sur ' ⟶ pl(errs.length, 'missed question', 'missed questions') + ' on '
+§pl(sujets.length, 'sujet corrigé', 'sujets corrigés') + ' en ' + pl(Object.keys(sessions).length, 'épreuve') ⟶ pl(sujets.length, 'question with a model answer', 'questions with model answers') + ' in ' + pl(Object.keys(sessions).length, 'paper')
+§String(x).replace('.', ',') ⟶ String(x)
+§'Presque : à ' + ecart + NB + 'an' + (ecart > 1 ? 's' : '') + ' près.' ⟶ 'Almost: ' + ecart + NB + 'year' + (ecart > 1 ? 's' : '') + ' out.'
+§'Écrit le ' + dateLongue(p.date) + ' : ' ⟶ 'Written paper on ' + dateLongue(p.date) + ': '
+§pl(sem, 'semaine') + ' devant vous, soit ' ⟶ pl(sem, 'week') + ' ahead of you, that is '
+">Reprendre la lecture :  ⟶ ">Resume reading: 
+Page lue ✓ ⟶ Page read ✓
+Marquer comme lue ⟶ Mark as read
+Glossaire ⟶ Glossary
+Voir dans le cours ⟶ See in the course
+Question à réponse courte ·  ⟶ Short-answer question · 
+<label class="saut" for="rq">Rechercher</label><input id="rq" type="search" placeholder="Rechercher une page, une notion, un auteur, une QRC, une figure" autocomplete="off"><ul class="resultats"></ul> ⟶ <label class="saut" for="rq">Search</label><input id="rq" type="search" placeholder="Search for a page, a notion, an author, an SAQ, a figure" autocomplete="off"><ul class="resultats"></ul>
+Auteur ⟶ Author
+Annale ⟶ Past paper
+<li style="padding:8px;color:var(--gris)">Aucun résultat.</li> ⟶ <li style="padding:8px;color:var(--gris)">No results.</li>
+Masquer le corrigé ⟶ Hide the model answer
+Lire le corrigé ⟶ Read the model answer
+J’ai défini les termes du sujet et délimité son champ ⟶ I have defined the terms of the question and set its scope
+Ma problématique pose une véritable question, qui ne se réduit pas à reformuler le sujet ⟶ My central question is a real question that does more than reword the subject
+Mon plan répond à la problématique, en deux ou trois parties équilibrées ⟶ My outline answers the central question, in two or three balanced parts
+J’ai mobilisé au moins deux auteurs ou théories, correctement présentés ⟶ I have used at least two authors or theories, correctly presented
+J’ai cité des chiffres récents, datés et sourcés ⟶ I have quoted recent figures, with dates and sources
+J’ai expliqué les mécanismes économiques au lieu de les affirmer ⟶ I have explained the economic mechanisms instead of merely asserting them
+Ma conclusion répond à la question posée et ouvre une perspective ⟶ My conclusion answers the question asked and opens up a perspective
+<div class="lab">Entraînement · question à réponse courte</div><h2 style="font-size:21px;margin:8px 0 12px"> ⟶ <div class="lab">Practice · short-answer question</div><h2 style="font-size:21px;margin:8px 0 12px">
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px"><label for="duree" style="font-size:14px">Durée</label> ⟶ <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px"><label for="duree" style="font-size:14px">Duration</label>
+<button type="button" class="b-filet" data-go>Lancer le minuteur</button><span class="minuteur" aria-live="polite">30:00</span></div> ⟶ <button type="button" class="b-filet" data-go>Start the timer</button><span class="minuteur" aria-live="polite">30:00</span></div>
+<label for="pb" style="font-weight:600">Problématique</label><textarea id="pb"></textarea> ⟶ <label for="pb" style="font-weight:600">Central question</label><textarea id="pb"></textarea>
+<label for="pl" style="font-weight:600;display:block;margin-top:10px">Plan</label><textarea id="pl" style="min-height:160px"></textarea> ⟶ <label for="pl" style="font-weight:600;display:block;margin-top:10px">Outline</label><textarea id="pl" style="min-height:160px"></textarea>
+<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button type="button" class="b-plein" data-voir>Voir le corrigé et la grille</button><button type="button" class="b-filet" data-fermer>Fermer</button></div> ⟶ <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button type="button" class="b-plein" data-voir>See the model answer and the checklist</button><button type="button" class="b-filet" data-fermer>Close</button></div>
+Temps écoulé ⟶ Time is up
+<h3 style="margin-top:20px">Grille d’autoévaluation</h3><div class="grille-auto"> ⟶ <h3 style="margin-top:20px">Self-assessment checklist</h3><div class="grille-auto">
+</div><p style="margin:10px 0"><button type="button" class="b-plein" data-score>Enregistrer mon autoévaluation</button> <span data-res></span></p> ⟶ </div><p style="margin:10px 0"><button type="button" class="b-plein" data-score>Save my self-assessment</button> <span data-res></span></p>
+<h3>Corrigé</h3><div class="prose" style="font-family:var(--serif)"></div> ⟶ <h3>Model answer</h3><div class="prose" style="font-family:var(--serif)"></div>
+ critères sur  ⟶  criteria out of 
+ : enregistré dans Ma progression. ⟶ : saved in My progress.
+Lien copié ⟶ Link copied
+Adresse de cet énoncé : ⟶ Address of this question:
+Copier le lien ⟶ Copy the link
+Tout déplier ⟶ Expand all
+Tout replier ⟶ Collapse all
+Terminé ⟶ Finished
+Démarrer ⟶ Start
+Reprendre ⟶ Resume
+ sans réponse) ⟶  unanswered)
+<p class="cc-vide">Élargissez les filtres pour obtenir au moins trois événements.</p> ⟶ <p class="cc-vide">Widen the filters to get at least three events.</p>
+<p class="fr-consigne">Classez ces événements du plus ancien au plus récent.</p><ol class="fr-ordre"> ⟶ <p class="fr-consigne">Put these events in order, from the oldest to the most recent.</p><ol class="fr-ordre">
+" data-s="-1" aria-label="Monter" ⟶ " data-s="-1" aria-label="Move up"
+" data-s="1" aria-label="Descendre" ⟶ " data-s="1" aria-label="Move down"
+</ol><p class="fr-exo-actions"><button type="button" class="fr-verif">Vérifier</button> <button type="button" class="fr-nouv">Nouvelle série</button> ⟶ </ol><p class="fr-exo-actions"><button type="button" class="fr-verif">Check</button> <button type="button" class="fr-nouv">New series</button>
+ à leur place</span> ⟶  in the right place</span>
+<p class="cc-vide">Élargissez les filtres pour obtenir un événement.</p> ⟶ <p class="cc-vide">Widen the filters to get an event.</p>
+<p class="fr-consigne">En quelle année ?</p><p class="fr-question" style="--c: ⟶ <p class="fr-consigne">In what year?</p><p class="fr-question" style="--c:
+<p class="fr-exo-actions"><label>Année <input type="number" class="fr-annee" inputmode="numeric" min="1000" max="2030"></label> <button type="button" class="fr-verif">Vérifier</button>  ⟶ <p class="fr-exo-actions"><label>Year <input type="number" class="fr-annee" inputmode="numeric" min="1000" max="2030"></label> <button type="button" class="fr-verif">Check</button> 
+<button type="button" class="fr-nouv">Autre événement</button></p><div class="fr-reponse" aria-live="polite"></div> ⟶ <button type="button" class="fr-nouv">Another event</button></p><div class="fr-reponse" aria-live="polite"></div>
+Exact. ⟶ Correct.
+Non. ⟶ No.
+ Réponse :  ⟶  Answer: 
+Fermer tous les corrigés ⟶ Close all the solutions
+Ouvrir tous les corrigés ⟶ Open all the solutions
+ <span class="fiche-multi">(plusieurs réponses)</span> ⟶  <span class="fiche-multi">(several answers)</span>
+<p class="qcm-actions"><button class="lien-bouton" data-valider type="button">Valider</button></p> ⟶ <p class="qcm-actions"><button class="lien-bouton" data-valider type="button">Confirm</button></p>
+Juste. ⟶ Correct.
+Pas tout à fait : les bonnes réponses sont en vert. ⟶ Not quite: the correct answers are in green.
+Non : la bonne réponse est en vert. ⟶ No: the correct answer is in green.
+Pas tout à fait : les bonnes réponses sont en vert, les réponses cochées à tort en rouge. ⟶ Not quite: the correct answers are in green, the answers wrongly ticked in red.
+Non : la réponse choisie est en rouge, la bonne réponse en vert. ⟶ No: the answer chosen is in red, the correct answer in green.
+Programme du concours :  ⟶ Exam syllabus: 
+Phrase copiée ⟶ Sentence copied
+Copier la phrase ⟶ Copy the sentence
+Traitée en partie ⟶ Partly covered
+Chapitre 3 en préparation ⟶ Chapter 3 in preparation
+Chapitre 6 en préparation ⟶ Chapter 6 in preparation
+Pas encore traitée sur le site ⟶ Not yet covered on the site
+ % du programme lu"> ⟶ % of the syllabus read">
+%</text><text x="55" y="72" text-anchor="middle" class="pg-anneau-t">lu</text></svg> ⟶ %</text><text x="55" y="72" text-anchor="middle" class="pg-anneau-t">read</text></svg>
+<section class="pg-bloc" aria-labelledby="pg-je-prepare"><h2 id="pg-je-prepare" class="pg-h2">Je prépare</h2> ⟶ <section class="pg-bloc" aria-labelledby="pg-je-prepare"><h2 id="pg-je-prepare" class="pg-h2">I am preparing for</h2>
+<div class="pg-concours" role="group" aria-label="Concours préparé"> ⟶ <div class="pg-concours" role="group" aria-label="Exam prepared">
+</span><span class="pg-choix-lien">Changer de concours</span></summary> ⟶ </span><span class="pg-choix-lien">Change exam</span></summary>
+<p class="pg-aide">Choisissez votre concours : la page rassemble alors les pages du cours qui répondent à son programme officiel, votre planning et vos questions à revoir. Vous pouvez en changer à tout moment.</p> ⟶ <p class="pg-aide">Choose your exam: the page then brings together the course pages that cover its official syllabus, your schedule and your questions to review. You can change it at any time.</p>
+<section class="pg-bloc"><h2 class="pg-h2">Sauvegarde</h2><p class="pg-aide">Votre progression reste dans ce navigateur : rien n’est envoyé sur Internet. Exportez-la pour la retrouver sur un autre appareil.</p> ⟶ <section class="pg-bloc"><h2 class="pg-h2">Backup</h2><p class="pg-aide">Your progress stays in this browser: nothing is sent over the internet. Export it to find it on another device.</p>
+<p class="pg-actions"><button type="button" class="b-filet" data-export>Exporter</button> ⟶ <p class="pg-actions"><button type="button" class="b-filet" data-export>Export</button>
+<label class="b-filet pg-import">Importer<input type="file" accept="application/json" data-import hidden></label> ⟶ <label class="b-filet pg-import">Import<input type="file" accept="application/json" data-import hidden></label>
+<button type="button" class="b-filet" data-raz>Réinitialiser</button></p></section> ⟶ <button type="button" class="b-filet" data-raz>Reset</button></p></section>
+ pages du programme lues</div> ⟶  syllabus pages read</div>
+ questions de compréhension réussies</div> ⟶  comprehension questions answered correctly</div>
+ à revoir</div></div> ⟶  to review</div></div>
+<dl class="pg-tb-epreuve"><dt>Épreuve d’économie</dt><dd> ⟶ <dl class="pg-tb-epreuve"><dt>Economics paper</dt><dd>
+</dd><dt>Durée et coefficient</dt><dd> ⟶ </dd><dt>Duration and weight</dt><dd>
+ · coefficient  ⟶  · weight 
+ · coeff.  ⟶  · weight 
+<dt>Texte de référence</dt><dd> ⟶ <dt>Reference text</dt><dd>
+">Reprendre :  ⟶ ">Resume: 
+">Page suivante du planning :  ⟶ ">Next page in the schedule: 
+La date de l’écrit est passée ou trop proche pour un planning : consacrez ces derniers jours aux questions à revoir et aux annales. ⟶ The date of the written paper has passed or is too close for a schedule: devote these last days to the questions to review and to past papers.
+ par semaine ⟶  per week
+, puis une semaine de révision. ⟶ , then a week of revision.
+ Le rythme est soutenu : commencez par les rubriques que vous maîtrisez le moins. ⟶  The pace is demanding: start with the headings you know least well.
+Sans date d’écrit, le planning suit un rythme de  ⟶ With no exam date, the schedule follows a pace of 
+ par semaine. ⟶  per week.
+<section class="pg-bloc" aria-labelledby="pg-pl"><h2 id="pg-pl" class="pg-h2">Mon planning</h2> ⟶ <section class="pg-bloc" aria-labelledby="pg-pl"><h2 id="pg-pl" class="pg-h2">My schedule</h2>
+<div class="pg-reglages"><label>Date de l’écrit <input type="date" data-date value=" ⟶ <div class="pg-reglages"><label>Date of the written paper <input type="date" data-date value="
+<label>Rythme sans date <select data-rythme ⟶ <label>Pace with no date <select data-rythme
+ pages par semaine</option> ⟶  pages per week</option>
+<button type="button" class="lien-bouton" data-sans-date>Retirer la date</button> ⟶ <button type="button" class="lien-bouton" data-sans-date>Remove the date</button>
+<p class="pg-fini">Toutes les pages du programme sont lues. Place aux annales et aux questions à revoir.</p></section> ⟶ <p class="pg-fini">All the syllabus pages have been read. Now for past papers and the questions to review.</p></section>
+Cette semaine ⟶ This week
+Semaine  ⟶ Week 
+<li class="pg-semaine revision"><div class="pg-sem-tete"><span class="pg-sem-n">Révision</span><span class="pg-sem-d">à partir du  ⟶ <li class="pg-semaine revision"><div class="pg-sem-tete"><span class="pg-sem-n">Revision</span><span class="pg-sem-d">from 
+<div class="pg-sem-pages pg-aide">Refaites vos questions à revoir et un sujet d’annales en temps limité.</div></li> ⟶ <div class="pg-sem-pages pg-aide">Go over your questions to review and do a past paper in limited time.</div></li>
+Réduire le planning ⟶ Collapse the schedule
+Afficher tout le planning ( ⟶ Show the whole schedule (
+page déjà lue ⟶ page already read
+pages déjà lues ⟶ pages already read
+ ne figurent plus dans le planning.</p> ⟶  no longer appear in the schedule.</p>
+<section class="pg-bloc" aria-labelledby="pg-pr"><h2 id="pg-pr" class="pg-h2">Le programme, rubrique par rubrique</h2> ⟶ <section class="pg-bloc" aria-labelledby="pg-pr"><h2 id="pg-pr" class="pg-h2">The syllabus, heading by heading</h2>
+<p class="pg-aide">Chaque rubrique du programme officiel renvoie aux pages qui la traitent. Les rubriques signalées relèvent d’un chapitre en préparation ou ne sont pas encore traitées.</p><div class="pg-rubriques"> ⟶ <p class="pg-aide">Each heading of the official syllabus refers to the pages that cover it. The headings flagged belong to a chapter in preparation or are not yet covered.</p><div class="pg-rubriques">
+Méthode de l’épreuve ⟶ Method for the paper
+" title="Questions de compréhension réussies"> ⟶ " title="Comprehension questions answered correctly">
+<section class="pg-bloc"><h2 class="pg-h2">Tout le cours</h2><div class="carte-grille"> ⟶ <section class="pg-bloc"><h2 class="pg-h2">The whole course</h2><div class="carte-grille">
+</div><div class="t">pages lues sur  ⟶ </div><div class="t">pages read out of 
+</div><div class="t">questions de compréhension réussies</div></div></div> ⟶ </div><div class="t">comprehension questions answered correctly</div></div></div>
+<div class="tableau"><table><thead><tr><th>Chapitre</th><th>Pages lues</th><th>Avancement</th></tr></thead><tbody> ⟶ <div class="tableau"><table><thead><tr><th>Chapter</th><th>Pages read</th><th>Progress</th></tr></thead><tbody>
+<section class="pg-bloc" aria-labelledby="pg-er" id="questions-a-revoir"><h2 id="pg-er" class="pg-h2">Questions à revoir</h2> ⟶ <section class="pg-bloc" aria-labelledby="pg-er" id="questions-a-revoir"><h2 id="pg-er" class="pg-h2">Questions to review</h2>
+> Seulement les pages du programme du concours</label></p> ⟶ > Only the pages of the exam syllabus</label></p>
+<p class="pg-aide">Aucune question à revoir ⟶ <p class="pg-aide">No questions to review
+ dans les pages de votre concours ⟶  in the pages for your exam
+. Les questions de compréhension manquées en bas des pages de cours s’ajoutent ici automatiquement ; elles en disparaissent dès que vous y répondez juste.</p></section> ⟶ . The comprehension questions missed at the bottom of the course pages are added here automatically; they disappear as soon as you answer them correctly.</p></section>
+. Refaites-les ici : une bonne réponse les retire de la liste.</p> ⟶ . Do them again here: a correct answer removes them from the list.</p>
+<p class="pg-actions"><button type="button" class="b-plein" data-refaire="*">Refaire toutes mes erreurs</button></p><ul class="pg-liste pg-erreurs"> ⟶ <p class="pg-actions"><button type="button" class="b-plein" data-refaire="*">Redo all my mistakes</button></p><ul class="pg-liste pg-erreurs">
+">Les refaire</button></li> ⟶ ">Redo them</button></li>
+<button type="button" class="b-filet" data-fin-quiz>Terminer</button></p> ⟶ <button type="button" class="b-filet" data-fin-quiz>Finish</button></p>
+<section class="pg-bloc"><h2 class="pg-h2">Sujets d’annales</h2><p class="pg-aide">Pas encore de sujets d’annales pour ce concours sur le site.</p></section> ⟶ <section class="pg-bloc"><h2 class="pg-h2">Past papers</h2><p class="pg-aide">No past papers for this exam on the site yet.</p></section>
+<section class="pg-bloc" aria-labelledby="pg-an"><h2 id="pg-an" class="pg-h2">Sujets d’annales du concours</h2><p class="pg-aide"> ⟶ <section class="pg-bloc" aria-labelledby="pg-an"><h2 id="pg-an" class="pg-h2">Past papers for the exam</h2><p class="pg-aide">
+, à traiter en temps limité une fois les rubriques correspondantes lues.</p><div class="pg-rubriques"> ⟶ , to be done in limited time once the matching headings have been read.</p><div class="pg-rubriques">
+ à refaire ⟶  to redo
+Juste : la question quitte votre liste. ⟶ Correct: the question leaves your list.
+Confirmer la réinitialisation ⟶ Confirm the reset
+Fichier illisible. ⟶ Unreadable file.
+QRC ⟶ SAQ
+Agrandir l’image ⟶ Enlarge the image

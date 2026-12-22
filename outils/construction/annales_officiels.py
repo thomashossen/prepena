@@ -261,7 +261,7 @@ POLICE_ENONCES = {
     ('police-officiel-2025', '3'): (
         _fig('police-2025-raisonnement-marge.svg',
              'Courbes de coût marginal (1), de coût moyen (2), de recette marginale (3) et de recette moyenne (4) pour une production de 1 000 à 10 000 pièces',
-             'Document du sujet (« document d’auteur »), retracé à partir de ses données, l’original n’étant disponible que sous forme de photographie.')
+             'Document du sujet (« document d’auteur »).')
         + '<div class="tableau"><table><thead><tr><th>Production (Kpièces)</th>' + ''.join(f'<th>{i}</th>' for i in range(1, 11)) + '</tr></thead><tbody>'
         + _LIG('1', 'coût marginal', [100, 60, 40, 20, 40, 60, 100, '', '', '']) + _LIG('2', 'coût moyen', [100, 75, 60, 45, 37, 35, 45, 60, 75, 100])
         + _LIG('3', 'recette marginale', [140, 125, 110, 95, 80, 65, 50, 35, 20, 5]) + _LIG('4', 'recette moyenne', [140, 130, 120, 110, 100, 90, 80, 70, 60, 50])

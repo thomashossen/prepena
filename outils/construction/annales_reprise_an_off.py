@@ -23,14 +23,14 @@ E2019 = (_fig('an-2019-recettes.svg', 'Surcroît de recettes : 3,4 milliards d�
          + _fig('an-2019-desendettement.svg', 'Capacité de désendettement en années : 5,00 en 2013, 5,51 en 2014, 5,49 en 2015, 5,38 en 2016 et 5,21 en 2017',
                 '<strong>Graphique 3</strong> : capacité de désendettement des collectivités locales, en années (2013-2017). ' + _CDC))
 
-_AUT = 'Source : Autor, D. H. (2019). Work of the Past, Work of the Future. <em>AEA Papers and Proceedings</em>, 109, 1-32. Graphique retracé par lecture numérique du document.'
+_AUT = 'Source : Autor, D. H. (2019). Work of the Past, Work of the Future. <em>AEA Papers and Proceedings</em>, 109, 1-32.'
 E2021 = (_fig('an-2021-emplois.svg', 'Variation de la part de l’emploi, en points, de 1970 à 2016 : peu qualifiés −1,0, −0,9, 0 et +0,7 ; moyennement qualifiés −2,3, −4,5, −4,8 et −2,3 ; très qualifiés +3,3, +5,3, +4,8 et +1,6',
               '<strong>Graphique a</strong> : variation de la part de l’emploi selon la qualification aux États-Unis de 1970 à 2016, en points. ' + _AUT)
          + _fig('an-2021-diplomes.svg', 'Variation de la part de l’emploi, en points, de 1980 à 2016. Sans diplôme supérieur : peu qualifiés +2,8, +3,5 et +3,7 ; moyennement qualifiés −4,7, −4,5 et −2,9 ; très qualifiés +1,9, +0,8 et −0,9. '
                 'Diplômés : −0,1, +1,0 et +1,5 ; −1,6, −3,5 et −1,0 ; +1,7, +2,4 et −0,5',
                 '<strong>Graphique b</strong> : variation de la part de l’emploi selon la qualification et le niveau d’éducation aux États-Unis de 1980 à 2016, en points. ' + _AUT))
 
-_SRC24 = 'D’après Bozio, Breda et Guillot (2020). Graphique retracé par lecture numérique du document.'
+_SRC24 = 'D’après Bozio, Breda et Guillot (2020).'
 E2024 = (_fig('an-2024-cotisations.svg', 'Taux de contributions sociales de 1967 à 2015 : le taux du premier décile passe de 29 à 43 % en 1994 puis redescend à 34 % ; celui du neuvième décile monte de 21 à 47 %',
               '<strong>Graphique 1</strong> : contributions sociales des employeurs et des salariés, en % du coût salarial, au premier décile, à la médiane et au neuvième décile. ' + _SRC24)
          + _fig('an-2024-d9d1.svg', 'Rapport entre le neuvième et le premier décile : il baisse de 3,69 à 2,92 pour le salaire net et remonte de 2,75 en 1984 à 3,59 en 2015 pour le coût salarial',

@@ -179,6 +179,14 @@ def main():
         p['intro_h'] = cv.blocs(p['intro'])
         p['parties_h'] = [(cv.inline(t), cv.blocs(x)) for t, x in p['parties']]
         p['cites'], p['notes'], p['qrcs'], p['exercices'] = cv.cites, cv.notes, cv.qrcs, cv.exercices
+        # règle permanente (22 décembre 2026) : l'encadré « À retenir » ferme toujours la page, rien ne le suit
+        for k_, (t_, h_) in enumerate(p['parties_h']):
+            i_ = h_.rfind('class="bloc retenir')
+            if i_ < 0:
+                continue
+            reste_ = h_[h_.index('</section>', i_) + 10:] + ''.join(x_ for _, x_ in p['parties_h'][k_ + 1:])
+            if re.sub(r'<[^>]*>', '', reste_).strip() or re.search(r'<(?:figure|img|svg|table|div)|GRAPHE', reste_):
+                raise ValueError(f"« À retenir » suivi d'un autre contenu en {p['id']} : {reste_[:200]}")
     for ch in chapitres:
         cv = Conv(ctx, ch['num'], ch['url'])
         ch['intro_h'] = cv.blocs(ch['intro'])

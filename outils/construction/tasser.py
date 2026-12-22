@@ -6,8 +6,17 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.abspath(os.path.join(ICI, '..', '..'))
 CACHE = os.path.join(ICI, 'travail', 'hauteurs.json')
 MAX = 10.5
-MAX_INTEGRALE = 4      # une intégrale en grand format agrandit sa ligne plutôt que de mordre sur les voisines
+# Une intégrale en grand format reste dans le texte : son signe est réduit de 20 % (classe « mop-int », site.css), pour garder
+# l'interligne sans toucher les lignes voisines (demande de l'auteur, 22 décembre 2026, 20 h 16).
 _INT = re.compile(r'\\(?:d?int|iint|iiint|oint)(?![a-zA-Z])')
+
+
+_SIGNE = re.compile(r'<span class="mop">(?=<span class="mop op-symbol large-op"[^>]*>∫)')
+
+
+def _reduire(h):
+    """Signe intégral d'une formule en ligne : classe « mop-int », réduite de 20 % par la feuille de style."""
+    return _SIGNE.sub('<span class="mop mop-int">', h)
 
 
 def _cle(h):
@@ -23,7 +32,8 @@ def mesurer(htmls):
     if manquants:
         from playwright.sync_api import sync_playwright
         page = (f'<html><head><meta charset="utf-8"><link rel="stylesheet" href="file://{SITE}/assets/vendor/katex/katex.min.css">'
-                f'<link rel="stylesheet" href="file://{SITE}/assets/css/site.css"></head><body>'
+                f'<link rel="stylesheet" href="file://{SITE}/assets/css/site.css">'
+                '<style>.katex .base{margin-top:0!important;margin-bottom:0!important}</style></head><body>'
                 '<div class="prose" style="width:3000px"><p id="ref"><span class="r">Ab</span> cd</p>')
         for k, h in enumerate(manquants):
             page += f'<p id="m{k}"><span class="r">Ab</span> {h} cd</p>'
@@ -62,13 +72,14 @@ def appliquer(maths, rendus, rendre_display):
         if mg is None:
             continue
         a, b = mg
-        if _INT.search(maths[i][0]):
-            a, b = min(a, MAX_INTEGRALE), min(b, MAX_INTEGRALE)
-        if a > MAX or b > MAX:
+        entier = _INT.search(maths[i][0])
+        if (a > MAX or b > MAX) and not entier:
             promues.append(i)
             continue
         # marges négatives sur chaque morceau (.base) de la formule : elle reste sécable entre ses morceaux
         rendus[i] = rendus[i].replace('<span class="katex">', f'<span class="katex tasse" style="--mt:-{a}px;--mb:-{b}px">', 1)
+        if _INT.search(maths[i][0]):
+            rendus[i] = _reduire(rendus[i])
     if promues:
         disp = rendre_display([maths[i][0] for i in promues])
         for i, h in zip(promues, disp):
@@ -105,14 +116,17 @@ def appliquer_html(pages, rendre_display):
                 continue
             a, b = mg
             ann = e.find('annotation')
-            if ann is not None and _INT.search(ann.get_text()):
-                a, b = min(a, MAX_INTEGRALE), min(b, MAX_INTEGRALE)
-            if a > MAX or b > MAX:
+            entier = ann is not None and _INT.search(ann.get_text())
+            if (a > MAX or b > MAX) and not entier:
                 if ann is not None:
                     promues.append((e, ann.get_text()))
                 continue
             e['class'] = e.get('class', []) + ['tasse']
             e['style'] = f'--mt:-{a}px;--mb:-{b}px'
+            if entier:
+                for m in e.select('.mop > .op-symbol.large-op'):
+                    if '∫' in m.get_text():
+                        m.parent['class'] = m.parent.get('class', []) + ['mop-int']
     if promues:
         disp = rendre_display([t for _, t in promues])
         for (e, _), h in zip(promues, disp):

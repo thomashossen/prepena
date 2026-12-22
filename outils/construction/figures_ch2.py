@@ -88,12 +88,12 @@ Marché&Existant, aux frontières admises&À créer\\
 Concurrence&À battre&Rendue secondaire\\
 Demande&Existante, à se partager&Nouvelle, venue des non-clients\\
 Valeur et coût&Différenciation ou bas coûts&Les deux à la fois\\
-Lancements étudiés&86~\%&14~\%\\
-Chiffre d'affaires de ces lancements&62~\%&38~\%\\
-Profits de ces lancements&39~\%&61~\%\\
+Part dans le nombre de lancements&86~\%&14~\%\\
+Part dans leur chiffre d'affaires total&62~\%&38~\%\\
+Part dans leur profit total&39~\%&61~\%\\
 \hline
 \end{tabular}}
-\caption{Océan rouge et océan bleu: logique et résultats des lancements d'activités de 108 entreprises, d'après \cite{kim2004}}
+\caption{Océan rouge et océan bleu: les deux logiques, puis la répartition des lancements d'activités de 108 entreprises, d'après \cite{kim2004}. Lecture: 14~\%{} des lancements visaient un océan bleu; ils ont fourni 38~\%{} du chiffre d'affaires et 61~\%{} du profit de l'ensemble des lancements}
 \end{table}
 
 L'hôtellerie économique française des années 1980 est un bon exemple d'océan rouge. \cite{kim1997} rapportent qu'en 1985 les clients choisissaient entre des hôtels sans étoile ou à une étoile, à 60 ou 90~francs la chambre, où l'on dormait mal, et des hôtels à deux étoiles, à 200~francs en moyenne. Accor crée alors Formule~1, en partant de ce que veulent tous ces clients: bien dormir pour peu cher. La chaîne supprime le restaurant et le salon, réduit l'accueil et la taille des chambres, mais élève la propreté, le silence et la qualité du lit au-dessus du niveau des deux étoiles. Le coût de construction d'une chambre est divisé par deux, les frais de personnel tombent à 20 ou 23~\%{} du chiffre d'affaires, contre 25 à 35~\%{} dans le secteur, et la part de marché de Formule~1 finit par dépasser celle de ses cinq suivants réunis. Le Cirque du Soleil, fondé en 1984, suit la même logique: d'après \cite{kim2004}, ses spectacles ont attiré près de 40~millions de spectateurs dans 90 villes, et il a atteint en vingt ans des recettes que Ringling Bros. and Barnum \& Bailey, premier cirque du monde, avait mis plus d'un siècle à réaliser.
@@ -165,7 +165,8 @@ def placer_lot2(pages):
             raise ValueError(f'figures_ch2 : partie « {debut} » trouvée {len(cibles)} fois en {pid}')
         x = cibles[0]
         if position == 'fin':
-            x[1] = x[1].rstrip() + '\n\n' + texte.strip() + '\n'
+            k = x[1].find('\\begin{retenir}')   # « À retenir » reste toujours en dernier
+            x[1] = x[1].rstrip() + '\n\n' + texte.strip() + '\n' if k < 0 else x[1][:k].rstrip() + '\n\n' + texte.strip() + '\n\n' + x[1][k:]
         elif x[1].count(position[1]) == 1:
             x[1] = x[1].replace(position[1], texte.strip() + '\n\n' + position[1])
         else:

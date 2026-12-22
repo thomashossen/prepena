@@ -82,10 +82,10 @@ IFP_FIG = ('<figure class="ann-figure"><img src="../assets/img/annales/ifp-2026-
            'alt="Rapport interdécile des niveaux de vie en France de 1996 à 2021 : entre 5 et 6 environ avant redistribution, proche de 3,5 après redistribution (3,41 en 2021)" loading="lazy">'
            '<figcaption>Document du sujet : évolution des inégalités de revenus avant et après redistribution depuis 1996, d’après l’INSEE. Champ : personnes (hors ménage étudiant) '
            'vivant dans un logement ordinaire en France métropolitaine. Lecture : l’écart entre le revenu plancher des 10 % des ménages les plus aisés et le revenu plafond des 10 % des ménages '
-           'les plus modestes était de 3,41 en 2021 après prélèvement des impôts directs et versement des prestations sociales. Graphique retracé par lecture du document, l’original n’étant disponible que sous forme de photographie.</figcaption></figure>')
+           'les plus modestes était de 3,41 en 2021 après prélèvement des impôts directs et versement des prestations sociales.</figcaption></figure>')
 IFP2026_SCHEMA = ('<figure class="ann-figure"><img src="../assets/img/annales/ifp-2026-relance-schema.svg" '
                   'alt="Schéma : relance par la demande, puis augmentation des dépenses publiques, augmentation des revenus disponibles, hausse des dépenses d’investissement et de consommation, '
-                  'augmentation de la production, nouveaux revenus dont augmentation des recettes publiques" loading="lazy"><figcaption>Schéma du sujet, redessiné.</figcaption></figure>')
+                  'augmentation de la production, nouveaux revenus dont augmentation des recettes publiques" loading="lazy"></figure>')
 IFP2027 = [
     dict(titre='Pourquoi la stabilité des prix est-elle un objectif important des banques centrales ? Quelles sont les limites de cette politique ?', themes='monnaie'),
     dict(titre='Selon Joseph Stiglitz, « la mondialisation peut être une force bénéfique pour le monde entier, mais elle n’a pas été gérée de manière équitable ». '

@@ -632,7 +632,7 @@ R = [
     # 2.4.1.1
     ("fournir un avantage comparatif", "fournir un avantage concurrentiel", 1),
     ("ne dispose que d'un avantage comparatif faible", "ne dispose que d'une simple parité concurrentielle", 1),
-    ("conditions de coin de rue", "« pierres angulaires » (\\emph{cornerstones})", 1),
+    ("conditions de coin de rue", "pierres angulaires (\\emph{cornerstones})", 1),
     ("par une autre dans le cadre de la production", "par d'autres dans le cadre de la production", 1),
     ("résultant de l’agrégation d'outils d'évaluation développés pour répondre aux exigences en termes d'emploi ou de promotion (\\emph{knowledge, skills, abilities and other characteristics}, \\myind{KSAO}) individuels dans des équipes,", "résultant de l’agrégation des caractéristiques individuelles (connaissances, compétences, aptitudes et autres caractéristiques: \\emph{knowledge, skills, abilities and other characteristics}, \\myind{KSAO}) dans des équipes,", 1),
     ("compilent 239", "compile 239", 1),
@@ -1753,3 +1753,36 @@ R.append((r"le taux de chômage des 15--24~ans atteint 19.8~\%{} contre 5.0~\%{}
           r"le taux de chômage des 15--24~ans atteignait 19.8~\%{} en moyenne en 2025, contre 5.0~\%{} pour les 50~ans ou plus", 1))
 R.append((r"la remontée en cours est imputable pour 56~\%{} aux 15-24~ans, dont le taux de chômage a bondi de 2.8~points à 21.5~\%{}",
           r"la remontée observée en 2025 est imputable pour 56~\%{} aux 15-24~ans, dont le taux de chômage a bondi de 2.8~points sur un an, à 21.5~\%{} au quatrième trimestre", 1))
+# Coquilles relevées pendant la traduction anglaise (22 décembre 2026, soir) ; relevé dans le journal, « À reporter dans le .tex »
+R.append((r"chaque concours test une", r"chaque concours teste une", 1))
+R.append((r"problématiser et contexualiser", r"problématiser et contextualiser", 1))
+R.append((r"Ces trois questions ne reçoivent", r"Ces questions ne reçoivent", 1))
+R.append((r"lorsque un ménage", r"lorsqu'un ménage", 1))
+R.append((r"rôles joue-elle", r"rôles joue-t-elle", 1))
+R.append((r"paiement immédiatement utilisable et accepté", r"paiement immédiatement utilisables et acceptés", 1))
+R.append((r"depuis les années 1980, marquée par le passage", r"depuis les années 1980, marquées par le passage", 1))
+R.append((r"avant de se focaliser sur les principaux types", r"avant de nous concentrer sur les principaux types", 1))
+R.append((r"Cette subsection étudie", r"Cette sous-section étudie", 1))
+R.append((r"avait formulée deux décennies plus tôt", r"avait formulée quatre décennies plus tôt", 1))
+R.append((r"l’aversion à l’équité", r"l’aversion à l’iniquité", 1))
+R.append((r"au travers une aspiration", r"à travers une aspiration", 1))
+R.append((r"comme toujours proscrites", r"comme toujours proscrits", 1))
+R.append((r"il ne faudra alors n'en tirer que les faits", r"il faudra alors n'en tirer que les faits", 1))
+R.append((r"Trente glorieuses", r"Trente Glorieuses", None))
+R.append((r"Kœnig-Huygens", r"König-Huygens", None))
+R.append((r"qualifiés selon l' \cite{INSEE2025MobiliteSociale}", r"qualifiés selon l'\cite{INSEE2025MobiliteSociale}", 1))
+R.append((r"et s'acquitter des diverses déclarations", r"et doivent s'acquitter des diverses déclarations", 1))
+R.append((r"dans une population rurale majoritaire", r"dans une population encore largement rurale", 1))
+R.append((r"44566&TVA collectée sur autres biens et services", r"44566&TVA déductible sur autres biens et services", 1))
+R.append((r"santé, physiques comme psychiques", r"santé, physique comme psychique", 1))
+R.append((r"d'autre part sont systématiquement significatives", r"d'autre part sont systématiquement significatifs", 1))
+R.append((r"et montrent que les \emph{bundles} AMO", r"et montre que les \emph{bundles} AMO", 1))
+R.append((r"Enfin,\cite{watkins2024}", r"Enfin, \cite{watkins2024}", 1))
+R.append((r"de planifier leur retraite et de prendre soin d'un parent", r"de planifier sa retraite et de prendre soin d'un parent", 1))
+R.append((r"pertes fiscales locales . En Espagne", r"pertes fiscales locales. En Espagne", 1))
+R.append((r"une trésorerie nette engendre un risque", r"une trésorerie nette insuffisante engendre un risque", 1))
+R.append((r"évolué l'activité sur un année", r"évolué l'activité sur une année", 1))
+R.append((r"Écarts de conversion -- Actifs (V)", r"Écarts de conversion -- Actif (V)", 1))
+R.append((r"au dessus duquel", r"au-dessus duquel", None))
+R.append((r"strictement au dessus de", r"strictement au-dessus de", None))
+R.append((r"CM^{LT}(\hat{y})", r"CM^{LT}(\widehat{y})", 1))

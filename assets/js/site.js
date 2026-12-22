@@ -468,3 +468,13 @@
     });
   });
 })();
+
+/* image fixe du cours : un appui l'ouvre seule, pour pouvoir l'agrandir sur téléphone (22 décembre 2026, 20 h 12) */
+(function () {
+  'use strict';
+  document.querySelectorAll('img.img-cours').forEach(function (im) {
+    if (im.closest('a')) return;
+    var a = document.createElement('a'); a.href = im.src; a.title = 'Agrandir l’image'; a.setAttribute('aria-label', 'Agrandir l’image'); a.style.cursor = 'zoom-in';
+    im.parentNode.insertBefore(a, im); a.appendChild(im);
+  });
+})();

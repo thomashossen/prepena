@@ -14,6 +14,9 @@ RACINE = os.path.abspath(os.path.join(ICI, '..', '..'))
 REDIRECTIONS = {
     # sujet IFP publié d'abord sous l'année 2026 (22 décembre 2026)
     'annales/ifp-officiel-2026-qrc.html': 'annales/ifp-officiel-2027.html',
+    # concours blancs IFP en double, supprimés (22 décembre 2026)
+    'annales/ifp-cb3-2027.html': 'annales/ifp-cb1-2026.html',
+    'annales/ifp-cb4-2027.html': 'annales/ifp-cb2-2026.html',
     # titres étendus aux concours interne et externe de la FPH (22 décembre 2026)
     'chapitre-1/1-3-2-1-methodologie-de-la-note-operationnelle-insp.html': 'chapitre-1/1-3-2-1-methodologie-de-la-note-operationnelle-insp-fph-interne.html',
     'chapitre-1/1-3-2-2-methodologie-de-la-composition-sur-dossier-inet-directe.html': 'chapitre-1/1-3-2-2-methodologie-de-la-composition-sur-dossier-inet-fph-ext.html',

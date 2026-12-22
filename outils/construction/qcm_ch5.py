@@ -147,7 +147,7 @@ Q = {
     ("Quelle est l’image de la société française proposée par Mendras (1988) ?",
      "Une toupie, dont le ventre rassemble une vaste constellation centrale et populaire",
      ["Une pyramide très pointue", "Un sablier vide au milieu", "Une échelle à deux barreaux"],
-     "La moyennisation des Trente glorieuses remplaçait la pyramide des classes."),
+     "La moyennisation des Trente Glorieuses remplaçait la pyramide des classes."),
     ("Que prédit la thèse du progrès technique biaisé contre les tâches routinières ?",
      "Un évidement des emplois intermédiaires routiniers, au profit des emplois très qualifiés et des services peu qualifiés",
      ["Une hausse uniforme de tous les emplois", "La disparition des emplois très qualifiés", "Une baisse de la productivité"],

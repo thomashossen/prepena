@@ -122,8 +122,28 @@ def formule(x, y, items, fs=16, anchor='start', col=ENCRE):
     return s
 
 
+def _cle_cadre(corps):
+    import hashlib
+    return hashlib.md5(corps.encode()).hexdigest()[:12]
+
+
+def _cadres():
+    """Cadres ajustés au dessin, mesurés par recadrer.py : sans eux, un dessin est décentré dans la colonne."""
+    global _CADRES
+    try:
+        return _CADRES
+    except NameError:
+        import json
+        from pathlib import Path
+        f = Path(__file__).with_name('cadres_figures.json')
+        _CADRES = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
+        return _CADRES
+
+
 def svg(w, h, corps, aria, cls=''):
-    return (f'<svg class="gc-svg gt-svg {cls}" viewBox="0 0 {w} {h}" role="img" aria-label="{e(aria)}" '
+    k = _cle_cadre(corps)
+    x, y, w, h = _cadres().get(k, (0, 0, w, h))
+    return (f'<svg class="gc-svg gt-svg {cls}" data-cadre="{k}" viewBox="{x} {y} {w} {h}" role="img" aria-label="{e(aria)}" '
             f'style="max-width:{w}px;margin:0 auto">{corps}</svg>')
 
 
@@ -554,11 +574,11 @@ def autarcie_a():
     def c(R):
         s = R.axes(9.25, 9.25, 'q_2^A', 'q_1^A') + R.ligne([(8, 0), (0, 8)], ENCRE, 2.4) + _pente(R, 6.8, 0, 7.2, 0.8, ENCRE)
         s += R.frac(5.6, 0.9, 'a_2^A', 'a_1^A', 16) + _formule_cpp(R, 4.6, 7.4)
-        s += R.to([((0, 9), (2.5, 4.5), -85, 135), ((2.5, 4.5), (8, 2), -45, 175)], GRIS, 1.4, '5 4')
-        s += R.to([((2, 9), (3.5, 5.5), -85, 135), ((3.5, 5.5), (8, 4), -45, 175)], GRIS, 1.4, '5 4')
-        s += R.to([((1, 9), (3, 5), -85, 135), ((3, 5), (8, 3), -45, 175)], S1, 2.2, '7 4')
+        # préférences de Cobb-Douglas (part 3/8 pour le bien 2) : courbes homothétiques, U1 tangente à la frontière en (3, 5)
+        u = lambda k: (lambda x: 5 * k * (3 * k / x) ** 0.6)
+        s += R.courbe(u(0.84), 0.72, 8, GRIS, 1.4, '5 4') + R.courbe(u(1.24), 1.9, 8, GRIS, 1.4, '5 4') + R.courbe(u(1), 1.13, 8, S1, 2.2, '7 4')
         s += R.ligne([(0, 5), (3, 5), (3, 0)], GRIS, 1.2, '3 4') + R.point(3, 5, S1, 5, 'Équilibre d’autarcie : la courbe d’iso-utilité U1 est tangente à la frontière')
-        s += R.t(8.2, 2, 'U_0', 15, 'start', GRIS, dy=5) + R.t(8.2, 3, 'U_1', 15, 'start', S1, dy=5) + R.t(8.2, 4, 'U_2', 15, 'start', GRIS, dy=5)
+        s += R.t(8.2, 2.1, 'U_0', 15, 'start', GRIS, dy=5) + R.t(8.2, 2.78, 'U_1', 15, 'start', S1, dy=5) + R.t(8.2, 3.92, 'U_2', 15, 'start', GRIS, dy=5)
         s += R.t(0, 5, 'D_1^A', 15, 'end', dx=-8, dy=5) + R.t(3, 0, 'D_2^A', 15, 'middle', dy=24)
         return s
     return _ricardo(c, 'Équilibre d’autarcie du pays A : point de tangence entre la frontière des possibilités de production et la courbe d’iso-utilité U1', W=600)
@@ -580,13 +600,14 @@ def libre_echange_a():
         s += R.frac(5.85, 0.8, 'a_2^A', 'a_1^A', 16) + _pente(R, 6.8, 0, 7.2, 0.8, ENCRE)
         s += R.ligne([(8.5, 0), (0, 7.5)], S1, 2.4) + R.to([((4.2, 0), (5.3, 2.8), 90, -165)], S1, 1.8, fleche='gtf1')
         s += R.frac(3.25, 1.3, 'p_2^\\star', 'p_1^\\star', 16, S1)
-        s += R.ligne([(0, 4.25), (2.5, 4.25), (2.5, 0)], GRIS, 1.2, '3 4') + R.ligne([(0, 5.25), (2.5, 5.25)], S1, 1.2, '3 4')
-        s += R.t(0, 4.25, 'q_1" (aut.)"', 15, 'end', dx=-8, dy=5) + R.t(0, 5.25, 'q_1^{B\\to A}', 15, 'end', S1, dx=-8, dy=5)
+        s += R.ligne([(0, 4.235), (2.5, 4.235), (2.5, 0)], GRIS, 1.2, '3 4') + R.ligne([(0, 5.294), (2.5, 5.294)], S1, 1.2, '3 4')
+        s += R.t(0, 4.235, 'q_1" (aut.)"', 15, 'end', dx=-8, dy=5) + R.t(0, 5.294, 'q_1^{B\\to A}', 15, 'end', S1, dx=-8, dy=5)
         s += R.t(2.5, 0, 'q_2^{A\\star}', 15, 'middle', S1, dy=24)
-        s += R.to([((0.5, 9.5), (2.5, 4.25), -85, 135), ((2.5, 4.25), (7.5, 2.5), -35, 175)], ENCRE, 1.8, '6 4')
-        s += R.to([((1.5, 9), (2.5, 5.25), -85, 122.5), ((2.5, 5.25), (8, 3.25), -35, 175)], S1, 1.8, '6 4')
+        # préférences de Cobb-Douglas (part 2,5/8,5 pour le bien 2) : chaque courbe est tangente à la droite de budget
+        s += R.courbe(lambda x: 4.235 * (2.5 / x) ** (2.5 / 6), 0.42, 7.5, ENCRE, 1.8, '6 4')
+        s += R.courbe(lambda x: 5.294 * (2.5 / x) ** (2.5 / 6), 0.7, 8, S1, 1.8, '6 4')
         s += R.point(8.5, 0, S1, 5.5, 'Production du pays A, entièrement spécialisé dans le bien 2') + R.t(8.5, 0, 'q_2^\\star', 15, 'end', S1, dx=-8, dy=24)
-        s += R.point(2.5, 5.25, S1, 4.5, 'Consommation en libre-échange') + R.point(2.5, 4.25, ENCRE, 4.5, 'Consommation en autarcie')
+        s += R.point(2.5, 5.294, S1, 4.5, 'Consommation en libre-échange') + R.point(2.5, 4.235, ENCRE, 4.5, 'Consommation en autarcie')
         s += R.ligne([(2.6, -1.6), (8.4, -1.6)], S1, 1.6, fleche='gtf1', fl_debut='gtf1') + R.t(5.5, -1.6, 'q_2^{A\\to B}', 15, 'middle', S1, dy=22)
         return s
     return _ricardo(c, 'Libre-échange du pays A : la production se spécialise dans le bien 2 et la consommation atteint une courbe d’iso-utilité plus élevée', H=510, oy=410, W=540, ox=110)
@@ -597,16 +618,17 @@ def libre_echange_b():
         s = R.axes(9.75, 9.25, 'q_2', 'q_1') + R.ligne([(5, 0), (0, 8.5)], ENCRE, 2.4)
         s += R.frac(2.85, 0.8, 'a_2^B', 'a_1^B', 16) + R.to([((3.8, 0), (4.6, 0.8), 90, -155)], ENCRE, 1.8, fleche='gtf0')
         s += R.ligne([(9.25, 0), (0, 8.5)], S2, 2.4) + _pente(R, 7.8, 0, 8.2, 1, S2) + R.frac(6.85, 0.8, 'p_2^\\star', 'p_1^\\star', 16, S2)
-        s += R.ligne([(0, 5.25), (1.85, 5.25), (1.85, 0)], GRIS, 1.2, '3 4') + R.ligne([(1.85, 5.25), (3.5, 5.25), (3.5, 0)], S2, 1.2, '3 4')
-        s += R.t(0, 5.25, 'q_1^{B\\star}', 15, 'end', S2, dx=-8, dy=5) + R.t(1.85, 0, 'q_2" (aut.)"', 15, 'end', dx=4, dy=24)
-        s += R.t(3.5, 0, 'q_2^{A\\to B}', 15, 'start', S2, dx=4, dy=24)
-        s += R.to([((0.75, 9.5), (2.75, 4.25), -85, 135), ((2.75, 4.25), (7.75, 2.65), -35, 175)], ENCRE, 1.8, '6 4')
-        s += R.to([((2.25, 9), (3.5, 5.25), -85, 122.5), ((3.5, 5.25), (9, 3.75), -35, 175)], S2, 1.8, '6 4')
+        xa, xl = 3.25 / 1.7, 3.25 * 9.25 / 8.5  # mêmes préférences : la part du bien 1 (5,25/8,5) ne change pas avec les prix
+        s += R.ligne([(0, 5.25), (xa, 5.25), (xa, 0)], GRIS, 1.2, '3 4') + R.ligne([(xa, 5.25), (xl, 5.25), (xl, 0)], S2, 1.2, '3 4')
+        s += R.t(0, 5.25, 'q_1^{B\\star}', 15, 'end', S2, dx=-8, dy=5) + R.t(xa, 0, 'q_2" (aut.)"', 15, 'end', dx=4, dy=24)
+        s += R.t(xl, 0, 'q_2^{A\\to B}', 15, 'start', S2, dx=4, dy=24)
+        s += R.courbe(lambda x: 5.25 * (xa / x) ** (3.25 / 5.25), 0.75, 7.75, ENCRE, 1.8, '6 4')
+        s += R.courbe(lambda x: 5.25 * (xl / x) ** (3.25 / 5.25), 1.45, 9, S2, 1.8, '6 4')
         s += R.point(0, 8.5, S2, 5.5, 'Production du pays B, entièrement spécialisé dans le bien 1') + R.t(0, 8.5, 'q_1^\\star', 15, 'end', S2, dx=-8, dy=5)
-        s += R.point(3.5, 5.25, S2, 4.5, 'Consommation en libre-échange')
-        s += R.ligne([(-2.6, 5.35), (-2.6, 8.4)], S2, 1.6, fleche='gtf2', fl_debut='gtf2') + R.t(-2.6, 6.9, 'q_1^{B\\to A}', 15, 'end', S2, dx=-6, dy=5)
+        s += R.point(xl, 5.25, S2, 4.5, 'Consommation en libre-échange') + R.point(xa, 5.25, ENCRE, 4.5, 'Consommation en autarcie')
+        s += R.ligne([(-1.35, 5.35), (-1.35, 8.4)], S2, 1.6, fleche='gtf2', fl_debut='gtf2') + R.t(-1.35, 6.9, 'q_1^{B\\to A}', 15, 'end', S2, dx=-6, dy=5)
         return s
-    return _ricardo(c, 'Libre-échange du pays B : la production se spécialise dans le bien 1 et la consommation atteint une courbe d’iso-utilité plus élevée', W=560, ox=190, H=460, oy=410)
+    return _ricardo(c, 'Libre-échange du pays B : la production se spécialise dans le bien 1 et la consommation atteint une courbe d’iso-utilité plus élevée', W=620, ox=190, H=460, oy=410)
 
 
 # ------------------------------------------------------------------ 6.1.2.3 modèle HOS
@@ -657,12 +679,12 @@ SAGITTAUX = {
 
 def sagittal(n):
     nom, E, F, fl, lab = SAGITTAUX[n]
-    W, H = 360, 262
+    W, H = 374, 262
     ex, fx, y0, dy = 92, 262, 78, 52
     s = [f'<defs>{defs_fleche(3)}</defs>',
          f'<ellipse cx="{ex}" cy="140" rx="56" ry="92" fill="#F4EDE3" stroke="{ENCRE}" stroke-width="1.6"/>',
          f'<ellipse cx="{fx + 12}" cy="140" rx="64" ry="104" fill="#F4EDE3" stroke="{ENCRE}" stroke-width="1.6"/>',
-         T(ex - 70, 146, 'E', 19, 'end'), T(fx + 88, 146, 'F', 19, 'start'), T(180, 18, nom, 20)]
+         T(ex - 70, 146, 'E', 19, 'end'), T(fx + 88, 146, 'F', 19, 'start'), T(180, 23, nom, 20)]
     PE = [(ex - 10 + a * 60, y0 + b * dy) for a, b in E]
     PF = [(fx + a * 60, y0 + b * dy) for a, b in F]
     for i, j, fle in fl:
@@ -703,9 +725,9 @@ def exp_ln():
         s += R.courbe(lambda x: math.log(x), math.exp(-4.1), 6, S3, 2.4, n=200)
         s += R.point(0, 1, S1, 4.5, 'e⁰ = 1') + R.t(0, 1, '(0, 1)', 14, 'end', S1, dx=-8, dy=-4)
         s += R.point(1, 0, S3, 4.5, 'ln 1 = 0') + R.t(1, 0, '(1, 0)', 14, 'start', S3, dx=6, dy=18)
-        s += R.t(1.8, 5.8, 'f(x) = e^x', 15, 'start', S1) + R.t(4.1, 2.2, 'f^{-1}(x) = ln x', 15, 'start', S3)
+        s += R.t(1.98, 5.8, 'f(x) = e^x', 15, 'start', S1) + R.t(4.1, 2.2, 'f^{-1}(x) = ln x', 15, 'start', S3)
         return s
-    return figure(svg(560, 520, f'<defs>{defs_fleche(0)}</defs>' + c(Repere(48, 230, 300)), 'Courbes de la fonction exponentielle et de la fonction logarithme népérien, symétriques par rapport à la droite y = x'))
+    return figure(svg(560, 536, f'<defs>{defs_fleche(0)}</defs>' + c(Repere(48, 230, 316)), 'Courbes de la fonction exponentielle et de la fonction logarithme népérien, symétriques par rapport à la droite y = x'))
 
 
 def cone():

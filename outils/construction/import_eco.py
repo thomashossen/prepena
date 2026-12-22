@@ -7,7 +7,7 @@ qui deviennent des liens vers le site d'économétrie). Les erreurs relevées à
 (corrections_maths.py)."""
 import os, re, glob, shutil, html
 import figures_tiers
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, NavigableString
 import cours
 import corrections_maths
 
@@ -145,6 +145,14 @@ def transformer(p, urls, site_dir):
         nt = re.sub(r'\((chapitre \d)\)', r'(\1 du cours d’économétrie)', nt)
         if nt != str(t):
             t.replace_with(nt)
+    # le renvoi précise « du cours d'économétrie », au lieu d'une flèche (demande de l'auteur, 22 décembre 2026, 19 h 45),
+    # sauf si la phrase vient de le dire
+    for a in art.select('a.lien-externe'):
+        avant = ''
+        for x in a.find_all_previous(string=True, limit=4):
+            avant = str(x) + avant
+        if not re.search(r"cours d[’']économétrie[^.]{0,30}$", avant):
+            a.insert_after(NavigableString(' du cours d’économétrie'))
     # images compilées
     for im in art.find_all('img', src=True):
         src = im['src']
@@ -161,6 +169,13 @@ def transformer(p, urls, site_dir):
     # couleur des chevrons
     for svg in art.select('details.repli summary svg'):
         svg['stroke'] = '#8A1E2C'
+    # anciennes figures interactives (encadrées, sans numéro) : reprises dans graphes-cours.js avec la présentation et la
+    # numérotation des autres, voir figures_ch14.py (demande de l'auteur, 22 décembre 2026, 19 h 43)
+    aide = bool(art.select('.flash, .figure-int'))
+    for fi in art.select('.figure-int'):
+        if fi.get('data-figure') not in ('matrice-aire', 'derivee-tangente', 'lois-usuelles', 'tlc'):
+            raise SystemExit(f"import_eco : figure ancienne sans équivalent : {fi.get('data-figure')}")
+        (fi.find_parent(class_='figure-bloc') or fi).decompose()
     prose = art.select_one('.prose')
     # découpage en parties (h3)
     parties, intro, cur = [], [], None
@@ -206,4 +221,4 @@ def transformer(p, urls, site_dir):
             if sec.select('.exercice'):
                 extras.append(f'<section class="exercices-fin" id="exercices">{sec.decode_contents()}</section>')
     return {'intro_h': ''.join(intro), 'parties_h': [(t, ''.join(h)) for t, h in parties], 'extras_h': ''.join(extras), 'eco': True,
-            'titre_h': html.escape(p['titre']), 'cites': [], 'notes': [], 'qrcs': [], 'exercices': [], 'aide': bool(art.select('.flash, .figure-int'))}
+            'titre_h': html.escape(p['titre']), 'cites': [], 'notes': [], 'qrcs': [], 'exercices': [], 'aide': aide}

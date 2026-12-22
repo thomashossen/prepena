@@ -27,7 +27,7 @@ PLACES = {   # page : [(début du titre de la partie, clef de figure ou bloc HTM
     '1.4.2.7': [('Forme quadratique', 'forme-quadratique')],
     '1.4.3.1': [('Paramètres de dispersion', 'valeur-extreme')],
     '1.4.3.4': [('Covariance et corrélation', 'deux-actifs')],
-    '1.4.3.5': [('Lois dérivées de la loi normale', T_LOIS), ('Approximations usuelles', 'binomiale')],
+    '1.4.3.5': [('Lois continues usuelles', 'lois-usuelles'), ('Lois dérivées de la loi normale', T_LOIS), ('Approximations usuelles', 'binomiale')],
     '1.4.3.6': [('Loi des grands nombres', 'theoreme-central-limite')],
     '1.4.3.7': [('Intervalle de confiance', 'intervalles-de-confiance'), ('Tests statistiques', 'puissance')],
 }

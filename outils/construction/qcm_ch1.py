@@ -170,7 +170,7 @@ Q = {
      "Le fordisme associe un régime d’accumulation intensif à un mode de régulation (conventions collectives, État social) qui soutient la demande."),
     ("Qu’appelle-t-on la « grande modération » ?",
      "La faible volatilité de l’inflation et de la croissance, du milieu des années 1980 à 2007",
-     ["La période de croissance forte des Trente glorieuses", "La politique de modération salariale allemande des années 2000", "La faible inflation consécutive à la crise de 2008"],
+     ["La période de croissance forte des Trente Glorieuses", "La politique de modération salariale allemande des années 2000", "La faible inflation consécutive à la crise de 2008"],
      "Elle a été attribuée en partie aux règles monétaires crédibles, avant que la crise de 2008 n’en révèle les fragilités financières."),
     ("Quelle limite majeure des modèles DSGE la crise de 2008 a-t-elle révélée ?",
      "La sous-estimation des déséquilibres financiers (endettement, bulles, absence de dimension macroprudentielle)",

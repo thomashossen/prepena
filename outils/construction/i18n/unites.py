@@ -18,6 +18,7 @@ IGNORES = {'script', 'style', 'svg', 'math', 'template', 'noscript', 'iframe', '
 SIMPLES = {'em': 'i', 'strong': 'b', 'i': 'i', 'b': 'b', 'sup': 'sup', 'sub': 'sub'}
 ATTRS = ('title', 'aria-label', 'placeholder', 'alt', 'data-titre', 'data-sous')
 LETTRES = re.compile(r'[A-Za-zÀ-ÖØ-öø-ÿŒœ]')
+NUMERO = re.compile(r'^\d(?:\.\d+)+\.?$|^\d+[.)]?$')
 BLANCS = re.compile(r'[ \t\r\n\xa0\u202f\u2009]+')
 
 
@@ -29,6 +30,8 @@ def est_bloc(e):
     """Un élément est un bloc si sa balise n'est pas en ligne, ou s'il contient un bloc."""
     if e.tag not in EN_LIGNE:
         return True
+    if 'katex' in classes(e):
+        return False
     for d in e.iterdescendants():
         if isinstance(d.tag, str) and d.tag not in EN_LIGNE and d.tag not in ('svg',) and d.getparent().tag != 'svg' \
                 and not _dans_svg(d, e):
@@ -39,7 +42,7 @@ def est_bloc(e):
 def _dans_svg(d, haut):
     p = d
     while p is not None and p is not haut:
-        if p.tag == 'svg':
+        if p.tag == 'svg' or 'katex' in classes(p):          # le MathML d'une formule n'est pas un bloc
             return True
         p = p.getparent()
     return False
@@ -54,6 +57,10 @@ def atomique(e):
 
 
 def texte_brut(e):
+    if 'katex' in classes(e):                       # la version MathML double le texte de la formule
+        h = [x for x in e.iter('span') if 'katex-html' in classes(x)]
+        if h:
+            e = h[0]
     return BLANCS.sub(' ', ''.join(e.itertext())).strip()
 
 
@@ -64,9 +71,24 @@ class Unite:
         for n in self.__slots__:
             setattr(self, n, k.get(n))
 
-    @property
-    def clef(self):
-        return empreinte(self.masque)
+    def normaliser(self):
+        """Un numéro de section isolé en tête (« {1} Titre ») est mis à part : le titre a la même clef partout."""
+        self.lead = ''
+        if self.atomes and self.masque.startswith('{1}') and NUMERO.match(texte_brut(self.atomes[0])) \
+                and LETTRES.search(re.sub(r'</?\w+>|\{\d+\}', '', self.masque[3:])):
+            self.lead = '{1} ' if self.masque[3:4] == ' ' else '{1}'
+            dec = lambda m: '{%d%s' % (int(m.group(1)) - 1, m.group(2))
+            self.masque = re.sub(r'\{(\d+)(\})', dec, self.masque[len(self.lead):])
+            self.apercu = re.sub(r'\{(\d+)([=}])', dec, re.sub(r'^\{1=[^}]*\}\s*', '', self.apercu))
+        # numéro de section isolé en fin d'unité (lien du glossaire vers le cours)
+        self.tail = ''
+        m = re.search(r'(?<=[.!?…»)])\s*\{(\d+)\}$', self.masque)
+        n = len(self.atomes or [])
+        if m and not self.lead and n and int(m.group(1)) == n and NUMERO.match(texte_brut(self.atomes[-1])):
+            self.tail = m.group(0)
+            self.masque = self.masque[:m.start()]
+            self.apercu = re.sub(r'\s*\{%d=[^}]*\}$' % n, '', self.apercu)
+        return self
 
 
 def empreinte(masque):
@@ -227,4 +249,6 @@ def unites(racine):
     for r, e in pos:
         e.tail, r.tail = r.tail, None
         r.getparent().replace(r, e)
+    for u in sortie:
+        u.normaliser()
     return sortie, [e for _, e in pos]

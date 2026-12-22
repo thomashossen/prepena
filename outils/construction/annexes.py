@@ -26,6 +26,12 @@ AMBIGUS = {
 
 
 
+
+def _de(nom):
+    """« de » ou « d’ » devant un prénom."""
+    return 'd’' if re.match(r'[AEIOUÀÂÉÈÊÎÔ]|Yv|Henr|Herb', nom) else 'de '
+
+
 def _titre_js(h):
     """Titre en texte brut pour les données JavaScript (sommaire, recherche) : balises retirées ; une formule non
     rendue (marqueur \\x00Mn\\x00) ne doit jamais apparaître, on la signale et on la retire."""
@@ -208,7 +214,7 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
         slug = a['fichier'].rsplit('.', 1)[0]
         a.update({'slug': slug, 'cite': cite, 'oeuvres': oeuvres, 'fam': fam})
         img = os.path.join(base, 'assets/portraits', a['fichier'])
-        portrait = (f'<img src="{{{{RACINE}}}}assets/portraits/{esc(a["fichier"])}" alt="Portrait de {esc(nom)}">' if os.path.exists(img) else esc(monogramme(nom)))
+        portrait = (f'<img src="{{{{RACINE}}}}assets/portraits/{esc(a["fichier"])}" alt="Portrait {_de(nom)}{esc(nom)}">' if os.path.exists(img) else esc(monogramme(nom)))
         credit = ''
         if os.path.exists(img) and a.get('auteur_de_l_image'):
             src = a.get('adresse_de_la_source', '')

@@ -413,6 +413,16 @@ ch('commerce', 'Fragmentation du commerce mondial', r'−12~\%', '',
    r"Depuis février 2022, le commerce entre blocs géopolitiques a reculé d'environ 12~\%{} de plus que le commerce à l'intérieur des blocs, et les investissements directs d'environ 20~\%, selon \cite{GopinathEtAl2025}.", '6.1.1.3')
 ch('commerce', 'Accords commerciaux de l’Union', r'45 accords', '',
    r"L'Union dispose de 45 accords commerciaux en vigueur avec 80 partenaires, selon la \cite{CommissionEuropeenne2026Accords}.", '6.2.2.3')
+ch('commerce', 'Accords commerciaux régionaux en vigueur', r'388', '',
+   r"388 accords commerciaux régionaux notifiés étaient en vigueur dans le monde au 1\textsuperscript{er} octobre 2026, selon l'\cite{OMC2026ACR}, contre moins de 50 en 1990.", '6.2.3.1')
+ch('commerce', 'Échanges de biens entre États membres de l’Union', r'4~143~Md€', '',
+   r"Les échanges de biens entre États membres ont atteint 4~143~milliards d'euros en 2025, une fois et demie les exportations de l'Union vers le reste du monde, selon \cite{Eurostat2026Echanges}.", '6.2.3.3')
+ch('commerce', 'Mesures européennes de défense commerciale', r'232', '',
+   r"L'Union avait 232 mesures de défense commerciale en vigueur à la fin de 2025, dont 159 antidumping, selon la \cite{CE2026Defense}.", '6.2.2.3')
+ch('commerce', 'Droits de douane perçus dans l’Union', r'30.7~Md€', '',
+   r"Les douanes de l'Union ont perçu 30.7~milliards d'euros de droits en 2025, dont 23~milliards ont été versés au budget européen, selon la \cite{CE2026Douanes}.", '6.2.2.3')
+ch('commerce', 'Effet du Brexit sur le PIB britannique', r'−6 à −8~\%', '',
+   r"En 2025, le Brexit avait réduit le PIB britannique par habitant de 6 à 8~\%{} par rapport à ce qu'il aurait été, selon \cite{BloomEtAl2025Brexit}.", '6.2.3.3')
 ch('commerce', 'Sommet Choose France 2026', r'93~Md€', '',
    r"Le sommet Choose France de juin 2026 a donné lieu à l'annonce de 71 projets et de 93~milliards d'euros d'investissements, assortis de 15~600 créations d'emplois prévues, selon la \cite{DGE2026ChooseFrance}.", '6.3.1.1')
 ch('commerce', 'Commerce mondial rapporté au PIB', r'60~\%', '',

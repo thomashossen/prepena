@@ -58,30 +58,6 @@ def notes_html(notes):
     return '<div class="notes">' + ''.join(f'<p id="note-{i}"><a href="#appel-{i}">{i}</a>{_sans_point(n)}</p>' for i, n in enumerate(notes, 1)) + '</div>'
 
 
-FIGURES = {
-    'asad': ('avant', 'asad-exo', 'Chocs de demande et d’offre dans le modèle AS/AD'),
-    'phillips': ('avant', 'infl-exo', 'La courbe de Phillips augmentée des anticipations'),
-}
-# les dessins TikZ du cours sont remplacés par des graphiques interactifs : voir graphes_cours.py
-
-
-def placer_figures(h):
-    mises = []
-    for code, (ou, ident, titre) in FIGURES.items():
-        bloc = (f'<div class="figure-int fp" data-fig="{code}" id="fig-{code}"><span class="fi-kicker">Figure interactive</span>'
-                f'<div class="fi-titre">{titre}</div><div class="fp-zone"></div></div>')
-        m = re.search(r'<(figure|section)[^>]*\bid="' + re.escape(ident) + r'"', h)
-        if not m:
-            continue
-        if ou == 'avant':
-            h = h[:m.start()] + bloc + h[m.start():]
-        else:
-            fin = h.index('</' + m.group(1) + '>', m.end()) + len(m.group(1)) + 3
-            h = h[:fin] + bloc + h[fin:]
-        mises.append(code)
-    return h, mises
-
-
 def bloc_probleme(code, titre, r):
     """Carte d'un problème, sur le modèle des exercices. Sur la ligne de l'étiquette « Problème » : numéro de l'énoncé,
     autre énoncé, niveau (si le générateur en a), copier le lien, PDF, Word (assets/js/site.js) ; puis le titre et le
@@ -193,14 +169,11 @@ def page_cours(p, prec, suiv, bib, maths):
     html_ = (gabarit.bandeau(r, ch['num'], ch['titre'], ch['url']) +
              f'<div class="cadre">{plan_chapitre(ch, url, r)}{main}{droite}</div>')
     html_ = maths(html_).replace('{{RACINE}}', r)
-    html_, figs = placer_figures(html_)
     html_, graphes = graphes_cours.remplacer(html_)
     titre = re.sub(r'<[^>]+>', '', f'{p["id"]} {p["titre_h"]}') + " — Prép’ENA"
-    sc = ('assets/vendor/katex/katex.min.js', 'assets/js/eco/compat.js', 'assets/js/eco/stats.js', 'assets/js/eco/flash.js', 'assets/js/eco/figures.js') if p.get('eco') else ()
+    sc = ('assets/vendor/katex/katex.min.js', 'assets/js/eco/compat.js', 'assets/js/eco/stats.js', 'assets/js/eco/flash.js') if p.get('eco') else ()
     if qh:
         sc = sc + ('assets/js/eco/compat.js',)
-    if figs:
-        sc = sc + ('assets/js/figures-prepena.js',)
     if graphes:
         sc = sc + ('assets/js/graphes-cours.js',)
     return gabarit.document(titre, r, html_, 'cours', description=re.sub(r'<[^>]+>', '', p['titre_h']), scripts=sc)

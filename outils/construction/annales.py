@@ -847,6 +847,8 @@ SUPPRIMEES = {'dh-cb4-2026', 'dh-cb5-2026', 'dh-cb2-2025', 'ifp-officiel-2026-qr
 def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
     """Écrit annales.html et annales/*.html ; renvoie les entrées pour la recherche."""
     d = json.load(open(os.path.join(ICI, 'annales_donnees', 'epreuves.json'), encoding='utf-8'))
+    # doublons exacts des concours blancs IFP n° 1 et 2 (mêmes sujets, mêmes corrigés), retirés le 22 décembre 2026 ; voir redirections.py
+    d['epreuves'] = [e for e in d['epreuves'] if e['id'] not in ('ifp-cb3-2027', 'ifp-cb4-2027')]
     # Dissertations retirées à la demande de l'auteur (format inadapté), 18/12/2026
     d['epreuves'] = [e for e in d['epreuves'] if e['id'] not in SUPPRIMEES]
     # IFP : écrit n° 2 rénové, 2 h 30 et coefficient 3 (arrêté du 1er juillet 2024, à partir de la session 2026)
