@@ -74,7 +74,7 @@ cfp('Sources et limites de la croissance économique. Croissance et contrainte �
     ['Meadows1972', 'GrossmanKrueger1995', 'SDESEmpreinte2024', 'Pisani2023', 'Stern2006'])
 
 cfp('Politiques de régulation économique. Les limites de l’endettement public', [
-    "La dette publique au sens de Maastricht atteint 3 595,5 milliards d’euros, soit 119,0 % du PIB, à la fin du deuxième trimestre 2026, selon l’INSEE (2026). L’endettement permet d’amortir les chocs et de financer l’investissement, mais il rencontre des limites.",
+    "La dette publique au sens de Maastricht atteint 3 631,2 milliards d’euros, soit 119,6 % du PIB, à la fin du troisième trimestre 2026, selon l’INSEE (2026). L’endettement permet d’amortir les chocs et de financer l’investissement, mais il rencontre des limites.",
     "La première tient à la soutenabilité : le ratio de dette d évolue selon Δd ≈ (r − g) d − s, où r est le taux d’intérêt apparent, g la croissance nominale et s le solde primaire. Blanchard (2019) souligne que, tant que r reste inférieur à g, une dette élevée coûte moins qu’on ne le croit ; mais la remontée des taux depuis 2022 réduit cette marge, et la charge de la dette atteint 50,9 milliards d’euros en 2025 selon Juvin (2026). La deuxième tient à la croissance : Reinhart et Rogoff (2010) avaient avancé un seuil de 90 % du PIB au-delà duquel elle ralentit, mais Herndon et al. (2014) ont montré que ce résultat reposait en partie sur des erreurs de calcul. Enfin, une dette élevée réduit les marges de manœuvre face aux crises futures et expose l’État à la défiance des marchés, qui renchérit son financement."],
     ['INSEE2026Dette', 'Blanchard2019', 'Juvin2026PLRG', 'ReinhartRogoff2010', 'HerndonAshPollin2014'])
 

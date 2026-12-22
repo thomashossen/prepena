@@ -53,7 +53,7 @@ R = [
     ("ainsi que le nuancent les chiffres de la \\cite{BCE2023}.",
      "ainsi que le nuancent les chiffres de la \\cite{BCE2023}. Après huit baisses entre juin~2024 et juin~2025, qui ont ramené le taux de dépôt de 4~\\%{} à 2~\\%{}, la BCE a de nouveau relevé ses taux en~2026, portant le taux de dépôt à 2.25~\\%{} en juin puis à 2.5~\\%{} en septembre et le maintenant en octobre, d'après la \\cite{BDF2026TauxDirecteurs}, alors que l'inflation de la zone euro, de 3.2~\\%{} en août~2026 selon \\cite{Eurostat2026IPCHAout}, atteignait 4.0~\\%{} en octobre sous l'effet du renchérissement de l'énergie, selon \\cite{Eurostat2026IPCHOct}. Le 17~décembre~2026, le Conseil des gouverneurs a relevé une troisième fois ses trois taux directeurs de 25~points de base, portant le taux de dépôt à 2.75~\\%{} à compter du 23~décembre, en invoquant la persistance du choc énergétique apparu en mars, selon la \\cite{BCE2026Decisions1217}.", 1),
     ("113.0~\\%{} fin 2024 puis 115.6~\\%{} fin 2025,",
-     "112.6~\\%{} fin 2024 puis 115.7~\\%{} fin 2025 (séries révisées en 2026), et jusqu'à 119.0~\\%{} à la fin du deuxième trimestre~2026,", 1),
+     "112.6~\\%{} fin 2024 puis 115.7~\\%{} fin 2025 (séries révisées en 2026), et jusqu'à 119.6~\\%{} à la fin du troisième trimestre~2026,", 1),
     ("la dette publique atteint 3305~milliards d'euros, soit 113.2~\\%{} du PIB,",
      "la dette publique atteint 3305~milliards d'euros, soit 113.2~\\%{} du PIB (112.6~\\%{} après la révision des comptes nationaux publiée en 2026 ; 115.7~\\%{} fin 2025),", 1),
     ("malgré la remontée simultanée du taux de chômage à 8.1~\\%{} selon l'\\cite{INSEE2026Chomage},",

@@ -128,7 +128,8 @@ def ajouter(d):
             d['epreuves'].append(e)
             n += 1
     import annales_fph   # directeur d'hôpital et D3S 2025 et 2026 : épreuves, documents résumés, mises en situation
-    for e in [*questions(), *annales_fph.epreuves()]:
+    import annales_inet   # administrateur territorial 2020 à 2025 : externe, interne, troisième concours
+    for e in [*questions(), *annales_fph.epreuves(), *annales_inet.epreuves()]:
         if e['id'] not in ids:
             d['epreuves'].append(e)
             n += 1

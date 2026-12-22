@@ -102,8 +102,8 @@ ch('prix', 'Résultat de la Banque de France', r'−7.7~Md€', r'2024, conséqu
 # ------------------------------------------------------------------ finances publiques
 ch('fp', 'Déficit public', r'5.1~\%{} du PIB', r'2025, après 5.8~\%{} en 2024 ; 152.5~milliards d’euros, dont 128.1 pour l’État',
    r"Le déficit public atteint 5.1~\%{} du PIB en 2025, après 5.8~\%{} en 2024, selon l'\cite{INSEE2026IP2106}.", '5.1.3.3', True)
-ch('fp', 'Dette publique (au sens de Maastricht)', r'119~\%{} du PIB', r'3~595.5~milliards d’euros à la fin du 2\textsuperscript{e} trimestre 2026',
-   r"La dette publique au sens de Maastricht atteint 3~595.5~milliards d'euros à la fin du deuxième trimestre 2026, soit 119.0~\%{} du PIB, selon l'\cite{INSEE2026Dette}.",
+ch('fp', 'Dette publique (au sens de Maastricht)', r'119.6~\%{} du PIB', r'3~631.2~milliards d’euros à la fin du 3\textsuperscript{e} trimestre 2026',
+   r"La dette publique au sens de Maastricht atteint 3~631.2~milliards d'euros à la fin du troisième trimestre 2026, soit 119.6~\%{} du PIB, selon l'\cite{INSEE2026Dette}.",
    '4.2.2.1', True)
 ch('fp', 'Taux de prélèvements obligatoires', r'43.6~\%{} du PIB', r'2025, en hausse de 0.9~point, dont 0.8~point de mesures nouvelles (23~milliards d’euros)',
    r"Le taux de prélèvements obligatoires atteint 43.6~\%{} du PIB en 2025, en hausse de 0.9~point, selon l'\cite{INSEE2026IP2106}.",

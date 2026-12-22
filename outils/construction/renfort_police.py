@@ -187,7 +187,7 @@ R(P('quels peuvent etre les freins'),
   ['Douane2026Bilan2025'])
 R(P('quels peuvent etre les freins'),
   "Avec une dette élevée, toute relance accroît la charge d’intérêts",
-  "Avec une dette de 119 % du PIB à la mi-2026, selon l’INSEE (2026), toute relance accroît la charge d’intérêts",
+  "Avec une dette de 119,6 % du PIB à la fin du troisième trimestre 2026, selon l’INSEE (2026), toute relance accroît la charge d’intérêts",
   ['INSEE2026Dette'])
 
 R(P('a quelles strategies les entreprises du secteur'),

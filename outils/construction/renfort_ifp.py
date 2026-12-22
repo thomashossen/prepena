@@ -82,8 +82,8 @@ R(I('Dans quelles mesures l’intervention économique de l’État est-elle lé
   "La deuxième répond à un objectif d’équité que le marché n’a pas à poursuivre : en tenant compte des services publics, la redistribution élargie conduit 56 % des personnes à recevoir plus qu’elles ne versent, selon l’INSEE (2026b) ;",
   ['INSEE2026Redistribution@b'])
 R(I('Dans quelles mesures l’intervention économique de l’État est-elle légitime ?'),
-  "une dette de 119 % du PIB à la mi-2026 selon l’INSEE (2026),",
-  "une dette de 119 % du PIB à la mi-2026 selon l’INSEE (2026a),",
+  "une dette de 119,6 % du PIB à la fin du troisième trimestre 2026 selon l’INSEE (2026),",
+  "une dette de 119,6 % du PIB à la fin du troisième trimestre 2026 selon l’INSEE (2026a),",
   ['INSEE2026Dette@a'])
 
 R(I('Relance keynésienne et lutte contre le chômage'),

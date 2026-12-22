@@ -84,8 +84,8 @@ R(C('Travail et emploi. Travail et intégration sociale'),
   "qui atteint 8,2 % au troisième trimestre 2026 selon l’INSEE (2026),",
   "qui atteint 8,2 % au troisième trimestre 2026 selon l’INSEE (2026b),")
 R(C('Politiques de régulation économique. Les limites de l’endettement public'),
-  "à la fin du deuxième trimestre 2026, selon l’INSEE (2026).",
-  "à la fin du deuxième trimestre 2026, selon l’INSEE (2026a).")
+  "à la fin du troisième trimestre 2026, selon l’INSEE (2026).",
+  "à la fin du troisième trimestre 2026, selon l’INSEE (2026a).")
 R(C('Monnaie et financement de l’économie. Fed et BCE : similitudes et différences'),
   "selon la Banque centrale européenne (2026), face à autant",
   "selon la Banque centrale européenne (2026b), face à autant")
