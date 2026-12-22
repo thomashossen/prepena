@@ -828,7 +828,7 @@ const GEN = {
         const dSC = a * py * Math.log(px2 / px);
         S.push(boite('4. Surplus et variation compensatrice',
           `<p>La demande de $x$ s’écrit $x(p) = \\frac{${a}}{p}$. La perte de surplus est l’aire située à gauche de la courbe de demande, entre les deux prix :</p>`
-          + formule(`\\Delta SC = \\int_{${px}}^{${texN(px2, 2)}}\\frac{${a}}{p}\\,\\mathrm dp = ${a}\\ln\\frac{${texN(px2, 2)}}{${px}} = ${texN(dSC, 2)}`)
+          + formule(`\\Delta SC = \\displaystyle\\int_{${px}}^{${texN(px2, 2)}}\\frac{${a}}{p}\\,\\mathrm dp = ${a}\\ln\\frac{${texN(px2, 2)}}{${px}} = ${texN(dSC, 2)}`)
           + `<p>L’utilité indirecte vaut $V(p_x, R) = ${a}\\ln\\frac{${a}}{p_x} + R - ${a}$. Le revenu $R'$ qui rend au ménage son utilité initiale vérifie $${a}\\ln\\frac{${a}}{${texN(px2, 2)}} + R' = ${a}\\ln\\frac{${a}}{${px}} + ${texN(Rv, 0)}$, d’où une variation compensatrice $R' - R = ${a}\\ln\\frac{${texN(px2, 2)}}{${px}} = ${texN(dSC, 2)}$ euros, égale à la perte de surplus. Ce résultat est propre aux préférences quasi-linéaires : en l’absence d’effet de revenu, le surplus du consommateur mesure exactement la variation de bien-être, ce qui justifie son usage dans l’analyse coûts-bénéfices lorsque le bien pèse peu dans le budget.</p>`));
       }
       S.push(plusLoin('<p>La demande d’un bien quasi-linéaire ne dépendant pas du revenu, une aide monétaire n’en modifie pas la consommation tant que la solution est intérieure : c’est l’argument selon lequel un transfert forfaitaire et une aide affectée sont équivalents, sauf pour les ménages contraints, démontré dans la proposition du cours sur les transferts.</p>'));

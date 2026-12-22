@@ -204,6 +204,28 @@ R.RESUMES_DOC.update({
 })
 
 
+# ------------------------------------------------------------------ DGCCRF 2022 et 2023, option économie, question n° 2 (22/12/2026)
+DGCCRF_ECO_DOCS = {
+    'dgccrf-officiel-2022': [('Créti, A. (2021, 15 octobre). « Il est fallacieux de reprocher au marché la hausse actuelle des prix de l’électricité ». <em>Le Monde</em>.',
+                              'https://www.lemonde.fr/idees/article/2021/10/15/il-est-fallacieux-de-reprocher-au-marche-la-hausse-actuelle-des-prix-de-l-electricite_6098518_3232.html')],
+    'dgccrf-officiel-2023': [('Fouquet, C. (2022, 8 novembre). L’envolée des importations d’électricité fait plonger le déficit commercial de la France. <em>Les Échos</em>.',
+                              'https://www.lesechos.fr/economie-france/conjoncture/lenvolee-des-importations-denergie-fait-plonger-le-deficit-commercial-de-la-france-1876809')],
+}
+R.RESUMES_DOC.update({
+    'dgccrf-officiel-2022#s2-1': [
+        'L’économiste Anna Créti répond à une question simple\u00a0: pourquoi l’ouverture à la concurrence n’a-t-elle pas fait baisser le prix de l’électricité\u00a0? Elle rappelle que la directive de 1996 visait la liberté de choix du fournisseur, l’accès équitable aux réseaux et la sécurité d’approvisionnement, et qu’aucun texte ne promettait de baisse des prix. La production et la fourniture sont ouvertes à la concurrence, tandis que le transport et la distribution restent régulés.',
+        'La construction de ce marché est difficile. L’électricité ne se stocke pas, elle est nécessaire à tout instant et les réseaux ont été conçus dans un cadre national, avec des choix techniques différents\u00a0: nucléaire en France, charbon en Allemagne, gaz en Espagne et en Italie, hydraulique en Suède. Depuis les années 2000 s’ajoute l’objectif de décarbonation, par le développement des énergies renouvelables et le marché des permis d’émission.',
+        'Le prix de gros se forme en bourse selon l’ordre de mérite. Les centrales sont appelées de la moins chère à la plus chère, et la dernière nécessaire, dite marginale, fixe le prix de toutes. C’est souvent une centrale à gaz, qui supporte aussi le coût des permis d’émission. Le nucléaire français et l’hydraulique suédois, reliés à ces bourses, ne peuvent donc pas empêcher la hausse. Le prix payé par les ménages comprend d’autres éléments\u00a0: la fourniture d’énergie en représente 35\u00a0%, les taxes 33\u00a0% et l’acheminement 32\u00a0%.',
+        'L’auteure conclut que la hausse de 2021, due à la reprise économique et au renchérissement du gaz, ne révèle pas une défaillance du marché\u00a0: celui-ci transmet l’état réel de l’offre et de la demande, et aucun comportement anticoncurrentiel n’est démontré. Elle admet que le consommateur, qui n’a pas de substitut à ce bien essentiel, en supporte la charge plus que les industriels, mieux placés pour négocier.',
+    ],
+    'dgccrf-officiel-2023#s2-1': [
+        'L’article commente les chiffres des Douanes pour septembre 2022. Le déficit mensuel atteint 16,8\u00a0milliards d’euros, après 15,9\u00a0milliards en août, et le déficit du troisième trimestre 47,6\u00a0milliards, soit 7,3\u00a0milliards de plus qu’au trimestre précédent. Il se creuse pour le septième trimestre de suite. Sur douze mois, il avoisine 150\u00a0milliards, alors que le Gouvernement en prévoyait 156 pour l’année entière et qu’il s’élevait à 85\u00a0milliards en 2021, déjà un record.',
+        'L’énergie explique la moitié de la hausse des importations, qui atteignent 207,5\u00a0milliards sur le trimestre. Contrairement aux mois précédents, l’électricité en est la première cause\u00a0: ses achats augmentent de 178\u00a0%, et son solde devient déficitaire de 4,8\u00a0milliards. L’arrêt de plus de la moitié des réacteurs, pour entretien ou à cause de problèmes de corrosion, se conjugue avec la hausse du prix du gaz sur le marché européen. Les achats de produits manufacturés progressent aussi, notamment dans l’automobile.',
+        'Le journaliste relève un signe favorable. Les exportations augmentent de 5,1\u00a0% sur le trimestre, à 153,1\u00a0milliards d’euros, plus vite que celles des voisins allemands, espagnols et italiens. L’aéronautique et l’automobile portent ce mouvement, et les ventes agricoles atteignent un niveau record grâce au cours élevé du blé. Il rappelle enfin que la France est en déficit depuis dix-neuf ans, et que la dépréciation de l’euro et le ralentissement du commerce mondial s’ajoutent à la facture énergétique.',
+    ],
+})
+
+
 MISES = {
     'insp-officiel-2026-concours-externe': [
         'Adjoint(e) au chef de bureau chargé des enjeux de concurrence à la Direction générale du Trésor, vous êtes chargé(e) de rédiger une note opérationnelle à destination du cabinet du ministre de l’Économie, des Finances et de la Souveraineté industrielle, énergétique et numérique, en vue d’un entretien du ministre avec la commissaire européenne chargée de la politique de concurrence, en marge d’un sommet européen.',
@@ -282,6 +304,10 @@ def appliquer(d):
             s2['titre'] = 'La politique de prix\u00a0: stratégies, fixation des prix de vente et des marges en 2025 (sans document)'
             s1['support'] = {'mots': [], 'docs': [_doc(j, r, l) for j, (r, l) in enumerate(DGCCRF_DOCS, 1)]}
             n += len(DGCCRF_DOCS)
+        if e['id'] in DGCCRF_ECO_DOCS:
+            docs_ = DGCCRF_ECO_DOCS[e['id']]
+            e['sujets'][1]['support'] = {'mots': [], 'docs': [_doc(j, r, l) for j, (r, l) in enumerate(docs_, 1)]}
+            n += len(docs_)
         for ident, docs in (('insp-officiel-2026-concours-externe', INSP_EXT_DOCS),
                             ('insp-officiel-2026-concours-interne', INSP_INT_DOCS),
                             ('insp-officiel-2026-troisième-concours', INSP_3_DOCS)):

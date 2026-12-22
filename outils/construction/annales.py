@@ -194,6 +194,12 @@ def numeroter_cb(d):
             e['label'] = f'Concours blanc n° {i}'
 
 
+def _duree(h):
+    """« 3 h », « 2 h 30 » (heures, éventuellement décimales)."""
+    m = int(h * 60) % 60
+    return f'{int(h)}{NB}h' + (f'{NB}{m:02d}' if m else '')
+
+
 def meta(ep, conc):
     nat = NATURE.get(ep['type'], '')
     if ep['concours'] == 'dgccrf-gea':
@@ -202,7 +208,7 @@ def meta(ep, conc):
         nat = 'Note de synthèse et de propositions à partir d’un dossier'
     parts = [nat] if nat else []
     if ep.get('duree'):
-        parts.append(f"Durée{NB}: {ep['duree']}{NB}h")
+        parts.append(f"Durée{NB}: {_duree(ep['duree'])}")
     if ep.get('coef'):
         parts.append(f"Coefficient{NB}{ep['coef']}")
     return ' · '.join(parts)
@@ -782,8 +788,8 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
     elif ep['type'] in ('note', 'dossier'):
         h.append('<p class="ann-support">Le dossier documentaire de ce sujet n’a pas pu être reconstitué document par document ; il n’est pas reproduit ici.</p>')
     if ep.get('duree'):
-        h.append(f'<div class="minuteur" data-duree="{ep["duree"] * 3600}"><span class="m-lab">Composer en temps limité</span>'
-                 f'<span class="m-temps" aria-live="off">{ep["duree"]}:00:00</span>'
+        h.append(f'<div class="minuteur" data-duree="{int(ep["duree"] * 3600)}"><span class="m-lab">Composer en temps limité</span>'
+                 f'<span class="m-temps" aria-live="off">{int(ep["duree"])}:{int(ep["duree"] * 60) % 60:02d}:00</span>'
                  f'<button type="button" class="b-plein" data-m="go">Démarrer</button><button type="button" class="b-filet" data-m="raz">Réinitialiser</button></div>')
     h.append('</section>')
     # corrigés
@@ -827,7 +833,7 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
 
 
 # libellés courts des concours dans la barre fixe de la page Annales
-CHIPS = {'an': 'AN et Sénat', 'dgccrf': 'DGCCRF économie', 'dgccrf-gea': 'DGCCRF gestion', 'dh': 'FPH'}
+CHIPS = {'aam': 'AAM', 'an': 'AN et Sénat', 'dgccrf': 'DGCCRF économie', 'dgccrf-gea': 'DGCCRF gestion', 'dh': 'FPH'}
 
 SUPPRIMEES = {'dh-cb4-2026', 'dh-cb5-2026', 'dh-cb2-2025'}
 
@@ -840,6 +846,8 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
     for f_ in SUPPRIMEES:
         if os.path.exists(os.path.join(base, 'annales', f_ + '.html')):
             os.remove(os.path.join(base, 'annales', f_ + '.html'))
+    import annales_reelles
+    print(annales_reelles.ajouter(d), 'sujets réels ajoutés aux annales')
     import annales_reprise
     print(annales_reprise.appliquer(d), 'corrigés d’annales repris (étape 4 ter)')
     import annales_officiels

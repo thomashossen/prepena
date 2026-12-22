@@ -641,41 +641,56 @@
     dessiner(); relancer(zone, dessiner);
   };
 
-  /* ---------- courbe des taux de l'État (TEC de la Banque de France) ---------- */
+  /* ---------- courbes des taux de l'État à plusieurs dates (TEC de la Banque de France) ---------- */
   G.tauxEtat = function (zone, p) {
-    var cad = Cadre(zone), m = p.mat, r = p.taux, n = m.length, i, d = [], s = [];
+    var cad = Cadre(zone), m = p.mat, n = m.length, cs = p.courbes, sel = String(cs.length - 1);
+    var COUL = ['#8A8377', C.s3, C.s2, C.s1];
     // interpolation monotone (Fritsch-Butland) entre les maturités publiées : pas d'oscillation artificielle
-    for (i = 0; i < n - 1; i++) d.push((r[i + 1] - r[i]) / (m[i + 1] - m[i]));
-    s[0] = d[0]; s[n - 1] = d[n - 2];
-    for (i = 1; i < n - 1; i++) s[i] = d[i - 1] * d[i] <= 0 ? 0 : 3 * (m[i + 1] - m[i - 1]) / ((2 * m[i + 1] - m[i] - m[i - 1]) / d[i - 1] + (m[i + 1] + m[i] - 2 * m[i - 1]) / d[i]);
-    function F(x) {
-      if (x <= m[0]) return r[0];
-      if (x >= m[n - 1]) return r[n - 1];
-      var k = 0; while (x > m[k + 1]) k++;
-      var h = m[k + 1] - m[k], t = (x - m[k]) / h, t2 = t * t, t3 = t2 * t;
-      return (2 * t3 - 3 * t2 + 1) * r[k] + (t3 - 2 * t2 + t) * h * s[k] + (-2 * t3 + 3 * t2) * r[k + 1] + (t3 - t2) * h * s[k + 1];
+    function interp(r) {
+      var d = [], s = [], i;
+      for (i = 0; i < n - 1; i++) d.push((r[i + 1] - r[i]) / (m[i + 1] - m[i]));
+      s[0] = d[0]; s[n - 1] = d[n - 2];
+      for (i = 1; i < n - 1; i++) s[i] = d[i - 1] * d[i] <= 0 ? 0 : 3 * (m[i + 1] - m[i - 1]) / ((2 * m[i + 1] - m[i] - m[i - 1]) / d[i - 1] + (m[i + 1] + m[i] - 2 * m[i - 1]) / d[i]);
+      return function (x) {
+        if (x <= m[0]) return r[0];
+        if (x >= m[n - 1]) return r[n - 1];
+        var k = 0; while (x > m[k + 1]) k++;
+        var h = m[k + 1] - m[k], t = (x - m[k]) / h, t2 = t * t, t3 = t2 * t;
+        return (2 * t3 - 3 * t2 + 1) * r[k] + (t3 - 2 * t2 + t) * h * s[k] + (-2 * t3 + 3 * t2) * r[k + 1] + (t3 - t2) * h * s[k + 1];
+      };
     }
-    function val(mm) { var k = m.indexOf(mm); return k >= 0 ? r[k] : F(mm); }
+    var F = cs.map(function (c) { return interp(c.taux); });
+    cad.choix('Date mise en avant', cs.map(function (c, k) { return [String(k), c.d]; }), sel, function (x) { sel = x; dessiner(); });
+    var v = cad.curseurs([{ k: 'm', lab: 'Maturité comparée $m', min: 1, max: 30, step: 1, val: 10, f: function (x) { return x + (x > 1 ? ' ans' : ' an'); } }], dessiner);
     function dessiner() {
       cad.vider();
-      var R = Repere(cad.hote, { x0: 0, x1: p.xmax || 30, y0: p.y0 || 1.5, y1: p.y1 || 5, H: p.H || 400, xt: [0, 5, 10, 15, 20, 25, 30],
+      var k0 = +sel, x0 = v.m, pt = function (a) { return Math.round(100 * a); };
+      var R = Repere(cad.hote, { x0: 0, x1: 30, y0: p.y0, y1: p.y1, H: p.H || 420, xt: [0, 5, 10, 15, 20, 25, 30],
         fx: function (t) { return t ? t + ' ans' : '0'; }, fy: function (t) { return fr(t, 1) + ' %'; },
-        lx: 'maturité (années)', ly: 'taux actuariel (%)', aria: p.aria || 'Courbe des taux' });
-      R.courbe(F, m[0], m[n - 1], { stroke: C.s1, 'stroke-width': 2.5 }, 300);
-      for (i = 0; i < n; i++) R.point(m[i], r[i], C.s1, 4.5);
-      (p.etiq || []).forEach(function (mm) { R.etiquette(mm, val(mm), mm + ' ans : ' + fr(val(mm), 2) + ' %', { anchor: mm >= (p.xmax || 30) - 2 ? 'end' : 'middle', dy: -12, taille: 12 }); });
-      cad.cotes('<span><em>Écart 10 ans – 2 ans</em> <b>' + fr(100 * (val(10) - val(2)), 0) + ' points de base</b></span>' +
-        '<span><em>Écart 30 ans – 10 ans</em> <b>' + fr(100 * (val(30) - val(10)), 0) + ' points de base</b></span>' +
-        '<span class="gc-regime">' + (p.note || '') + '</span>');
-      R.survol([{ nom: 'taux', f: F, col: C.s1, fv: function (y) { return fr(y, 2) + ' %'; } }], {
-        snap: function (x) { return Math.max(m[0], Math.min(m[n - 1], Math.round(x))); },
-        fx: function (x) { return 'Maturité : ' + x + ' an' + (x > 1 ? 's' : '') + (m.indexOf(x) >= 0 ? ' (TEC ' + x + ', valeur publiée)' : ' (valeur interpolée)'); }
+        lx: 'maturité (années)', ly: 'taux actuariel (%)', aria: p.aria });
+      R.segment(x0, p.y0, x0, p.y1, { stroke: C.gris, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' });
+      cs.forEach(function (c, k) { if (k !== k0) R.courbe(F[k], 1, 30, { stroke: COUL[k], 'stroke-width': 1.8, 'stroke-opacity': 0.75 }, 300); });
+      R.courbe(F[k0], 1, 30, { stroke: COUL[k0], 'stroke-width': 3.2 }, 300);
+      m.forEach(function (mm, i) { R.point(mm, cs[k0].taux[i], COUL[k0], 4); });
+      cs.forEach(function (c, k) {
+        R.etiquette(30, F[k](30), c.an, { anchor: 'end', dy: -8, dx: -4, taille: 12.5, gras: k === k0, col: COUL[k] });
+        if (k !== k0) R.point(x0, F[k](x0), COUL[k], 4);
+      });
+      cad.legende(cs.map(function (c, k) { return { nom: c.d, col: COUL[k] }; }));
+      var r = cs[k0].taux, pente = pt(r[5] - r[1]), long = pt(r[9] - r[5]);
+      var h = '<span><em>Taux à ' + x0 + (x0 > 1 ? ' ans' : ' an') + '</em> ' + cs.map(function (c, k) { return c.an + ' : <b>' + fr(F[k](x0), 2) + ' %</b>'; }).join(' ; ') + '</span>'
+        + '<span><em>Pente au ' + cs[k0].d + '</em> 10 ans – 2 ans <b>' + signe(pente, 0) + ' points de base</b> ; 30 ans – 10 ans <b>' + signe(long, 0) + '</b></span>';
+      if (k0 > 0) h += '<span><em>Variation depuis fin ' + cs[k0 - 1].an + '</em> 1 an <b>' + signe(pt(r[0] - cs[k0 - 1].taux[0]), 0) + '</b>, 10 ans <b>' + signe(pt(r[5] - cs[k0 - 1].taux[5]), 0) + '</b>, 30 ans <b>' + signe(pt(r[9] - cs[k0 - 1].taux[9]), 0) + '</b> points de base</span>';
+      cad.cotes(h + '<span class="gc-regime">' + cs[k0].c + ' ' + p.note + '</span>');
+      R.survol(cs.map(function (c, k) { return { nom: c.an, f: F[k], col: COUL[k], fv: function (y) { return fr(y, 2) + ' %'; } }; }), {
+        snap: function (x) { return Math.max(1, Math.min(30, Math.round(x))); },
+        fx: function (x) { return 'Maturité : ' + x + ' an' + (x > 1 ? 's' : '') + (m.indexOf(x) >= 0 ? '' : ' (interpolée)'); }
       });
     }
     dessiner(); relancer(zone, dessiner);
     var det = document.createElement('details'); det.className = 'gc-donnees';
-    det.innerHTML = '<summary>Données de la courbe</summary><table><thead><tr><th>Maturité</th><th>Taux (%)</th></tr></thead><tbody>' +
-      m.map(function (mm, k) { return '<tr><td>' + mm + ' an' + (mm > 1 ? 's' : '') + '</td><td>' + fr(r[k], 2) + '</td></tr>'; }).join('') + '</tbody></table>';
+    det.innerHTML = '<summary>Données des courbes</summary><table><thead><tr><th>Maturité</th>' + cs.map(function (c) { return '<th>' + c.an + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      m.map(function (mm, k) { return '<tr><td>' + mm + ' an' + (mm > 1 ? 's' : '') + '</td>' + cs.map(function (c) { return '<td>' + fr(c.taux[k], 2) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
     zone.appendChild(det);
   };
 
@@ -3208,6 +3223,143 @@
         R.survol([{ nom: 'poids', f: w, col: C.s1, fv: function (y) { return fr(y, 0) + '\u00a0%'; } }], { fx: function (x) { return 'probabilité ' + fr(x, 0) + '\u00a0%'; } });
       }
       cad.cotes(tx + '<span class="gc-regime">' + reg + ' Valeurs de départ : estimations de Tversky et Kahneman (1992) pour les gains.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- structure de la valeur ajoutée par branche depuis 1950 (2.1.3.1.2) ---------- */
+  G.branches = function (zone, p) {
+    var cad = Cadre(zone), S = p.series, noms = Object.keys(S), choisi = p.br || noms[0], n = S[noms[0]].length, AN = function (k) { return p.debut + k; };
+    var COL = {}; ['#9E2638', '#0F8C78', '#C5731C', '#2C6DB5', '#8450B0'].forEach(function (c, i) { COL[noms[i]] = c; });
+    var DE = { 'Industrie': 'de l’industrie', 'Agriculture': 'de l’agriculture', 'Construction': 'de la construction', 'Services marchands': 'des services marchands', 'Services non marchands': 'des services non marchands' };
+    cad.choix('Branche', noms.map(function (x) { return [x, x.toLowerCase()]; }), choisi, function (x) { G.branches(zone, Object.assign({}, p, { br: x, a: v.a, b: v.b })); });
+    var v = cad.curseurs([
+      { k: 'a', lab: 'Première année', min: p.debut, max: p.debut + n - 2, step: 1, val: p.a || p.debut, f: function (x) { return String(x); } },
+      { k: 'b', lab: 'Dernière année', min: p.debut + 1, max: p.debut + n - 1, step: 1, val: p.b || p.debut + n - 1, f: function (x) { return String(x); } }
+    ], dessiner);
+    function f(nom) { return function (x) { var k = Math.round(x) - p.debut; return k < 0 || k >= n ? null : S[nom][k]; }; }
+    function dessiner() {
+      cad.vider();
+      var a = Math.min(v.a, v.b), b = Math.max(v.a, v.b); if (a === b) b = Math.min(a + 1, p.debut + n - 1);
+      var R = Repere(cad.hote, { x0: p.debut, x1: p.debut + n - 1, y0: 0, y1: 60, H: p.H || 390, lx: 'années', ly: 'part de la valeur ajoutée, en %', xt: [1950, 1965, 1980, 1995, 2010, 2025], g: 44, aria: 'Part des grandes branches dans la valeur ajoutée en France de 1950 à 2025', fx: function (x) { return String(x); } });
+      R.aire(function () { return 60; }, function () { return 0; }, a, b, C.s3, 0.10);
+      noms.filter(function (x) { return x !== choisi; }).concat([choisi]).forEach(function (nom) {
+        R.chemin(S[nom].map(function (y, k) { return [AN(k), y]; }), { stroke: COL[nom], 'stroke-width': nom === choisi ? 3.2 : 1.8, opacity: nom === choisi ? 1 : 0.55, 'stroke-linejoin': 'round' });
+      });
+      var s = f(choisi); [a, b].forEach(function (x) { R.point(x, s(x), COL[choisi], 5.5); });
+      cad.legende(noms.map(function (x) { return { nom: x.toLowerCase(), col: COL[x] }; }));
+      var d = s(b) - s(a), r = s(b) / s(a), tx = '';
+      noms.forEach(function (x) { tx += '<span><em>' + x + '</em> ' + fr(f(x)(a), 1) + ' → <b>' + fr(f(x)(b), 1) + '\u00a0%</b></span>'; });
+      var reg = 'De ' + a + ' à ' + b + ', la part ' + DE[choisi] + ' dans la valeur ajoutée ' + (Math.abs(d) < 0.05 ? 'ne change pas.' : (d > 0 ? 'gagne ' : 'perd ') + fr(Math.abs(d), 1) + ' point' + (Math.abs(d) >= 2 ? 's' : '') + (r > 1.02 || r < 0.98 ? ' : elle est multipliée par ' + fr(r, 2) + '.' : '.'));
+      reg += ' Une part qui recule n’implique pas que la branche produise moins : la valeur ajoutée est mesurée aux prix de chaque année, et ceux des produits industriels ont augmenté moins vite que ceux des services.';
+      cad.cotes(tx + '<span class="gc-regime">' + reg + '</span>');
+      R.survol(noms.map(function (x) { return { nom: x.toLowerCase(), f: f(x), col: COL[x], fv: function (y) { return fr(y, 1) + ' %'; } }; }), { pas: 1, snap: function (x) { return Math.round(x); }, fx: function (x) { return String(x); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- politique agricole commune : prix garanti, aide à la tonne, aide découplée (3.2.3.2) ---------- */
+  G.soutienAgricole = function (zone, p) {
+    var cad = Cadre(zone), inst = p.instrument || 'prix';
+    var Pw = 40, Pmax = 100, P0 = 10;                      // prix mondial, prix maximal de la demande, prix minimal de l'offre
+    cad.choix('Instrument', [['prix', 'Prix garanti'], ['tonne', 'Aide versée à la tonne'], ['decouplee', 'Aide découplée']], inst, function (x) { inst = x; dessiner(); });
+    var v = cad.curseurs([
+      { k: 'pg', lab: 'Prix visé pour les producteurs $P_{g}', min: 40, max: 75, step: 1, val: 66, f: function (x) { return fr(x, 0); } },
+      { k: 'delta', lab: 'Sensibilité de l’offre au prix $δ', min: 0.5, max: 1.5, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var de = v.delta, Pg = v.pg, t = Pg - Pw;
+      var D = function (P) { return Math.max(0, Pmax - P); }, S = function (P) { return Math.max(0, de * (P - P0)); };
+      var Dinv = function (q) { return Pmax - q; }, Sinv = function (q) { return P0 + q / de; };
+      var Pa = (Pmax + de * P0) / (1 + de);                // prix d'équilibre intérieur sans échange
+      var Q0 = S(Pw), C0 = D(Pw), Q1 = S(Pg), C1 = D(Pg);
+      var gain = t * (Q0 + Q1) / 2, conso, budget, qs = Q1, qd = C1;
+      if (inst === 'prix') { conso = -t * (C0 + C1) / 2; budget = t * (C1 - Q1); }
+      else if (inst === 'tonne') { conso = 0; budget = -t * Q1; qd = C0; }
+      else { conso = 0; budget = -gain; qs = Q0; qd = C0; }
+      var perte = -(gain + conso + budget);
+      var R = Repere(cad.hote, { x0: 0, x1: 105, y0: 0, y1: 90, H: 400, xt: [], yt: [], g: 64, lx: 'quantité $Q', ly: 'prix $P', aria: 'Soutien du revenu agricole : offre et demande intérieures, prix mondial, prix garanti et surplus' });
+      if (t > 0.5) {
+        if (inst !== 'decouplee') {
+          R.aire(function () { return Pg; }, function (x) { return Math.max(Pw, Sinv(x)); }, 0, Q1, C.s2, 0.24);
+          if (!(inst === 'prix' && Q1 > C1)) R.aire(function (x) { return Sinv(x); }, function () { return Pw; }, Q0, Q1, C.s1, 0.32);
+        } else R.aire(function () { return Pg; }, function (x) { return Math.max(Pw, Sinv(x)); }, 0, Q1, C.s2, 0.24);
+        if (inst === 'prix') {
+          if (C1 >= Q1) R.aire(function (x) { return Math.min(Pg, Dinv(x)); }, function () { return Pw; }, C1, C0, C.s1, 0.32);
+          if (Q1 > C1 + 0.5) R.aire(function () { return Pg; }, function () { return Pw; }, C1, Q1, C.s3, 0.42);
+          else if (C1 > Q1 + 0.5) R.aire(function () { return Pg; }, function () { return Pw; }, Q1, C1, C.s3, 0.28);
+        }
+      }
+      R.courbe(Dinv, 10, 100, { stroke: C.encre, 'stroke-width': 2.6 });
+      R.courbe(Sinv, 0, Math.min(105, de * 80), { stroke: C.encre, 'stroke-width': 2.6, 'stroke-dasharray': '7 5' });
+      R.segment(0, Pw, 105, Pw, { stroke: C.gris, 'stroke-width': 1.6 });
+      if (t > 0.5) R.segment(0, Pg, 105, Pg, { stroke: C.s1, 'stroke-width': 1.6, 'stroke-dasharray': inst === 'decouplee' ? '3 5' : 'none' });
+      R.etiquette(92, Dinv(92), '$D', { dx: 6, dy: -6, taille: 14, gras: true });
+      R.etiquette(Math.min(98, de * 74), Sinv(Math.min(98, de * 74)), '$S', { dx: -14, dy: -4, taille: 14, gras: true });
+      R.guide(qs, inst !== 'decouplee' ? Pg : Pw, '$Q_{s}', null);
+      if (Math.abs(qd - qs) > 4) R.guide(qd, inst === 'prix' ? Pg : Pw, '$Q_{d}', null);
+      R.guide(0, Pw, null, '$P_{w}');
+      if (t > 4) R.guide(0, Pg, null, '$P_{g}');
+      var excedent = qs - qd;
+      cad.legende([{ nom: 'gain des producteurs', col: C.s2 }].concat(inst === 'decouplee' || (inst === 'prix' && Q1 > C1) ? [] : [{ nom: 'pertes sèches', col: C.s1 }],
+        inst === 'prix' && t > 0.5 ? [Q1 > C1 ? { nom: 'restitutions versées à l’exportation', col: C.s4 || C.s3 } : { nom: 'prélèvements perçus à l’importation', col: C.s3 }] : []));
+      var paye = -(conso + budget), reg;
+      if (t < 0.5) reg = 'Sans soutien, le prix intérieur est le prix mondial : le pays importe ' + fr(C0 - Q0, 0) + ' unités.';
+      else if (inst === 'prix' && Pg < Pa - 0.5) reg = 'La Communauté importe encore : les consommateurs paient la hausse des prix, et le prélèvement à la frontière rapporte même des recettes. C’est la PAC des années 1960, dont le coût reste invisible.';
+      else if (inst === 'prix') reg = 'Au-delà de ' + fr(Pa, 0) + ', prix auquel l’offre intérieure couvre la demande, l’excédent doit être racheté puis exporté à perte : chaque unité produite en plus coûte ' + fr(t, 0) + ' au budget. C’est la PAC des années 1980.';
+      else if (inst === 'tonne') reg = 'Le consommateur paie le prix mondial et le contribuable finance l’écart. La perte liée à la consommation disparaît, mais l’aide attachée à la tonne continue de stimuler la production.';
+      else reg = 'Le même gain est versé sans condition de production : l’offre et la demande retrouvent leur niveau au prix mondial, et chaque euro payé par le contribuable parvient à l’exploitant. En réalité, une partie est captée par le prix des terres.';
+      cad.cotes('<span><em>Production</em> <b>' + fr(qs, 0) + '</b> ; <em>consommation</em> <b>' + fr(qd, 0) + '</b> ; <em>' + (excedent >= 0 ? 'excédent' : 'importations') + '</em> <b>' + fr(Math.abs(excedent), 0) + '</b></span>'
+        + '<span><em>Gain des producteurs</em> ' + signe(gain, 0) + ' ; <em>consommateurs</em> ' + signe(conso, 0) + ' ; <em>budget</em> ' + signe(budget, 0) + '</span>'
+        + '<span><em>Perte sèche</em> <b>' + fr(Math.max(0, perte), 0) + '</b>' + (t > 0.5 ? ' ; pour 100 euros payés par les consommateurs et les contribuables, les producteurs en gagnent <b>' + fr(100 * gain / paye, 0) + '</b>.' : '') + '</span>'
+        + '<span class="gc-regime">' + reg + '</span>');
+      R.survol([{ nom: 'demande', f: function (q) { return q > 100 ? null : Dinv(q); }, col: C.encre }, { nom: 'offre', f: Sinv, col: C.gris }],
+        { fx: function (x) { return htmlMath('$Q') + ' = ' + fr(x, 0); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- concurrence monopolistique : court terme, libre entrée et excès de capacité (3.4.2.3) ---------- */
+  G.chamberlin = function (zone, p) {
+    var cad = Cadre(zone), hor = p.horizon || 'court';
+    var M = 1000, F = 100, c = 2, d = 0.5;                 // taille du marché et coût F + cq + dq²/2, comme dans l'exemple du texte
+    cad.choix('Horizon', [['court', 'Court terme : nombre d’entreprises donné'], ['long', 'Long terme : libre entrée']], hor, function (x) { hor = x; dessiner(); });
+    var v = cad.curseurs([
+      { k: 'n', lab: 'Nombre d’entreprises $n', min: 55, max: 130, step: 1, val: 70, f: function (x) { return fr(x, 0); } },
+      { k: 's', lab: 'Différenciation des variétés (pente de la demande) $b/M', min: 0.05, max: 1.5, step: 0.05, val: 0.75, f: function (x) { return fr(x, 2); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var s = v.s, qLT = Math.sqrt(2 * F / (d + 2 * s)), qE = Math.sqrt(2 * F / d);
+      var n = hor === 'long' ? M / qLT : v.n, q = M / n, P = c + (d + s) * q;
+      var CM = function (x) { return x > 0.8 ? F / x + c + d * x / 2 : null; }, Cm = function (x) { return c + d * x; };
+      var Dm = function (x) { var y = P + s * (q - x); return y < 0 ? null : y; }, Rm = function (x) { var y = P + s * q - 2 * s * x; return y < 0 ? null : y; };
+      var cm = CM(q), pi = (P - cm) * q, XM = 28, YM = 36;
+      var R = Repere(cad.hote, { x0: 0, x1: XM, y0: 0, y1: YM, H: 420, lx: 'quantité par entreprise $q', ly: 'prix et coûts unitaires', aria: 'Équilibre d’une entreprise en concurrence monopolistique : demande, recette marginale, coût marginal et coût moyen' });
+      if (Math.abs(pi) > 1) R.aire(function () { return P; }, function () { return cm; }, 0, q, pi >= 0 ? C.s2 : C.s1, 0.2);
+      R.courbe(CM, 0.8, XM, { stroke: C.s2, 'stroke-width': 2.6 }, 300);
+      R.courbe(Cm, 0, XM, { stroke: C.s3, 'stroke-width': 2.2 });
+      R.courbe(Dm, 0, XM, { stroke: C.encre, 'stroke-width': 2.6 });
+      R.courbe(Rm, 0, XM, { stroke: C.gris, 'stroke-width': 1.8, 'stroke-dasharray': '6 5' });
+      R.guide(q, P, '$q', null); R.point(q, P, C.s1, 6);
+      R.guide(qE, CM(qE), Math.abs(qE - q) > 1.4 ? '$q̂' : null, null, C.s2); R.point(qE, CM(qE), C.s2, 5);
+      R.etiquette(26.6, CM(26.6), '$CM', { dx: 0, dy: -8, anchor: 'middle', taille: 13, col: C.s2, gras: true });
+      R.etiquette(24.5, Cm(24.5), '$Cm', { dx: 4, dy: -8, anchor: 'middle', taille: 13, col: C.s3, gras: true });
+      R.etiquette(1.2, Math.min(YM - 1.5, Dm(1.2)), '$D', { dx: 4, dy: -6, taille: 13, gras: true });
+      if (Math.abs(P - cm) > 2) R.etiquette(q / 2, (P + cm) / 2, pi >= 0 ? 'profit' : 'perte', { anchor: 'middle', dy: 4, taille: 12.5, col: pi >= 0 ? C.s2 : C.s1 });
+      cad.legende([{ nom: 'demande adressée à l’entreprise', col: C.encre }, { nom: 'recette marginale', col: C.gris }, { nom: 'coût moyen', col: C.s2 }, { nom: 'coût marginal', col: C.s3 }]);
+      var reg;
+      if (hor === 'long') reg = 'La demande est tangente au coût moyen : le profit est nul. Chaque entreprise produit ' + fr(100 * qLT / qE, 0) + ' % de la quantité qui minimiserait son coût moyen. ' + (s < 0.12 ? 'Les variétés étant presque identiques, on se rapproche de la concurrence parfaite.' : 'Rapprochez les variétés, en réduisant la pente de la demande, et l’excès de capacité diminue.');
+      else if (pi > 1) reg = 'Le prix dépasse le coût moyen : le profit attire de nouvelles entreprises. Augmentez leur nombre : la demande adressée à chacune recule vers la gauche et le profit fond.';
+      else if (pi < -1) reg = 'Trop d’entreprises se partagent le marché : le prix ne couvre plus le coût moyen, et certaines sortiront.';
+      else reg = 'Le profit est nul : plus aucune entreprise n’a intérêt à entrer ni à sortir. C’est l’équilibre de long terme.';
+      cad.cotes('<span><em>Entreprises</em> <b>' + fr(n, 0) + '</b> ; <em>production de chacune</em> <b>' + fr(q, 1) + '</b> (taille efficace ' + fr(qE, 0) + ')</span>'
+        + '<span><em>Prix</em> <b>' + fr(P, 2) + '</b> ; <em>coût moyen</em> ' + fr(cm, 2) + ' ; <em>coût marginal</em> ' + fr(Cm(q), 2) + '</span>'
+        + '<span><em>Profit par entreprise</em> <b>' + signe(Math.abs(pi) < 0.05 ? 0 : pi, 1) + '</b> ; <em>coût moyen minimal</em> ' + fr(CM(qE), 2) + '</span>'
+        + '<span class="gc-regime">' + reg + '</span>');
+      R.survol([{ nom: 'demande', f: Dm, col: C.encre }, { nom: 'coût moyen', f: CM, col: C.s2 }, { nom: 'coût marginal', f: Cm, col: C.s3 }],
+        { fx: function (x) { return htmlMath('$q') + ' = ' + fr(x, 1); } });
     }
     dessiner(); relancer(zone, dessiner);
   };

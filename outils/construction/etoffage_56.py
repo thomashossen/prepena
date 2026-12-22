@@ -554,6 +554,8 @@ import figures_ch5 as _fig5   # étape C : figures et tableaux du chapitre 5 (22
 _fig5.ajouter(AJOUTS, SUBSTITUER)
 import figures_ch1 as _fig1   # étape C : figures et tableaux du chapitre 1 (22 décembre 2026)
 _fig1.ajouter(AJOUTS, SUBSTITUER)
+import figures_ch2 as _fig2   # étape C : tableaux et figures du chapitre 2 (22 décembre 2026)
+_fig2.ajouter(AJOUTS, SUBSTITUER)
 import methodo_fph as _mfph   # note opérationnelle des concours interne et troisième concours de directeur d'hôpital
 _mfph.ajouter(AJOUTS, SUBSTITUER)
 import regroupements_c as _rc   # chapitres 2 et 4 : quatre paragraphes au plus (22 décembre 2026)
@@ -669,6 +671,8 @@ def appliquer(arbres):
         if '@@' in re.sub(r'@@GRAPHE-[^@]+@@', '', nouveau):
             raise ValueError(f"étoffage : marque non remplacée dans {pid} « {debut} »")
         partie[0], partie[1] = titre, nouveau
+    _mfph.introduction(pages)
+    _fig2.tableaux(pages)   # tableaux remplacés avant l'insertion des ajouts
     for pid, debut, position, texte in AJOUTS:
         partie = _partie(pages[pid], debut)
         if position == 'fin':

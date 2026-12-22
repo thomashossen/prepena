@@ -769,7 +769,7 @@ const GEN = {
     const Wmax = (beta - 1) * (L + H) / 2;
     S.push(boite('1. Avec une qualité observable',
       `<p>Chaque véhicule de qualité $q$ vaut $${texN(beta, 1)}q$ pour un acheteur et $q$ pour son vendeur : l’échange crée un gain de $${texN(beta - 1, 1)}q > 0$ pour tout $q > 0$. Lorsque la qualité est observable, chaque qualité a son propre marché et son propre prix, compris entre $q$ et $${texN(beta, 1)}q$ : tous les véhicules sont vendus. Les qualités étant uniformes entre ${numN(L, 0)} et ${numN(H, 0)}, de densité $\\frac{1}{${H - L}}$, le gain moyen par véhicule est la moyenne de $${texN(beta - 1, 1)}q$, c’est-à-dire $${texN(beta - 1, 1)}$ fois la qualité moyenne :</p>`
-      + formule(`\\frac{1}{${H - L}}\\int_{${L}}^{${H}}${texN(beta - 1, 1)}\\,q\\,\\mathrm{d}q = ${texN(beta - 1, 1)}\\times\\frac{${L} + ${H}}{2} = ${texN(Wmax, 2)}`)
+      + formule(`\\frac{1}{${H - L}}\\displaystyle\\int_{${L}}^{${H}}${texN(beta - 1, 1)}\\,q\\,\\mathrm{d}q = ${texN(beta - 1, 1)}\\times\\frac{${L} + ${H}}{2} = ${texN(Wmax, 2)}`)
       + `<p>soit ${numN(Wmax, 2)} milliers d’euros.</p>`));
     S.push(boite('2. L’offre et la disposition à payer',
       `<p>Au prix $p$, seuls les vendeurs dont la qualité ne dépasse pas $p$ acceptent de vendre : les véhicules proposés ont une qualité uniforme entre ${numN(L, 0)} et $p$, de moyenne $\\frac{${L} + p}{2}$. Les acheteurs sont prêts à payer :</p>`
@@ -789,7 +789,7 @@ const GEN = {
       + methode(`<p>Le résultat ne repose sur aucune irrationalité : chaque agent tire le meilleur parti de l’information dont il dispose. La sélection adverse est d’autant plus forte que l’écart entre les valorisations des acheteurs et des vendeurs est faible ($\\beta$ proche de 1) et que la qualité est dispersée.</p>`)));
     else S.push(boite('4. La perte due à l’asymétrie',
       `<p>Seuls les échanges des véhicules de qualité comprise entre ${numN(L, 0)} et ${numN(ps, 2)} ont lieu. Chacun crée le gain $${texN(beta - 1, 1)}\\,q$, et la densité des qualités vaut $\\frac{1}{${H - L}}$ sur l’intervalle de ${numN(L, 0)} à ${numN(H, 0)}. Le gain moyen réalisé par véhicule existant s’obtient en intégrant ce gain sur les seules qualités échangées, à l’aide de la primitive $\\frac{q^{2}}{2}$ :</p>`
-      + formule(`\\frac{1}{${H - L}}\\int_{${L}}^{${texN(ps, 2)}}${texN(beta - 1, 1)}\\,q\\,\\mathrm{d}q = \\frac{${texN(beta - 1, 1)}\\left(${texN(ps, 2)}^{2} - ${L}^{2}\\right)}{2\\times ${H - L}} = ${texN(gain, 2)}`)
+      + formule(`\\frac{1}{${H - L}}\\displaystyle\\int_{${L}}^{${texN(ps, 2)}}${texN(beta - 1, 1)}\\,q\\,\\mathrm{d}q = \\frac{${texN(beta - 1, 1)}\\left(${texN(ps, 2)}^{2} - ${L}^{2}\\right)}{2\\times ${H - L}} = ${texN(gain, 2)}`)
       + `<p>soit ${pc(100 * gain / Wmax, 1)} du gain potentiel : l’asymétrie d’information détruit ${pc(100 * (1 - gain / Wmax), 1)} des gains de l’échange.</p>`
       + methode(`<p>Le résultat ne repose sur aucune irrationalité : chaque agent tire le meilleur parti de l’information dont il dispose. La sélection adverse est d’autant plus forte que l’écart entre les valorisations des acheteurs et des vendeurs est faible ($\\beta$ proche de 1) et que la qualité est dispersée.</p>`)));
     if (niv === '2') {

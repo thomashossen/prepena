@@ -67,7 +67,7 @@ CONCOURS = [
         'epreuve': 'Composition, option « sciences économiques » (écrit n° 2)',
         'duree': '5 h', 'coeff': '6',
         'ref': 'Arrêté du 29 janvier 2013 modifié par l’arrêté du 23 décembre 2020',
-        'annales': [],
+        'annales': ['Affaires maritimes'],
         'methode': ['1.3.1', '1.3.2.3'],
         'themes': [
             ('1.1 · Les ménages', ['3.1.1', '3.1.2'], '', ''),

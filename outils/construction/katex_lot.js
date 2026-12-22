@@ -40,8 +40,16 @@ function sansGroupeExterieur(t) {
     t = s.slice(1, -1);
   }
 }
+// intégrales toujours en style d'affichage, dans le texte comme dans une fraction (demande de l'auteur, 22 décembre 2026)
+const INTEGRALE = /(\\displaystyle\s*)?\\(iiint|iint|oint|int)(?![a-zA-Z])/g;
+function integrales(t, display) {
+  if (!/\\(iiint|iint|oint|int|dint)(?![a-zA-Z])/.test(t)) return t;
+  t = t.replace(INTEGRALE, (m, d, nom) => '\\displaystyle\\' + nom);
+  return display || t.startsWith('\\displaystyle') ? t : '\\displaystyle ' + t;
+}
 for (let [tex, display, mathml] of items) {
   if (!display) tex = sansGroupeExterieur(tex);
+  tex = integrales(tex, display);
   try {
     out.push(katex.renderToString(tex, { displayMode: display, throwOnError: true, macros: { ...macros }, strict: 'ignore', trust: false, output: mathml ? 'htmlAndMathml' : 'html' }));
   } catch (e) {

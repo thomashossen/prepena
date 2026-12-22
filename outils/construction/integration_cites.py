@@ -32,11 +32,49 @@ recherche think-tanks""".split())
 APPOSITION_DERNIER = set("""institutions organisations plateforme rapport étude enquête ouvrage note règlement directive loi décret traité ordonnance arrêté code programme
 centre service commission conseil autorité cour fonds sondage blog média travaux livre article""".split())
 
+# verbes qui portent la citation (« que décrit X », « comme le rappelle X ») : seule issue qui dispense d'une introduction
+# après un « que ». Une proposition en « que » qui s'achève autrement (« tandis que les prix baissaient de 10 % \cite{X} ») en appelle une.
+VERBES_CITATION = set("""admettent affirmé ajoute ajoutent alertent analysait analyse analysent analysé analysée annonce anticipé
+appliqué argumente compare confirmaient confirme confirment confirmé conseillent consigne constaté discutent documente
+documentent documentaient donne décrit décrivent définissent définit démontrent démontré détaille détaillent développe
+emploie exemple exergue explique expliquent expose exposent fait font formalise formalisent formalisé
+formule garde illustre illustrent indique indiquent insiste interroge lumière mentionne mentionnent mesure
+mesurent montre montrent montré note notent notait nuance nuancent observe observent observé
+popularise pose prolonge proposait propose proposent prouve prouvent précise précisent préconise présente
+présentent préviennent prône rappelle rappellent rapportait rapporte rapportent recense recensent recommande recommandent
+reconstituent redoutait reformule relatait relate relatent relevé relève relèvent remarque remarquera représente
+retient retrace retracent récapitule réfuté résume résument signale signalent soulevés soulignait souligne
+soulignent souligné soutiennent soutient soutenu stipulent suggère suggèrent suggérait suit synthétise synthétisent
+systématise théorise théorisée théorisées écrit énonce énoncent énumère énumèrent établi établissent établit
+étudié évidence défend défendent cartographie discute origine juge jugent estime estiment décrivait déjà""".split())
+# noms propres de lieux ou d'institutions qui peuvent clore une phrase : la citation qui les suit n'est pas une apposition
+LIEUX = set("""france europe allemagne italie espagne portugal grèce irlande belgique luxembourg suède norvège finlande danemark islande
+royaume-uni angleterre suisse autriche pologne hongrie russie ukraine turquie chine japon inde corée brésil argentine mexique canada
+australie états-unis amérique afrique asie corse alsace bretagne normandie réunion guadeloupe martinique guyane mayotte paris lyon marseille
+bruxelles londres berlin état états gouvernement parlement sénat union occident nord sud est ouest erevan meta apple google amazon enedis
+rte sncf edf outre-mer monde""".split())
+
+
+ORPHELINES = []     # citations qui suivent directement un nom : à relire (écrites dans /tmp/orphelines.json)
 ARTICLES = {}      # rempli par la table plus bas : auteur institutionnel → article (« l' », « la », « le », « les », « »)
 INTROS = ["d'après {a}", "selon {a}", "comme l'indique {a}", "comme le rapporte {a}"]
 INTROS_THEORIE = ["selon {a}", "comme l'explique {a}", "d'après {a}", "comme le montre {a}"]
 
 ARTICLES.update({
+    'Institut de recherches et d’études publicitaires': "l'",
+    'Direction de la sécurité sociale': 'la',
+    'Cour des comptes européenne': 'la',
+    'Agence Europe': 'la',
+    'Cour de cassation': 'la',
+    'Convention sur la diversité biologique': 'la',
+    'Haut Conseil pour le climat': 'le',
+    'Observatoire des inégalités': 'le',
+    'Autorité bancaire européenne': 'la',
+    'FAO': 'la',
+    'Associated Press': 'la',
+    'Anglo American': '',
+    'Climate Home News': '',
+    'Cour de justice de l’Union européenne': 'la',
     'Thomas d’Aquin': '',
     'Low Pay Commission': 'la',
     'Bureau of Labor Statistics': 'le',
@@ -254,6 +292,73 @@ septembre octobre novembre décembre""".split())
 SUITE_INCISE = set("et ou mais alors puis tandis qui dont soit avant après contre".split())
 
 
+# phrases où l'introduction automatique répéterait le sujet ou le nom déjà présent : récrites à la main (22 décembre 2026)
+SPECIAUX += [
+    ("Simon Kuznets, l'un des pères de la comptabilité nationale américaine, avertissait que le bien-être d'une nation ne pouvait guère se déduire d'une mesure du revenu national \\cite{Kuznets1934}",
+     "\\cite{Kuznets1934}, l'un des pères de la comptabilité nationale américaine, avertissait que le bien-être d'une nation ne pouvait guère se déduire d'une mesure du revenu national"),
+    ("l'approche par les capacités d'Amartya Sen, pour qui le développement consiste à élargir les possibilités réelles des personnes de mener la vie qu'elles ont des raisons de valoriser \\cite{Sen1993}",
+     "l'approche par les capacités de \\cite{Sen1993}, pour qui le développement consiste à élargir les possibilités réelles des personnes de mener la vie qu'elles ont des raisons de valoriser"),
+    ("que les projections du Conseil d'orientation des retraites mettent sous tension à long terme \\cite{COR2026}",
+     "que les projections du \\cite{COR2026} mettent sous tension à long terme"),
+    ("alors qu'elle l'évaluait en janvier 2024 entre 155 et 192~milliards de dollars par an \\cite{OCDE2024ImpactGMT}",
+     "alors que l'\\cite{OCDE2024ImpactGMT} l'évaluait en janvier 2024 entre 155 et 192~milliards de dollars par an"),
+    ("tandis que la Cour des comptes relevait en octobre 2026 que le plan avait été lancé sans étude d'impact préalable \\cite{CourComptes2026France2030}",
+     "tandis que la \\cite{CourComptes2026France2030} relevait en octobre 2026 que le plan avait été lancé sans étude d'impact préalable"),
+    ("la Cour des comptes a relevé en octobre 2026 que France 2030 avait été lancé sans étude d'impact préalable \\cite{CourComptes2026France2030}",
+     "la \\cite{CourComptes2026France2030} a relevé en octobre 2026 que France 2030 avait été lancé sans étude d'impact préalable"),
+    ("selon l'INSEE \\cite{INSEE2026ComptesNation}. L'INSEE estimait", "selon \\cite{INSEE2026ComptesNation}. L'INSEE estimait"),
+    ("selon les comptes nationaux de 2025 \\cite{INSEE2026ComptesNation}", "selon les comptes nationaux de 2025 que présentent \\cite{INSEE2026ComptesNation}"),
+    ("selon l'INSEE \\cite{Morello2025}", "selon \\cite{Morello2025}"),
+    ("selon l'INSEE \\cite{INSEE2026NiveauVie2024}", "selon \\cite{INSEE2026NiveauVie2024}"),
+    ("la Banque de France souligne que le nombre de défaillances doit être rapporté à une population d'entreprises qui ne cesse de croître \\cite{BDF2026Defaillances}",
+     "\\cite{BDF2026Defaillances} soulignent, pour la Banque de France, que le nombre de défaillances doit être rapporté à une population d'entreprises qui ne cesse de croître"),
+    ("selon son communiqué du lendemain \\cite{FMI2025Argentine}", "selon le communiqué publié le lendemain par le \\cite{FMI2025Argentine}"),
+    ("L'accord de 2020 reconnaît lui-même qu'il n'existe pas \\og de définition univoque du cadre\\fg{} et laisse chaque branche définir ce qu'est un cadre selon ses propres critères \\cite{ANI2020Cadres}",
+     "L'accord de 2020 conclu par les \\cite{ANI2020Cadres} reconnaît lui-même qu'il n'existe pas \\og de définition univoque du cadre\\fg{} et laisse chaque branche définir ce qu'est un cadre selon ses propres critères"),
+    ("puis celle entre une plateforme de transport et un chauffeur en 2020, en relevant que le chauffeur intégrait un service organisé dont il ne fixait ni les tarifs ni les conditions \\cite{Cass2020Uber}",
+     "puis, dans l'arrêt de la \\cite{Cass2020Uber}, celle entre une plateforme de transport et un chauffeur, en relevant que celui-ci intégrait un service organisé dont il ne fixait ni les tarifs ni les conditions"),
+    ("le Conseil de l'Union européenne estime que plus de 28~millions de personnes travaillent dans l'Union via une plateforme \\cite{ConseilUE2027Plateformes}",
+     "le \\cite{ConseilUE2027Plateformes} estime que plus de 28~millions de personnes travaillent dans l'Union via une plateforme"),
+    ("selon une formule qui ajoute à l'inflation un facteur prédéfini et un terme de régularisation \\cite{CRE2026TURPE}, afin de financer",
+     "selon une formule qui ajoute à l'inflation un facteur prédéfini et un terme de régularisation, comme l'indique la \\cite{CRE2026TURPE}, afin de financer"),
+    ("selon une formule qui ajoute à l'inflation un facteur prédéfini et un terme de régularisation \\cite{CRE2026TURPE}.",
+     "selon une formule qui ajoute à l'inflation un facteur prédéfini et un terme de régularisation, comme l'indique la \\cite{CRE2026TURPE}."),
+    ("de 6 à 13~\\% selon les régions en 2024 \\cite{ART2025Bilan2024}", "de 6 à 13~\\% selon les régions en 2024, comme l'indique la \\cite{ART2025Bilan2024}"),
+    ("selon un rapport du Sénat de mai 2026 \\cite{ViePublique2026Ferroviaire}", "selon un rapport du Sénat de mai 2026 que présente \\cite{ViePublique2026Ferroviaire}"),
+    ("comme TikTok devait être prise en compte \\cite{AP2025Meta}", "comme TikTok devait être prise en compte, d'après la \\cite{AP2025Meta}"),
+    ("son monopole sur la recherche en ligne \\cite{CRS2025Google}", "son monopole sur la recherche en ligne, comme le rappelle le \\cite{CRS2025Google}"),
+    ("Le Royaume-Uni a désigné en octobre 2025 Apple et Google comme détenteurs d'un statut de marché stratégique pour leurs plateformes mobiles \\cite{CMA2025SMS}",
+     "Au Royaume-Uni, la \\cite{CMA2025SMS} a désigné en octobre 2025 Apple et Google comme détenteurs d'un statut de marché stratégique pour leurs plateformes mobiles"),
+    ("selon la cotation \\cite{NasdaqNQH2O2026}", "selon la cotation que relève \\cite{NasdaqNQH2O2026}"),
+    ("selon l'enquête annuelle \\cite{HodesWeill2024}", "selon l'enquête annuelle de \\cite{HodesWeill2024}"),
+    ("selon l'association des marchés financiers européens \\cite{AFME2026Snapshot}", "selon les données de l'association des marchés financiers européens que présente \\cite{AFME2026Snapshot}"),
+    ("que les Nations unies ont révisées en mars 2025 \\cite{ONU2025SNA}", "que les \\cite{ONU2025SNA} ont révisées en mars 2025"),
+    ("selon les estimations de la Banque de France \\cite{Svartzman2021BdF}", "selon les estimations de \\cite{Svartzman2021BdF} pour la Banque de France"),
+    ("selon les projections du FMI \\cite{Euronews2026PIBHab}", "selon les projections du FMI que rapporte \\cite{Euronews2026PIBHab}"),
+    ("selon le Conseil d'analyse économique \\cite{CAE2021Heritage}", "selon \\cite{CAE2021Heritage}, pour le Conseil d'analyse économique"),
+    ("selon l'exposé d'une proposition de loi déposée au Sénat en 2025 \\cite{Senat2025PPL190}", "selon l'exposé d'une proposition de loi déposée en 2025 et publié par le \\cite{Senat2025PPL190}"),
+    ("comme la France fin 2025 \\cite{INSEE2026IP2106}", "comme la France à la fin de 2025 selon l'\\cite{INSEE2026IP2106}"),
+    ("soumis à des frictions de recherche \\cite{Nobel2010Communique}", "soumis à des frictions de recherche, comme le rappelle la \\cite{Nobel2010Communique}"),
+    ("représente le chômage comme le résultat d'équilibre de flux permanents de créations et de destructions d'emplois \\cite{MortensenPissarides1994}",
+     "représente le chômage, chez \\cite{MortensenPissarides1994}, comme le résultat d'équilibre de flux permanents de créations et de destructions d'emplois"),
+    ("le Haut Conseil pour le climat estime que le rythme de baisse doit au moins doubler et dépasser 4~\\% par an en 2026-2028 \\cite{HCC2026RA}",
+     "le \\cite{HCC2026RA} estime que le rythme de baisse doit au moins doubler et dépasser 4~\\% par an en 2026-2028"),
+    ("selon la ministre des Armées \\cite{Vautrin2026Eurosatory}", "selon le \\cite{Vautrin2026Eurosatory}"),
+    ("jusqu'à 2.5~SMIC, comme le CICE \\cite{IPP2026CICE}, voire au-delà", "jusqu'à 2.5~SMIC, comme le CICE qu'a évalué l'\\cite{IPP2026CICE}, voire au-delà"),
+    ("à long terme selon son ampleur \\cite{Aiyar2023}", "à long terme selon son ampleur, comme l'estiment \\cite{Aiyar2023}"),
+    ("à la fin d'octobre 2026 \\cite{Agefi2026Spread}", "à la fin d'octobre 2026, relevé par l'\\cite{Agefi2026Spread}"),
+    ("plutôt que comme une rigidité \\cite{ToutelEurope2025Emploi}", "plutôt que comme une rigidité, ainsi que l'explique \\cite{ToutelEurope2025Emploi}"),
+    ("comme le montre la base \\cite{OECDTiVA2021}", "comme le montre la base de l'\\cite{OECDTiVA2021}"),
+    ("Le Mécanisme européen de stabilité dispose d'un capital de 709.4~milliards d'euros, dont 81.1~milliards versés, selon son \\cite{MES2026RapportAnnuel}",
+     "Le \\cite{MES2026RapportAnnuel} dispose d'un capital de 709.4~milliards d'euros, dont 81.1~milliards versés"),
+    ("Le FMI relève que les restructurations récentes", "Le \\cite{FMI2020Architecture} relève que les restructurations récentes"),
+    ("n'a pas encore été utilisé, d'après son \\cite{FMI2020Architecture}", "n'avait alors pas encore été utilisé"),
+    ("de l'année 2026, selon son \\cite{AFT2026Bulletin}", "de l'année 2026, selon l'\\cite{AFT2026Bulletin}"),
+    ("chez les femmes comme chez les hommes \\cite{SPF2025Suicide}", "chez les femmes comme chez les hommes, d'après \\cite{SPF2025Suicide}"),
+]
+SPECIAUX_VUS = set()
+
+
 def _auteur(bib, k):
     e = bib.ent.get(k) or {}
     return (e.get('author') or e.get('editor') or '').strip()
@@ -322,14 +427,16 @@ def _suspecte(avant, apres):
     d = mots[-1]
     dl = d.lower().strip('«»')
     base = re.sub(r"^(l|d|qu)[’']", '', dl)
-    if base in APPOSITION_DERNIER or dl in GOUVERNE or dl in INCISE or dl in APPOSITION or dl in APPOSITION_DERNIER or re.search(r"[’']$", d) or re.search(r"(’|')[A-ZÀ-Ý][\wÀ-ÿ-]*$", d):
+    if base in APPOSITION_DERNIER or dl in GOUVERNE or dl in INCISE or dl in APPOSITION or dl in APPOSITION_DERNIER or re.search(r"[’']$", d):
         return False
-    if dl.endswith('ant') or (d[:1].isupper() and not d.isupper()):
+    if base not in LIEUX and (dl.endswith('ant') or (d[:1].isupper() and not d.isupper()) or re.search(r"(’|')[A-ZÀ-Ý][\wÀ-ÿ-]*$", d)):
         return False
     clause = re.split(r'[,.;:!?«»()]', nu)[-1].lower()
     # « selon l'\cite{Y} » plus haut dans la proposition gouverne une autre citation
     clause = re.sub(r"(selon|d’après|d'après|comme l[’']indique|comme le rapporte)\s+(l[’']|la |le |les )?\\cite\w+", ' ', clause)
-    if re.search(r"(^|\s)(comme|selon|d’après|d'après|que|ainsi que|tel que|telle que)(\s|$)", clause) or re.search(r"(^|\s)qu[’']", clause):
+    if re.search(r"(^|\s)(comme|selon|d’après|d'après)(\s|$)", clause):
+        return False
+    if re.search(r"(^|\s)(que(\s|$)|qu[’'])", clause) and re.sub(r"^(l|d|qu|s|n)[’']", '', dl) in VERBES_CITATION:
         return False
     # apposition : « le groupe de recherche X », « par le rapporteur X » (nom d'annonce parmi les derniers mots, précédé d'un déterminant)
     m4 = [w.lower().strip('«»') for w in mots[-5:]]
@@ -345,6 +452,46 @@ def ic_institution(bib, k):
     return _institution(_auteur(bib, k))
 
 
+_ART_AVANT = r"(?<![\w’'])(l['’]|L['’]|la |La |le |Le |les |Les |)"
+_VERBE_SUJET = r"(?=\s+(?:a|ont|avait|avaient|y|n['’]|s['’]|est|était|estim\w+|relev\w+|relèv\w+|observ\w+|constat\w+|soulign\w+|indiqu\w+|prévoi\w+|prévoyai\w+|jug\w+|recens\w+|inflig\w+|infligeai\w+|examin\w+|fixe\w*|calcul\w+|ajout\w+|montr\w+|not\w+|rappel\w+|rapport\w+|annon\w+|évalu\w+|chiffr\w+|publi\w+|établi\w+|considèr\w+|conclu\w+|recommand\w+|préconis\w+|propos\w+|mesur\w+|compt\w+|dénombr\w+|mobilis\w+|compar\w+|décri\w+|défini\w+|regrett\w+|reconna\w+|affirm\w+|anticip\w+|attribu\w+|sanctionn\w+|lui|leur|en|même|lui-même)\b)"
+_INCISE_K = r"\s*,?\s+(?:selon|d['’]après|comme (?:l['’]|le |la )\w+|ainsi que (?:l['’]|le |la )\w+|comme en \w+)\s+(?:l['’]|la |le |les )?\\cite\{%s\}"
+
+
+def _redites(t, bib, journal, lieu):
+    """« l'Autorité de la concurrence a sanctionné …, selon l'Autorité de la concurrence (2026) » : la phrase nomme déjà
+    l'institution comme sujet ; l'année s'attache à cette mention et l'incise disparaît (remarque de l'auteur, 22/12/2026, 11 h 05)."""
+    for m in list(re.finditer(r'\\cite\{([^},]+)\}', t)):
+        k = m.group(1)
+        a = _auteur(bib, k)
+        if not _institution(a):
+            continue
+        nom = a[1:-1]
+        if len(nom) < 3 or nom in ('Légifrance', 'Union européenne'):
+            continue
+        # le texte a pu changer depuis le relevé : on repart de la dernière occurrence de cette clef avec incise
+        for mi in re.finditer(_INCISE_K % re.escape(k), t):
+            debut = max([0] + [x.end() for x in re.finditer(r'(?<![A-Z])[.!?]\s+(?=[A-ZÀ-Ý\\])|\n\s*\n|\\item\b|\\begin\{\w+\}|\\noindent|[.?!]\}|\s;\s|\\label\{[^}]*\}', t[:mi.start()])])
+            phrase = t[debut:mi.start()]
+            forme = ''.join("['’]" if c in "'’" else re.escape(c) for c in nom)
+            if re.search(r"(?:[:;(]|\b(?:et|que|qui|mais|où|car|puis|or|donc))\s*$", phrase):
+                continue   # incise en tête de proposition : « et, selon X, … »
+            sujets = [x for x in re.finditer(_ART_AVANT + r'(' + forme + r')' + _VERBE_SUJET, phrase)]
+            if not sujets:
+                continue
+            x = sujets[-1]
+            av_ = phrase[:x.start()].rstrip()
+            if '\\cite' in phrase[x.end():] or av_.endswith((' de', ' à', ' par', ' ou', ' pour', ' dans')) or (av_.endswith(' et') and not av_.endswith((', et', '; et'))):
+                continue
+            suite = t[mi.end():]
+            corps = phrase[:x.start(2)] + '\\cite{' + k + '}' + phrase[x.end(2):]
+            suite = re.sub(r"^,(?=\s+(?:par|de|d['’]|à|au|aux|du|dans|sur)\b)", '', suite)
+            neuf = t[:debut] + corps + suite
+            journal.append((lieu, 'redite', phrase[max(0, x.start() - 30):] + mi.group(0), corps[max(0, x.start() - 30):] + suite[:40]))
+            t = neuf
+            break
+    return t
+
+
 def integrer(t, bib, journal, lieu=''):
     if '\\cite' not in t:
         return t
@@ -352,6 +499,7 @@ def integrer(t, bib, journal, lieu=''):
     for a_, b_ in SPECIAUX:
         if a_ in t:
             t = t.replace(a_, b_)
+            SPECIAUX_VUS.add(a_)
             journal.append((lieu, 'spécial', a_[:80], b_[:80]))
     # redondance : « selon l'INSEE, … \cite{X} » devient « selon l'\cite{X}, … »
     for k_ in sorted(set(re.findall(r'\\cite\{([^},]+)\}', t))):
@@ -435,4 +583,14 @@ def integrer(t, bib, journal, lieu=''):
         pos = fin
         n += 1
     sortie.append(t[pos:])
-    return ''.join(sortie)
+    t = _redites(''.join(sortie), bib, journal, lieu)
+    import redites_main
+    t = redites_main.appliquer(t, journal, lieu)
+    for m in CITE.finditer(t):
+        nu = re.sub(r'\\(emph|textit|textbf|og|fg)\b\{?|[{}]', '', re.split(r'\n\s*\n|\\item|\\par\b', t[:m.start()])[-1]).rstrip()
+        w = (nu.split() or [''])[-1]
+        wl = re.sub(r"^(l|d|qu|s|n)[’']", '', w.lower().strip('«»'))
+        if not nu or w[-1:] in ".;:,!?(’'–-" or w.lower() in GOUVERNE or wl in VERBES_CITATION:
+            continue
+        ORPHELINES.append((lieu, m.group(3) or m.group(1), nu[-150:], t[m.end():m.end() + 60]))
+    return t

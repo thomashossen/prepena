@@ -11,3 +11,11 @@ def ajouter(AJOUTS, SUBSTITUER):
     SUBSTITUER.append(('1.3.1.1', s, "pour l'épreuve n\\up{o}~3 (quatre heures, sur la base d'un dossier d'une dizaine de pages, composition au concours externe, note opérationnelle au concours interne et au troisième concours)"))
     s = "Au concours de directeur d'hôpital, la fiche de présentation du concours publiée par le"
     SUBSTITUER.append(('1.3.2.2', s, "Au concours externe de directeur d'hôpital, la fiche de présentation du concours publiée par le"))
+
+
+def introduction(pages):
+    """Introduction de 1.3.2.1 : la note opérationnelle vaut aussi pour la FPH interne."""
+    o = "constitue un enjeu stratégique majeur pour les candidats au concours de l'INSP. Alors que l'épreuve d'économie a connu"
+    p = pages['1.3.2.1']
+    assert p['intro'].count(o) == 1
+    p['intro'] = p['intro'].replace(o, "constitue un enjeu stratégique majeur pour les candidats au concours de l'INSP et, depuis 2025, pour ceux du concours interne et du troisième concours de directeur d'hôpital. Alors que l'épreuve d'économie de l'INSP a connu")

@@ -360,7 +360,10 @@ def theme_css():
     plein = ''.join(sel.replace('html.kit-embed', 'html.kit-plein') + '{' + corps + '}\n' for sel, corps in regles
                     if 'header .header-top' not in sel and 'header h1' not in sel)
     plein += ':root:root.kit-plein body main { max-width: 960px !important; margin: 0 auto !important; padding: 0 0 4rem !important; box-sizing: content-box; }\n'
-    return sobre(src + '\n/* --- pleine page --- */\n' + plein) + SOBRE_CSS
+    css = sobre(src + '\n/* --- pleine page --- */\n' + plein) + SOBRE_CSS
+    # tableaux : pas d'alternance de couleur d'une ligne à l'autre, comme dans le cours (demande de l'auteur, 22 décembre 2026, 10 h 35)
+    css = re.sub(r'[^{}\n]*tr:nth-child\(even\) td[^{}]*\{[^{}]*\}\n?', '', css)
+    return css + '\ntable tbody tr:nth-child(even):not([style*="background"]) { background: transparent !important; }\n'
 
 
 
@@ -490,15 +493,26 @@ main .card-body > p[style*="font-weight:600"], main .card-body > p[style*="font-
 /* encadré de conclusion : étiquette et phrase-clef comme les encadrés du site */
 main .verdict-box .v-title { font-family: 'Public Sans', sans-serif !important; font-size: 12px !important; font-weight: 700 !important; letter-spacing: .08em; text-transform: uppercase; color: #8A1E2C !important; line-height: 1.4 !important; }
 main .verdict-box .v-main { display: block; font-family: 'Public Sans', sans-serif !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.4 !important; color: #8A1E2C !important; margin: .3rem 0 .4rem; }
-/* tableaux : Public Sans 14,5 px, comme les tableaux du cours */
-main table th, main table td, html.kit-embed main table th, html.kit-embed main table td
-{ font-family: 'Public Sans', sans-serif !important; font-size: 14.5px !important; line-height: 1.4 !important; }
+/* tableaux : même présentation que ceux du cours (.tableau de site.css) : corps 13,5 px, interligne 1,4, marges de cellule 5 px et 9 px,
+   largeur du contenu, tableau centré, filets fins, en-têtes centrés (demande de l'auteur, 22 décembre 2026, 11 h 59) */
+:root:root:root body main table { width: auto !important; min-width: 0 !important; max-width: none; margin-left: auto !important; margin-right: auto !important; border-collapse: collapse !important; background: #FFFDF8; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+:root:root:root body main table :is(th, td)
+{ font-family: 'Public Sans', sans-serif !important; font-size: 13.5px !important; line-height: 1.4 !important; padding: 5px 9px !important; border: 1px solid #D9D2C3 !important; letter-spacing: normal !important; text-transform: none !important; height: auto !important; }
+:root:root:root body main table :is(th, td)[style*="padding-left"] { padding-left: 22px !important; }
+:root:root:root body main table thead th { text-align: center !important; vertical-align: bottom !important; font-weight: 600 !important; }
+:root:root:root body main table :is(th, td) :is(p, div) { margin-top: 0; margin-bottom: 0; }
+:root:root:root body main table td { font-variant-numeric: tabular-nums; }
+:root:root:root body main .data-table tbody td:first-child:not([style*="font-weight"]) { font-weight: 400 !important; }
+:root:root:root body main table caption { caption-side: bottom; font-family: 'Public Sans', sans-serif !important; font-size: 14px !important; letter-spacing: normal !important; text-transform: none !important; color: #5E584F !important; text-align: center !important; padding: 10px 0 0 !important; }
+:root:root:root body main table tr:not(.total-row):not(.total) > td.txt-left:not([style*="font-weight"]) { font-weight: 400 !important; }
 main table td strong, main table th strong { font-family: inherit !important; }
 /* formules MathJax dans les tableaux : chiffres, opérateurs et texte dans la police du tableau (tableau homogène) */
 main table mjx-container :is(mjx-mn:not(mjx-sqrt mjx-mn), mjx-mtext, mjx-mo:not(.mjx-sop):not(.mjx-lop):not(mjx-surd > *)) > mjx-c,
 main table mjx-container mjx-mi > mjx-c { font-family: 'Public Sans', sans-serif !important; }
-main table mjx-container :is(mjx-mn:not(mjx-sqrt mjx-mn), mjx-mtext, mjx-mo:not(.mjx-sop):not(.mjx-lop):not(mjx-surd > *), mjx-mi) > mjx-c::before
+main table mjx-container :is(mjx-mn:not(mjx-sqrt mjx-mn), mjx-mtext, mjx-mo:not(.mjx-sop):not(.mjx-lop):not(mjx-surd > *), mjx-mi) > mjx-c:not(mjx-msubsup > mjx-script *)::before
 { font-family: 'Public Sans', sans-serif !important; display: inline !important; width: auto !important; padding: 0 !important; }
+/* indice et exposant superposés (a_1^A) : la hauteur des signes, donnée par la marge de MathJax, sépare les deux ; elle est gardée */
+main table mjx-container mjx-msubsup > mjx-script mjx-c::before { font-family: 'Public Sans', sans-serif !important; }
 main table mjx-container mjx-mi > mjx-c { font-style: italic; }
 main table mjx-container[jax="CHTML"] { font-size: 100% !important; }
 /* graphiques des corrigés : axes et légendes en Public Sans, comme les figures du cours */
@@ -858,6 +872,7 @@ def copier():
     open(os.path.join(SITE, 'assets/css/polices.css'), 'w', encoding='utf-8').write(polices_css())
     for code in GENERATEURS:
         s = open(os.path.join(ECOGEST, code + '.html'), encoding='utf-8').read()
+        s = re.sub(r'(\\{1,2})(iint|oint|int)(?![a-zA-Z])', lambda m: f'{m.group(1)}displaystyle{m.group(1)}{m.group(2)}', s)   # intégrales en style d'affichage (22 décembre 2026)
         if 'Adresse partageable' not in s:
             s = s.replace('<!-- KIT2:JS:END -->', '<script>\n' + js + '</script>\n<!-- KIT2:JS:END -->', 1)
         s = re.sub(r'<link rel="preconnect" href="https://fonts\.(googleapis|gstatic)\.com"[^>]*>\n?', '', s)

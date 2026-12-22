@@ -322,6 +322,100 @@ def numeros(racine):
     return n
 
 
+_ORD = re.compile(r"(?<![\w,.'’-])(1|I|\d{1,2}|[IVX]{2,6}|[VX])(ers?|res?|es?)(?![\w'’])")
+
+
+_PONCT = re.compile(r'(?<!&)(?<!&nbsp)(?<!&amp)(?<=[a-zA-ZÀ-ÿ0-9’)»%])([:;!?])(?=\s|$)')
+_NOTICE = re.compile(r'<(li|p|div)\b[^>]*\bid="ref-[^"]*"[^>]*>.*?</\1>', re.S)
+_FERMANTES = re.compile(r'</(?:strong|em|b|i|a|sup)>')
+
+
+def _ponctuer(h):
+    """Texte entre balises seulement ; les mots en italique (souvent des titres anglais), les formules et les notices restent intacts."""
+    out, n, pile, avant = [], 0, 0, ''
+    for x in re.split(r'(<[^>]+>)', h):
+        if x.startswith('<'):
+            if re.match(r'<(?:em|i)\b', x):
+                pile += 1
+            elif re.match(r'</(?:em|i)>', x):
+                pile = max(0, pile - 1)
+            if not _FERMANTES.match(x):
+                avant = ''
+        elif x:
+            if not pile:
+                x0 = x
+                x, k = _PONCT.subn(lambda m: m.group(0) if re.search(r'&#?\w+$', x[:m.start()]) else '\u00a0' + m.group(1), x)
+                if avant and re.match(r'[:;!?](?:\s|$)', x) and re.match(r'[a-zA-ZÀ-ÿ0-9’)»%]', avant):
+                    x, k = '\u00a0' + x, k + 1
+                n += len(x) - len(x0)
+            avant = x[-1]
+        out.append(x)
+    return ''.join(out), n
+
+
+def ponctuation(racine):
+    """« segmentation: Doeringer », « <strong>statut</strong>: » : l'espace insécable devant « : », « ; », « ! » et « ? » manquait
+    devant une citation ou après un mot mis en valeur (22 décembre 2026)."""
+    n = 0
+    for f in glob.glob(os.path.join(racine, 'chapitre-*', '*.html')) + glob.glob(os.path.join(racine, 'glossaire*.html')) + glob.glob(os.path.join(racine, 'qrc', '*.html')):
+        h = open(f, encoding='utf-8').read()
+        proteges = [m.span() for m in _NOTICE.finditer(h)] + [m.span() for m in re.finditer(r'<(script|style|svg|head|textarea|code|pre)\b.*?</\1>', h, re.S)]
+        proteges.sort()
+        morceaux, pos, k = [], 0, 0
+        for a, b in proteges:
+            if a < pos:
+                continue
+            t, c = _ponctuer(h[pos:a])
+            morceaux += [t, h[a:b]]
+            k += c
+            pos = b
+        t, c = _ponctuer(h[pos:])
+        k += c
+        if k:
+            open(f, 'w', encoding='utf-8').write(''.join(morceaux) + t)
+            n += k
+    return n
+
+
+def ordinaux(racine):
+    """« 1er mars », « XIXe siècle », « 3e décile » : la terminaison passe en exposant, comme dans la source LaTeX
+    (remarque de l'auteur, 22 décembre 2026, 10 h 56)."""
+    n = 0
+    for f in glob.glob(os.path.join(racine, '**/*.html'), recursive=True):
+        if '/outils/' in f or '/assets/' in f or '/generateurs/' in f:
+            continue
+        h = open(f, encoding='utf-8').read()
+        soup, modif = None, 0
+        if not _ORD.search(h):
+            continue
+        soup = BeautifulSoup(h, 'html.parser')
+        for t in list(soup.find_all(string=_ORD)):
+            if t.parent is None or t.parent.name in ('script', 'style', 'annotation', 'sup', 'code', 'pre', 'textarea', 'title', 'option', 'text'):
+                continue
+            if type(t) is not NavigableString or t.find_parent(class_='katex') is not None or t.find_parent('svg') is not None:
+                continue
+            txt, morceaux, pos = str(t), [], 0
+            for m in _ORD.finditer(txt):
+                nombre, fin = m.groups()
+                if fin.startswith('er') and nombre not in ('1', 'I') or fin.startswith('re') and nombre not in ('1', 'I') or fin.startswith('e') and not fin.startswith('er') and nombre in ('1', 'I'):
+                    continue
+                morceaux.append(NavigableString(txt[pos:m.start()] + nombre))
+                sup = soup.new_tag('sup'); sup.string = fin
+                morceaux.append(sup)
+                pos = m.end()
+                modif += 1
+            if not morceaux:
+                continue
+            morceaux.append(NavigableString(txt[pos:]))
+            for x in morceaux:
+                t.insert_before(x)
+            t.extract()
+        if modif:
+            open(f, 'w', encoding='utf-8').write(str(soup))
+            n += modif
+    return n
+
+
 NUM_CEL = re.compile(r'^[\s\u00a0]*[−–+-]?[\s\u00a0]?\d[\d\s\u00a0\u202f]*([,.]\d+)?[\s\u00a0]*(%|‰|€|pts?|points?)?[\s\u00a0]*$')
 
 
@@ -503,6 +597,11 @@ def retenir_en_dernier(racine):
 ELISION_CITE = re.compile(r'(?<![\w’\'])(de|De|que|Que|puisque|lorsque) (<a class="cite"[^>]*>)(?=[AEIOUÉÈÊÎÔÂ][a-zéèêëàâîïôûüç])')
 
 
+# « la Autorité de la concurrence », « le Institut… » : l'article s'élide (les sigles anglais « U.S. », « US » gardent le leur)
+ELISION_ARTICLE = re.compile(r'(?<![\w’\'])(la|le|La|Le) (<a class="cite"[^>]*>)(?=[AEIOUÉÈÊÎÔÂ])(?!U\.S\.|US |Akerlof)')
+ELISION_DE_SIGLE = re.compile(r'(?<![\w’\'])(de) (<a class="cite"[^>]*>)(?=(?:AMF|INSEE|OCDE|ONU|ESMA)\b)')
+
+
 def elisions_cites(racine):
     """Élision devant un auteur cité commençant par une voyelle (étape B, 21 décembre 2026) : « de Aghion et al. »
     devient « d’Aghion et al. », « que Olson » « qu’Olson ». Les sigles (INSEE, OCDE…) sont exclus par l'exigence
@@ -515,6 +614,9 @@ def elisions_cites(racine):
         if 'class="cite"' not in h:
             continue
         h2, k = ELISION_CITE.subn(lambda m: m.group(1)[:-1] + '’' + m.group(2), h)
+        h2, k2 = ELISION_ARTICLE.subn(lambda m: ('L' if m.group(1)[0] == 'L' else 'l') + '’' + m.group(2), h2)
+        h2, k3 = ELISION_DE_SIGLE.subn(lambda m: m.group(1) + ' l’' + m.group(2), h2)
+        k += k2 + k3
         if k:
             open(f, 'w', encoding='utf-8').write(h2)
             n += k
@@ -543,6 +645,8 @@ def tout(racine):
     print(na, 'articles accordés avec l\'auteur cité')
     nb = notes_pandoc(racine)
     nn = numeros(racine)
+    print(ordinaux(racine), 'ordinaux (« 1er », « XIXe ») mis en exposant')
+    print(ponctuation(racine), 'espaces insécables ajoutées après un mot mis en valeur')
     if nn:
         print(nn, 'numéros « n° » mis en exposant')
     if nb:

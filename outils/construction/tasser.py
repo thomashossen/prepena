@@ -1,11 +1,13 @@
 """Interligne constant : une formule en ligne plus haute que la ligne est « tassée » par des marges négatives
 (au plus 10,5 px de chaque côté), mesurées dans Chromium ; une formule encore plus haute passe sur une ligne à part."""
-import os, json, hashlib
+import os, re, json, hashlib
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.abspath(os.path.join(ICI, '..', '..'))
 CACHE = os.path.join(ICI, 'travail', 'hauteurs.json')
 MAX = 10.5
+MAX_INTEGRALE = 4      # une intégrale en grand format agrandit sa ligne plutôt que de mordre sur les voisines
+_INT = re.compile(r'\\(?:d?int|iint|iiint|oint)(?![a-zA-Z])')
 
 
 def _cle(h):
@@ -60,6 +62,8 @@ def appliquer(maths, rendus, rendre_display):
         if mg is None:
             continue
         a, b = mg
+        if _INT.search(maths[i][0]):
+            a, b = min(a, MAX_INTEGRALE), min(b, MAX_INTEGRALE)
         if a > MAX or b > MAX:
             promues.append(i)
             continue
@@ -100,8 +104,10 @@ def appliquer_html(pages, rendre_display):
             if mg is None:
                 continue
             a, b = mg
+            ann = e.find('annotation')
+            if ann is not None and _INT.search(ann.get_text()):
+                a, b = min(a, MAX_INTEGRALE), min(b, MAX_INTEGRALE)
             if a > MAX or b > MAX:
-                ann = e.find('annotation')
                 if ann is not None:
                     promues.append((e, ann.get_text()))
                 continue

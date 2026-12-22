@@ -345,11 +345,18 @@ def _actifs():
 # figures du cours fournies en image (captures de graphiques) redessinées en graphiques interactifs : nom du fichier -> graphique
 IMAGES = {
     'taux_20251231': ('tauxEtat', {
-        'mat': [1, 2, 3, 5, 7, 10, 15, 20, 25, 30],
-        'taux': [2.14, 2.29, 2.46, 2.81, 3.14, 3.56, 3.96, 4.17, 4.36, 4.46],
-        'etiq': [2, 10, 30], 'y0': 1.5, 'y1': 5,
-        'aria': 'Courbe des taux de l’État français au 31 décembre 2025',
-        'note': 'Taux de l’échéance constante (TEC) publiés par la Banque de France pour le 31 décembre 2025 ; entre deux maturités publiées, la courbe est interpolée.'}),
+        'mat': [1, 2, 3, 5, 7, 10, 15, 20, 25, 30], 'y0': 2, 'y1': 5.5,
+        'courbes': [
+            {'d': '29 décembre 2023', 'an': '2023', 'taux': [3.35, 2.33, 2.27, 2.22, 2.29, 2.54, 2.79, 2.96, 3.00, 3.06],
+             'c': 'L’extrémité courte est inversée : emprunter à un an coûte plus cher qu’à dix ans, car les investisseurs attendent une baisse des taux directeurs.'},
+            {'d': '31 décembre 2024', 'an': '2024', 'taux': [2.35, 2.30, 2.43, 2.69, 2.91, 3.21, 3.47, 3.56, 3.64, 3.73],
+             'c': 'Les taux directeurs ont commencé à baisser : le taux à un an a perdu un point, tandis que les taux longs ont monté. La courbe redevient croissante à partir de deux ans.'},
+            {'d': '31 décembre 2025', 'an': '2025', 'taux': [2.14, 2.29, 2.46, 2.81, 3.14, 3.56, 3.96, 4.17, 4.36, 4.46],
+             'c': 'C’est la courbe la plus pentue des quatre : les taux courts restent bas, les taux longs continuent de monter.'},
+            {'d': '21 décembre 2026', 'an': '2026', 'taux': [3.303, 3.421, 3.559, 3.886, 4.193, 4.539, 4.915, 5.100, 5.148, 5.260],
+             'c': 'Après trois relèvements des taux directeurs en 2026, toute la courbe s’est déplacée vers le haut d’environ un point, un peu plus aux échéances courtes.'}],
+        'aria': 'Courbe des taux de l’État français fin 2023, fin 2024, fin 2025 et le 21 décembre 2026',
+        'note': 'Taux publiés par la Banque de France ; entre deux maturités publiées, la courbe est interpolée. Le dernier jour coté de 2023 est le 29 décembre.'}),
     'actifs_financiers': ('__html__', None),
     'candle': ('bougies', {}),
     'gartner': ('hype', {

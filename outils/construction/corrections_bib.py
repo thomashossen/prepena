@@ -2722,9 +2722,9 @@ NOUVELLES.update({
         'institution': 'Sénat, commission des finances', 'type_rapport': 'Rapport, synthèse', 'number': '598 (2025-2026)', 'month': 'mai', 'note': '\\url{https://www.senat.fr/rap/l25-598/l25-598-syn.pdf}'},
     'Belga2025Budget': {'type': 'misc', 'author': '{Belga}', 'year': '2025', 'title': 'Un accord provisoire sur le budget de l’UE pour 2026',
         'howpublished': 'La DH, 15 novembre 2025', 'note': '\\url{https://www.dhnet.be/dernieres-depeches/2025/11/15/un-accord-provisoire-sur-le-budget-de-lue-pour-2026-7VGFRMADIVGK7IPE5UIE37BBBQ/}'},
-    'OEIL2025Budget2026': {'type': 'misc', 'author': '{Parlement européen, Observatoire législatif}', 'year': '2025', 'title': 'Budget général de l’Union européenne pour l’exercice 2026 – toutes sections, 2025/0210(BUD) : projet commun approuvé par le Parlement',
+    'OEIL2025Budget2026': {'type': 'misc', 'author': '{Observatoire législatif du Parlement européen}', 'year': '2025', 'title': 'Budget général de l’Union européenne pour l’exercice 2026 – toutes sections, 2025/0210(BUD) : projet commun approuvé par le Parlement',
         'howpublished': 'Résumé du document du 26 novembre 2025', 'note': '\\url{https://oeil.europarl.europa.eu/oeil/fr/document-summary?id=1874467}'},
-    'OEIL2025CFP': {'type': 'misc', 'author': '{Parlement européen, Observatoire législatif}', 'year': '2025', 'title': 'Cadre financier pluriannuel pour les années 2028 à 2034, 2025/0571(APP) : document préparatoire',
+    'OEIL2025CFP': {'type': 'misc', 'author': '{Observatoire législatif du Parlement européen}', 'year': '2025', 'title': 'Cadre financier pluriannuel pour les années 2028 à 2034, 2025/0571(APP) : document préparatoire',
         'howpublished': 'Résumé du document du 16 juillet 2025', 'note': '\\url{https://oeil.europarl.europa.eu/oeil/fr/procedure-document-summary/pdf?id=1830555}'},
     'SEAE2025CFP': {'type': 'misc', 'author': '{Service européen pour l’action extérieure}', 'year': '2025', 'title': 'Un budget ambitieux pour une Europe plus forte : 2028-2034',
         'howpublished': 'Communiqué du 16 juillet 2025', 'note': '\\url{https://www.eeas.europa.eu/node/454792_en}'},
@@ -6317,4 +6317,145 @@ NOUVELLES.update({
     'Legifrance2024ArreteDH': {'type': 'misc', 'author': '{Légifrance}', 'year': '2024',
         'title': 'Arrêté du 26 décembre 2024 modifiant l\'arrêté du 19 juin 2024 fixant les modalités d\'organisation, la nature, la durée, les coefficients et le programme des épreuves des concours d\'admission au cycle de formation des élèves directeurs organisé par l\'Ecole des hautes études en santé publique pour l\'accès au corps des personnels de direction des établissements mentionnés à l\'article L. 5 (1° et 2°) du code général de la fonction publique',
         'howpublished': 'Journal officiel de la République française, 31 décembre 2024', 'note': '\\url{https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050872135}'},
+})
+
+NOUVELLES.update({   # 2.1.3.1 (22 décembre 2026, 10 h 25)
+    'PomelMorvan2026': {'type': 'misc', 'author': 'Pomel, Wistan and Morvan, Fanch', 'year': '2026', 'title': 'Les entreprises économiquement actives en 2023 : 5,8 millions d’entreprises, une croissance qui s’amoindrit sous l’effet de l’augmentation des cessations',
+        'howpublished': 'Insee Première, n° 2097, avril 2026', 'note': '\\url{https://www.insee.fr/fr/statistiques/8966966}'},
+    'INSEE2026CreationsOct': {'type': 'misc', 'author': '{INSEE}', 'year': '2026', 'title': 'Forte hausse sur un an des créations d’entreprises d’août à octobre 2026',
+        'howpublished': 'Informations rapides, n° 274, 18 novembre 2026', 'note': '\\url{https://www.insee.fr/fr/statistiques/9140358}'},
+    'Guillas2026Emploi': {'type': 'misc', 'author': 'Guillas, David', 'year': '2026', 'title': 'Les Estimations d’emploi provisoires en 2025',
+        'howpublished': 'Insee Focus, n° 395, 15 décembre 2026', 'note': '\\url{https://www.insee.fr/fr/statistiques/9184197}'},
+    'DGFiP2026Micro': {'type': 'misc', 'author': '{Direction générale des finances publiques}', 'year': '2026', 'title': 'Pour rester micro-entrepreneur, quel montant de chiffre d’affaires ou de recettes ne faut-il pas dépasser ?',
+        'howpublished': 'impots.gouv.fr', 'note': '\\url{https://www.impots.gouv.fr/professionnel/questions/pour-rester-micro-entrepreneur-quel-montant-de-chiffre-daffaires-ou-de}'},
+})
+
+NOUVELLES.update({   # focus « Océan bleu versus océan rouge », 2.2.1.3.3 (22 décembre 2026, 10 h 28)
+    'BurkeVanStelThurik2009': {'type': 'techreport', 'author': 'Burke, Andrew and van Stel, André and Thurik, Roy', 'year': '2009', 'title': 'Blue Ocean versus Competitive Strategy: Theory and Evidence',
+        'institution': 'Erasmus Research Institute of Management', 'number': 'ERS-2009-030-ORG', 'note': '\\url{https://repub.eur.nl/pub/16037/ERS-2009-030-ORG.pdf}'},
+    'TomsGuide2021': {'type': 'misc', 'author': '{Tom’s Guide}', 'year': '2021', 'title': 'Nintendo Switch outsells PS3 and Xbox 360 — and the Wii could be next', 'howpublished': 'Tom’s Guide, août 2021',
+        'note': '\\url{https://www.tomsguide.com/news/nintendo-switch-outsells-ps3-xbox-360}'},
+    'GlobalNews2020': {'type': 'misc', 'author': '{Global News}', 'year': '2020', 'title': 'Cirque du Soleil files for creditor protection, terminates 3,480 jobs', 'howpublished': 'Global News, 29 juin 2020',
+        'note': '\\url{https://globalnews.ca/news/7120881/cirque-du-soleil-creditor-protection/}'},
+})
+CORRECTIONS['kim2004'] = {'volume': '82', 'number': '10', 'pages': '76--84', 'note': '\\url{https://hbr.org/2004/10/blue-ocean-strategy}'}
+
+NOUVELLES.update({   # contrôle des concentrations (22 décembre 2026)
+    'CE2026Concentrations': {'type': 'misc', 'author': '{Commission européenne}', 'year': '2026', 'title': 'Guidelines on the assessment of mergers under the Council Regulation on the control of concentrations between undertakings',
+        'howpublished': '7 décembre 2026', 'note': '\\url{https://competition-policy.ec.europa.eu/document/download/d277cd92-ab79-4011-b055-baeda1e2f5e6_en?filename=20261207_new_merger_guidelines.pdf}'},
+})
+
+NOUVELLES.update({   # 3.2.3.2.2 et 3.2.3.2.4 : politique agricole commune et lois EGalim (22 décembre 2026, 10 h 55)
+    'OCDE2026PAC': {'type': 'misc', 'author': '{OCDE}', 'year': '2026', 'title': 'European Union', 'howpublished': 'Agricultural Policy Monitoring and Evaluation 2026, chapitre 12, novembre 2026',
+        'note': '\\url{https://www.oecd.org/en/publications/agricultural-policy-monitoring-and-evaluation-2026_2c7f3be1-en/full-report/european-union_0b91613f.html}'},
+    'OCDE2003RevenuAgricole': {'type': 'book', 'author': '{OCDE}', 'year': '2003', 'title': 'Farm Household Income: Issues and Policy Responses', 'publisher': 'Éditions OCDE', 'address': 'Paris',
+        'note': '\\url{https://www.tcd.ie/Economics/staff/amtthews/FoodPolicy/CourseMaterials/Readings/OECD_farm_income.PDF}'},
+    'Bureau2018PAC': {'type': 'misc', 'author': 'Bureau, Jean-Christophe', 'year': '2018', 'title': 'La politique agricole', 'howpublished': 'Vie publique, Parole d’expert, 1er septembre 2018',
+        'note': '\\url{https://www.vie-publique.fr/parole-dexpert/269912-la-politique-agricole}'},
+    'BazinKroll1992': {'type': 'misc', 'author': 'Bazin, Gilles and Kroll, Jean-Christophe', 'year': '1992', 'title': 'Satisfaire le marché plutôt que les producteurs', 'howpublished': 'Le Monde diplomatique, n° 464, novembre 1992, p. 5',
+        'note': '\\url{https://www.cvce.eu/content/publication/2009/6/12/71e4a813-09a2-48ce-b689-05aa2740a996/publishable_fr.pdf}'},
+    'RizovPokrivcakCiaian2013': {'type': 'article', 'author': 'Rizov, Marian and Pokrivcak, Jan and Ciaian, Pavel', 'year': '2013', 'title': 'CAP Subsidies and Productivity of the EU Farms', 'journal': 'Journal of Agricultural Economics',
+        'volume': '64', 'number': '3', 'pages': '537--557', 'doi': '10.1111/1477-9552.12030'},
+    'Sajn2026Plafonnement': {'type': 'misc', 'author': 'Šajn, Nikolina', 'year': '2026', 'title': 'Capping and degressivity of direct payments: Limiting hectare-based payments to big farms',
+        'howpublished': 'Service de recherche du Parlement européen, note d’information, PE 791.452, 16 juillet 2026', 'note': '\\url{https://eprs.europarl.europa.eu/contents/publications/EPRS/2026/07/EPRS_BRI(2026)791452.html}'},
+    'CCE2021PACClimat': {'type': 'misc', 'author': '{Cour des comptes européenne}', 'year': '2021', 'title': 'Politique agricole commune et climat : la moitié des dépenses de l’UE liées au climat relèvent de la PAC, mais les émissions d’origine agricole ne diminuent pas',
+        'howpublished': 'Rapport spécial 16/2021', 'note': '\\url{https://op.europa.eu/webpub/eca/special-reports/cap-and-climate-16-2021/fr}'},
+    'ConseilUE2026PAC': {'type': 'misc', 'author': '{Conseil de l’Union européenne}', 'year': '2026', 'title': 'CFP 2028-2034 : le Conseil parvient à une position de négociation pour une politique agricole commune forte et tournée vers l’avenir',
+        'howpublished': 'Communiqué de presse, 26 octobre 2026', 'note': '\\url{https://www.consilium.europa.eu/fr/press/press-releases/2026/10/26/mff-2028-2034-council-secures-negotiating-position-for-a-strong-and-future-oriented-common-agricultural-policy/}'},
+    'AgenceEurope2026CFP': {'type': 'misc', 'author': '{Agence Europe}', 'year': '2026', 'title': 'MFF 2028-2034: surprise postponement of 17 December European Council summit deepens uncertainty over budget timetable',
+        'howpublished': 'Bulletin quotidien Europe, n° 14001, décembre 2026', 'note': '\\url{https://agenceurope.eu/en/bulletin/article/14001/1/mff-2028-2034-surprise-postponement-of-17-december-european-council-summit-deepens-uncertainty-over-budget-timetable}'},
+    'Guhl2026': {'type': 'techreport', 'author': 'Guhl, Antoinette', 'year': '2026', 'title': 'Rapport fait au nom de la commission d’enquête sur les marges des industriels et de la grande distribution', 'institution': 'Sénat', 'number': '632 (2025-2026)',
+        'note': '19 mai 2026. \\url{https://www.senat.fr/rap/r25-632-1/r25-632-1-syn.pdf}'},
+    'Reussir2026OFPM': {'type': 'misc', 'author': '{Réussir}', 'year': '2026', 'title': 'Prix et marges des produits alimentaires : que dit l’observatoire 2026 ?', 'howpublished': 'Juillet 2026',
+        'note': '\\url{https://www.reussir.fr/articles/prix-et-marges-des-produits-alimentaires-que-dit-lobservatoire-2026}'},
+    'BiscourpBoutinVerge2013': {'type': 'article', 'author': 'Biscourp, Pierre and Boutin, Xavier and Vergé, Thibaud', 'year': '2013', 'title': 'The Effects of Retail Regulations on Prices: Evidence from the Loi Galland', 'journal': 'The Economic Journal',
+        'volume': '123', 'number': '573', 'pages': '1279--1312', 'note': '\\url{https://ideas.repec.org/a/ecj/econjl/v123y2013i12p1279-1312.html}'},
+    'DescrozailleTrouve2024': {'type': 'techreport', 'author': 'Descrozaille, Frédéric and Trouvé, Aurélie', 'year': '2024', 'title': 'Rapport d’information sur l’application de la loi n° 2023-221 du 30 mars 2023 tendant à renforcer l’équilibre dans les relations commerciales entre fournisseurs et distributeurs',
+        'institution': 'Assemblée nationale, commission des affaires économiques', 'number': '2340', 'note': '13 mars 2024. \\url{https://www.assemblee-nationale.fr/dyn/docs/RINFANR5L16B2340.raw}'},
+    'LoiEGalim2': {'type': 'misc', 'author': '{Légifrance}', 'year': '2021', 'title': 'Loi n° 2021-1357 du 18 octobre 2021 visant à protéger la rémunération des agriculteurs', 'howpublished': 'Journal officiel, 19 octobre 2021',
+        'note': '\\url{https://www.legifrance.gouv.fr/eli/loi/2021/10/18/AGRX2119054L/jo/texte}'},
+    'LoiEGalim3': {'type': 'misc', 'author': '{Légifrance}', 'year': '2023', 'title': 'Loi n° 2023-221 du 30 mars 2023 tendant à renforcer l’équilibre dans les relations commerciales entre fournisseurs et distributeurs', 'howpublished': 'Journal officiel, 31 mars 2023',
+        'note': '\\url{https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047381732}'},
+    'LoiSRP2025': {'type': 'misc', 'author': '{Légifrance}', 'year': '2025', 'title': 'Loi n° 2025-337 du 14 avril 2025 visant à renforcer la stabilité économique et la compétitivité du secteur agroalimentaire', 'howpublished': 'Journal officiel, 15 avril 2025',
+        'note': '\\url{https://www.senat.fr/rap/l24-484/l24-4844.html}'},
+    'LoiUrgenceAgricole2026': {'type': 'misc', 'author': '{Légifrance}', 'year': '2026', 'title': 'Loi n° 2026-796 du 18 août 2026 d’urgence pour la protection et la souveraineté agricoles, articles 52 à 58', 'howpublished': 'Journal officiel, n° 192, 19 août 2026',
+        'note': '\\url{https://www.legifrance.gouv.fr/eli/loi/2026/8/18/AGRS2603566L/jo/texte}'},
+})
+
+NOUVELLES.update({   # corrigés des compositions d'administrateur des affaires maritimes (22 décembre 2026)
+    'CNUCED2026RMT': {'type': 'misc', 'author': '{CNUCED}', 'year': '2026', 'title': 'Global maritime trade set to stall in 2026 amid shipping disruptions and trade uncertainty', 'howpublished': 'Présentation de l’Étude sur les transports maritimes 2026, novembre 2026',
+        'note': '\\url{https://unctad.org/news/global-maritime-trade-set-stall-2026-amid-shipping-disruptions-and-trade-uncertainty}'},
+    'OCDE2025Oceans': {'type': 'book', 'author': '{OCDE}', 'year': '2025', 'title': 'The Ocean Economy to 2050', 'publisher': 'Éditions OCDE', 'address': 'Paris',
+        'note': '\\url{https://www.oecd.org/en/publications/the-ocean-economy-to-2050_a9096fb1-en.html}'},
+    'UIT2025Cables': {'type': 'misc', 'author': '{Union internationale des télécommunications}', 'year': '2025', 'title': 'International summit outlines steps to improve resilience of submarine telecommunications cables worldwide',
+        'howpublished': 'Communiqué de presse, 27 février 2025', 'note': '\\url{https://www.itu.int/en/mediacentre/Pages/PR-2025-02-27-submarine-cables-summit-nigeria.aspx}'},
+    'SDES2026Eolien': {'type': 'misc', 'author': '{Service des données et études statistiques}', 'year': '2026', 'title': 'Tableau de bord : éolien. Troisième trimestre 2026', 'howpublished': '26 novembre 2026',
+        'note': '\\url{https://www.statistiques.developpement-durable.gouv.fr/tableau-de-bord-eolien-troisieme-trimestre-2026}'},
+    'MTE2024Mer': {'type': 'misc', 'author': '{Ministère de la Transition écologique}', 'year': '2024', 'title': 'Chiffres clés de la mer et du littoral, édition 2024', 'howpublished': 'Service des données et études statistiques',
+        'note': '\\url{https://www.statistiques.developpement-durable.gouv.fr/chiffres-cles-de-la-mer-et-du-littoral-edition-2024}'},
+    'OMC2025SubventionsPeche': {'type': 'misc', 'author': '{Organisation mondiale du commerce}', 'year': '2025', 'title': 'Mettre en œuvre l’Accord de l’OMC sur les subventions à la pêche',
+        'note': '\\url{https://www.wto.org/french/res_f/booksp_f/fishagree_f.pdf}'},
+    'ActuEnv2026OMI': {'type': 'misc', 'author': '{Actu-environnement}', 'year': '2026', 'title': 'Émissions maritimes : les négociations de l’OMI se poursuivront en 2027', 'howpublished': 'Décembre 2026',
+        'note': '\\url{https://www.actu-environnement.com/ae/news/omi-mepc-negociations-emissions-maritimes-48894.php4}'},
+    'CE2023Consortiums': {'type': 'misc', 'author': '{Commission européenne}', 'year': '2023', 'title': 'Maritime transport: liner shipping consortia', 'howpublished': 'Direction générale de la concurrence',
+        'note': '\\url{https://competition-policy.ec.europa.eu/sectors/transport/maritime-transport_en}'},
+    'FMI2025DetteMondiale': {'type': 'misc', 'author': '{Fonds monétaire international}', 'year': '2025', 'title': 'Global Debt Monitor 2025', 'howpublished': 'Septembre 2025',
+        'note': '\\url{https://www.imf.org/external/datamapper/GDD/2025%20Global%20Debt%20Monitor.pdf}'},
+})
+
+NOUVELLES.update({   # 3.3.2.3.4 : incitations dans le secteur public (22 décembre 2026, 11 h 02)
+    'Dafny2005': {'type': 'article', 'author': 'Dafny, Leemore S.', 'year': '2005', 'title': 'How Do Hospitals Respond to Price Changes?', 'journal': 'American Economic Review', 'volume': '95', 'number': '5', 'pages': '1525--1547', 'doi': '10.1257/000282805775014236'},
+    'PropperEtAl2010': {'type': 'article', 'author': 'Propper, Carol and Sutton, Matt and Whitnall, Carolyn and Windmeijer, Frank', 'year': '2010', 'title': 'Incentives and Targets in Hospital Care: Evidence from a Natural Experiment', 'journal': 'Journal of Public Economics', 'volume': '94', 'number': '3-4', 'pages': '318--335', 'doi': '10.1016/j.jpubeco.2010.01.002'},
+    'JacobLevitt2003': {'type': 'article', 'author': 'Jacob, Brian A. and Levitt, Steven D.', 'year': '2003', 'title': 'Rotten Apples: An Investigation of the Prevalence and Predictors of Teacher Cheating', 'journal': 'The Quarterly Journal of Economics', 'volume': '118', 'number': '3', 'pages': '843--877', 'doi': '10.1162/00335530360698441'},
+    'BandieraEtAl2021': {'type': 'article', 'author': 'Bandiera, Oriana and Best, Michael Carlos and Khan, Adnan Qadir and Prat, Andrea', 'year': '2021', 'title': 'The Allocation of Authority in Organizations: A Field Experiment with Bureaucrats', 'journal': 'The Quarterly Journal of Economics', 'volume': '136', 'number': '4', 'pages': '2195--2242', 'doi': '10.1093/qje/qjab029'},
+    'CourComptes2026Performance': {'type': 'misc', 'author': '{Cour des comptes}', 'year': '2026', 'title': 'La rémunération à la performance des agents de l’État. Exercices 2014-2024', 'howpublished': 'Communication à la commission des finances du Sénat, février 2026',
+        'note': '\\url{https://www.ccomptes.fr/sites/default/files/2026-02/20260218-Remuneration-a%20la-performance-des%20agents-de-l-Etat_0.pdf}'},
+    'Nougein2026': {'type': 'techreport', 'author': 'Nougein, Claude', 'year': '2026', 'title': 'Rapport d’information pour suite à donner à l’enquête de la Cour des comptes sur la rémunération à la performance des agents de l’État', 'institution': 'Sénat, commission des finances', 'number': '421 (2025-2026)',
+        'note': '\\url{https://www.senat.fr/rap/r25-421/r25-421_mono.html}'},
+    'DSS2025Annexe6': {'type': 'misc', 'author': '{Direction de la sécurité sociale}', 'year': '2025', 'title': 'Annexe 6 : situation financière des établissements de santé et des établissements et services sociaux et médico-sociaux', 'howpublished': 'Projet de loi de financement de la sécurité sociale pour 2026',
+        'note': '\\url{https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/PLFSS/2026/PLFSS2026-Annexe6-2025-10-13_avec%20couverture.pdf}'},
+    'Gouvernement2026Article48': {'type': 'misc', 'author': '{Gouvernement français}', 'year': '2026', 'title': 'Rapport en application de l’article 48 de la loi organique relative aux lois de finances', 'howpublished': 'Préparation du projet de loi de finances pour 2027',
+        'note': '\\url{https://medias.amf.asso.fr/upload/files/33381.pdf}'},
+})
+
+NOUVELLES.update({   # 3.4.2.3.1 et 3.4.2.3.2 : différenciation et excès de capacité (22 décembre 2026, 11 h 15)
+    'Lancaster1966': {'type': 'article', 'author': 'Lancaster, Kelvin J.', 'year': '1966', 'title': 'A New Approach to Consumer Theory', 'journal': 'Journal of Political Economy', 'volume': '74', 'number': '2', 'pages': '132--157', 'doi': '10.1086/259131'},
+    'ShakedSutton1982': {'type': 'article', 'author': 'Shaked, Avner and Sutton, John', 'year': '1982', 'title': 'Relaxing Price Competition Through Product Differentiation', 'journal': 'The Review of Economic Studies', 'volume': '49', 'number': '1', 'pages': '3--13', 'doi': '10.2307/2297136'},
+    'IREP2026BUMP': {'type': 'misc', 'author': '{Institut de recherches et d’études publicitaires}', 'year': '2026', 'title': 'Baromètre unifié du marché publicitaire : bilan 2025 et prévisions 2026', 'howpublished': '12 mars 2026', 'note': '\\url{https://www.irep.asso.fr/wp-content/uploads/2026/03/PRESENTATION-BUMP-Annuel-2025-12-mars-2026.pdf}'},
+    'BronnenbergEtAl2015': {'type': 'article', 'author': 'Bronnenberg, Bart J. and Dubé, Jean-Pierre and Gentzkow, Matthew and Shapiro, Jesse M.', 'year': '2015', 'title': 'Do Pharmacists Buy Bayer? Informed Shoppers and the Brand Premium', 'journal': 'The Quarterly Journal of Economics', 'volume': '130', 'number': '4', 'pages': '1669--1726', 'note': '\\url{https://www.nber.org/papers/w20295}'},
+    'Hausman1996': {'type': 'incollection', 'author': 'Hausman, Jerry A.', 'year': '1996', 'title': 'Valuation of New Goods under Perfect and Imperfect Competition', 'booktitle': 'The Economics of New Goods', 'publisher': 'University of Chicago Press', 'address': 'Chicago', 'pages': '207--248', 'note': '\\url{https://www.nber.org/chapters/c6068.pdf}'},
+    'Schmalensee1978': {'type': 'article', 'author': 'Schmalensee, Richard', 'year': '1978', 'title': 'Entry Deterrence in the Ready-to-Eat Breakfast Cereal Industry', 'journal': 'The Bell Journal of Economics', 'volume': '9', 'number': '2', 'pages': '305--327', 'doi': '10.2307/3003584'},
+    'CDE2026Stations': {'type': 'misc', 'author': '{Connaissance des énergies}', 'year': '2026', 'title': 'Combien y a-t-il de stations-service en France ?', 'howpublished': 'Mis à jour le 20 juillet 2026', 'note': '\\url{https://www.connaissancedesenergies.org/questions-et-reponses-energies/combien-y-t-il-de-stations-service-en-france}'},
+    'HsiehMoretti2003': {'type': 'article', 'author': 'Hsieh, Chang-Tai and Moretti, Enrico', 'year': '2003', 'title': 'Can Free Entry Be Inefficient? Fixed Commissions and Social Waste in the Real Estate Industry', 'journal': 'Journal of Political Economy', 'volume': '111', 'number': '5', 'pages': '1076--1122', 'doi': '10.1086/376953'},
+    'MankiwWhinston1986': {'type': 'article', 'author': 'Mankiw, N. Gregory and Whinston, Michael D.', 'year': '1986', 'title': 'Free Entry and Social Inefficiency', 'journal': 'The RAND Journal of Economics', 'volume': '17', 'number': '1', 'pages': '48--58', 'doi': '10.2307/2555627'},
+    'BerryWaldfogel1999': {'type': 'article', 'author': 'Berry, Steven T. and Waldfogel, Joel', 'year': '1999', 'title': 'Free Entry and Social Inefficiency in Radio Broadcasting', 'journal': 'The RAND Journal of Economics', 'volume': '30', 'number': '3', 'pages': '397--420', 'note': '\\url{https://www.nber.org/papers/w5528}'},
+})
+
+NOUVELLES.update({   # figure 4.3 : courbe des taux à quatre dates (22 décembre 2026, 11 h 41)
+    'TEC2023': {'type': 'misc', 'author': '{Banque de France}', 'year': '2023', 'title': 'Indices obligataires au 29 décembre 2023', 'note': '\\url{https://www.banque-france.fr/fr/statistiques/taux-et-cours/indices-obligataires-quotidiens-29-dec-2023}'},
+    'TEC2024': {'type': 'misc', 'author': '{Banque de France}', 'year': '2024', 'title': 'Indices obligataires au 31 décembre 2024', 'note': '\\url{https://www.banque-france.fr/fr/statistiques/taux-et-cours/indices-obligataires-2024-12-31}'},
+    'TEC2026': {'type': 'misc', 'author': '{Banque de France}', 'year': '2026', 'title': 'Indices obligataires au 21 décembre 2026', 'note': '\\url{https://www.banque-france.fr/fr/statistiques/taux-et-cours/indices-obligataires-2026-12-21}'},
+})
+
+NOUVELLES.update({   # bloc DOUANES : corrigés des compositions d'inspecteur des douanes (22 décembre 2026)
+    'Baldwin1969': {'type': 'article', 'author': 'Baldwin, Robert E.', 'year': '1969', 'title': 'The Case against Infant-Industry Tariff Protection', 'journal': 'Journal of Political Economy', 'volume': '77', 'number': '3', 'pages': '295--305'},
+    'BDF2026TauxNegatifs': {'type': 'misc', 'author': '{Banque de France}', 'year': '2026', 'title': 'Les taux d’intérêt négatifs', 'howpublished': 'Mis à jour le 24 septembre 2026', 'note': '\\url{https://www.banque-france.fr/fr/publications-et-statistiques/publications/les-taux-dinteret-negatifs}'},
+    'AbadiBrunnermeierKoby2023': {'type': 'article', 'author': 'Abadi, Joseph and Brunnermeier, Markus and Koby, Yann', 'year': '2023', 'title': 'The Reversal Interest Rate', 'journal': 'American Economic Review', 'volume': '113', 'number': '8', 'pages': '2084--2120', 'doi': '10.1257/aer.20190150'},
+    'Okun1975': {'type': 'book', 'author': 'Okun, Arthur M.', 'year': '1975', 'title': 'Equality and Efficiency: The Big Tradeoff', 'publisher': 'Brookings Institution', 'address': 'Washington'},
+    'OstryBergTsangarides2014': {'type': 'techreport', 'author': 'Ostry, Jonathan D. and Berg, Andrew and Tsangarides, Charalambos G.', 'year': '2014', 'title': 'Redistribution, Inequality, and Growth', 'institution': 'Fonds monétaire international', 'number': 'IMF Staff Discussion Note 14/02', 'doi': '10.5089/9781484352076.006'},
+    'Cingano2014': {'type': 'techreport', 'author': 'Cingano, Federico', 'year': '2014', 'title': 'Trends in Income Inequality and its Impact on Economic Growth', 'institution': 'OCDE', 'number': 'OECD Social, Employment and Migration Working Papers, n° 163', 'doi': '10.1787/5jxrjncwxv6j-en'},
+    'GalorZeira1993': {'type': 'article', 'author': 'Galor, Oded and Zeira, Joseph', 'year': '1993', 'title': 'Income Distribution and Macroeconomics', 'journal': 'The Review of Economic Studies', 'volume': '60', 'number': '1', 'pages': '35--52'},
+    'Krippner2005': {'type': 'article', 'author': 'Krippner, Greta R.', 'year': '2005', 'title': 'The Financialization of the American Economy', 'journal': 'Socio-Economic Review', 'volume': '3', 'number': '2', 'pages': '173--208', 'doi': '10.1093/SER/mwi008'},
+})
+
+NOUVELLES.update({   # corrigés DGCCRF 2018 à 2025, IFP et CFP 2026 (22 décembre 2026)
+    'BloomEtAl2025Brexit': {'type': 'techreport', 'author': 'Bloom, Nicholas and Bunn, Philip and Mizen, Paul and Smietanka, Pawel and Thwaites, Gregory', 'year': '2025', 'title': 'The Economic Impact of Brexit', 'institution': 'National Bureau of Economic Research', 'number': 'NBER Working Paper n° 34459', 'doi': '10.3386/w34459'},
+    'GunnellaEtAl2025': {'type': 'misc', 'author': 'Gunnella, Vanessa and Stamato, Giovanni and Kobayashi, Alicja', 'year': '2025', 'title': 'The implications of US-China trade tensions for the euro area: lessons from the tariffs imposed by the first Trump Administration', 'howpublished': 'ECB Economic Bulletin, n° 3/2025', 'note': '\\url{https://www.ecb.europa.eu/press/economic-bulletin/focus/2025/html/ecb.ebbox202503_02~b2916b44db.en.html}'},
+    'BoeckelmannEtAl2025': {'type': 'misc', 'author': 'Boeckelmann, Lukas and Emter, Lorenz and Gunnella, Vanessa and Klieber, Karin and Spital, Tajda', 'year': '2025', 'title': 'China-US trade tensions could bring more Chinese exports and lower prices to Europe', 'howpublished': 'The ECB Blog, 30 juillet 2025', 'note': '\\url{https://www.ecb.europa.eu/press/blog/date/2025/html/ecb.blog20250730~833a22650e.en.html}'},
+    'LeRouxSpital2026': {'type': 'misc', 'author': 'Le Roux, Julien and Spital, Tajda', 'year': '2026', 'title': 'Global trade redirection: tracking the role of trade diversion from US tariffs in Chinese export developments', 'howpublished': 'ECB Economic Bulletin, n° 1/2026', 'note': '\\url{https://www.ecb.europa.eu/press/economic-bulletin/focus/2026/html/ecb.ebbox202601_01~fde39c8d00.en.html}'},
+    'Kuznets1955': {'type': 'article', 'author': 'Kuznets, Simon', 'year': '1955', 'title': 'Economic Growth and Income Inequality', 'journal': 'American Economic Review', 'volume': '45', 'number': '1', 'pages': '1--28'},
+    'DollarKraay2002': {'type': 'article', 'author': 'Dollar, David and Kraay, Aart', 'year': '2002', 'title': 'Growth Is Good for the Poor', 'journal': 'Journal of Economic Growth', 'volume': '7', 'number': '3', 'pages': '195--225'},
+    'DevulderZuber2024': {'type': 'article', 'author': 'Devulder, Antoine and Zuber, Thomas', 'year': '2024', 'title': 'Comment expliquer les pertes de productivité observées en France depuis la période pré-Covid ?', 'journal': 'Bulletin de la Banque de France', 'volume': '251', 'number': '1', 'note': '\\url{https://www.banque-france.fr/system/files/2024-03/BDF251_1_Pertes_productivite.pdf}'},
+    'Creti2021': {'type': 'misc', 'author': 'Créti, Anna', 'year': '2021', 'title': 'Il est fallacieux de reprocher au marché la hausse actuelle des prix de l’électricité', 'howpublished': 'Le Monde, 15 octobre 2021', 'note': '\\url{https://www.lemonde.fr/idees/article/2021/10/15/il-est-fallacieux-de-reprocher-au-marche-la-hausse-actuelle-des-prix-de-l-electricite_6098518_3232.html}'},
+    'Fouquet2022': {'type': 'misc', 'author': 'Fouquet, Claude', 'year': '2022', 'title': 'L’envolée des importations d’électricité fait plonger le déficit commercial de la France', 'howpublished': 'Les Échos, 8 novembre 2022', 'note': '\\url{https://www.lesechos.fr/economie-france/conjoncture/lenvolee-des-importations-denergie-fait-plonger-le-deficit-commercial-de-la-france-1876809}'},
 })

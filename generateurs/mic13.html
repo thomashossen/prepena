@@ -767,12 +767,12 @@ const GEN = {
     if (niv === '2') {
       S.push(boite('1. Le paramètre de Pareto',
         `<p>Pour une loi de Pareto de paramètre $a > 1$ au-delà du seuil $\\bar z$, de densité $f(z) = \\frac{a\\bar z^{a}}{z^{a + 1}}$, le revenu moyen vaut :</p>`
-        + formule(`z_{m} = \\int_{\\bar z}^{+\\infty} z\\,\\frac{a\\bar z^{a}}{z^{a + 1}}\\,\\mathrm{d}z = \\frac{a}{a - 1}\\,\\bar z, \\qquad \\text{d'où}\\quad \\frac{z_{m}}{z_{m} - \\bar z} = a`)
+        + formule(`z_{m} = \\displaystyle\\int_{\\bar z}^{+\\infty} z\\,\\frac{a\\bar z^{a}}{z^{a + 1}}\\,\\mathrm{d}z = \\frac{a}{a - 1}\\,\\bar z, \\qquad \\text{d'où}\\quad \\frac{z_{m}}{z_{m} - \\bar z} = a`)
         + `<p>Le rapport ne dépend pas du seuil : au-dessus de tout seuil, le revenu moyen est le même multiple du seuil. Ici, $a = \\frac{${zm}}{${zm} - ${zb}} = ${texN(a, 2)}$.</p>`));
     } else {
       S.push(boite('1. Le revenu moyen au-dessus du seuil',
         `<p>Pour une loi de Pareto de paramètre $a > 1$ au-delà du seuil $\\bar z$, de densité $f(z) = \\frac{a\\bar z^{a}}{z^{a + 1}}$ :</p>`
-        + formule(`z_{m} = \\int_{\\bar z}^{+\\infty} z\\,\\frac{a\\bar z^{a}}{z^{a + 1}}\\,\\mathrm{d}z = a\\bar z^{a}\\left[\\frac{z^{1 - a}}{1 - a}\\right]_{\\bar z}^{+\\infty} = \\frac{a}{a - 1}\\,\\bar z = \\frac{${texN(a, 1)}}{${texN(a - 1, 1)}}\\times ${zb} = ${texN(zm, 0)}`)
+        + formule(`z_{m} = \\displaystyle\\int_{\\bar z}^{+\\infty} z\\,\\frac{a\\bar z^{a}}{z^{a + 1}}\\,\\mathrm{d}z = a\\bar z^{a}\\left[\\frac{z^{1 - a}}{1 - a}\\right]_{\\bar z}^{+\\infty} = \\frac{a}{a - 1}\\,\\bar z = \\frac{${texN(a, 1)}}{${texN(a - 1, 1)}}\\times ${zb} = ${texN(zm, 0)}`)
         + `<p>soit ${numN(zm, 0)} milliers d’euros, l’intégrale convergeant parce que $a > 1$.</p>`));
     }
     const mec = N * (zm - zb) * 0.01, comp = N * t0 * e * zm * 0.01 / (1 - t0);

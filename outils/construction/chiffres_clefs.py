@@ -288,8 +288,8 @@ ch('fp', 'Dépenses fiscales', r'106~Md€', r'2025 : 105.6~milliards d’euros,
 ch('croissance', 'Consommation des ménages et pouvoir d’achat par unité de consommation', r'+0.4~\% et −0.7~\%', r'2025, en volume',
    r"La consommation des ménages n'augmente que de 0.4~\%{} en volume en 2025, alors que le pouvoir d'achat du revenu disponible brut par unité de consommation recule de 0.7~\%, selon \cite{INSEE2026ComptesNation}.",
    '5.1.3.3')
-ch('croissance', 'Structure de la valeur ajoutée', r'56~\%{} pour les services marchands', r'2023 : services non marchands 21.2~\%, industrie 14.9~\%, construction 5.6~\%, agriculture 1.9~\%',
-   r"En 2023, les services principalement marchands représentaient 56.3~\%{} de la valeur ajoutée, les services non marchands 21.2~\%, l'industrie 14.9~\%, la construction 5.6~\%{} et l'agriculture 1.9~\%, d'après l'\cite{INSEE2023b}.",
+ch('croissance', 'Structure de la valeur ajoutée', r'58~\%{} pour les services marchands', r'2025 : services non marchands 21.8~\%, industrie 13.5~\%, construction 5.6~\%, agriculture 1.6~\%',
+   r"En 2025, les services principalement marchands représentaient 57.7~\%{} de la valeur ajoutée, les services non marchands 21.8~\%, l'industrie 13.5~\%, la construction 5.6~\%{} et l'agriculture 1.6~\%, d'après l'\cite{INSEE2026VABranche}.",
    '2.1.3.1', True)
 ch('croissance', 'Poids de l’Île-de-France', r'31~\%{} du PIB', r'pour 19~\%{} de la population ; 860~milliards d’euros en 2023, 69~300~euros par habitant',
    r"L'Île-de-France concentre environ 31~\%{} du PIB national pour 19~\%{} de la population, avec un PIB par habitant de 69~300~euros en 2023, près du double de celui du reste de la métropole, selon l'\cite{INSEE2026IDF}.",

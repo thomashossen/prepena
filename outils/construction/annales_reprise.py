@@ -134,6 +134,22 @@ def rendre(blocs):
     return ''.join(h), plan
 
 
+_REDITE = re.compile(r"(?P<art>\b(?:l’|L’|la |La |le |Le )|)(?P<nom>[A-ZÀ-Ý][\wÀ-ÿ’ -]{3,60}?)(?=(?P<suite>,? [^.!?]{0,40}?\b(?:a|ont|revendique|rendait|réunit)\b))(?P<mil>[^.!?()]*?|[^.!?]*?),? (?:selon|d’après) (?:l’|la |le |les )?(?P=nom) \((?P<an>\d{4}[a-z]?)\)")
+
+
+def sans_redite(t):
+    """« la Commission européenne a infligé …, selon la Commission européenne (2025) » : l'année passe à la première mention."""
+    if not isinstance(t, str):
+        return t
+    phrases = re.split(r'(?<=[.!?])(\s+)(?=[A-ZÀ-Ý])', t)
+    for i in range(0, len(phrases), 2):
+        m = _REDITE.search(phrases[i])
+        if m and m.group('nom') + ' (' not in phrases[i][:m.start('an') - 2 - len(m.group('nom'))]:
+            p_ = phrases[i]
+            phrases[i] = p_[:m.end('nom')] + f" ({m.group('an')})" + m.group('mil') + p_[m.end():]
+    return ''.join(phrases)
+
+
 def appliquer(d):
     n = 0
     anciennes = _anciennes_refs(d)
@@ -142,7 +158,7 @@ def appliquer(d):
             r = REPRISE.get(f"{e['id']}#{s['n']}") or REPRISE.get(f"{e['concours']}|{norm(s['titre'])}")
             if not r:
                 continue
-            s['corrige'], s['plan'] = rendre(r['p'])
+            s['corrige'], s['plan'] = rendre([sans_redite(b) for b in r['p']])
             s['refs'] = [_resoudre(x, anciennes) for x in r['refs']]
             s['repris'] = True
             n += 1
@@ -158,5 +174,8 @@ import annales_reprise_gestion  # noqa: E402,F401
 import annales_reprise_dgddi  # noqa: E402,F401
 import annales_reprise_dh  # noqa: E402,F401
 import annales_reprise_notes  # noqa: E402,F401
+import annales_reprise_aam  # noqa: E402,F401
+import annales_reprise_douanes  # noqa: E402,F401
+import annales_reprise_questions  # noqa: E402,F401
 import annales_renfort  # noqa: E402  (lot C3 : renforcement des corrigés)
 annales_renfort.appliquer()

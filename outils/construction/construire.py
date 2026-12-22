@@ -59,6 +59,13 @@ def main():
             print('INTEGRATION', x_)
     import json as _json
     _json.dump(j_int, open('/tmp/integration_cites.json', 'w'), ensure_ascii=False, indent=0)
+    for a_, _b in integration_cites.SPECIAUX:
+        if a_ not in integration_cites.SPECIAUX_VUS:
+            print('INTEGRATION spécial sans occurrence :', a_[:110])
+    import redites_main
+    for a_ in redites_main.manquants():
+        print('INTEGRATION redite sans occurrence :', str(a_)[:110])
+    _json.dump(integration_cites.ORPHELINES, open('/tmp/orphelines.json', 'w'), ensure_ascii=False, indent=0)
     if os.environ.get('PREPENA_DUMP'):
         import pickle as _pk
         _pk.dump(arbres, open(os.environ['PREPENA_DUMP'], 'wb'))

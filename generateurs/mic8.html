@@ -808,7 +808,7 @@ const GEN = {
       const SCb = Qb * (pmax - pb) - Qb * Qb / (2 * b), SPb = Qb * Qb / (2 * dd), PSb = (Q - Qb) * (PDQb - pb) / 2, L = Qb * (Db - Qb) / (2 * b);
       S.push(boite('5. Le prix plafond',
         `<p>Au prix de ${pb} euros, les producteurs n’offrent que $S(${pb}) = ${Qb}$ unités, alors que les consommateurs en demandent $D(${pb}) = ${Db}$ : la pénurie atteint ${Db - Qb} unités, et la quantité échangée est fixée par l’offre. Si les ${Qb} unités vont aux acheteurs qui les valorisent le plus, le dernier servi est prêt à payer $${texN(PDQb, 2)}$ euros :</p>`
-        + formule(`SC = \\int_{0}^{${Qb}}\\left(${b === 1 ? a + ' - q' : '\\frac{' + a + ' - q}{' + b + '}'} - ${pb}\\right)\\mathrm{d}q = ${texN(SCb, 2)}, \\quad SP = ${texN(SPb, 2)}, \\quad PS = \\frac{1}{2}(${Q} - ${Qb})(${texN(PDQb, 2)} - ${pb}) = ${texN(PSb, 2)}`)
+        + formule(`SC = \\displaystyle\\int_{0}^{${Qb}}\\left(${b === 1 ? a + ' - q' : '\\frac{' + a + ' - q}{' + b + '}'} - ${pb}\\right)\\mathrm{d}q = ${texN(SCb, 2)}, \\quad SP = ${texN(SPb, 2)}, \\quad PS = \\frac{1}{2}(${Q} - ${Qb})(${texN(PDQb, 2)} - ${pb}) = ${texN(PSb, 2)}`)
         + `<p>Les consommateurs servis gagnent au plafond, mais la baisse des quantités réduit le surplus total de ${numN(PSb, 2)}.</p>`));
       S.push(boite('6. Le coût du rationnement aléatoire',
         `<p>Les acheteurs prêts à payer ${pb} euros ont des valorisations uniformément réparties entre ${pb} et ${numN(pmax, 2)} : une unité attribuée au hasard a une valeur moyenne de $\\frac{${pb} + ${texN(pmax, 2)}}{2} = ${texN((pb + pmax) / 2, 2)}$, alors que les ${Qb} acheteurs qui la valorisent le plus en tirent en moyenne $${texN(pmax - Qb / (2 * b), 2)}$. La perte supplémentaire vaut :</p>`

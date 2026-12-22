@@ -64,7 +64,6 @@ main { background: #fff; }
 
 /* Tableaux et encadrés internes */
 table th, .dtable th, .rtable th { background: #F1EBDF !important; color: #1D1B18 !important; font-family: 'Public Sans', sans-serif !important; }
-.dtable tr:nth-child(even) td, table tr:nth-child(even) td { background: #fbfbfc !important; }
 .dtable th, .dtable td, table th, table td { border-color: #D9D2C3 !important; }
 .persp-box, .info-block, .calc-box, .aide { background: #F1EBDF !important; border-color: #D9D2C3 !important; border-left-color: #8A1E2C !important; }
 .mh { background: #F8F5EE !important; color: #1D1B18 !important; border-bottom: 1px solid #D9D2C3; }
@@ -162,7 +161,6 @@ html.kit-embed .questions ol ol > li::before, html.kit-embed .st ol ol > li::bef
 html.kit-embed .dtable, html.kit-embed .dtable th, html.kit-embed .dtable td, html.kit-embed .dtable .num, html.kit-embed .dtable code { font-family: 'Public Sans', sans-serif !important; font-variant-numeric: tabular-nums; }
 html.kit-embed .dtable th, html.kit-embed .dtable td { font-size: 14px !important; line-height: 22px !important; padding: 6px 12px !important; border: 0 !important; border-bottom: 1px solid #D9D2C3 !important; background: #F8F5EE !important; }
 html.kit-embed .dtable tr:first-child th { border-bottom: 1px solid #1D1B18 !important; font-weight: 600 !important; }
-html.kit-embed .dtable tr:nth-child(even) td { background: #F8F5EE !important; }
 html.kit-embed .dtable caption { caption-side: bottom; font-family: 'Public Sans', sans-serif !important; font-style: normal !important; font-size: 13.5px !important; line-height: 21px !important; color: #5E584F !important; text-align: left; padding-top: 10px; }
 
 /* extraits de tables statistiques dans les corrigés : sans bandeau brun, aux couleurs du site */
@@ -242,15 +240,26 @@ main .card-body > p[style*="font-weight:600"], main .card-body > p[style*="font-
 /* encadré de conclusion : étiquette et phrase-clef comme les encadrés du site */
 main .verdict-box .v-title { font-family: 'Public Sans', sans-serif !important; font-size: 12px !important; font-weight: 700 !important; letter-spacing: .08em; text-transform: uppercase; color: #8A1E2C !important; line-height: 1.4 !important; }
 main .verdict-box .v-main { display: block; font-family: 'Public Sans', sans-serif !important; font-size: 18px !important; font-weight: 600 !important; line-height: 1.4 !important; color: #8A1E2C !important; margin: .3rem 0 .4rem; }
-/* tableaux : Public Sans 14,5 px, comme les tableaux du cours */
-main table th, main table td, html.kit-embed main table th, html.kit-embed main table td
-{ font-family: 'Public Sans', sans-serif !important; font-size: 14.5px !important; line-height: 1.4 !important; }
+/* tableaux : même présentation que ceux du cours (.tableau de site.css) : corps 13,5 px, interligne 1,4, marges de cellule 5 px et 9 px,
+   largeur du contenu, tableau centré, filets fins, en-têtes centrés (demande de l'auteur, 22 décembre 2026, 11 h 59) */
+:root:root:root body main table { width: auto !important; min-width: 0 !important; max-width: none; margin-left: auto !important; margin-right: auto !important; border-collapse: collapse !important; background: #FFFDF8; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+:root:root:root body main table :is(th, td)
+{ font-family: 'Public Sans', sans-serif !important; font-size: 13.5px !important; line-height: 1.4 !important; padding: 5px 9px !important; border: 1px solid #D9D2C3 !important; letter-spacing: normal !important; text-transform: none !important; height: auto !important; }
+:root:root:root body main table :is(th, td)[style*="padding-left"] { padding-left: 22px !important; }
+:root:root:root body main table thead th { text-align: center !important; vertical-align: bottom !important; font-weight: 600 !important; }
+:root:root:root body main table :is(th, td) :is(p, div) { margin-top: 0; margin-bottom: 0; }
+:root:root:root body main table td { font-variant-numeric: tabular-nums; }
+:root:root:root body main .data-table tbody td:first-child:not([style*="font-weight"]) { font-weight: 400 !important; }
+:root:root:root body main table caption { caption-side: bottom; font-family: 'Public Sans', sans-serif !important; font-size: 14px !important; letter-spacing: normal !important; text-transform: none !important; color: #5E584F !important; text-align: center !important; padding: 10px 0 0 !important; }
+:root:root:root body main table tr:not(.total-row):not(.total) > td.txt-left:not([style*="font-weight"]) { font-weight: 400 !important; }
 main table td strong, main table th strong { font-family: inherit !important; }
 /* formules MathJax dans les tableaux : chiffres, opérateurs et texte dans la police du tableau (tableau homogène) */
 main table mjx-container :is(mjx-mn:not(mjx-sqrt mjx-mn), mjx-mtext, mjx-mo:not(.mjx-sop):not(.mjx-lop):not(mjx-surd > *)) > mjx-c,
 main table mjx-container mjx-mi > mjx-c { font-family: 'Public Sans', sans-serif !important; }
-main table mjx-container :is(mjx-mn:not(mjx-sqrt mjx-mn), mjx-mtext, mjx-mo:not(.mjx-sop):not(.mjx-lop):not(mjx-surd > *), mjx-mi) > mjx-c::before
+main table mjx-container :is(mjx-mn:not(mjx-sqrt mjx-mn), mjx-mtext, mjx-mo:not(.mjx-sop):not(.mjx-lop):not(mjx-surd > *), mjx-mi) > mjx-c:not(mjx-msubsup > mjx-script *)::before
 { font-family: 'Public Sans', sans-serif !important; display: inline !important; width: auto !important; padding: 0 !important; }
+/* indice et exposant superposés (a_1^A) : la hauteur des signes, donnée par la marge de MathJax, sépare les deux ; elle est gardée */
+main table mjx-container mjx-msubsup > mjx-script mjx-c::before { font-family: 'Public Sans', sans-serif !important; }
 main table mjx-container mjx-mi > mjx-c { font-style: italic; }
 main table mjx-container[jax="CHTML"] { font-size: 100% !important; }
 /* graphiques des corrigés : axes et légendes en Public Sans, comme les figures du cours */
@@ -414,7 +423,6 @@ html.kit-plein .dtable th, html.kit-plein .dtable td { font-size: 14px !importan
 
 html.kit-plein .dtable tr:first-child th { border-bottom: 1px solid #1D1B18 !important; font-weight: 600 !important; }
 
-html.kit-plein .dtable tr:nth-child(even) td { background: #F8F5EE !important; }
 
 html.kit-plein .dtable caption { caption-side: bottom; font-family: 'Public Sans', sans-serif !important; font-style: normal !important; font-size: 13.5px !important; line-height: 21px !important; color: #5E584F !important; text-align: left; padding-top: 10px; }
 
@@ -427,10 +435,6 @@ html .calc-box, html .method-box, html .aide, html.kit-plein .calc-box, html.kit
 html .calc-box, html.kit-plein .calc-box, html .sol-card .calc-box { padding: 0 !important; margin: 0 0 1.6rem !important; }
 
 html .method-box, html.kit-plein .method-box { border-left: 3px solid #8A1E2C !important; padding: 2px 0 2px 1.1rem !important; margin: 0 0 1.8rem !important; }
-
-/* tableaux : Public Sans 14,5 px, comme les tableaux du cours */
-main table th, main table td, html.kit-plein main table th, html.kit-plein main table td
-{ font-family: 'Public Sans', sans-serif !important; font-size: 14.5px !important; line-height: 1.4 !important; }
 
 /* --- Prép'ENA : barre de réglages allégée (paramètres repliés, numéro redondant masqué) --- */
 html header .ctrls, html.kit-plein body header .ctrls { background: transparent !important; border: 0 !important; border-bottom: 1px solid #D9D2C3 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 0 12px !important; gap: 8px 14px !important; }
@@ -499,3 +503,5 @@ html header .ctrls, html.kit-plein body header .ctrls { background: transparent 
 /* numéros des corrigés : mêmes pastilles que l'énoncé */
 :root:root body .kt .rn { background: #8A1E2C !important; color: #fff !important; }
 :root:root body .kt .rl, :root:root:root body .kt .rl { color: #8A1E2C !important; border-color: #8A1E2C !important; }
+
+table tbody tr:nth-child(even):not([style*="background"]) { background: transparent !important; }
