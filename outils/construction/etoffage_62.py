@@ -78,6 +78,6 @@ CPTPP&Onze pays riverains du Pacifique, rejoints par le Royaume-Uni&Fin 2018&Acc
 Mercosur&Argentine, Brésil, Paraguay, Uruguay, Bolivie depuis 2024&1991&Union douanière imparfaite\\
 ZLECAf&Quasi-totalité des membres de l'Union africaine&Mai 2019&Zone de libre-échange, la plus vaste par le nombre de pays\\\hline
 \end{tabular}}
-\caption{Les grands accords régionaux présentés dans cette page; les sources figurent dans le texte}
+\caption{Les grands accords régionaux}
 \end{table}
 """))

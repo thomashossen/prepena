@@ -185,3 +185,5 @@ import annales_reprise_gea_off  # noqa: E402,F401
 import annales_reprise_an_off  # noqa: E402,F401
 import annales_renfort  # noqa: E402  (lot C3 : renforcement des corrigés)
 annales_renfort.appliquer()
+import annales_niveaux  # noqa: E402  (une longueur par épreuve, 22 décembre 2026)
+annales_niveaux.appliquer()

@@ -861,7 +861,7 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
             for s in e['sujets']:
                 s['intitule'] = s['titre'].split('. ', 1)[-1]
         if e['id'] == 'ifp-officiel-2026':
-            e['duree'], e['coef'], e['label'] = 2.5, 3, 'Concours 2026'
+            e['duree'], e['coef'], e['label'] = 2.5, 3, 'Session 2026'
             e['consigne'] = ['Analyse économique, questions à réponses courtes. Les quatre questions doivent être traitées, dans l’ordre choisi par le candidat, en 20 lignes au maximum chacune.']
     for f_ in SUPPRIMEES:
         if os.path.exists(os.path.join(base, 'annales', f_ + '.html')):

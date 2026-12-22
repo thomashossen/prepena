@@ -42,7 +42,7 @@ La zone euro a ensuite traversé deux chocs communs plutôt qu'asymétriques, la
 def ajouter_regle_ch6(AJOUTS, FUSIONS):
     """Règle des trois à quatre paragraphes par titre du chapitre 6 (demande de l'auteur du 21 décembre 2026, 23 h 43),
     contrôlée par verif_paragraphes.py : regroupement des parties à cinq paragraphes, étoffage de la courbe en J."""
-    FUSIONS.append(('6.1.3.2', "Le modèle de Melitz", [[3, 4]]))
+    FUSIONS.append(('6.1.3.2', "Le modèle de Melitz", [[2, 3]]))
     FUSIONS.append(('6.1.3.3', "L’équation de gravité", [[1, 2]]))
     FUSIONS.append(('6.2.1.1', "Le droit de douane dans un petit pays", [[3, 4]]))
     AJOUTS.append(('6.3.1.3', "La courbe en J", 'fin', r"""

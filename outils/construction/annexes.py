@@ -27,6 +27,15 @@ AMBIGUS = {
 
 
 
+def naissance(dates):
+    """Année de naissance tirée de « 1723-1790 », « né en 1943 » ou « v. 430-v. 355 av. J.-C. » (négative)."""
+    m = re.search(r'\d{3,4}', dates)
+    if not m:
+        raise ValueError(f'auteur sans année de naissance : {dates}')
+    n = int(m[0])
+    return -n if 'av.' in dates or 'avant' in dates else n
+
+
 def _de(nom):
     """« de » ou « d’ » devant un prénom."""
     return 'd’' if re.match(r'[AEIOUÀÂÉÈÊÎÔ]|Yv|Henr|Herb', nom) else 'de '
@@ -185,6 +194,8 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
     auteurs = list(csv.DictReader(open(os.path.join(base, 'assets/portraits/portraits.csv'), encoding='utf-8')))
     for a in auteurs:
         a['nom'] = a['nom'].replace("'", '’')
+    # classement chronologique, par année de naissance, quel que soit l'ordre des lignes du fichier (23 décembre 2026)
+    auteurs.sort(key=lambda a: naissance(a['dates']))
     cites_par_page = {p['url']: p['cites'] for p in pages}
     cartes = []
     for a in auteurs:

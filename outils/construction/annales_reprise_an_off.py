@@ -57,7 +57,7 @@ SUJETS = [
         dict(titre='Décrivez puis expliquez la différence entre les évolutions de dispersion des salaires nets et des coûts salariaux en France à l’aide des graphiques ci-dessous et des modifications de cotisations sociales que vous connaissez', enonce=E2024, themes='travail inegalites', points='5'),
         dict(titre='Quels sont le coût, l’efficacité et les limites des dépenses fiscales en France ?', themes='budget etat', points='5'),
         dict(titre='Qu’apporte le compte général de l’État (CGE), annexé au projet de loi relative aux résultats de la gestion et portant approbation des comptes de l’année, à l’analyse de la situation des finances publiques ?', themes='budget', points='5')]),
-    (2025, '-senat', 'Sénat, concours 2025', ['Pour chaque question, la réponse ne doit pas dépasser trois pages.'], [
+    (2025, '-senat', 'Sénat, session 2025', ['Pour chaque question, la réponse ne doit pas dépasser trois pages.'], [
         dict(titre='L’intelligence artificielle est-elle source de gains de productivité ?', themes='numerique croissance', points='5'),
         dict(titre='La prévision des recettes publiques doit-elle évoluer ?', themes='budget', points='5'),
         dict(titre='Comment sortir des dispositifs de crise ?', themes='budget entreprise', points='5'),
