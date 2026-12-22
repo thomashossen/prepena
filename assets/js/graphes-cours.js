@@ -3365,6 +3365,413 @@
   };
 
   /* ---------- infobulles des figures redessinées (attribut data-info) ---------- */
+  /* ====================== section 1.4, mathématiques et statistiques (22 décembre 2026) ====================== */
+  var pc = function (x, d) { return fr(x, d === undefined ? 1 : d) + '\u00a0%'; };
+  function bloc(nom, val, apres) { return '<span><em>' + nom + '</em> <b>' + val + '</b>' + (apres || '') + '</span>'; }
+  function regime(t) { return '<span class="gc-regime">' + t + '</span>'; }
+  function phi(x) { return Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI); }
+  function PhiN(x) { var t = 1 / (1 + 0.2316419 * Math.abs(x)), q = phi(x) * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return x >= 0 ? 1 - q : q; }
+
+  /* ---------- une matrice 2 × 2 transforme le plan (1.4.1.1) ---------- */
+  G.matrice2 = function (zone, p) {
+    var cad = Cadre(zone), f = function (x) { return fr(x, 1); };
+    var v = cad.curseurs([
+      { k: 'a', lab: '$a$ (première ligne, première colonne)', min: -2, max: 2, step: 0.1, val: 1.5, f: f }, { k: 'b', lab: '$b$ (première ligne, seconde colonne)', min: -2, max: 2, step: 0.1, val: 0.5, f: f },
+      { k: 'c', lab: '$c$ (seconde ligne, première colonne)', min: -2, max: 2, step: 0.1, val: 0.4, f: f }, { k: 'd', lab: '$d$ (seconde ligne, seconde colonne)', min: -2, max: 2, step: 0.1, val: 1.2, f: f }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var R = Repere(cad.hote, { x0: -4, x1: 4, y0: -3, y1: 3, H: p.H || 430, lx: '$x', ly: '$y', aria: 'Image du carré unité par une matrice d’ordre deux' });
+      var D = v.a * v.d - v.b * v.c, P = [[0, 0], [v.a, v.c], [v.a + v.b, v.c + v.d], [v.b, v.d], [0, 0]];
+      el('path', { d: P.map(function (q, i) { return (i ? 'L' : 'M') + R.X(q[0]) + ' ' + R.Y(q[1]); }).join(' ') + 'Z', fill: D >= 0 ? C.s2 : C.s1, 'fill-opacity': 0.16, stroke: D >= 0 ? C.s2 : C.s1, 'stroke-width': 1.6 }, R.svg);
+      R.chemin([[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]], { stroke: C.gris, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' });
+      R.fleche(0, 0, v.a, v.c, C.s2, 2.4); R.fleche(0, 0, v.b, v.d, C.s3, 2.4);
+      R.etiquette(v.a, v.c, '($a$, $c$)', { dx: 8, dy: 16, col: C.s2, gras: true }); R.etiquette(v.b, v.d, '($b$, $d$)', { dx: 8, dy: -8, col: C.s3, gras: true });
+      cad.legende([{ nom: 'carré de départ', col: C.gris, tirets: true }, { nom: 'image de (1, 0), première colonne', col: C.s2 }, { nom: 'image de (0, 1), seconde colonne', col: C.s3 }]);
+      var reg = Math.abs(D) < 0.02 ? 'Le déterminant est nul : les deux colonnes sont proportionnelles, le carré est écrasé sur une droite et la matrice n’a pas d’inverse. Plusieurs points de départ ont la même image, on ne peut pas revenir en arrière.'
+        : 'L’aire du carré est multipliée par ' + fr(Math.abs(D), 2) + (D < 0 ? ', et l’image est retournée, puisque le déterminant est négatif.' : '.') + ' La matrice est inversible : la transformation inverse divise les aires par le même nombre.';
+      cad.cotes(bloc('Déterminant', fr(D, 2), ', soit ' + htmlMath('$a$ × $d$ − $b$ × $c')) + bloc('Trace', fr(v.a + v.d, 1)) + bloc('Rang', Math.abs(D) < 0.02 ? (v.a || v.b || v.c || v.d ? '1' : '0') : '2') + regime(reg + ' Les colonnes de la matrice sont les images des deux vecteurs de base.'));
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- puissances d'une matrice de transition : emploi et chômage (1.4.1.2) ---------- */
+  G.markov = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 's', lab: 'Probabilité de perdre son emploi dans le trimestre', min: 0.5, max: 10, step: 0.5, val: 2, f: function (x) { return pc(x); } },
+      { k: 'f', lab: 'Probabilité de retrouver un emploi dans le trimestre', min: 5, max: 60, step: 1, val: 22, f: function (x) { return pc(x, 0); } },
+      { k: 'u', lab: 'Taux de chômage de départ', min: 0, max: 40, step: 1, val: 20, f: function (x) { return pc(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var s = v.s / 100, f = v.f / 100, lam = 1 - s - f, us = 100 * s / (s + f), T = 24, U = function (u0) { var t = [], u = u0, i; for (i = 0; i <= T; i++) { t.push([i, u]); u = us + lam * (u - us); } return t; };
+      var hi = Math.max(12, Math.ceil(Math.max(v.u, us, 5) / 5) * 5 + 5), A = U(v.u), B = U(0);
+      var R = Repere(cad.hote, { x0: 0, x1: T, y0: 0, y1: hi, H: p.H || 380, lx: 'trimestres', ly: 'taux de chômage, en %', aria: 'Convergence du taux de chômage vers sa valeur stationnaire' });
+      R.segment(0, us, T, us, { stroke: C.gris, 'stroke-width': 1.4, 'stroke-dasharray': '6 5' }); R.etiquette(T, us, 'valeur stationnaire ' + pc(us), { anchor: 'end', dy: -8, col: C.gris });
+      R.chemin(B, { stroke: C.s2, 'stroke-width': 2.2 }); R.chemin(A, { stroke: C.s1, 'stroke-width': 2.6 });
+      A.forEach(function (q) { R.point(q[0], q[1], C.s1, 3.6); }); B.forEach(function (q) { R.point(q[0], q[1], C.s2, 3); });
+      cad.legende([{ nom: 'départ choisi', col: C.s1 }, { nom: 'départ sans aucun chômeur', col: C.s2 }]);
+      var demi = Math.log(0.5) / Math.log(Math.abs(lam));
+      cad.cotes(bloc('Valeurs propres', '1 et ' + fr(lam, 2)) + bloc('Taux stationnaire', pc(us), ', soit ' + htmlMath('$s$ / ($s$ + $f$)')) + bloc('Écart réduit de moitié en', fr(demi, 1) + ' trimestre' + (demi >= 2 ? 's' : ''))
+        + regime('À chaque période, l’écart avec le taux stationnaire est multiplié par la seconde valeur propre. Le point d’arrivée ne dépend pas du point de départ : il est donné par le vecteur propre associé à la valeur propre 1. Diagonaliser la matrice de transition revient à séparer ce qui dure de ce qui s’efface. Probabilités illustratives.'));
+      var L = function (t) { return function (x) { return t[Math.max(0, Math.min(T, Math.round(x)))][1]; }; };
+      R.survol([{ nom: 'départ choisi', f: L(A), col: C.s1, fv: function (y) { return pc(y); } }, { nom: 'départ sans chômeur', f: L(B), col: C.s2, fv: function (y) { return pc(y); } }], { pas: 1, fx: function (x) { return 'trimestre ' + Math.round(x); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- projection orthogonale sur une droite (1.4.1.3) ---------- */
+  G.projection = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'n', lab: 'Longueur du vecteur $y', min: 1, max: 5, step: 0.1, val: 4, f: function (x) { return fr(x, 1); } },
+      { k: 't', lab: 'Angle entre $y$ et la droite', min: 0, max: 90, step: 1, val: 40, f: function (x) { return fr(x, 0) + '°'; } },
+      { k: 'h', lab: 'Point essayé sur la droite', min: 0, max: 5, step: 0.05, val: 1.5, f: function (x) { return fr(x, 2); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var inc = 12 * Math.PI / 180, a = inc + v.t * Math.PI / 180, ux = Math.cos(inc), uy = Math.sin(inc), y1 = v.n * Math.cos(a), y2 = v.n * Math.sin(a), h = v.n * Math.cos(v.t * Math.PI / 180);
+      var larg = Math.min(720, Math.max(300, cad.hote.clientWidth || 640)), R = Repere(cad.hote, { x0: -1, x1: 6, y0: -0.6, y1: 5.2, H: Math.round(larg * 0.74), xt: false, yt: false, aria: 'Projection orthogonale d’un vecteur sur une droite' });
+      R.segment(-1, -uy / ux, 6, 6 * uy / ux, { stroke: C.axe, 'stroke-width': 1.6 });
+      R.segment(y1, y2, v.h * ux, v.h * uy, { stroke: C.s3, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }); R.point(v.h * ux, v.h * uy, C.s3, 5);
+      R.segment(y1, y2, h * ux, h * uy, { stroke: C.s1, 'stroke-width': 2.2 });
+      R.fleche(0, 0, y1, y2, C.encre, 2.4); R.fleche(0, 0, h * ux, h * uy, C.s2, 3);
+      R.etiquette(y1, y2, '$y', { dx: 8, dy: -4, gras: true }); R.etiquette(h * ux, h * uy, 'projection', { dy: 22, col: C.s2, gras: true, anchor: 'middle' });
+      var dp = v.n * Math.sin(v.t * Math.PI / 180), de = Math.sqrt(Math.pow(y1 - v.h * ux, 2) + Math.pow(y2 - v.h * uy, 2)), r2 = Math.pow(Math.cos(v.t * Math.PI / 180), 2);
+      cad.legende([{ nom: 'écart à la projection', col: C.s1 }, { nom: 'écart au point essayé', col: C.s3, tirets: true }]);
+      cad.cotes(bloc('Distance à la projection', fr(dp, 2)) + bloc('Distance au point essayé', fr(de, 2)) + bloc('Part de la longueur au carré expliquée', pc(100 * r2, 0))
+        + regime((Math.abs(v.h - h) < 0.06 ? 'Le point essayé est la projection : aucun autre point de la droite n’est plus proche de l’extrémité du vecteur.' : 'Le point essayé est plus éloigné que la projection. Le théorème de Pythagore l’explique : la distance au carré est augmentée du carré de l’écart entre les deux points.') + ' La régression linéaire fait la même chose avec un grand nombre d’observations. L’ajustement est la projection de la variable expliquée, et le coefficient de détermination est la part expliquée affichée ici.'));
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- croissance linéaire et croissance exponentielle (1.4.2.1) ---------- */
+  G.croissances = function (zone, p) {
+    var cad = Cadre(zone), ech = p.echelle || 'normale';
+    cad.choix('Échelle verticale', [['normale', 'Normale'], ['log', 'Logarithmique']], ech, function (x) { G.croissances(zone, { echelle: x }); });
+    var v = cad.curseurs([
+      { k: 'g', lab: 'Taux de croissance annuel', min: 0.5, max: 7, step: 0.1, val: 2, f: function (x) { return pc(x); } },
+      { k: 'k', lab: 'Hausse annuelle constante, en % du niveau initial', min: 0.5, max: 10, step: 0.1, val: 3, f: function (x) { return pc(x); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var T = 100, L = ech === 'log', e = function (t) { return 100 * Math.pow(1 + v.g / 100, t); }, l = function (t) { return 100 + v.k * t; }, m = Math.max(e(T), l(T)), tr = function (h) { return L ? function (t) { return Math.log(h(t)) / Math.LN10; } : h; };
+      var o = L ? { y0: 2, y1: Math.ceil(Math.log(m) / Math.LN10 * 2) / 2, yt: [2, 2.301, 2.699, 3, 3.301, 3.699, 4, 4.301, 4.699].filter(function (q) { return q <= Math.ceil(Math.log(m) / Math.LN10 * 2) / 2 + 0.001; }), fy: function (q) { return fr(Math.round(Math.pow(10, q) / 10) * 10, 0); } } : { y0: 0, y1: m * 1.05 };
+      var R = Repere(cad.hote, { x0: 0, x1: T, y0: o.y0, y1: o.y1, yt: o.yt, fy: o.fy, g: 58, H: p.H || 390, lx: 'années', ly: 'niveau, départ = 100', aria: 'Comparaison d’une croissance à taux constant et d’une hausse annuelle constante' });
+      R.courbe(tr(l), 0, T, { stroke: C.s2, 'stroke-width': 2.4 }); R.courbe(tr(e), 0, T, { stroke: C.s1, 'stroke-width': 2.8 });
+      var x = null, t; for (t = 1; t <= 400; t++) if (e(t - 1) <= l(t - 1) + 1e-9 && e(t) > l(t)) { x = t; break; }
+      if (x && x <= T && x > 1) R.guide(x, tr(e)(x), 'an ' + x, null);
+      cad.legende([{ nom: 'à taux constant (suite géométrique)', col: C.s1 }, { nom: 'à hausse constante (suite arithmétique)', col: C.s2 }]);
+      cad.cotes(bloc('Doublement à taux constant', fr(Math.log(2) / Math.log(1 + v.g / 100), 0) + ' ans', ' (règle de 70 : ' + fr(70 / v.g, 0) + ')') + bloc('Doublement à hausse constante', fr(100 / v.k, 0) + ' ans') + bloc('Au bout d’un siècle', '× ' + fr(e(100) / 100, 1), ' contre × ' + fr(l(100) / 100, 1))
+        + regime((x > 1 ? 'La croissance à taux constant part moins vite et dépasse l’autre à partir de l’année ' + x + '. ' : 'La croissance à taux constant l’emporte dès le début. ') + (L ? 'Sur une échelle logarithmique, elle devient une droite dont la pente est le taux de croissance : deux pays qui croissent au même rythme y dessinent deux droites parallèles.' : 'Sur une échelle normale, une croissance régulière donne l’illusion d’une accélération : passez à l’échelle logarithmique pour la voir disparaître.')));
+      R.survol([{ nom: 'à taux constant', f: tr(e), col: C.s1, fv: function (y) { return fr(L ? Math.pow(10, y) : y, 0); } }, { nom: 'à hausse constante', f: tr(l), col: C.s2, fv: function (y) { return fr(L ? Math.pow(10, y) : y, 0); } }], { pas: 1, fx: function (x) { return 'année ' + fr(x, 0); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- suite arithmético-géométrique : diagramme en escalier (1.4.2.2) ---------- */
+  G.escalier = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'a', lab: 'Coefficient $a', min: -1.2, max: 1.2, step: 0.05, val: 0.7, f: function (x) { return fr(x, 2); } },
+      { k: 'b', lab: 'Constante $b', min: 0, max: 60, step: 1, val: 30, f: function (x) { return fr(x, 0); } },
+      { k: 'u', lab: 'Premier terme $u_{0}', min: 0, max: 200, step: 5, val: 20, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var f = function (x) { return v.a * x + v.b; }, l = Math.abs(1 - v.a) > 1e-9 ? v.b / (1 - v.a) : null, S = [v.u], i, x = v.u, P = [[v.u, 0]];
+      for (i = 0; i < 24; i++) { P.push([x, f(x)], [f(x), f(x)]); x = f(x); S.push(x); if (Math.abs(x) > 1e4) break; }
+      var R = Repere(cad.hote, { x0: -20, x1: 200, y0: -20, y1: 200, H: p.H || 430, lx: '$u_{n}', ly: '$u_{n+1}', aria: 'Diagramme en escalier d’une suite arithmético-géométrique' });
+      R.segment(-20, -20, 200, 200, { stroke: C.gris, 'stroke-width': 1.4, 'stroke-dasharray': '6 5' }); R.courbe(f, -20, 200, { stroke: C.s2, 'stroke-width': 2.6 }, 2);
+      R.chemin(P, { stroke: C.s1, 'stroke-width': 1.8 }); R.point(v.u, 0, C.s1, 5); R.etiquette(v.u, 0, '$u_{0}', { dx: 8, dy: -8, col: C.s1, gras: true });
+      if (l !== null && l > -20 && l < 200) { R.point(l, l, C.encre, 6); R.etiquette(l, l, 'point fixe ' + fr(l, 1), { dx: 10, dy: 18, gras: true }); }
+      cad.legende([{ nom: '$u_{n+1}$ = $a u_{n}$ + $b', col: C.s2 }, { nom: 'première bissectrice', col: C.gris, tirets: true }, { nom: 'trajectoire', col: C.s1 }]);
+      var A = Math.abs(v.a), reg = A < 0.999 ? (v.a < 0 ? 'La suite converge en oscillant de part et d’autre du point fixe, puisque le coefficient est négatif.' : 'La suite converge de façon monotone vers le point fixe, quel que soit le premier terme.') + ' L’écart est multiplié par ' + fr(v.a, 2) + ' à chaque étape.'
+        : (A < 1.001 ? (v.a > 0 ? 'Avec un coefficient égal à 1, la suite est arithmétique : elle augmente de la constante à chaque étape et n’a pas de point fixe.' : 'Avec un coefficient égal à −1, la suite alterne sans fin entre deux valeurs.') : 'Le coefficient dépasse 1 en valeur absolue : la suite s’éloigne du point fixe, sauf si elle en part exactement.');
+      cad.cotes(bloc('Premiers termes', S.slice(0, 5).map(function (q) { return fr(q, 1); }).join(' ; ')) + (l !== null ? bloc('Point fixe', fr(l, 1), ', soit ' + htmlMath('$b$ / (1 − $a$)')) : '') + regime(reg + ' Le revenu dans le modèle du multiplicateur, un livret alimenté chaque année ou le stock d’un prêt remboursé par mensualités suivent ce type de suite.'));
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- valeur actuelle d'une rente (1.4.2.2) ---------- */
+  G.rente2 = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'r', lab: 'Taux d’actualisation', min: 0.5, max: 10, step: 0.1, val: 4, f: function (x) { return pc(x); } },
+      { k: 'g', lab: 'Croissance annuelle du versement', min: -2, max: 4, step: 0.1, val: 0, f: function (x) { return signe(x, 1) + '\u00a0%'; } },
+      { k: 'n', lab: 'Nombre d’années', min: 1, max: 60, step: 1, val: 30, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var q = (1 + v.g / 100) / (1 + v.r / 100), va = function (t) { return 100 * Math.pow(1 + v.g / 100, t - 1) / Math.pow(1 + v.r / 100, t); }, S = 0, t, no = function (t) { return 100 * Math.pow(1 + v.g / 100, t - 1); };
+      var hi = Math.max(110, no(60) * 1.05), R = Repere(cad.hote, { x0: 0, x1: 61, y0: 0, y1: hi, H: p.H || 380, lx: 'années', ly: 'versement, en euros', aria: 'Versements annuels et leur valeur actuelle' });
+      var w = Math.max(2, (R.X(1) - R.X(0)) * 0.7);
+      for (t = 1; t <= 60; t++) {
+        var on = t <= v.n; if (on) S += va(t);
+        el('rect', { x: R.X(t) - w / 2, y: R.Y(no(t)), width: w, height: R.Y(0) - R.Y(no(t)), fill: C.s3, 'fill-opacity': on ? 0.28 : 0.08 }, R.svg);
+        el('rect', { x: R.X(t) - w / 2, y: R.Y(va(t)), width: w, height: R.Y(0) - R.Y(va(t)), fill: C.s1, 'fill-opacity': on ? 0.9 : 0.15 }, R.svg);
+      }
+      cad.legende([{ nom: 'versement reçu', col: C.s3 }, { nom: 'sa valeur actuelle', col: C.s1 }]);
+      var inf = v.r > v.g + 0.01 ? 100 / ((v.r - v.g) / 100) : null, tot = 0; for (t = 1; t <= v.n; t++) tot += no(t);
+      cad.cotes(bloc('Somme versée', fr(tot, 0) + '\u00a0€') + bloc('Valeur actuelle', fr(S, 0) + '\u00a0€') + (inf ? bloc('Rente perpétuelle', fr(inf, 0) + '\u00a0€', ', soit le versement divisé par la différence des deux taux') : '')
+        + regime(q >= 1 ? 'Le versement augmente au moins aussi vite que le taux d’actualisation : la série ne converge pas et une rente perpétuelle n’aurait pas de valeur finie.' : 'Les valeurs actuelles forment une suite géométrique de raison ' + fr(q, 3) + ', dont la somme est finie. Les ' + v.n + ' premières années représentent ' + pc(100 * S / inf, 0) + ' de la valeur d’une rente perpétuelle : l’avenir lointain compte peu, d’autant moins que le taux est élevé.'));
+      R.survol([{ nom: 'versement', f: function (x) { return no(Math.max(1, Math.round(x))); }, col: C.s3, fv: function (y) { return fr(y, 0) + '\u00a0€'; } }, { nom: 'valeur actuelle', f: function (x) { return va(Math.max(1, Math.round(x))); }, col: C.s1, fv: function (y) { return fr(y, 1) + '\u00a0€'; } }], { pas: 1, fx: function (x) { return 'année ' + Math.max(1, Math.round(x)); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- de la sécante à la tangente (1.4.2.3) ---------- */
+  G.tangente = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'x', lab: 'Quantité produite $q', min: 0.5, max: 9, step: 0.1, val: 3, f: function (x) { return fr(x, 1); } },
+      { k: 'h', lab: 'Production supplémentaire $h', min: 0.01, max: 3, step: 0.01, val: 1.5, f: function (x) { return fr(x, 2); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var f = function (x) { return 20 + 12 * x - 2.4 * x * x + 0.2 * x * x * x; }, d = function (x) { return 12 - 4.8 * x + 0.6 * x * x; }, a = v.x, b = v.x + v.h, s = (f(b) - f(a)) / v.h, m = d(a), dd = -4.8 + 1.2 * a;
+      var R = Repere(cad.hote, { x0: 0, x1: 12, y0: 0, y1: 160, H: p.H || 400, lx: 'quantité $q', ly: 'coût total $C$($q$)', aria: 'Sécante et tangente à une courbe de coût' });
+      R.courbe(function (x) { return f(a) + s * (x - a); }, 0, 12, { stroke: C.s3, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }, 2); R.courbe(function (x) { return f(a) + m * (x - a); }, 0, 12, { stroke: C.s1, 'stroke-width': 2 }, 2);
+      R.courbe(f, 0, 12, { stroke: C.s2, 'stroke-width': 2.8 }); R.point(4, f(4), C.gris, 4.5, true); R.etiquette(4, f(4), 'point d’inflexion', { dx: 8, dy: 20, col: C.gris });
+      R.point(b, f(b), C.s3, 5); R.point(a, f(a), C.s1, 6);
+      cad.legende([{ nom: 'coût total', col: C.s2 }, { nom: 'tangente en $q', col: C.s1 }, { nom: 'sécante entre $q$ et $q$ + $h', col: C.s3, tirets: true }]);
+      cad.cotes(bloc('Taux d’accroissement', fr(s, 2)) + bloc('Dérivée, coût marginal', fr(m, 2)) + bloc('Dérivée seconde', signe(dd, 2))
+        + regime((v.h < 0.1 ? 'Les deux droites se confondent presque : la dérivée est la limite du taux d’accroissement lorsque la quantité ajoutée tend vers zéro. ' : 'Le coût moyen des ' + fr(v.h, 2) + ' unités ajoutées diffère du coût marginal de ' + fr(Math.abs(s - m), 2) + '. Réduisez cette quantité pour voir la sécante rejoindre la tangente. ') + (Math.abs(dd) < 0.07 ? 'La dérivée seconde s’annule au point d’inflexion : le coût marginal y est minimal.' : (dd < 0 ? 'La courbe est concave ici : le coût marginal diminue.' : 'La courbe est convexe ici : le coût marginal augmente.')) + ' Fonction illustrative : 20 + 12' + htmlMath('$q$ − 2,4$q^{2}$ + 0,2$q^{3}$') + '.'));
+      R.survol([{ nom: 'coût total', f: f, col: C.s2 }, { nom: 'tangente', f: function (x) { return f(a) + m * (x - a); }, col: C.s1 }], {});
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- développement limité (1.4.2.4) ---------- */
+  G.developpement = function (zone, p) {
+    var cad = Cadre(zone), fn = p.fonction || 'ln';
+    cad.choix('Fonction', [['ln', 'Logarithme de 1 + x'], ['exp', 'Exponentielle de x']], fn, function (x) { G.developpement(zone, { fonction: x }); });
+    var v = cad.curseurs([
+      { k: 'n', lab: 'Ordre du développement', min: 1, max: 6, step: 1, val: 1, f: function (x) { return fr(x, 0); } },
+      { k: 'x', lab: 'Valeur de $x', min: -60, max: 100, step: 1, val: 20, f: function (x) { return signe(x, 0) + '\u00a0%'; } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var ln = fn === 'ln', f = ln ? function (x) { return Math.log(1 + x); } : Math.exp, T = function (x) { var s = ln ? 0 : 1, k, fa = 1; for (k = 1; k <= v.n; k++) { fa *= k; s += ln ? (k % 2 ? 1 : -1) * Math.pow(x, k) / k : Math.pow(x, k) / fa; } return s; };
+      var R = Repere(cad.hote, { x0: -0.8, x1: 1.2, y0: ln ? -1.8 : 0, y1: ln ? 1.4 : 3.6, H: p.H || 390, lx: '$x', ly: ln ? 'ln(1 + $x$)' : 'exp($x$)', aria: 'Une fonction et son développement limité en zéro' });
+      R.courbe(f, -0.795, 1.2, { stroke: C.s2, 'stroke-width': 2.8 }, 300); R.courbe(T, -0.8, 1.2, { stroke: C.s1, 'stroke-width': 2.2, 'stroke-dasharray': '7 5' });
+      var x = v.x / 100; R.segment(x, f(x), x, T(x), { stroke: C.s3, 'stroke-width': 4 }); R.point(x, f(x), C.s2, 5); R.point(x, T(x), C.s1, 5);
+      cad.legende([{ nom: 'fonction', col: C.s2 }, { nom: 'développement d’ordre ' + v.n, col: C.s1, tirets: true }, { nom: 'erreur', col: C.s3 }]);
+      cad.cotes(bloc('Valeur exacte', fr(f(x), 4)) + bloc('Approximation', fr(T(x), 4)) + bloc('Erreur', fr(Math.abs(T(x) - f(x)), 4))
+        + regime(ln ? (v.n === 1 ? 'À l’ordre 1, le logarithme de 1 + x est remplacé par x : une hausse de ' + fr(Math.abs(v.x), 0) + '\u00a0% est lue comme une variation logarithmique du même montant. L’approximation est excellente en dessous de 5\u00a0%, médiocre au-delà de 20\u00a0%.' : 'Ajouter des termes réduit l’erreur près de zéro. Au-delà de 100\u00a0%, la série ne converge plus : augmenter l’ordre aggrave l’écart.')
+          : 'L’exponentielle est égale à son développement poussé à l’infini : l’erreur diminue partout quand l’ordre augmente, et d’autant plus vite que x est proche de zéro.'));
+      R.survol([{ nom: 'fonction', f: function (t) { return t > -0.99 ? f(t) : null; }, col: C.s2, fv: function (y) { return fr(y, 3); } }, { nom: 'approximation', f: T, col: C.s1, fv: function (y) { return fr(y, 3); } }], { fx: function (t) { return 'x = ' + signe(100 * t, 0) + '\u00a0%'; } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- intégrale et sommes de rectangles (1.4.2.4) ---------- */
+  G.riemann = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'n', lab: 'Nombre de rectangles', min: 1, max: 60, step: 1, val: 6, f: function (x) { return fr(x, 0); } },
+      { k: 'q', lab: 'Quantité achetée $q^{*}', min: 1, max: 9, step: 0.5, val: 6, f: function (x) { return fr(x, 1); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var f = function (q) { return 100 / (1 + 0.35 * q); }, F = function (q) { return 100 / 0.35 * Math.log(1 + 0.35 * q); }, ps = f(v.q), h = v.q / v.n, S = 0, i;
+      var R = Repere(cad.hote, { x0: 0, x1: 10, y0: 0, y1: 105, H: p.H || 390, lx: 'quantité $q', ly: 'prix, en euros', aria: 'Surplus du consommateur calculé comme une intégrale' });
+      for (i = 0; i < v.n; i++) { S += f((i + 1) * h) * h; el('rect', { x: R.X(i * h), y: R.Y(f((i + 1) * h)), width: Math.max(0.5, R.X(h) - R.X(0) - (v.n > 30 ? 0.3 : 1)), height: R.Y(0) - R.Y(f((i + 1) * h)), fill: C.s2, 'fill-opacity': 0.22 }, R.svg); }
+      R.aire(f, function () { return ps; }, 0, v.q, C.s1, 0.2); R.segment(0, ps, v.q, ps, { stroke: C.encre, 'stroke-width': 1.4 }); R.courbe(f, 0, 10, { stroke: C.s1, 'stroke-width': 2.8 }); R.guide(v.q, ps, '$q^{*}', '$p^{*}'); R.point(v.q, ps, C.encre, 5);
+      cad.legende([{ nom: 'demande', col: C.s1 }, { nom: 'rectangles', col: C.s2 }]);
+      var I = F(v.q);
+      cad.cotes(bloc('Somme des rectangles', fr(S, 1) + '\u00a0€') + bloc('Intégrale', fr(I, 1) + '\u00a0€') + bloc('Surplus du consommateur', fr(I - ps * v.q, 1) + '\u00a0€', ', aire comprise entre la courbe et le prix')
+        + regime('Les rectangles, placés sous la courbe, sous-estiment l’aire de ' + pc(100 * (I - S) / I, 1) + '. L’écart tend vers zéro lorsque leur nombre augmente : cette limite est l’intégrale. Elle mesure ici ce que les acheteurs étaient prêts à payer ; en retirant la dépense, on obtient leur surplus. Demande illustrative.'));
+      R.survol([{ nom: 'prix de demande', f: f, col: C.s1, fv: function (y) { return fr(y, 1) + '\u00a0€'; } }], { fx: function (x) { return fr(x, 1) + ' unité' + (x >= 2 ? 's' : ''); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- fonction de Cobb-Douglas : isoquantes et productivités marginales (1.4.2.5) ---------- */
+  G.isoquantes = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'a', lab: 'Exposant du capital $α', min: 0.1, max: 0.9, step: 0.05, val: 0.3, f: function (x) { return fr(x, 2); } },
+      { k: 'b', lab: 'Exposant du travail $β', min: 0.1, max: 0.9, step: 0.05, val: 0.7, f: function (x) { return fr(x, 2); } },
+      { k: 'K', lab: 'Capital $K', min: 1, max: 9, step: 0.5, val: 4, f: function (x) { return fr(x, 1); } }, { k: 'L', lab: 'Travail $L', min: 1, max: 9, step: 0.5, val: 5, f: function (x) { return fr(x, 1); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var Y = function (K, L) { return 10 * Math.pow(K, v.a) * Math.pow(L, v.b); }, y = Y(v.K, v.L), pk = v.a * y / v.K, pl = v.b * y / v.L, tm = pl / pk, iso = function (z) { return function (L) { return Math.pow(z / 10 / Math.pow(L, v.b), 1 / v.a); }; };
+      var R = Repere(cad.hote, { x0: 0, x1: 12, y0: 0, y1: 12, H: p.H || 420, lx: 'travail $L', ly: 'capital $K', aria: 'Isoquantes d’une fonction de Cobb-Douglas' });
+      [0.6, 1.4, 1.8].forEach(function (c) { R.courbe(iso(c * y), 0.05, 12, { stroke: C.pale, 'stroke-width': 1.3 }, 300); });
+      R.courbe(iso(y), 0.05, 12, { stroke: C.s2, 'stroke-width': 2.8 }, 300); R.courbe(function (L) { return v.K - tm * (L - v.L); }, 0, 12, { stroke: C.s1, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }, 2);
+      R.guide(v.L, v.K, '', ''); R.point(v.L, v.K, C.s1, 6);
+      cad.legende([{ nom: 'même production', col: C.s2 }, { nom: 'tangente, pente −TMST', col: C.s1, tirets: true }, { nom: 'autres niveaux', col: C.pale }]);
+      var r = v.a + v.b;
+      cad.cotes(bloc('Production', fr(y, 1)) + bloc('Dérivée partielle par rapport à K', fr(pk, 2)) + bloc('par rapport à L', fr(pl, 2)) + bloc('TMST', fr(tm, 2)) + bloc('Dérivée croisée', fr(v.a * v.b * y / v.K / v.L, 2))
+        + regime('Une dérivée partielle mesure l’effet d’un seul facteur, l’autre étant fixe. En ce point, une unité de travail supplémentaire remplace ' + fr(tm, 2) + ' unité de capital sans changer la production. ' + (Math.abs(r - 1) < 0.001 ? 'La somme des exposants vaut 1 : doubler les deux facteurs double la production, et payer chacun à sa productivité marginale épuise exactement le produit (théorème d’Euler).' : (r > 1 ? 'La somme des exposants dépasse 1 : les rendements d’échelle sont croissants, et payer chaque facteur à sa productivité marginale coûterait plus que le produit.' : 'La somme des exposants est inférieure à 1 : les rendements d’échelle sont décroissants, et il reste un profit de ' + pc(100 * (1 - r), 0) + ' du produit.'))));
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- forme quadratique : courbes de niveau et nature du point critique (1.4.2.7) ---------- */
+  G.quadratique = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'a', lab: '$a$ (coefficient de $x^{2}$)', min: -2, max: 2, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } }, { k: 'b', lab: '$b$ (demi-coefficient de $xy$)', min: -2, max: 2, step: 0.1, val: 0.5, f: function (x) { return fr(x, 1); } },
+      { k: 'c', lab: '$c$ (coefficient de $y^{2}$)', min: -2, max: 2, step: 0.1, val: 1.5, f: function (x) { return fr(x, 1); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var Q = function (x, y) { return v.a * x * x + 2 * v.b * x * y + v.c * y * y; }, R = Repere(cad.hote, { x0: -3, x1: 3, y0: -2.4, y1: 2.4, H: p.H || 420, lx: '$x', ly: '$y', aria: 'Courbes de niveau d’une forme quadratique' });
+      var N = 60, niv = [-6, -4, -2.5, -1.5, -0.8, -0.3, 0, 0.3, 0.8, 1.5, 2.5, 4, 6], dx = 6 / N, dy = 4.8 / N;
+      niv.forEach(function (z) {   // carrés marchants
+        var d = '', i, j;
+        for (i = 0; i < N; i++) for (j = 0; j < N; j++) {
+          var x = -3 + i * dx, y = -2.4 + j * dy, c = [[x, y], [x + dx, y], [x + dx, y + dy], [x, y + dy]], q = c.map(function (t) { return Q(t[0], t[1]) - z; }), pts = [], k;
+          for (k = 0; k < 4; k++) { var u = q[k], w = q[(k + 1) % 4], t; if ((u < 0) !== (w < 0)) { t = u / (u - w); pts.push([c[k][0] + t * (c[(k + 1) % 4][0] - c[k][0]), c[k][1] + t * (c[(k + 1) % 4][1] - c[k][1])]); } }
+          for (k = 0; k + 1 < pts.length; k += 2) d += 'M' + R.X(pts[k][0]).toFixed(1) + ' ' + R.Y(pts[k][1]).toFixed(1) + 'L' + R.X(pts[k + 1][0]).toFixed(1) + ' ' + R.Y(pts[k + 1][1]).toFixed(1);
+        }
+        if (d) el('path', { d: d, fill: 'none', stroke: z > 0 ? C.s2 : (z < 0 ? C.s1 : C.encre), 'stroke-width': z === 0 ? 2 : 1.6, 'stroke-opacity': z === 0 ? 1 : 0.35 + 0.1 * Math.min(6, Math.abs(z)) }, R.svg);
+      });
+      R.point(0, 0, C.encre, 5);
+      var D = v.a * v.c - v.b * v.b, tr = v.a + v.c, r = Math.sqrt(Math.max(0, tr * tr / 4 - D)), l1 = tr / 2 + r, l2 = tr / 2 - r;
+      cad.legende([{ nom: 'valeurs positives', col: C.s2 }, { nom: 'valeurs négatives', col: C.s1 }, { nom: 'niveau zéro', col: C.encre }]);
+      var nat = Math.abs(D) < 0.005 ? 'Le déterminant est nul : la forme ne dépend que d’une direction, et le critère ne permet pas de conclure pour une fonction plus générale.' : (D > 0 ? (v.a > 0 ? 'Les deux valeurs propres sont positives : la forme est définie positive, les courbes de niveau sont des ellipses et l’origine est un minimum.' : 'Les deux valeurs propres sont négatives : la forme est définie négative et l’origine est un maximum. C’est la condition du second ordre d’un profit maximal.') : 'Les valeurs propres sont de signes contraires : on monte dans une direction et on descend dans l’autre. L’origine est un point-selle, ni maximum ni minimum.');
+      cad.cotes(bloc('Déterminant', fr(D, 2), ', soit ' + htmlMath('$a$ × $c$ − $b^{2}$')) + bloc('Valeurs propres', fr(l1, 2) + ' et ' + fr(l2, 2)) + regime(nat));
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- moyenne, médiane et valeur extrême (1.4.3.1) ---------- */
+  G.extreme = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([{ k: 'm', lab: 'Salaire mensuel du dirigeant', min: 2000, max: 30000, step: 500, val: 12000, f: function (x) { return fr(x, 0) + '\u00a0€'; } }, { k: 'h', lab: 'Hausse accordée aux huit autres', min: 0, max: 500, step: 25, val: 0, f: function (x) { return fr(x, 0) + '\u00a0€'; } }], dessiner);
+    function dessiner() {
+      cad.vider();
+      var S = [1600, 1700, 1800, 1900, 2100, 2300, 2500, 2900].map(function (x) { return x + v.h; }).concat([v.m]).sort(function (a, b) { return a - b; }), n = S.length, moy = S.reduce(function (a, b) { return a + b; }, 0) / n, med = S[4], et = Math.sqrt(S.reduce(function (a, b) { return a + (b - moy) * (b - moy); }, 0) / n), q1 = S[2], q3 = S[6], hi = Math.max(6000, Math.ceil(v.m / 2000) * 2000 + 1000);
+      var R = Repere(cad.hote, { x0: 0, x1: hi, y0: 0, y1: 10, H: p.H || 300, yt: false, lx: 'salaire mensuel, en euros', aria: 'Neuf salaires, leur moyenne, leur médiane et leurs quartiles' });
+      var by = R.Y(4.4), bh = R.Y(3) - R.Y(4.4);
+      el('rect', { x: R.X(q1), y: by, width: Math.max(1, R.X(q3) - R.X(q1)), height: bh, fill: C.s2, 'fill-opacity': 0.18, stroke: C.s2, 'stroke-width': 1.6 }, R.svg);
+      R.segment(S[0], 3.7, q1, 3.7, { stroke: C.s2, 'stroke-width': 1.6 }); R.segment(q3, 3.7, S[8], 3.7, { stroke: C.s2, 'stroke-width': 1.6, 'stroke-dasharray': '5 4' });
+      S.forEach(function (x) { R.point(x, 1.3, x === v.m ? C.s3 : C.encre, x === v.m ? 6.5 : 5); });
+      R.segment(med, 0, med, 7.2, { stroke: C.s2, 'stroke-width': 2.6 }); R.segment(moy, 0, moy, 8.8, { stroke: C.s1, 'stroke-width': 2.6 });
+      R.etiquette(med, 7.2, 'médiane ' + fr(med, 0), { dy: -6, col: C.s2, gras: true, anchor: 'middle' }); R.etiquette(moy, 8.8, 'moyenne ' + fr(moy, 0), { dy: -6, col: C.s1, gras: true, anchor: 'middle' });
+      cad.legende([{ nom: 'moyenne', col: C.s1 }, { nom: 'médiane et quartiles', col: C.s2 }, { nom: 'dirigeant', col: C.s3 }]);
+      cad.cotes(bloc('Moyenne', fr(moy, 0) + '\u00a0€') + bloc('Médiane', fr(med, 0) + '\u00a0€') + bloc('Écart-type', fr(et, 0) + '\u00a0€') + bloc('Écart interquartile', fr(q3 - q1, 0) + '\u00a0€') + bloc('Salariés au-dessous de la moyenne', S.filter(function (x) { return x < moy; }).length + ' sur 9')
+        + regime('Un seul salaire élevé déplace la moyenne et l’écart-type, sans modifier la médiane ni l’écart interquartile. La médiane décrit donc mieux le salarié ordinaire, la moyenne permet de retrouver la masse salariale. Une moyenne nettement supérieure à la médiane signale une distribution étirée vers le haut, comme celle des revenus ou des patrimoines. Salaires illustratifs.'));
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- diversifier deux placements (1.4.3.4) ---------- */
+  G.deuxActifs = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'r', lab: 'Corrélation $ρ', min: -1, max: 1, step: 0.05, val: 0.2, f: function (x) { return signe(x, 2); } },
+      { k: 'w', lab: 'Part placée dans l’actif risqué', min: 0, max: 100, step: 1, val: 40, f: function (x) { return pc(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var A = { m: 3, s: 6 }, B = { m: 7, s: 18 }, sg = function (w, r) { return Math.sqrt(Math.max(0, Math.pow((1 - w) * A.s, 2) + Math.pow(w * B.s, 2) + 2 * r * w * (1 - w) * A.s * B.s)); }, mu = function (w) { return (1 - w) * A.m + w * B.m; }, cour = function (r) { var t = [], i; for (i = 0; i <= 100; i++) t.push([sg(i / 100, r), mu(i / 100)]); return t; };
+      var R = Repere(cad.hote, { x0: 0, x1: 20, y0: 2, y1: 8, H: p.H || 390, lx: 'risque (écart-type), en %', ly: 'rendement attendu, en %', aria: 'Rendement et risque d’un portefeuille de deux actifs selon leur corrélation' });
+      R.chemin(cour(1), { stroke: C.pale, 'stroke-width': 1.3, 'stroke-dasharray': '4 4' }); R.chemin(cour(-1), { stroke: C.pale, 'stroke-width': 1.3, 'stroke-dasharray': '4 4' }); R.chemin(cour(v.r), { stroke: C.s2, 'stroke-width': 2.8 });
+      var c = v.r * A.s * B.s, ws = (A.s * A.s - c) / (A.s * A.s + B.s * B.s - 2 * c); ws = isFinite(ws) ? Math.max(0, Math.min(1, ws)) : 0; var w = v.w / 100;
+      R.point(A.s, A.m, C.encre, 5); R.etiquette(A.s, A.m, 'actif prudent', { dx: 8, dy: 16 }); R.point(B.s, B.m, C.encre, 5); R.etiquette(B.s, B.m, 'actif risqué', { dy: -10, anchor: 'end' });
+      R.point(sg(ws, v.r), mu(ws), C.s3, 6); R.point(sg(w, v.r), mu(w), C.s1, 7);
+      cad.legende([{ nom: 'portefeuilles possibles', col: C.s2 }, { nom: 'portefeuille choisi', col: C.s1 }, { nom: 'risque minimal', col: C.s3 }, { nom: 'corrélations −1 et +1', col: C.pale, tirets: true }]);
+      var moyp = (1 - w) * A.s + w * B.s;
+      cad.cotes(bloc('Rendement attendu', pc(mu(w))) + bloc('Écart-type', pc(sg(w, v.r)), ', contre ' + pc(moyp) + ' en moyenne pondérée') + bloc('Part qui réduit le plus le risque', pc(100 * ws, 0))
+        + regime(v.r > 0.99 ? 'Les deux actifs évoluent ensemble : le risque du portefeuille est la moyenne des risques, la diversification n’apporte rien.' : (ws > 0.005 ? 'Ajouter un peu d’actif risqué réduit le risque total, tout en augmentant le rendement attendu. Les pertes de l’un sont en partie compensées par les gains de l’autre, d’autant plus que la corrélation est faible.' : 'La corrélation est trop forte pour que l’actif risqué réduise le risque total. Le portefeuille reste moins risqué que la moyenne pondérée des deux.') + ' Rendements et risques illustratifs.'));
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- loi binomiale et ses approximations (1.4.3.5) ---------- */
+  G.binomiale = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'n', lab: 'Nombre d’épreuves $n', min: 5, max: 200, step: 5, val: 50, f: function (x) { return fr(x, 0); } },
+      { k: 'p', lab: 'Probabilité de succès $p', min: 1, max: 99, step: 1, val: 10, f: function (x) { return pc(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var n = v.n, q = v.p / 100, m = n * q, s = Math.sqrt(n * q * (1 - q)), lf = [0], i; for (i = 1; i <= Math.max(n, 220); i++) lf.push(lf[i - 1] + Math.log(i));
+      var B = function (k) { return k < 0 || k > n ? 0 : Math.exp(lf[n] - lf[k] - lf[n - k] + k * Math.log(q) + (n - k) * Math.log(1 - q)); }, Po = function (k) { return k < 0 ? 0 : Math.exp(-m + k * Math.log(m) - lf[k]); }, No = function (x) { return phi((x - m) / s) / s; };
+      var a = Math.max(0, Math.floor(m - 4.2 * s) - 1), b = Math.min(n, Math.ceil(m + 4.2 * s) + 1), hi = 0, ep = 0, en = 0, k; for (k = a; k <= b; k++) hi = Math.max(hi, B(k), Po(k)); for (k = 0; k <= n; k++) { ep += Math.abs(B(k) - Po(k)) / 2; en += Math.abs(B(k) - (PhiN((k + 0.5 - m) / s) - PhiN((k - 0.5 - m) / s))) / 2; }
+      var R = Repere(cad.hote, { x0: a - 0.7, x1: b + 0.7, y0: 0, y1: hi * 1.12, H: p.H || 390, g: 56, lx: 'nombre de succès', ly: 'probabilité', xt: graduations(a, b, 6).filter(function (t) { return t === Math.round(t); }), aria: 'Loi binomiale, loi de Poisson et loi normale' });
+      var w = Math.max(1.5, (R.X(1) - R.X(0)) * 0.72);
+      for (k = a; k <= b; k++) el('rect', { x: R.X(k) - w / 2, y: R.Y(B(k)), width: w, height: R.Y(0) - R.Y(B(k)), fill: C.s2, 'fill-opacity': 0.3 }, R.svg);
+      R.courbe(No, a - 0.7, b + 0.7, { stroke: C.s1, 'stroke-width': 2.4 }); for (k = a; k <= b; k++) R.point(k, Po(k), C.s3, 3.6);
+      cad.legende([{ nom: 'loi binomiale', col: C.s2 }, { nom: 'loi normale de mêmes moments', col: C.s1 }, { nom: 'loi de Poisson de même espérance', col: C.s3 }]);
+      cad.cotes(bloc('Espérance', fr(m, 1)) + bloc('Écart-type', fr(s, 2)) + bloc('Écart avec la loi normale', pc(100 * en, 1)) + bloc('avec la loi de Poisson', pc(100 * ep, 1))
+        + regime((ep < en ? 'Le succès est rare : la loi de Poisson est ici la meilleure approximation.' : 'Le nombre moyen de succès et d’échecs est assez élevé : la loi normale est ici la meilleure approximation.') + ' Avec une probabilité de 1 ou 2\u00a0%, la distribution est asymétrique et se rapproche de la loi de Poisson ; en augmentant le nombre d’épreuves, elle devient symétrique et prend la forme d’une cloche. L’écart affiché est la plus grande différence de probabilité possible pour un même événement.'));
+      R.survol([{ nom: 'binomiale', f: function (x) { return B(Math.round(x)); }, col: C.s2, fv: function (y) { return pc(100 * y, 2); } }, { nom: 'Poisson', f: function (x) { return Po(Math.round(x)); }, col: C.s3, fv: function (y) { return pc(100 * y, 2); } }, { nom: 'normale', f: function (x) { return No(Math.round(x)); }, col: C.s1, fv: function (y) { return pc(100 * y, 2); } }], { pas: 1, fx: function (x) { return Math.round(x) + ' succès'; } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- théorème central limite (1.4.3.6) ---------- */
+  G.tcl = function (zone, p) {
+    var cad = Cadre(zone), loi = p.loi || 'expo', NOMS = { expo: 'Exponentielle', unif: 'Uniforme', bern: 'Pile ou face truqué (10\u00a0% de succès)' };
+    cad.choix('Loi de chaque observation', [['expo', NOMS.expo], ['unif', NOMS.unif], ['bern', NOMS.bern]], loi, function (x) { G.tcl(zone, { loi: x }); });
+    var v = cad.curseurs([{ k: 'n', lab: 'Taille de l’échantillon $n', min: 1, max: 100, step: 1, val: 5, f: function (x) { return fr(x, 0); } }, { k: 'e', lab: 'Série de tirages', min: 1, max: 20, step: 1, val: 1, f: function (x) { return 'n°\u00a0' + x; } }], dessiner);
+    function dessiner() {
+      cad.vider();
+      var h = hasard(v.e * 131 + 7), M = 3000, n = v.n, tir = loi === 'expo' ? function () { return -Math.log(1 - h.u()) - 1; } : (loi === 'unif' ? function () { return (h.u() - 0.5) * Math.sqrt(12); } : function () { return ((h.u() < 0.1 ? 1 : 0) - 0.1) / 0.3; });
+      var nb = 40, bins = [], i, j, inn = 0; for (i = 0; i < nb; i++) bins.push(0);
+      for (i = 0; i < M; i++) { var s = 0; for (j = 0; j < n; j++) s += tir(); s /= Math.sqrt(n); if (Math.abs(s) <= 1.96) inn++; var b = Math.floor((s + 4) / 8 * nb); if (b >= 0 && b < nb) bins[b]++; }
+      var d = bins.map(function (c) { return c / M / (8 / nb); }), hi = Math.max(0.5, Math.min(1.6, Math.max.apply(null, d) * 1.08));
+      var R = Repere(cad.hote, { x0: -4, x1: 4, y0: 0, y1: hi, H: p.H || 390, lx: 'moyenne centrée et réduite', ly: 'densité', aria: 'Distribution simulée de la moyenne d’un échantillon et loi normale' });
+      d.forEach(function (y, i) { var x = -4 + 8 / nb * i, yy = Math.min(y, hi); el('rect', { x: R.X(x) + 0.5, y: R.Y(yy), width: R.X(x + 8 / nb) - R.X(x) - 1, height: R.Y(0) - R.Y(yy), fill: C.s2, 'fill-opacity': 0.32 }, R.svg); });
+      R.courbe(phi, -4, 4, { stroke: C.s1, 'stroke-width': 2.8 });
+      cad.legende([{ nom: '3\u00a0000 moyennes simulées', col: C.s2 }, { nom: 'loi normale centrée réduite', col: C.s1 }]);
+      cad.cotes(bloc('Moyennes comprises entre −1,96 et 1,96', pc(100 * inn / M, 1), ', pour 95\u00a0% attendus') + bloc('Asymétrie théorique', fr((loi === 'expo' ? 2 : (loi === 'unif' ? 0 : 0.8 / 0.3)) / Math.sqrt(n), 2), ', nulle pour la loi normale') + bloc('Écart-type de la moyenne', '1/√' + n + ' = ' + fr(1 / Math.sqrt(n), 2), ' fois celui d’une observation')
+        + regime((n === 1 ? 'Avec une seule observation, on retrouve la loi de départ, qui n’a rien d’une cloche.' : (n < 20 ? 'La distribution de la moyenne se rapproche déjà d’une cloche, mais l’asymétrie de départ se voit encore.' : 'La distribution de la moyenne est très proche de la loi normale, quelle que soit la loi de départ.')) + ' Le théorème central limite explique pourquoi la loi normale sert à construire les intervalles de confiance, même pour des revenus ou des durées qui ne la suivent pas. Il faut un échantillon d’autant plus grand que la loi de départ est asymétrique. Données simulées.'));
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- intervalles de confiance simulés (1.4.3.7) ---------- */
+  G.intervalles = function (zone, p) {
+    var cad = Cadre(zone), Z = { 80: 1.282, 90: 1.645, 95: 1.96, 99: 2.576 }, niv = [80, 90, 95, 99];
+    var v = cad.curseurs([
+      { k: 'n', lab: 'Taille de chaque échantillon $n', min: 10, max: 400, step: 10, val: 50, f: function (x) { return fr(x, 0); } },
+      { k: 'c', lab: 'Niveau de confiance', min: 0, max: 3, step: 1, val: 2, f: function (x) { return niv[x] + '\u00a0%'; } }, { k: 'e', lab: 'Série de tirages', min: 1, max: 30, step: 1, val: 1, f: function (x) { return 'n°\u00a0' + x; } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var h = hasard(v.e * 211 + 3), MU = 2100, SI = 600, z = Z[niv[v.c]], K = 40, i, ok = 0, R = Repere(cad.hote, { x0: 1600, x1: 2600, y0: 0, y1: K + 1, H: p.H || 440, yt: false, lx: 'salaire moyen estimé, en euros', aria: 'Quarante intervalles de confiance simulés et la moyenne de la population' });
+      R.segment(MU, 0, MU, K + 1, { stroke: C.encre, 'stroke-width': 1.8 });
+      for (i = 1; i <= K; i++) { var m = MU + SI / Math.sqrt(v.n) * h.n(), d = z * SI / Math.sqrt(v.n), bon = Math.abs(m - MU) <= d; if (bon) ok++; R.segment(m - d, i, m + d, i, { stroke: bon ? C.s2 : C.s1, 'stroke-width': bon ? 2 : 3 }); R.point(m, i, bon ? C.s2 : C.s1, 2.8); }
+      cad.legende([{ nom: 'intervalle qui contient la vraie moyenne', col: C.s2 }, { nom: 'intervalle qui la manque', col: C.s1 }]);
+      cad.cotes(bloc('Intervalles corrects', ok + ' sur ' + K, ', pour ' + fr(K * niv[v.c] / 100, 0) + ' attendus en moyenne') + bloc('Marge d’erreur', '± ' + fr(z * SI / Math.sqrt(v.n), 0) + '\u00a0€')
+        + regime('Chaque ligne est un sondage différent, mené dans la même population, dont le salaire moyen est de 2\u00a0100 euros. Le niveau de confiance porte sur la méthode : sur un grand nombre de sondages, ' + niv[v.c] + '\u00a0% des intervalles contiennent la vraie valeur. On ne sait pas si celui que l’on a calculé en fait partie. Pour réduire la marge de moitié, il faut quatre fois plus d’observations. Données simulées, écart-type connu de 600 euros.'));
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- test, seuil et puissance (1.4.3.7) ---------- */
+  G.puissance = function (zone, p) {
+    var cad = Cadre(zone), SE = [[1, 2.326], [2.5, 1.96], [5, 1.645], [10, 1.282]];
+    var v = cad.curseurs([
+      { k: 'd', lab: 'Effet véritable, en % d’un écart-type', min: 0, max: 100, step: 5, val: 30, f: function (x) { return pc(x, 0); } }, { k: 'n', lab: 'Nombre d’observations $n', min: 10, max: 400, step: 10, val: 50, f: function (x) { return fr(x, 0); } },
+      { k: 'a', lab: 'Seuil du test (unilatéral)', min: 0, max: 3, step: 1, val: 2, f: function (x) { return pc(SE[x][0]); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var mu = v.d / 100 * Math.sqrt(v.n), z = SE[v.a][1], al = SE[v.a][0], pw = 1 - PhiN(z - mu), x1 = Math.max(6, Math.ceil(mu + 3.5)), H1 = function (x) { return phi(x - mu); };
+      var R = Repere(cad.hote, { x0: -4, x1: x1, y0: 0, y1: 0.46, H: p.H || 380, yt: false, lx: 'statistique de test', aria: 'Distributions de la statistique sous les deux hypothèses, seuil et puissance' });
+      var zero = function () { return 0; };
+      R.aire(H1, zero, z, x1, C.s2, 0.25); if (v.d > 0) R.aire(H1, zero, -4, z, C.s3, 0.2); R.aire(phi, zero, z, x1, C.s1, 0.55);
+      R.courbe(phi, -4, x1, { stroke: C.s1, 'stroke-width': 2.4 }); if (v.d > 0) R.courbe(H1, -4, x1, { stroke: C.s2, 'stroke-width': 2.4 });
+      R.segment(z, 0, z, 0.44, { stroke: C.encre, 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }); R.etiquette(z, 0.43, 'valeur critique ' + fr(z, 2), { dx: 8, gras: true });
+      cad.legende([{ nom: 'sans effet', col: C.s1 }, { nom: 'avec l’effet choisi', col: C.s2 }, { nom: 'effet manqué', col: C.s3 }]);
+      var need = v.d > 0 ? Math.ceil(Math.pow((z + 0.8416) / (v.d / 100), 2)) : null;
+      cad.cotes(bloc('Erreur de première espèce', pc(al)) + (v.d > 0 ? bloc('Erreur de seconde espèce', pc(100 * (1 - pw), 0)) + bloc('Puissance', pc(100 * pw, 0)) + bloc('Observations nécessaires pour 80\u00a0% de puissance', fr(need, 0)) : '')
+        + regime(v.d === 0 ? 'Il n’y a aucun effet, et le test en annonce pourtant un dans ' + pc(al) + ' des cas. En testant vingt mesures inefficaces au seuil de 5\u00a0%, on en trouvera une « efficace » en moyenne.' : (pw < 0.5 ? 'L’effet existe, mais le test le manquera plus d’une fois sur deux : l’échantillon est trop petit. Ne pas rejeter l’hypothèse nulle ne prouve pas l’absence d’effet.' : (pw < 0.8 ? 'Le test détecte l’effet le plus souvent, sans atteindre les 80\u00a0% visés d’ordinaire dans une évaluation.' : 'L’échantillon suffit à détecter cet effet.')) + ' Abaisser le seuil réduit les fausses découvertes et augmente les effets manqués : seul un échantillon plus grand améliore les deux.'));
+      R.survol([{ nom: 'sans effet', f: phi, col: C.s1, fv: function (y) { return fr(y, 3); } }, { nom: 'avec effet', f: v.d > 0 ? H1 : zero, col: C.s2, fv: function (y) { return fr(y, 3); } }], { fx: function (x) { return fr(x, 2); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
   function infobulles() {
     var bulle = null;
     function montrer(cible, x, y) {

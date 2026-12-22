@@ -176,6 +176,8 @@ def transformer(p, urls, site_dir):
         (cur[1] if cur else intro).append(str(el))
     if cur:
         parties.append(cur)
+    import figures_ch14
+    figures_ch14.placer(p['id'], parties)   # étape C : figures interactives, avant les exercices de la partie
     extras = []
     for sec in art.find_all('section', recursive=False):
         cl = sec.get('class', [])
