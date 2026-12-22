@@ -695,4 +695,5 @@ def appliquer(arbres):
         _reordonner(_partie(pages[pid], debut), ordre, pid, debut)
     for pid, debut, groupes in FUSIONS:
         _fusionner(_partie(pages[pid], debut), groupes, pid, debut)
+    _fig2.placer_lot2(pages)   # après ORDRE et FUSIONS, qui numérotent les blocs
     return arbres

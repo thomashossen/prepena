@@ -3772,6 +3772,297 @@
     dessiner(); relancer(zone, dessiner);
   };
 
+  /* ====================== chapitre 2, lot 2 (22 décembre 2026) ====================== */
+  function euro(x, d) { return fr(x, d === undefined ? 0 : d) + '\u00a0€'; }
+
+  /* ---------- faire ou faire faire : coûts de transaction (2.1.1.1) ---------- */
+  G.gouvernance = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'k', lab: 'Spécificité de l’actif', min: 0, max: 10, step: 0.1, val: 4, f: function (x) { return fr(x, 1); } },
+      { k: 'e', lab: 'Avantage de coût des fournisseurs spécialisés', min: 0, max: 40, step: 1, val: 18, f: function (x) { return fr(x, 0); } },
+      { k: 'u', lab: 'Incertitude (difficulté d’écrire le contrat)', min: 0.5, max: 2, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var M = function (k) { return 60 + v.u * (2 + 0.75 * k * k); }, H = function (k) { return 60 + v.e * Math.exp(-0.12 * k) + 8 + 0.8 * k; }, X = function (k) { return 60 + 0.45 * v.e * Math.exp(-0.12 * k) + 5 + v.u * 0.3 * k * k; }, k = v.k, C3 = [['marché', M, C.s2], ['forme hybride', X, C.s3], ['intégration', H, C.s1]];
+      var R = Repere(cad.hote, { x0: 0, x1: 10, y0: 50, y1: 140, H: p.H || 390, yt: false, lx: 'spécificité de l’actif', ly: 'coût total de production et de transaction', aria: 'Coûts du marché, de la forme hybride et de l’intégration selon la spécificité des actifs' });
+      C3.forEach(function (c) { R.courbe(c[1], 0, 10, { stroke: c[2], 'stroke-width': 2.4 }); });
+      var best = C3.slice().sort(function (a, b) { return a[1](k) - b[1](k); })[0];
+      R.segment(k, 50, k, best[1](k), { stroke: C.gris, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }); R.point(k, best[1](k), best[2], 7);
+      cad.legende(C3.map(function (c) { return { nom: c[0], col: c[2] }; }));
+      var s1 = null, s2 = null, x; for (x = 0; x <= 10; x += 0.01) { if (s1 === null && M(x) > Math.min(X(x), H(x))) s1 = x; if (s2 === null && H(x) < Math.min(X(x), M(x))) s2 = x; }
+      cad.cotes('<span><em>Solution la moins coûteuse</em> <b>' + best[0] + '</b></span>' + (s1 !== null ? '<span><em>Le marché l’emporte jusqu’à</em> <b>' + fr(s1, 1) + '</b></span>' : '') + (s2 !== null ? '<span><em>L’intégration à partir de</em> <b>' + fr(s2, 1) + '</b></span>' : '')
+        + '<span class="gc-regime">' + (best[0] === 'marché' ? 'Le bien est courant : un fournisseur peut le vendre à d’autres, il produit à grande échelle et la concurrence limite l’opportunisme.' : (best[0] === 'intégration' ? 'L’investissement n’a presque aucune valeur hors de la relation. Chacun peut menacer l’autre de rompre, et les renégociations coûteraient plus que l’avantage de coût du fournisseur : l’entreprise produit elle-même.' : 'La relation engage déjà les deux parties sans justifier une fusion : un contrat de long terme, une franchise ou une coentreprise suffit à les protéger.')) + ' Une incertitude plus forte avance le moment où l’entreprise intègre. Courbes illustratives, dans l’esprit de Williamson.</span>');
+      R.survol(C3.map(function (c) { return { nom: c[0], f: c[1], col: c[2], fv: function (y) { return fr(y, 0); } }; }), { fx: function (x) { return 'spécificité ' + fr(x, 1); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- incitation optimale dans la relation d'agence (2.1.1.1) ---------- */
+  G.agence = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'b', lab: 'Part variable $b$ versée à l’agent', min: 0, max: 100, step: 1, val: 80, f: function (x) { return fr(x, 0) + '\u00a0%'; } },
+      { k: 'r', lab: 'Aversion au risque de l’agent', min: 0, max: 4, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } },
+      { k: 's', lab: 'Part du hasard dans le résultat (variance)', min: 0, max: 3, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var W = function (b) { return 100 * (b - b * b / 2 - v.r * v.s * b * b / 2) / 0.5; }, bs = 1 / (1 + v.r * v.s), b = v.b / 100;
+      var R = Repere(cad.hote, { x0: 0, x1: 100, y0: Math.min(0, Math.max(-100, Math.floor(W(1) / 20) * 20)), y1: 110, H: p.H || 380, lx: 'part variable, en %', ly: 'surplus de la relation, en % du maximum', aria: 'Surplus créé selon la part variable de la rémunération' });
+      R.segment(0, 100, 100, 100, { stroke: C.gris, 'stroke-width': 1.2, 'stroke-dasharray': '5 4' }); R.etiquette(2, 100, 'effort observable', { dy: -6, col: C.gris });
+      R.courbe(function (x) { return W(x / 100); }, 0, 100, { stroke: C.s1, 'stroke-width': 2.8 }); R.guide(100 * bs, W(bs), '', null); R.point(100 * bs, W(bs), C.encre, 5.5); R.etiquette(100 * bs, W(bs), 'optimum ' + fr(100 * bs, 0) + ' %', { dy: -12, anchor: 'middle', gras: true }); R.point(v.b, W(b), C.s2, 7);
+      cad.cotes('<span><em>Effort fourni</em> <b>' + fr(100 * b, 0) + '\u00a0%</b> du maximum utile</span><span><em>Prime de risque à verser</em> <b>' + fr(100 * v.r * v.s * b * b, 0) + '\u00a0%</b> du surplus maximal</span><span><em>Surplus obtenu</em> <b>' + fr(W(b), 0) + '\u00a0%</b></span>'
+        + '<span class="gc-regime">' + (v.r * v.s < 0.05 ? 'L’agent ne craint pas le risque, ou le résultat ne dépend que de son effort : il faut lui laisser tout le gain, comme à un franchisé ou à un indépendant.' : (b > bs + 0.03 ? 'La prime est trop forte : l’agent travaille davantage, mais il exige d’être payé pour un risque qu’il ne maîtrise pas.' : (b < bs - 0.03 ? 'La prime est trop faible : l’agent est bien assuré, mais il fournit peu d’effort.' : 'La part variable équilibre l’incitation et l’assurance.'))) + ' Plus le résultat dépend du hasard, plus la rémunération doit être fixe : cela explique pourquoi un salarié de bureau ou un enseignant touche rarement une forte part variable. Agent à aversion constante au risque et coût quadratique de l’effort.</span>');
+      R.survol([{ nom: 'surplus', f: function (x) { return W(x / 100); }, col: C.s1, fv: function (y) { return fr(y, 0) + ' %'; } }], { fx: function (x) { return 'part variable ' + fr(x, 0) + ' %'; } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- effets de réseau et masse critique (2.1.1.2) ---------- */
+  G.reseau = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'p', lab: 'Prix de l’adhésion', min: 0, max: 30, step: 0.5, val: 16, f: function (x) { return euro(x, 1); } }, { k: 'a', lab: 'Force de l’effet de réseau', min: 20, max: 160, step: 5, val: 100, f: function (x) { return fr(x, 0); } },
+      { k: 'n', lab: 'Adhérents de départ', min: 0, max: 100, step: 1, val: 15, f: function (x) { return fr(x, 0) + '\u00a0%'; } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      // l'usager d'indice i (de 1 à 0) valorise le réseau i·a·n ; adhésion voulue n' = 1 − p/(a n)
+      var f = function (n) { return n <= 0 ? 0 : Math.max(0, 1 - v.p / (v.a * n)); }, D = 1 - 4 * v.p / v.a, lo = D >= 0 ? (1 - Math.sqrt(D)) / 2 : null, hi = D >= 0 ? (1 + Math.sqrt(D)) / 2 : null, P = [], n = v.n / 100, i;
+      for (i = 0; i < 30; i++) { P.push([100 * n, i ? 100 * n : 0], [100 * n, 100 * f(n)]); n = f(n); P.push([100 * n, 100 * n]); if (n === 0) break; }
+      var R = Repere(cad.hote, { x0: 0, x1: 100, y0: 0, y1: 100, H: p.H || 410, lx: 'adhérents attendus, en %', ly: 'adhérents effectifs, en %', aria: 'Adhésion à une plateforme selon le nombre d’adhérents attendus' });
+      R.segment(0, 0, 100, 100, { stroke: C.gris, 'stroke-width': 1.4, 'stroke-dasharray': '6 5' }); R.courbe(function (x) { return 100 * f(x / 100); }, 0.1, 100, { stroke: C.s2, 'stroke-width': 2.8 }, 500); R.chemin(P, { stroke: C.s1, 'stroke-width': 1.8 });
+      if (lo !== null) { R.point(100 * lo, 100 * lo, C.s3, 6); R.etiquette(100 * lo, 100 * lo, 'masse critique ' + fr(100 * lo, 0) + ' %', { dx: 10, dy: 16, gras: true, col: C.s3 }); R.point(100 * hi, 100 * hi, C.encre, 6); R.etiquette(100 * hi, 100 * hi, 'équilibre haut ' + fr(100 * hi, 0) + ' %', { dx: -10, dy: -10, anchor: 'end', gras: true }); }
+      R.point(v.n, 0, C.s1, 5);
+      cad.legende([{ nom: 'adhésion', col: C.s2 }, { nom: 'attentes confirmées', col: C.gris, tirets: true }, { nom: 'trajectoire', col: C.s1 }]);
+      var ok = lo !== null && v.n / 100 >= lo;
+      cad.cotes((lo !== null ? '<span><em>Masse critique</em> <b>' + fr(100 * lo, 0) + '\u00a0%</b></span><span><em>Recette à l’équilibre haut</em> <b>' + fr(v.p * hi, 1) + '\u00a0€</b> par usager potentiel</span>' : '') + '<span><em>Arrivée</em> <b>' + (ok ? fr(100 * hi, 0) + '\u00a0%' : '0\u00a0%') + '</b></span>'
+        + '<span class="gc-regime">' + (lo === null ? 'Le prix dépasse le quart de la force du réseau : aucune taille ne se maintient et la plateforme disparaît, quel que soit son départ.' : (ok ? 'Le départ dépasse la masse critique : chaque arrivée en attire d’autres jusqu’à l’équilibre haut.' : 'Le départ est inférieur à la masse critique : les premiers adhérents trouvent peu de monde, repartent, et le réseau se vide.') + ' Baisser le prix réduit le seuil à franchir. C’est pourquoi les plateformes offrent souvent l’accès à leurs premiers usagers, avant de le faire payer. Modèle illustratif.') + '</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- courbe d'expérience (2.2.1.3) ---------- */
+  G.experience = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 't', lab: 'Baisse du coût à chaque doublement de la production cumulée', min: 0, max: 35, step: 1, val: 20, f: function (x) { return fr(x, 0) + '\u00a0%'; } },
+      { k: 'm', lab: 'Production cumulée du meneur, rapportée à celle du suiveur', min: 1, max: 8, step: 0.5, val: 3, f: function (x) { return '× ' + fr(x, 1); } }, { k: 'q', lab: 'Production cumulée du suiveur (milliers)', min: 1, max: 30, step: 1, val: 8, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var b = Math.log(1 - v.t / 100) / Math.LN2, c = function (q) { return 100 * Math.pow(q, b); }, qs = v.q, qm = v.q * v.m, X1 = Math.max(60, Math.ceil(qm / 20) * 20 + 10), cs = c(qs), cm = c(qm);
+      var R = Repere(cad.hote, { x0: 1, x1: X1, y0: 0, y1: 105, H: p.H || 380, lx: 'production cumulée, en milliers', ly: 'coût unitaire, premier millier = 100', aria: 'Courbe d’expérience et écart de coût entre deux entreprises' });
+      R.courbe(c, 1, X1, { stroke: C.s1, 'stroke-width': 2.8 }, 300); R.segment(1, cs, qs, cs, { stroke: C.gris, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }); R.segment(1, cm, qm, cm, { stroke: C.gris, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' });
+      R.point(qs, cs, C.s3, 6.5); R.etiquette(qs, cs, 'suiveur ' + fr(cs, 0), { dx: 9, dy: -8, col: C.s3, gras: true }); R.point(qm, cm, C.s2, 6.5); R.etiquette(qm, cm, 'meneur ' + fr(cm, 0), { dx: 9, dy: v.m < 1.3 ? 20 : -8, col: C.s2, gras: true });
+      cad.cotes('<span><em>Avantage de coût du meneur</em> <b>' + fr(100 * (1 - cm / cs), 0) + '\u00a0%</b></span><span><em>Doublements de la production entre les deux</em> <b>' + fr(Math.log(v.m) / Math.LN2, 1) + '</b></span>'
+        + '<span class="gc-regime">' + (v.t < 1 ? 'Sans apprentissage, la taille cumulée ne procure aucun avantage de coût.' : 'L’écart ne dépend que du rapport entre les productions cumulées : le suiveur baisse ses coûts lui aussi, mais il ne rattrape le meneur que s’il grandit plus vite que lui. L’effet s’épuise avec le temps, car il faut chaque fois doubler la production cumulée pour obtenir la même baisse. Il protège mal contre un changement de technique, qui remet tous les concurrents au départ.') + ' Valeurs illustratives.</span>');
+      R.survol([{ nom: 'coût unitaire', f: c, col: C.s1, fv: function (y) { return fr(y, 0); } }], { fx: function (x) { return fr(x, 0) + ' milliers'; } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- quantité économique de commande (2.3.1.3) ---------- */
+  G.wilson = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'D', lab: 'Demande annuelle $D', min: 1000, max: 30000, step: 500, val: 12000, f: function (x) { return fr(x, 0); } }, { k: 'S', lab: 'Coût d’une commande $S', min: 5, max: 200, step: 5, val: 60, f: function (x) { return euro(x); } },
+      { k: 'c', lab: 'Prix d’achat unitaire $c', min: 2, max: 100, step: 1, val: 10, f: function (x) { return euro(x); } }, { k: 'i', lab: 'Taux de possession annuel $i', min: 5, max: 40, step: 1, val: 18, f: function (x) { return fr(x, 0) + '\u00a0%'; } }, { k: 'Q', lab: 'Quantité commandée $Q', min: 50, max: 2500, step: 10, val: 1500, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var h = v.c * v.i / 100, A = function (q) { return v.D / q * v.S; }, B = function (q) { return q / 2 * h; }, T = function (q) { return A(q) + B(q); }, qs = Math.sqrt(2 * v.D * v.S / h), X1 = Math.max(2500, Math.min(6000, qs * 1.6)), hi = Math.min(T(qs) * 3, Math.max(T(v.Q) * 1.15, T(qs) * 2.2));
+      var R = Repere(cad.hote, { x0: 0, x1: X1, y0: 0, y1: hi, H: p.H || 400, g: 60, lx: 'quantité commandée $Q', ly: 'coût annuel, en euros', aria: 'Coût de commande, coût de possession et coût total selon la quantité commandée' });
+      R.courbe(A, 20, X1, { stroke: C.s2, 'stroke-width': 2 }, 400); R.courbe(B, 0, X1, { stroke: C.s3, 'stroke-width': 2 }, 2); R.courbe(T, 20, X1, { stroke: C.s1, 'stroke-width': 2.8 }, 400);
+      if (qs < X1) { R.guide(qs, T(qs), '', null); R.point(qs, T(qs), C.encre, 6); R.etiquette(qs, T(qs), '$Q^{*}$ = ' + fr(qs, 0), { dy: -12, anchor: 'middle', gras: true }); } R.point(v.Q, T(v.Q), C.s1, 6.5);
+      cad.legende([{ nom: 'commandes', col: C.s2 }, { nom: 'possession du stock', col: C.s3 }, { nom: 'total', col: C.s1 }]);
+      cad.cotes('<span><em>Coût annuel choisi</em> <b>' + euro(T(v.Q)) + '</b></span><span><em>Coût minimal</em> <b>' + euro(T(qs)) + '</b></span><span><em>Surcoût</em> <b>' + fr(100 * (T(v.Q) / T(qs) - 1), 0) + '\u00a0%</b></span><span><em>Commandes par an à l’optimum</em> <b>' + fr(v.D / qs, 1) + '</b></span>'
+        + '<span class="gc-regime">Au minimum, les deux coûts sont égaux. La courbe est plate autour de ce point : commander ' + fr(v.Q / qs, 1) + ' fois la quantité optimale n’augmente le coût que de ' + fr(100 * (T(v.Q) / T(qs) - 1), 0) + ' %. Une erreur d’estimation a donc peu de conséquences. Quadrupler la demande ne fait que doubler la quantité optimale, ce qui explique une partie de l’avantage des grandes entreprises.</span>');
+      R.survol([{ nom: 'commandes', f: A, col: C.s2, fv: euro }, { nom: 'possession', f: B, col: C.s3, fv: euro }, { nom: 'total', f: T, col: C.s1, fv: euro }], { fx: function (x) { return fr(x, 0) + ' unités'; } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- le vendeur de journaux et le contrat de rachat (2.3.1.3) ---------- */
+  G.vendeur = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'p', lab: 'Prix de vente', min: 60, max: 200, step: 5, val: 100, f: euro }, { k: 'c', lab: 'Coût d’achat', min: 20, max: 90, step: 5, val: 50, f: euro }, { k: 'b', lab: 'Reprise ou solde d’un invendu', min: 0, max: 45, step: 5, val: 10, f: euro },
+      { k: 's', lab: 'Incertitude de la demande (écart-type)', min: 5, max: 60, step: 1, val: 30, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function inv(q) { var a = -5, b = 5, i; for (i = 0; i < 60; i++) { var m = (a + b) / 2; if (PhiN(m) < q) a = m; else b = m; } return (a + b) / 2; }
+    function dessiner() {
+      cad.vider();
+      var b = Math.min(v.b, v.c - 5), pr = Math.max(v.p, v.c + 5), F = (pr - v.c) / (pr - b), z = inv(F), Q = 200 + z * v.s, d = function (x) { return phi((x - 200) / v.s) / v.s; }, hi = d(200) * 1.18, x0 = 0, x1 = 400;
+      var R = Repere(cad.hote, { x0: x0, x1: x1, y0: 0, y1: hi, H: p.H || 370, yt: false, lx: 'demande', aria: 'Distribution de la demande et quantité à commander' });
+      var zero = function () { return 0; }; R.aire(d, zero, x0, Q, C.s2, 0.25); R.aire(d, zero, Q, x1, C.s1, 0.35); R.courbe(d, x0, x1, { stroke: C.encre, 'stroke-width': 2.2 }, 300);
+      R.segment(200, 0, 200, d(200), { stroke: C.gris, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }); R.segment(Q, 0, Q, hi, { stroke: C.s1, 'stroke-width': 2.4 }); R.etiquette(Q, hi * 0.97, 'commande ' + fr(Q, 0), { dx: z >= 0 ? 8 : -8, anchor: z >= 0 ? 'start' : 'end', col: C.s1, gras: true });
+      cad.legende([{ nom: 'demande satisfaite', col: C.s2 }, { nom: 'rupture', col: C.s1 }]);
+      cad.cotes('<span><em>Marge perdue par vente manquée</em> <b>' + euro(pr - v.c) + '</b></span><span><em>Perte par invendu</em> <b>' + euro(v.c - b) + '</b></span><span><em>Fractile critique</em> <b>' + fr(100 * F, 0) + '\u00a0%</b></span><span><em>Écart à la demande moyenne</em> <b>' + signe(Q - 200, 0) + '</b></span>'
+        + '<span class="gc-regime">' + (Math.abs(F - 0.5) < 0.02 ? 'Les deux erreurs coûtent autant : il faut commander la demande moyenne.' : (F > 0.5 ? 'Manquer une vente coûte plus cher qu’un invendu : il faut commander plus que la demande moyenne, et accepter des restes.' : 'Un invendu coûte plus cher qu’une vente manquée : il faut commander moins que la demande moyenne, et accepter des ruptures.')) + ' Un fournisseur qui reprend les invendus à un meilleur prix incite le distributeur à commander davantage. L’incertitude éloigne la commande de la moyenne dans le sens que commandent les coûts. Demande moyenne de 200 unités, de loi normale.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- CUMP et PEPS lorsque les prix varient (2.3.1.2) ---------- */
+  G.stocks = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'g', lab: 'Variation du prix d’achat à chaque livraison', min: -10, max: 15, step: 1, val: 6, f: function (x) { return signe(x, 0) + '\u00a0%'; } }, { k: 'q', lab: 'Unités vendues, sur 400 achetées', min: 50, max: 400, step: 10, val: 280, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var P = [0, 1, 2, 3].map(function (i) { return 10 * Math.pow(1 + v.g / 100, i); }), tot = P.reduce(function (a, b) { return a + 100 * b; }, 0), cump = tot / 400, r = v.q, cp = 0, i; for (i = 0; i < 4; i++) { var u = Math.min(100, r); cp += u * P[i]; r -= u; }
+      var cc = cump * v.q, der = P[3], CA = 15 * v.q, L = [['PEPS', cp, tot - cp], ['CUMP', cc, tot - cc], ['Remplacement', der * v.q, null]], hi = Math.max(CA, tot, der * v.q) * 1.1;
+      var R = Repere(cad.hote, { x0: 0, x1: 3, y0: 0, y1: hi, H: p.H || 370, g: 58, xt: false, ly: 'coût des ventes et stock final, en euros', aria: 'Coût des ventes et stock final selon la méthode de valorisation' });
+      L.forEach(function (l, k) {
+        var x = R.X(k + 0.22), w = R.X(0.56) - R.X(0); el('rect', { x: x, y: R.Y(l[1]), width: w, height: R.Y(0) - R.Y(l[1]), fill: C.s1, 'fill-opacity': k === 2 ? 0.35 : 0.85 }, R.svg);
+        if (l[2] !== null && l[2] > 0.5) el('rect', { x: x, y: R.Y(l[1] + l[2]), width: w, height: R.Y(l[1]) - R.Y(l[1] + l[2]) - 2, fill: C.s2, 'fill-opacity': 0.55 }, R.svg);
+        el('text', { x: x + w / 2, y: R.Y(l[1]) + 18, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: k === 2 ? C.encre : '#FFFFFF' }, R.svg).textContent = fr(l[1], 0); R.etiquette(k + 0.5, 0, l[0], { dy: 18, anchor: 'middle', gras: true, fond: false });
+      });
+      el('line', { x1: R.X(0), x2: R.X(3), y1: R.Y(CA), y2: R.Y(CA), stroke: C.encre, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }, R.svg);
+      cad.legende([{ nom: 'coût des ventes', col: C.s1 }, { nom: 'stock final', col: C.s2 }, { nom: 'chiffre d’affaires, ' + fr(CA, 0) + ' €', col: C.encre, tirets: true }]);
+      cad.cotes('<span><em>Marge en PEPS</em> <b>' + euro(CA - cp) + '</b></span><span><em>Marge en CUMP</em> <b>' + euro(CA - cc) + '</b></span><span><em>Marge au coût de remplacement</em> <b>' + euro(CA - der * v.q) + '</b></span>'
+        + '<span class="gc-regime">' + (Math.abs(v.g) < 0.5 ? 'À prix stables, les deux méthodes donnent le même résultat.' : (v.g > 0 ? 'Les prix montent : la méthode du premier entré, premier sorti impute aux ventes les achats les plus anciens, donc les moins chers. Elle affiche la marge et le stock final les plus élevés. Une partie de cette marge devra être dépensée pour reconstituer le stock au nouveau prix.' : 'Les prix baissent : la méthode du premier entré, premier sorti impute aux ventes les achats les plus anciens, donc les plus chers, et affiche la marge la plus faible.')) + ' Quatre livraisons de 100 unités, la première à 10 euros, revendues 15 euros.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- seuil de rentabilité et levier opérationnel (2.3.2.4) ---------- */
+  G.seuil = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'f', lab: 'Charges fixes annuelles', min: 0, max: 600, step: 10, val: 300, f: function (x) { return fr(x, 0) + '\u00a0k€'; } }, { k: 'm', lab: 'Taux de marge sur coût variable', min: 10, max: 90, step: 1, val: 40, f: function (x) { return fr(x, 0) + '\u00a0%'; } },
+      { k: 'c', lab: 'Chiffre d’affaires', min: 50, max: 1500, step: 10, val: 1000, f: function (x) { return fr(x, 0) + '\u00a0k€'; } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var m = v.m / 100, ch = function (x) { return v.f + (1 - m) * x; }, sr = v.f / m, r = m * v.c - v.f, R = Repere(cad.hote, { x0: 0, x1: 1500, y0: 0, y1: 1500, H: p.H || 400, g: 56, lx: 'chiffre d’affaires, en milliers d’euros', ly: 'milliers d’euros', aria: 'Chiffre d’affaires, charges et seuil de rentabilité' });
+      if (sr < 1500) R.aire(function (x) { return x; }, ch, sr, 1500, C.s2, 0.14); R.aire(ch, function (x) { return x; }, 0, Math.min(1500, sr), C.s1, 0.12);
+      R.segment(0, v.f, 1500, v.f, { stroke: C.gris, 'stroke-width': 1.4, 'stroke-dasharray': '6 5' }); R.courbe(ch, 0, 1500, { stroke: C.s1, 'stroke-width': 2.6 }, 2); R.courbe(function (x) { return x; }, 0, 1500, { stroke: C.s2, 'stroke-width': 2.6 }, 2);
+      if (sr < 1500) { R.guide(sr, sr, '', null); R.point(sr, sr, C.encre, 6); R.etiquette(sr, sr, 'seuil ' + fr(sr, 0), { dx: -10, dy: -8, anchor: 'end', gras: true }); }
+      R.segment(v.c, ch(v.c), v.c, v.c, { stroke: r >= 0 ? C.s2 : C.s1, 'stroke-width': 5 });
+      cad.legende([{ nom: 'chiffre d’affaires', col: C.s2 }, { nom: 'charges totales', col: C.s1 }, { nom: 'charges fixes', col: C.gris, tirets: true }]);
+      var lev = Math.abs(r) > 0.5 ? m * v.c / r : null, jour = Math.round(360 * sr / v.c);
+      cad.cotes('<span><em>Seuil de rentabilité</em> <b>' + fr(sr, 0) + '\u00a0k€</b></span><span><em>Résultat</em> <b>' + signe(r, 0) + '\u00a0k€</b></span>' + (r > 0.5 ? '<span><em>Point mort</em> <b>' + jour + '\u1d49\u00a0jour</b> sur 360</span><span><em>Marge de sécurité</em> <b>' + fr(100 * (v.c - sr) / v.c, 0) + '\u00a0%</b></span><span><em>Levier opérationnel</em> <b>' + fr(lev, 1) + '</b></span>' : '')
+        + '<span class="gc-regime">' + (r > 0.5 ? 'Si les ventes augmentent de 1 %, le résultat augmente de ' + fr(lev, 1) + ' %, et il diminue d’autant si elles reculent. Une entreprise à charges fixes élevées gagne beaucoup au-dessus du seuil et perd vite au-dessous.' : 'Les ventes ne couvrent pas les charges fixes. Il faut vendre davantage, relever la marge unitaire ou réduire les charges fixes, par exemple en louant au lieu d’acheter.') + '</span>');
+      R.survol([{ nom: 'charges', f: ch, col: C.s1, fv: function (y) { return fr(y, 0) + ' k€'; } }, { nom: 'résultat', f: function (x) { return m * x - v.f; }, col: C.encre, fv: function (y) { return signe(y, 0) + ' k€'; } }], { fx: function (x) { return 'ventes ' + fr(x, 0) + ' k€'; } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- effet de levier financier (2.3.2.3) ---------- */
+  G.levier = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'e', lab: 'Rentabilité économique (ROCE)', min: -4, max: 16, step: 0.5, val: 8, f: function (x) { return fr(x, 1) + '\u00a0%'; } }, { k: 'i', lab: 'Coût de la dette $i$', min: 1, max: 10, step: 0.5, val: 4, f: function (x) { return fr(x, 1) + '\u00a0%'; } },
+      { k: 'l', lab: 'Levier (dette / capitaux propres)', min: 0, max: 3, step: 0.1, val: 1, f: function (x) { return fr(x, 1); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var f = function (e) { return function (l) { return e + (e - v.i) * l; }; }, a = f(v.e), hi = Math.max(20, Math.ceil(a(3) / 5) * 5 + 2), lo = Math.min(-10, Math.floor(Math.min(a(3), f(v.e - 4)(3)) / 5) * 5);
+      var R = Repere(cad.hote, { x0: 0, x1: 3, y0: lo, y1: hi, H: p.H || 380, lx: 'dette / capitaux propres', ly: 'rentabilité financière (ROE), en %', aria: 'Rentabilité financière selon l’endettement' });
+      R.courbe(f(v.e - 4), 0, 3, { stroke: C.s1, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }, 200); R.courbe(f(v.e + 4), 0, 3, { stroke: C.s3, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }, 200); R.courbe(a, 0, 3, { stroke: C.s2, 'stroke-width': 2.8 }, 200); R.point(v.l, a(v.l), C.s2, 7);
+      cad.legende([{ nom: 'rentabilité prévue', col: C.s2 }, { nom: 'bonne année (+4 points)', col: C.s3, tirets: true }, { nom: 'mauvaise année (−4 points)', col: C.s1, tirets: true }]);
+      var bon = f(v.e + 4)(v.l), mau = f(v.e - 4)(v.l), d = v.e - v.i;
+      cad.cotes('<span><em>Rentabilité financière</em> <b>' + fr(a(v.l), 1) + '\u00a0%</b>, contre ' + fr(a(0), 1) + '\u00a0% sans dette</span><span><em>Selon l’année</em> de ' + fr(mau, 1) + ' à ' + fr(bon, 1) + '\u00a0%</span>'
+        + '<span class="gc-regime">' + (Math.abs(d) < 0.05 ? 'La rentabilité économique égale le coût de la dette : s’endetter ne change pas la rentabilité moyenne des actionnaires, mais accroît sa variabilité.' : (d > 0 ? 'L’activité rapporte plus que la dette ne coûte : l’écart revient aux actionnaires, et la dette élève leur rentabilité.' : 'L’activité rapporte moins que la dette ne coûte : c’est l’effet de massue, chaque euro emprunté réduit la rentabilité des actionnaires.')) + ' L’éventail entre la bonne et la mauvaise année s’ouvre avec l’endettement : le gain moyen se paie d’un risque plus élevé. En réalité, le coût de la dette augmente aussi avec l’endettement.</span>');
+      R.survol([{ nom: 'prévue', f: a, col: C.s2, fv: function (y) { return fr(y, 1) + ' %'; } }, { nom: 'bonne année', f: f(v.e + 4), col: C.s3, fv: function (y) { return fr(y, 1) + ' %'; } }, { nom: 'mauvaise année', f: f(v.e - 4), col: C.s1, fv: function (y) { return fr(y, 1) + ' %'; } }], { fx: function (x) { return 'levier ' + fr(x, 1); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- besoin en fonds de roulement (2.3.2.3) ---------- */
+  G.bfr = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'c', lab: 'Chiffre d’affaires annuel', min: 100, max: 5000, step: 100, val: 1200, f: function (x) { return fr(x, 0) + '\u00a0k€'; } }, { k: 's', lab: 'Durée de stockage', min: 0, max: 120, step: 1, val: 45, f: function (x) { return fr(x, 0) + ' jours'; } },
+      { k: 'k', lab: 'Délai accordé aux clients', min: 0, max: 90, step: 1, val: 50, f: function (x) { return fr(x, 0) + ' jours'; } }, { k: 'f', lab: 'Délai obtenu des fournisseurs', min: 0, max: 90, step: 1, val: 40, f: function (x) { return fr(x, 0) + ' jours'; } }, { k: 'a', lab: 'Achats, en part du chiffre d’affaires', min: 10, max: 90, step: 1, val: 60, f: function (x) { return fr(x, 0) + '\u00a0%'; } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var T = Math.max(220, v.s + v.k + 10), R = Repere(cad.hote, { x0: 0, x1: T, y0: 0, y1: 4, H: p.H || 290, yt: false, g: 8, lx: 'jours depuis la livraison du fournisseur', aria: 'Cycle d’exploitation : stockage, crédit client et crédit fournisseur' });
+      function barre(a, b, y, col, t) { if (b - a < 0.01) return; el('rect', { x: R.X(a), y: R.Y(y + 0.62), width: R.X(b) - R.X(a), height: R.Y(y) - R.Y(y + 0.62), rx: 3, fill: col, 'fill-opacity': 0.8 }, R.svg); R.etiquette((a + b) / 2, y + 0.7, t, { dy: -3, anchor: 'middle', taille: 12.5, col: col, gras: true }); }
+      barre(0, v.s, 2.7, C.s3, 'stock ' + v.s + ' j'); barre(v.s, v.s + v.k, 2.7, C.s2, 'crédit client ' + v.k + ' j'); barre(0, v.f, 1.5, C.gris, 'crédit fournisseur ' + v.f + ' j');
+      var cy = v.s + v.k - v.f; if (cy > 0) barre(v.f, v.s + v.k, 0.3, C.s1, 'à financer ' + cy + ' j'); else if (cy < 0) barre(v.s + v.k, v.f, 0.3, '#0F8C78', 'trésorerie d’avance ' + (-cy) + ' j');
+      var a = v.a / 100, st = v.c * a * v.s / 360, cl = v.c * v.k / 360, fo = v.c * a * v.f / 360, b = st + cl - fo;
+      cad.cotes('<span><em>Stocks</em> <b>' + fr(st, 0) + '\u00a0k€</b></span><span><em>Créances clients</em> <b>' + fr(cl, 0) + '\u00a0k€</b></span><span><em>Dettes fournisseurs</em> <b>' + fr(fo, 0) + '\u00a0k€</b></span><span><em>Besoin en fonds de roulement</em> <b>' + signe(b, 0) + '\u00a0k€</b>, soit ' + fr(360 * b / v.c, 0) + ' jours de ventes</span>'
+        + '<span class="gc-regime">' + (b < 0 ? 'Le besoin est négatif : l’entreprise encaisse avant de payer ses fournisseurs, comme un supermarché. La croissance lui apporte de la trésorerie, mais un recul des ventes la lui retire.' : 'L’entreprise paie avant d’encaisser et doit financer l’écart. Le besoin augmente avec les ventes : une croissance de 20 % demanderait ' + fr(0.2 * b, 0) + ' milliers d’euros de plus, ce qui explique que des entreprises rentables puissent manquer de trésorerie.') + ' Calcul hors taxes, stocks et dettes évalués au coût d’achat.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- la matrice BCG (2.2.1.1) ---------- */
+  G.bcg = function (zone, p) {
+    var cad = Cadre(zone), A = [['Alpha', 0.4, 14, 30], ['Bêta', 2.5, 12, 45], ['Gamma', 3.2, 2, 60], ['Delta', 0.5, 1, 25]];
+    var v = cad.curseurs([
+      { k: 'c', lab: 'Croissance du marché d’Alpha', min: -2, max: 20, step: 0.5, val: 14, f: function (x) { return fr(x, 1) + '\u00a0%'; } }, { k: 'r', lab: 'Part de marché d’Alpha rapportée à celle du premier concurrent', min: 0.1, max: 5, step: 0.1, val: 0.4, f: function (x) { return fr(x, 1); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var lx = function (r) { return -Math.log(r) / Math.LN10; }, R = Repere(cad.hote, { x0: -0.75, x1: 1, y0: -3, y1: 21, H: p.H || 420, xt: [lx(3), 0, lx(0.3), 1], fx: function (t) { return fr(Math.pow(10, -t), 1); }, lx: 'part de marché relative, de la plus forte à la plus faible', ly: 'croissance du marché, en %', aria: 'Matrice BCG de quatre activités' });
+      R.segment(0, -3, 0, 21, { stroke: C.encre, 'stroke-width': 1.4 }); R.segment(-0.75, 10, 1, 10, { stroke: C.encre, 'stroke-width': 1.4 });
+      [[0.97, 20, 'Dilemmes', 'end'], [-0.72, 20, 'Vedettes', 'start'], [-0.72, -2.4, 'Vaches à lait', 'start'], [0.97, -2.4, 'Poids morts', 'end']].forEach(function (q) { R.etiquette(q[0], q[1], q[2], { anchor: q[3], col: C.gris, gras: true, fond: false }); });
+      A[0][1] = v.r; A[0][2] = v.c;
+      var nat = function (a) { return a[2] >= 10 ? (a[1] >= 1 ? 'vedette' : 'dilemme') : (a[1] >= 1 ? 'vache à lait' : 'poids mort'); };
+      A.forEach(function (a, i) { el('circle', { cx: R.X(lx(a[1])), cy: R.Y(a[2]), r: Math.sqrt(a[3]) * 3.6, fill: i ? C.s2 : C.s1, 'fill-opacity': i ? 0.3 : 0.5, stroke: i ? C.s2 : C.s1, 'stroke-width': 1.6 }, R.svg); R.etiquette(lx(a[1]), a[2], a[0], { dy: 4, anchor: 'middle', gras: true, fond: false }); });
+      var n = nat(A[0]), T = { vedette: 'Alpha gagne des parts dans un marché qui croît vite : il finance à peu près ses investissements et deviendra une vache à lait si le marché ralentit.', dilemme: 'Alpha est distancé dans un marché en croissance : il faut investir beaucoup pour rejoindre le premier, ou se retirer. C’est l’activité qui consomme le plus de trésorerie.', 'vache à lait': 'Alpha domine un marché mûr : il rapporte plus qu’il ne demande et finance les autres activités.', 'poids mort': 'Alpha est distancé dans un marché qui ne croît plus : il n’y a guère à attendre d’un investissement, sauf une niche rentable.' };
+      cad.cotes('<span><em>Position d’Alpha</em> <b>' + n + '</b></span><span><em>Équilibre du portefeuille</em> ' + (function (n1, n2) { return n1 + (n1 > 1 ? ' activités financent' : ' activité finance') + ' les autres, ' + n2 + (n2 > 1 ? ' demandent' : ' demande') + ' un financement'; })(A.filter(function (a) { return nat(a) === 'vache à lait'; }).length, A.filter(function (a) { return nat(a) === 'dilemme'; }).length) + '</span><span class="gc-regime">' + T[n] + ' La matrice suppose que la part de marché réduit les coûts, par l’effet d’expérience, et que chaque activité est indépendante des autres. Une activité secondaire peut pourtant être nécessaire à la vente d’une autre. L’aire des disques représente le chiffre d’affaires ; données illustratives.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- valeur d'un outil de recrutement (2.4.1.1) ---------- */
+  G.recrutement = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'r', lab: 'Validité ρ de la méthode', min: 0, max: 0.7, step: 0.01, val: 0.35, f: function (x) { return fr(x, 2); } }, { k: 's', lab: 'Part des candidats retenus', min: 5, max: 95, step: 5, val: 20, f: function (x) { return fr(x, 0) + '\u00a0%'; } },
+      { k: 'c', lab: 'Coût par candidat examiné', min: 0, max: 1500, step: 50, val: 300, f: euro }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var h = hasard(41), a = -4, b = 4, i, q = 1 - v.s / 100; for (i = 0; i < 60; i++) { var m = (a + b) / 2; if (PhiN(m) < q) a = m; else b = m; }
+      var z = (a + b) / 2, lam = phi(z) / (v.s / 100), R = Repere(cad.hote, { x0: -3.2, x1: 3.2, y0: -3.2, y1: 3.2, H: p.H || 420, xt: false, yt: false, lx: 'note obtenue à la sélection', ly: 'performance future', aria: 'Note de sélection et performance de deux cent cinquante candidats simulés' });
+      el('rect', { x: R.X(z), y: R.Y(3.2), width: R.X(3.2) - R.X(z), height: R.Y(-3.2) - R.Y(3.2), fill: C.s2, 'fill-opacity': 0.08 }, R.svg); var ns = 0, sp = 0, bad = 0;
+      for (i = 0; i < 250; i++) { var x = h.n(), y = v.r * x + Math.sqrt(1 - v.r * v.r) * h.n(), on = x >= z; if (on) { ns++; sp += y; if (y < 0) bad++; } if (Math.abs(x) < 3.2 && Math.abs(y) < 3.2) R.point(x, y, on ? C.s2 : C.pale, 3.3); }
+      R.segment(z, -3.2, z, 3.2, { stroke: C.s2, 'stroke-width': 1.8 }); R.segment(-3.2, 0, 3.2, 0, { stroke: C.gris, 'stroke-width': 1.2, 'stroke-dasharray': '5 4' }); R.segment(z, v.r * lam, 3.2, v.r * lam, { stroke: C.s1, 'stroke-width': 2.8 });
+      cad.legende([{ nom: 'candidats retenus', col: C.s2 }, { nom: 'candidats écartés', col: C.pale }, { nom: 'performance moyenne des retenus', col: C.s1 }]);
+      var SD = 24000, gain = v.r * lam * SD, net = gain - v.c / (v.s / 100);
+      cad.cotes('<span><em>Performance moyenne des retenus</em> <b>' + signe(v.r * lam, 2) + '</b> écart-type</span><span><em>Gain annuel par recruté</em> <b>' + euro(gain) + '</b></span><span><em>Coût de la sélection par recruté</em> <b>' + euro(v.c / (v.s / 100)) + '</b></span><span><em>Gain net la première année</em> <b>' + signe(net, 0) + '\u00a0€</b></span>'
+        + '<span class="gc-regime">' + (v.r < 0.05 ? 'La note ne prédit rien : choisir revient à tirer au sort, et la dépense est perdue.' : 'Le gain dépend de trois facteurs multipliés entre eux : la validité, la sélectivité et la valeur d’un bon recrutement. Une méthode précise ne sert à rien s’il faut embaucher presque tous les candidats, ni une forte sélectivité si la méthode est mauvaise.') + ' Même avec une bonne méthode, une partie des retenus décevra. Un écart-type de performance est évalué ici à 24 000 euros par an, soit 40 % d’un salaire de 60 000 euros ; candidats simulés.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- point de commande et stock de sécurité (2.3.1.3) ---------- */
+  G.securite = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'a', lab: 'Probabilité visée de ne pas être en rupture', min: 50, max: 99.5, step: 0.5, val: 95, f: function (x) { return fr(x, 1) + '\u00a0%'; } }, { k: 's', lab: 'Écart-type de la demande quotidienne', min: 0, max: 80, step: 5, val: 40, f: function (x) { return fr(x, 0); } },
+      { k: 'L', lab: 'Délai de livraison', min: 2, max: 20, step: 1, val: 10, f: function (x) { return fr(x, 0) + ' jours'; } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var a = -5, b = 5, i; for (i = 0; i < 60; i++) { var m = (a + b) / 2; if (PhiN(m) < v.a / 100) a = m; else b = m; }
+      var z = (a + b) / 2, SS = z * v.s * Math.sqrt(v.L), Rc = 100 * v.L + SS, Q = 2500, h = hasard(17), T = 200, st = Rc + 900, P = [], cmd = [], rup = 0, cyc = 0, bas = 0, enRup = false, manque = 0;
+      for (i = 0; i <= T; i++) {
+        P.push([i, st]); if (i === T) break;
+        st -= Math.max(0, 100 + v.s * h.n()); if (st < 0) { manque -= st; st = 0; enRup = true; } bas = Math.min(bas, st);
+        cmd = cmd.filter(function (c) { if (c <= i + 1) { cyc++; if (enRup) rup++; enRup = false; P.push([i + 1, st]); st += Q; return false; } return true; });
+        if (st + Q * cmd.length <= Rc) cmd.push(i + 1 + v.L);
+      }
+      var hi = Math.ceil((Math.max.apply(null, P.map(function (q) { return q[1]; })) + 200) / 500) * 500, R = Repere(cad.hote, { x0: 0, x1: T, y0: 0, y1: hi, H: p.H || 380, g: 56, lx: 'jours', ly: 'stock, en unités', aria: 'Évolution simulée du stock avec un point de commande' });
+      if (SS > 0) R.aire(function () { return SS; }, function () { return 0; }, 0, T, C.s3, 0.2);
+      R.segment(0, Rc, T, Rc, { stroke: C.s1, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }); R.etiquette(T - 2, Rc, 'point de commande ' + fr(Rc, 0), { dy: -7, anchor: 'end', col: C.s1, gras: true }); R.chemin(P, { stroke: C.s2, 'stroke-width': 2.2 });
+      cad.legende([{ nom: 'stock', col: C.s2 }, { nom: 'stock de sécurité', col: C.s3 }, { nom: 'point de commande', col: C.s1, tirets: true }]);
+      cad.cotes('<span><em>Stock de sécurité</em> <b>' + fr(SS, 0) + '</b> unités, soit ' + fr(SS / 100, 1) + ' jours de ventes</span><span><em>Point de commande</em> <b>' + fr(Rc, 0) + '</b></span><span><em>Livraisons précédées d’une rupture</em> <b>' + rup + '</b> sur ' + cyc + '</span>'
+        + '<span class="gc-regime">' + (v.s < 1 ? 'La demande est certaine : il suffit de commander lorsque le stock couvre exactement le délai de livraison.' : 'Le stock de sécurité augmente avec la racine carrée du délai : il faut quatre fois plus de délai pour le doubler. Les derniers points de service sont les plus coûteux, puisque passer de 95 à 99,5 % demande un stock de sécurité supérieur de plus de moitié.') + ' Simulation de 200 jours : 100 unités vendues par jour en moyenne, commandes de 2 500 unités.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
   function infobulles() {
     var bulle = null;
     function montrer(cible, x, y) {

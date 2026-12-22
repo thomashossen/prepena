@@ -102,6 +102,104 @@ Un océan bleu ne le reste pourtant pas. Sur le marché des consoles de salon, S
 \end{focus}"""
 
 
+# ------------------------------------------------------------------ lot 2 : figures interactives et tableaux (22 décembre 2026)
+T_CATEGORIES = r"""\begin{table}[h!]
+\centering
+{\footnotesize\begin{tabular}{lrrrrrr}
+\hline
+&\textbf{Nombre, milliers}&\textbf{Salariés}&\textbf{Ventes}&\textbf{Exportations}&\textbf{Valeur ajoutée}&\textbf{Investissement}\\\hline
+Microentreprises&4 995.9&17.1&13.2&2.0&19.1&17.5\\
+PME hors microentreprises&174.6&29.2&21.3&10.6&22.8&16.9\\
+Entreprises de taille intermédiaire&7.4&25.9&29.3&30.0&25.6&26.6\\
+Grandes entreprises&0.3&27.8&36.2&57.4&32.5&39.0\\\hline
+\textbf{Ensemble}&\textbf{5 178.3}&\textbf{100.0}&\textbf{100.0}&\textbf{100.0}&\textbf{100.0}&\textbf{100.0}\\
+\hline
+\end{tabular}}
+\caption{Poids des quatre catégories d'entreprises en France en 2023, en \% du total sauf pour le nombre, d'après l'\cite{INSEE2025Panorama}; secteurs marchands non agricoles et non financiers, soit 15.9 millions de salariés en équivalent temps plein et 1 472.7 milliards d'euros de valeur ajoutée}
+\end{table}"""
+
+T_SALAIRES = r"""\begin{table}[h!]
+\centering
+{\footnotesize\begin{tabular}{lrrr}
+\hline
+&\textbf{Femmes}&\textbf{Hommes}&\textbf{Écart, \%}\\\hline
+1\up{er} décile&1 506&1 534&1.8\\
+Médiane&2 128&2 328&8.6\\
+9\up{e} décile&4 028&4 737&15.0\\
+95\up{e} centile&5 099&6 171&17.4\\
+99\up{e} centile&8 776&11 743&25.3\\\hline
+\textbf{Moyenne}&\textbf{2 578}&\textbf{2 956}&\textbf{12.8}\\
+\hline
+\end{tabular}}
+\caption{Salaires mensuels nets en équivalent temps plein dans le secteur privé en France en 2025, en euros, d'après \cite{DeRosamel2026Salaires}; écarts calculés, en \% du salaire des hommes}
+\end{table}"""
+
+T_ATMP = r"""\begin{table}[h!]
+\centering
+{\footnotesize\begin{tabular}{lrrrrr}
+\hline
+&\textbf{2019}&\textbf{2022}&\textbf{2023}&\textbf{2024}&\textbf{2025}\\\hline
+Accidents du travail&655 715&564 189&555 803&549 614&551 225\\
+Accidents de trajet&98 899&89 483&94 023&94 654&96 306\\
+Maladies professionnelles&49 505&44 217&47 434&50 598&52 187\\\hline
+\textbf{Ensemble}&\textbf{804 119}&\textbf{697 889}&\textbf{697 260}&\textbf{694 866}&\textbf{699 718}\\
+Décès&1 262&1 227&1 287&1 297&1 331\\
+\hline
+\end{tabular}}
+\caption{Accidents du travail et maladies professionnelles indemnisés par le régime général de 2019 à 2025, d'après l'\cite{AssuranceMaladie2026ATMP}}
+\end{table}"""
+
+
+def placer_lot2(pages):
+    """Placé après ORDRE et FUSIONS (etoffage_56), qui numérotent les blocs de chaque partie : une insertion plus tôt les décalerait."""
+    AJOUTS, SUBSTITUER = [], []
+    lot2(AJOUTS, SUBSTITUER)
+    for pid, ancien, nouveau in SUBSTITUER:
+        cibles = [p for p in pages[pid]['parties'] if p[1].count(ancien) == 1]
+        if len(cibles) != 1:
+            raise ValueError(f'figures_ch2 : fragment trouvé {len(cibles)} fois en {pid} : {ancien[:60]}')
+        cibles[0][1] = cibles[0][1].replace(ancien, nouveau)
+    for pid, debut, position, texte in AJOUTS:
+        cibles = [p for p in pages[pid]['parties'] if p[0].startswith(debut)]
+        if len(cibles) != 1:
+            raise ValueError(f'figures_ch2 : partie « {debut} » trouvée {len(cibles)} fois en {pid}')
+        x = cibles[0]
+        if position == 'fin':
+            x[1] = x[1].rstrip() + '\n\n' + texte.strip() + '\n'
+        elif x[1].count(position[1]) == 1:
+            x[1] = x[1].replace(position[1], texte.strip() + '\n\n' + position[1])
+        else:
+            raise ValueError(f'figures_ch2 : ancre « {position[1][:70]} » trouvée {x[1].count(position[1])} fois en {pid} « {debut} »')
+
+
+def lot2(AJOUTS, SUBSTITUER):
+    g = lambda c: f'@@GRAPHE-{c}@@'
+    AJOUTS += [
+        ('2.1.1.1', "La théorie des coûts de transaction", ('avant', "Deux illustrations éclairent la mécanique."), g('faire-faire')),
+        ('2.1.1.1', "La théorie de l’agence", ('avant', "Du côté des contrôles et de la gouvernance"), g('incitation')),
+        ('2.1.1.2', "Écosystèmes d’affaires", 'fin', g('masse-critique')),
+        ('2.1.3.3', "La question de la taille", ('avant', "\\medskip\n\\begin{qrc}\\label{taille-entr-qrc}"), T_CATEGORIES),
+        ('2.2.1.1', "Matrices de portefeuille", ('avant', "\\begin{proposition}[Courbe d'expérience]"), g('matrice-bcg')),
+        ('2.2.1.1', "Matrices de portefeuille", ('avant', "\\begin{table}[h!]\n\\centering\n{\\footnotesize\\begin{tabular}{|c|m{4.5cm}"), g('courbe-experience')),
+        ('2.3.1.2', "Valoriser les stocks", ('avant', "\\begin{focus}\n\\textbf{Le \\og dernier entré"), g('cump-peps')),
+        ('2.3.1.3', "Évaluer la demande", ('avant', "Le choix d’une politique dépend enfin"), g('point-de-commande')),
+        ('2.3.1.3', "Coûts, arbitrages", ('avant', "Dès qu’entrent en scène"), g('quantite-economique')),
+        ('2.3.1.3', "Coordination de chaîne", ('avant', "\\medskip\n\\begin{retenir}"), g('fractile-critique')),
+        ('2.3.2.3', "Les ratios financiers", ('avant', "\\noindent On note que le \\textbf{délai de rotation du BFR}"), g('cycle-exploitation')),
+        ('2.3.2.3', "Les ratios financiers", ('avant', "\\medskip\n\\begin{qrc}\\label{endet-qrc}"), g('effet-de-levier')),
+        ('2.3.2.4', "Seuil de rentabilité", ('avant', "\\begin{table}[h!]\n\\centering\n{\\footnotesize\\begin{tabular}{lcc}\n\\hline\n\\textbf{Prod"), g('seuil-de-rentabilite')),
+        ('2.4.1.1', "\\emph{HR scorecard}", ('avant', "\\medskip\n\\begin{retenir}"), g('valeur-selection')),
+        ('2.4.2.2', "La politique sociale", ('avant', "\\begin{proposition}[Décomposition d'Oaxaca et Blinder]"), T_SALAIRES),
+        ('2.4.3.1', "Prévenir les risques psychosociaux", 'fin', T_ATMP),
+    ]
+    s = "les grandes entreprises et les ETI générant 58~\\% de la valeur ajoutée."
+    SUBSTITUER.append(('2.1.3.3', s, s + r" Comme le montre le tableau suivant, la concentration est plus forte encore à l'exportation: 333~grandes entreprises y réalisent 57~\%{} des ventes, contre 2~\%{} pour cinq millions de microentreprises."))
+    s = "et non à des différences de salaire pour un même poste."
+    SUBSTITUER.append(('2.4.2.2', s, s + r" Il s'élargit aussi vers le haut de l'échelle, comme le montre le tableau suivant: presque nul pour les salaires les plus bas, que le SMIC rapproche, il atteint un quart du salaire au seuil des 1~\%{} de salariés les mieux payés, ce que résume l'image du \textbf{plafond de verre}."))
+    s = "comme le temps passé en réunion ou la fréquence des envois de courriels en dehors des plages de travail."
+    SUBSTITUER.append(('2.4.3.1', s, s + r" Ces risques ont un coût mesurable. Le tableau suivant montre que les accidents du travail ont reculé de 16~\%{} depuis 2019, alors que les maladies professionnelles, dont près de neuf sur dix sont des troubles musculosquelettiques, et les décès dépassent leur niveau d'alors. Les affections psychiques reconnues ont plus que doublé depuis 2020, et la branche a versé 11.2~milliards d'euros de prestations en 2025, d'après l'\cite{AssuranceMaladie2026Bilan}."))
+
+
 def actualiser_2131(partie, debut, nouveau, apres=''):
     """Remplace le tableau de la partie dont le contenu commence par « debut » (repère unique du tableau)."""
     m = [x for x in re.finditer(r'\\begin\{table\}.*?\\end\{table\}', partie[1], re.S) if debut in x.group(0)]

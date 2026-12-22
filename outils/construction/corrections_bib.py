@@ -6578,3 +6578,19 @@ NOUVELLES.update({
     'Senat2024Degradation': {'type': 'misc', 'author': '{Sénat}', 'year': '2024', 'title': 'Dégradation des finances publiques depuis 2023 : une irresponsabilité budgétaire assumée, un Parlement ignoré', 'howpublished': 'rapport d’information n° 153 (2024-2025), 19 novembre 2024', 'note': '\\url{https://www.senat.fr/rap/r24-153/r24-153_mono.html}'},
     'Senat2025Reglement': {'type': 'misc', 'author': '{Sénat}', 'year': '2025', 'title': 'Projet de loi relative aux résultats de la gestion et portant approbation des comptes de l’année 2024. Exposé général et examen des articles', 'howpublished': 'rapport n° 743 (2024-2025), tome I', 'note': '\\url{https://www.senat.fr/rap/l24-743-1/l24-743-1_mono.html}'},
 })
+
+# Chapitre 2, lot 2 de l'étape C (22 décembre 2026) : sources lues en ligne le jour même
+NOUVELLES.update({
+    'INSEE2025Panorama': {'type': 'misc', 'author': '{INSEE}', 'year': '2025',
+        'title': 'Panorama de l’appareil productif en 2023', 'howpublished': 'Les entreprises en France, Insee Références, décembre 2025',
+        'note': '\\url{https://www.insee.fr/fr/statistiques/8679855?sommaire=7667330}'},
+    'DeRosamel2026Salaires': {'type': 'misc', 'author': '{de Rosamel}, Claire and Scott, Suzanne and Sokhna, Ndeye Penda', 'year': '2026',
+        'title': 'Les salaires dans le secteur privé en 2025', 'howpublished': 'Insee Première, n° 2132, octobre 2026',
+        'note': '\\url{https://www.insee.fr/fr/statistiques/9087193}'},
+    'AssuranceMaladie2026ATMP': {'type': 'misc', 'author': '{Assurance Maladie}', 'year': '2026',
+        'title': 'Rapport annuel 2025 de l’Assurance Maladie – Risques professionnels', 'howpublished': 'Octobre 2026',
+        'note': '\\url{https://www.assurance-maladie.ameli.fr/etudes-et-donnees/2025-rapport-annuel-assurance-maladie-risques-professionnels}'},
+    'AssuranceMaladie2026Bilan': {'type': 'misc', 'author': '{Assurance Maladie}', 'year': '2026',
+        'title': 'Risques professionnels : les principaux chiffres de la branche AT/MP en 2025', 'howpublished': 'Communiqué du 13 octobre 2026',
+        'note': '\\url{https://www.assurance-maladie.ameli.fr/presse/2026-10-13-cp-sinistralite-2025}'},
+})

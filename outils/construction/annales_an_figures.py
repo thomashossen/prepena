@@ -78,6 +78,93 @@ def tracer(nom, series, ymin, ymax, grad, dec, pct=False, W=400, H=330, L=44, R=
     open(os.path.join(DEST, nom), 'w', encoding='utf-8').write('\n'.join(s))
 
 
+# ------------------------------------------------------------------ sujets 2019 et 2021, d'après les captures transmises le 22 décembre 2026
+AN2019 = {'recettes': [(2014, 3.4), (2015, 2.8), (2016, 1.4), (2017, 2.7)],
+          'depenses': [(2010, 199.1), (2011, 204.9), (2012, 210.9), (2013, 218.1), (2014, 217.9), (2015, 215.7), (2016, 212.8), (2017, 218.7)],
+          'desendettement': [(2013, 5.0), (2014, 5.51), (2015, 5.49), (2016, 5.38), (2017, 5.21)]}
+# variations lues sur les barres, en points ; la dernière barre (2000-2016) est en rythme décennal : multipliée par 1,6, elle redonne
+# les parts publiées par Autor (2019) : peu qualifiés 31,4 → 30,6 ; moyens 38,4 → 23,3 ; très qualifiés 30,2 → 46,2
+AN2021A = [(-1.0, -0.9, 0.0, 0.7), (-2.3, -4.5, -4.8, -2.3), (3.3, 5.3, 4.8, 1.6)]
+AN2021B = {'sans': [(2.8, 3.5, 3.7), (-4.7, -4.5, -2.9), (1.9, 0.8, -0.9)], 'avec': [(-0.1, 1.0, 1.5), (-1.6, -3.5, -1.0), (1.7, 2.4, -0.5)]}
+TETE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="Public Sans, Arial, sans-serif" font-size="16" fill="#1D1B18"><rect width="{W}" height="{H}" fill="#FFFEFB"/>'
+
+
+def ecrire(nom, s):
+    open(os.path.join(DEST, nom), 'w', encoding='utf-8').write('\n'.join(s + ['</svg>']))
+
+
+def ligne(nom, pts, coul, ymin, ymax, dec, unite='', dessous=(), W=480, H=250):
+    L, R, T, Bm = 40, 40, 34, 40
+    fx = lambda i: L + (W - L - R) * i / (len(pts) - 1)
+    fy = lambda v: T + (H - T - Bm) * (ymax - v) / (ymax - ymin)
+    s = [TETE.format(W=W, H=H)]
+    s += [f'<line x1="{fx(i):.1f}" x2="{fx(i):.1f}" y1="{T}" y2="{H - Bm}" stroke="#D9D4C7"/><text x="{fx(i):.1f}" y="{H - 14}" text-anchor="middle">{a}</text>' for i, (a, _) in enumerate(pts)]
+    s.append(f'<line x1="{L - 20}" x2="{W - R + 20}" y1="{H - Bm}" y2="{H - Bm}" stroke="#1D1B18"/>')
+    s.append(f'<polyline fill="none" stroke="{coul}" stroke-width="2.6" stroke-linejoin="round" points="{" ".join(f"{fx(i):.1f},{fy(v):.1f}" for i, (_, v) in enumerate(pts))}"/>')
+    for i, (a, v) in enumerate(pts):
+        s.append(f'<circle cx="{fx(i):.1f}" cy="{fy(v):.1f}" r="5" fill="{coul}"/><text x="{fx(i):.1f}" y="{fy(v) + (26 if a in dessous else -13):.1f}" text-anchor="middle" font-weight="600">{fr(v, dec)}{unite}</text>')
+    ecrire(nom, s)
+
+
+def depenses(nom, pts, W=480, H=350):
+    """Barres (échelle de gauche, qui commence à 185 comme dans le sujet) et évolution annuelle (échelle de droite)."""
+    L, R, T, Bm = 52, 50, 40, 78
+    n, pas = len(pts), (W - L - R) / len(pts)
+    fg = lambda v: T + (H - T - Bm) * (225 - v) / 40
+    fd = lambda v: T + (H - T - Bm) * (4 - v) / 6
+    s = [TETE.format(W=W, H=H), f'<text x="6" y="20" font-size="14.5">Milliards d’euros</text><text x="{W - 6}" y="20" font-size="14.5" text-anchor="end">Évolution, en %</text>']
+    for g in range(185, 226, 10):
+        s.append(f'<line x1="{L}" x2="{W - R}" y1="{fg(g):.1f}" y2="{fg(g):.1f}" stroke="{"#1D1B18" if g == 185 else "#D9D4C7"}"/><text x="{L - 8}" y="{fg(g) + 5.5:.1f}" text-anchor="end">{g}</text>')
+    s += [f'<text x="{W - R + 8}" y="{fd(g) + 5.5:.1f}">{str(g).replace("-", "−")}</text>' for g in range(-2, 5)]
+    for i, (a, v) in enumerate(pts):
+        x = L + pas * i
+        s.append(f'<rect x="{x + pas * .2:.1f}" y="{fg(v):.1f}" width="{pas * .6:.1f}" height="{fg(185) - fg(v):.1f}" fill="{B}" fill-opacity=".8"/><text x="{x + pas / 2:.1f}" y="{H - Bm + 22}" text-anchor="middle">{a}</text>')
+    ev = [(L + pas * (i + .5), fd(100 * (pts[i][1] / pts[i - 1][1] - 1))) for i in range(1, n)]
+    s.append(f'<polyline fill="none" stroke="#FFFEFB" stroke-width="7" stroke-linejoin="round" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in ev)}"/>')
+    s.append(f'<polyline fill="none" stroke="{BL}" stroke-width="3.2" stroke-linejoin="round" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in ev)}"/>')
+    s += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{BL}" stroke="#FFFEFB" stroke-width="1.5"/>' for x, y in ev]
+    y = H - 14
+    s.append(f'<rect x="{L}" y="{y - 12}" width="18" height="14" fill="{B}" fill-opacity=".8"/><text x="{L + 26}" y="{y}">Dépenses (à gauche)</text><line x1="{L + 200}" x2="{L + 224}" y1="{y - 5}" y2="{y - 5}" stroke="{BL}" stroke-width="3.2"/><text x="{L + 231}" y="{y}">Évolution (à droite)</text>')
+    ecrire(nom, s)
+
+
+def variations(nom, panneaux, periodes, ymin, ymax, grad, W=440, hp=236):
+    """panneaux : [(titre, [(valeurs peu qualifiés), (moyens), (très qualifiés)])] ; teinte de plus en plus soutenue au fil des périodes."""
+    L, k = 44, len(periodes)
+    dt = 26 if panneaux[0][0] else 8
+    H = (hp + dt + 48) * len(panneaux) + 40
+    op = [.28, .48, .7, 1][-k:] if k == 4 else [.32, .62, 1]
+    s = [TETE.format(W=W, H=H)]
+    for j, (titre, groupes) in enumerate(panneaux):
+        x0, x1, haut = L, W - 10, (hp + dt + 48) * j + dt
+        bas = haut + hp
+        fy = lambda v: haut + hp * (ymax - v) / (ymax - ymin)
+        if titre:
+            s.append(f'<text x="{(x0 + x1) / 2:.0f}" y="{haut - 7}" text-anchor="middle" font-weight="600">{titre}</text>')
+        for g in grad:
+            s.append(f'<line x1="{x0}" x2="{x1:.0f}" y1="{fy(g):.1f}" y2="{fy(g):.1f}" stroke="{"#1D1B18" if g == 0 else "#D9D4C7"}"/><text x="{x0 - 8}" y="{fy(g) + 5.5:.1f}" text-anchor="end">{("+" if g > 0 else "") + str(g).replace("-", "−")}</text>')
+        lg = (x1 - x0) / 3
+        for q, (vals, coul, lib) in enumerate(zip(groupes, (B, OC, BL), ('Peu', 'Moyennement', 'Très'))):
+            b = lg * .8 / k
+            for i, v in enumerate(vals):
+                x, h = x0 + lg * (q + .1) + b * i, max(1.5, abs(fy(v) - fy(0)))
+                s.append(f'<rect x="{x:.1f}" y="{min(fy(v), fy(0)) if v else fy(0) - .8:.1f}" width="{b - 1.5:.1f}" height="{h:.1f}" fill="{coul}" fill-opacity="{op[i]}"/>')
+            s.append(f'<text x="{x0 + lg * (q + .5):.1f}" y="{bas + 17}" text-anchor="middle" font-size="15">{lib}</text><text x="{x0 + lg * (q + .5):.1f}" y="{bas + 34}" text-anchor="middle" font-size="15">qualifiés</text>')
+    w = 105
+    xl = (W - w * k) / 2
+    s += [f'<rect x="{xl + w * i:.0f}" y="{H - 27}" width="15" height="15" fill="#1D1B18" fill-opacity="{op[i] * .8:.2f}"/><text x="{xl + w * i + 21:.0f}" y="{H - 14}" font-size="14.5">{p}</text>' for i, p in enumerate(periodes)]
+    ecrire(nom, s)
+
+
+def sujets_2019_2021():
+    ligne('an-2019-recettes.svg', AN2019['recettes'], B, 0, 4, 1, ' Md€', dessous=(2016,))
+    depenses('an-2019-depenses.svg', AN2019['depenses'])
+    ligne('an-2019-desendettement.svg', AN2019['desendettement'], OC, 4.6, 5.6, 2, dessous=(2013,))
+    variations('an-2021-emplois.svg', [('', AN2021A)], ('1970-1980', '1980-1990', '1990-2000', '2000-2016'), -5, 6, (-4, -2, 0, 2, 4, 6))
+    variations('an-2021-diplomes.svg', [('Sans diplôme supérieur', AN2021B['sans']), ('Diplômés du supérieur', AN2021B['avec'])], ('1980-1990', '1990-2000', '2000-2016'), -5, 4, (-4, -2, 0, 2, 4), hp=200)
+
+
+
 if __name__ == '__main__':
     D = DONNEES
     tracer('an-2024-cotisations.svg', [('Premier décile', B, '', D['taux']['P10']), ('Médiane', BL, '8 5', D['taux']['P50']), ('Neuvième décile', OC, '2 5', D['taux']['P90'])],
@@ -86,3 +173,4 @@ if __name__ == '__main__':
            2.6, 3.8, (2.6, 2.8, 3.0, 3.2, 3.4, 3.6, 3.8), 2)
     tracer('an-2024-d5d1.svg', [('Salaires net et brut', BL, '', D['d5d1']['net']), ('Coût salarial', B, '', D['d5d1']['cout'])], 1.4, 1.8, (1.4, 1.5, 1.6, 1.7, 1.8), 2)
     tracer('an-2024-d9d5.svg', [('Salaire net', BL, '', D['d9d5']['net']), ('Coût salarial', B, '', D['d9d5']['cout'])], 1.7, 2.1, (1.7, 1.8, 1.9, 2.0, 2.1), 2)
+    sujets_2019_2021()
