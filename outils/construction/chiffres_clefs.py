@@ -428,7 +428,7 @@ ch('europe', 'Dépôts bancaires des ménages européens', r'10~000~Md€', '',
 ch('europe', 'Capital-risque en Europe et aux États-Unis', r'130 contre 924~Md\$', '',
    r"Les fonds de capital-risque ont levé 130~milliards de dollars dans l'Union entre 2013 et 2023, contre 924~milliards aux États-Unis, selon les chiffres du FMI repris par la \cite{CommissionUEI2025}.", '5.4.3.2')
 ch('monde', 'Réserves de change mondiales', r'13~220~Md\$', '',
-   r"Les réserves de change mondiales atteignaient 13~220~milliards de dollars au deuxième trimestre 2026, dont 20.60~\%{} en euros, selon le \cite{FMI2026COFER}.", '6.3.3.3')
+   r"Les réserves de change mondiales atteignaient 13~220~milliards de dollars au deuxième trimestre 2026, dont 20.60~\%{} en euros, selon le \cite{FMI2026COFER}.", '6.3.2.3')
 ch('monde', 'Actifs des fonds de pension de l’OCDE', r'63~100~Md\$', '',
    r"Les actifs accumulés dans les plans de retraite par capitalisation des pays de l'OCDE atteignaient 63~100~milliards de dollars fin 2024, dont 71~\%{} aux États-Unis, selon l'\cite{OCDE2025Pensions}.", '5.4.2.2')
 ch('monde', 'Gain de productivité attendu de l’IA', r'0.2 à 0.6~point', '',

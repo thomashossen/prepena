@@ -873,7 +873,7 @@ Q.update({
      ["Que la dette publique devait être remboursée immédiatement", "Que l’inflation allait exploser", "Que la politique budgétaire était inefficace"],
      "La remontée des taux depuis 2022 a réduit la portée de cette analyse."),
     ("Quel est le niveau de la dette publique française à la fin de 2025 ?",
-     "115,6 % du PIB, soit 3 460,5 Md€",
+     "115,7 % du PIB, soit 3 460,5 Md€",
      ["60 % du PIB", "90 % du PIB", "150 % du PIB"],
      "Elle atteindrait 119,3 % du PIB à la fin de 2026, après un déficit de 5,4 %."),
     ("Qu’ont montré Herndon et al. (2014) à propos de Reinhart et Rogoff (2010) ?",

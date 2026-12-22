@@ -2750,12 +2750,12 @@ NOUVELLES.update({
         'howpublished': 'Informations rapides, n° 8, janvier 2026', 'note': '\\url{https://www.insee.fr/fr/statistiques/8726461}'},
     'INSEE2026IPCNov': {'type': 'misc', 'author': '{INSEE}', 'year': '2026', 'title': 'En novembre 2026, les prix à la consommation augmenteraient de 2,9 % sur un an',
         'howpublished': 'Informations rapides, n° 295, 27 novembre 2026', 'note': '\\url{https://insee.fr/fr/statistiques/9161375}'},
-    'INSEE2017InflationLongue': {'type': 'misc', 'author': '{INSEE}', 'year': '', 'title': 'Une inflation modérée depuis le passage à l’euro',
-        'howpublished': 'Séries longues de l’indice des prix à la consommation', 'note': '\\url{https://www.insee.fr/fr/statistiques/2854085}'},
+    'INSEE2017InflationLongue': {'type': 'misc', 'author': 'Leclair, Marie and Passeron, Vladimir', 'year': '2017', 'title': 'Une inflation modérée depuis le passage à l’euro',
+        'howpublished': 'Insee Focus, n° 87, 24 mai 2017', 'note': '\\url{https://www.insee.fr/fr/statistiques/2854085}'},
     'INSEE2010Comptes2009': {'type': 'misc', 'author': 'Houriez, Guillaume and Passeron, Vladimir and Perret, Adrien', 'year': '2010', 'title': 'Les comptes de la Nation en 2009 : une récession sans précédent depuis l’après-guerre',
         'howpublished': 'Insee Première, n° 1294, mai 2010', 'note': '\\url{https://www.insee.fr/fr/statistiques/1281253}'},
-    'INSEE2019PIBLong': {'type': 'misc', 'author': '{INSEE}', 'year': '2019', 'title': 'Principaux indicateurs économiques : évolution du PIB de 1950 à 2018',
-        'howpublished': 'Comptes nationaux, base 2014', 'note': '\\url{https://www.insee.fr/fr/statistiques/4277765}'},
+    'INSEE2019PIBLong': {'type': 'misc', 'author': '{INSEE}', 'year': '2020', 'title': 'Principaux indicateurs économiques',
+        'howpublished': 'Tableaux de l’économie française, édition 2020, 27 février 2020 (comptes nationaux, base 2014)', 'note': '\\url{https://www.insee.fr/fr/statistiques/4277765}'},
     'Mahieu2014': {'type': 'misc', 'author': 'Mahieu, Ronan', 'year': '2014', 'title': 'Avant et après les chocs pétroliers : l’économie française de 1949 à 2012',
         'howpublished': 'Insee Références, dossier de l’édition 2014 des séries longues', 'note': '\\url{https://www.insee.fr/fr/statistiques/fichier/1374366/HISTO14_b_D1_eco.pdf}'},
     'OFCE2025EcoFr': {'type': 'book', 'author': '{OFCE}', 'year': '2025', 'title': 'L’économie française 2025',
@@ -6091,4 +6091,197 @@ NOUVELLES.update({
     'BahmaniOskooeeRatha2004JEF': {'type': 'article', 'author': 'Bahmani-Oskooee, Mohsen and Ratha, Artatrana', 'year': '2004',
         'title': 'The J-curve dynamics of U.S. bilateral trade', 'journal': 'Journal of Economics and Finance', 'volume': '28',
         'number': '1', 'pages': '32--38', 'doi': '10.1007/BF02761452'},
+})
+
+# Système monétaire international étoffé (22 décembre 2026) : sources vérifiées en ligne
+NOUVELLES.update({
+    'Rose2011': {'type': 'article', 'author': 'Rose, Andrew K.', 'year': '2011',
+        'title': 'Exchange Rate Regimes in the Modern Era: Fixed, Floating, and Flaky', 'journal': 'Journal of Economic Literature',
+        'volume': '49', 'number': '3', 'pages': '652--672', 'doi': '10.1257/jel.49.3.652'},
+    'BordoRockoff1996': {'type': 'article', 'author': 'Bordo, Michael D. and Rockoff, Hugh', 'year': '1996',
+        'title': 'The Gold Standard as a “Good Housekeeping Seal of Approval”', 'journal': 'Journal of Economic History',
+        'volume': '56', 'number': '2', 'pages': '389--428', 'doi': '10.1017/S0022050700016491'},
+    'DooleyFolkertsLandauGarber2003': {'type': 'techreport', 'author': 'Dooley, Michael P. and Folkerts-Landau, David and Garber, Peter',
+        'year': '2003', 'title': 'An Essay on the Revived Bretton Woods System', 'institution': 'National Bureau of Economic Research',
+        'type_rapport': 'NBER Working Paper', 'number': '9971', 'doi': '10.3386/w9971'},
+    'SAFE2017Reserves': {'type': 'misc', 'author': '{Administration d’État des changes de Chine}', 'year': '2017',
+        'title': 'Taking a Sensible Approach to the Changes in China’s Foreign Exchange Reserves (article de Pan Gongsheng publié par la revue Qiushi)',
+        'howpublished': 'SAFE News, 7 juillet 2017', 'note': '\\url{https://www.safe.gov.cn/en/2017/0707/1288.html}'},
+    'BEA2007ITA': {'type': 'misc', 'author': '{Bureau of Economic Analysis}', 'year': '2007',
+        'title': 'U.S. International Transactions: Fourth Quarter and Year 2006', 'howpublished': 'BEA 07-09, 14 mars 2007',
+        'note': '\\url{https://bea.gov/news/2007/us-international-transactions-fourth-quarter-2006}'},
+    'CVCE2016UEP': {'type': 'misc', 'author': '{CVCE}', 'year': '2016', 'title': 'The European Payments Union',
+        'howpublished': 'Centre virtuel de la connaissance sur l’Europe, European NAvigator (mise à jour du 8 juillet 2016)',
+        'note': '\\url{https://www.cvce.eu/content/publication/1999/1/1/3b57e7f6-6141-40fc-b4a6-a4e7ee0f447e/publishable_en.pdf}'},
+    'BRI2027HistoireUEP': {'type': 'misc', 'author': '{Banque des règlements internationaux}', 'year': '2027',
+        'title': 'History: the BIS as a forum for European monetary cooperation (1947-93)', 'howpublished': 'Site de la BRI',
+        'note': '\\url{https://www.bis.org/about/history_3emu.htm}'},
+    'IUE2027UEP': {'type': 'misc', 'author': '{Institut universitaire européen}', 'year': '2027', 'title': 'European Payments Union',
+        'howpublished': 'Archives historiques de l’Union européenne', 'note': '\\url{https://archives.eui.eu/en/isaar/31}'},
+})
+
+# Page « Le dollar et les monnaies internationales » et QRC « La guerre des monnaies » (22 décembre 2026) : sources vérifiées
+NOUVELLES.update({
+    'ChinnFrankel2007': {'type': 'incollection', 'author': 'Chinn, Menzie and Frankel, Jeffrey A.', 'year': '2007',
+        'title': 'Will the Euro Eventually Surpass the Dollar as Leading International Reserve Currency?',
+        'booktitle': 'G7 Current Account Imbalances: Sustainability and Adjustment', 'editor': 'Clarida, Richard H.',
+        'publisher': 'University of Chicago Press', 'pages': '283--338',
+        'note': '\\url{https://www.nber.org/books-and-chapters/g7-current-account-imbalances-sustainability-and-adjustment/will-euro-eventually-surpass-dollar-leading-international-reserve-currency}'},
+    'GoldbergTille2008': {'type': 'article', 'author': 'Goldberg, Linda S. and Tille, Cédric', 'year': '2008',
+        'title': 'Vehicle currency use in international trade', 'journal': 'Journal of International Economics',
+        'volume': '76', 'number': '2', 'pages': '177--192', 'doi': '10.1016/j.jinteco.2008.07.001'},
+    'WarnockWarnock2006': {'type': 'techreport', 'author': 'Warnock, Francis E. and Warnock, Veronica Cacdac', 'year': '2006',
+        'title': 'International Capital Flows and U.S. Interest Rates', 'institution': 'National Bureau of Economic Research',
+        'type_rapport': 'NBER Working Paper', 'number': '12560', 'doi': '10.3386/w12560'},
+    'BCE2026IRE': {'type': 'misc', 'author': '{Banque centrale européenne}', 'year': '2026', 'title': 'The international role of the euro, June 2026',
+        'howpublished': 'Rapport annuel, juin 2026', 'note': '\\url{https://www.ecb.europa.eu/press/other-publications/ire/html/ecb.ire202606.en.html}'},
+    'Reuters2010Mantega': {'type': 'misc', 'author': '{Reuters}', 'year': '2010', 'title': 'World in a “currency war,” Brazil finmin says',
+        'howpublished': 'Dépêche du 27 septembre 2010', 'note': '\\url{https://investing.com/news/forex-news/update-1-international-forex-war-among-govts--brazil-finmin-162660}'},
+    'BCB2011IOF': {'type': 'misc', 'author': '{Banco Central do Brasil}', 'year': '2011', 'title': 'Inflation Report, June 2011: box on capital flows and macroprudential measures',
+        'howpublished': 'Inflation Report, juin 2011', 'note': '\\url{https://www.bcb.gov.br/htms/relinf/ing/2011/06/ri201106b5i.pdf}'},
+    'AlJazeera2020Chine': {'type': 'misc', 'author': '{Al Jazeera}', 'year': '2020', 'title': 'US Treasury removes designation of China as currency manipulator',
+        'howpublished': 'Article du 14 janvier 2020', 'note': '\\url{https://www.aljazeera.com/economy/2020/01/14/us-treasury-removes-designation-of-china-as-currency-manipulator/}'},
+    'BenassyQuereEtAl2014': {'type': 'techreport', 'author': 'Bénassy-Quéré, Agnès and Gourinchas, Pierre-Olivier and Martin, Philippe and Plantin, Guillaume',
+        'year': '2014', 'title': 'L’euro dans la « guerre des monnaies »', 'institution': 'Conseil d’analyse économique',
+        'type_rapport': 'Les notes du Conseil d’analyse économique', 'number': '11', 'note': '\\url{https://cae-eco.fr/static/pdf/cae-note011-2.pdf}'},
+    'BoE2013G7': {'type': 'misc', 'author': '{Bank of England}', 'year': '2013', 'title': 'G7 Statement',
+        'howpublished': 'Communiqué du 12 février 2013', 'note': '\\url{https://www.bankofengland.co.uk/-/media/boe/files/news/2013/february/g7-statement.pdf}'},
+    'Canada2024StatutsFMI': {'type': 'misc', 'author': '{Gouvernement du Canada}', 'year': '2024',
+        'title': 'Loi sur les accords de Bretton Woods et des accords connexes, annexe I : Statuts du Fonds monétaire international (Articles of Agreement of the International Monetary Fund)',
+        'howpublished': 'Site Lois du Canada, version modifiée le 20 juin 2024', 'note': '\\url{https://laws.justice.gc.ca/eng/acts/B-7/page-3.html}'},
+})
+NOUVELLES['Miran2024']['note'] = '\\url{https://www.hudsonbaycapital.com/documents/FG/hudsonbay/research/638199_A_Users_Guide_to_Restructuring_the_Global_Trading_System.pdf}'
+
+# Étoffage de 6.2 (22 décembre 2026) : sources vérifiées en ligne
+NOUVELLES.update({
+    'OMC2026ProfilsTTD': {'type': 'misc', 'author': '{Organisation mondiale du commerce}', 'year': '2026',
+        'title': 'WTO Tariff & Trade Data : profils de l’Union européenne, des États-Unis, du Japon, de la Chine, du Brésil et de l’Inde',
+        'howpublished': 'Base de données tarifaire de l’OMC', 'note': '\\url{https://ttd.wto.org/en/profiles/european-union}'},
+    'OMC2025ProfilsTarifaires': {'type': 'book', 'author': '{Organisation mondiale du commerce}', 'year': '2025',
+        'title': 'World Tariff Profiles 2025', 'publisher': 'OMC, Centre du commerce international et CNUCED',
+        'note': '\\url{https://www.wto.org/english/res_e/publications_e/world_tariff_profiles25_e.htm}'},
+    'Head1994': {'type': 'article', 'author': 'Head, Keith', 'year': '1994', 'title': 'Infant industry protection in the steel rail industry',
+        'journal': 'Journal of International Economics', 'volume': '37', 'number': '3--4', 'pages': '141--165', 'doi': '10.1016/0022-1996(94)90043-4'},
+    'Irwin2000Tinplate': {'type': 'article', 'author': 'Irwin, Douglas A.', 'year': '2000',
+        'title': 'Did Late-Nineteenth-Century U.S. Tariffs Promote Infant Industries? Evidence from the Tinplate Industry',
+        'journal': 'Journal of Economic History', 'volume': '60', 'number': '2', 'doi': '10.1017/S0022050700025122'},
+    'FlaaenPierce2019': {'type': 'techreport', 'author': 'Flaaen, Aaron and Pierce, Justin', 'year': '2019',
+        'title': 'Disentangling the Effects of the 2018-2019 Tariffs on a Globally Connected U.S. Manufacturing Sector',
+        'institution': 'Board of Governors of the Federal Reserve System', 'type_rapport': 'Finance and Economics Discussion Series',
+        'number': '2019-086', 'doi': '10.17016/FEDS.2019.086'},
+    'CE2026RapportTDI': {'type': 'misc', 'author': '{Commission européenne}', 'year': '2026',
+        'title': '44th Annual Report from the Commission to the European Parliament and the Council on the EU’s Anti-Dumping, Anti-Subsidy and Safeguard activities and the Use of Trade Defence Instruments by Third Countries targeting the EU in 2025',
+        'howpublished': 'COM(2026) 475 final, 17 septembre 2026', 'note': '\\url{https://data.consilium.europa.eu/doc/document/ST-13332-2026-INIT/en/pdf}'},
+    'CE2025RapportTDI': {'type': 'misc', 'author': '{Commission européenne}', 'year': '2025',
+        'title': '43rd Annual Report from the Commission to the European Parliament and the Council on the EU’s Anti-Dumping, Anti-Subsidy and Safeguard activities and the Use of Trade Defence Instruments by Third Countries targeting the EU in 2024',
+        'howpublished': 'COM(2025) 428 final, 28 juillet 2025', 'note': '\\url{https://data.consilium.europa.eu/doc/document/ST-11968-2025-INIT/en/pdf}'},
+    'OMC2027CyclesGATT': {'type': 'misc', 'author': '{Organisation mondiale du commerce}', 'year': '2027',
+        'title': 'Understanding the WTO: The GATT years, from Havana to Marrakesh', 'howpublished': 'Site de l’OMC',
+        'note': '\\url{https://www.wto.org/english/thewto_e/whatis_e/tif_e/fact4_e.htm}'},
+})
+
+# Étoffage de 6.1.3 (22 décembre 2026) : sources vérifiées en ligne
+NOUVELLES.update({
+    'DGE2025ETI': {'type': 'misc', 'author': '{Direction générale des entreprises}', 'year': '2025',
+        'title': 'Les entreprises de taille intermédiaire : un rôle majeur dans l’économie française', 'howpublished': 'Thema, n° 29, mai 2025',
+        'note': '\\url{https://www.entreprises.gouv.fr/files/files/Publications/2025/Th%C3%A9mas/20250516-thema-29-ETI.pdf}'},
+    'INSEE2025CategoriesExport': {'type': 'misc', 'author': '{INSEE}', 'year': '2025',
+        'title': 'Caractéristiques des entreprises par catégorie, données annuelles 2023', 'howpublished': 'Chiffres détaillés',
+        'note': '\\url{https://www.insee.fr/fr/statistiques/2016091}'},
+    'CostinotRodriguezClare2018': {'type': 'techreport', 'author': 'Costinot, Arnaud and Rodríguez-Clare, Andrés', 'year': '2018',
+        'title': 'The US Gains from Trade: Valuation Using the Demand for Foreign Factor Services', 'institution': 'National Bureau of Economic Research',
+        'type_rapport': 'NBER Working Paper', 'number': '24407', 'doi': '10.3386/w24407'},
+    'HeadMayer2000': {'type': 'article', 'author': 'Head, Keith and Mayer, Thierry', 'year': '2000',
+        'title': 'Non-Europe: The magnitude and causes of market fragmentation in the EU', 'journal': 'Review of World Economics (Weltwirtschaftliches Archiv)',
+        'volume': '136', 'number': '2', 'pages': '284--314', 'doi': '10.1007/BF02707689'},
+})
+NOUVELLES.update({
+    'ReddingVenables2001': {'type': 'techreport', 'author': 'Redding, Stephen J. and Venables, Anthony J.', 'year': '2001',
+        'title': 'Economic Geography and International Inequality', 'institution': 'Centre for Economic Performance, London School of Economics',
+        'type_rapport': 'CEP Discussion Paper', 'number': '495', 'note': '\\url{https://cep.lse.ac.uk/pubs/download/DP0495.pdf}'},
+    'DavisWeinstein2002': {'type': 'article', 'author': 'Davis, Donald R. and Weinstein, David E.', 'year': '2002',
+        'title': 'Bones, Bombs, and Break Points: The Geography of Economic Activity', 'journal': 'American Economic Review',
+        'volume': '92', 'number': '5', 'pages': '1269--1289', 'doi': '10.1257/000282802762024502'},
+})
+
+# Étoffage de 6.4 (22 décembre 2026) : sources vérifiées en ligne
+NOUVELLES.update({
+    'BM2025ClassificationBlog': {'type': 'misc', 'author': '{Banque mondiale}', 'year': '2025',
+        'title': 'Understanding country income: World Bank Group income classifications for FY26 (July 1, 2025–June 30, 2026)',
+        'howpublished': 'Data Blog', 'note': '\\url{https://blogs.worldbank.org/en/opendata/understanding-country-income--world-bank-group-income-classifica/}'},
+    'BM2026Classification': {'type': 'misc', 'author': '{Banque mondiale}', 'year': '2026',
+        'title': 'FY27 Updated Country Income Classification for Analytical Purposes', 'howpublished': 'Note du 1er juillet 2026',
+        'note': '\\url{https://documents1.worldbank.org/curated/en/099063026190549947/pdf/BOSIB-8ff63426-3c40-412d-bad2-cc20a4ebea81.pdf}'},
+    'KraayMcKenzie2014': {'type': 'article', 'author': 'Kraay, Aart and McKenzie, David', 'year': '2014',
+        'title': 'Do Poverty Traps Exist? Assessing the Evidence', 'journal': 'Journal of Economic Perspectives',
+        'volume': '28', 'number': '3', 'pages': '127--148', 'doi': '10.1257/jep.28.3.127'},
+    'KoreaTimes2026CoreeNord': {'type': 'misc', 'author': '{The Korea Times}', 'year': '2026',
+        'title': 'N. Korean economy grows over 3% for 3rd consecutive year in 2025: BOK', 'howpublished': 'Article du 31 juillet 2026',
+        'note': '\\url{https://koreatimes.co.kr/foreignaffairs/northkorea/20260731/n-korean-economy-grows-over-3-for-3rd-consecutive-year-in-2025-bok}'},
+    'BM2025CMO': {'type': 'misc', 'author': '{Banque mondiale}', 'year': '2025', 'title': 'Commodity Markets Outlook, October 2025 (communiqué)',
+        'howpublished': 'Communiqué du 29 octobre 2025', 'note': '\\url{https://www.worldbank.org/en/news/press-release/2025/10/28/commodity-markets-outlook-october-2025-press-release}'},
+    'BM2026CMO': {'type': 'misc', 'author': '{Banque mondiale}', 'year': '2026', 'title': 'Commodity Markets Outlook, October 2026 (communiqué)',
+        'howpublished': 'Communiqué du 28 octobre 2026', 'note': '\\url{https://www.worldbank.org/en/news/press-release/2026/10/28/commodity-markets-outlook-october-2026}'},
+})
+
+NOUVELLES.update({
+    'FMI2026RapportAnnuel': {'type': 'misc', 'author': '{Fonds monétaire international}', 'year': '2026',
+        'title': 'IMF Annual Report 2026: Resources', 'howpublished': 'Rapport annuel',
+        'note': '\\url{https://www.imf.org/annual-report/2026/who-we-are/resources/}'},
+    'FMI2025FCLMexique': {'type': 'misc', 'author': '{Fonds monétaire international}', 'year': '2025',
+        'title': 'IMF Executive Board Approves New Two-Year US\\$24 Billion Flexible Credit Line Arrangement with Mexico',
+        'howpublished': 'Communiqué de presse 25/374, 14 novembre 2025',
+        'note': '\\url{https://www.imf.org/en/news/articles/2025/11/14/pr-25374-mexico-imf-approves-new-2-year-us-24-billion-flexible-credit-line-arrangement}'},
+    'FMI2026FCLChili': {'type': 'misc', 'author': '{Fonds monétaire international}', 'year': '2026',
+        'title': 'Chile: Request for an Arrangement under the Flexible Credit Line and Cancellation of the Current Arrangement',
+        'howpublished': 'Rapport pays, communiqué du 26 août 2026',
+        'note': '\\url{https://www.imf.org/-/media/files/publications/cr/2026/english/1chlea2026003.pdf}'},
+    'Irwin2021ImportSubstitution': {'type': 'article', 'author': 'Irwin, Douglas A.', 'year': '2021',
+        'title': 'The rise and fall of import substitution', 'journal': 'World Development', 'volume': '139',
+        'pages': '105306', 'doi': '10.1016/j.worlddev.2020.105306'},
+    'GallupSachsMellinger1999': {'type': 'article', 'author': 'Gallup, John Luke and Sachs, Jeffrey D. and Mellinger, Andrew D.',
+        'year': '1999', 'title': 'Geography and Economic Development', 'journal': 'International Regional Science Review',
+        'volume': '22', 'number': '2', 'pages': '179--232', 'doi': '10.1177/016001799761012334'},
+    'NBIM2026Valeur': {'type': 'misc', 'author': '{Norges Bank Investment Management}', 'year': '2026',
+        'title': 'Current market value', 'howpublished': 'Page consultée en décembre 2026',
+        'note': '\\url{https://www.nbim.no/en/the-fund/Market-Value/}'},
+})
+
+NOUVELLES.update({
+    'OMC2026AD': {'type': 'misc', 'author': '{Organisation mondiale du commerce}', 'year': '2026',
+        'title': 'Anti-dumping Initiations by Reporting Member, 01/01/1995 - 30/06/2026', 'howpublished': 'Statistiques',
+        'note': '\\url{https://www.wto.org/english/tratop_e/adp_e/ad_initiationsbyrepmem.pdf}'},
+})
+
+NOUVELLES.update({
+    'BIE2020CovidFlux': {'type': 'misc', 'author': '{Bureau indépendant d’évaluation du FMI}', 'year': '2020',
+        'title': 'The COVID-19 Crisis and Capital Flows', 'howpublished': 'Document de référence de l’évaluation « IMF Advice on Capital Flows »',
+        'note': '\\url{https://ieo.imf.org/-/media/IEO/Files/evaluations/completed/09-30-2020-imf-advice-on-capital-flows/cfm-bp05-the-covid-19-crisis-and-capital-flows.ashx}'},
+})
+
+NOUVELLES.update({
+    'FSB2026GSIB': {'type': 'misc', 'author': '{Financial Stability Board}', 'year': '2026',
+        'title': '2026 List of Global Systemically Important Banks (G-SIBs)', 'howpublished': '25 novembre 2026',
+        'note': '\\url{https://www.fsb.org/2026/11/2026-list-of-global-systemically-important-banks/}'},
+})
+
+# étape C, chapitre 5 (22 décembre 2026)
+NOUVELLES.update({
+    'INSEE2014TEFPrix': {'type': 'misc', 'author': '{INSEE}', 'year': '2014', 'title': 'Prix à la consommation',
+        'howpublished': 'Tableaux de l’économie française, édition 2014, 19 février 2014', 'note': '\\url{https://www.insee.fr/fr/statistiques/1288366?sommaire=1288404}'},
+    'Eurostat2026ChomageOct': {'type': 'misc', 'author': '{Eurostat}', 'year': '2026', 'title': 'Euro area unemployment at 6.6%',
+        'howpublished': 'Euro indicators, 2 décembre 2026', 'note': '\\url{https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap}'},
+})
+
+# étape C, chapitre 5, lot 2 (22 décembre 2026)
+NOUVELLES.update({
+    'Hecquet2013': {'type': 'article', 'author': 'Hecquet, Vincent', 'year': '2013',
+        'title': 'Emploi et territoires de 1975 à 2009 : tertiarisation et rétrécissement de la sphère productive',
+        'journal': 'Économie et Statistique', 'number': '462-463', 'pages': '25-68', 'doi': '10.3406/estat.2013.10215'},
+    'INSEE2025Redistribution': {'type': 'misc', 'author': '{INSEE}', 'year': '2025', 'title': 'Redistribution monétaire',
+        'howpublished': 'France, portrait social, édition 2025, 18 novembre 2025', 'note': '\\url{https://www.insee.fr/fr/statistiques/8612544?sommaire=8612596}'},
+    'Eurostat2026Epargne': {'type': 'misc', 'author': '{Eurostat}', 'year': '2026', 'title': 'Household saving rate',
+        'howpublished': 'Base de données, tableau tec00131, mise à jour du 16 novembre 2026', 'note': '\\url{https://ec.europa.eu/eurostat/databrowser/view/tec00131/default/table?lang=en}'},
+    'LowPay2026': {'type': 'misc', 'author': '{Low Pay Commission}', 'year': '2026', 'title': 'Criteria on increasing the National Living Wage target',
+        'howpublished': 'Rapport et tableaux de données, 10 juillet 2026', 'note': '\\url{https://www.gov.uk/government/publications/criteria-on-increasing-the-national-living-wage-target}'},
 })

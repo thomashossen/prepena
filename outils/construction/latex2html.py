@@ -143,9 +143,17 @@ def typo_fr(t):
     t = re.sub(r'(?<=[^\s\u00a0(\[«/])\s*([:;!?])(?=[\s\u00a0)\]»,.<]|$)',
                lambda m: m.group(0) if m.group(1) == ';' and not m.group(0)[:-1] and re.search(r'&#?\w+$', t[:m.start()]) else NBSP + m.group(1), t)
     t = re.sub(r'(\d)\s+(%|€|‰)', r'\1' + NBSP + r'\2', t)
-    t = re.sub(r'(?<![\d.])(\d+)\.(\d+)(?![\d.])', r'\1,\2', t)  # décimale française (pas 5.2.1)
+    # décimale française (pas 5.2.1) ; une décimale en fin de phrase (« un indice de 1.20. ») est aussi convertie, sauf
+    # après « figure », « tableau », « section »… (renvoi numéroté) ; correction du 22 décembre 2026
+    def _decimale(m, t=t):
+        if re.search(r'(?i)(figure|tableau|table|section|partie|chapitre|équation|graphique|encadré|annexe|page)[\s\u00a0]*$', t[max(0, m.start() - 25):m.start()]):
+            return m.group(0)
+        if t[m.end():m.end() + 2] == '.,':  # numérotation énumérée : « 1., 1.1., 1.1.1. »
+            return m.group(0)
+        return m.group(1) + ',' + m.group(2)
+    t = re.sub(r'(?<![\d.])(\d+)\.(\d+)(?!\d|\.\d)', _decimale, t)
     t = re.sub(r'(?i)\b(article|le|du|au|un)(\s|\u00a0)49,3\b(?![\d,]|[\s\u00a0]*%)', r'\1\g<2>49.3', t)  # article 49.3 de la Constitution
-    t = re.sub(r'(?<![\d,.])(\d)(\d{3})(?=[\s\u00a0]+(?:milliards?|millions?)\b)', r'\1' + NBSP + r'\2', t)  # 2555 milliards → 2 555 milliards
+    t = re.sub(r'(?<![\d,.\u00a0\u202f])(\d)(\d{3})((?:,\d+)?)(?=[\s\u00a0]+(?:milliards?|millions?|euros?|€|dollars?)(?![\w]))', r'\1' + NBSP + r'\2\3', t)  # 2555 milliards → 2 555 milliards ; 1867,02 euros → 1 867,02 euros (22 décembre 2026)
     t = re.sub(r'(?i)\b(web|industrie|version|Road)(\s|\u00a0)(\d),(\d)\b', r'\1\2\3.\4', t)  # Web 3.0, industrie 4.0
     t = re.sub(r'«\s*', '«' + NBSP, t)
     t = re.sub(r'\s*»', NBSP + '»', t)

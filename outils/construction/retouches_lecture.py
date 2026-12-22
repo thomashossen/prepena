@@ -1735,3 +1735,15 @@ R.append((r"les flux entrants d’investissements directs étrangers (IDE) ont a
           r"les flux entrants d’investissements directs étrangers (IDE) et d’investissements de portefeuille, rapportés au PIB mondial, avaient culminé juste avant la Grande Récession et restaient en 2018 loin d’avoir retrouvé ce sommet, comme le souligne \cite{Antras2020}.", 1))
 # OFCE1986 devient Muet, Fonteneau et Milewski (1986) : accord du verbe et suppression de l'article (21 décembre 2026)
 R.append((r"comme le rappelle l'\cite{OFCE1986}", r"comme le rappellent \cite{OFCE1986}", 1))
+# Askenazy et al. (2025), notice INSEE2025Teletravail devenue à auteurs personnels : articles parasites retirés (22 décembre 2026)
+R.append((r"situation pré-pandémique de 2019, selon l'\cite{INSEE2025Teletravail}.", r"situation pré-pandémique de 2019, selon \cite{INSEE2025Teletravail}.", 1))
+R.append((r"au travail à distance selon l'\cite{INSEE2025Teletravail}, ce qui", r"au travail à distance selon \cite{INSEE2025Teletravail}, ce qui", 1))
+R.append((r"Empiriquement, l'\cite{INSEE2025Teletravail} révèle que", r"Empiriquement, \cite{INSEE2025Teletravail} montrent que", 1))
+R.append((r"l'enquête de l'\cite{INSEE2025Teletravail} indique que", r"l'enquête de l'INSEE exploitée par \cite{INSEE2025Teletravail} indique que", 1))
+R.append((r"comme le démontre l'\cite{INSEE2025Teletravail}.", r"comme le montrent \cite{INSEE2025Teletravail}.", 1))
+R.append((r"Les estimations du \cite{FMI2025Integration} ont fait autorité", r"Les estimations de \cite{FMI2025Integration}, au FMI, ont fait autorité", 1))
+# Relecture du chapitre 5 (22 décembre 2026) : chiffres du chômage des jeunes datés
+R.append((r"le taux de chômage des 15--24~ans atteint 19.8~\%{} contre 5.0~\%{} pour les 50~ans ou plus",
+          r"le taux de chômage des 15--24~ans atteignait 19.8~\%{} en moyenne en 2025, contre 5.0~\%{} pour les 50~ans ou plus", 1))
+R.append((r"la remontée en cours est imputable pour 56~\%{} aux 15-24~ans, dont le taux de chômage a bondi de 2.8~points à 21.5~\%{}",
+          r"la remontée observée en 2025 est imputable pour 56~\%{} aux 15-24~ans, dont le taux de chômage a bondi de 2.8~points sur un an, à 21.5~\%{} au quatrième trimestre", 1))

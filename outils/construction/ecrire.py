@@ -99,6 +99,25 @@ def bloc_probleme(code, titre, r):
             f'<iframe title="Problème : {titre}" loading="lazy" data-src="{r}generateurs/{code}.html?embed=1"></iframe></section>')
 
 
+SOUS_TITRE = re.compile(r'<p><strong>\((?:i{1,3}|iv|v|vi{1,3})\)\s*(.*?)</strong></p>', re.S)
+
+
+def sous_titres(h, n, i):
+    """Les subdivisions (i), (ii), (iii) d'une partie deviennent des titres numérotés, 4.1.3.2.3.1, 4.1.3.2.3.2…
+    (demande de l'auteur, 22 décembre 2026, 8 h 13). Renvoie le HTML et la liste (ancre, numéro, titre)."""
+    sous = []
+
+    def rempl(m):
+        k = len(sous) + 1
+        sous.append((f'p{i}-{k}', f'{n}.{k}', m.group(1).strip()))
+        return f'<h3 class="sous-partie" id="p{i}-{k}"><span class="n">{n}.{k}</span> {m.group(1).strip()}</h3>'
+    h = SOUS_TITRE.sub(rempl, h)
+    if sous:   # renvois internes « établies en (i) », « à chaque étape de (ii) »
+        rang = {'i': 0, 'ii': 1, 'iii': 2, 'iv': 3, 'v': 4}
+        h = re.sub(r'\b(en|de)(?:\s|&nbsp;)\((i{1,3}|iv|v)\)', lambda m: f'{m.group(1)} <a href="#{sous[rang[m.group(2)]][0]}">{sous[rang[m.group(2)]][1]}</a>' if rang[m.group(2)] < len(sous) else m.group(0), h)
+    return h, sous
+
+
 def page_cours(p, prec, suiv, bib, maths):
     url = p['url']
     r = racine_de(url)
@@ -118,8 +137,10 @@ def page_cours(p, prec, suiv, bib, maths):
             continue
         i += 1
         n = f'{p["id"]}.{i}'
+        h, sous = sous_titres(h, n, i)
         corps.append(f'<h2 id="p{i}"><span class="n">{n}</span> {t}</h2>{h}')
         sur.append(f'<a href="#p{i}"><span class="n">{n}</span>{t}</a>')
+        sur.extend(f'<a class="sur-sous" href="#{anc}"><span class="n">{num}</span>{ti}</a>' for anc, num, ti in sous)
         if apres.get(k):
             # problème placé juste après la partie qui traite ses notions (étape 4 quater, 17 décembre 2026)
             corps.append('</div>' + ''.join(bloc_probleme(c, ti, r) for c, ti in apres[k]) + '<div class="prose">')

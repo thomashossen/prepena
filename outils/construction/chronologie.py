@@ -191,7 +191,7 @@ ev(1960, 'pensee', 'Rostow et les étapes de la croissance',
    '6.4.2.1')
 ev(1961, 'pensee', 'Mundell et les zones monétaires optimales',
    r"\cite{Mundell1961} définit la zone monétaire optimale par la mobilité des facteurs qui y absorbe les chocs asymétriques. La théorie sert de grille de lecture à l'union monétaire européenne.",
-   '6.3.2.3')
+   '6.3.3.3')
 ev(1961, 'pensee', 'Muth et les anticipations rationnelles',
    r"\cite{Muth1961} propose de supposer que les anticipations des agents coïncident avec les prévisions du modèle économique lui-même. L'hypothèse transformera la macroéconomie des années 1970.",
    '1.2.1.1')
@@ -294,7 +294,7 @@ ev(1969, 'france', 'La dévaluation de 1969',
    r"Élu en juin 1969 alors que la hausse des prix atteint un rythme annuel de 6.5~\%, Georges Pompidou dévalue le franc de 12.5~\%{} le 8 août 1969, selon \cite{Larousse1970Devaluation}. La dévaluation réussit : l'économie croît de 8~\%{} en 1969, selon \cite{Larousse1970Reussite}.",
    '5.2.2.3', '', False, '8 août 1969')
 ev(1974, 'france', 'La stagflation après le premier choc pétrolier',
-   r"L'inflation atteint 13.7~\%{} en France en 1974, selon les séries de l'\cite{INSEE2017InflationLongue}, et le PIB recule de 1.0~\%{} en 1975, première récession de l'après-guerre, selon \cite{INSEE2010Comptes2009}. La croissance moyenne tombe à 2.2~\%{} par an entre 1974 et 2007, d'après \cite{Mahieu2014}.",
+   r"L'inflation atteint 13.7~\%{} en France en 1974, selon les séries longues reprises par \cite{INSEE2017InflationLongue}, et le PIB recule de 0.9~\%{} en 1975 selon l'\cite{INSEE2026SeriePIB}, première récession de l'après-guerre, comme le rappellent \cite{INSEE2010Comptes2009}. La croissance moyenne tombe à 2.2~\%{} par an entre 1974 et 2007, d'après \cite{Mahieu2014}.",
    '5.2.2.3', '', True, '1974-1975')
 ev(1981, 'france', 'La relance de 1981',
    r"La relance commence le 3 juin 1981, lorsque le Conseil des ministres relève le SMIC de 10~\%, le minimum vieillesse de 20~\%{} et les allocations familiales de 25~\%, d'après la chronologie de l'\cite{Universalis1981Mesures}. Elle est menée à contre-courant des politiques des partenaires de la France.",
@@ -374,7 +374,7 @@ ev(1873, 'monnaie', 'Le déclin du bimétallisme',
    '4.1.1.1')
 ev(1876, 'monnaie', 'L’étalon-or international',
    r"L'étalon-or se généralise dans les années 1870 et fonctionne jusqu'en 1914, selon la page consacrée aux systèmes monétaires. \cite{Bloomfield1959} a montré que les banques centrales n'en suivaient pas strictement les règles du jeu.",
-   '6.3.3.2', '', True, 'années 1870')
+   '6.3.2.2', '', True, 'années 1870')
 ev(1913.95, 'monnaie', 'Création de la Réserve fédérale',
    r"Le \emph{Federal Reserve Act} de 1913 crée la banque centrale des États-Unis ; modifié en 1977, il lui confie un mandat dual, plein emploi et stabilité des prix. \cite{Fontana2006} l'oppose à la hiérarchie des objectifs de la BCE, où la stabilité des prix prime.",
    '4.1.2.1', '', True, '23 décembre 1913')
@@ -386,25 +386,25 @@ ev(1925.4, 'monnaie', 'Retour de la livre à l’or',
    '4.1.1.1', '', False, 'mai 1925')
 ev(1931.7, 'monnaie', 'La livre quitte l’or',
    r"\cite{EichengreenSachs1985} établissent que les pays qui ont quitté l'or le plus tôt, comme le Royaume-Uni en septembre 1931, se sont redressés le plus vite. Les pays du bloc-or, dont la France, ont connu une dépression plus longue.",
-   '6.3.3.2', '', True, 'septembre 1931')
+   '6.3.2.2', '', True, 'septembre 1931')
 ev(1960, 'monnaie', 'Le dilemme de Triffin',
    r"\cite{Triffin1960} montre que les liquidités mondiales proviennent des déficits américains, qui minent la confiance dans la convertibilité du dollar en or. Le système de Bretton Woods porte en lui sa propre crise.",
-   '6.3.3.2', '', True)
+   '6.3.2.2', '', True)
 ev(1971.62, 'monnaie', 'La fin de la convertibilité du dollar',
    r"Le dilemme de Triffin et l'asymétrie de l'ajustement minent le système jusqu'à la suspension de la convertibilité du dollar en or le 15 août 1971, puis au flottement généralisé de mars 1973, selon la page consacrée aux systèmes monétaires. L'effondrement de Bretton Woods libère les politiques monétaires nationales, souligne \cite{Kilian2009}.",
-   '6.3.3.2', '', True, '15 août 1971')
+   '6.3.2.2', '', True, '15 août 1971')
 ev(1979.2, 'monnaie', 'Le Système monétaire européen',
    r"\cite{GiavazziPagano1988} analysent l'avantage, pour la France et l'Italie des années 1980, de se lier les mains au sein du Système monétaire européen, dont le mark était la monnaie pivot. La parité rendait la désinflation plus crédible.",
-   '6.3.3.1', '', True, 'mars 1979')
+   '6.3.2.1', '', True, 'mars 1979')
 ev(1985.7, 'monnaie', 'L’accord du Plaza',
    r"Entre 1980 et 1985, le dollar s'apprécie de 44~\%{} face aux principales monnaies, sous l'effet de la politique monétaire de Volcker et d'une politique budgétaire expansionniste, selon \cite{Frankel2015Plaza}. Les accords du Plaza en 1985 et du Louvre en 1987 sont les principaux exemples de la coordination dont \cite{Hamada1976} avait montré qu'elle peut améliorer l'équilibre non coopératif.",
-   '6.3.3.2', '', True, 'septembre 1985')
+   '6.3.2.2', '', True, 'septembre 1985')
 ev(1992.7, 'monnaie', 'La crise du SME',
    r"Après le \og non\fg{} danois au traité de Maastricht, la livre et la lire franchissent leur cours plancher le 16 septembre 1992, retrace l'\cite{Universalis2026SME}. Le 2 août 1993, les marges de fluctuation sont élargies à plus ou moins 15~\%, selon le communiqué reproduit par les \cite{CE1993SME}.",
    '6.4.1.1', '', True, '16 septembre 1992')
 ev(1997.5, 'monnaie', 'La caisse d’émission bulgare',
    r"Face à une inflation annualisée de plus de 2~000~\%{} au début de 1997, la Bulgarie institue avec le FMI une caisse d'émission, retracent \cite{EnochGulde2025}. Le régime entre en vigueur le 1\textsuperscript{er} juillet 1997, selon l'\cite{BTA2025BulgarieA}.",
-   '6.3.3.1', '', False, r'1\textsuperscript{er} juillet 1997')
+   '6.3.2.1', '', False, r'1\textsuperscript{er} juillet 1997')
 ev(1999, 'monnaie', 'Naissance de l’euro',
    r"Depuis 1999, la politique monétaire de la zone euro relève de l'eurosystème, composé de la BCE et des banques centrales nationales, comme le souligne \cite{Brana2014}. Le lev bulgare est rattaché à l'euro la même année, selon l'\cite{BTA2025BulgarieB}.",
    '4.1.2.1', '', True, r'1\textsuperscript{er} janvier 1999')
@@ -413,7 +413,7 @@ ev(2012.55, 'monnaie', '« Whatever it takes »',
    '4.1.2.2', '', True, 'juillet 2012')
 ev(2026, 'monnaie', 'La Bulgarie, vingt-et-unième membre de la zone euro',
    r"La zone euro compte vingt-et-un membres depuis l'entrée de la Bulgarie le 1\textsuperscript{er} janvier 2026, selon la \cite{BCE2026Bulgarie}. Le Conseil avait approuvé l'adhésion le 8 juillet 2025 au taux de 1.95583 lev pour un euro, selon la \cite{BCE2025Bulgarie}.",
-   '6.3.3.1', '', True, r'1\textsuperscript{er} janvier 2026')
+   '6.3.2.1', '', True, r'1\textsuperscript{er} janvier 2026')
 ev(2026.6, 'monnaie', 'Le dollar dans les réserves mondiales',
    r"Le dollar représente encore 56.7~\%{} des réserves de change officielles allouées au deuxième trimestre 2026, contre près de 65~\%{} en 2017, d'après les statistiques COFER du \cite{FMI2026COFER}. Son statut de monnaie de réserve s'érode lentement.",
    '4.1.1.1', '', False, r'2\textsuperscript{e} trimestre 2026')
@@ -559,7 +559,7 @@ ev(1907.8, 'crises', 'La panique de 1907',
    '5.2.3.1', '', False, 'octobre 1907')
 ev(1944.55, 'monnaie', 'La conférence de Bretton Woods',
    r"Les statuts du Fonds monétaire international sont adoptés le 22 juillet 1944 à la conférence monétaire et financière des Nations unies de Bretton Woods et entrent en vigueur le 27 décembre 1945, selon le \cite{FMI1944Statuts}. Les quarante-quatre pays représentés y créent le FMI, qui commence ses opérations en mars 1947, rappelle la chronologie du \cite{FMI2022Chronologie}.",
-   '6.3.3.2', '', False, r'1\textsuperscript{er}-22 juillet 1944')
+   '6.3.2.2', '', False, r'1\textsuperscript{er}-22 juillet 1944')
 ev(1945.77, 'france', 'La création de la Sécurité sociale',
    r"Les ordonnances des 4 et 19 octobre 1945 créent le système de sécurité sociale, selon le modèle bismarckien d'une gestion par les partenaires sociaux et d'un financement par des cotisations des employeurs et des salariés, rappelle la \cite{SecuSociale2021Dates}. L'ordonnance du 4 octobre crée un régime général destiné à rassembler l'ensemble des actifs, selon la \cite{DSS2012Reperes}.",
    '5.3.1.2', '', False, '4 et 19 octobre 1945')
@@ -586,7 +586,7 @@ ev(1989.2, 'techniques', 'L’invention du Web',
    '5.4.1.1', '', False, '1989')
 ev(1992.1, 'commerce', 'Le traité de Maastricht',
    r"Le traité sur l'Union européenne, signé à Maastricht le 7 février 1992, entre en vigueur le 1\textsuperscript{er} novembre 1993, rappelle le \cite{PE2026Maastricht}. Il crée une Union européenne fondée sur trois piliers.",
-   '6.3.2.3', '', False, '7 février 1992')
+   '6.3.3.3', '', False, '7 février 1992')
 ev(1992.45, 'techniques', 'Le sommet de la Terre de Rio',
    r"Lors du sommet de la Terre de 1992 à Rio de Janeiro, les gouvernements fondent trois conventions, sur les changements climatiques, la diversité biologique et la lutte contre la désertification, selon l'\cite{CCNUCC2024Rio}.",
    '5.2.3.2', '', False, 'juin 1992')
@@ -698,16 +698,16 @@ ev(1986.72, 'commerce', 'L’ouverture du cycle d’Uruguay',
 # --- élargissements de la zone euro (BCE) ---
 ev(2001.01, 'monnaie', 'La Grèce adopte l’euro',
    r"Entrée dans l'Union en 1981, la Grèce adopte l'euro en 2001, deux ans après les onze pays fondateurs, selon la \cite{BCE2026PaysEuro}.",
-   '6.3.2.3', '', False, '2001')
+   '6.3.3.3', '', False, '2001')
 ev(2007.01, 'monnaie', 'La Slovénie, premier pays de l’élargissement de 2004 dans l’euro',
    r"La Slovénie, membre de l'Union depuis 2004, adopte l'euro en 2007, suivie de Chypre et de Malte en 2008 et de la Slovaquie en 2009, selon la \cite{BCE2026PaysEuro}.",
-   '6.3.2.3', '', False, '2007')
+   '6.3.3.3', '', False, '2007')
 ev(2011.01, 'monnaie', 'Les États baltes rejoignent l’euro',
    r"Les trois États baltes, entrés dans l'Union en 2004, adoptent l'euro l'un après l'autre : l'Estonie en 2011, la Lettonie en 2014 et la Lituanie en 2015, selon la \cite{BCE2026PaysEuro}.",
-   '6.3.2.3', '', False, '2011-2015')
+   '6.3.3.3', '', False, '2011-2015')
 ev(2023.01, 'monnaie', 'La Croatie adopte l’euro',
    r"La Croatie, membre de l'Union depuis 2013, adopte l'euro en 2023 et devient le vingtième membre de la zone, selon la \cite{BCE2026PaysEuro}.",
-   '6.3.2.3', '', False, '2023')
+   '6.3.3.3', '', False, '2023')
 # --- crises financières (Federal Reserve History) ---
 ev(1933.2, 'crises', 'Les vacances bancaires de 1933',
    r"Pendant une semaine entière, en mars 1933, toutes les opérations bancaires sont suspendues aux États-Unis, d'après la \cite{FRH2026Stabilite}, qui retrace aussi les paniques régionales devenues crise nationale à l'automne 1931.",
@@ -787,7 +787,7 @@ ev(1956.8, 'crises', 'La crise de Suez',
    '6.4.1.2', '', False, 'octobre 1956')
 ev(1978.3, 'monnaie', 'La liberté des régimes de change',
    r"En avril 1978, le FMI reconnaît à ses membres le droit de choisir leur régime de change, selon la chronologie du \cite{FMI2022Chronologie}.",
-   '6.3.3.2', '', False, 'avril 1978')
+   '6.3.2.2', '', False, 'avril 1978')
 ev(1994.95, 'crises', 'La crise mexicaine de 1994',
    r"La crise mexicaine de décembre 1994 conduit à un programme de stabilisation de 50~milliards de dollars, selon la chronologie du \cite{FMI2022Chronologie}.",
    '6.4.1.1', '', False, 'décembre 1994')
@@ -805,7 +805,7 @@ ev(2010.92, 'monnaie', 'La réforme de la gouvernance du FMI',
    '6.4.1.2', '', False, 'décembre 2010')
 ev(2016.75, 'monnaie', 'Le renminbi dans le panier du DTS',
    r"En septembre 2016, la monnaie chinoise entre dans le panier de devises du FMI, aux côtés du dollar, de l'euro, de la livre et du yen, selon la chronologie du \cite{FMI2022Chronologie}.",
-   '6.3.3.3', '', False, 'septembre 2016')
+   '6.3.2.3', '', False, 'septembre 2016')
 ev(2018.4, 'crises', 'La crise argentine de 2018',
    r"La crise argentine d'avril à juin 2018 conduit le FMI à accorder un prêt de 50~milliards de dollars, porté ensuite à 57~milliards, selon la chronologie du \cite{FMI2022Chronologie}.",
    '6.4.1.1', '', False, '2018')
@@ -841,7 +841,7 @@ COULEURS = {'pensee': '#B8323F', 'crises': '#2C6DB5', 'monnaie': '#D9822B', 'com
 # pensée économique : l'œuvre elle-même ---
 ev(1930.37, 'monnaie', 'La Banque des règlements internationaux',
    r"La Banque des règlements internationaux est fondée à Bâle le 17 mai 1930 pour régler les contentieux financiers issus de la Première Guerre mondiale, selon la \cite{BDF2020BRI}. C'est la plus ancienne institution financière internationale.",
-   '6.3.3.3', '', False, '17 mai 1930')
+   '6.3.2.3', '', False, '17 mai 1930')
 ev(1956, 'monnaie', 'La naissance du Club de Paris',
    r"Le Club de Paris naît en 1956, lorsque l'Argentine accepte de rencontrer ses créanciers publics à Paris. Selon le \cite{ClubParis2026Roles}, ce groupe informel a depuis conclu 484 accords avec 102 pays débiteurs, portant sur 616~milliards de dollars de dette.",
    '6.4.1.3')
@@ -853,16 +853,16 @@ ev(1997.45, 'monnaie', 'Le pacte de stabilité et de croissance',
    '4.1.2.1')
 ev(1999.3, 'monnaie', 'Le Forum de stabilité financière',
    r"Selon le \cite{CVCE2013CSF}, le Forum de stabilité financière est institué en 1999 à l'initiative du G7. Le Conseil de stabilité financière qui lui succède est hébergé par la Banque des règlements internationaux.",
-   '6.3.3.3')
+   '6.3.2.3')
 ev(2009.25, 'monnaie', 'Le Conseil de stabilité financière',
    r"Lors du sommet de Londres du 2 avril 2009, le \cite{G202009Londres} décide d'élargir le Forum de stabilité financière, de lui donner un mandat plus large et de le rebaptiser Conseil de stabilité financière. L'institution est ainsi née de la crise.",
-   '6.3.3.3', '', False, '2 avril 2009')
+   '6.3.2.3', '', False, '2 avril 2009')
 ev(2010.5, 'monnaie', 'Le Semestre européen',
    r"Selon la \cite{CommissionSemestre}, le Semestre européen est créé en 2010 pour mieux coordonner les politiques économiques et budgétaires nationales. Son cycle commence à l'automne et s'achève en octobre de l'année suivante, avec les projets de plans budgétaires des États.",
-   '6.3.2.3')
+   '6.3.3.3')
 ev(2011.68, 'monnaie', 'Le cours plancher du franc suisse',
    r"Entre le 6 septembre 2011 et le 15 janvier 2015, le cours plancher de 1.20 franc pour un euro est l'instrument central de la politique monétaire de la Banque nationale suisse, selon \cite{Zurbrugg2015}. La Banque nationale suisse l'abandonne le 15 janvier 2015.",
-   '6.3.3.3', '', False, '2011-2015')
+   '6.3.2.3', '', False, '2011-2015')
 ev(2011.9, 'monnaie', 'Le six pack',
    r"Comme l'expose \cite{Delaplace2021h}, le \emph{six pack} est un ensemble de réformes introduit par l'Union européenne en 2011 pour renforcer la surveillance économique et budgétaire des États membres de la zone euro. Il répond à la crise financière de 2008 et à la crise des dettes souveraines de 2010.",
    '4.1.2.1')

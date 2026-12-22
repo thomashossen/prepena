@@ -38,6 +38,9 @@ def main():
     arbres = reorg_542.appliquer(arbres)
     arbres = reorg_542.deplacer_focus(arbres)
     arbres = reorg_542.retenir_en_dernier(arbres)
+    # inversion des sous-sections 6.3.2 et 6.3.3 (21 décembre 2026, 23 h 33)
+    import reorg_63
+    arbres = reorg_63.appliquer(arbres)
     # doublons de références : une seule clef par document (18 décembre 2026)
     for obj_, k_ in retouches._champs(arbres):
         v_ = obj_.get(k_) if isinstance(obj_, dict) else obj_[k_]

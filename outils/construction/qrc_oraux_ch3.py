@@ -222,7 +222,7 @@ QRC_CH3 = [
     ('3.1.3.3', 'oral-3-1-3-3-croissance-entreprises', 'Pourquoi certaines entreprises croissent-elles plus vite que d’autres ?', CROISSANCE_ENT),
     ('3.2.1.1', 'oral-3-2-1-1-role-prix', 'Le rôle des prix dans une économie de marché', PRIX),
     ('3.2.1.2', 'oral-3-2-1-2-surplus', 'Surplus du producteur, surplus du consommateur : quels usages en économie ?', SURPLUS),
-    ('3.2.1.3', 'oral-3-2-1-3-plafonnement-loyers', 'Quels sont les effets du plafonnement des loyers ?', LOYERS),
+    ('3.2.1.3.2', 'oral-3-2-1-3-plafonnement-loyers', 'Quels sont les effets du plafonnement des loyers ?', LOYERS),
     ('3.2.2.2', 'oral-3-2-2-2-plan-marche', 'Le Plan plus efficace que le marché ?', PLAN),
     ('3.2.2.3', 'oral-3-2-2-3-concurrence-parfaite', 'Le modèle de concurrence pure et parfaite est-il un modèle « idéal » ?', CPP),
     ('3.2.3.2', 'oral-3-2-3-2-prix-matieres-premieres', 'Comment se forment les prix des matières premières ?', MATIERES),

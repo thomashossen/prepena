@@ -23,6 +23,9 @@ def _fmt(t):
 
 # inversion des pages 5.4.2.3 et 5.4.2.4 (reorg_542, 21 décembre 2026) : les questions suivent leur page
 Q['5.4.2.3'], Q['5.4.2.4'] = Q['5.4.2.4'], Q['5.4.2.3']
+# inversion des sous-sections 6.3.2 et 6.3.3 (reorg_63, 21 décembre 2026)
+import reorg_63 as _r63
+Q = {_r63.nouveau_numero(k): v for k, v in Q.items()}
 
 
 def html(pid):

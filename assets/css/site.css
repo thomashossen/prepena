@@ -309,6 +309,8 @@ details.repli>.contenu{padding:6px 0 0 22px}
 .pb-sep{width:1px;height:16px;background:var(--filet)}
 .probleme iframe{display:block;width:100%;height:240px;border:0;background:var(--papier)}
 .sur-page a.sur-prob{font:inherit;padding:6px 0 6px 12px}
+.sur-page a.sur-sous{padding-left:24px;font-size:13px}
+.contenu h3.sous-partie{font-size:18.5px;line-height:1.35;margin:28px 0 8px;scroll-margin-top:calc(var(--barre-h) + 16px)}
 .katex.tasse .base{margin-top:var(--mt);margin-bottom:var(--mb)}
 .katex.trop-large{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:4px 0}
 .katex.trop-large .katex-html{white-space:nowrap}
@@ -1103,6 +1105,9 @@ table td.num,table th.num{text-align:right;white-space:nowrap;font-variant-numer
 .bulle.bulle-ref p>a[href^="#appel"]:first-child{color:var(--bordeaux);font-family:var(--sans);font-weight:600;margin-right:.45em;text-decoration:none}
 /* cellules de tableau faites d'une seule formule (ratios) : centrées (demande de l'auteur, 17 décembre 2026, 21 h 59) */
 table td.math-seule{text-align:center;vertical-align:middle;white-space:nowrap}
+/* en-tête d'une colonne de nombres : passe à la ligne si la place manque, plutôt que de faire défiler le tableau */
+table th.num,.tableau th.num{white-space:normal;hyphens:manual}
+@media (max-width:480px){.tableau td,.tableau th{padding:5px 5px;font-size:13px}.tableau td:first-child,.tableau th:first-child{min-width:78px}}
 /* ---------- Fiches imprimables par chapitre (17 décembre 2026) ---------- */
 .fiche-chap{margin:-6px 0 14px;font-family:var(--sans);font-size:15px;color:var(--gris)}
 .fiche-outils{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 18px}

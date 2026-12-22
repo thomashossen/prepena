@@ -357,6 +357,12 @@ def aligner_nombres(soup):
                 txt = c.get_text()
                 vide = not txt.strip()
                 num = not vide and not c.find(class_=re.compile('katex')) and bool(NUM_CEL.match(txt))
+                # nombre négatif composé en mathématiques (« $-320$ ») : aligné à droite comme les autres nombres de la colonne
+                if not vide and not num:
+                    kx = c.select('.katex-html')
+                    if len(kx) == 1 and bool(NUM_CEL.match(kx[0].get_text().replace('\u200b', '').strip())) and not c.select('.mfrac'):
+                        dehors = ''.join(str(x) for x in c.find_all(string=True) if not x.find_parent(class_=re.compile('katex')))
+                        num = not dehors.strip(' \u00a0\n\t.,;')
                 # cellule faite d'une seule formule (ratio, fraction) : centrée (demande de l'auteur, 17 décembre 2026, 21 h 59)
                 if not vide and not num and c.find(class_='katex'):
                     hors = ''.join(str(x) for x in c.find_all(string=True) if not x.find_parent(class_=re.compile('katex')))

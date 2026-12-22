@@ -18,6 +18,7 @@ le solde B9 des sociétés non financières, absent du fichier, est obtenu par d
 """
 
 FUSION_PARTIES = []   # (page, début du titre de la première partie, début du titre de la seconde, nouveau titre)
+ORDRE_PARTIES = []    # (page, [débuts des titres dans le nouvel ordre]) : les parties nommées sont réordonnées entre elles, avant les fusions
 
 
 def ajouter(AJOUTS, SUBSTITUER, FUSIONS):
@@ -119,6 +120,18 @@ L'exemple de l'iPhone, devenu canonique, montre ce que change la mesure en valeu
 
 
 def fusionner_parties(pages):
+    for pid, debuts in ORDRE_PARTIES:
+        parties = pages[pid]['parties']
+        idx = []
+        for d in debuts:
+            k = [i for i, p in enumerate(parties) if p[0].startswith(d)]
+            if len(k) != 1:
+                raise ValueError(f"étoffage : partie « {d} » introuvable ou en double en {pid}")
+            idx.append(k[0])
+        places = sorted(idx)
+        choisies = [parties[i] for i in idx]
+        for pos, part in zip(places, choisies):
+            parties[pos] = part
     for pid, debut1, debut2, titre in FUSION_PARTIES:
         parties = pages[pid]['parties']
         i1 = [k for k, p in enumerate(parties) if p[0].startswith(debut1)]

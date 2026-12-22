@@ -132,6 +132,12 @@ def deplacer(pages):
             i = q[1].find(ancre)
             j = q[1].find('\n\n', i)
             q[1] = q[1].rstrip() + '\n\n' + bloc if j < 0 else q[1][:j] + '\n\n' + bloc + q[1][j:]
+        elif '@' in cible:   # « 6.3.3.3@début du titre » : fin de la partie désignée par son titre, quand les parties ont été réunies
+            pid, debut = cible.split('@', 1)
+            qs = [q for q in pages[pid]['parties'] if q[0].startswith(debut)]
+            if len(qs) != 1:
+                raise SystemExit(f'qrc_oraux : partie « {debut} » introuvable en {pid} ({label})')
+            qs[0][1] = _inserer_fin(qs[0][1], bloc)
         elif cible.endswith(':intro'):
             pid = cible[:-6]
             pages[pid]['intro'] = pages[pid]['intro'].rstrip() + '\n\n' + bloc + '\n'
@@ -164,5 +170,68 @@ DEPLACER += [
     ('oral-5-1-4-3-pouvoir-achat', '5.1.4.3.1'),   # 15 h 26
     # juste avant le paragraphe « Il en résulte… » (13 h 22) : rôle des syndicats, puis logique d'action collective
     ('oral-5-3-3-3-role-syndicats', '5.3.3.3<Il en résulte un paradoxe institutionnel unique'),
-    ('actioncollective-qrc', '5.3.3.3<Il en résulte un paradoxe institutionnel unique'),
+    # après le paragraphe « Il en résulte… », et non plus à la suite de la précédente (22 décembre 2026, 8 h 48)
+    ('actioncollective-qrc', '5.3.3.3<Le niveau auquel se noue la négociation'),
+]
+
+# 22 décembre 2026, 8 h 48 : deux QRC ne se suivent plus jamais ; chacune est placée directement sur la partie ou le paragraphe
+# qui traite son sujet. Numéros de construction (avant reorg_542 et reorg_63 : la page du dollar est encore 6.3.3.3).
+DEPLACER += [
+    # chapitre 1
+    ('oral-1-1-2-2-formes-capitalisme', '1.2.1.2.1'),              # école de la régulation
+    ('oral-1-2-1-1-equation-quantitative', '1.2.1.1.2'),           # monétarisme
+    ('oral-1-2-2-3-economie-science', '1.2.2.3.1'),                # quête de scientificité
+    ('oral-1-2-3-1-sens-commun', '1.2.3.1.1'),                     # rupture avec le sens commun
+    ('socio-chiffres-qrc', '1.2.3.1<Reste alors la question du statut épistémologique'),   # après la codification
+    ('oral-1-2-3-1-lois-sociologie', '1.2.3.1.2'),                 # établir des lois
+    ('oral-1-2-3-2-cadres', '1.2.3.2.2'),                          # catégories socioprofessionnelles
+    # chapitre 2
+    ('oral-2-1-1-2-cooperation', '2.1.1.2.3'),                     # écosystèmes d'affaires
+    ('oral-2-4-3-2-uberisation', '2.1.1.2.4'),                     # gouvernance des plateformes et équité
+    ('oral-2-3-3-3-capitalisme-manageriel-actionnarial', '2.1.1.1.3'),   # théories actionnariale et partenariale
+    ('oral-2-4-2-2-ecarts-remuneration', '2.4.2.2.1'),             # bandes salariales et compression
+    ('oral-2-4-3-2-duree-travail', '2.4.3.2.2'),                   # semaine de quatre jours
+    # chapitre 3
+    ('oral-3-2-1-1-role-prix', '3.2.1.1.2'),                       # équilibre de concurrence
+    ('oral-3-2-1-2-surplus', '3.2.1.2.2'),                         # mesurer le bien-être par les surplus
+    ('oral-3-2-2-3-concurrence-parfaite', '3.2.2.3.1'),            # hypothèses du modèle
+    ('oral-3-2-2-2-plan-marche', '3.2.2.3.4'),                     # débat sur le calcul économique
+    ('oral-3-2-3-2-prix-matieres-premieres', '3.2.3.2.1'),         # instabilité des marchés
+    ('oral-3-2-3-2-rente-petroliere', '4.2.3.2.1'),                # hydrocarbures
+    ('oral-3-3-1-2-biens-communs', '3.3.1.2.3'),                   # tragédie des biens communs
+    ('oral-3-3-1-2-gratuite', "3.3.1.2|Le financement des biens publics par l'impôt soulève"),
+    ('oral-3-3-1-3-environnement-bien-collectif', '3.3.1.2.4'),    # biens publics mondiaux
+    ('oral-3-3-1-3-couts-benefices-climat', '3.3.1.3.1'),          # coût social du carbone
+    ('oral-3-3-2-1-risque-social', '3.3.2.1.1'),                   # mutualisation des risques
+    ('oral-3-3-2-3-crise-alea-moral', '3.3.2.3.3'),                # aléa moral dans la finance
+    ('oral-3-3-3-1-reguler-monopole-naturel', '3.3.3.1.2'),        # réguler le prix
+    ('oral-3-3-3-1-chemin-de-fer', '3.3.3.1.3'),                   # industries de réseau
+    ('oral-3-4-3-3-rendements-croissants', '3.3.3.1.1'),           # monopole naturel
+    ('oral-3-3-3-3-paradis-fiscaux', '4.2.1.3.1'),                 # paradis fiscaux
+    ('oral-3-4-2-1-apparition-monopoles', '3.4.2.1.1'),            # sources du monopole
+    ('oral-3-4-3-1-economie-de-rentes', '3.4.2.1.2'),              # pouvoir de marché et coût social
+    ('oral-3-4-3-1-vices-vertus-concurrence', '3.4.3.1.2'),        # de Harvard à Chicago
+    ('oral-3-4-3-2-concentration-industrielle', '3.4.3.2.3'),      # contrôle des concentrations
+    # chapitre 4
+    ('oral-4-1-1-1-monnaie-sans-etat', '4.1.1.1.2'),               # histoire de la monnaie
+    ('oral-4-1-2-1-independance-banques-centrales', '4.1.2.1<Dans les années 1990, un changement crucial'),   # après le débat
+    ('oral-4-1-2-2-helicoptere-monetaire', '4.1.2.2.2'),           # Covid-19 et risque de déflation
+    ('oral-4-1-2-3-preteur-dernier-ressort', '4.1.2.2<Enfin, la BCE a utilisé la'),   # accès aux liquidités
+    ('oral-4-1-2-3-sauver-banques', '4.1.2.3.1'),                  # accords de Bâle
+    ('oral-4-1-2-3-risque-systemique', '4.1.2.3.2'),               # tests de résistance
+    ('oral-4-1-3-1-determination-taux', '4.1.3.1.1'),              # les différents taux d'intérêt
+    ('oral-4-2-1-3-taxe-transactions-financieres', '4.2.1.1.2'),   # asymétries de la globalisation financière
+    ('oral-4-2-2-2-concours-de-beaute', '4.2.2.2.2'),              # juste valeur d'une action
+    # chapitre 5
+    ('oral-5-1-3-3-epargne-investissement', '5.1.3.1.3'),          # identité épargne-investissement
+    ('oral-5-2-1-3-connaissance-croissance', '5.4.1.1.1'),         # croissance endogène
+    ('oral-5-3-1-3-sortir-crise-austerite', '5.3.1.3.1'),          # soldes et gouvernance
+    ('oral-5-3-2-3-politiques-restrictives-stagflation', '5.3.2.3<Il convient enfin de mesurer les limites du cadre'),   # après les chocs d'offre
+    ('oral-5-4-3-1-relance-infrastructures', '5.4.3.1.3'),         # investissement public
+    ('oral-5-4-2-3-privatiser-assurance-maladie', '5.4.2.3@Organisation, financement'),   # assurance maladie (future page 5.4.2.4)
+    # chapitre 6
+    ('oral-6-2-3-3-convergence-fiscale-ue', '6.2.3.3.3'),          # marché unique inachevé
+    ('oral-6-3-3-3-dedollarisation', '6.3.3.3@L’euro, le renminbi'),
+    ('oral-6-3-3-3-guerre-monnaies', '6.3.3.3@Le privilège exorbitant'),
+    ('oral-6-4-2-3-democratie-developpement', "6.4.2.3<D'autres travaux ont mis en évidence la persistance"),   # après les institutions inclusives
 ]

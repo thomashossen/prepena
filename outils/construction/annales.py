@@ -79,6 +79,11 @@ DIFF = {1: 'sujet accessible, en deçà des exigences habituelles', 2: 'difficul
         3: 'sujet complexe', 4: 'sujet au-delà des exigences usuelles'}
 
 
+
+def _sans_bareme(titre):
+    """Titre affiché sans le barème final « ( 7 points ) » (demande de l'auteur, 22 décembre 2026, 1 h 32)."""
+    return re.sub(r'\s*\(\s*\d+\s*points?\s*\)\s*$', '', titre or '')
+
 def type_sujet(ep, s):
     if ep['type'] == 'maths':
         return 'exercice'
@@ -808,7 +813,7 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
             corps += ('<section class="biblio ann-biblio"><h3 class="biblio-titre">Bibliographie du corrigé</h3>'
                       + ''.join(f'<p id="bib-{s["n"]}-{i}">{b}</p>' for i, b in enumerate(bib, 1)) + '</section>')
         h.append(f'<section class="ann-corrige" id="{ancre}"><h2>{t2}</h2>'
-                 + (f'<p class="ann-titre-rappel">{esc(s["titre"])}</p>' if plusieurs else '') +
+                 + (f'<p class="ann-titre-rappel">{esc(_sans_bareme(s["titre"]))}</p>' if plusieurs else '') +
                  f'<details class="ann-det"><summary>Afficher le corrigé</summary>'
                  + ('' if s.get('repris') else
                     '<p class="ann-avert">Rédigé hors des conditions de l’épreuve, ce corrigé est plus développé qu’une copie en temps limité : il montre ce vers quoi tendre.</p>') +
@@ -874,7 +879,7 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
         pages[u] = h
         titres[u] = t
         for s in ep['sujets']:
-            recherche.append({'t': s['titre'], 'u': u + (f'#sujet-{s["n"]}' if len(ep['sujets']) > 1 else ''), 'c': f'{c[1]} · {ann_label(ep)}'})
+            recherche.append({'t': _sans_bareme(s['titre']), 'u': u + (f'#sujet-{s["n"]}' if len(ep['sujets']) > 1 else ''), 'c': f'{c[1]} · {ann_label(ep)}'})
     pages, err = rendre_formules(pages)
     os.makedirs(os.path.join(base, 'annales'), exist_ok=True)
     for f in os.listdir(os.path.join(base, 'annales')):
@@ -895,7 +900,7 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
         corps.append(f'<section class="ann-concours" id="c-{k}"><h2>{esc(c[1])}<span class="ann-nom">{esc(c[2])}</span></h2>'
                      f'<p class="ann-nature">{esc(c[3])}</p><ul class="ann-liste">')
         for e in eps:
-            sj = ''.join(f'<span class="ann-s">{esc(s["titre"])}</span>' for s in e['sujets'])
+            sj = ''.join(f'<span class="ann-s">{esc(_sans_bareme(s["titre"]))}</span>' for s in e['sujets'])
             if e['type'] == 'qcm':
                 themes = list(dict.fromkeys(q['theme'] for q in e['qcm']))
                 sj = f'<span class="ann-s">{len(e["qcm"])} questions : {esc(", ".join(t.lower() if i else t for i, t in enumerate(themes)))}</span>'
