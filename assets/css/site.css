@@ -354,20 +354,38 @@ p.fi-titre,.fi-titre{font-family:var(--sans);font-weight:600;font-size:17px;line
 .b-lien{background:none;border:0;padding:4px 0;font-family:var(--sans);font-size:14px;color:var(--bordeaux);cursor:pointer}
 .b-lien:hover{color:var(--bordeaux-fonce)}
 .fil{font-family:var(--sans);font-size:14px;color:var(--gris);margin:0 0 6px}
-.ann-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
-.ann-chips a{font-family:var(--sans);font-size:14px;font-weight:600;border:1px solid var(--filet);background:var(--papier);padding:6px 12px;color:var(--encre)}
+.ann-barre{position:sticky;top:var(--barre-h);z-index:5;background:var(--fond);border-bottom:1px solid var(--filet);padding:10px 0;margin:0 0 24px;font-family:var(--sans)}
+.ann-filtre{display:flex;align-items:center;gap:6px 10px;font-size:14.5px;margin-bottom:9px}
+.ann-filtre[hidden]{display:none}
+.ann-filtre label{font-weight:600}
+.ann-filtre select{font:inherit;min-width:0;max-width:340px;padding:5px 8px;border:1px solid var(--filet2);border-radius:6px;background:var(--papier);color:var(--encre)}
+.ann-filtre select.actif{border-color:var(--bordeaux);color:var(--bordeaux);font-weight:600}
+.ann-compte{color:var(--gris);font-size:13.5px;white-space:nowrap;margin-left:auto}
+.ann-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:relative}
+.ann-chips::-webkit-scrollbar{display:none}
+.ann-chips a{flex:none;font-size:13px;font-weight:600;border:1px solid var(--filet);background:var(--papier);padding:5px 8px;color:var(--encre);white-space:nowrap}
 .ann-chips a:hover{border-color:var(--bordeaux);color:var(--bordeaux)}
-.ann-concours{margin:0 0 34px;scroll-margin-top:calc(var(--barre-h) + 16px)}
+.ann-chips a.actif{background:var(--bordeaux);border-color:var(--bordeaux);color:#fff}
+.ann-chips a.vide{opacity:.4;pointer-events:none}
+html:has(.ann-barre){scroll-padding-top:0}
+.ann-concours{margin:0 0 34px;scroll-margin-top:calc(var(--barre-h) + var(--ann-h,90px) + 14px)}
+.ann-concours[hidden],.ann-liste li[hidden],.ann-s[hidden]{display:none}
+@media (max-width:760px){   /* téléphone : l'en-tête du site défile, la barre des annales reste seule en haut */
+  body:has(.ann-barre) .barre{position:static}
+  .ann-barre{top:0}
+  .ann-concours{scroll-margin-top:calc(var(--ann-h,90px) + 14px)}
+  .ann-chips{margin-right:-16px;padding-right:16px}
+}
 .ann-concours h2{font-family:var(--sans);font-size:24px;margin:0 0 2px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
 .ann-nom{font-size:15px;font-weight:400;color:var(--gris)}
-.ann-nature{font-family:var(--sans);font-size:14px;color:var(--gris);margin:0 0 10px}
+.ann-nature{font-family:var(--sans);font-size:14px;line-height:1.45;color:var(--gris);margin:0 0 10px}
 .ann-liste{list-style:none;margin:0;padding:0;border-top:1px solid var(--filet)}
 .ann-liste li{border-bottom:1px solid var(--filet)}
 .ann-liste a{display:block;padding:10px 4px;color:var(--encre)}
 .ann-liste a:hover{background:var(--papier)}
 .ann-liste a:hover .ann-lab{color:var(--bordeaux-fonce)}
 .ann-lab{display:block;font-family:var(--sans);font-size:15px;font-weight:600;color:var(--bordeaux);margin-bottom:2px}
-.ann-officiel .ann-lab::after{content:'Sujet officiel';margin-left:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);border:1px solid var(--filet);padding:1px 6px;vertical-align:2px}
+.ann-officiel .ann-lab::after{content:'Sujet officiel';margin-left:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);border:1px solid var(--filet);padding:1px 6px;vertical-align:2px;display:inline-block;white-space:nowrap;line-height:1.4}
 .ann-s{display:block;font-size:15.5px;line-height:1.45;color:var(--encre);padding-left:14px;position:relative}
 .ann-s::before{content:'';position:absolute;left:2px;top:.62em;width:5px;height:5px;background:var(--filet)}
 .ann-meta{font-family:var(--sans);font-size:15px;color:var(--gris);margin:-4px 0 24px;line-height:1.6}
@@ -1186,3 +1204,6 @@ nav.fiches-chapitre a:hover{color:var(--bordeaux)}
 /* cellule en tête de ligne mais pas en première colonne (sous une cellule fusionnée verticalement) : pas de largeur
    minimale des intitulés de ligne, et l'alignement de sa colonne */
 .tableau td.col-decalee{min-width:0}
+
+/* images des documents des sujets officiels */
+.ann-figure{margin:16px 0}.ann-figure img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;background:var(--papier);border:1px solid var(--filet);border-radius:4px}.ann-figure figcaption{font:400 13px/1.5 var(--sans);color:var(--gris);text-align:center;margin-top:8px}

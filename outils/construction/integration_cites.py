@@ -39,6 +39,7 @@ INTROS_THEORIE = ["selon {a}", "comme l'explique {a}", "d'après {a}", "comme le
 ARTICLES.update({
     'Thomas d’Aquin': '',
     'Low Pay Commission': 'la',
+    'Bureau of Labor Statistics': 'le',
     'The Economist': '',
     'The Brussels Times': '',
     'Bureau du recensement des États-Unis': 'le',

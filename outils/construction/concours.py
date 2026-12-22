@@ -14,11 +14,11 @@ CONCOURS = [
     {
         'id': 'dh', 'nom': 'Directeur d’hôpital', 'court': 'Directeur d’hôpital', 'cat': 'A+',
         'org': 'CNG · EHESP',
-        'epreuve': 'Composition sur dossier (écrit n° 3), si l’économie est choisie en majeure ou en mineure',
+        'epreuve': 'Composition sur dossier au concours externe, note opérationnelle sur dossier au concours interne et au troisième concours (écrit n° 3), si l’économie est choisie en majeure ou en mineure',
         'duree': '4 h', 'coeff': '4 (majeure) ou 2 (mineure)',
         'ref': 'Arrêté du 19 juin 2024 modifié par l’arrêté du 26 décembre 2024',
         'annales': ['Directeur d’hôpital'],
-        'methode': ['1.3.1', '1.3.2.2'],
+        'methode': ['1.3.1', '1.3.2.1', '1.3.2.2'],
         'themes': [
             ('Macroéconomie · Le cadre comptable de l’activité économique', ['5.1.1.1', '5.1.3', '6.3.1.1'], '', ''),
             ('Macroéconomie · Marchés, comportements et équilibre en économie fermée',

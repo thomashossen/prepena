@@ -220,10 +220,60 @@ MISES = {
     ],
 }
 
+# ------------------------------------------------------------------ Police 2024, 2025 et 2026 : images des documents
+def _fig(nom, alt, legende):
+    return (f'<figure class="ann-figure"><img src="../assets/img/annales/{nom}" alt="{alt}" loading="lazy">'
+            f'<figcaption>{legende}</figcaption></figure>')
+
+
+_LIG = lambda n, t, v: ('<tr><th scope="row">' + n + ' · ' + t + '</th>' + ''.join(f'<td>{x}</td>' for x in v) + '</tr>')
+POLICE_ENONCES = {
+    ('police-officiel-2024', '3'): (
+        '<p>La figure ci-dessous est extraite d’un rapport de la DARES (direction de l’animation de la recherche, des études et des statistiques) '
+        'sur <em>Les métiers en 2030</em>. Elle présente les métiers où les déséquilibres sont les plus importants entre besoins de recrutements '
+        'et arrivées de jeunes diplômés.</p>'
+        + _fig('police-2024-metiers-2030.png',
+               'Diagramme en barres : créations nettes d’emploi, départs en fin de carrière, jeunes débutants et déséquilibre potentiel par métier entre 2019 et 2030. '
+               'Aides à domicile : 98 000 créations nettes, 207 000 départs, 81 000 jeunes débutants.',
+               'Document du sujet : France Stratégie et DARES (2022), <em>Les métiers en 2030</em>, figure D, scénario de référence, France métropolitaine.')),
+    ('police-officiel-2025', '3'): (
+        _fig('police-2025-raisonnement-marge.svg',
+             'Courbes de coût marginal (1), de coût moyen (2), de recette marginale (3) et de recette moyenne (4) pour une production de 1 000 à 10 000 pièces',
+             'Document du sujet (« document d’auteur »), retracé à partir de ses données, l’original n’étant disponible que sous forme de photographie.')
+        + '<div class="tableau"><table><thead><tr><th>Production (Kpièces)</th>' + ''.join(f'<th>{i}</th>' for i in range(1, 11)) + '</tr></thead><tbody>'
+        + _LIG('1', 'coût marginal', [100, 60, 40, 20, 40, 60, 100, '', '', '']) + _LIG('2', 'coût moyen', [100, 75, 60, 45, 37, 35, 45, 60, 75, 100])
+        + _LIG('3', 'recette marginale', [140, 125, 110, 95, 80, 65, 50, 35, 20, 5]) + _LIG('4', 'recette moyenne', [140, 130, 120, 110, 100, 90, 80, 70, 60, 50])
+        + '</tbody></table></div><p>Note de lecture\u00a0: pour 1\u202f000 pièces produites, le coût moyen de production s’établit à 100\u202f000\u00a0€. '
+        '1\u00a0Kpièces = 1\u202f000 pièces et 1\u00a0K€ = 1\u202f000\u00a0€.</p>'),
+    ('police-officiel-2026', '3'): _fig(
+        'police-2026-inflation-bce.png',
+        'Taux d’inflation annuel de la zone euro et taux directeur de la BCE de 2011 à 2024 : inflation de 10,6 % en octobre 2022 et de 2,6 % en mai 2024, taux directeur porté de 0 à 4,5 % puis abaissé à 4,25 % le 12 juin 2024',
+        'Document du sujet\u00a0: Brief.eco avec François Prosper, d’après la Banque centrale européenne.'),
+    ('police-officiel-2026', '4'): _fig(
+        'police-2026-dette-publique.png',
+        'Dette publique de la France de 2000 à 2024, en pourcentage du PIB et en milliards d’euros : environ 60 % du PIB en 2000, 113,7 % et 3 303 milliards d’euros au troisième trimestre 2024',
+        'Document du sujet\u00a0: Veracash, d’après la Banque de France, la DGFiP et l’INSEE.'),
+}
+POLICE_TITRES = {   # libellés exacts des sujets
+    ('police-officiel-2024', '4'): 'Dans les dernières décennies, les grandes entreprises ont externalisé différentes fonctions. Quelles sont les logiques de ces stratégies\u00a0?',
+    ('police-officiel-2026', '3'): 'Décrivez l’évolution de l’inflation et du taux directeur de la BCE sur la période et discutez des effets possibles sur la croissance et l’emploi en zone euro',
+}
+
+
+def police(d):
+    for e in d['epreuves']:
+        for s in e['sujets']:
+            cle = (e['id'], str(s['n']))
+            if cle in POLICE_ENONCES:
+                s['enonce'] = POLICE_ENONCES[cle]
+            if cle in POLICE_TITRES:
+                s['titre'] = POLICE_TITRES[cle]
+
 
 def appliquer(d):
     """Ajoute les dossiers aux épreuves ; renvoie le nombre de documents ajoutés."""
     n = 0
+    police(d)
     for e in d['epreuves']:
         if e['id'] == 'dgccrf-gea-officiel-2026':
             s1, s2 = e['sujets'][0], e['sujets'][1]

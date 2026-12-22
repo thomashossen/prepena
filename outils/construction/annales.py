@@ -826,6 +826,9 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
     return titre, page
 
 
+# libellés courts des concours dans la barre fixe de la page Annales
+CHIPS = {'an': 'AN et Sénat', 'dgccrf': 'DGCCRF économie', 'dgccrf-gea': 'DGCCRF gestion', 'dh': 'FPH'}
+
 SUPPRIMEES = {'dh-cb4-2026', 'dh-cb5-2026', 'dh-cb2-2025'}
 
 
@@ -889,9 +892,21 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
         h = libelles_c10(h)
         ecrire_fichier(base, u, page_simple(u, titres[u], h, 'annales', scripts=('assets/js/annales.js',), katex=True))
     # index
+    import annales_themes
+    nb_theme = {}
+    for e in d['epreuves']:
+        for s in e['sujets']:
+            s['_themes'] = annales_themes.themes(s)
+            for t in s['_themes']:
+                nb_theme[t] = nb_theme.get(t, 0) + 1
+    # barre fixe : concours (repère de la section lue) et thématique (demande de l'auteur du 22 décembre 2026, 10 h 02)
     corps = ['<h1 class="titre">Annales</h1>',
+             '<div class="ann-barre"><div class="ann-filtre" hidden><label for="ann-theme">Thématique</label>'
+             '<select id="ann-theme"><option value="">Toutes</option>' + ''.join(
+                 f'<option value="{k}">{esc(t)} ({nb_theme[k]})</option>' for k, t in annales_themes.THEMES if nb_theme.get(k)) + '</select>'
+             '<span class="ann-compte" role="status"></span></div>'
              '<nav class="ann-chips" aria-label="Concours">' + ''.join(
-                 f'<a href="#c-{k}">{esc(c[1])}</a>' for k, c in conc.items() if any(e['concours'] == k for e in d['epreuves'])) + '</nav>']
+                 f'<a href="#c-{k}">{esc(CHIPS.get(k, c[1]))}</a>' for k, c in conc.items() if any(e['concours'] == k for e in d['epreuves'])) + '</nav></div>']
     for k, c in conc.items():
         eps = [e for e in d['epreuves'] if e['concours'] == k]
         if not eps:
@@ -900,14 +915,14 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
         corps.append(f'<section class="ann-concours" id="c-{k}"><h2>{esc(c[1])}<span class="ann-nom">{esc(c[2])}</span></h2>'
                      f'<p class="ann-nature">{esc(c[3])}</p><ul class="ann-liste">')
         for e in eps:
-            sj = ''.join(f'<span class="ann-s">{esc(_sans_bareme(s["titre"]))}</span>' for s in e['sujets'])
+            sj = ''.join(f'<span class="ann-s" data-t="{" ".join(s["_themes"])}">{esc(_sans_bareme(s["titre"]))}</span>' for s in e['sujets'])
             if e['type'] == 'qcm':
                 themes = list(dict.fromkeys(q['theme'] for q in e['qcm']))
                 sj = f'<span class="ann-s">{len(e["qcm"])} questions : {esc(", ".join(t.lower() if i else t for i, t in enumerate(themes)))}</span>'
             off = ' ann-officiel' if e['officielle'] else ''
             corps.append(f'<li class="{off.strip()}"><a href="annales/{e["id"]}.html"><span class="ann-lab">{esc(ann_label(e))}</span>{sj}</a></li>')
         corps.append('</ul></section>')
-    ecrire_fichier(base, 'annales.html', page_simple('annales.html', 'Annales', ''.join(corps), 'annales'))
+    ecrire_fichier(base, 'annales.html', page_simple('annales.html', 'Annales', ''.join(corps), 'annales', scripts=('assets/js/annales-liste.js',)))
     n_s = sum(len(e['sujets']) for e in d['epreuves'])
     n_q = sum(len(e.get('qcm') or []) for e in d['epreuves'])
     print(len(d['epreuves']), 'épreuves d’annales,', n_s, 'sujets corrigés,', n_q, 'questions de QCM,', err, 'erreurs KaTeX')

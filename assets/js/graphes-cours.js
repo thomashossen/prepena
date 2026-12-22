@@ -2677,7 +2677,7 @@
     cad.choix('Afficher', [['conso', 'Consommation et épargne'], ['equil', 'Équilibre et multiplicateur']], mode, function (x) { G.keynes(zone, { mode: x, c: v.c }); });
     var defs = [{ k: 'c', lab: 'Propension marginale à consommer $c', min: 0.3, max: 0.95, step: 0.05, val: p.c || 0.7, f: function (x) { return fr(x, 2); } }];
     if (mode === 'conso') defs.push({ k: 'C0', lab: 'Consommation incompressible $C_{0}', min: 0, max: 50, step: 5, val: 30, f: function (x) { return fr(x, 0); } }, { k: 'Y', lab: 'Revenu disponible $Y_{d}', min: 20, max: 240, step: 10, val: 160, f: function (x) { return fr(x, 0); } });
-    else defs.push({ k: 't', lab: 'Taux d’imposition du revenu $t', min: 0, max: 0.5, step: 0.05, val: 0.2, f: function (x) { return fr(100 * x, 0) + '\u00a0%'; } }, { k: 'm', lab: 'Propension à importer $m', min: 0, max: 0.4, step: 0.05, val: 0.1, f: function (x) { return fr(x, 2); } }, { k: 'g', lab: 'Variation des dépenses publiques $ΔG', min: -20, max: 30, step: 5, val: 20, f: function (x) { return signe(x, 0); } });
+    else defs.push({ k: 't', lab: 'Taux d’imposition du revenu $t', min: 0, max: 0.5, step: 0.05, val: p.t === undefined ? 0.2 : p.t, f: function (x) { return fr(100 * x, 0) + '\u00a0%'; } }, { k: 'm', lab: 'Propension à importer $m', min: 0, max: 0.4, step: 0.05, val: p.m === undefined ? 0.1 : p.m, f: function (x) { return fr(x, 2); } }, { k: 'g', lab: 'Variation des dépenses publiques $ΔG', min: -20, max: 30, step: 5, val: 20, f: function (x) { return signe(x, 0); } });
     var v = cad.curseurs(defs, dessiner);
     function dessiner() {
       cad.vider();
@@ -2767,6 +2767,447 @@
       reg += ' Pour reproduire à elle seule le recul observé de 1975 à ' + q1[0] + ', l’avance de productivité devrait être de ' + fr(need, 1) + ' points par an ; au-dessous, le reste du recul tient à d’autres causes, comme l’externalisation et les échanges internationaux.';
       cad.cotes(tx + '<span class="gc-regime">' + reg + '</span>');
       R.survol([{ nom: 'part de l’industrie, modèle', f: f, col: C.s2, fv: function (y) { return fr(y, 1) + '\u00a0%'; } }], { pas: 1, fx: function (x) { return String(Math.round(x)); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ====================== chapitre 1 (22 décembre 2026) ====================== */
+  var C6 = ['#C5731C', '#8450B0', '#9E2638', '#2C6DB5', '#0F8C78', '#4A4238'];
+  /* tirages reproductibles : générateur mulberry32, loi normale par Box-Muller */
+  function hasard(graine) {
+    var s = (graine * 2654435761) >>> 0;
+    var u = function () { s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    return { u: u, n: function () { var a = u(), b = u(); return Math.sqrt(-2 * Math.log(1 - a)) * Math.cos(2 * Math.PI * b); } };
+  }
+  function moindres(X, Y) {
+    var n = X.length, mx = 0, my = 0, sxx = 0, sxy = 0, syy = 0, i;
+    for (i = 0; i < n; i++) { mx += X[i] / n; my += Y[i] / n; }
+    for (i = 0; i < n; i++) { sxx += (X[i] - mx) * (X[i] - mx); sxy += (X[i] - mx) * (Y[i] - my); syy += (Y[i] - my) * (Y[i] - my); }
+    var b = sxy / sxx, a = my - b * mx, scr = Math.max(0, syy - b * sxy);
+    return { a: a, b: b, r: sxy / Math.sqrt(sxx * syy), r2: 1 - scr / syy, et: n > 2 ? Math.sqrt(scr / (n - 2) / sxx) : NaN, n: n };
+  }
+
+  /* ---------- Ricardo : rente différentielle et état stationnaire (1.1.1.2) ---------- */
+  G.rente = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'N', lab: 'Travailleurs employés $N', min: 100, max: 3600, step: 25, val: 625, f: function (x) { return fr(x, 0); } },
+      { k: 'w', lab: 'Salaire naturel $w', min: 0.6, max: 1.6, step: 0.1, val: 1, f: function (x) { return fr(x, 1) + ' unité de blé'; } },
+      { k: 'A', lab: 'Niveau de la technique $A', min: 80, max: 140, step: 5, val: 100, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var f1 = function (N) { return N <= 0 ? 99 : v.A / 2 / Math.sqrt(N); }, Ns = Math.pow(v.A / 2 / v.w, 2), N = Math.min(v.N, Ns), m = f1(N), X = v.A * Math.sqrt(N), sal = v.w * N, prof = Math.max(0, N * (m - v.w)), rente = X - N * m;
+      var R = Repere(cad.hote, { x0: 0, x1: 3600, y0: 0, y1: 6, H: p.H || 400, lx: 'travailleurs employés $N', ly: 'produit du travailleur supplémentaire, en blé', aria: 'Partage du produit entre salaires, profits et rente selon l’emploi agricole chez Ricardo' });
+      R.aire(f1, function () { return m; }, 0.5, N, C.s3, 0.2); R.aire(function () { return m; }, function () { return v.w; }, 0, N, C.s2, 0.18); R.aire(function () { return v.w; }, function () { return 0; }, 0, N, C.s1, 0.16);
+      R.courbe(f1, 20, 3600, { stroke: C.s3, 'stroke-width': 2.6 }, 400);
+      R.segment(0, v.w, 3600, v.w, { stroke: C.s1, 'stroke-width': 1.8, 'stroke-dasharray': '6 5' }); R.etiquette(3560, v.w, 'salaire naturel', { anchor: 'end', dy: -7, taille: 12, col: C.s1 });
+      R.guide(N, m, null, null, C.pale); R.point(N, m, C.encre, 6); if (Ns <= 3600) { R.point(Ns, v.w, C.gris, 5, true); R.etiquette(Ns, v.w, 'état stationnaire', { dx: 0, dy: 19, anchor: 'middle', taille: 12, col: C.gris }); }
+      cad.legende([{ nom: 'rente', col: C.s3 }, { nom: 'profits', col: C.s2 }, { nom: 'salaires', col: C.s1 }]);
+      var taux = 100 * (m - v.w) / v.w, tx = '<span><em>Taux de profit</em> <b>' + fr(taux, 0) + '\u00a0%</b></span><span><em>Partage du produit</em> salaires ' + fr(100 * sal / X, 0) + '\u00a0%, profits ' + fr(100 * prof / X, 0) + '\u00a0%, rente <b>' + fr(100 * rente / X, 0) + '\u00a0%</b></span><span><em>État stationnaire</em> ' + fr(Ns, 0) + ' travailleurs</span>';
+      var reg = v.N >= Ns ? 'L’économie a atteint l’état stationnaire : la terre marginale nourrit tout juste ceux qui la cultivent, le profit est nul et l’accumulation s’arrête. Tout le surplus revient aux propriétaires fonciers.'
+        : (N < Ns / 4 - 13 ? 'L’emploi augmente avec l’accumulation : le profit total croît encore, bien que le taux de profit diminue déjà.' : (N <= Ns / 4 + 13 ? 'Le profit total est à son maximum : au-delà, chaque terre supplémentaire mise en culture enrichit les propriétaires fonciers aux dépens des capitalistes.' : 'La mise en culture de terres moins fertiles fait monter la rente et comprime les profits : l’accumulation ralentit.'));
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Le progrès technique, comme l’importation de blé, éloigne l’état stationnaire. Production : ' + htmlMath('$f$($N$) = $A$√$N') + '.</span>');
+      R.survol([{ nom: 'produit marginal', f: f1, col: C.s3, fv: function (y) { return fr(y, 2); } }], { fx: function (x) { return fr(x, 0) + ' travailleurs'; } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- Schumpeter : superposition des trois cycles (1.1.2.1) ---------- */
+  G.cycles = function (zone, p) {
+    var cad = Cadre(zone), vue = p.vue || 'somme';
+    cad.choix('Afficher', [['somme', 'La conjoncture qui en résulte'], ['separes', 'Les trois cycles séparément']], vue, function (x) { G.cycles(zone, { vue: x }); });
+    var v = cad.curseurs([
+      { k: 'K', lab: 'Cycle de Kondratiev', min: 45, max: 60, step: 1, val: 55, f: function (x) { return fr(x, 0) + ' ans'; } },
+      { k: 'J', lab: 'Cycle de Juglar', min: 7, max: 11, step: 0.5, val: 10, f: function (x) { return fr(x, 1) + ' ans'; } },
+      { k: 'k', lab: 'Cycle de Kitchin', min: 30, max: 50, step: 1, val: 40, f: function (x) { return fr(x, 0) + ' mois'; } },
+      { k: 't', lab: 'Année observée', min: 0, max: 110, step: 0.5, val: 35, f: function (x) { return fr(x, 1); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var P = [v.K, v.J, v.k / 12], A = [3, 1.6, 0.8], cy = P.map(function (T, i) { return function (t) { return A[i] * Math.sin(2 * Math.PI * t / T); }; }), S = function (t) { return cy[0](t) + cy[1](t) + cy[2](t); };
+      var cols = [C.s3, C.s2, C.s1], noms = ['Kondratiev', 'Juglar', 'Kitchin'];
+      var R = Repere(cad.hote, { x0: 0, x1: 110, y0: -6, y1: 6, H: p.H || 390, lx: 'années', ly: 'écart à la tendance de longue période', yt: [-4, -2, 0, 2, 4], aria: 'Superposition des cycles de Kondratiev, de Juglar et de Kitchin selon Schumpeter' });
+      if (vue === 'somme') { R.courbe(cy[0], 0, 110, { stroke: C.s3, 'stroke-width': 1.8, 'stroke-dasharray': '7 5' }, 300); R.courbe(S, 0, 110, { stroke: C.s1, 'stroke-width': 2.4 }, 900); R.point(v.t, S(v.t), C.s1, 6); cad.legende([{ nom: 'conjoncture : somme des trois cycles', col: C.s1 }, { nom: 'cycle long seul', col: C.s3, tirets: true }]); }
+      else { cy.forEach(function (f, i) { R.courbe(f, 0, 110, { stroke: cols[i], 'stroke-width': i === 2 ? 1.4 : 2.4 }, 900); R.point(v.t, f(v.t), cols[i], 5); }); cad.legende(noms.map(function (n, i) { return { nom: 'cycle de ' + n, col: cols[i] }; })); }
+      R.segment(v.t, -6, v.t, 6, { stroke: C.gris, 'stroke-width': 1.1, 'stroke-dasharray': '3 4' }, 'annot');
+      var phase = P.map(function (T) { return Math.cos(2 * Math.PI * v.t / T) >= 0; }), h = phase.filter(Boolean).length;
+      var tx = '<span><em>Année ' + fr(v.t, 1) + '</em> ' + noms.map(function (n, i) { return n + ' en <b>' + (phase[i] ? 'hausse' : 'baisse') + '</b>'; }).join(', ') + '</span>';
+      var reg = h === 3 ? 'Les trois mouvements se renforcent : l’expansion est la plus vive.' : (h === 0 ? 'Les trois mouvements reculent en même temps : la dépression est la plus profonde, parce que la phase descendante du cycle long amplifie une crise ordinaire.' : (phase[0] ? 'Le cycle long est orienté à la hausse : les récessions dues aux cycles plus courts restent brèves.' : 'Le cycle long est orienté à la baisse : les reprises dues aux cycles plus courts restent fragiles.'));
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Représentation schématique : les amplitudes sont conventionnelles, et l’existence de cycles longs réguliers reste discutée.</span>');
+      R.survol([{ nom: 'conjoncture', f: S, col: C.s1, fv: function (y) { return signe(y, 1); } }, { nom: 'cycle long', f: cy[0], col: C.s3, fv: function (y) { return signe(y, 1); } }], { pas: 0.5, fx: function (x) { return 'année ' + fr(x, 0); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- paradoxe de l'épargne (1.1.2.3) ---------- */
+  G.epargne = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'c', lab: 'Propension marginale à consommer $c', min: 0.5, max: 0.9, step: 0.05, val: 0.8, f: function (x) { return fr(x, 2); } },
+      { k: 'd', lab: 'Baisse volontaire de la consommation $Δ', min: 0, max: 12, step: 1, val: 8, f: function (x) { return fr(x, 0); } },
+      { k: 'i', lab: 'Réaction de l’investissement au revenu', min: 0, max: 0.09, step: 0.01, val: 0, f: function (x) { return x < 0.005 ? 'nulle' : fr(x, 2); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var s = 1 - v.c, S0 = 30, Y0 = 150, S = function (Y) { return S0 + s * (Y - Y0); }, S1 = function (Y) { return S(Y) + v.d; }, I = function (Y) { return S0 + v.i * (Y - Y0); }, Y1 = Y0 - v.d / (s - v.i), bon = Y1 > 5;
+      var R = Repere(cad.hote, { x0: 0, x1: 220, y0: 0, y1: 60, H: p.H || 390, lx: 'revenu $Y', ly: 'épargne $S$ et investissement $I$ + $G$ − $T', aria: 'Paradoxe de l’épargne : une hausse de l’épargne désirée réduit le revenu sans accroître l’épargne' });
+      R.courbe(S, 0, 220, { stroke: C.s2, 'stroke-width': 1.8, 'stroke-dasharray': '6 5' }, 2); R.courbe(S1, 0, 220, { stroke: C.s1, 'stroke-width': 2.8 }, 2); R.courbe(I, 0, 220, { stroke: C.s3, 'stroke-width': 2.6 }, 2);
+      R.guide(Y0, S0, null, null, C.pale); R.point(Y0, S0, C.gris, 5); R.etiquette(Y0, S0, '$E_{0}', { dx: 9, dy: 17, taille: 13, col: C.gris });
+      if (bon && v.d > 0) { R.guide(Y1, S1(Y1), null, null, C.pale); R.point(Y1, S1(Y1), C.s1, 6.5); R.etiquette(Y1, S1(Y1), '$E_{1}', { dx: -9, dy: -9, anchor: 'end', gras: true, taille: 13, col: C.s1 }); }
+      cad.legende([{ nom: 'épargne désirée après la décision', col: C.s1 }, { nom: 'épargne désirée au départ', col: C.s2, tirets: true }, { nom: 'investissement et déficit public', col: C.s3 }]);
+      var tx = '<span><em>Revenu</em> ' + fr(Y0, 0) + ' → <b>' + (bon ? fr(Y1, 0) : 'effondrement') + '</b></span>' + (bon ? '<span><em>Épargne réalisée</em> ' + fr(S0, 0) + ' → <b>' + fr(S1(Y1), 1) + '</b></span>' : '') + '<span><em>Multiplicateur</em> <b>' + fr(1 / (s - v.i), 1) + '</b></span>';
+      var reg = v.d === 0 ? 'Au départ, l’épargne que désirent les ménages est égale à l’investissement augmenté du déficit public.'
+        : (v.i < 0.005 ? 'Les ménages veulent épargner ' + fr(v.d, 0) + ' de plus, mais la dépense qu’ils suppriment était le revenu d’autres ménages : le revenu baisse jusqu’à ce que l’épargne totale retrouve son niveau initial. L’effort individuel est annulé par la baisse des revenus.'
+          : 'L’investissement recule avec le revenu : l’épargne totale finit au-dessous de son niveau de départ. La vertu individuelle produit un appauvrissement collectif.');
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Ce résultat suppose des prix et un taux d’intérêt fixes : si le taux d’intérêt baisse et relance l’investissement, le paradoxe s’atténue.</span>');
+      R.survol([{ nom: 'épargne désirée', f: S1, col: C.s1, fv: function (y) { return fr(y, 1); } }, { nom: 'investissement et déficit', f: I, col: C.s3, fv: function (y) { return fr(y, 1); } }], { fx: function (x) { return 'revenu ' + fr(x, 0); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- courbe de Phillips américaine, 1960-2025 (1.2.1.1) ---------- */
+  var USA = { a0: 1960,
+    pi: [1.7, 1.0, 1.0, 1.3, 1.3, 1.6, 2.9, 3.1, 4.2, 5.5, 5.7, 4.4, 3.2, 6.2, 11.0, 9.1, 5.8, 6.5, 7.6, 11.3, 13.5, 10.3, 6.2, 3.2, 4.3, 3.6, 1.9, 3.6, 4.1, 4.8, 5.4, 4.2, 3.0, 3.0, 2.6, 2.8, 3.0, 2.3, 1.6, 2.2, 3.4, 2.8, 1.6, 2.3, 2.7, 3.4, 3.2, 2.8, 3.8, -0.4, 1.6, 3.2, 2.1, 1.5, 1.6, 0.1, 1.3, 2.1, 2.4, 1.8, 1.2, 4.7, 8.0, 4.1, 2.9, 2.6],
+    u: [5.5, 6.7, 5.5, 5.7, 5.2, 4.5, 3.8, 3.8, 3.6, 3.5, 4.9, 5.9, 5.6, 4.9, 5.6, 8.5, 7.7, 7.1, 6.1, 5.8, 7.1, 7.6, 9.7, 9.6, 7.5, 7.2, 7.0, 6.2, 5.5, 5.3, 5.6, 6.8, 7.5, 6.9, 6.1, 5.6, 5.4, 4.9, 4.5, 4.2, 4.0, 4.7, 5.8, 6.0, 5.5, 5.1, 4.6, 4.6, 5.8, 9.3, 9.6, 8.9, 8.1, 7.4, 6.2, 5.3, 4.9, 4.4, 3.9, 3.7, 8.1, 5.3, 3.6, 3.6, 4.0, 4.3],
+    ff: [3.21, 1.95, 2.71, 3.18, 3.50, 4.08, 5.11, 4.22, 5.66, 8.21, 7.17, 4.67, 4.44, 8.74, 10.51, 5.82, 5.05, 5.54, 7.94, 11.20, 13.35, 16.39, 12.24, 9.09, 10.23, 8.10, 6.80, 6.66, 7.57, 9.21, 8.10, 5.69, 3.52, 3.02, 4.21, 5.83, 5.30, 5.46, 5.35, 4.97, 6.24, 3.88, 1.67, 1.13, 1.35, 3.22, 4.97, 5.02, 1.92, 0.16, 0.18, 0.10, 0.14, 0.11, 0.09, 0.13, 0.39, 1.00, 1.83, 2.16, 0.37, 0.08, 1.69, 5.03, 5.14, 4.21] };
+  G.phillipsUS = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'a', lab: 'Première année', min: 1960, max: 2021, step: 1, val: p.a || 1960, f: function (x) { return String(x); } },
+      { k: 'n', lab: 'Nombre d’années', min: 5, max: 30, step: 1, val: p.n || 10, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var i0 = v.a - 1960, i1 = Math.min(65, i0 + v.n - 1), U = USA.u.slice(i0, i1 + 1), P = USA.pi.slice(i0, i1 + 1), m = moindres(U, P), fin = 1960 + i1;
+      var R = Repere(cad.hote, { x0: 3, x1: 10, y0: -1, y1: 15, H: p.H || 420, lx: 'taux de chômage, en %', ly: 'inflation, en %', aria: 'Inflation et chômage aux États-Unis, année par année' });
+      USA.u.forEach(function (x, i) { if (i < i0 || i > i1) R.point(x, USA.pi[i], C.grille, 3); });
+      R.courbe(function (x) { return m.a + m.b * x; }, Math.min.apply(null, U), Math.max.apply(null, U), { stroke: C.s3, 'stroke-width': 2, 'stroke-dasharray': '7 5' }, 2);
+      R.chemin(U.map(function (x, i) { return [x, P[i]]; }), { stroke: C.s1, 'stroke-width': 1.6, 'stroke-opacity': 0.7 });
+      var poses = [], ordre = U.map(function (x, i) { return i; }); ordre.sort(function (i, j) { return (i === 0 || i === U.length - 1 ? 0 : 1) - (j === 0 || j === U.length - 1 ? 0 : 1) || i - j; });
+      U.forEach(function (x, i) { R.point(x, P[i], C.s1, i === 0 || i === U.length - 1 ? 5.5 : 4); });
+      ordre.forEach(function (i) {
+        var px = R.X(U[i]), py = R.Y(P[i]);
+        if (poses.every(function (q) { return Math.abs(q[0] - px) > 42 || Math.abs(q[1] - py) > 17; })) { poses.push([px, py]); R.etiquette(U[i], P[i], String(v.a + i), { dx: 7, dy: -6, taille: 11.5, col: C.s1 }); }
+      });
+      cad.legende([{ nom: v.a + ' à ' + fin, col: C.s1 }, { nom: 'droite d’ajustement', col: C.s3, tirets: true }, { nom: 'autres années', col: '#CFC6B4' }]);
+      var tx = '<span><em>De ' + v.a + ' à ' + fin + ', corrélation</em> <b>' + signe(m.r, 2) + '</b></span><span><em>Pente</em> <b>' + signe(m.b, 2) + '</b> point d’inflation par point de chômage</span>';
+      var reg = m.r < -0.6 ? 'L’inflation et le chômage varient en sens inverse : l’arbitrage paraît stable, et la période semble donner raison à la courbe de Phillips.'
+        : (m.r > 0.2 ? 'L’inflation et le chômage augmentent ou diminuent ensemble : c’est la stagflation, que la courbe de Phillips d’origine n’explique pas.' : 'Aucune relation nette n’apparaît : les anticipations d’inflation et les chocs d’offre déplacent la courbe d’une année à l’autre.');
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Faites glisser la première année de 1960 à 1970 pour voir la relation disparaître.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- règle de Taylor (1.2.1.2) ---------- */
+  G.taylor = function (zone, p) {
+    var cad = Cadre(zone), per = p.per || '1983-2007';
+    cad.choix('Années observées', [['1960-1979', '1960 à 1979'], ['1980-1986', '1980 à 1986'], ['1983-2007', '1983 à 2007'], ['2008-2021', '2008 à 2021'], ['2022-2025', '2022 à 2025']], per, function (x) { G.taylor(zone, Object.assign({}, p, { per: x })); });
+    var v = cad.curseurs([
+      { k: 'a', lab: 'Réaction à l’inflation $φ_{π}', min: 0.5, max: 2.5, step: 0.1, val: 1.5, f: function (x) { return fr(x, 1); } },
+      { k: 'b', lab: 'Réaction à l’activité $φ_{y}', min: 0, max: 1, step: 0.1, val: 0.5, f: function (x) { return fr(x, 1); } },
+      { k: 'y', lab: 'Écart de production $y', min: -6, max: 4, step: 0.5, val: 0, f: function (x) { return signe(x, 1) + '\u00a0%'; } },
+      { k: 'r', lab: 'Taux réel neutre $r^{*}', min: 0, max: 3, step: 0.5, val: 2, f: function (x) { return fr(x, 1) + '\u00a0%'; } },
+      { k: 'c', lab: 'Cible d’inflation $π^{*}', min: 0, max: 4, step: 0.5, val: 2, f: function (x) { return fr(x, 1) + '\u00a0%'; } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var reg0 = function (x) { return v.r + v.c + v.a * (x - v.c) + v.b * v.y; }, bn = per.split('-').map(Number), i0 = bn[0] - 1960, i1 = bn[1] - 1960, P = USA.pi.slice(i0, i1 + 1), F = USA.ff.slice(i0, i1 + 1), m = moindres(P, F);
+      var R = Repere(cad.hote, { x0: -1, x1: 14, y0: -2, y1: 18, H: p.H || 420, lx: 'inflation, en %', ly: 'taux directeur, en %', aria: 'Règle de Taylor et taux des fonds fédéraux observé selon l’inflation' });
+      R.segment(-1, 0, 14, 0, { stroke: C.axe, 'stroke-width': 1.2 });
+      R.courbe(function (x) { return x + v.r; }, -1, 14, { stroke: C.gris, 'stroke-width': 1.3, 'stroke-dasharray': '4 4' }, 2);
+      R.courbe(function (x) { return Math.max(0, reg0(x)); }, -1, 14, { stroke: C.s1, 'stroke-width': 2.8 }, 300);
+      P.forEach(function (x, i) { R.point(x, F[i], C.s2, 4.2); }); 
+      var coins = R.etroit ? [0, P.length - 1] : P.map(function (x, i) { return i; }).filter(function (i) { return i === 0 || i === P.length - 1 || F[i] === Math.max.apply(null, F) || P[i] === Math.max.apply(null, P); });
+      coins.forEach(function (i) { R.etiquette(P[i], F[i], String(bn[0] + i), { dx: 7, dy: -5, taille: 11.5, col: C.s2 }); });
+      cad.legende([{ nom: 'règle, avec la borne zéro', col: C.s1 }, { nom: 'taux réel constant', col: C.gris, tirets: true }, { nom: 'taux des fonds fédéraux observé', col: C.s2 }]);
+      var ecart = F.reduce(function (s, y, i) { return s + y - Math.max(0, reg0(P[i])); }, 0) / F.length;
+      var tx = '<span><em>Taux prescrit</em> pour 5\u00a0% d’inflation : <b>' + fr(Math.max(0, reg0(5)), 1) + '\u00a0%</b></span><span><em>De ' + bn[0] + ' à ' + bn[1] + ',</em> un point d’inflation va de pair avec <b>' + signe(m.b, 1) + ' point</b> de taux directeur</span><span><em>Écart moyen à la règle</em> <b>' + signe(ecart, 1) + ' point</b></span>';
+      var reg = v.a <= 1 ? 'Le coefficient ne dépasse pas 1 : quand l’inflation augmente, le taux réel baisse, ce qui stimule la demande et entretient la hausse des prix. Le principe de Taylor n’est pas respecté.'
+        : 'Le coefficient dépasse 1 : le taux directeur augmente plus que l’inflation, le taux réel s’élève et freine la demande. Le principe de Taylor est respecté.';
+      if (per === '1960-1979') reg += ' Avant 1980, le taux observé augmente moins que l’inflation : le taux réel a baissé quand les prix accéléraient.';
+      if (per === '1983-2007') reg += ' Pendant la Grande modération, le taux observé réagit plus qu’un pour un à l’inflation.';
+      if (per === '2008-2021') reg += ' Le taux directeur bute sur la borne zéro : la règle ne peut plus être suivie quand elle prescrit un taux négatif.';
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Taylor (1993) retenait ' + htmlMath('$φ_{π}') + ' = 1,5, ' + htmlMath('$φ_{y}') + ' = 0,5 et 2\u00a0% pour ' + htmlMath('$r^{*}$ et $π^{*}') + '. Le taux observé dépend aussi de l’activité, que le graphique ne montre pas.</span>');
+      R.survol([{ nom: 'taux prescrit', f: function (x) { return Math.max(0, reg0(x)); }, col: C.s1, fv: function (y) { return fr(y, 1) + '\u00a0%'; } }], { fx: function (x) { return 'inflation ' + fr(x, 1) + '\u00a0%'; } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- coûts de menu (1.2.1.2) ---------- */
+  G.menu = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'A', lab: 'Demande après le choc $A', min: 38, max: 62, step: 1, val: 44, f: function (x) { return fr(x, 0) + ' (50 au départ)'; } },
+      { k: 'z', lab: 'Coût de la révision du prix $z', min: 0, max: 40, step: 1, val: 12, f: function (x) { return fr(x, 0); } },
+      { k: 'c', lab: 'Coût marginal $c', min: 0, max: 20, step: 1, val: 10, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var c = v.c, p0 = (50 + c) / 2, p1 = (v.A + c) / 2, P0 = function (x) { return (x - c) * Math.max(0, 50 - x); }, P1 = function (x) { return (x - c) * Math.max(0, v.A - x); };
+      var perte = P1(p1) - P1(p0), garde = perte <= v.z, q1 = v.A - p1, q0 = v.A - p0, W = function (q) { return v.A * q - q * q / 2 - c * q; }, dW = W(q1) - W(q0);
+      var x0 = Math.max(c, p0 - 14), x1 = p0 + 14, hi = Math.ceil(Math.max(P0(p0), P1(p1)) * 1.12 / 50) * 50;
+      var R = Repere(cad.hote, { x0: x0, x1: x1, y0: 0, y1: hi, H: p.H || 400, lx: 'prix $p', ly: 'profit de l’entreprise', aria: 'Profit de l’entreprise selon son prix avant et après un choc de demande, coût de menu' });
+      R.courbe(P0, x0, x1, { stroke: C.s2, 'stroke-width': 1.8, 'stroke-dasharray': '6 5' }, 200); R.courbe(P1, x0, x1, { stroke: C.s1, 'stroke-width': 2.8 }, 200);
+      R.segment(p0, 0, p0, hi, { stroke: C.gris, 'stroke-width': 1.1, 'stroke-dasharray': '3 4' }, 'annot'); R.etiquette(p0, hi, 'ancien prix', { dx: 5, dy: 14, taille: 12, col: C.gris });
+      R.segment(x0, P1(p1), x1, P1(p1), { stroke: C.s1, 'stroke-width': 1, 'stroke-dasharray': '3 4' });
+      R.segment(x0, P1(p1) - v.z, x1, P1(p1) - v.z, { stroke: C.s3, 'stroke-width': 1.6, 'stroke-dasharray': '7 5' });
+      R.point(p1, P1(p1), C.s1, 6); R.point(p0, P1(p0), C.encre, 5.5, true);
+      cad.legende([{ nom: 'profit après le choc', col: C.s1 }, { nom: 'profit avant le choc', col: C.s2, tirets: true }, { nom: 'profit maximal moins le coût de révision', col: C.s3, tirets: true }]);
+      var tx = '<span><em>Nouveau prix optimal</em> <b>' + fr(p1, 1) + '</b>, contre ' + fr(p0, 1) + '</span><span><em>Perte de l’entreprise si elle garde son prix</em> <b>' + fr(perte, 1) + '</b></span><span><em>Effet sur le surplus total</em> <b>' + signe(-dW, 1) + '</b></span>';
+      var reg = v.A === 50 ? 'Aucun choc : le prix en vigueur est le meilleur.' : (garde ? 'L’entreprise garde son prix : la perte (' + fr(perte, 1) + ') est inférieure au coût de la révision (' + fr(v.z, 0) + '). La production passe de ' + fr(50 - p0, 1) + ' à ' + fr(q0, 1) + ', au lieu de ' + fr(q1, 1) + ' avec un prix révisé : le choc de demande a un effet réel.' : 'L’entreprise révise son prix : la perte (' + fr(perte, 1) + ') dépasse le coût de la révision (' + fr(v.z, 0) + '). Le choc de demande agit davantage sur le prix et moins sur la production.');
+      if (garde && v.A < 50) reg += ' La perte pour la collectivité est ' + fr(dW / Math.max(perte, 0.01), 0) + ' fois celle de l’entreprise.';
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Demande : ' + htmlMath('$q$ = $A$ − $p') + '. Près de son maximum, la courbe de profit est presque plate : une petite erreur de prix coûte très peu.</span>');
+      R.survol([{ nom: 'profit après le choc', f: P1, col: C.s1, fv: function (y) { return fr(y, 0); } }], { fx: function (x) { return 'prix ' + fr(x, 1); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- Becker : probabilité et montant de la sanction (1.2.1.3) ---------- */
+  G.sanction = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 's', lab: 'Sanction espérée visée $pf', min: 5, max: 60, step: 0.5, val: 13.5, f: function (x) { return fr(x, 2) + '\u00a0€'; } },
+      { k: 'p', lab: 'Probabilité d’être sanctionné $p', min: 0.5, max: 20, step: 0.5, val: 10, f: function (x) { return fr(x, 1) + '\u00a0%'; } },
+      { k: 'm', lab: 'Amende maximale $f_{max}', min: 200, max: 2000, step: 50, val: 1350, f: function (x) { return fr(x, 0) + '\u00a0€'; } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var iso = function (x) { return x <= 0 ? 9999 : 100 * v.s / x; }, f = iso(v.p), possible = f <= v.m + 0.5, po = 100 * v.s / v.m;
+      var R = Repere(cad.hote, { x0: 0, x1: 20, y0: 0, y1: 2100, H: p.H || 390, lx: 'probabilité d’être sanctionné, en %', ly: 'montant de l’amende, en euros', aria: 'Couples de probabilité et d’amende donnant la même sanction espérée chez Becker' });
+      R.aire(function () { return 2100; }, function () { return v.m; }, 0, 20, C.pale, 0.16); R.segment(0, v.m, 20, v.m, { stroke: C.gris, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }); R.etiquette(20, v.m, 'amende maximale', { anchor: 'end', dy: -7, taille: 12, col: C.gris });
+      R.courbe(iso, 0.2, 20, { stroke: C.s2, 'stroke-width': 2.6 }, 400);
+      if (f <= 2100) { R.guide(v.p, f, null, null, C.pale); R.point(v.p, f, C.s1, 6.5); R.etiquette(v.p, f, fr(f, 0) + '\u00a0€', { dx: 9, dy: -8, taille: 12.5, col: C.s1, gras: true }); }
+      if (po <= 20) { R.point(po, v.m, C.s3, 6); R.etiquette(po, v.m, 'optimum de Becker', { dx: 9, dy: 17, taille: 12, col: C.s3 }); }
+      cad.legende([{ nom: 'même sanction espérée, donc même dissuasion', col: C.s2 }, { nom: 'politique choisie', col: C.s1 }, { nom: 'politique la moins coûteuse', col: C.s3 }]);
+      var tx = '<span><em>Amende nécessaire</em> <b>' + fr(f, 0) + '\u00a0€</b></span><span><em>Contrôles par rapport à l’optimum</em> <b>' + fr(v.p / po, 1) + ' fois</b> plus nombreux</span>';
+      if (v.p < po) tx = '<span><em>Amende nécessaire</em> <b>' + fr(f, 0) + '\u00a0€</b></span>';
+      var reg = !possible ? 'Cette amende dépasse le maximum applicable : la dissuasion visée exige des contrôles plus fréquents, au moins ' + fr(po, 1) + '\u00a0% de chances d’être sanctionné.' : (Math.abs(v.p - po) < 0.3 ? 'L’amende est à son maximum et les contrôles sont réduits au minimum : c’est la politique la moins coûteuse pour ce niveau de dissuasion.' : 'La même dissuasion s’obtient avec moins de contrôles et une amende plus élevée : en remontant la courbe jusqu’au maximum, l’État économise des contrôles sans changer le nombre de délits.');
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Le raisonnement suppose des individus neutres au risque et bien informés, et une amende sans coût social.</span>');
+      R.survol([{ nom: 'amende', f: function (x) { return x < 0.6 ? null : iso(x); }, col: C.s2, fv: function (y) { return fr(y, 0) + '\u00a0€'; } }], { fx: function (x) { return 'probabilité ' + fr(x, 1) + '\u00a0%'; } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- droite des moindres carrés, variable omise (1.2.2.1) ---------- */
+  G.regression = function (zone, p) {
+    var cad = Cadre(zone), mode = p.mode || 'mco';
+    cad.choix('Afficher', [['mco', 'Ajuster une droite'], ['omise', 'Corrélation sans causalité']], mode, function (x) { G.regression(zone, { mode: x }); });
+    var defs = mode === 'mco'
+      ? [{ k: 'b', lab: 'Propension à consommer dans la population $b', min: 0, max: 1, step: 0.05, val: 0.7, f: function (x) { return fr(x, 2); } }, { k: 's', lab: 'Dispersion de la perturbation $u', min: 1, max: 20, step: 1, val: 8, f: function (x) { return fr(x, 0); } }]
+      : [{ k: 'g', lab: 'Influence de la cause commune', min: 0, max: 3, step: 0.1, val: 2, f: function (x) { return fr(x, 1); } }, { k: 'b', lab: 'Effet véritable de $x$ sur $y', min: -1, max: 1, step: 0.1, val: 0, f: function (x) { return signe(x, 1); } }];
+    defs.push({ k: 'n', lab: 'Nombre d’observations $n', min: 10, max: 200, step: 10, val: mode === 'mco' ? 60 : 150, f: function (x) { return fr(x, 0); } }, { k: 'e', lab: 'Échantillon tiré', min: 1, max: 50, step: 1, val: mode === 'mco' ? 1 : 2, f: function (x) { return 'n°\u00a0' + x; } });
+    var v = cad.curseurs(defs, dessiner);
+    function dessiner() {
+      cad.vider();
+      var h = hasard(v.e * 97 + 13), X = [], Y = [], Z = [], i, z, x, R, m, tx, reg;
+      if (mode === 'mco') {
+        for (i = 0; i < v.n; i++) { x = 20 + 80 * h.u(); X.push(x); Y.push(15 + v.b * x + v.s * h.n()); }
+        m = moindres(X, Y);
+        R = Repere(cad.hote, { x0: 0, x1: 110, y0: 0, y1: 120, H: p.H || 400, lx: 'revenu $R', ly: 'consommation $C', aria: 'Nuage de points et droite des moindres carrés de la consommation sur le revenu' });
+        X.forEach(function (a, k) { R.segment(a, Y[k], a, m.a + m.b * a, { stroke: C.pale, 'stroke-width': 1, 'stroke-opacity': 0.45 }); });
+        R.courbe(function (t) { return 15 + v.b * t; }, 0, 110, { stroke: C.s2, 'stroke-width': 1.8, 'stroke-dasharray': '6 5' }, 2); R.courbe(function (t) { return m.a + m.b * t; }, 0, 110, { stroke: C.s1, 'stroke-width': 2.8 }, 2);
+        X.forEach(function (a, k) { R.point(a, Y[k], C.encre, 3.4); });
+        cad.legende([{ nom: 'droite estimée', col: C.s1 }, { nom: 'relation dans la population', col: C.s2, tirets: true }]);
+        var q = 1.96 + 2.4 / Math.max(3, v.n - 2), b0 = m.b - q * m.et, b1 = m.b + q * m.et;
+        tx = '<span><em>Pente estimée</em> <b>' + fr(m.b, 2) + '</b>, pour ' + fr(v.b, 2) + ' dans la population</span><span><em>Intervalle à 95\u00a0%</em> de ' + fr(b0, 2) + ' à ' + fr(b1, 2) + '</span><span>' + htmlMath('$R^{2}') + ' = <b>' + fr(m.r2, 2) + '</b></span>';
+        reg = 'La droite rend minimale la somme des carrés des écarts verticaux. ' + (b0 > 0 || b1 < 0 ? 'L’intervalle ne contient pas zéro : l’échantillon permet de conclure que la consommation dépend du revenu.' : 'L’intervalle contient zéro : l’échantillon ne permet pas de conclure, soit qu’il soit trop petit, soit que la perturbation soit trop dispersée.') + (v.b < b0 || v.b > b1 ? ' La vraie valeur est ici hors de l’intervalle, ce qui arrive dans un échantillon sur vingt environ.' : '');
+        R.survol([{ nom: 'consommation estimée', f: function (t) { return m.a + m.b * t; }, col: C.s1, fv: function (y) { return fr(y, 0); } }], { fx: function (t) { return 'revenu ' + fr(t, 0); } });
+      } else {
+        for (i = 0; i < v.n; i++) { z = h.n(); x = v.g * z + h.n(); Z.push(z); X.push(x); Y.push(v.g * z + v.b * x + h.n()); }
+        m = moindres(X, Y);
+        var ax = moindres(Z, X), ay = moindres(Z, Y), rx = X.map(function (a, k) { return a - ax.a - ax.b * Z[k]; }), ry = Y.map(function (a, k) { return a - ay.a - ay.b * Z[k]; }), net = moindres(rx, ry), L = 9;
+        R = Repere(cad.hote, { x0: -L, x1: L, y0: -L, y1: L, H: p.H || 400, lx: 'variable $x', ly: 'variable $y', aria: 'Corrélation entre deux variables qui dépendent d’une cause commune' });
+        R.courbe(function (t) { return m.a + m.b * t; }, -L, L, { stroke: C.s1, 'stroke-width': 2.8 }, 2);
+        X.forEach(function (a, k) { R.point(a, Y[k], Z[k] > 0.43 ? C.s3 : (Z[k] < -0.43 ? C.s2 : C.pale), 3.8); });
+        cad.legende([{ nom: 'droite estimée sans la cause commune', col: C.s1 }, { nom: 'cause commune faible', col: C.s2 }, { nom: 'moyenne', col: C.pale }, { nom: 'forte', col: C.s3 }]);
+        tx = '<span><em>Corrélation entre</em> ' + htmlMath('$x$ et $y') + ' : <b>' + signe(m.r, 2) + '</b></span><span><em>Pente sans la cause commune</em> <b>' + signe(m.b, 2) + '</b></span><span><em>Pente à cause commune donnée</em> <b>' + signe(net.b, 2) + '</b>, pour un effet véritable de ' + signe(v.b, 1) + '</span>';
+        reg = v.g > 0.8 && Math.abs(v.b) < 0.05 ? 'Les deux variables sont liées sans qu’aucune n’agisse sur l’autre : elles dépendent toutes deux de la même cause. À cause commune donnée, la relation disparaît, aux aléas de l’échantillon près.' : (Math.abs(m.b - v.b) > 0.25 ? 'La cause commune, omise, fausse la pente : elle attribue à ' + htmlMath('$x') + ' un effet qui n’est pas le sien. En la prenant en compte, on retrouve l’effet véritable.' : 'La cause commune joue peu : la pente estimée est proche de l’effet véritable.');
+      }
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Données simulées.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- Boudon : effet cumulatif des bifurcations (1.2.3.1) ---------- */
+  G.bifurcations = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'h', lab: 'Poursuite à chaque palier, origine favorisée $p_{h}', min: 60, max: 100, step: 1, val: 90, f: function (x) { return fr(x, 0) + '\u00a0%'; } },
+      { k: 'l', lab: 'Poursuite à chaque palier, origine modeste $p_{ℓ}', min: 40, max: 100, step: 1, val: 70, f: function (x) { return fr(x, 0) + '\u00a0%'; } },
+      { k: 'k', lab: 'Nombre de paliers d’orientation $k', min: 1, max: 10, step: 1, val: 4, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var N = 10, A = [], B = [], j; for (j = 0; j <= N; j++) { A.push([j, 100 * Math.pow(v.h / 100, j)]); B.push([j, 100 * Math.pow(v.l / 100, j)]); }
+      var R = Repere(cad.hote, { x0: 0, x1: N, y0: 0, y1: 105, yt: [0, 20, 40, 60, 80, 100], H: p.H || 380, lx: 'paliers d’orientation franchis', ly: 'élèves encore en études, en %', xt: R0(), aria: 'Part des élèves qui poursuivent leurs études selon l’origine sociale et le nombre de paliers' });
+      R.aire(function (x) { return 100 * Math.pow(v.h / 100, x); }, function (x) { return 100 * Math.pow(v.l / 100, x); }, 0, v.k, C.s3, 0.12);
+      R.chemin(A, { stroke: C.s2, 'stroke-width': 2.4 }); R.chemin(B, { stroke: C.s1, 'stroke-width': 2.4 });
+      A.forEach(function (q) { R.point(q[0], q[1], C.s2, q[0] === v.k ? 6.5 : 3.4); }); B.forEach(function (q) { R.point(q[0], q[1], C.s1, q[0] === v.k ? 6.5 : 3.4); });
+      var a = A[v.k][1], b = B[v.k][1]; R.etiquette(v.k, a, fr(a, 0) + '\u00a0%', { dx: 8, dy: -9, taille: 12.5, col: C.s2, gras: true }); R.etiquette(v.k, b, fr(b, 0) + '\u00a0%', { dx: 8, dy: -9, taille: 12.5, col: C.s1, gras: true });
+      cad.legende([{ nom: 'origine favorisée', col: C.s2 }, { nom: 'origine modeste', col: C.s1 }]);
+      var r1 = v.h / v.l, tx = '<span><em>Rapport des chances à chaque palier</em> <b>' + fr(r1, 2) + '</b></span><span><em>Rapport au bout de ' + v.k + ' palier' + (v.k > 1 ? 's' : '') + '</em> <b>' + fr(a / b, 1) + '</b></span><span><em>Écart</em> ' + fr(a - b, 0) + ' points</span>';
+      var reg = Math.abs(v.h - v.l) < 0.5 ? 'À résultats identiques, les deux groupes font les mêmes choix : l’origine ne joue plus aucun rôle à l’orientation.' : (v.h < v.l ? 'Les élèves d’origine modeste poursuivent ici plus souvent : l’inégalité s’inverse et se cumule de la même façon.' : 'Un écart modeste à chaque décision se multiplie de palier en palier. Allonger les études peut donc accroître l’inégalité finale, même si l’écart à chaque palier se réduit.');
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Essayez 75\u00a0% et six paliers au lieu de 70\u00a0% et quatre : le rapport final augmente. Valeurs illustratives.</span>');
+      R.survol([{ nom: 'origine favorisée', f: function (x) { return A[Math.round(x)][1]; }, col: C.s2, fv: function (y) { return fr(y, 0) + '\u00a0%'; } }, { nom: 'origine modeste', f: function (x) { return B[Math.round(x)][1]; }, col: C.s1, fv: function (y) { return fr(y, 0) + '\u00a0%'; } }], { pas: 1, fx: function (x) { return fr(x, 0) + ' palier' + (x > 1 ? 's' : ''); } });
+    }
+    function R0() { return [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- destinées sociales, France, 2023 (1.2.3.3) ---------- */
+  G.mobilite = function (zone, p) {
+    var cad = Cadre(zone), sx = p.sx || 'h', o1 = p.o1 === undefined ? 2 : +p.o1, o2 = p.o2 === undefined ? 5 : +p.o2;
+    var T = p[sx], noms = sx === 'h' ? ['agriculteur', 'artisan, commerçant, chef d’entreprise', 'cadre', 'profession intermédiaire', 'employé ou ouvrier qualifié', 'employé ou ouvrier peu qualifié'] : ['agricultrice', 'artisane, commerçante, cheffe d’entreprise', 'cadre', 'profession intermédiaire', 'employée ou ouvrière qualifiée', 'employée ou ouvrière peu qualifiée'];
+    var re = function (x) { return function (val) { var q = { sx: sx, o1: o1, o2: o2 }; q[x] = val; G.mobilite(zone, Object.assign({}, p, q)); }; }, opt = noms.map(function (n, i) { return [String(i), n]; });
+    cad.choix('Deuxième origine', opt, String(o2), re('o2')); cad.choix('Première origine', opt, String(o1), re('o1')); cad.choix('Population', [['h', 'Hommes, selon leur père'], ['f', 'Femmes, selon leur mère']], sx, re('sx'));
+    function dessiner() {
+      cad.vider();
+      var court = ['Agric.', 'Indép.', 'Cadre', 'Interm.', 'Qualif.', 'Peu q.', 'Tous'];
+      var R = Repere(cad.hote, { x0: 0, x1: 7, y0: 0, y1: 100, H: p.H || 430, d: 10, lx: sx === 'h' ? 'catégorie du père' : 'catégorie de la mère', ly: sx === 'h' ? 'catégorie des fils, en %' : 'catégorie des filles, en %', xt: [], yt: [0, 20, 40, 60, 80, 100], aria: 'Répartition des enfants selon leur catégorie sociale et celle de leur parent, France, 2023' });
+      T.forEach(function (L, i) {
+        var bas = 0, s = L.reduce(function (a, b) { return a + b; }, 0), fort = i === o1 || i === o2 || i === 6;
+        L.forEach(function (x, j) {
+          var h = 100 * x / s, y0 = bas; bas += h;
+          el('rect', { x: R.X(i + 0.1), y: R.Y(bas) + 1, width: R.X(i + 0.9) - R.X(i + 0.1), height: Math.max(0.5, R.Y(y0) - R.Y(bas) - 2), fill: C6[j], 'fill-opacity': fort ? 0.95 : 0.42, rx: 1.5 }, R.svg);
+          if (h >= (R.etroit ? 8 : 5)) { var t = el('text', { x: R.X(i + 0.5), y: (R.Y(y0) + R.Y(bas)) / 2 + 4, 'text-anchor': 'middle', 'font-size': R.etroit ? 11 : 12, fill: fort ? '#fff' : C.encre }, R.svg); t.textContent = fr(x, 0); }
+        });
+        var e = el('text', { x: R.X(i + 0.5), y: R.H - 27, 'text-anchor': 'middle', 'font-size': R.etroit ? 10.5 : 12.5, fill: C.encre, 'font-weight': fort && i < 6 ? 600 : 400 }, R.svg); e.textContent = court[i];
+      });
+      cad.legende(noms.map(function (n, j) { return { nom: n, col: C6[j] }; }));
+      var a = T[o1], b = T[o2], pop = function (L) { return L[4] + L[5]; }, rc = (a[2] / pop(a)) / (b[2] / pop(b));
+      var enf = sx === 'h' ? 'fils' : 'filles', par = sx === 'h' ? 'père ' : 'mère ', tx = '<span><em>Devenus cadres</em> ' + a[2].toFixed(1).replace('.', ',') + '\u00a0% des ' + enf + ' de ' + par + noms[o1] + ', ' + b[2].toFixed(1).replace('.', ',') + '\u00a0% des ' + enf + ' de ' + par + noms[o2] + '</span><span><em>Rapport des chances relatives,</em> cadre plutôt qu’employé ou ouvrier : <b>' + fr(rc, 1) + '</b></span>';
+      if (sx === 'f') tx = tx.replace('Devenus', 'Devenues').replace('employé ou ouvrier :', 'employée ou ouvrière :');
+      var reg = o1 === o2 ? 'Choisissez deux origines différentes pour comparer leurs chances.' : (Math.abs(Math.log(rc)) < 0.2 ? 'Les deux origines offrent presque les mêmes chances d’accès aux positions de cadre.' : 'À structure des emplois donnée, les chances relatives de devenir cadre plutôt qu’employé ou ouvrier sont ' + fr(rc > 1 ? rc : 1 / rc, 1) + ' fois plus élevées pour la ' + (rc > 1 ? 'première' : 'deuxième') + ' origine. Un rapport de 1 signalerait une société parfaitement fluide.');
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Chaque colonne répartit 100 ' + (sx === 'h' ? 'fils' : 'filles') + ' d’une même origine ; la dernière porte sur l’ensemble.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- composer des taux, croître à taux constant (1.3.2.6) ---------- */
+  G.taux = function (zone, p) {
+    var cad = Cadre(zone), mode = p.mode || 'compose';
+    cad.choix('Afficher', [['compose', 'Deux variations successives'], ['constant', 'Croissance à taux constant']], mode, function (x) { G.taux(zone, { mode: x }); });
+    var pc = function (x) { return signe(x, Math.abs(x % 1) > 0.01 ? 1 : 0) + '\u00a0%'; };
+    var v = cad.curseurs(mode === 'compose' ? [{ k: 'a', lab: 'Première variation $t_{1}', min: -50, max: 100, step: 1, val: 10, f: pc }, { k: 'b', lab: 'Deuxième variation $t_{2}', min: -50, max: 100, step: 1, val: -10, f: pc }]
+      : [{ k: 'g', lab: 'Croissance annuelle $g', min: 0.5, max: 10, step: 0.5, val: 2, f: pc }, { k: 'h', lab: 'Croissance de comparaison', min: 0.5, max: 10, step: 0.5, val: 1, f: pc }, { k: 'n', lab: 'Nombre d’années $n', min: 5, max: 100, step: 5, val: 50, f: function (x) { return fr(x, 0); } }], dessiner);
+    function dessiner() {
+      cad.vider(); var R, tx, reg;
+      if (mode === 'compose') {
+        var V1 = 100 * (1 + v.a / 100), V2 = V1 * (1 + v.b / 100), g = 100 * (Math.sqrt(V2 / 100) - 1), hi = Math.max(140, Math.ceil(Math.max(V1, V2, 100) / 20) * 20 + 10);
+        R = Repere(cad.hote, { x0: 0, x1: 2, y0: 0, y1: hi, H: p.H || 370, lx: 'périodes', ly: 'indice, 100 au départ', xt: [0, 1, 2], aria: 'Composition de deux taux de variation successifs' });
+        R.segment(0, 100, 2, 100, { stroke: C.gris, 'stroke-width': 1.1, 'stroke-dasharray': '4 4' });
+        R.courbe(function (x) { return 100 * Math.pow(1 + g / 100, x); }, 0, 2, { stroke: C.s2, 'stroke-width': 2, 'stroke-dasharray': '7 5' }, 60); R.chemin([[0, 100], [1, V1], [2, V2]], { stroke: C.s1, 'stroke-width': 2.8 });
+        R.point(0, 100, C.gris, 5); R.point(1, V1, C.s1, 5.5); R.point(2, V2, C.s1, 6.5); R.etiquette(1, V1, fr(V1, 1), { dx: 0, dy: -10, anchor: 'middle', taille: 13, col: C.s1 }); R.etiquette(2, V2, fr(V2, 1), { dx: -8, dy: V2 > V1 ? -10 : 20, anchor: 'end', taille: 13, col: C.s1, gras: true });
+        cad.legende([{ nom: 'évolution observée', col: C.s1 }, { nom: 'évolution au taux moyen', col: C.s2, tirets: true }]);
+        tx = '<span><em>Variation totale</em> <b>' + signe(V2 - 100, 1) + '\u00a0%</b></span><span><em>Somme des deux taux</em> ' + signe(v.a + v.b, 0) + '\u00a0%</span><span><em>Taux moyen par période</em> <b>' + signe(g, 2) + '\u00a0%</b>, contre ' + signe((v.a + v.b) / 2, 1) + '\u00a0% pour la moyenne des taux</span>';
+        reg = 'Les coefficients multiplicateurs se multiplient : ' + fr(1 + v.a / 100, 2) + ' × ' + fr(1 + v.b / 100, 2) + ' = ' + fr(V2 / 100, 3) + '. ' + (v.a === 0 && v.b === 0 ? '' : (Math.abs(V2 - 100 - v.a - v.b) < 0.05 ? 'L’erreur est ici négligeable.' : 'Additionner les taux conduit à une erreur de ' + fr(Math.abs(V2 - 100 - v.a - v.b), 1) + ' point' + (Math.abs(V2 - 100 - v.a - v.b) >= 2 ? 's' : '') + ', égale au produit des deux taux.'));
+        if (v.b !== 0 && v.a !== 0 && Math.abs(v.a + v.b) < 0.5) reg += ' Une baisse de même taux ne compense jamais une hausse : elle s’applique à une valeur plus élevée.';
+      } else {
+        var f = function (x) { return 100 * Math.pow(1 + v.g / 100, x); }, k = function (x) { return 100 * Math.pow(1 + v.h / 100, x); }, D = Math.log(2) / Math.log(1 + v.g / 100), top = Math.max(f(v.n), k(v.n)) * 1.08;
+        R = Repere(cad.hote, { x0: 0, x1: v.n, y0: 0, y1: Math.max(220, top), H: p.H || 370, lx: 'années', ly: 'indice, 100 au départ', aria: 'Croissance à taux constant et temps de doublement' });
+        R.courbe(k, 0, v.n, { stroke: C.s2, 'stroke-width': 2 }, 100); R.courbe(f, 0, v.n, { stroke: C.s1, 'stroke-width': 2.8 }, 100);
+        if (D <= v.n) { R.guide(D, 200, null, null, C.pale); R.point(D, 200, C.s3, 6); R.etiquette(D, 200, 'doublement', { dx: 9, dy: 17, taille: 12.5, col: C.s3 }); }
+        cad.legende([{ nom: 'croissance de ' + pc(v.g), col: C.s1 }, { nom: 'croissance de ' + pc(v.h), col: C.s2 }]);
+        tx = '<span><em>Après ' + v.n + ' ans</em> ' + fr(f(v.n), 0) + ' contre ' + fr(k(v.n), 0) + '</span><span><em>Temps de doublement</em> <b>' + fr(D, 1) + ' ans</b> ; règle de 70 : ' + fr(70 / v.g, 0) + ' ans</span>';
+        reg = 'La croissance s’applique chaque année à un niveau plus élevé : la courbe est exponentielle, et ' + (Math.abs(v.g - v.h) < 0.01 ? 'deux taux égaux donnent la même trajectoire.' : 'un écart de ' + fr(Math.abs(v.g - v.h), 1) + ' point conduit, en ' + v.n + ' ans, à un niveau ' + fr(Math.max(f(v.n), k(v.n)) / Math.min(f(v.n), k(v.n)), 1) + ' fois plus élevé.') + (v.g > 7 ? ' La règle de 70 perd en précision quand le taux est élevé.' : '');
+        R.survol([{ nom: 'premier taux', f: f, col: C.s1, fv: function (y) { return fr(y, 0); } }, { nom: 'comparaison', f: k, col: C.s2, fv: function (y) { return fr(y, 0); } }], { pas: 1, fx: function (x) { return 'année ' + fr(x, 0); } });
+      }
+      cad.cotes(tx + '<span class="gc-regime">' + reg + '</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- indices de Laspeyres, de Paasche et de Fisher (1.3.2.6) ---------- */
+  G.indices = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'p1', lab: 'Prix du bien 1 à la date 1 (10 au départ)', min: 5, max: 20, step: 1, val: 12, f: function (x) { return fr(x, 0); } },
+      { k: 'q1', lab: 'Quantité du bien 1 (5 au départ)', min: 1, max: 10, step: 1, val: 5, f: function (x) { return fr(x, 0); } },
+      { k: 'p2', lab: 'Prix du bien 2 à la date 1 (20 au départ)', min: 10, max: 40, step: 1, val: 20, f: function (x) { return fr(x, 0); } },
+      { k: 'q2', lab: 'Quantité du bien 2 (5 au départ)', min: 1, max: 10, step: 1, val: 6, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var V00 = 150, V01 = 10 * v.q1 + 20 * v.q2, V10 = 5 * v.p1 + 5 * v.p2, V11 = v.p1 * v.q1 + v.p2 * v.q2, Lq = V01 / V00, Pq = V11 / V10, Lp = V10 / V00, Pp = V11 / V01, Fq = Math.sqrt(Lq * Pq), Fp = Math.sqrt(Lp * Pp), I = V11 / V00;
+      var t = [Lq, Pq, Lp, Pp, I, 1], lo = Math.floor(Math.min.apply(null, t) * 10 - 0.5) / 10, hi = Math.ceil(Math.max.apply(null, t) * 10 + 0.5) / 10;
+      var R = Repere(cad.hote, { x0: lo, x1: hi, y0: 0, y1: 3.4, g: 64, H: p.H || 300, lx: 'indice, 1 au départ', yt: [0.7, 1.7, 2.7], fy: function (y) { return ['prix', 'volume', 'valeur'][Math.round(y - 0.7)]; }, aria: 'Indices de prix, de volume et de valeur de Laspeyres, de Paasche et de Fisher' });
+      R.segment(1, 0, 1, 3.4, { stroke: C.gris, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' });
+      [[0.7, Lp, Pp, Fp], [1.7, Lq, Pq, Fq]].forEach(function (r) { R.segment(Math.min(r[1], r[2]), r[0], Math.max(r[1], r[2]), r[0], { stroke: C.pale, 'stroke-width': 3 }); R.point(r[3], r[0], C.s3, 5); R.point(r[1], r[0], C.s2, 6.5); R.point(r[2], r[0], C.s1, 6.5); });
+      R.point(I, 2.7, C.encre, 6.5); R.etiquette(I, 2.7, fr(I, 2), { dx: 11, dy: 4, taille: 13, gras: true });
+      cad.legende([{ nom: 'Laspeyres (pondération de départ)', col: C.s2 }, { nom: 'Paasche (pondération d’arrivée)', col: C.s1 }, { nom: 'Fisher', col: C.s3 }]);
+      var F3 = function (x) { return fr(x, 3); }, tx = '<span><em>Prix</em> Laspeyres <b>' + F3(Lp) + '</b>, Paasche <b>' + F3(Pp) + '</b>, Fisher ' + F3(Fp) + '</span><span><em>Volume</em> Laspeyres <b>' + F3(Lq) + '</b>, Paasche <b>' + F3(Pq) + '</b>, Fisher ' + F3(Fq) + '</span><span><em>Valeur</em> ' + F3(Lq) + ' × ' + F3(Pp) + ' = ' + F3(Pq) + ' × ' + F3(Lp) + ' = <b>' + F3(I) + '</b></span>';
+      var reg = Math.abs(Lp - Pp) < 0.0005 ? 'Les indices de Laspeyres et de Paasche coïncident : les prix ou les quantités ont varié dans les mêmes proportions.'
+        : (Lp > Pp ? 'L’indice des prix de Laspeyres dépasse celui de Paasche : les acheteurs se sont reportés sur le bien devenu relativement moins cher, ce que la pondération de départ ignore. Il surestime alors la hausse du coût de la vie.' : 'L’indice des prix de Laspeyres est inférieur à celui de Paasche : la consommation du bien devenu relativement plus cher a augmenté, par exemple parce que les goûts ou les revenus ont changé.');
+      cad.cotes(tx + '<span class="gc-regime">' + reg + '</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- contributions à la croissance (1.3.2.6) ---------- */
+  G.contributions = function (zone, p) {
+    var cad = Cadre(zone), mode = p.mode || 'france';
+    cad.choix('Afficher', [['france', 'France, 2021 à 2025'], ['calcul', 'Calculer des contributions']], mode, function (x) { G.contributions(zone, Object.assign({}, p, { mode: x })); });
+    var pc = function (x) { return signe(x, 1) + '\u00a0%'; };
+    var v = mode === 'france' ? {} : cad.curseurs([
+      { k: 'c', lab: 'Consommation des ménages (poids 53\u00a0%)', min: -8, max: 8, step: 0.5, val: 1, f: pc }, { k: 'g', lab: 'Consommation publique (24\u00a0%)', min: -8, max: 8, step: 0.5, val: 1.5, f: pc }, { k: 'i', lab: 'Investissement (23\u00a0%)', min: -12, max: 12, step: 0.5, val: -1.5, f: pc },
+      { k: 'x', lab: 'Exportations (32\u00a0%)', min: -12, max: 12, step: 0.5, val: 2, f: pc }, { k: 'm', lab: 'Importations (32\u00a0%)', min: -12, max: 12, step: 0.5, val: 1, f: pc }], dessiner);
+    function dessiner() {
+      cad.vider();
+      var cols = [C.s2, C.s3, C.s1, '#0F8C78'], noms = ['consommation', 'investissement', 'commerce extérieur', 'variations de stocks'], D, lab, tot, tx, reg;
+      if (mode === 'france') { D = p.contrib; lab = p.annees.map(String); tot = p.pib; }
+      else { D = [[0.53 * v.c + 0.24 * v.g, 0.23 * v.i, 0.32 * v.x - 0.32 * v.m, 0]]; lab = ['']; tot = [D[0][0] + D[0][1] + D[0][2]]; noms = noms.slice(0, 3); }
+      var haut = 0, bas = 0; D.forEach(function (L) { var a = 0, b = 0; L.forEach(function (x) { if (x > 0) a += x; else b += x; }); haut = Math.max(haut, a); bas = Math.min(bas, b); });
+      var R = Repere(cad.hote, { x0: 0, x1: D.length, y0: Math.floor(bas - 0.4), y1: Math.ceil(haut + 0.4), H: p.H || 380, d: 12, xt: [], lx: mode === 'france' ? 'années' : '', ly: 'contributions, en points de PIB', aria: 'Contributions de la demande à la croissance du PIB en volume' });
+      D.forEach(function (L, i) {
+        var a = 0, b = 0, m = D.length === 1 ? 0.36 : 0.18;
+        L.forEach(function (x, j) {
+          if (Math.abs(x) < 0.001) return; var y0 = x > 0 ? a : b, y1 = y0 + x; if (x > 0) a = y1; else b = y1;
+          var h = Math.abs(R.Y(y0) - R.Y(y1)); el('rect', { x: R.X(i + m), y: Math.min(R.Y(y0), R.Y(y1)) + 1, width: R.X(i + 1 - m) - R.X(i + m), height: Math.max(1, h - 2), fill: cols[j], rx: 1.5 }, R.svg);
+          if (h > 17) { var t = el('text', { x: R.X(i + 0.5) + (D.length === 1 ? 0 : (R.etroit ? -4 : -8)), y: (R.Y(y0) + R.Y(y1)) / 2 + 4, 'text-anchor': 'middle', 'font-size': 12, fill: '#fff' }, R.svg); t.textContent = signe(x, D.length === 1 ? 2 : 1); }
+        });
+        el('circle', { cx: R.X(i + 1 - m) + (D.length === 1 ? 26 : 0), cy: R.Y(tot[i]), r: 6, fill: C.encre, stroke: C.fond, 'stroke-width': 2 }, R.svg);
+        var e = el('text', { x: R.X(i + 0.5), y: R.H - 27, 'text-anchor': 'middle', 'font-size': 12.5, fill: C.encre }, R.svg); e.textContent = lab[i];
+      });
+      el('line', { x1: R.X(0), y1: R.Y(0), x2: R.X(D.length), y2: R.Y(0), stroke: C.axe, 'stroke-width': 1.2 }, R.svg);
+      cad.legende(noms.map(function (n, j) { return { nom: n, col: cols[j] }; }).concat([{ nom: 'croissance du PIB', col: C.encre }]));
+      if (mode === 'france') { tx = lab.map(function (a, i) { return '<span><em>' + a + '</em> <b>' + signe(tot[i], 1) + '\u00a0%</b></span>'; }).join(''); reg = 'La hauteur des blocs positifs, diminuée de celle des blocs négatifs, donne la croissance du PIB. En 2024, le commerce extérieur en fournit l’essentiel ; en 2025, il la réduit, tandis que les entreprises reconstituent leurs stocks. Les contributions étant arrondies, leur somme peut différer d’un dixième.'; }
+      else { tx = '<span><em>Croissance du PIB</em> <b>' + signe(tot[0], 2) + '\u00a0%</b></span><span><em>Commerce extérieur</em> ' + signe(D[0][2], 2) + ' point</span>'; reg = 'Chaque contribution est le produit du taux de croissance de la composante par son poids dans le PIB de l’année précédente. ' + (v.m > 0 ? 'Les importations se retranchent : leur hausse réduit la contribution du commerce extérieur, sans que cela signifie qu’elles nuisent à la production.' : 'Les importations se retranchent : leur baisse accroît la contribution du commerce extérieur.'); }
+      cad.cotes(tx + '<span class="gc-regime">' + reg + '</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- théorie des perspectives : valeur et poids de décision (3.1.1) ---------- */
+  G.perspectives = function (zone, p) {
+    var cad = Cadre(zone), mode = p.mode || 'valeur';
+    cad.choix('Afficher', [['valeur', 'Fonction de valeur'], ['poids', 'Pondération des probabilités']], mode, function (x) { G.perspectives(zone, { mode: x }); });
+    var v = cad.curseurs(mode === 'valeur' ? [{ k: 'a', lab: 'Sensibilité décroissante $α', min: 0.3, max: 1, step: 0.01, val: 0.88, f: function (x) { return fr(x, 2); } }, { k: 'l', lab: 'Aversion aux pertes $λ', min: 1, max: 4, step: 0.05, val: 2.25, f: function (x) { return fr(x, 2); } }, { k: 'x', lab: 'Montant en jeu', min: 10, max: 100, step: 5, val: 60, f: function (x) { return fr(x, 0) + '\u00a0€'; } }]
+      : [{ k: 'g', lab: 'Déformation des probabilités $γ', min: 0.3, max: 1, step: 0.01, val: 0.61, f: function (x) { return fr(x, 2); } }, { k: 'q', lab: 'Probabilité objective $p', min: 1, max: 99, step: 1, val: 5, f: function (x) { return fr(x, 0) + '\u00a0%'; } }], dessiner);
+    function dessiner() {
+      cad.vider(); var R, tx, reg;
+      if (mode === 'valeur') {
+        var f = function (x) { return x >= 0 ? Math.pow(x, v.a) : -v.l * Math.pow(-x, v.a); }, b = Math.max(60, Math.ceil(v.l * Math.pow(100, v.a) / 50) * 50);
+        R = Repere(cad.hote, { x0: -100, x1: 100, y0: -b, y1: Math.min(b, 120), H: p.H || 400, lx: 'gain ou perte par rapport au point de référence, en euros', ly: 'valeur ressentie', aria: 'Fonction de valeur de la théorie des perspectives' });
+        R.segment(0, -b, 0, Math.min(b, 120), { stroke: C.axe, 'stroke-width': 1.2 }); R.courbe(function (x) { return x; }, -100, 100, { stroke: C.gris, 'stroke-width': 1.3, 'stroke-dasharray': '4 4' }, 2);
+        R.courbe(f, -100, 0, { stroke: C.s1, 'stroke-width': 2.8 }, 200); R.courbe(f, 0, 100, { stroke: C.s2, 'stroke-width': 2.8 }, 200);
+        R.point(v.x, f(v.x), C.s2, 6); R.point(-v.x, f(-v.x), C.s1, 6); R.segment(v.x, 0, v.x, f(v.x), { stroke: C.s2, 'stroke-width': 1.2, 'stroke-dasharray': '3 4' }); R.segment(-v.x, 0, -v.x, f(-v.x), { stroke: C.s1, 'stroke-width': 1.2, 'stroke-dasharray': '3 4' });
+        cad.legende([{ nom: 'gains', col: C.s2 }, { nom: 'pertes', col: C.s1 }, { nom: 'valeur égale au montant', col: C.gris, tirets: true }]);
+        var gmin = Math.pow(v.l, 1 / v.a) * v.x;
+        tx = '<span><em>Gain de ' + fr(v.x, 0) + '\u00a0€</em> ' + signe(f(v.x), 0) + '</span><span><em>Perte de ' + fr(v.x, 0) + '\u00a0€</em> <b>' + signe(f(-v.x), 0) + '</b></span><span><em>Pari à pile ou face accepté</em> si le gain atteint <b>' + fr(gmin, 0) + '\u00a0€</b> pour une perte de ' + fr(v.x, 0) + '\u00a0€</span>';
+        reg = (v.l < 1.03 ? 'Sans aversion aux pertes, gains et pertes de même montant se compensent.' : 'La courbe est plus pentue du côté des pertes : perdre une somme affecte ' + fr(v.l, 2) + ' fois plus que la gagner ne satisfait.') + (v.a < 0.99 ? ' Concave pour les gains et convexe pour les pertes, elle rend prudent face aux gains et preneur de risques face aux pertes.' : '');
+        R.survol([{ nom: 'valeur ressentie', f: f, col: C.s1, fv: function (y) { return signe(y, 0); } }], { fx: function (x) { return signe(x, 0) + '\u00a0€'; } });
+      } else {
+        var w = function (x) { x /= 100; if (x <= 0) return 0; if (x >= 1) return 100; var a = Math.pow(x, v.g); return 100 * a / Math.pow(a + Math.pow(1 - x, v.g), 1 / v.g); }, lo = 1, hi = 99, i, mm;
+        for (i = 0; i < 50; i++) { mm = (lo + hi) / 2; if (w(mm) > mm) lo = mm; else hi = mm; }
+        R = Repere(cad.hote, { x0: 0, x1: 100, y0: 0, y1: 100, H: p.H || 400, lx: 'probabilité objective, en %', ly: 'poids dans la décision, en %', aria: 'Fonction de pondération des probabilités de la théorie des perspectives' });
+        R.segment(0, 0, 100, 100, { stroke: C.gris, 'stroke-width': 1.3, 'stroke-dasharray': '4 4' }); R.courbe(w, 0, 100, { stroke: C.s1, 'stroke-width': 2.8 }, 400); R.guide(v.q, w(v.q), null, null, C.pale); R.point(v.q, w(v.q), C.s1, 6.5);
+        cad.legende([{ nom: 'poids de décision', col: C.s1 }, { nom: 'probabilités non déformées', col: C.gris, tirets: true }]);
+        tx = '<span><em>Une probabilité de ' + fr(v.q, 0) + '\u00a0%</em> pèse comme <b>' + fr(w(v.q), 0) + '\u00a0%</b></span>' + (v.g < 0.99 ? '<span><em>Surpondération jusqu’à</em> ' + fr(lo, 0) + '\u00a0%</span>' : '');
+        reg = v.g > 0.99 ? 'Sans déformation, les poids sont égaux aux probabilités : on retrouve l’espérance d’utilité.' : (w(v.q) > v.q ? 'Cette probabilité faible est surpondérée : elle rend attrayants aussi bien le billet de loterie que l’assurance contre un risque rare.' : 'Cette probabilité est sous-pondérée : passer d’un événement très probable à un événement certain compte beaucoup, ce qui explique l’effet de certitude d’Allais.');
+        R.survol([{ nom: 'poids', f: w, col: C.s1, fv: function (y) { return fr(y, 0) + '\u00a0%'; } }], { fx: function (x) { return 'probabilité ' + fr(x, 0) + '\u00a0%'; } });
+      }
+      cad.cotes(tx + '<span class="gc-regime">' + reg + ' Valeurs de départ : estimations de Tversky et Kahneman (1992) pour les gains.</span>');
     }
     dessiner(); relancer(zone, dessiner);
   };

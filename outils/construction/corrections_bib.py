@@ -6285,3 +6285,36 @@ NOUVELLES.update({
     'LowPay2026': {'type': 'misc', 'author': '{Low Pay Commission}', 'year': '2026', 'title': 'Criteria on increasing the National Living Wage target',
         'howpublished': 'Rapport et tableaux de données, 10 juillet 2026', 'note': '\\url{https://www.gov.uk/government/publications/criteria-on-increasing-the-national-living-wage-target}'},
 })
+
+# étape C, chapitre 1 (22 décembre 2026)
+NOUVELLES.update({
+    'BEA2026PIB': {'type': 'misc', 'author': '{Bureau of Economic Analysis}', 'year': '2026', 'title': 'Real Gross Domestic Product, percent change from preceding period',
+        'howpublished': 'FRED, séries annuelles A191RL1A225NBEA, A006RY2A224NBEA et A191RI1A225NBEA, mises à jour le 30 septembre 2026', 'note': '\\url{https://fred.stlouisfed.org/series/A191RL1A225NBEA}'},
+    'Margo1998': {'type': 'incollection', 'author': 'Margo, Robert A.', 'year': '1998', 'title': 'Labor and Labor Markets in the 1930s', 'editor': 'Wheeler, Mark',
+        'booktitle': 'The Economics of the Great Depression', 'pages': '9-29', 'publisher': 'W. E. Upjohn Institute for Employment Research',
+        'note': '\\url{https://research.upjohn.org/cgi/viewcontent.cgi?article=1192&context=up_press}'},
+    'BLS2026Chomage': {'type': 'misc', 'author': '{Bureau of Labor Statistics}', 'year': '2026', 'title': 'Employment status of the civilian noninstitutional population, last 70 years',
+        'howpublished': 'Current Population Survey, moyennes annuelles', 'note': '\\url{https://www.bls.gov/cps/cpsaat01.htm}'},
+    'BLS2026IPC': {'type': 'misc', 'author': '{Bureau of Labor Statistics}', 'year': '2026', 'title': 'Consumer Price Index for All Urban Consumers (CPI-U)',
+        'howpublished': 'Série CUUR0000SA0, moyennes annuelles', 'note': '\\url{https://data.bls.gov/timeseries/CUUR0000SA0}'},
+    'FED2026Fonds': {'type': 'misc', 'author': '{Réserve fédérale}', 'year': '2026', 'title': 'Federal Funds Effective Rate',
+        'howpublished': 'FRED, série annuelle RIFSPFFNA', 'note': '\\url{https://fred.stlouisfed.org/series/RIFSPFFNA}'},
+    'INSEE2026PCS': {'type': 'misc', 'author': '{INSEE}', 'year': '2026', 'title': 'Professions et secteurs d’activité',
+        'howpublished': 'Emploi, chômage, revenus du travail, édition 2026, 2 juillet 2026', 'note': '\\url{https://www.insee.fr/fr/statistiques/8733043?sommaire=8733125}'},
+    'INSEE2026PauvreteAge': {'type': 'misc', 'author': '{INSEE}', 'year': '2026', 'title': 'Pauvreté selon l’âge et le seuil',
+        'howpublished': 'Données annuelles, 9 juillet 2026', 'note': '\\url{https://www.insee.fr/fr/statistiques/3565548}'},
+    'INSEE2026NiveauAge': {'type': 'misc', 'author': '{INSEE}', 'year': '2026', 'title': 'Niveau de vie selon l’âge',
+        'howpublished': 'Données annuelles, 9 juillet 2026', 'note': '\\url{https://www.insee.fr/fr/statistiques/2416878}'},
+    'INSEE2021NaissancesLongues': {'type': 'misc', 'author': '{INSEE}', 'year': '2021', 'title': 'Les naissances en 2020 : graphiques de séries longues',
+        'howpublished': 'Insee Résultats, 30 septembre 2021', 'note': '\\url{https://www.insee.fr/fr/statistiques/5414761}'},
+    'INSEE2020Mariages': {'type': 'misc', 'author': '{INSEE}', 'year': '2020', 'title': 'Mariages, Pacs, divorces',
+        'howpublished': 'Tableaux de l’économie française, édition 2020', 'note': '\\url{https://www.insee.fr/fr/statistiques/4277624?sommaire=4318291}'},
+    'INSEE2026Fecondite': {'type': 'misc', 'author': '{INSEE}', 'year': '2026', 'title': 'Indicateur conjoncturel de fécondité, France métropolitaine',
+        'howpublished': 'Série 001686825', 'note': '\\url{https://www.insee.fr/fr/statistiques/serie/001686825}'},
+})
+
+NOUVELLES.update({
+    'Legifrance2024ArreteDH': {'type': 'misc', 'author': '{Légifrance}', 'year': '2024',
+        'title': 'Arrêté du 26 décembre 2024 modifiant l\'arrêté du 19 juin 2024 fixant les modalités d\'organisation, la nature, la durée, les coefficients et le programme des épreuves des concours d\'admission au cycle de formation des élèves directeurs organisé par l\'Ecole des hautes études en santé publique pour l\'accès au corps des personnels de direction des établissements mentionnés à l\'article L. 5 (1° et 2°) du code général de la fonction publique',
+        'howpublished': 'Journal officiel de la République française, 31 décembre 2024', 'note': '\\url{https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050872135}'},
+})

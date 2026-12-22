@@ -12,6 +12,9 @@ RACINE = os.path.abspath(os.path.join(ICI, '..', '..'))
 
 # ancienne adresse -> nouvelle adresse (chemins relatifs à la racine du site)
 REDIRECTIONS = {
+    # titres étendus aux concours interne et externe de la FPH (22 décembre 2026)
+    'chapitre-1/1-3-2-1-methodologie-de-la-note-operationnelle-insp.html': 'chapitre-1/1-3-2-1-methodologie-de-la-note-operationnelle-insp-fph-interne.html',
+    'chapitre-1/1-3-2-2-methodologie-de-la-composition-sur-dossier-inet-directe.html': 'chapitre-1/1-3-2-2-methodologie-de-la-composition-sur-dossier-inet-fph-ext.html',
     # inversion de 6.3.2 et 6.3.3 (reorg_63)
     'chapitre-6/6-3-2-1-le-modele-is-lm-bp-et-les-changes-fixes.html': 'chapitre-6/6-3-3-1-le-modele-is-lm-bp-et-les-changes-fixes.html',
     'chapitre-6/6-3-2-2-changes-flexibles-et-triangle-dincompatibilite.html': 'chapitre-6/6-3-3-2-changes-flexibles-et-triangle-dincompatibilite.html',

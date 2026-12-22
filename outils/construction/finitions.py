@@ -369,6 +369,10 @@ def aligner_nombres(soup):
                     if not hors.strip(' \u00a0\n\t.,;') and 'math-seule' not in (c.get('class') or []):
                         c['class'] = (c.get('class') or []) + ['math-seule']
                         k += 1
+                if not vide and txt.strip() in ('–', '—', '-') and 'num' not in (c.get('class') or []) and j > 0:
+                    c['class'] = (c.get('class') or []) + ['num']   # donnée absente, alignée comme les nombres de la colonne
+                    colonnes.setdefault(j, []).append(True)
+                    continue
                 if num and 'num' not in (c.get('class') or []):
                     c['class'] = (c.get('class') or []) + ['num']
                     k += 1

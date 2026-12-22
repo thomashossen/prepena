@@ -7,6 +7,7 @@
     if (!barre) return;
     function maj() { document.documentElement.style.setProperty('--barre-h', barre.getBoundingClientRect().height + 'px'); }
     maj(); window.addEventListener('resize', maj);
+    if (window.ResizeObserver) new ResizeObserver(maj).observe(barre);   // la hauteur change encore quand les polices arrivent
   })();
   var D = window.PREPENA || { pages: [], chapitres: [], qrc: [], auteurs: [] };
   var G = window.PREPENA_GLOSSAIRE || {};
