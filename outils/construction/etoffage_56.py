@@ -696,4 +696,6 @@ def appliquer(arbres):
     for pid, debut, groupes in FUSIONS:
         _fusionner(_partie(pages[pid], debut), groupes, pid, debut)
     _fig2.placer_lot2(pages)   # après ORDRE et FUSIONS, qui numérotent les blocs
+    import figures_ch346
+    figures_ch346.placer(pages)   # chapitres 3, 4 et 6
     return arbres

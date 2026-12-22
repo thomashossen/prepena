@@ -1035,10 +1035,10 @@ note(['insp-officiel-2026-concours-externe'], [
               'mesure': "Demander à la Commission une procédure simplifiée et des modèles types pour les achats groupés de matières premières critiques et la standardisation dans la défense, offrant une sécurité juridique aux entreprises sans autoriser d’ententes sur les prix.",
               'pilote': "Direction générale du Trésor et direction générale des entreprises",
               'echeance': "Dans l’année"}},
-    "Ces orientations préservent l’essentiel, un contrôle rigoureux des concentrations et des aides, qui reste la meilleure garantie de productivité et d’innovation, tout en adaptant son application à un monde où la taille, l’innovation et la sécurité économique comptent davantage. Elles permettent à la France de défendre une politique industrielle européenne coordonnée plutôt qu’une addition de politiques nationales, qui fragmenterait le marché intérieur au profit des États les plus riches.",
+    "Ces orientations préservent l’essentiel, un contrôle rigoureux des concentrations et des aides, qui reste la meilleure garantie de productivité et d’innovation, tout en adaptant son application à un monde où la taille, l’innovation et la sécurité économique comptent davantage. Elles permettent à la France de défendre une politique industrielle européenne coordonnée plutôt qu’une addition de politiques nationales, qui fragmenterait le marché intérieur au profit des États les plus riches : l’Allemagne a versé à elle seule 34 % des aides d’État de l’Union entre 2000 et 2022, selon la Banque de France (2024).",
     'CALENDRIER',
 ], ['DupreKalinowskiPeron2025', 'Draghi2024', 'Schumpeter1942', 'DeffainsOrmessonPerroud2020', 'OCDE2024PolitiqueIndustrielle',
-    'OCDE2025GainsFrance', 'DGTresor2025IEF', 'CE2024PPF', 'CE2025IDE'])
+    'OCDE2025GainsFrance', 'DGTresor2025IEF', 'CE2024PPF', 'CE2025IDE', 'BanqueFrance2024AidesEtat'])
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -1099,12 +1099,12 @@ note(['insp-officiel-2026-concours-interne'], [
     (3, "Associer les travailleurs et suivre les effets de l’IA"),
     "Acemoglu et Johnson (2023) recommandent de donner une voix aux travailleurs dans le déploiement de l’IA et de restreindre l’usage de systèmes insuffisamment éprouvés pour les décisions à fort enjeu, comme le recrutement et le licenciement, ou pour la surveillance du travail. L’intensification du travail relevée par l’OCDE (2023) justifie aussi un suivi de la santé au travail. Enfin, l’incertitude qui entoure les effets de l’IA impose de les mesurer régulièrement, pour adapter les politiques au fil de la diffusion de la technologie.",
     {'prop': {'titre': "Créer un observatoire des effets de l’IA sur l’emploi et le travail",
-              'mesure': "Confier au Haut-Commissariat à la Stratégie et au Plan, avec l’INSEE et la DARES, un suivi annuel des effets de l’IA sur l’emploi, les salaires et les conditions de travail, et rendre obligatoire la consultation du comité social et économique avant tout déploiement d’IA dans la gestion des salariés.",
+              'mesure': "Confier au Haut-Commissariat à la Stratégie et au Plan, avec l’INSEE et la DARES, un suivi annuel des effets de l’IA sur l’emploi, les salaires et les conditions de travail, et rendre obligatoire la consultation du comité social et économique avant tout déploiement d’IA dans la gestion des salariés. La mesure viserait d’abord les entreprises de 250 salariés ou plus, dont 58 % utilisaient ces technologies en 2025, d’après l’INSEE (2026).",
               'pilote': "Haut-Commissariat à la Stratégie et au Plan, INSEE, DARES et direction générale du travail",
               'echeance': "Premier rapport dans un an",
               'cout': "À moyens constants",
               'langage': "« Nous voulons mesurer pour décider : l’IA doit être déployée avec les salariés, pas contre eux. »"}},
-    "Ces leviers reposent sur une conviction : l’effet de l’IA sur l’emploi n’est pas écrit d’avance, il dépend des choix d’investissement, de formation et de régulation. Une IA complémentaire du travail, diffusée dans toutes les entreprises et dont les gains sont partagés, peut relever la croissance potentielle sans dégrader l’emploi ; une IA conçue pour remplacer les travailleurs et captée par quelques acteurs risquerait au contraire d’accroître les inégalités.",
+    "Ces leviers reposent sur une conviction : l’effet de l’IA sur l’emploi n’est pas écrit d’avance, il dépend des choix d’investissement, de formation et de régulation. Une IA complémentaire du travail, diffusée dans toutes les entreprises et dont les gains sont partagés, peut relever la croissance potentielle, de 0,2 à 0,6 point par an selon l’OCDE (2026), sans dégrader l’emploi ; une IA conçue pour remplacer les travailleurs et captée par quelques acteurs risquerait au contraire d’accroître les inégalités.",
     'CALENDRIER',
     {'langage': [
         "« L’IA peut relever notre croissance potentielle : notre objectif est qu’elle crée plus d’emplois qu’elle n’en transforme. »",
@@ -1113,7 +1113,7 @@ note(['insp-officiel-2026-concours-interne'], [
         "« Ses gains doivent profiter à toutes les entreprises et à tous les salariés, pas seulement à quelques géants. »"]},
 ], ['PoleEmploi2023IA', 'BrynjolfssonLiRaymond2025', 'CIA2024', 'Acemoglu2024', 'BrynjolfssonRockSyverson2019', 'Spence2024FD', 'Sauvy1980',
     'OCDE2023Emploi', 'BessonEtAl2024TresorEco', 'AutorLevyMurnane2003', 'AcemogluJohnson2023FD', 'OCDE2025Emploi', 'GuellecRalle2003',
-    'Aghion2025REF', 'AdlC2024IA'])
+    'Aghion2025REF', 'AdlC2024IA', 'INSEE2026TIC', 'OCDE2026IA'])
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -1143,7 +1143,7 @@ note(['insp-officiel-2026-troisième-concours'], [
     (3, "Proposer systématiquement l’épargne solidaire"),
     "Puisque près d’un épargnant sollicité sur deux accepte d’investir dans un produit responsable, le principal frein est l’absence de proposition. Rendre la présentation des supports solidaires systématique lors de l’ouverture ou du réaménagement d’un contrat d’assurance vie, et rendre les dons solidaires du livret de développement durable et solidaire plus visibles et plus simples, augmenterait la collecte sans coût budgétaire.",
     {'prop': {'titre': "Rendre systématique la proposition de supports solidaires",
-              'mesure': "Obliger les distributeurs d’assurance vie et de plans d’épargne retraite à présenter explicitement une option solidaire lors de toute ouverture ou modification de contrat, et simplifier le don en ligne depuis le livret de développement durable et solidaire, avec un suivi annuel publié par la Banque de France.",
+              'mesure': "Obliger les distributeurs d’assurance vie et de plans d’épargne retraite à présenter explicitement une option solidaire lors de toute ouverture ou modification de contrat, et simplifier le don en ligne depuis le livret de développement durable et solidaire, avec un suivi annuel publié par la Banque de France. L’encours de l’épargne solidaire, 29,4 milliards d’euros à la fin de 2024, ne représente que 0,46 % de l’épargne financière des ménages, d’après le baromètre de La Croix et FAIR (2025).",
               'pilote': "Direction générale du Trésor, avec l’Autorité de contrôle prudentiel et de résolution et les fédérations bancaires et d’assurance",
               'echeance': "Projet de loi ou décret dans l’année",
               'cout': "Nul pour les finances publiques",
@@ -1180,7 +1180,7 @@ note(['insp-officiel-2026-troisième-concours'], [
               'echeance': "Expérimentation sur deux ans à partir de la loi de finances suivante",
               'cout': "Neutre : l’abondement remplace la réduction d’impôt",
               'langage': "« Pour chaque euro donné, l’État abonde directement la structure : la générosité de chacun est démultipliée. »"}},
-    "Ces mesures privilégient les leviers sans coût budgétaire ou à coût maîtrisé : la proposition systématique de l’épargne solidaire, l’information des financeurs et la meilleure présentation de l’aide aux dons. Elles permettent d’inscrire dans la stratégie 2035 des objectifs mesurables, comme l’encours de l’épargne solidaire, la part des entités cotées ou le montant des fonds propres levés, dont le suivi répondra à l’exigence d’évaluation de la stratégie.",
+    "Ces mesures privilégient les leviers sans coût budgétaire ou à coût maîtrisé : la proposition systématique de l’épargne solidaire, l’information des financeurs et la meilleure présentation de l’aide aux dons. Elles permettent d’inscrire dans la stratégie 2035 des objectifs mesurables, comme l’encours de l’épargne solidaire, la part des entités cotées ou le montant des fonds propres levés, dont le suivi répondra à l’exigence d’évaluation de la stratégie que formule la Cour des comptes (2025).",
     {'calendrier': 'Annexe : plan d’action'},
     {'langage': [
         "« L’ESS n’est pas une économie de la subvention : ses entreprises sont solides et utiles, elles doivent attirer l’épargne privée. »",
@@ -1188,4 +1188,4 @@ note(['insp-officiel-2026-troisième-concours'], [
         "« Chaque euro public doit en mobiliser plusieurs du secteur privé. »",
         "« La stratégie 2035 fixera des objectifs mesurables et suivis. »"]},
 ], ['BaakliniMillard2025', 'LoiESS2014', 'Hansmann1980', 'CourComptes2025ESS', 'BDF2025FinanceSolidaire', 'IGF2023Madelin', 'CharnaceLoiseau2024',
-    'FackLandaisMyczkowski2018', 'ONESS2023Donnees', 'StiglitzWeiss1981', 'OperationMilliard2024'])
+    'FackLandaisMyczkowski2018', 'ONESS2023Donnees', 'StiglitzWeiss1981', 'OperationMilliard2024', 'FAIR2025barometre'])

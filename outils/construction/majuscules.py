@@ -109,6 +109,8 @@ def tout(racine):
     print(len(modifies), 'fichiers corrigés pour les majuscules (ministère, Assemblée nationale, police, particules)')
     import abreviations   # pas d'abréviations dans le texte (20 décembre 2026)
     abreviations.tout(racine)
+    import renvois_figures   # numéros des figures et des tableaux cités dans le texte (22 décembre 2026)
+    renvois_figures.tout(racine)
     return modifies
 
 

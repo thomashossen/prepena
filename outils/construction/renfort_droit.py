@@ -107,7 +107,7 @@ DROIT = {
     },
     'dgccrf|le protectionnisme economique opportunite ou menace': {
         0: "Ces droits s’écartent de l’article II du GATT, par lequel chaque membre s’engage à ne pas dépasser les droits consolidés inscrits dans sa liste de concessions.",
-        2: "L’article XIX du GATT prévoit d’ailleurs des mesures de sauvegarde temporaires face à un afflux d’importations qui menace une branche nationale.",
+        2: "L’article XIX du GATT de 1994 prévoit d’ailleurs des mesures de sauvegarde temporaires, de quatre ans et de huit au plus, face à un afflux d’importations qui menace une branche nationale.",
         4: "L’article XVIII du GATT autorise ainsi les pays en développement à protéger temporairement une branche de production naissante.",
         6: "L’article 207 du traité sur le fonctionnement de l’Union européenne confie à l’Union la politique commerciale commune, ce qui interdit aux États membres de mener seuls une telle politique.",
         10: "Dans l’Union, ces droits sont perçus au titre du code des douanes de l’Union, établi par le règlement (UE) n° 952/2013.",

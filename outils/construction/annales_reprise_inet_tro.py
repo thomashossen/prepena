@@ -19,7 +19,7 @@ note('inet-int-officiel-2020-troisieme', [
     (2, "Pourquoi l’activité se concentre"),
     "Deux mécanismes se renforcent : la nature des nouvelles activités et la taille du marché du travail.",
     (3, "Une économie de la conception"),
-    "Le document 2 s’appuie sur François Perroux : la croissance apparaît en quelques points avant de se répandre. Hier, la fabrication d’une automobile faisait travailler des sous-traitants partout en France. Aujourd’hui, un logiciel ou un processeur vit quelques mois, et la valeur vient de sa conception. Or concevoir demande des ingénieurs, des clients et des financeurs réunis au même endroit. La métropole devient un « incubateur permanent ». Le document 3 le confirme. Seules les activités tournées vers l’extérieur se concentrent ; les emplois qui servent la population, commerce, santé ou école, suivent les habitants et freinent le mouvement.",
+    "Le document 2 s’appuie sur François Perroux : la croissance apparaît en quelques points avant de se répandre. Hier, la fabrication d’une automobile faisait travailler des sous-traitants partout en France. Aujourd’hui, un logiciel ou un processeur vit quelques mois, et la valeur vient de sa conception. Or concevoir demande des ingénieurs, des clients et des financeurs réunis au même endroit. La métropole devient un « incubateur permanent ». Le document 3 le confirme. Seules les activités tournées vers l’extérieur se concentrent ; les emplois qui servent la population, commerce, santé ou école, suivent les habitants et freinent le mouvement. L’écart reste net : l’emploi a augmenté de 0,8 % par an entre 2008 et 2017 dans les zones riches en fonctions métropolitaines, contre 0,4 % en moyenne nationale, d’après l’INSEE (2021).",
     (3, "Un fonctionnement en réseau plus qu’en pyramide"),
     "Le document 1 corrige l’image d’un centre entouré de sa banlieue. Les emplois se répartissent entre plusieurs pôles et l’habitat se disperse. Un tiers des actifs, soit 9 millions de personnes, travaillent hors de leur intercommunalité, d’après le document 3. La métropole réelle dépasse donc ses limites administratives. Ses voisins lui fournissent des salariés, de l’eau, des loisirs et de la nourriture, et elle leur apporte des salaires. Cette interdépendance existe déjà. Elle n’est simplement pas organisée.",
     (2, "Pourquoi la concentration ne profite pas à tous"),
@@ -27,7 +27,7 @@ note('inet-int-officiel-2020-troisieme', [
     (3, "Des métropoles inégales, une diffusion affaiblie"),
     "Montpellier, Toulouse, Nantes et Bordeaux gagnent au moins 1 % d’emplois par an, tandis que Metz et Saint-Étienne en perdent, selon le document 3. Le document 5 ajoute Nice et Rouen aux grandes villes qui peinent. Quant à la diffusion, le document 2 est pessimiste : les nouvelles activités achètent peu à leurs voisins, et leurs fournisseurs sont souvent étrangers. Elle subsiste surtout par les salaires dépensés dans les communes proches, ce qui explique que six métropoles sur neuf entraînent leur couronne. Elle s’arrête là où cessent les trajets quotidiens.",
     (3, "D’autres voies de développement"),
-    "Le document 4 décrit des territoires prospères sans métropole. Vitré, les Herbiers ou Figeac ont conservé une industrie, des entreprises familiales et des élus qui travaillent ensemble. Le document 6 raconte comment Espelette a tiré d’une épice deux cents exploitations et un tourisme. Le document 7 en donne la théorie : une ressource n’existe que si des acteurs la révèlent et s’organisent pour l’exploiter, comme les entreprises de décolletage de la vallée de l’Arve. Ces réussites ne se copient pas, et l’on parle moins des territoires où les mêmes efforts ont échoué. Elles prouvent du moins que l’avenir d’un territoire ne se réduit pas à sa distance d’une grande ville. Pour une métropole, la leçon est double : elle n’a pas le monopole du développement, et elle a besoin de voisins solides.",
+    "Le document 4 décrit des territoires prospères sans métropole. Vitré, les Herbiers ou Figeac ont conservé une industrie, des entreprises familiales et des élus qui travaillent ensemble. Le document 6 raconte comment Espelette a tiré d’une épice deux cents exploitations et un tourisme. Le document 7 en donne la théorie : une ressource n’existe que si des acteurs la révèlent et s’organisent pour l’exploiter, comme les entreprises de décolletage de la vallée de l’Arve. Ces réussites ne se copient pas, et l’on parle moins des territoires où les mêmes efforts ont échoué. Elles prouvent du moins que l’avenir d’un territoire ne se réduit pas à sa distance d’une grande ville. Pour une métropole, la leçon est double : elle n’a pas le monopole du développement, et elle a besoin de voisins solides. Près de 75 % des emplois industriels se trouvent d’ailleurs hors des métropoles, d’après la Cour des comptes (2026).",
     (1, "Organiser la réciprocité entre la métropole et ses voisins"),
     "Laisser faire coûte cher aux deux parties : la métropole étouffe sous ses prix, ses voisins perdent leurs actifs.",
     (2, "Partager la valeur que la métropole produit"),
@@ -35,7 +35,7 @@ note('inet-int-officiel-2020-troisieme', [
     (3, "Un avantage réel, une redistribution à compléter"),
     "Produire dans une ville dense rend plus efficace. Combes et al. (2012) montrent sur données françaises que cet avantage ne vient pas de la disparition des entreprises les plus faibles, mais d’un gain qui profite à toutes. L’INSEE (2022) évalue le PIB par emploi à 111 100 euros en Île-de-France, environ moitié plus qu’en province. Davezies (2012) rappelle que les impôts et les prestations ont longtemps réparti cette richesse entre les territoires. Cette solidarité dépend des finances de l’État, et elle est moins sûre qu’hier. Une métropole ne peut la remplacer, mais elle peut la compléter à son échelle.",
     {'prop': {'titre': "Conclure des contrats de réciprocité avec trois territoires voisins",
-              'mesure': "Négocier pour six ans des échanges équilibrés : la métropole garantit des achats alimentaires, l’accès à ses hôpitaux et à son université ; ses partenaires s’engagent sur la protection de l’eau, l’accueil d’entreprises et le tourisme de proximité. Chaque contrat comporte un budget et des indicateurs publiés.",
+              'mesure': "Négocier pour six ans des échanges équilibrés : la métropole garantit des achats alimentaires, l’accès à ses hôpitaux et à son université ; ses partenaires s’engagent sur la protection de l’eau, l’accueil d’entreprises et le tourisme de proximité. Chaque contrat comporte un budget et des indicateurs publiés. Les achats locaux en sont le premier levier, avec 100,7 milliards d’euros de marchés passés en 2024 par le secteur public local, d’après l’Observatoire économique de la commande publique (2026).",
               'pilote': "Présidence de la métropole et intercommunalités partenaires, avec la région",
               'echeance': "Premier contrat en un an",
               'cout': "Environ 2 € par habitant et par an (hypothèse à débattre)",
@@ -72,14 +72,14 @@ note('inet-int-officiel-2020-troisieme', [
               'echeance': "Six mois",
               'cout': "Environ 700 000 € par an, partagés selon la population",
               'langage': "« Nous n’exportons pas notre modèle, nous prêtons des bras. »"}},
-    "La métropolisation est une tendance forte, que ni une loi ni un discours n’inverseront. Elle n’est pas une fatalité dans ses effets. La métropole a intérêt à voir ses voisins réussir, parce qu’elle partage avec eux ses salariés, ses ressources et son cadre de vie. Les contrats de réciprocité sont la première étape, car ils obligent chacun à dire ce qu’il attend et ce qu’il apporte.",
+    "La métropolisation est une tendance forte, que ni une loi ni un discours n’inverseront. Elle n’est pas une fatalité dans ses effets. La densité ne fait d’ailleurs pas tout, puisque la doubler ne relève la productivité que de 2 à 3 %, d’après les travaux de Combes et al. (2012). La métropole a intérêt à voir ses voisins réussir, parce qu’elle partage avec eux ses salariés, ses ressources et son cadre de vie. Les contrats de réciprocité sont la première étape, car ils obligent chacun à dire ce qu’il attend et ce qu’il apporte.",
     'CALENDRIER',
     {'langage': [
         "La métropole n’est pas une forteresse, c’est un réseau.",
         "La concentration crée de la richesse ; la coopération la partage.",
         "Il n’y a pas de territoire sans ressource, il y a des ressources que l’on n’a pas encore vues.",
         "Nous ne demandons pas la solidarité, nous proposons la réciprocité."]},
-], ['CombesDurantonGobillonPugaRoux2012', 'INSEE2022PIBRegionaux', 'Davezies2012', 'Moretti2010'])
+], ['CombesDurantonGobillonPugaRoux2012', 'INSEE2022PIBRegionaux', 'Davezies2012', 'Moretti2010', 'INSEE2021Territoires', 'CourComptes2026Reindustrialisation', 'OECP2026'])
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -98,7 +98,7 @@ note('inet-int-officiel-2021-troisieme', [
     (2, "Des raisons de réindustrialiser que la relocalisation ne couvre pas"),
     "Le document 2 calme les attentes : en 2020, les projets industriels ont augmenté de 28 %, mais les relocalisations sont restées « anecdotiques ».",
     (3, "Protéger quelques productions, en créer beaucoup d’autres"),
-    "Olivier Lluansi, dans le document 3, refuse d’opposer les deux termes. L’industrie sert des objectifs. La souveraineté justifie de fabriquer en Europe des médicaments ou des composants électroniques dont la rupture serait grave, même s’ils coûtent plus cher. Pour le reste, rapatrier une production partie à cause de ses coûts n’a guère de sens. Mieux vaut attirer celles qui naissent, batteries, équipements de décarbonation ou matériel médical. Le document 1 désigne d’ailleurs la transition écologique et le numérique comme les deux grands facteurs de changement.",
+    "Olivier Lluansi, dans le document 3, refuse d’opposer les deux termes. L’industrie sert des objectifs. La souveraineté justifie de fabriquer en Europe des médicaments ou des composants électroniques dont la rupture serait grave, même s’ils coûtent plus cher. Pour le reste, rapatrier une production partie à cause de ses coûts n’a guère de sens. Mieux vaut attirer celles qui naissent, batteries, équipements de décarbonation ou matériel médical. Pour les médicaments, 60 à 80 % des principes actifs sont fabriqués hors de l’Union, relève le Sénat (2023). Le document 1 désigne d’ailleurs la transition écologique et le numérique comme les deux grands facteurs de changement.",
     (3, "Redonner une base aux villes moyennes"),
     "Le même auteur évalue l’effort à 200 000 emplois et 20 milliards d’euros de valeur ajoutée, soit trois ou quatre usines moyennes dans chacune de nos 200 villes moyennes. L’objectif paraît ainsi à portée. Il suppose de répondre à ce que demandent les entreprises. Selon le document 2, deux projets sur trois utilisent des locaux existants et la rapidité décide du choix. La collectivité qui possède un bâtiment libre et répond en une semaine l’emporte sur celle qui offre un terrain nu et une subvention. Reste à savoir par où commencer.",
     (1, "Une stratégie d’agglomération : faire grandir, accueillir, former"),
@@ -145,14 +145,14 @@ note('inet-int-officiel-2021-troisieme', [
               'echeance': "Cartographie en un an, premier réseau en trois ans",
               'cout': "Études cofinancées, travaux payés par les économies réalisées",
               'langage': "« La chaleur que l’une rejette peut chauffer l’autre. »"}},
-    "Relocaliser répond à une inquiétude, réindustrialiser à un besoin. L’agglomération doit retenir le second objectif et réserver le premier à quelques productions pour lesquelles elle peut réunir des acheteurs. Son avantage n’est pas le montant de ses aides. Il tient à des bâtiments disponibles, à des métiers enseignés sur place et à une administration qui répond vite.",
+    "Relocaliser répond à une inquiétude, réindustrialiser à un besoin. L’industrie ne produit plus que 13,5 % de la valeur ajoutée française, selon l’INSEE (2026), et la marge de progression est grande. L’agglomération doit retenir le second objectif et réserver le premier à quelques productions pour lesquelles elle peut réunir des acheteurs. Son avantage n’est pas le montant de ses aides. Il tient à des bâtiments disponibles, à des métiers enseignés sur place et à une administration qui répond vite.",
     'CALENDRIER',
     {'langage': [
         "Nous ne ferons pas revenir l’industrie d’hier, nous installerons celle de demain.",
         "Avant de chercher des usines au loin, occupons-nous des nôtres.",
         "La souveraineté concerne quelques produits ; l’emploi industriel concerne tout le territoire.",
         "La vitesse de réponse est notre meilleure subvention."]},
-], ['LaFabrique2025Emploi', 'DGE2026Barometre', 'OCDE2026TiVA', 'CGCTL15112', 'Reglement2023MACF', 'Moretti2010'])
+], ['LaFabrique2025Emploi', 'DGE2026Barometre', 'OCDE2026TiVA', 'CGCTL15112', 'Reglement2023MACF', 'Moretti2010', 'Senat2023Medicaments', 'INSEE2026VABranche'])
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -167,19 +167,19 @@ note('inet-int-officiel-2022-troisieme', [
     (3, "Relocaliser et faire circuler la matière"),
     "Le document 1 plaide pour de petites unités de fabrication, liées aux ressources locales, et cite des installations d’énergie financées par les habitants. Le document 3 montre l’usine de Flins passée de l’assemblage de voitures neuves à leur réparation. Une même idée les réunit : l’emploi peut venir de l’entretien et du réemploi autant que de la production neuve. L’économie de ces modèles reste fragile. Seuls 9 % des ressources extraites reviennent dans la production, et recycler un téléphone ne rapporte presque rien. La réparation est plus intéressante que le recyclage, parce qu’elle conserve davantage de valeur et demande du travail sur place.",
     (3, "Se demander ce que l’on veut développer"),
-    "Le document 5 déplace la question. Il ne suffit pas de rendre plus propres les mêmes activités, il faut choisir celles que l’on veut voir grandir : santé, éducation, alimentation, culture. Ces services émettent peu, emploient beaucoup et ne se délocalisent pas. Cette approche rassure sans tout résoudre. Un territoire doit aussi vendre à l’extérieur pour payer ce qu’il achète, ce que l’auteur ne nie pas. L’équilibre entre les deux dépend de chaque lieu.",
+    "Le document 5 déplace la question. Il ne suffit pas de rendre plus propres les mêmes activités, il faut choisir celles que l’on veut voir grandir : santé, éducation, alimentation, culture. Ces services émettent peu, emploient beaucoup et ne se délocalisent pas. Cette approche rassure sans tout résoudre. Un territoire doit aussi vendre à l’extérieur pour payer ce qu’il achète, ce que l’auteur ne nie pas. L’équilibre entre les deux dépend de chaque lieu. Le verdissement crée aussi des postes, puisque les énergies renouvelables emploient déjà 1,8 million de personnes dans l’Union, d’après l’IRENA (2026).",
     (2, "Des conflits et des lourdeurs que l’on sous-estime"),
     "La transition locale échoue moins par manque d’idées que par défaut d’accord et de moyens humains.",
     (3, "Des habitants favorables, mais inégalement exposés"),
     "Dans le document 6, 84 % des Français voient dans la relocalisation un gage de coopération entre l’État, les collectivités et les entreprises, et un quart comptent d’abord sur les collectivités. Le document 7 met en garde contre cette apparente unanimité. L’écologie fait des perdants : le ménage qui dépend de sa voiture, l’agriculteur privé d’eau, le salarié d’une usine condamnée. Les ignorer prépare l’échec. Le document 4 donne un exemple d’arbitrage assumé. L’agglomération de Cholet a cessé d’autoriser de grandes zones commerciales en périphérie, au risque de mécontenter des propriétaires, pour ramener l’activité dans les centres.",
     (3, "Trop de programmes, trop peu de méthode"),
-    "Le document 8 exprime la lassitude des maires devant l’accumulation des appels à projets, dont les calendriers et les périmètres ne correspondent à aucun projet local. Les petites communes n’ont personne pour y répondre. La feuille de route du document 2, avec ses onze ambitions datées et chiffrées, indique une meilleure voie. Elle ne dit toutefois ni son coût ni ses résultats. Un bon programme local doit donc être court, chiffré et suivi.",
+    "Le document 8 exprime la lassitude des maires devant l’accumulation des appels à projets, dont les calendriers et les périmètres ne correspondent à aucun projet local. Les petites communes n’ont personne pour y répondre. La feuille de route du document 2, avec ses onze ambitions datées et chiffrées, indique une meilleure voie. Elle ne dit toutefois ni son coût ni ses résultats. Un bon programme local doit donc être court, chiffré et suivi, à l’image de l’objectif national qui impose de réduire de 50 % la consommation d’espaces naturels d’ici 2031 par rapport à la décennie précédente.",
     (1, "Un programme local concentré sur trois leviers"),
     "L’agglomération dispose du sol, de l’achat public et de la proximité. Elle doit y concentrer ses efforts.",
     (2, "Employer le sol et la commande publique"),
     "Ces deux leviers coûtent peu, et ils orientent les décisions des entreprises pour des décennies.",
     (3, "Développer sans s’étendre"),
-    "La loi impose de diviser par deux, entre 2021 et 2031, la consommation d’espaces naturels. Or 61 % de cette consommation a lieu dans des territoires sans tension immobilière, constate le ministère de la Transition écologique (2026). On y construit donc par habitude. Les zones d’activité offrent des réserves, bâtiments d’un seul niveau, parkings surdimensionnés, parcelles vides.",
+    "La loi impose de diviser par deux, entre 2021 et 2031, la consommation d’espaces naturels. Or 61 % de cette consommation a lieu dans des territoires sans tension immobilière, constate le ministère de la Transition écologique (2026a). On y construit donc par habitude. Les zones d’activité offrent des réserves, bâtiments d’un seul niveau, parkings surdimensionnés, parcelles vides.",
     {'prop': {'titre': "Accueillir toutes les activités nouvelles dans les zones existantes",
               'mesure': "Inventorier les parcelles et les toitures sous-utilisées, autoriser un étage supplémentaire, mutualiser les parkings et les équiper de panneaux solaires, et suspendre l’ouverture de zones nouvelles pendant six ans.",
               'pilote': "Services de l’urbanisme et du développement économique, réunis en une équipe",
@@ -218,14 +218,14 @@ note('inet-int-officiel-2022-troisieme', [
               'echeance': "Dès le prochain conseil",
               'cout': "5 % du programme",
               'langage': "« Une transition juste commence par une addition honnête. »"}},
-    "Développement et climat ne sont pas réconciliés par nature. Ils peuvent l’être par des choix : ne plus consommer de terres, acheter autrement, investir avec les habitants, prévenir ceux qui seront touchés. L’agglomération n’a pas besoin d’un programme de plus. Elle a besoin de cinq décisions qu’elle peut prendre seule et dont elle publiera chaque année les résultats.",
+    "Développement et climat ne sont pas réconciliés par nature. Ils peuvent l’être par des choix : ne plus consommer de terres, acheter autrement, investir avec les habitants, prévenir ceux qui seront touchés. Le temps presse, car il faudrait réduire les émissions françaises d’environ 5 % par an d’ici 2030, d’après le ministère de la Transition écologique (2026b). L’agglomération n’a pas besoin d’un programme de plus. Elle a besoin de cinq décisions qu’elle peut prendre seule et dont elle publiera chaque année les résultats.",
     'CALENDRIER',
     {'langage': [
         "Nous développerons le territoire à l’intérieur de ses limites.",
         "La réparation crée de l’emploi ici ; le remplacement en crée ailleurs.",
         "L’écologie divise quand on cache qui la paie.",
         "Cinq actions suivies valent mieux que cinquante annoncées."]},
-], ['Ecologie2026Artificialisation', 'OECP2026', 'I4CE2024Collectivites'])
+], ['Ecologie2026Artificialisation@a', 'OECP2026', 'I4CE2024Collectivites', 'IRENA2026Emplois', 'MTE2026Barometre@b'])
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -244,7 +244,7 @@ note('inet-int-officiel-2023-troisieme', [
     (2, "Des protections utiles, qui ont un prix"),
     "Ne pouvant attendre deux ans, les États ont protégé les ménages. Ils ont choisi des voies différentes.",
     (3, "Bloquer les prix ou aider les plus fragiles"),
-    "Le blocage des tarifs a contenu l’inflation en France, note le document 2. L’Espagne a combiné remises et hausse du revenu minimum, les Pays-Bas ont surtout aidé les travailleurs modestes, d’après le document 10. La première solution est rapide, mais elle aide aussi ceux qui n’en ont pas besoin et réduit l’incitation à économiser. La seconde coûte moins cher et suppose de connaître les revenus. Le document 9 montre que les services sociaux rencontrent un public nouveau, des salariés que les fichiers des allocataires ne repèrent pas.",
+    "Le blocage des tarifs a contenu l’inflation en France, note le document 2. L’Espagne a combiné remises et hausse du revenu minimum, les Pays-Bas ont surtout aidé les travailleurs modestes, d’après le document 10. La première solution est rapide, mais elle aide aussi ceux qui n’en ont pas besoin et réduit l’incitation à économiser. La seconde coûte moins cher et suppose de connaître les revenus. En France, la hausse des tarifs de l’électricité avait été limitée à 4 % en 2022, puis à 15 % en 2023, rappelle le ministère de la Transition écologique (2023). Le document 9 montre que les services sociaux rencontrent un public nouveau, des salariés que les fichiers des allocataires ne repèrent pas.",
     (3, "Laisser faire n’est pas une solution"),
     "Deux arguments plaident pour l’indulgence. L’inflation allégerait la dette publique et ne nuirait pas tant aux pauvres. Le document 11 répond au premier : la dette se renouvelle à des taux plus élevés, et l’avantage disparaît en quelques années. Le document 4 nuance le second. Les produits qui augmentent pèsent 28 % du budget des plus modestes contre 20 % pour les plus aisés, mais les bas salaires et les prestations suivent mieux les prix. L’effet dépend donc de l’indexation. Il reste que l’inflation brouille tous les calculs, ceux des entreprises comme les nôtres. On peut lutter contre elle ; il faut accepter que ce soit long, coûteux et incomplet.",
     (1, "Limiter à notre échelle les effets de l’inflation"),
@@ -255,7 +255,7 @@ note('inet-int-officiel-2023-troisieme', [
     "L’inflation française est revenue à 0,9 % en moyenne en 2025, puis elle a rebondi avec l’énergie, à 2,8 % en novembre 2026 selon l’INSEE (2026). Dans la zone euro, elle atteignait 4 % en octobre, d’après Eurostat (2026), et la Banque centrale européenne (2026) a porté son taux de dépôt à 2,75 % en décembre. Le bouclier tarifaire a bien fonctionné à court terme. Lemoine et al. (2024) estiment qu’il a réduit la hausse des prix de 2,2 points sur deux ans, pour un coût de 2,2 points de PIB. La Cour des comptes (2024) évalue la facture à 72 milliards d’euros avant recettes. L’État ne pourra pas le refaire à chaque crise.",
     "Le département est chargé de l’action sociale. Il peut repérer ceux que les aides nationales oublient, à condition de ne pas attendre qu’ils poussent la porte.",
     {'prop': {'titre': "Verser une aide d’urgence énergie automatique et temporaire",
-              'mesure': "Définir avec la caisse d’allocations familiales et les fournisseurs les ménages modestes chauffés au fioul, au gaz ou à l’électricité dans un logement mal isolé ; leur verser une aide forfaitaire dès que le prix de l’énergie augmente de plus de 15 % en six mois, sans dossier à remplir.",
+              'mesure': "Définir avec la caisse d’allocations familiales et les fournisseurs les ménages modestes chauffés au fioul, au gaz ou à l’électricité dans un logement mal isolé ; leur verser une aide forfaitaire dès que le prix de l’énergie augmente de plus de 15 % en six mois, sans dossier à remplir. Le chèque énergie prouve que l’envoi automatique fonctionne, 15,5 % seulement des chèques de 2023 étant restés inutilisés, d’après Amblard et Rolland (2026).",
               'pilote': "Direction des solidarités, avec le fonds de solidarité pour le logement",
               'echeance': "Convention de données en neuf mois",
               'cout': "Environ 3 M€ les années de crise, pour 15 000 ménages à 200 €",
@@ -271,7 +271,7 @@ note('inet-int-officiel-2023-troisieme', [
     (2, "Protéger le budget du département"),
     "Une collectivité ne peut emprunter pour ses dépenses courantes. Une hausse imprévue des prix se traduit donc par une baisse des services.",
     (3, "Acheter à l’avance et partager le risque"),
-    "En 2022, le prix payé pour l’énergie dépendait d’abord de la date de signature du contrat. Acheter la totalité de sa consommation en une fois, c’est parier. Les collectivités qui achètent par tranches lissent les hausses et les baisses. La même prudence vaut pour les chantiers. Un prix fermé pousse l’entreprise à prévoir une marge ou à abandonner le marché.",
+    "En 2022, le prix payé pour l’énergie dépendait d’abord de la date de signature du contrat. Acheter la totalité de sa consommation en une fois, c’est parier. Le 26 août 2022, l’électricité livrable en 2023 a coté 1 115 euros par mégawattheure, contre environ 50 euros début 2021, rappelle la Commission de régulation de l’énergie (2022). Les collectivités qui achètent par tranches lissent les hausses et les baisses. La même prudence vaut pour les chantiers. Un prix fermé pousse l’entreprise à prévoir une marge ou à abandonner le marché.",
     {'prop': {'titre': "Acheter l’énergie par tranches et indexer les marchés de travaux",
               'mesure': "Rejoindre un groupement d’achat, couvrir la consommation de trois ans en six à huit achats échelonnés, et inscrire dans chaque marché de plus de six mois une clause de révision fondée sur des indices publics, à la hausse comme à la baisse.",
               'pilote': "Direction de la commande publique et syndicat d’énergie",
@@ -292,14 +292,14 @@ note('inet-int-officiel-2023-troisieme', [
               'echeance': "Rentrée suivante",
               'cout': "Manque à gagner limité, compensé par les tranches supérieures",
               'langage': "« De petites hausses prévues valent mieux qu’un grand rattrapage. »"}},
-    "Il est donc possible de lutter contre l’inflation. La banque centrale y parvient avec du retard, l’État l’atténue avec de l’argent, et aucun des deux n’efface un choc venu de l’extérieur. Le département n’a pas de prise sur les prix, mais il en a sur ce qui les rend insupportables : un logement mal isolé, une aide qui arrive trop tard, un contrat signé au mauvais moment. La réserve de stabilisation est la première mesure à prendre, car elle finance les autres lorsque la crise survient.",
+    "Il est donc possible de lutter contre l’inflation. La banque centrale y parvient avec du retard, l’État l’atténue avec de l’argent, 72 milliards d’euros selon la Cour des comptes (2024), et aucun des deux n’efface un choc venu de l’extérieur. Le département n’a pas de prise sur les prix, mais il en a sur ce qui les rend insupportables : un logement mal isolé, une aide qui arrive trop tard, un contrat signé au mauvais moment. La réserve de stabilisation est la première mesure à prendre, car elle finance les autres lorsque la crise survient.",
     'CALENDRIER',
     {'langage': [
         "L’inflation se combat à Francfort, ses effets se combattent ici.",
         "Bloquer tous les prix coûte cher et aide aussi ceux qui n’en ont pas besoin.",
         "La meilleure aide à l’énergie est celle dont on n’a plus besoin l’hiver suivant.",
         "Nous préparons la prochaine crise pendant que celle-ci s’éloigne."]},
-], ['INSEE2026IPCNovDef', 'Eurostat2026IPCHOct', 'BCE2026Decisions1217', 'LemoinePetronevichZhutova2024', 'CourDesComptes2024Energie'])
+], ['INSEE2026IPCNovDef', 'Eurostat2026IPCHOct', 'BCE2026Decisions1217', 'LemoinePetronevichZhutova2024', 'CourDesComptes2024Energie', 'MTE2023Bouclier', 'AmblardRolland2026', 'CRE2022PrixTerme'])
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -320,7 +320,7 @@ note('inet-int-officiel-2024-troisieme', [
     (3, "Les retraités, une source de revenu"),
     "Le document 4 renverse la perspective. Les revenus qu’un territoire tire de ses exportations n’en représentent qu’un cinquième environ. Les pensions, les salaires gagnés ailleurs et le tourisme en apportent 40 %. Un département âgé reçoit donc chaque mois un revenu régulier, insensible aux crises industrielles. Le document 3 précise la condition : il faut que cet argent soit dépensé sur place. Sans commerces ni services, il repart vers la ville voisine ou vers la vente en ligne.",
     (3, "Des emplois à créer, des illusions à éviter"),
-    "La « silver économie » du document 6 répond à des besoins réels, l’aide à domicile, l’adaptation des logements, la prévention. Elle crée des emplois qui ne se délocalisent pas, mais souvent à temps partiel et mal payés. L’attraction d’habitants nourrit plus de doutes. Le document 9 mise sur le télétravail et la double résidence. Les experts du document 1 tempèrent : les départs des métropoles ne renverseront pas les équilibres. Si tous les départements ruraux se disputent les mêmes familles, la plupart perdront. Mieux vaut donc réussir avec les habitants que l’on a, sans renoncer à en accueillir d’autres.",
+    "La « silver économie » du document 6 répond à des besoins réels, l’aide à domicile, l’adaptation des logements, la prévention. Elle crée des emplois qui ne se délocalisent pas, mais souvent à temps partiel et mal payés. Le besoin est certain, car le nombre de seniors en perte d’autonomie approcherait 2,8 millions en 2050, soit 738 000 de plus qu’aujourd’hui, d’après la DREES (2025). L’attraction d’habitants nourrit plus de doutes. Le document 9 mise sur le télétravail et la double résidence. Les experts du document 1 tempèrent : les départs des métropoles ne renverseront pas les équilibres. Si tous les départements ruraux se disputent les mêmes familles, la plupart perdront. Mieux vaut donc réussir avec les habitants que l’on a, sans renoncer à en accueillir d’autres.",
     (1, "S’adapter au vieillissement et en tirer parti"),
     "Le tournant démographique n’est plus une projection. Il oblige à revoir nos équipements, nos métiers et notre façon d’accueillir.",
     (2, "Planifier pour la population que nous aurons"),
@@ -352,7 +352,7 @@ note('inet-int-officiel-2024-troisieme', [
               'cout': "Environ 2 € par heure d’intervention (hypothèse), en partie couvert par la branche autonomie",
               'langage': "« On ne vieillit bien chez soi que si celle qui nous aide vit bien de son métier. »"}},
     (3, "Prolonger les carrières et accueillir utilement"),
-    "Les collectivités sont de gros employeurs, et leurs agents vieillissent aussi. Le document 7 recommande de prévenir l’usure plutôt que d’organiser les départs. Pour l’accueil, le département gagnera à cibler les personnes qu’il peut convaincre, en offrant ce qui décide une installation, un emploi pour les deux conjoints, une garde d’enfant et un logement.",
+    "Les collectivités sont de gros employeurs, et leurs agents vieillissent aussi. Or 42,4 % seulement des Français de 60 à 64 ans occupent un emploi, relève le Sénat (2025). Le document 7 recommande de prévenir l’usure plutôt que d’organiser les départs. Pour l’accueil, le département gagnera à cibler les personnes qu’il peut convaincre, en offrant ce qui décide une installation, un emploi pour les deux conjoints, une garde d’enfant et un logement.",
     {'prop': {'titre': "Préparer dès 50 ans la seconde partie de carrière des agents",
               'mesure': "Proposer à chaque agent un entretien, une formation et un poste adapté avant l’inaptitude ; recourir au tutorat pour transmettre les savoirs ; partager les offres de reconversion avec les autres collectivités.",
               'pilote': "Direction des ressources humaines et centre de gestion",
@@ -365,41 +365,41 @@ note('inet-int-officiel-2024-troisieme', [
               'echeance': "Ouverture en neuf mois",
               'cout': "Trois postes et vingt logements réservés",
               'langage': "« Nous ne cherchons pas des habitants, nous cherchons la personne qui nous manque. »"}},
-    "La démographie n’est pas un destin, mais elle a une grande inertie. Un département rural ne retrouvera pas sa population d’hier. Il peut rester un lieu où l’on vit bien et où l’on travaille, s’il ajuste ses équipements à temps et s’il fait de l’accompagnement du grand âge une activité reconnue. La priorité est d’adopter un scénario commun, car aucune autre décision ne sera cohérente sans lui.",
+    "La démographie n’est pas un destin, mais elle a une grande inertie. Un département rural ne retrouvera pas sa population d’hier, d’autant que le Conseil d’orientation des retraites (2026) retient désormais une fécondité de 1,45 enfant par femme à partir de 2028. Il peut rester un lieu où l’on vit bien et où l’on travaille, s’il ajuste ses équipements à temps et s’il fait de l’accompagnement du grand âge une activité reconnue. La priorité est d’adopter un scénario commun, car aucune autre décision ne sera cohérente sans lui.",
     'CALENDRIER',
     {'langage': [
         "Nous préparons le département que nous aurons, pas celui que nous avons eu.",
         "Les retraités ne sont pas une charge : ils font vivre nos commerces et nos services.",
         "Fermer un bâtiment n’est acceptable que si un service meilleur ouvre à côté.",
         "Attirer, oui ; mais d’abord retenir et bien traiter ceux qui sont là."]},
-], ['INSEE2026Bilan'])
+], ['INSEE2026Bilan', 'DREES2025Autonomie', 'Senat2025Seniors', 'COR2026'])
 
 
 # ---------------------------------------------------------------------------------------------------
 # Troisième concours 2025 : l'intelligence artificielle, évolution ou révolution pour les territoires ?
 # ---------------------------------------------------------------------------------------------------
 note('inet-int-officiel-2025-troisieme', [
-    "L’intelligence artificielle désigne l’ensemble des techniques qui permettent à des machines de reproduire des capacités humaines, comme reconnaître une image, traduire ou rédiger. Elle existe depuis les années 1950, mais l’abondance des données et la puissance de calcul en ont fait en quelques années un outil quotidien. Évolution ou révolution ? Une évolution prolonge ce qui existait, une révolution change l’organisation de la production, comme la machine à vapeur ou l’électricité. Pour les territoires, la question est concrète. Cette technique va-t-elle renforcer les grandes villes, qui ont les ingénieurs, ou donner à une petite entreprise rurale des moyens qu’elle n’a jamais eus ? La présente note, destinée à la direction générale d’une région, montre d’abord que la révolution est possible, mais qu’elle n’est ni acquise ni également répartie. Elle propose ensuite de concentrer l’action publique sur la diffusion des usages, plutôt que sur la course aux champions.",
+    "L’intelligence artificielle désigne l’ensemble des techniques qui permettent à des machines de reproduire des capacités humaines, comme reconnaître une image, traduire ou rédiger. Elle existe depuis les années 1950, mais l’abondance des données et la puissance de calcul en ont fait en quelques années un outil quotidien, que 18 % des entreprises françaises utilisaient en 2025, trois fois plus qu’en 2023, d’après l’INSEE (2026b). Évolution ou révolution ? Une évolution prolonge ce qui existait, une révolution change l’organisation de la production, comme la machine à vapeur ou l’électricité. Pour les territoires, la question est concrète. Cette technique va-t-elle renforcer les grandes villes, qui ont les ingénieurs, ou donner à une petite entreprise rurale des moyens qu’elle n’a jamais eus ? La présente note, destinée à la direction générale d’une région, montre d’abord que la révolution est possible, mais qu’elle n’est ni acquise ni également répartie. Elle propose ensuite de concentrer l’action publique sur la diffusion des usages, plutôt que sur la course aux champions.",
     (1, "Une technique à portée révolutionnaire, des effets encore modestes et inégaux"),
     "Le dossier mêle enthousiasme et prudence. L’analyse économique du document 6 aide à les départager.",
     (2, "Une promesse sérieuse, une réalité en retard"),
     "Les gains sont prouvés dans certaines tâches, ils ne se voient pas encore dans l’économie entière.",
     (3, "Des gains nets sur des tâches précises"),
-    "Le document 6 relève que l’outil augmente la productivité des salariés, surtout des moins expérimentés, qui rattrapent leurs collègues. Le document 3 en donne un exemple dans l’assurance, où il traite les dossiers simples et libère du temps pour les autres. Le document 5 cite la régulation des feux de circulation à Pittsburgh, qui a réduit les temps de trajet d’un quart. L’effet peut donc être rapide là où les données sont bonnes et la tâche bien définie.",
+    "Le document 6 relève que l’outil augmente la productivité des salariés, surtout des moins expérimentés, qui rattrapent leurs collègues. Le document 3 en donne un exemple dans l’assurance, où il traite les dossiers simples et libère du temps pour les autres. Le document 5 cite la régulation des feux de circulation à Pittsburgh, qui a réduit les temps de trajet d’un quart. L’effet peut donc être rapide là où les données sont bonnes et la tâche bien définie. Dans un centre d’appels, Brynjolfsson et al. (2025) ont mesuré 14 % de demandes résolues en plus par heure.",
     (3, "Une diffusion lente et concentrée"),
     "Au niveau des entreprises, les effets restent faibles, constate le document 6, parce que l’adoption est limitée et concerne surtout les grandes. C’est habituel. L’électricité a mis des décennies à transformer les usines, car il a fallu les réorganiser. La révolution se produit lorsque l’on change la façon de travailler, et non lorsque l’on achète la machine. Le document 1 décrivait déjà en 2018 la difficulté française à passer de la recherche aux applications.",
     (2, "Des risques d’exclusion et de dépendance pour les territoires"),
     "Laissée à elle-même, l’intelligence artificielle suivrait la carte des métropoles et des grandes entreprises.",
     (3, "Des emplois exposés, des acteurs dominants"),
-    "Contrairement aux vagues précédentes, celle-ci touche des métiers qualifiés, écriture, comptabilité ou droit, rappelle le document 6. Les villes moyennes, où les emplois administratifs pèsent lourd, sont donc concernées, sans qu’on puisse encore dire si ces emplois disparaîtront ou changeront. S’y ajoute la concentration du marché. Entraîner un grand modèle coûte si cher que quelques entreprises américaines dominent, et le document 2 conseille de ne pas les imiter. Le risque est de payer longtemps un loyer à des fournisseurs lointains.",
+    "Contrairement aux vagues précédentes, celle-ci touche des métiers qualifiés, écriture, comptabilité ou droit, rappelle le document 6. Les villes moyennes, où les emplois administratifs pèsent lourd, sont donc concernées, sans qu’on puisse encore dire si ces emplois disparaîtront ou changeront. S’y ajoute la concentration du marché. Entraîner un grand modèle coûte si cher que quelques entreprises américaines dominent, et le document 2 conseille de ne pas les imiter. L’Autorité de la concurrence (2024) a relevé les mêmes barrières, l’accès aux processeurs, aux données et à l’informatique en nuage. Les écarts d’usage sont déjà nets, avec 58 % d’utilisateurs parmi les entreprises d’au moins 250 salariés en 2025, quatre fois plus que parmi celles de moins de cinquante. Le risque est de payer longtemps un loyer à des fournisseurs lointains.",
     (3, "Un rôle propre pour les collectivités"),
-    "Le document 2 propose de jouer sur nos points forts, l’eau, l’énergie, les déchets et la construction. Ces métiers sont ceux des services publics locaux, et leurs données nous appartiennent. Le document 4 montre un département qui expérimente pour les secours, la santé et l’accueil, et qui ouvre une maison dédiée au public. Le règlement européen du document 7 donne enfin un cadre : plus un usage peut nuire aux droits des personnes, plus les obligations sont fortes. Le document 3 insiste sur la garantie humaine. Ces règles sont une contrainte, elles sont aussi une protection pour les élus. Une révolution utile aux territoires dépend donc de ce que nous en ferons.",
+    "Le document 2 propose de jouer sur nos points forts, l’eau, l’énergie, les déchets et la construction. Ces métiers sont ceux des services publics locaux, et leurs données nous appartiennent. Le document 4 montre un département qui expérimente pour les secours, la santé et l’accueil, et qui ouvre une maison dédiée au public. Le règlement européen du document 7 donne enfin un cadre : plus un usage peut nuire aux droits des personnes, plus les obligations sont fortes. L’enjeu énergétique est également local, la consommation mondiale des centres de données devant passer de 415 térawattheures en 2024 à 945 en 2030, d’après l’OCDE (2026). Le document 3 insiste sur la garantie humaine. Ces règles sont une contrainte, elles sont aussi une protection pour les élus. Une révolution utile aux territoires dépend donc de ce que nous en ferons.",
     (1, "Diffuser les usages, garder la maîtrise"),
     "Depuis 2025, l’usage s’est généralisé plus vite que les gains. L’action régionale doit porter sur cet écart.",
     (2, "Aider les petites entreprises et les salariés à s’en servir"),
     "L’argent public est mieux employé à répandre des outils existants qu’à en financer de nouveaux.",
     (3, "Passer de l’essai à l’usage"),
-    "L’OCDE (2026) observe que 60 à 75 % des adultes utilisent déjà des outils génératifs dans la plupart des grands pays, mais que moins d’une personne sur dix s’en sert chaque jour au travail. Elle attend un gain de productivité de 0,2 à 0,6 point par an, ce qui serait considérable pour des économies à faible croissance. En France, l’investissement numérique n’a contribué que pour 0,1 point à la croissance de 2025, contre 0,7 aux États-Unis, selon l’INSEE (2026). Brynjolfsson et al. (2025) ont suivi plus de cinq mille conseillers clientèle. L’assistant a augmenté le nombre de demandes résolues de 14 % en moyenne, et de plus d’un tiers chez les débutants. L’outil peut donc aider les entreprises qui peinent à recruter des salariés expérimentés.",
+    "L’OCDE (2026) observe que 60 à 75 % des adultes utilisent déjà des outils génératifs dans la plupart des grands pays, mais que moins d’une personne sur dix s’en sert chaque jour au travail. Elle attend un gain de productivité de 0,2 à 0,6 point par an, ce qui serait considérable pour des économies à faible croissance. En France, l’investissement numérique n’a contribué que pour 0,1 point à la croissance de 2025, contre 0,7 aux États-Unis, selon l’INSEE (2026a). Brynjolfsson et al. (2025) ont suivi plus de cinq mille conseillers clientèle. L’assistant a augmenté le nombre de demandes résolues de 14 % en moyenne, et de plus d’un tiers chez les débutants. L’outil peut donc aider les entreprises qui peinent à recruter des salariés expérimentés.",
     {'prop': {'titre': "Envoyer des conseillers dans deux mille petites entreprises en trois ans",
               'mesure': "Former cinquante conseillers des chambres consulaires ; choisir avec chaque entreprise une seule tâche à améliorer (devis, stock, maintenance, relation client), l’équiper d’un outil simple et mesurer le temps gagné après six mois.",
               'pilote': "Région, avec les chambres consulaires et Bpifrance",
@@ -433,16 +433,16 @@ note('inet-int-officiel-2025-troisieme', [
     (3, "Poser des conditions à l’accueil des centres de données"),
     "La consommation mondiale d’électricité des centres de données passerait de 415 térawattheures en 2024 à 945 en 2030, toujours selon l’OCDE (2026). La France attire ces projets grâce à son électricité abondante et peu carbonée. Ils occupent de grands terrains, demandent un raccordement puissant et créent peu d’emplois une fois construits. Un territoire ne devrait donc pas les accepter sans contrepartie.",
     {'prop': {'titre': "Adopter une charte d’accueil des centres de données",
-              'mesure': "Réserver ces projets à des friches proches du réseau électrique ; exiger la récupération de la chaleur pour des logements ou des serres, un refroidissement économe en eau, et une part de la puissance de calcul réservée aux laboratoires et aux entreprises de la région.",
+              'mesure': "Réserver ces projets à des friches proches du réseau électrique ; exiger la récupération de la chaleur pour des logements ou des serres, un refroidissement économe en eau, et une part de la puissance de calcul réservée aux laboratoires et aux entreprises de la région. Le marché s’y prête, puisque la puissance installée en France a augmenté de 33 % en 2024, selon Knight Frank (2026).",
               'pilote': "Région et intercommunalités, avec le gestionnaire du réseau électrique",
               'echeance': "Vote dans l’année",
               'cout': "Nul",
               'langage': "« Nous accueillons les centres de données qui nous rendent quelque chose. »"}},
-    "L’intelligence artificielle est une évolution dans ses techniques et peut devenir une révolution par ses usages. Elle ne le sera pour les territoires que si les petites entreprises, les salariés et les services publics s’en saisissent. La région n’a pas à produire son propre modèle. Elle doit envoyer des conseillers, former, acheter en commun et fixer des règles. Le programme de conseil aux petites entreprises passe en premier, car il donnera des résultats mesurables en moins d’un an.",
+    "L’intelligence artificielle est une évolution dans ses techniques et peut devenir une révolution par ses usages. Elle ne le sera pour les territoires que si les petites entreprises, les salariés et les services publics s’en saisissent. L’INSEE (2026a) n’évalue encore qu’à 0,1 point environ la contribution de l’investissement numérique à la croissance française en 2025. La région n’a pas à produire son propre modèle. Elle doit envoyer des conseillers, former, acheter en commun et fixer des règles. Le programme de conseil aux petites entreprises passe en premier, car il donnera des résultats mesurables en moins d’un an.",
     'CALENDRIER',
     {'langage': [
         "La révolution n’est pas dans la machine, elle est dans la façon de travailler.",
         "Nous préférons deux mille petites entreprises équipées à un champion hypothétique.",
         "Aucun habitant ne sera jugé par une machine sans pouvoir parler à un agent.",
         "Nos données et notre électricité ont un prix : discutons-en les conditions."]},
-], ['OCDE2026IA', 'INSEE2026IA', 'BrynjolfssonLiRaymond2025', 'AdlC2024IA'])
+], ['OCDE2026IA', 'INSEE2026IA@a', 'BrynjolfssonLiRaymond2025', 'AdlC2024IA', 'INSEE2026TIC@b', 'KnightFrankBilan2026'])

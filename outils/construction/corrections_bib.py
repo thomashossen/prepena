@@ -3173,6 +3173,7 @@ def fusionner_cles(t, bib):
     """Remplace les clefs en double dans un texte LaTeX ; retire l'article devant une citation devenue personnelle."""
     if '\\cite' not in t:
         return t
+    t = t.replace("l'\\cite{ANCT2025TerritoiresIndustrie}", 'la \\cite{ANCT2025TerritoiresIndustrie}')
     import accords_cites as ac
 
     def un(m):
@@ -5557,6 +5558,13 @@ NOUVELLES.update({
 CLES_FUSIONNEES.update({'Directive2022SalairesMinimaux': 'Directive2022Salaires', 'UE2022Reglement720': 'UE2022Verticaux',
                         'CE1998Conversion': 'UE1998Conversion', 'Reglement2022Energie': 'ReglementUE2022Energie'})
 
+# même adresse sous deux clefs (22 décembre 2026)
+CLES_FUSIONNEES.update({'ANCT2025TerritoiresIndustrie': 'DGE2025TerritoiresIndustrie', 'BDF2026EpargneT4': 'BDF2026Epargne4T',
+                        'BM2026CMO': 'BanqueMondiale2026CMO', 'BM2026Classification': 'BanqueMondiale2026Classification',
+                        'DGT2024': 'DGFiP2026Micro', 'Eurostat2022Inflation': 'Eurostat2022IPCHOct', 'FMI2026SBC': 'LaevenValencia2026',
+                        'GroupeExpertsSmic2025': 'GroupeExpertsSMIC2025', 'INSEE2025Etrangers': 'INSEE2025IP2076',
+                        'ISDAKeyTrends2024': 'ISDAOTC2024', 'OCDE2026Reconfiguration': 'KeebleKohliWebb2026'})
+
 # notices juridiques du cours (21 décembre 2026) : auteur « Légifrance » ou « Union européenne », titre complet
 _appliquer_avant_juridique = appliquer
 
@@ -6499,7 +6507,6 @@ NOUVELLES.update({   # corrigés FPH 2025 et 2026 : directeur d'hôpital et D3S 
     'Artus2017Rigide': {'type': 'misc', 'author': 'Artus, Patrick', 'year': '2017', 'title': 'Il faut arrêter de dire que le marché du travail est rigide en France', 'howpublished': 'Natixis, Flash Économie, n° 481, 13 avril 2017'},
     'BaakliniNguyen2026': {'type': 'misc', 'author': 'Baaklini, Nicolas and Nguyen, Tu Duyen', 'year': '2026', 'title': 'Marché du travail : quelles marges pour retrouver le chemin du plein emploi ?', 'howpublished': 'Direction générale du Trésor, Trésor-Éco, n° 404', 'note': '\\url{https://www.tresor.economie.gouv.fr/Articles/2026/09/24/marche-du-travail-quelles-marges-pour-retrouver-le-chemin-du-plein-emploi}'},
     'BozioWasmer2026': {'type': 'misc', 'author': 'Bozio, Antoine and Wasmer, Étienne', 'year': '2026', 'title': 'Quelles stratégies pour l’emploi et les salaires ?', 'howpublished': 'Les notes du Conseil d’analyse économique, n° 91', 'note': '\\url{https://cae-eco.fr/static/pdf/CAE091_Strategie-emploi-salaires_260616.pdf}'},
-    'INSEE2026ChomageT3': {'type': 'misc', 'author': '{INSEE}', 'year': '2026', 'title': 'Au troisième trimestre 2026, le taux de chômage s’établit à 8,2 %, en hausse de 0,4 point sur un an', 'howpublished': 'Informations rapides, n° 270, 10 novembre 2026', 'note': '\\url{https://www.insee.fr/fr/statistiques/9118603}'},
     # --- épargne
     'CarroyThubin2025': {'type': 'misc', 'author': 'Carroy, Alice and Thubin, Camille', 'year': '2025', 'title': 'Dans quelle mesure les revenus financiers ont-ils soutenu le taux d’épargne en France ?', 'howpublished': 'Banque de France, Bloc-notes Éco, n° 397, 21 mars 2025', 'note': '\\url{https://www.banque-france.fr/fr/publications-et-statistiques/publications/dans-quelle-mesure-les-revenus-financiers-ont-ils-soutenu-le-taux-depargne-en-france}'},
     'BDF2024Reglementee': {'type': 'misc', 'author': '{Banque de France}', 'year': '2024', 'title': 'L’épargne réglementée : rapport annuel 2023', 'note': '\\url{https://www.banque-france.fr/fr/publications-et-statistiques/publications/rapport-sur-lepargne-reglementee-2023}'},
@@ -6573,6 +6580,9 @@ NOUVELLES.update({
     'BCE2023InflationMenages': {'type': 'misc', 'author': '{Banque centrale européenne}', 'year': '2023', 'title': 'The impact of the recent inflation surge across households', 'howpublished': 'Economic Bulletin, n° 3', 'note': '\\url{https://www.ecb.europa.eu/press/economic-bulletin/articles/2023/html/ecb.ebart202303_02~037515ed7d.en.html}'},
     'BCE2025Inegalites': {'type': 'misc', 'author': '{Banque centrale européenne}', 'year': '2025', 'title': 'The 2021-23 high inflation episode and inequality: insights from the Consumer Expectations Survey', 'howpublished': 'Economic Bulletin, n° 7', 'note': '\\url{https://www.ecb.europa.eu/press/economic-bulletin/articles/2025/html/ecb.ebart202507_01~8ded506fa3.en.html}'},
     'FIPECO2026ComptesEtat': {'type': 'misc', 'author': '{FIPECO}', 'year': '2026', 'title': 'La comptabilité générale de l’État', 'note': '\\url{https://fipeco.fr/fiche/La-comptabilit%C3%A9-g%C3%A9n%C3%A9rale-de-lEtat}'},
+    'UE2006TVA': {'type': 'misc', 'author': '{Conseil de l’Union européenne}', 'year': '2006', 'title': 'Directive 2006/112/CE du 28 novembre 2006 relative au système commun de taxe sur la valeur ajoutée, version consolidée du 14 avril 2025', 'note': '\\url{https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02006L0112-20250414}'},
+    'DirBudget2026Plafonds': {'type': 'misc', 'author': '{Direction du budget}', 'year': '2026', 'title': 'Plafonds de dépenses du projet de loi de finances pour 2027', 'note': '\\url{https://www.budget.gouv.fr/documentation/file-download/33381}'},
+    'Bundeskartellamt2018Seuil': {'type': 'misc', 'author': '{Bundeskartellamt}', 'year': '2018', 'title': 'Joint Guidance on New Transaction Value Threshold in German and Austrian Merger Control Submitted for Public Consultation', 'note': '\\url{https://www.bundeskartellamt.de/SharedDocs/Meldung/EN/Pressemitteilungen/2018/14_05_2018_TAW.html}'},
     'DirBudget2026Comptes': {'type': 'misc', 'author': '{Direction du budget}', 'year': '2026', 'title': 'Comptes de l’État 2025', 'note': '\\url{https://www.budget.gouv.fr/reperes/comptes_etat/articles/comptes-letat-2025}'},
     'HCFP2024Avis5': {'type': 'misc', 'author': '{Haut Conseil des finances publiques}', 'year': '2024', 'title': 'Avis n° HCFP-2024-5 relatif au projet de loi de finances de fin de gestion pour 2024', 'note': '\\url{https://www.hcfp.fr/sites/default/files/2024-11/Avis%20n%C2%B02024%20%E2%80%93%205%20PLFG%202024.pdf}'},
     'Senat2024Degradation': {'type': 'misc', 'author': '{Sénat}', 'year': '2024', 'title': 'Dégradation des finances publiques depuis 2023 : une irresponsabilité budgétaire assumée, un Parlement ignoré', 'howpublished': 'rapport d’information n° 153 (2024-2025), 19 novembre 2024', 'note': '\\url{https://www.senat.fr/rap/r24-153/r24-153_mono.html}'},
@@ -6593,4 +6603,17 @@ NOUVELLES.update({
     'AssuranceMaladie2026Bilan': {'type': 'misc', 'author': '{Assurance Maladie}', 'year': '2026',
         'title': 'Risques professionnels : les principaux chiffres de la branche AT/MP en 2025', 'howpublished': 'Communiqué du 13 octobre 2026',
         'note': '\\url{https://www.assurance-maladie.ameli.fr/presse/2026-10-13-cp-sinistralite-2025}'},
+})
+
+# Séries des figures des chapitres 4 et 6 (22 décembre 2026) : pages et données lues en ligne le jour même
+NOUVELLES.update({
+    'BCE2026TauxDirecteurs': {'type': 'misc', 'author': '{Banque centrale européenne}', 'year': '2026',
+        'title': 'Official interest rates', 'howpublished': 'Statistiques, taux directeurs depuis 1999',
+        'note': '\\url{https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html}'},
+    'BanqueMondiale2026Seuil': {'type': 'misc', 'author': '{Banque mondiale}', 'year': '2026',
+        'title': 'Poverty headcount ratio at \\$3.00 a day (2021 PPP) (% of population), World Development Indicators', 'howpublished': 'Base de données, mise à jour du 11 novembre 2026',
+        'note': '\\url{https://data.worldbank.org/indicator/SI.POV.DDAY}'},
+    'BanqueMondiale2026Envois': {'type': 'misc', 'author': '{Banque mondiale}', 'year': '2026',
+        'title': 'Personal remittances, received (current US\\$), Low \\& middle income, World Development Indicators', 'howpublished': 'Base de données, mise à jour du 8 octobre 2026',
+        'note': '\\url{https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT?locations=XO}'},
 })

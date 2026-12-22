@@ -23,7 +23,7 @@ note('inet-int-officiel-2020', [
     (2, "Des mesures plus nombreuses et plus politiques"),
     "La crise de 2008 a ouvert le mouvement, que la rivalité entre grandes puissances a ensuite accéléré.",
     (3, "Des droits de douane transformés en moyen de pression"),
-    "Le document 5 montre à quoi sert la menace américaine. Elle répond au déficit commercial avec l’Europe, mais aussi à la taxe française sur les services numériques, sans rapport avec l’automobile. Le droit de douane devient une monnaie d’échange. Le document 4 y voit une rupture : la politique « America first » remplace les règles par le rapport de force, et les États cherchent moins à gagner aux échanges qu’à priver leurs rivaux d’un avantage. Un pays isolé y est vulnérable. Le Royaume-Uni voulait reprendre le contrôle de son commerce en quittant l’Union ; il risque de devoir s’aligner sur les normes américaines ou chinoises.",
+    "Le document 5 montre à quoi sert la menace américaine. Elle répond au déficit commercial avec l’Europe, mais aussi à la taxe française sur les services numériques, sans rapport avec l’automobile. Le droit de douane devient une monnaie d’échange. Le document 4 y voit une rupture : la politique « America first » remplace les règles par le rapport de force, et les États cherchent moins à gagner aux échanges qu’à priver leurs rivaux d’un avantage. Un pays isolé y est vulnérable. Le Royaume-Uni voulait reprendre le contrôle de son commerce en quittant l’Union ; il risque de devoir s’aligner sur les normes américaines ou chinoises. L’Office for Budget Responsibility (2024) table sur une baisse d’environ 15 % de l’intensité de ses échanges à long terme.",
     (3, "Des barrières surtout invisibles"),
     "Les droits de douane ne forment que la partie visible. Le document 2 relève qu’ils représentaient 16 % des mesures protectionnistes en 2018, contre 8 % en 2009. Le reste passe par des subventions, des règles d’achat public ou des normes, plus difficiles à contester devant l’Organisation mondiale du commerce. Cette discrétion explique que l’on puisse parler à la fois d’un essor du protectionnisme et d’une poursuite des échanges. L’organisation prévoyait encore, pour 2020, une hausse de 2,7 % du commerce mondial de marchandises.",
     (2, "Une protection coûteuse, une dépendance bien réelle"),
@@ -77,7 +77,7 @@ note('inet-int-officiel-2020', [
               'echeance': "Deux bassins pilotes dans l’année, puis généralisation",
               'cout': "Redéploiement de crédits du programme régional de formation",
               'langage': "« Ce sont les salariés qu’il faut protéger, davantage que les produits. »"}},
-    "Le protectionnisme est donc de retour, dans les discours et dans les règles, mais il n’a pas refermé les économies et il se paie surtout chez soi. Pour une région, la bonne réponse n’est pas de réclamer des barrières qu’elle ne peut décider. Elle consiste à diminuer les dépendances les plus dangereuses, puis à accompagner les bassins et les salariés que l’ouverture fragilise. Si une seule mesure devait être retenue, ce serait la carte des dépendances, peu coûteuse et utile à toutes les autres.",
+    "Le protectionnisme est donc de retour, dans les discours et dans les règles, mais il n’a pas refermé les économies et il se paie surtout chez soi, à hauteur de 0,27 % du PIB pour les acheteurs américains dès 2018, d’après Fajgelbaum et al. (2020). Pour une région, la bonne réponse n’est pas de réclamer des barrières qu’elle ne peut décider. Elle consiste à diminuer les dépendances les plus dangereuses, puis à accompagner les bassins et les salariés que l’ouverture fragilise. Si une seule mesure devait être retenue, ce serait la carte des dépendances, peu coûteuse et utile à toutes les autres.",
     'CALENDRIER',
     {'langage': [
         "Le protectionnisme n’est pas une solution régionale ; réduire nos dépendances en est une.",
@@ -86,7 +86,7 @@ note('inet-int-officiel-2020', [
         "Les gains de l’ouverture sont nationaux, ses pertes sont locales : la solidarité doit aller vers les bassins touchés."]},
 ], ['YaleBudgetLab2025', 'Draghi2025Discours', 'GopinathNeiman2025', 'HufbauerLowry2012', 'OMC2026Perspectives', 'OCDE2026TiVA',
     'BusinessFrance2026Export', 'CGCTL15112', 'OECP2026', 'Reglement2023MACF', 'Malgouyres2017',
-    'CourComptes2026Reindustrialisation', 'DGE2025TerritoiresIndustrie'])
+    'CourComptes2026Reindustrialisation', 'DGE2025TerritoiresIndustrie', 'OBR2024Brexit', 'FajgelbaumEtAl2020'])
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -101,7 +101,7 @@ note('inet-int-officiel-2021', [
     (3, "Le PIB par habitant classe mal les territoires"),
     "Le document 6 en donne la preuve par l’exemple. L’Île-de-France est première pour le PIB par habitant et parmi les dernières pour l’indicateur de santé sociale, qui réunit le revenu, l’emploi, l’éducation, le logement, la santé et le lien social. La Bretagne et les Pays de la Loire font le chemin inverse. Les inégalités expliquent l’essentiel de l’écart. Le document 5 rappelle que la commission Stiglitz recommandait dès 2009 d’ajouter au PIB deux séries d’indicateurs, l’une sur le bien-être, l’autre sur la soutenabilité. L’indice écologique du document 6 en montre l’utilité, puisqu’il fait redescendre les deux régions de l’Ouest.",
     (3, "Tout indicateur traduit un choix"),
-    "Mesurer n’est pas neutre. Le document 1 distingue deux démarches : travailler « sur » un territoire, avec une grille fixée ailleurs, ou « avec » lui, en demandant aux habitants ce qui compte. La première permet de comparer, la seconde de décider. Les mesures déclaratives ont aussi leurs limites. Le document 5 note que les Français se disent moins satisfaits que leurs voisins à conditions de vie égales, ce qu’il relie à leur défiance envers les autres et les institutions. Une collectivité qui suivrait la seule note moyenne risquerait donc de mesurer une humeur nationale plus que l’effet de son action.",
+    "Mesurer n’est pas neutre. Le document 1 distingue deux démarches : travailler « sur » un territoire, avec une grille fixée ailleurs, ou « avec » lui, en demandant aux habitants ce qui compte. La première permet de comparer, la seconde de décider. Les mesures déclaratives ont aussi leurs limites. Le document 5 note que les Français se disent moins satisfaits que leurs voisins à conditions de vie égales, ce qu’il relie à leur défiance envers les autres et les institutions. Une collectivité qui suivrait la seule note moyenne risquerait donc de mesurer une humeur nationale plus que l’effet de son action. La moyenne varie d’ailleurs très peu, de 7,1 sur 10 en 2014 à 7,2 en 2024, d’après Duée et al. (2025).",
     (2, "Le lieu compte surtout lorsqu’il décline"),
     "La contradiction apparente entre une satisfaction homogène et une colère localisée disparaît dès que l’on raisonne en évolution.",
     (3, "Des conditions de vie avant la géographie"),
@@ -123,7 +123,7 @@ note('inet-int-officiel-2021', [
     (3, "Un avis obligatoire avant toute fermeture"),
     "Puisque la perte pèse plus que le manque, le moment de la fermeture est décisif. Les collectivités, l’État et les opérateurs ferment souvent leurs équipements l’un après l’autre, sans que personne ne regarde le total. Une règle de procédure suffit à y remédier.",
     {'prop': {'titre': "Soumettre toute fermeture de service à une étude d’effet cumulé",
-              'mesure': "Avant de supprimer une école, un guichet ou une ligne de transport, présenter au conseil les fermetures des dix dernières années dans la commune, le temps de trajet vers la solution de remplacement et une contre-proposition ; demander par convention le même engagement à l’État et à La Poste.",
+              'mesure': "Avant de supprimer une école, un guichet ou une ligne de transport, présenter au conseil les fermetures des dix dernières années dans la commune, le temps de trajet vers la solution de remplacement et une contre-proposition ; demander par convention le même engagement à l’État et à La Poste. Les 2 865 maisons France services que dénombre la Banque des Territoires (2025) offrent une première solution de repli.",
               'pilote': "Conseil communautaire, conférence des maires et préfecture",
               'echeance': "Délibération dans les trois mois",
               'cout': "Nul",
@@ -139,28 +139,28 @@ note('inet-int-officiel-2021', [
               'cout': "Environ 150 000 € d’investissement par site (hypothèse), fonctionnement partagé avec l’État",
               'langage': "« On y vient pour un papier, on y reste pour un café. »"}},
     (3, "Accueillir sans évincer"),
-    "Attirer des entreprises et des télétravailleurs reste utile à une ville moyenne qui perd des habitants. Il faut seulement en anticiper les effets. Gleizes et al. (2022) montrent qu’à caractéristiques égales, la satisfaction est la plus faible en Île-de-France : l’avantage des villes moyennes est donc réel, et il tient au logement et au temps gagné. Il disparaîtrait si les prix suivaient ceux des métropoles.",
+    "Attirer des entreprises et des télétravailleurs reste utile à une ville moyenne qui perd des habitants. Il faut seulement en anticiper les effets. Gleizes et al. (2022) montrent qu’à caractéristiques égales, la satisfaction est la plus faible en Île-de-France : l’avantage des villes moyennes est donc réel, et il tient au logement et au temps gagné. Le télétravail l’élargit, puisque plus de 20 % des salariés du privé y avaient recours au moins une fois par mois en 2024, pour près de deux jours par semaine, d’après Askenazy et al. (2025). Il disparaîtrait si les prix suivaient ceux des métropoles.",
     {'prop': {'titre': "Lier l’accueil d’entreprises et d’administrations à un volet logement et services",
               'mesure': "Réserver aux nouveaux arrivants comme aux habitants modestes une part des logements rénovés du centre, proposer des bureaux partagés dans des bâtiments vacants, et négocier avec l’État qu’un service transféré comporte un accueil du public.",
               'pilote': "Vice-présidences au logement et à l’économie",
               'echeance': "Charte d’accueil sous neuf mois",
               'cout': "Mobilisation des aides existantes à la rénovation",
               'langage': "« Une ville agréable doit le rester pour ceux qui y vivent déjà. »"}},
-    "Le bien-être n’est pas un supplément d’âme pour territoires prospères. C’est une manière de juger l’action publique à ce qu’elle change dans la vie des habitants, et de repérer à temps ce qu’ils sont en train de perdre. L’intercommunalité peut commencer par la règle la plus simple, l’étude préalable à toute fermeture, qui ne coûte rien et répond au grief le plus souvent exprimé.",
+    "Le bien-être n’est pas un supplément d’âme pour territoires prospères. C’est une manière de juger l’action publique à ce qu’elle change dans la vie des habitants, et de repérer à temps ce qu’ils sont en train de perdre. La loi de 2015 en a posé le principe au niveau national, avec les dix indicateurs que publie l’INSEE (2025). L’intercommunalité peut commencer par la règle la plus simple, l’étude préalable à toute fermeture, qui ne coûte rien et répond au grief le plus souvent exprimé.",
     'CALENDRIER',
     {'langage': [
         "Le PIB dit ce que nous produisons, pas comment nous vivons.",
         "Le malaise vient moins de ce que l’on n’a pas que de ce que l’on perd.",
         "Nous mesurerons avec les habitants, et nous dirons ce que la mesure a changé.",
         "L’attractivité n’a de sens que si elle profite aussi à ceux qui sont déjà là."]},
-], ['INSEE2025NIR', 'DueeGleizesSolard2025', 'BDT2025FranceServices', 'GleizesLegleyePla2022'])
+], ['INSEE2025NIR', 'DueeGleizesSolard2025', 'BDT2025FranceServices', 'GleizesLegleyePla2022', 'INSEE2025Teletravail'])
 
 
 # ---------------------------------------------------------------------------------------------------
 # Interne 2022 : quel avenir pour les contrats de Cahors ?
 # ---------------------------------------------------------------------------------------------------
 note('inet-int-officiel-2022', [
-    "Conclus en 2018, suspendus en mars 2020, les contrats dits « de Cahors » limitaient à 1,2 % par an la hausse des dépenses de fonctionnement des 322 plus grandes collectivités. Au printemps 2022, l’inflation atteint 4,5 %, la guerre en Ukraine renchérit l’énergie, le Gouvernement relève les traitements et la dette publique a bondi pendant la pandémie. Le dispositif peut-il revenir dans un tel contexte ? Il reposait sur un échange : l’État renonçait à baisser ses dotations, les collectivités acceptaient de maîtriser leurs dépenses. L’enjeu dépasse la comptabilité. Il porte sur la place des collectivités dans l’effort national et sur la portée réelle d’un contrat entre deux parties inégales. La présente note, destinée à la direction générale d’une métropole, dresse le bilan du dispositif à partir du dossier. Elle propose ensuite les termes d’un accord que la métropole pourrait accepter, et ce qu’elle peut faire sans attendre.",
+    "Conclus en 2018, suspendus en mars 2020, les contrats dits « de Cahors », créés par la loi du 22 janvier 2018 que publie Légifrance (2018), limitaient à 1,2 % par an la hausse des dépenses de fonctionnement des 322 plus grandes collectivités. Au printemps 2022, l’inflation atteint 4,5 %, la guerre en Ukraine renchérit l’énergie, le Gouvernement relève les traitements et la dette publique a bondi pendant la pandémie. Le dispositif peut-il revenir dans un tel contexte ? Il reposait sur un échange : l’État renonçait à baisser ses dotations, les collectivités acceptaient de maîtriser leurs dépenses. L’enjeu dépasse la comptabilité. Il porte sur la place des collectivités dans l’effort national et sur la portée réelle d’un contrat entre deux parties inégales. La présente note, destinée à la direction générale d’une métropole, dresse le bilan du dispositif à partir du dossier. Elle propose ensuite les termes d’un accord que la métropole pourrait accepter, et ce qu’elle peut faire sans attendre.",
     (1, "Un dispositif efficace en apparence, inadapté aux crises"),
     "Les contrats ont tenu leur objectif chiffré, mais leur conception les rendait fragiles face à un choc et contestables dans leur principe.",
     (2, "Un progrès par rapport aux baisses de dotations"),
@@ -189,7 +189,7 @@ note('inet-int-officiel-2022', [
               'cout': "Nul",
               'langage': "« Jugez-nous sur notre solidité, pas sur le nombre de crèches que nous ouvrons. »"}},
     (3, "Des engagements réciproques et contrôlés"),
-    "Un contrat suppose que chacun ait quelque chose à perdre. L’État doit s’engager sur ses propres décisions, le montant des dotations comme le coût des mesures qu’il impose. Le Conseil constitutionnel (2018) avait admis le dispositif au nom de l’équilibre des comptes publics ; rien n’interdit d’en rééquilibrer les termes. Il faut aussi prévoir la crise dans le contrat, au lieu de le suspendre quand elle arrive.",
+    "Un contrat suppose que chacun ait quelque chose à perdre. L’État doit s’engager sur ses propres décisions, le montant des dotations comme le coût des mesures qu’il impose. Le Conseil constitutionnel (2018) avait admis le dispositif au nom de l’équilibre des comptes publics ; rien n’interdit d’en rééquilibrer les termes, alors que l’État verse encore 38,2 milliards d’euros de concours aux collectivités en 2025. Il faut aussi prévoir la crise dans le contrat, au lieu de le suspendre quand elle arrive.",
     {'prop': {'titre': "Inscrire une clause de compensation et une clause de sauvegarde",
               'mesure': "Neutraliser dans le calcul toute dépense décidée par l’État après la signature (point d’indice, normes, revalorisation d’allocations) et suspendre automatiquement les seuils lorsque l’inflation dépasse 3 % ou que le produit intérieur brut recule.",
               'pilote': "Négociation nationale, soutenue par les associations d’élus",
@@ -215,12 +215,12 @@ note('inet-int-officiel-2022', [
     (3, "Protéger l’investissement et partager l’effort avec les communes"),
     "La métropole et ses communes puisent dans les mêmes impôts et rendent des services voisins. Un effort demandé à l’une se reporte sur les autres s’il n’est pas concerté. Un plan pluriannuel rend cet arbitrage visible, y compris les charges que chaque équipement entraînera.",
     {'prop': {'titre': "Conclure un pacte financier interne assorti d’un plancher d’investissement",
-              'mesure': "Voter un plan d’investissement de quatre ans qui indique, pour chaque projet, ses charges futures et son effet sur le climat ; garantir un montant minimal pour la rénovation des bâtiments et des réseaux ; répartir l’effort entre la métropole et les communes selon leur richesse fiscale.",
+              'mesure': "Voter un plan d’investissement de quatre ans qui indique, pour chaque projet, ses charges futures et son effet sur le climat ; garantir un montant minimal pour la rénovation des bâtiments et des réseaux ; répartir l’effort entre la métropole et les communes selon leur richesse fiscale. Le mouvement est engagé, l’investissement local ayant augmenté de 6,8 % en 2024, à 77,4 milliards d’euros, d’après Beurey (2025).",
               'pilote': "Conférence métropolitaine des maires",
               'echeance': "Vote dans l’année",
               'cout': "Neutre, l’enveloppe étant redéployée",
               'langage': "« Une toiture que l’on ne répare pas est aussi une dette. »"}},
-    "Les contrats de Cahors n’ont donc pas d’avenir sous leur forme de 2018, trop rigide pour une période d’inflation et trop déséquilibrée pour être acceptée. Leur principe, lui, vaut mieux que des ponctions renégociées chaque automne. La métropole a intérêt à le défendre, avec d’autres critères et des obligations pour les deux parties. Elle sera d’autant plus écoutée qu’elle aura commencé par revoir ses propres dépenses.",
+    "Les contrats de Cahors n’ont donc pas d’avenir sous leur forme de 2018, trop rigide pour une période d’inflation et trop déséquilibrée pour être acceptée. Leur principe, lui, vaut mieux que des ponctions renégociées chaque automne, comme les 2,4 milliards d’euros du budget pour 2027 que détaille Wälti (2026). La métropole a intérêt à le défendre, avec d’autres critères et des obligations pour les deux parties. Elle sera d’autant plus écoutée qu’elle aura commencé par revoir ses propres dépenses.",
     'CALENDRIER',
     {'langage': [
         "Nous acceptons de contribuer au redressement des comptes, dans un cadre stable et réciproque.",
@@ -228,7 +228,7 @@ note('inet-int-officiel-2022', [
         "La bonne mesure est la solidité financière, pas la seule hausse de la dépense.",
         "Limiter le fonctionnement sans regarder l’avenir, c’est renoncer à investir."]},
 ], ['Loi2018Art29', 'LFI2025', 'BDT2026Arbitrages@a', 'Walti2026Budget2027', 'BDT2026Mission@b', 'OFGL2026', 'CC2018Cahors',
-    'DGCL2026BIS211', 'INSEE2026Dette'])
+    'DGCL2026BIS211', 'INSEE2026Dette', 'btloc'])
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -281,27 +281,27 @@ note('inet-int-officiel-2023', [
     (3, "Soutenir des projets viables plutôt que des situations acquises"),
     "Subventionner tous les commerces ferait vivre artificiellement ceux qui n’ont plus de clients. L’aide doit porter sur l’entrée et sur l’adaptation. La « boutique à l’essai », décrite dans le document 3, limite le risque du créateur. La concurrence devient par ailleurs un peu moins inégale. Depuis le 1<sup>er</sup> juillet 2026, un droit de 3 euros par catégorie d’article frappe les colis importés de moins de 150 euros, auquel s’ajoutent 2 euros de frais depuis novembre, rappelle la Direction générale des douanes et droits indirects (2026).",
     {'prop': {'titre': "Offrir un parcours unique d’installation et d’adaptation",
-              'mesure': "Confier au manager de centre-ville un guichet commun avec la chambre de commerce et la chambre de métiers : dix boutiques à l’essai par an, diagnostic numérique centré sur la fiche en ligne, le stock et le retrait en magasin, préparation des transmissions pour les commerçants proches de la retraite.",
+              'mesure': "Confier au manager de centre-ville un guichet commun avec la chambre de commerce et la chambre de métiers : dix boutiques à l’essai par an, diagnostic numérique centré sur la fiche en ligne, le stock et le retrait en magasin, préparation des transmissions pour les commerçants proches de la retraite. L’expérience compte davantage que l’aide, car près d’un tiers des 551 sites internet contrôlés posaient des problèmes, faux avis compris, d’après la Direction générale de la concurrence, de la consommation et de la répression des fraudes (2025).",
               'pilote': "Service du commerce de l’agglomération",
               'echeance': "Ouverture dans les neuf mois",
               'cout': "Un poste, en partie financé par l’État dans le cadre des programmes de revitalisation",
               'langage': "« Tester avant de signer un bail de neuf ans, c’est du bon sens. »"}},
     (3, "Faire de la périphérie un quartier"),
-    "Les entrées de ville commerciales offrent ce qui manque ailleurs, du terrain déjà bâti et desservi. Les laisser décliner ferait perdre des emplois et des impôts. Les transformer permet de construire sans consommer de terres agricoles. Il faut pour cela des propriétaires réunis, un plan d’ensemble et des transports.",
+    "Les entrées de ville commerciales offrent ce qui manque ailleurs, du terrain déjà bâti et desservi. Les laisser décliner ferait perdre des emplois et des impôts. Les transformer permet de construire sans consommer de terres agricoles, ce que la loi du 22 août 2021, publiée par Légifrance (2021), rend nécessaire, puisqu’elle vise zéro artificialisation nette en 2050. Il faut pour cela des propriétaires réunis, un plan d’ensemble et des transports.",
     {'prop': {'titre': "Engager la mutation d’une zone commerciale pilote",
               'mesure': "Choisir la zone la plus touchée par la vacance, réunir les propriétaires dans une association foncière, réduire d’un tiers les surfaces de vente et de parking au profit de logements, d’ateliers et d’espaces plantés, et la relier au centre par un transport fréquent.",
               'pilote': "Agglomération, avec l’établissement public foncier et l’État",
               'echeance': "Plan d’ensemble en dix-huit mois, premiers chantiers en trois ans",
               'cout': "Partagé avec les propriétaires, qui gagnent des droits à construire",
               'langage': "« Demain, on habitera là où l’on ne venait que pour se garer. »"}},
-    "Accompagner les mutations du commerce ne consiste pas à sauver chaque boutique. L’agglomération doit d’abord cesser d’alimenter la concurrence qu’elle déplore, puis concentrer ses moyens sur un centre plus petit et plus habité. Elle aidera ensuite les commerçants qui ont un projet, et préparera la reconversion d’une périphérie que la vacance rattrape. Le gel des surfaces nouvelles est la mesure la plus difficile politiquement. C’est aussi celle dont dépendent toutes les autres.",
+    "Accompagner les mutations du commerce ne consiste pas à sauver chaque boutique. L’agglomération doit d’abord cesser d’alimenter la concurrence qu’elle déplore, puis concentrer ses moyens sur un centre plus petit et plus habité. Elle aidera ensuite les commerçants qui ont un projet, et préparera la reconversion d’une périphérie que la vacance rattrape, à 11,6 % en 2025 selon Housseau et al. (2026). Le gel des surfaces nouvelles est la mesure la plus difficile politiquement. C’est aussi celle dont dépendent toutes les autres.",
     'CALENDRIER',
     {'langage': [
         "Le commerce suit les habitants : commençons par faire revenir des habitants.",
         "On ne peut pas aider le centre le matin et agrandir la périphérie l’après-midi.",
         "Nous aidons des projets, pas des positions acquises.",
         "Le commerce de proximité a un prix ; il a aussi une valeur que le ticket de caisse ne montre pas."]},
-], ['HousseauChaizeGrosvalet2026', 'Ecologie2026Artificialisation', 'CGIArt1530', 'CCHL3032', 'Douane2026PetitsColis'])
+], ['HousseauChaizeGrosvalet2026', 'Ecologie2026Artificialisation', 'CGIArt1530', 'CCHL3032', 'Douane2026PetitsColis', 'DGCCRF2025Avis', 'LoiClimatResilience2021'])
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -322,7 +322,7 @@ note('inet-int-officiel-2024', [
     (3, "Un ralentissement probable de la productivité avant 2030"),
     "Le document 4 fait une distinction essentielle. L’investissement soutient l’activité, car il faut fabriquer et poser les équipements. Mais une chaudière remplacée avant sa fin de vie ne produit pas plus de chaleur. La productivité ralentit donc pendant la décennie. Une nouvelle croissance est possible ensuite, si l’innovation fait baisser le coût des énergies propres comme elle l’a fait pour le solaire. Les documents 8 et 9 invitent à élargir la question. Le PIB ne compte ni la biodiversité perdue ni les dommages évités, si bien qu’il décrira mal le succès de la transition.",
     (3, "La prévisibilité comme condition de la compétitivité"),
-    "Le document 7 simule plusieurs trajectoires. Une hausse brutale et tardive du prix du carbone combine inflation et recul de l’activité, tandis qu’une transition précoce et graduelle coûte peu. L’incertitude est elle-même une charge pour les entreprises, qui diffèrent leurs projets tant qu’elles ignorent les règles. S’y ajoute le risque de voir partir les usines vers des pays moins exigeants. Le document 4 recommande de combiner prix du carbone, normes et subventions. Le document 3 introduit enfin la question de la dette : emprunter pour isoler une école est justifié si l’économie d’énergie et les émissions évitées dépassent les intérêts. Tout l’enjeu est de choisir les bons projets.",
+    "Le document 7 simule plusieurs trajectoires. Une hausse brutale et tardive du prix du carbone combine inflation et recul de l’activité, tandis qu’une transition précoce et graduelle coûte peu. L’incertitude est elle-même une charge pour les entreprises, qui diffèrent leurs projets tant qu’elles ignorent les règles. L’ajustement doit pourtant être rapide, de 5 % par an environ jusqu’en 2030 pour les émissions françaises, d’après le ministère de la Transition écologique (2026). S’y ajoute le risque de voir partir les usines vers des pays moins exigeants. Le document 4 recommande de combiner prix du carbone, normes et subventions. Le document 3 introduit enfin la question de la dette : emprunter pour isoler une école est justifié si l’économie d’énergie et les émissions évitées dépassent les intérêts. Tout l’enjeu est de choisir les bons projets.",
     (1, "Une stratégie régionale : décarboner au moindre coût"),
     "L’argent public s’est raréfié depuis 2023. La sélection des dépenses devient aussi importante que leur montant.",
     (2, "Investir mieux dans un contexte budgétaire contraint"),
@@ -367,7 +367,7 @@ note('inet-int-officiel-2024', [
               'echeance': "Rentrée suivante",
               'cout': "Redéploiement d’une part du programme régional de formation",
               'langage': "« Sans artisans formés, les milliards ne feront que monter les prix. »"}},
-    "L’action pour le climat a donc un coût, qu’il serait vain de nier, et ce coût dépend de la façon de s’y prendre. Une transition annoncée, régulière et bien ciblée préserve la compétitivité et limite l’inflation ; une transition retardée cumule les inconvénients. La région ne fixe ni le prix du carbone ni les normes. Elle peut choisir ses investissements, faciliter ceux des ménages et organiser ceux des entreprises. La priorité est de se doter d’une méthode de classement des projets, car toutes les autres décisions en découlent.",
+    "L’action pour le climat a donc un coût, qu’il serait vain de nier, et ce coût dépend de la façon de s’y prendre. L’inaction coûterait bien plus, environ dix points de PIB par an à la fin du siècle, soit 260 milliards d’euros, d’après l’ADEME (2023). Une transition annoncée, régulière et bien ciblée préserve la compétitivité et limite l’inflation ; une transition retardée cumule les inconvénients. La région ne fixe ni le prix du carbone ni les normes. Elle peut choisir ses investissements, faciliter ceux des ménages et organiser ceux des entreprises. La priorité est de se doter d’une méthode de classement des projets, car toutes les autres décisions en découlent.",
     'CALENDRIER',
     {'langage': [
         "Agir coûte cher, ne rien faire coûtera davantage.",
@@ -375,7 +375,7 @@ note('inet-int-officiel-2024', [
         "Nous choisissons les projets qui évitent le plus d’émissions pour chaque euro.",
         "La transition réussira si elle est supportable pour ceux qui ont le moins."]},
 ], ['I4CE2025Panorama', 'I4CE2024Collectivites', 'Walti2026Budget2027', 'Quinet2019', 'DGCL2026BIS211', 'Loi2023TiersFinancement',
-    'SDES2026Anah', 'Reglement2023MACF'])
+    'SDES2026Anah', 'Reglement2023MACF', 'MTE2026Barometre', 'ADEME2023'])
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -396,7 +396,7 @@ note('inet-int-officiel-2025', [
     (3, "Un emploi qui ne se finance pas lui-même"),
     "L’argument fondateur est séduisant. Le chômage coûterait 18 000 euros par personne et par an ; autant consacrer cette somme à un salaire. Le document 3 le met à l’épreuve et trouve un gain pour les finances publiques deux fois plus faible que prévu. Une partie des salariés avait déjà un revenu ou ne touchait pas toutes les allocations. Et rien n’établit que l’emploi supprime les dépenses de santé attribuées au chômage. Le chiffre d’affaires n’y remédie pas : 7 543 euros par emploi dans les entreprises de plus de cinq ans, selon le document 7. La tribune du document 5, qui réclame d’accélérer, passe ce point sous silence.",
     (3, "Une expérimentation dont il faut tirer des leçons"),
-    "Le document 6 critique la multiplication des expérimentations publiques qui ne débouchent sur rien, faute d’avoir défini ce qu’elles devaient prouver. Le reproche vaut en partie ici. Le document 2 reconnaît que l’effet sur l’économie locale n’a pas été mesuré. On ignore donc combien d’emplois ont été déplacés plutôt que créés. Un volontaire sur cinq trouve un emploi ailleurs, ce qui est encourageant, mais le document 7 ne dit pas combien y seraient parvenus sans le dispositif. L’objectif « zéro chômeur » doit dès lors s’entendre comme une direction. Un territoire peut ne laisser personne sans proposition ; il ne peut garantir seul un emploi à tous.",
+    "Le document 6 critique la multiplication des expérimentations publiques qui ne débouchent sur rien, faute d’avoir défini ce qu’elles devaient prouver. Le reproche vaut en partie ici. Le document 2 reconnaît que l’effet sur l’économie locale n’a pas été mesuré. On ignore donc combien d’emplois ont été déplacés plutôt que créés. Un volontaire sur cinq trouve un emploi ailleurs, ce qui est encourageant, mais le document 7 ne dit pas combien y seraient parvenus sans le dispositif. La DARES (2026) fournit un point de comparaison, près de 45 % des sortants de l’insertion par l’activité économique étant en emploi six mois plus tard. L’objectif « zéro chômeur » doit dès lors s’entendre comme une direction. Un territoire peut ne laisser personne sans proposition ; il ne peut garantir seul un emploi à tous.",
     (1, "S’engager, mais à des conditions précises"),
     "L’expérience est devenue une politique permanente. La question n’est plus de savoir si elle mérite d’être tentée, mais comment y entrer sans fragiliser nos finances.",
     (2, "Entrer dans le nouveau cadre avec un projet solide"),
@@ -428,7 +428,7 @@ note('inet-int-officiel-2025', [
               'cout': "Nul, réunion d’équipes existantes",
               'langage': "« La bonne solution n’est pas la même pour tous ; la porte d’entrée, si. »"}},
     (3, "Créer des activités sans concurrencer, et le vérifier"),
-    "Le risque principal est de prendre des marchés aux artisans ou de remplacer des agents publics à moindre coût. On le réduit en choisissant des activités que l’environnement ou le vieillissement rendent nécessaires, mais que personne n’assure faute de rentabilité : réemploi de matériaux, entretien de haies et de sentiers, livraison aux personnes âgées, petites réparations. Il reste à mesurer ce que le territoire y gagne, question que le document 2 laissait ouverte.",
+    "Le risque principal est de prendre des marchés aux artisans ou de remplacer des agents publics à moindre coût. On le réduit en choisissant des activités que l’environnement ou le vieillissement rendent nécessaires, mais que personne n’assure faute de rentabilité : réemploi de matériaux, entretien de haies et de sentiers, livraison aux personnes âgées, petites réparations. L’aide aux personnes âgées ne manquera pas de demande, avec 2,8 millions de seniors en perte d’autonomie attendus en 2050, d’après la DREES (2025). Il reste à mesurer ce que le territoire y gagne, question que le document 2 laissait ouverte.",
     {'prop': {'titre': "Tenir un registre public des activités et les soumettre à l’avis des artisans",
               'mesure': "Demander l’avis de la chambre de métiers et du comité social de l’intercommunalité avant toute activité nouvelle ; publier la liste des clients et des prix ; interdire la reprise d’une mission exercée par un agent public.",
               'pilote': "Entreprise à but d’emploi et chambre de métiers",
@@ -441,11 +441,11 @@ note('inet-int-officiel-2025', [
               'echeance': "Protocole avant la première embauche, résultats à trois et cinq ans",
               'cout': "Environ 40 000 € par an (hypothèse)",
               'langage': "« Si nous demandons de l’argent public, nous devons montrer ce qu’il change. »"}},
-    "Le territoire a donc toute sa place dans la lutte contre le chômage de longue durée, parce qu’il connaît les personnes et sait ce qui manque autour d’elles. Il ne peut en porter seul le coût, et le dispositif n’est pas gratuit. Notre intercommunalité a intérêt à s’y engager, à condition de commencer petit, de fixer d’avance sa contribution et d’en mesurer les effets. L’objectif de zéro chômeur sera tenu si personne ne reste sans proposition, plutôt que si tout le monde entre dans la même entreprise.",
+    "Le territoire a donc toute sa place dans la lutte contre le chômage de longue durée, parce qu’il connaît les personnes et sait ce qui manque autour d’elles. Il ne peut en porter seul le coût, et le dispositif n’est pas gratuit, alors que 626 000 personnes cherchaient un emploi depuis au moins un an début 2026, d’après l’INSEE (2026). Notre intercommunalité a intérêt à s’y engager, à condition de commencer petit, de fixer d’avance sa contribution et d’en mesurer les effets. L’objectif de zéro chômeur sera tenu si personne ne reste sans proposition, plutôt que si tout le monde entre dans la même entreprise.",
     'CALENDRIER',
     {'langage': [
         "Personne n’est inemployable, mais aucun emploi n’est gratuit.",
         "Nous partons des personnes, puis nous cherchons le travail qui leur convient.",
         "L’entreprise à but d’emploi est une solution parmi d’autres, pour ceux que les autres n’atteignent pas.",
         "Nous nous engageons sur ce que nous pouvons financer et mesurer."]},
-], ['ViePublique2026TZCLD', 'TZCLD2025CourComptes', 'ComiteScientifique2025TZCLD', 'POEM2026IAE'])
+], ['ViePublique2026TZCLD', 'TZCLD2025CourComptes', 'ComiteScientifique2025TZCLD', 'POEM2026IAE', 'DREES2025Autonomie', 'INSEE2026Chomage'])
