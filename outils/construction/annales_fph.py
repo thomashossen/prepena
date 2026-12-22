@@ -16,7 +16,8 @@ BARANES = ('Baranes, E. et Cosnita-Langlais, A. (2016). Les défis posés par l�
            'https://www.annales.org/ri/2016/ri-aout-2016/RI-aout-2016-Baranes-Cosnita_Langlais.pdf')
 DONNEES = ('Autorité de la concurrence et Bundeskartellamt (2016, 10 mai). <em>Droit de la concurrence et données</em> (extrait).',
            'https://www.autoritedelaconcurrence.fr/sites/default/files/2019-05/rapport-concurrence-donnees-vf-mai2016.pdf')
-AFEC = ('Association française d’étude de la concurrence (2016, février). <em>Rapport sur l’économie numérique</em> (extrait).', '')
+AFEC = ('Association française d’étude de la concurrence (2016, février). <em>Rapport sur l’économie numérique</em> (extrait).',
+        'https://afec.asso.fr/rapport-sur-leconomie-numerique-de-lassociation-francaise-de-letude-de-la-concurrence/')
 BELLEGO = ('Bellégo, C. et Mahieu, R. (2016). La place d’Internet dans la description et l’analyse de l’économie. Dans <em>L’économie française, édition 2016</em> (extrait). INSEE.',
            'https://www.insee.fr/fr/statistiques/fichier/2017586/ECOFRA16b_D1_internet.pdf')
 TRESOR250 = ('Direction générale du Trésor (2019, novembre). <em>Plateformes numériques et concurrence</em>. Trésor-Éco, n° 250 (extrait).',
@@ -35,7 +36,8 @@ PLEIN = ('Vie publique (2025, 10 mars). <em>Marché du travail : comment atteind
          'https://www.vie-publique.fr/en-bref/297571-marche-du-travail-comment-atteindre-le-plein-emploi')
 INSEE34 = ('INSEE (2025, 11 février). <em>Au quatrième trimestre 2024, le taux de chômage est quasi stable (7,3 %) et le taux d’emploi se replie de 0,2 point (68,9 %)</em>. Informations rapides, n° 34.',
            'https://www.insee.fr/fr/statistiques/8351234')
-ARTUS = ('Artus, P. (2017, 13 avril). <em>Il faut arrêter de dire que le marché du travail est rigide en France</em>. Natixis, Flash Économie, n° 481 (extrait).', '')
+ARTUS = ('Artus, P. (2017, 13 avril). <em>Il faut arrêter de dire que le marché du travail est rigide en France</em>. Natixis, Flash Économie, n° 481 (extrait).',
+         'https://ses.ens-lyon.fr/actualites/rapports-etudes-et-4-pages/le-marche-du-travail-en-france-est-il-rigide-natixis-avril-2017')
 CARROY = ('Carroy, A. et Thubin, C. (2025, 21 mars). <em>Dans quelle mesure les revenus financiers ont-ils soutenu le taux d’épargne en France ?</em> Banque de France, Bloc-notes Éco, n° 397.',
           'https://www.banque-france.fr/fr/publications-et-statistiques/publications/dans-quelle-mesure-les-revenus-financiers-ont-ils-soutenu-le-taux-depargne-en-france')
 CENTRAL = ('Banque de France (2024). Le mécanisme de centralisation permet le financement de projets désignés comme prioritaires par l’État. Dans <em>L’épargne réglementée : rapport annuel 2023</em> (extrait).',

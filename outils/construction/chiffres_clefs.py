@@ -351,8 +351,8 @@ ch('emploi', 'Ruptures conventionnelles', r'514~600', '',
    r"La France a compté 514~627 ruptures conventionnelles en 2024, contre 315~203 en 2015, selon la \cite{DARES2026RC}.", '5.3.3.3')
 ch('prix', 'Inflation sous-jacente en France', r'1.2~\%', '',
    r"L'inflation sous-jacente s'établit à 1.2~\%{} en 2025, pour une inflation d'ensemble de 0.9~\%, selon l'\cite{INSEE2026IPCAnnuel}.", '5.1.4.3')
-ch('prix', 'Taux de l’OAT à dix ans', r'4.08~\%', '',
-   r"Le taux de l'obligation assimilable du Trésor à dix ans, inférieur à 3.6~\%{} au début de 2026, atteignait 4.08~\%{} le 18 août 2026, selon les bulletins mensuels de l'\cite{AFT2026Bulletin}.", '5.4.3.3')
+ch('prix', 'Taux de l’OAT à dix ans', r'4.54~\%', r'21 décembre 2026, après 3.56~\%{} fin 2025 et 3.21~\%{} fin 2024',
+   r"L'État français empruntait à dix ans à 4.54~\%{} le 21 décembre 2026, selon l'indice de la \cite{TEC2026}, contre 3.21~\%{} à la fin de 2024, d'après la \cite{TEC2024}.", '4.2.2.1')
 ch('prix', 'Encours de l’épargne réglementée', r'947.5~Md€', '',
    r"L'encours de l'épargne réglementée a reculé de 0.9~\%{} en 2025, à 947.5~milliards d'euros, la collecte nette étant devenue négative (−8.2~milliards), selon la \cite{BDF2026ER}.", '4.1.1.2')
 ch('prix', 'Part des espèces dans les achats en magasin', r'43~\%', '',
@@ -447,7 +447,54 @@ ch('demo', 'Taux de circularité des métaux dans l’Union', r'24.7~\%', '',
    r"Le taux de circularité des métaux atteint 24.7~\%{} en moyenne dans l'Union en 2023, le plus élevé de toutes les catégories de matériaux, selon \cite{Eurostat2025MAT}.", '4.2.3.2')
 
 # ====================================================================== rendu
-MAJ = '17 décembre 2026'
+
+
+# ------------------------------------------------------------------ ajouts du 22 décembre 2026 (relecture des corrigés d'annales)
+ch('emploi', 'Chômeurs de longue durée', r'626~000', r'1\textsuperscript{er} trimestre 2026, sans emploi depuis un an ou plus ; +36~000 en un trimestre',
+   r"Le chômage de longue durée, un an ou davantage, concerne 626~000 personnes au premier trimestre 2026, en hausse de 36~000 sur le trimestre, selon l'\cite{INSEE2026Chomage}.", '5.3.3.2')
+ch('emploi', 'Contrats temporaires', r'9.5~\%', r'part des CDD et de l’intérim parmi les personnes en emploi, 2024',
+   r"En 2024, 9.5~\%{} des personnes en emploi occupaient un contrat à durée déterminée ou une mission d'intérim, selon l'\cite{INSEE2025ECRT}.", '1.2.3.3')
+ch('fp', 'Dépenses des administrations publiques', r'57.3~\%{} du PIB', r'2025, après +2.5~\%{} en valeur sur un an',
+   r"Les dépenses des administrations publiques ont atteint 57.3~\%{} du PIB en 2025, pour un déficit de 152.5~milliards d'euros, selon l'\cite{INSEE2026IP2106}.", '5.1.3.1')
+ch('fp', 'Investissement des collectivités locales', r'70.7~Md€', r'2025, soit 54~\%{} de l’investissement public',
+   r"L'investissement des administrations publiques locales atteint 70.7~milliards d'euros en 2025, soit 54~\%{} de l'investissement public et 2.4~\%{} du PIB, selon \cite{FIPECO2026Invest}.", '5.3.4.2')
+ch('fp', 'Dotation globale de fonctionnement', r'27.2~Md€', r'2025, sur 38.2~milliards de concours de l’État aux collectivités',
+   r"L'État a versé en 2025 38.2~milliards d'euros de concours aux collectivités locales, dont 27.2~milliards de dotation globale de fonctionnement, sur 244.4~milliards de ressources de fonctionnement, selon la \cite{DGCL2026BIS211}.", '5.3.1.3')
+ch('fp', 'Commande publique', r'233.3~Md€', r'2024, soit environ 8~\%{} du PIB, dont 100.7~milliards pour le secteur public local',
+   r"Les acheteurs publics ont conclu 223~383 marchés en 2024 pour 233.3~milliards d'euros, dont 100.7~milliards pour le secteur public local, selon l'\cite{OECP2026}.", '5.3.4.2')
+ch('protection', 'Foyers bénéficiaires de la prime d’activité', r'4.73~millions', r'juin 2026 ; environ la moitié des foyers éligibles ne la percevait pas fin 2021',
+   r"La prime d'activité est perçue par 4.73~millions de foyers en juin 2026, selon la \cite{DREES2026Suivi}, alors que la moitié des foyers éligibles ne la percevait pas à la fin de 2021, d'après \cite{Gayet2026NonRecours}.", '5.1.2.1')
+ch('protection', 'Effet de la redistribution sur la pauvreté', r'−6.9~points', r'2022, de 21.3~\%{} à 14.4~\%{} de la population',
+   r"Les prestations sociales non contributives et la fiscalité directe ont réduit le taux de pauvreté de 21.3~\%{} à 14.4~\%{} en 2022, selon \cite{DREES2025Minima}.", '5.1.2.1')
+ch('entreprises', 'Sommes rendues aux actionnaires par le CAC~40', r'107.5~Md€', r'2025, dont 34.8~milliards par des rachats d’actions',
+   r"Les groupes du CAC~40 ont rendu 107.5~milliards d'euros à leurs actionnaires en 2025, en hausse de 9.5~\%, dont 34.8~milliards par des rachats d'actions, selon \cite{Vernimmen2026Retours}.", '2.1.1.1')
+ch('entreprises', 'Poids des grandes entreprises', r'342 entreprises', r'2024 : 33~\%{} de la valeur ajoutée, 58.3~\%{} des exportations, 28~\%{} des salariés',
+   r"En 2024, 342 grandes entreprises réalisaient 33~\%{} de la valeur ajoutée et 58.3~\%{} des exportations des entreprises marchandes, avec 28~\%{} des salariés, selon \cite{Oparowski2026}.", '3.4.3.2')
+ch('entreprises', 'Dépense de recherche et développement', r'2.18~\%{} du PIB', r'2024, soit 64.1~milliards d’euros ; objectif de 3~\%',
+   r"La dépense intérieure de recherche et développement atteint 64.1~milliards d'euros en 2024, soit 2.18~\%{} du PIB, contre un objectif de 3~\%, selon le \cite{SIES2026DIRD}.", '5.4.1.1')
+ch('commerce', 'Part du dollar dans les transactions de change', r'89.2~\%', r'avril 2025, contre 88.4~\%{} en 2022 ; 9~600~milliards de dollars échangés chaque jour',
+   r"Le dollar intervenait dans 89.2~\%{} des transactions de change en avril 2025, pour un volume quotidien de 9~600~milliards de dollars, selon la \cite{BRI2025Communique}.", '6.3.2.3')
+ch('commerce', 'Position extérieure nette des États-Unis', r'−23~180~Md\$', r'fin du 3\textsuperscript{e} trimestre 2026',
+   r"Les engagements des États-Unis envers le reste du monde dépassaient leurs avoirs de 23~180~milliards de dollars à la fin du troisième trimestre 2026, selon le \cite{BEA2026PEN}.", '6.3.1.1')
+ch('commerce', 'Principes actifs des médicaments fabriqués hors de l’Union', r'60 à 80~\%', r'contre environ 20~\%{} il y a trente ans',
+   r"De 60 à 80~\%{} des principes actifs sont fabriqués hors de l'Union européenne, surtout en Chine et en Inde, contre environ 20~\%{} il y a trente ans, selon le \cite{Senat2023Medicaments}.", '5.1.2.3')
+ch('europe', 'Mesures européennes de défense commerciale', r'232 mesures', r'fin 2025 ; 32 enquêtes ouvertes dans l’année',
+   r"À la fin de 2025, 232 mesures de défense commerciale étaient en vigueur dans l'Union, qui avait ouvert 32 enquêtes dans l'année, selon la \cite{CE2026RapportTDI}.", '6.2.1.2')
+ch('europe', 'Prix du carbone sur le marché européen', r'74~€ la tonne', r'moyenne 2025, +13~\%{} sur un an',
+   r"Le prix moyen du quota européen s'est établi à 74~euros la tonne en 2025, en hausse de 13~\%, selon l'\cite{ESMA2026}.", '3.3.1.3')
+ch('europe', 'Prêts de l’instrument SURE', r'98.4~Md€', r'2020-2022, à 19 États membres',
+   r"L'instrument SURE a prêté 98.4~milliards d'euros à 19 États membres pour financer l'activité partielle, et soutenu environ 31.5~millions de travailleurs en 2020, selon la \cite{CommissionEuropeenne2023SURE}.", '6.3.3.3')
+ch('demo', 'Émissions de gaz à effet de serre de la France', r'367~Mt', r'2024, −3.0~\%{} sur un an, en équivalent CO$_2$ hors puits ; il faudrait environ −5~\%{} par an',
+   r"Les émissions françaises ont reculé de 3.0~\%{} en 2024, à 367~millions de tonnes d'équivalent CO$_2$ hors puits de carbone, selon le \cite{MTE2026Secten}, alors que l'objectif de 2030 demande une baisse d'environ 5~\%{} par an.", '5.4.1.2')
+ch('demo', 'Passoires énergétiques', r'3.9~millions', r'au 1\textsuperscript{er} janvier 2025, soit 12.7~\%{} des résidences principales',
+   r"La France comptait 3.9~millions de passoires énergétiques au 1\textsuperscript{er} janvier 2025, soit 12.7~\%{} des résidences principales, selon le \cite{SDES2025ParcDPE}.", '5.4.4.2')
+ch('monde', 'Consommation électrique des centres de données', r'415 → 945~TWh', r'de 2024 à 2030',
+   r"La consommation mondiale d'électricité des centres de données passerait d'environ 415~térawattheures en 2024 à 945 en 2030, selon l'\cite{OCDE2026IA}.", '5.4.1.1')
+ch('monde', 'Stocks de poissons exploités durablement', r'62.3~\%', r'2021, contre 90~\%{} en 1974',
+   r"La part des stocks marins exploités à un niveau durable est tombée de 90~\%{} en 1974 à 62.3~\%{} en 2021, selon la \cite{FAO2024SOFIA}.", '3.3.1.2')
+
+
+MAJ = '22 décembre 2026'
 SEUIL_DISTINCTION = 100   # en deçà, aucun tri entre indispensables et autres chiffres
 import re as _re
 import unicodedata as _ud

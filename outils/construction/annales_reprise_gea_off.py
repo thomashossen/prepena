@@ -6,11 +6,11 @@ from annales_reprise import ajouter
 NB = '\u00a0'
 
 SUJETS = {
-    2024: ('Session du 16 janvier 2024', [
+    2024: ('Session 2024', [
         {'titre': 'En vous appuyant sur les articles du journal Le Monde (cf. doc 1) et du journal Le Revenu (cf. doc 2), vous identifierez et analyserez la stratégie de la marque Nespresso',
          'points': '10', 'themes': 'entreprise marches'},
         {'titre': 'Stratégies de gestion des stocks et des approvisionnements en période d’inflation (sans document)', 'points': '10', 'themes': 'entreprise monnaie'}]),
-    2025: ('Session du 7 janvier 2025', [
+    2025: ('Session 2025', [
         {'titre': 'En vous appuyant sur l’article du site Challenges.fr (cf. document 1), vous identifierez et analyserez la stratégie de l’enseigne Decathlon',
          'points': '12', 'themes': 'entreprise marches'},
         {'titre': 'Les enjeux de la relocalisation en Europe du point de vue d’une entreprise', 'points': '8', 'themes': 'entreprise international'}]),

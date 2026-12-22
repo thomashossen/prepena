@@ -3041,6 +3041,7 @@ def appliquer(bib):
         'SDES, Ministère de la Transition écologique': 'Service des données et études statistiques',
         'SDES': 'Service des données et études statistiques',
         'SDES (Service des données et études statistiques)': 'Service des données et études statistiques',
+        'Service de la donnée et des études statistiques': 'Service des données et études statistiques',
         'Vie-publique.fr': 'Vie publique',
         'OMC': 'Organisation mondiale du commerce',
         'OFDT': 'Observatoire français des drogues et des tendances addictives',
@@ -6581,7 +6582,6 @@ NOUVELLES.update({
     'BCE2025Inegalites': {'type': 'misc', 'author': '{Banque centrale européenne}', 'year': '2025', 'title': 'The 2021-23 high inflation episode and inequality: insights from the Consumer Expectations Survey', 'howpublished': 'Economic Bulletin, n° 7', 'note': '\\url{https://www.ecb.europa.eu/press/economic-bulletin/articles/2025/html/ecb.ebart202507_01~8ded506fa3.en.html}'},
     'FIPECO2026ComptesEtat': {'type': 'misc', 'author': '{FIPECO}', 'year': '2026', 'title': 'La comptabilité générale de l’État', 'note': '\\url{https://fipeco.fr/fiche/La-comptabilit%C3%A9-g%C3%A9n%C3%A9rale-de-lEtat}'},
     'UE2006TVA': {'type': 'misc', 'author': '{Conseil de l’Union européenne}', 'year': '2006', 'title': 'Directive 2006/112/CE du 28 novembre 2006 relative au système commun de taxe sur la valeur ajoutée, version consolidée du 14 avril 2025', 'note': '\\url{https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02006L0112-20250414}'},
-    'DirBudget2026Plafonds': {'type': 'misc', 'author': '{Direction du budget}', 'year': '2026', 'title': 'Plafonds de dépenses du projet de loi de finances pour 2027', 'note': '\\url{https://www.budget.gouv.fr/documentation/file-download/33381}'},
     'Bundeskartellamt2018Seuil': {'type': 'misc', 'author': '{Bundeskartellamt}', 'year': '2018', 'title': 'Joint Guidance on New Transaction Value Threshold in German and Austrian Merger Control Submitted for Public Consultation', 'note': '\\url{https://www.bundeskartellamt.de/SharedDocs/Meldung/EN/Pressemitteilungen/2018/14_05_2018_TAW.html}'},
     'DirBudget2026Comptes': {'type': 'misc', 'author': '{Direction du budget}', 'year': '2026', 'title': 'Comptes de l’État 2025', 'note': '\\url{https://www.budget.gouv.fr/reperes/comptes_etat/articles/comptes-letat-2025}'},
     'HCFP2024Avis5': {'type': 'misc', 'author': '{Haut Conseil des finances publiques}', 'year': '2024', 'title': 'Avis n° HCFP-2024-5 relatif au projet de loi de finances de fin de gestion pour 2024', 'note': '\\url{https://www.hcfp.fr/sites/default/files/2024-11/Avis%20n%C2%B02024%20%E2%80%93%205%20PLFG%202024.pdf}'},
@@ -6617,3 +6617,37 @@ NOUVELLES.update({
         'title': 'Personal remittances, received (current US\\$), Low \\& middle income, World Development Indicators', 'howpublished': 'Base de données, mise à jour du 8 octobre 2026',
         'note': '\\url{https://data.worldbank.org/indicator/BX.TRF.PWKR.CD.DT?locations=XO}'},
 })
+
+# aucune référence sans lien (22 décembre 2026) : adresses relevées en ligne le jour même (Crossref, éditeurs, institutions)
+NOUVELLES.update({
+    'LanzMiroudot2011': {'type': 'misc', 'author': 'Lanz, Rainer and Miroudot, Sébastien', 'year': '2011',
+        'title': 'Intra-Firm Trade: Patterns, Determinants and Policy Implications', 'howpublished': 'OECD Trade Policy Papers, n° 114',
+        'note': '\\url{https://www.oecd.org/content/dam/oecd/en/publications/reports/2011/06/intra-firm-trade_g17a1fcc/5kg9p39lrwnn-en.pdf}', 'doi': '10.1787/5kg9p39lrwnn-en'},
+    'Kleinbard2011': {'type': 'article', 'author': 'Kleinbard, Edward D.', 'year': '2011', 'title': 'Stateless Income',
+        'journal': 'Florida Tax Review', 'volume': '11', 'number': '9', 'note': '\\url{https://journals.upress.ufl.edu/ftr/article/download/349/328/870}'},
+    'G202018BuenosAires': {'type': 'misc', 'author': '{Groupe des Vingt}', 'year': '2018',
+        'title': 'Building consensus for fair and sustainable development', 'howpublished': 'déclaration des chefs d’État et de gouvernement, sommet de Buenos Aires, 1er décembre 2018',
+        'note': '\\url{https://www.consilium.europa.eu/media/37247/buenos_aires_leaders_declaration.pdf}'},
+    'OCDE2016Expose': {'type': 'misc', 'author': '{OCDE}', 'year': '2016', 'title': 'Projet BEPS – Exposé des actions 2015',
+        'howpublished': 'Projet OCDE/G20 sur l’érosion de la base d’imposition et le transfert de bénéfices',
+        'note': '\\url{https://www.oecd.org/content/dam/oecd/fr/publications/reports/2016/08/beps-project-explanatory-statement_g1g6db07/9789264263772-fr.pdf}'},
+    'Cointelegraph2023Binance': {'type': 'misc', 'author': '{Cointelegraph}', 'year': '2023', 'title': 'Binance shutting down European Visa debit card in December',
+        'howpublished': 'octobre 2023', 'note': '\\url{https://cointelegraph.com/news/binance-shutting-down-european-visa-debit-card-december}'},
+})
+_LIENS_22 = {
+    'Stern1962': {'doi': '10.1093/oxfordjournals.oep.a040903'}, 'Balassa1963': {'doi': '10.2307/1923892'}, 'Baldwin1969': {'doi': '10.1086/259517'},
+    'DollarKraay2002': {'doi': '10.1023/a:1020139631000'}, 'Buzacott1975': {'doi': '10.2307/3008214'},
+    'Harris1913': {'note': 'Réédité dans \\emph{Operations Research}, 1990, 38(6), 947--950', 'doi': '10.1287/opre.38.6.947'},
+    'Okun1975': {'note': '\\url{https://www.brookings.edu/books/equality-and-efficiency/}'},
+    'Kuznets1955': {'note': '\\url{https://assets.aeaweb.org/asset-server/journals/aer/top20/45.1.1-28.pdf}'},
+    'Torrens1815': {'note': '\\url{https://archive.org/details/essayonexternalc00torriala}'},
+    'Haberler1930': {'note': 'Présenté par D. Bernhofen (2005), \\url{https://nottingham.ac.uk/gep/documents/papers/2005/05-29.pdf}'},
+}
+for _k, _v in _LIENS_22.items():
+    if _k in NOUVELLES:
+        NOUVELLES[_k].update(_v)
+    else:
+        print('lien sans référence :', _k)
+
+# deux notices pour une même page de la Banque de France (22 décembre 2026)
+CLES_FUSIONNEES.update({'BanqueFrance2025TN': 'BDF2026TauxNegatifs', 'BDF2024F': 'BDF2024Reglementee'})

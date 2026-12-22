@@ -113,7 +113,7 @@ def questions():
         yield epreuve('an', an, [dict(q) for q in qs], type_='questions', duree=4, coef=4, label=lab, suffixe=suf, consigne=cons)
     yield epreuve('ifp', 2027, IFP2027, type_='questions', duree=2.5, coef=3, label='Concours 2027',
                   consigne=['Analyse économique, questions à réponses courtes. Les quatre questions doivent être traitées, en 30 lignes au maximum chacune.'])
-    yield epreuve('cfp', 2026, CFP2026, type_='questions', duree=2, coef=2, label='Session de janvier 2026',
+    yield epreuve('cfp', 2026, CFP2026, type_='questions', duree=2, coef=2, label='Session 2026',
                   consigne=['Sciences économiques et sociales, questions à réponses courtes. Les trois questions doivent être traitées, en 20 lignes au maximum chacune. '
                             'La première partie, un questionnaire à choix multiples de connaissances générales, de français, de mathématiques et de raisonnement logique, n’est pas reproduite.'])
 

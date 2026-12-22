@@ -117,7 +117,7 @@ for an in (2026, 2027):
     for k in range(1, 7):
         ep('ifp', an, k, d + f'IFP économie CB{k} (corrigé).docx', d + 'IFP économie CB1 à CB6 (énoncés).docx', type_='questions')
 ep('ifp', 2026, None, 'Archives 2026/CB 2026 IFP/Economie/IFP économie annale 2026.docx',
-   label='Session de janvier 2026', type_='questions', officielle=True)
+   label='Session 2026', type_='questions', officielle=True)
 # INSP
 INSP25 = {1: 'Prélèvements obligatoires et redistribution', 2: 'Automobile et transition écologique',
           3: 'Les difficultés des PME', 4: 'Logement et inflation', 5: 'La gestion de l\'eau',

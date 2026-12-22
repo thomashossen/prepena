@@ -897,7 +897,7 @@ ev(1995.24, 'commerce', 'L’espace Schengen',
    r"L'espace Schengen supprime les contrôles aux frontières intérieures entre les États qui y participent. Selon \cite{ViePublique2024Schengen}, il réunit 29 États, dont 25 membres de l'Union et quatre États non membres, l'Islande, le Liechtenstein, la Norvège et la Suisse.",
    '6.2.3.3')
 ev(2013.5, 'commerce', 'Le projet BEPS et l’impôt minimum mondial',
-   r"Le projet BEPS, lancé en 2013 par l'OCDE et le G20 et dont les quinze actions sont adoptées en 2015, crée des règles de fiscalité internationale pour que les profits soient taxés là où la valeur est créée, comme l'analyse \cite{Boulenguer2022}. Son prolongement, l'impôt minimum mondial de 15~\%{} du pilier deux, s'applique dans l'Union depuis le 1\textsuperscript{er} janvier 2024 en vertu de la directive adoptée par le \cite{UE2022Pilier2}.",
+   r"Le projet BEPS, lancé en 2013 par l'OCDE et le G20 et dont les quinze actions sont adoptées en 2015, crée des règles de fiscalité internationale pour que les profits soient taxés là où la valeur est créée, comme l'expose l'\cite{OCDE2016Expose}. Son prolongement, l'impôt minimum mondial de 15~\%{} du pilier deux, s'applique dans l'Union depuis le 1\textsuperscript{er} janvier 2024 en vertu de la directive adoptée par le \cite{UE2022Pilier2}.",
    '5.1.2.2', '', False, '2013-2024')
 ev(2016.55, 'commerce', 'L’entente des camions',
    r"Selon la \cite{CE2016Camions}, les principaux constructeurs européens de camions se sont entendus de 1997 à 2011 sur les prix et sur le calendrier d'introduction des technologies de réduction des émissions. À la clôture de l'enquête, la \cite{CE2017Scania} chiffrait à 3.8~milliards d'euros le total des amendes, un record pour une entente dans l'Union.",
@@ -995,6 +995,162 @@ ev(1986.6, 'pensee', 'Minsky et l’instabilité financière',
 ev(1993.5, 'pensee', 'Laffont et Tirole : la régulation incitative',
    r"\cite{LaffontTirole1993} appliquent la théorie des incitations à la régulation des monopoles dont le régulateur ignore les coûts. Ils montrent comment arbitrer entre l'incitation à réduire les coûts et la rente laissée à l'entreprise.",
    '3.3.3.1', 'jean-tirole')
+
+
+# --- huitième lot (22 décembre 2026) : dates manquantes signalées par la relecture des corrigés d'annales ;
+# faits repris de phrases sourcées du cours ou, pour la pensée économique, de l'œuvre elle-même ---
+ev(1803.5, 'pensee', 'Say et la loi des débouchés',
+   r"\cite{Say1803} soutient que les produits s'échangent contre des produits, si bien que la production ouvre elle-même ses débouchés. Une crise générale de surproduction serait alors impossible, ce que contesteront Sismondi, Malthus puis Keynes.",
+   '1.1.1.2', 'jean-baptiste-say', False, '1803')
+ev(1838, 'pensee', 'Cournot et le duopole',
+   r"En 1838, Cournot décrit deux entreprises qui choisissent simultanément leurs quantités. Ce modèle, que présente \cite{Vedie2011}, donne un prix compris entre celui du monopole et celui de la concurrence, et préfigure l'équilibre de Nash.",
+   '3.4.2.2', 'antoine-augustin-cournot')
+ev(1909, 'pensee', 'Pareto, Manuel d’économie politique',
+   r"\cite{Pareto1909} remplace l'utilité mesurable par des courbes d'indifférence et définit une situation où l'on ne peut plus améliorer le sort de l'un sans dégrader celui d'un autre. L'optimum de Pareto devient la référence de l'économie du bien-être.",
+   '3.1.2.1', 'vilfredo-pareto')
+ev(1933.5, 'pensee', 'Ohlin et le commerce fondé sur les dotations',
+   r"\cite{Ohlin1933} développe l'intuition d'Eli Heckscher: un pays exporte les biens qui utilisent intensément le facteur dont il est le mieux doté. L'échange tend à rapprocher les rémunérations des facteurs entre pays.",
+   '6.1.2.3', 'bertil-ohlin', False, '1933')
+ev(1941, 'pensee', 'Stolper et Samuelson : qui perd à l’échange ?',
+   r"\cite{StolperSamuelson1941} montrent que l'ouverture relève la rémunération réelle du facteur abondant et abaisse celle du facteur rare. Le théorème sert à expliquer l'opposition des travailleurs peu qualifiés des pays riches au libre-échange.",
+   '6.1.2.3', 'paul-samuelson')
+ev(1954.2, 'pensee', 'Samuelson et les biens publics',
+   r"\cite{Samuelson1954} définit le bien collectif, dont la consommation par l'un ne réduit pas celle des autres. La quantité efficace est atteinte lorsque la somme des avantages marginaux égale le coût marginal, ce que le marché ne permet pas.",
+   '3.3.1.2', 'paul-samuelson', False, '1954')
+ev(1956.2, 'pensee', 'Boiteux et la tarification des monopoles publics',
+   r"\cite{Boiteux1956} montre qu'un monopole public tenu d'équilibrer ses comptes doit s'écarter davantage du coût marginal lorsque la demande est peu sensible au prix. La règle a inspiré la tarification de l'électricité française.",
+   '3.3.3.1', 'marcel-boiteux', False, '1956')
+ev(1956.4, 'pensee', 'Tiebout et le vote avec les pieds',
+   r"\cite{Tiebout1956} soutient que les ménages mobiles choisissent la commune dont les services et les impôts leur conviennent. La concurrence entre collectivités révélerait ainsi les préférences, ce que le vote ne fait pas toujours.",
+   '5.3.4.1', '', False, '1956')
+ev(1962.3, 'pensee', 'Okun et le lien entre croissance et chômage',
+   r"\cite{Okun1962} mesure la relation entre l'écart de production et le chômage aux États-Unis. La production doit augmenter plus vite que la productivité et la population active pour que le chômage recule.",
+   '5.2.2.1', '', False, '1962')
+ev(1963.2, 'pensee', 'Friedman et Schwartz relisent la crise de 1929',
+   r"\cite{FriedmanSchwartz1963} attribuent une large part de la gravité de la crise à la contraction de la monnaie que la Réserve fédérale a laissée se produire. L'ouvrage fonde le renouveau monétariste.",
+   '1.2.1.1', 'milton-friedman', False, '1963')
+ev(1963.6, 'pensee', 'Le modèle de Mundell-Fleming',
+   r"\cite{Mundell1962}, après Marcus Fleming, montre que la politique budgétaire est efficace en changes fixes et la politique monétaire en changes flexibles, lorsque les capitaux circulent librement. Il en découle le triangle d'incompatibilité.",
+   '6.3.3.1', 'robert-mundell', True, '1962-1963')
+ev(1964.3, 'pensee', 'L’effet Balassa-Samuelson',
+   r"\cite{Balassa1964} et \cite{Samuelson1964} expliquent pourquoi les prix sont plus élevés dans les pays riches: les gains de productivité de l'industrie y tirent tous les salaires, donc le prix des services. Un pays en rattrapage connaît ainsi une appréciation réelle.",
+   '6.3.1.2', '', False, '1964')
+ev(1968.2, 'pensee', 'Friedman et le taux de chômage naturel',
+   r"\cite{Friedman1968} montre que l'arbitrage entre inflation et chômage disparaît à long terme, quand les anticipations s'ajustent. Un gouvernement qui veut maintenir le chômage sous son niveau naturel provoque une inflation toujours plus forte.",
+   '5.3.2.3', 'milton-friedman', True, '1968')
+ev(1968.9, 'pensee', 'Hardin et la tragédie des communs',
+   r"\cite{Hardin1968} décrit un pâturage ouvert à tous, où chaque éleveur ajoute des bêtes parce qu'il ne supporte qu'une part de la dégradation. Ostrom montrera que des communautés savent éviter cette issue en se donnant des règles.",
+   '3.3.1.2', '', False, '1968')
+ev(1970.2, 'pensee', 'Harris et Todaro : migrer vers le chômage urbain',
+   r"\cite{HarrisTodaro1970} expliquent l'exode rural malgré le chômage des villes: les migrants comparent leur revenu au salaire urbain multiplié par la probabilité de l'obtenir. Créer des emplois en ville peut alors y accroître le chômage.",
+   '6.4.2.1', '', False, '1970')
+ev(1971.7, 'pensee', 'Schelling et la ségrégation spontanée',
+   r"\cite{Schelling1971} montre que des préférences très modérées sur le voisinage suffisent à séparer complètement deux groupes. Le résultat collectif peut donc être bien plus tranché que ce que chacun souhaitait.",
+   '1.2.3.1', 'thomas-schelling', False, '1971')
+ev(1976.5, 'pensee', 'Dornbusch et la surréaction du change',
+   r"\cite{Dornbusch1976} montre que, si les prix s'ajustent lentement, une expansion monétaire déprécie d'abord la monnaie au-delà de son niveau de long terme. La volatilité des changes flottants n'est donc pas nécessairement irrationnelle.",
+   '6.3.1.2', '', False, '1976')
+ev(1979.2, 'pensee', 'Krugman et les crises de change',
+   r"\cite{Krugman1979Crises} montre qu'une parité incompatible avec la politique budgétaire s'effondre par une attaque soudaine, avant l'épuisement naturel des réserves. Obstfeld ajoutera en 1996 des crises que les anticipations suffisent à provoquer.",
+   '6.4.1.1', 'paul-krugman', False, '1979')
+ev(1982.3, 'pensee', 'Baumol, Panzar et Willig : les marchés contestables',
+   r"\cite{baumol1982} soutiennent qu'une entreprise seule sur son marché se comporte de façon concurrentielle si un rival peut entrer et sortir sans coût. La théorie a servi à justifier l'ouverture à la concurrence des réseaux.",
+   '3.4.2.1', 'william-baumol', False, '1982')
+ev(1984.3, 'pensee', 'Shapiro et Stiglitz : le chômage comme discipline',
+   r"\cite{ShapiroStiglitz1984} montrent que les employeurs versent un salaire supérieur à l'équilibre pour dissuader les salariés de relâcher leur effort. Le chômage qui en résulte donne sa force à la menace de licenciement.",
+   '5.3.3.2', 'joseph-stiglitz', False, '1984')
+ev(1991.3, 'pensee', 'Krugman et la géographie économique',
+   r"\cite{Krugman1991} explique la concentration des activités par la rencontre des rendements croissants et des coûts de transport. Quand ceux-ci diminuent, une région peut attirer l'essentiel de l'industrie sans avantage naturel.",
+   '5.3.4.1', 'paul-krugman', False, '1991')
+ev(1994.7, 'pensee', 'Card et Krueger : le salaire minimum détruit-il l’emploi ?',
+   r"\cite{CardKrueger1994} comparent les restaurants rapides du New Jersey, où le salaire minimum passe de 4.25 à 5.05 dollars de l'heure en avril 1992, à ceux de Pennsylvanie. Ils n'observent aucune baisse de l'emploi, ce qui relance l'hypothèse du monopsone.",
+   '1.2.2.3', 'david-card', True, '1994')
+ev(2001.9, 'pensee', 'Acemoglu, Johnson et Robinson : les institutions coloniales',
+   r"\cite{AcemogluJohnsonRobinson2001} relient la prospérité actuelle des anciennes colonies aux institutions que les colons y ont établies, selon qu'ils pouvaient ou non s'y installer. Les trois auteurs reçoivent le prix Nobel d'économie en 2024.",
+   '6.4.2.3', 'daron-acemoglu', False, '2001')
+ev(2003.4, 'pensee', 'Rochet et Tirole : les plateformes',
+   r"\cite{RochetTirole2003} étudient les marchés bifaces, où une plateforme met en relation deux groupes d'utilisateurs et peut rendre gratuit l'accès de l'un pour attirer l'autre. Leur analyse fonde la régulation des grandes entreprises du numérique.",
+   '3.2.3.3', 'jean-tirole', False, '2003')
+ev(2013.6, 'pensee', 'Autor, Dorn et Hanson : le choc chinois',
+   r"\cite{AutorDornHanson2013} estiment que la concurrence des importations chinoises explique environ un quart du recul de l'emploi manufacturier américain entre 1990 et 2007. Les pertes sont concentrées dans quelques bassins d'emploi et y durent.",
+   '6.1.1.1', '', True, '2013')
+# ------------------------------------------------------------------ crises, monnaie, commerce, France, techniques
+ev(1989.99, 'crises', 'Le sommet de la bulle japonaise',
+   r"Le 29 décembre 1989, l'indice Nikkei clôt à 38~915.87~points, au sommet de la bulle japonaise. Il ne retrouve ce niveau que le 22 février 2024, plus de trente-quatre ans plus tard, selon \cite{Nippon2024Nikkei}.",
+   '1.2.1.2', '', True, '29 décembre 1989')
+ev(2012.2, 'crises', 'La restructuration de la dette grecque',
+   r"En mars 2012, les créanciers privés de la Grèce acceptent une décote nominale de 53.5~\%{} sur 205.6~milliards d'euros de titres. L'allègement de 107~milliards d'euros est le plus important jamais consenti par des créanciers privés, selon \cite{ChengESM2020}.",
+   '5.2.3.2', '', False, 'mars 2012')
+ev(2022.65, 'crises', 'Le record du prix de l’électricité',
+   r"Le 26 août 2022, l'électricité livrable en 2023 atteint 1~115~euros par mégawattheure sur le marché à terme français, d'après la \cite{CRE2022PrixTerme}. Le gaz fixe alors le prix de gros, au moment où une partie des réacteurs nucléaires est à l'arrêt.",
+   '3.2.3.1', '', False, '26 août 2022')
+ev(2023.19, 'crises', 'La faillite de la Silicon Valley Bank',
+   r"La veille de sa fermeture, le 10 mars 2023, la banque californienne fait face à des retraits attendus de plus de 150~milliards de dollars, selon \cite{Barr2025SVB}. Quelques jours plus tard, la Banque nationale suisse accorde 168~milliards de francs de liquidités à Credit Suisse, d'après le \cite{FMI2026SBC}.",
+   '4.1.2.2', '', True, 'mars 2023')
+ev(1844, 'monnaie', 'Le Bank Charter Act',
+   r"La loi bancaire britannique de 1844 consacre la victoire de la \emph{Currency school}, pour laquelle l'émission de billets doit être strictement couverte par l'or. L'étalon-or fait de la livre sterling une monnaie internationale, selon \cite{Delaplace2021}.",
+   '4.1.1.1')
+ev(2020.2, 'monnaie', 'Le programme d’achats d’urgence de la BCE',
+   r"En mars 2020, la Banque centrale européenne lance un programme d'achats de titres de 750~milliards d'euros, porté à 1~850~milliards en décembre, comme l'indique \cite{Blot2021}. Il évite une nouvelle crise des dettes souveraines pendant la pandémie.",
+   '4.1.2.2', '', True, 'mars 2020')
+ev(2022.55, 'monnaie', 'La fin des taux négatifs',
+   r"En juillet 2022, la Banque centrale européenne relève ses taux pour la première fois depuis 2011. Le taux de la facilité de dépôt passe de $-0.5$~\%{} à 4~\%{} en quatorze mois, d'après la série de la \cite{BCE2026TauxDirecteurs}.",
+   '4.1.2.2', '', True, 'juillet 2022')
+ev(2026.945, 'monnaie', 'L’accord sur l’euro numérique',
+   r"Dans la nuit du 9 au 10 décembre 2026, le \cite{ConseilUE2026EuroNumerique} et le Parlement européen trouvent un accord provisoire sur le cadre juridique de l'euro numérique. Un pilote pourrait commencer au second semestre 2027 et une première émission intervenir en 2029, selon \cite{Cipollone2026}.",
+   '4.1.1.1', '', True, '10 décembre 2026')
+ev(2026.97, 'monnaie', 'La BCE relève ses taux pour la troisième fois de l’année',
+   r"Le 17 décembre 2026, la \cite{BCE2026Decisions1217} porte le taux de la facilité de dépôt à 2.75~\%{} à compter du 23 décembre. L'inflation de la zone euro atteignait 4.0~\%{} en octobre, selon \cite{Eurostat2026IPCHOct}.",
+   '4.1.2.1', '', True, '17 décembre 2026')
+ev(1962.1, 'commerce', 'La politique agricole commune',
+   r"Créée en 1962, la politique agricole commune soutient les prix au point d'absorber 73.2~\%{} des dépenses communautaires en 1980, selon la \cite{CE2024PACDepenses}. Les excédents imposent ensuite de passer du soutien des prix à celui des revenus.",
+   '3.2.3.2', '', True, '1962')
+ev(1992.4, 'commerce', 'La réforme MacSharry de la PAC',
+   r"La réforme de 1992 baisse les prix garantis de 35~\%{} pour les céréales et de 15~\%{} pour la viande bovine, selon \cite{Bureau2018PAC}. Des aides directes à l'hectare et à la tête de bétail compensent cette baisse.",
+   '3.2.3.2', '', False, '1992')
+ev(2019.4, 'commerce', 'La zone de libre-échange continentale africaine',
+   r"En vigueur depuis 2019, la zone de libre-échange continentale africaine pourrait accroître les revenus du continent de 7~\%{} et sortir 30~millions de personnes de l'extrême pauvreté d'ici 2035, estime la \cite{BanqueMondiale2020ZLECAf}. Encore faut-il que les obstacles logistiques et réglementaires reculent.",
+   '6.2.3.2', '', False, '2019')
+ev(2024.82, 'commerce', 'Les droits européens sur les véhicules électriques chinois',
+   r"Le règlement publié par l'\cite{UE2024Reg2754} institue des droits compensateurs de 7.8 à 35.3~\%{} sur les véhicules électriques à batterie importés de Chine. Ils répondent aux subventions relevées par l'enquête de la Commission et incitent des constructeurs chinois à produire en Europe.",
+   '6.1.1.2', '', True, 'octobre 2024')
+ev(2025.57, 'commerce', 'L’accord entre l’Union européenne et les États-Unis',
+   r"L'accord du 27 juillet 2025 fixe un droit de 15~\%{} sur la plupart des produits européens, comme le retrace la \cite{Douane2026Historique}. L'aéronautique en est dispensée, ce qui explique la stabilité des exportations françaises en 2025.",
+   '6.1.1.3', '', True, '27 juillet 2025')
+ev(2026.07, 'commerce', 'L’accord avec l’Inde',
+   r"L'accord de libre-échange entre l'Union européenne et l'Inde est conclu le 27 janvier 2026, selon la \cite{CommissionEuropeenne2026Accords}. L'Union applique alors 45 accords avec 80 partenaires, et cherche à diversifier ses débouchés face aux droits américains.",
+   '6.2.2.3', '', False, '27 janvier 2026')
+ev(1914.5, 'france', 'L’impôt sur le revenu',
+   r"L'impôt sur le revenu est créé en 1914. Progressif et modulé par le quotient familial, il est prélevé à la source depuis 2019 et a rapporté 92.6~milliards d'euros en 2025, selon \cite{ViePublique2026IR}.",
+   '5.3.1.2', '', True, '1914')
+ev(1968.05, 'france', 'La généralisation de la TVA',
+   r"Inventée par Maurice Lauré, la taxe sur la valeur ajoutée est généralisée en 1968. Premier impôt français, elle représente 211~milliards d'euros en 2025, selon la \cite{DGFiP2026TVA}.",
+   '5.3.1.2', '', True, '1968')
+ev(2012.1, 'france', 'Le quatrième opérateur mobile',
+   r"L'arrivée de Free Mobile en 2012 fait baisser les prix des services mobiles de 11.4~\%{} en moyenne sur l'année, mesure l'\cite{Arcep2013Prix}. L'épisode est devenu l'exemple français d'un choc de concurrence.",
+   '3.4.2.2', '', False, '2012')
+ev(2018.02, 'france', 'La réforme de la fiscalité du capital',
+   r"La loi de finances pour 2018 remplace l'impôt de solidarité sur la fortune par un impôt sur la fortune immobilière et soumet les revenus du capital à un prélèvement forfaitaire unique de 30~\%, comme l'indique \cite{ViePublique2017LF2018}. L'évaluation de \cite{FranceStrategie2023ISF} ne détecte pas d'effet sur l'investissement.",
+   '5.2.2.3', '', True, '2018')
+ev(2019.39, 'france', 'La loi Pacte',
+   r"La loi du 22 mai 2019 dispose que la société est gérée en prenant en considération les enjeux sociaux et environnementaux de son activité, selon le texte publié par \cite{LoiPacte2019Art169}. Elle crée la raison d'être et la société à mission, et regroupe des seuils d'effectifs.",
+   '2.1.2.2', '', True, '22 mai 2019')
+ev(2021.99, 'france', 'La modernisation de la LOLF',
+   r"La loi organique du 28 décembre 2021 ouvre chaque loi de finances par un article liminaire qui porte sur l'ensemble des administrations publiques, comme le présente \cite{ViePublique2021LOLF}. Elle crée la loi de finances de fin de gestion.",
+   '5.3.1.1', '', False, '28 décembre 2021')
+ev(2026.915, 'france', 'Territoires zéro chômeur de longue durée pérennisé',
+   r"La loi du 30 novembre 2026, présentée par \cite{ViePublique2026TZCLD}, rend permanent un dispositif expérimenté depuis la loi du 29 février 2016. Il confie à des entreprises à but d'emploi des activités utiles que le marché n'assure pas.",
+   '5.3.4.3', '', False, '30 novembre 2026')
+ev(1971.87, 'techniques', 'Le microprocesseur',
+   r"L'annonce du microprocesseur d'Intel, en 1971, marque pour \cite{Perez2002} le début de l'âge de l'information et des télécommunications. Cette vague porte la révolution numérique, puis la bulle Internet de 2000.",
+   '5.2.2.2', '', False, '1971')
+ev(2024.54, 'techniques', 'Le règlement européen sur l’intelligence artificielle',
+   r"Le règlement (UE) 2024/1689 de l'\cite{euai2024} classe les usages de l'intelligence artificielle selon le risque qu'ils présentent. Le recrutement et la gestion du personnel figurent parmi les usages à haut risque, soumis à des obligations de transparence et de contrôle humain.",
+   '2.4.2.1', '', False, '2024')
+ev(2025.31, 'techniques', 'Les premières amendes du règlement sur les marchés numériques',
+   r"Le 23 avril 2025, la \cite{CE2025DMA} inflige 500~millions d'euros d'amende à Apple et 200~millions à Meta. Ce sont les premières sanctions prises au titre du règlement qui impose des obligations préventives aux plus grandes plateformes.",
+   '3.2.2.3', '', True, '23 avril 2025')
+
 
 def _slug(t):
     t = _ud.normalize('NFKD', _re.sub(r'\\[a-z]+\{[^}]*\}|[$\\~{}]', ' ', t)).encode('ascii', 'ignore').decode().lower()

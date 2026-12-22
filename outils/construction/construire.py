@@ -71,6 +71,10 @@ def main():
         _pk.dump(arbres, open(os.environ['PREPENA_DUMP'], 'wb'))
         print('arbres enregistrés :', os.environ['PREPENA_DUMP'])
         return
+    # propositions, démonstrations et corrigés d'exercices relus et recalculés ; références sans lien remplacées (22 décembre 2026)
+    import corrections_demonstrations
+    for a_ in corrections_demonstrations.appliquer(arbres):
+        print('CORRECTION de démonstration sans occurrence :', a_[0], a_[1][:110])
     # textes juridiques : « nom du texte, accessible sur Légifrance (année) » (21 décembre 2026)
     import juridique_cours
     j_jur = []
@@ -144,6 +148,13 @@ def main():
             for lab in re.findall(r'\\label\{([^}]*)\}', tex):
                 etiq.setdefault(lab, (u, lab, 'ici'))
     etiq.setdefault('stats', ('chapitre-1/index.html', 'sec-1-4-3', 'partie 1.4.3'))
+    # renvois internes au cours : « voir section … et la QRC associée » (22 décembre 2026)
+    import renvois_internes
+    j_rv, abs_rv = renvois_internes.appliquer(pages, etiq)
+    print(len(j_rv), 'renvois internes au cours ;', len(abs_rv), 'formules de renvoi sans occurrence')
+    for a_ in abs_rv:
+        print('RENVOI sans occurrence :', a_)
+    _json.dump(j_rv, open('/tmp/renvois_internes.json', 'w'), ensure_ascii=False, indent=0)
     ctx = Contexte(bib, etiq)
     ctx.niveaux = niveaux
     # suffixes a, b… des citations
@@ -251,6 +262,9 @@ def main():
     ecrire.tout(RACINE_SITE, chapitres, pages, ctx, bib, maths)
     import finitions
     finitions.tout(RACINE_SITE)
+    # aucune référence sans lien (demande de l'auteur, 22 décembre 2026)
+    import completer_liens
+    completer_liens.passer(RACINE_SITE)
     # numérotation (1), (a), (i) en rouge de tous les exercices du cours (demande de l'auteur, 17 décembre 2026, 21 h 25)
     import numerotation_exos
     numerotation_exos.tout(RACINE_SITE)

@@ -14,6 +14,14 @@ AMBIGUS = {
     'Fischer Black': {'exclure': r'Black-Litterman|Black et Litterman'},
     'Paul Romer': {'exclure': r'David Romer|Romer et Weil|Mankiw, Romer'},
     'Robert Lucas': {}, 'John Nash': {}, 'William Sharpe': {'exclure': r'ratio de Sharpe'},
+    # homonymes des fiches ajoutées le 22 décembre 2026 ; « auteur » filtre les œuvres (Joan et non James Robinson)
+    'Joan Robinson': {'exclure': r'(?:Johnson|Acemoglu),? et Robinson|James Robinson|Robinson \((?!1933)', 'auteur': r'Robinson, Joan'},
+    'Anne Krueger': {'exclure': r'(?:Card|Alan|Katz|Grossman|Cahuc|Dale)[^.]{0,12} Krueger|Krueger \((?!1974)', 'auteur': r'Krueger, Anne'},
+    'Friedrich List': {'exclure': r'List of|Price List|A-List'},
+    'Frank Knight': {'exclure': r'Knight Frank', 'auteur': r'Knight, Frank'},
+    'Nicholas Stern': {'exclure': r'Stern \(1962\)|NYU Stern|Stern School', 'auteur': r'Stern, Nicholas|Stern, N'},
+    'Oliver Hart': {'exclure': r'Hart-Scott|Hart et Cooley'}, 'David Card': {'exclure': r'Card (?!et|\(|,|a )'},
+    'Robert Boyer': {'auteur': r'Boyer, Robert'},
 }
 
 
@@ -192,6 +200,8 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
             if not e:
                 continue
             auth = e.get('author', '')
+            if regle.get('auteur') and not re.search(regle['auteur'], auth):
+                continue
             if re.search(r'(^|and\s+)\{?' + re.escape(fam.split()[-1]) + r'\}?,\s*' + (re.escape(initiale) if initiale else ''), auth) or \
                re.search(r'(^|and\s+)' + (re.escape(initiale) + r'[\w.]*\s+(?:[\w.]+\s+)*' if initiale else '') + re.escape(fam.split()[-1]) + r'(\s|$|\})', auth):
                 oeuvres.append(k)

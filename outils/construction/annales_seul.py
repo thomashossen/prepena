@@ -14,3 +14,5 @@ import finitions
 for f in os.listdir(os.path.join(SITE, 'annales')):
     finitions.traiter_fichier(os.path.join(SITE, 'annales', f))
 finitions.traiter_fichier(os.path.join(SITE, 'bibliographie.html'))
+import completer_liens
+completer_liens.passer(SITE)
