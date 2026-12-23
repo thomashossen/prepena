@@ -1256,7 +1256,7 @@ R = [
     ("l'adoption du Bitcoin comme monnaie légale au Salvador (2021) illustre", "l'adoption du Bitcoin comme monnaie légale au Salvador (2021), fortement atténuée en 2025, illustre", 1),
     ("tandis que la Banque populaire de Chine a atteint 300~milliards de yuans de circulation de l'e-CNY en 2025, attestant que 130~pays explorent activement", "tandis que l'e-CNY chinois avait traité, à la fin de novembre~2025, 3.48~milliards de transactions pour 16~700~milliards de yuans, et que quelque 130~pays explorent activement", 1),
     ('les MNBC garantissent la présence physique de la monnaie centrale auprès des ménages et entreprises,', "les MNBC garantissent l'accès des ménages et des entreprises à la monnaie centrale,", 1),
-    ("l'e-CNY, dont le pilote a débuté en 2019 dans dix-sept provinces chinoises,", "l'e-CNY, dont l'expérimentation a débuté fin 2019 dans quatre villes avant d'être étendue à vingt-six villes de dix-sept provinces,", 1),
+    ("l'e-CNY, dont le pilote a débuté en 2019 dans dix-sept provinces chinoises,", "l'e-CNY, dont l'expérimentation a débuté fin 2019 dans quatre villes avant d'être étendue à vingt-six villes de dix-sept provinces selon la \\cite{BanqueFinlande2023},", 1),
     ('comme le relate \\cite{Reuters2026}.Les banques centrales nordiques', "comme le relate \\cite{Reuters2026}; depuis le 1\\up{er}~janvier~2026, l'e-CNY peut d'ailleurs porter intérêt et devient, comme l'annonce l'agence \\cite{Xinhua2025eCNY}, une \\og monnaie de dépôt numérique\\fg{} inscrite au passif des banques commerciales. Les banques centrales nordiques", 1),
     ("la proposition de règlement sur l'euro numérique prévoit un plafond individuel d'environ {3000~euros} de détention", "la proposition de règlement sur l'euro numérique prévoit un plafond individuel de détention, que la BCE envisage de fixer à environ {3000~euros}", 1),
     ('entre {800~milliards à 2000~milliards de dollars annuels}', 'entre {800 et 2000~milliards de dollars par an}', 1),
@@ -1787,3 +1787,10 @@ R.append((r"Écarts de conversion -- Actifs (V)", r"Écarts de conversion -- Act
 R.append((r"au dessus duquel", r"au-dessus duquel", None))
 R.append((r"strictement au dessus de", r"strictement au-dessus de", None))
 R.append((r"CM^{LT}(\hat{y})", r"CM^{LT}(\widehat{y})", 1))
+
+# sources disparues : cours de F. Rfoudi (serveur supprimé) et page de MEXC (retirée) ; demande de l'auteur, 23 décembre 2026, 22 h 17
+R.append((r"d’une paire de ciseaux, comme l'explique \cite{RfoudiCambridge}.", r"d’une paire de ciseaux, comme l'écrit \cite{Marshall1890}.", 1))
+R.append((r"ainsi que l'explique \cite{RfoudiCambridge}. Par là", r"ainsi que l'explique \cite{Whitaker2008}. Par là", 1))
+R.append((r"comme l'analyse \cite{RfoudiCambridge}. La première école", r"comme l'analyse \cite{Whitaker2008}. La première école", 1))
+R.append((r"(environ 2300~milliards de dollars) jusqu'en novembre~2025, avec {230~millions de portefeuilles} ouverts, selon \cite{MEXC2025} ;", r"(environ 2~380~milliards de dollars) jusqu'en novembre~2025, avec {230~millions de portefeuilles personnels} ouverts, selon le \cite{QuotidienPeuple2025} ;", 1))
+R.append((r"illustre à grande échelle [\cite{MEXC2025}]", r"illustre à grande échelle [\cite{QuotidienPeuple2025}]", 1))

@@ -332,6 +332,9 @@ def main():
     # fiches imprimables par chapitre : synthèse, interrogation, feuille de problèmes (17 décembre 2026, 22 h 31)
     import fiches
     fiches.tout(RACINE_SITE)
+    # table des figures et des tableaux, reliée au plan du site (23 décembre 2026, 22 h 47)
+    import table_figures
+    table_figures.ecrire(RACINE_SITE)
     import progression_donnees
     progression_donnees.tout(RACINE_SITE)
     # majuscules et particules dans le texte (ministère, Assemblée nationale, police, de Gaulle), 16 décembre 2026

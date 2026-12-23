@@ -49,7 +49,7 @@ PAGE_SUJETS = {
     'inet-ext-officiel-2020': _TOUS,
     'inet-ext-officiel-2021': _D + 'sujets-meilleures-copies/sujets-concours-externe-administrateur-ou-administratrice',
     'inet-ext-officiel-2024': _D + 'sujets-meilleures-copies-du-concours-dadministrateur-territorial/session-2024-sujets',
-    'inet-int-officiel-2020': 'https://www2.cnfpt.fr/evoluer/preparation-aux-concours-concours-examens-professionnels/' + _ANCIEN + 'sujets-concours-interne-administrateur-ou-administratrice-territorial-session-2020/national',
+    'inet-int-officiel-2020': _P + _ANCIEN + 'sujets-concours-interne-administrateur-ou-administratrice-territorial-session-2020/national',
     'inet-int-officiel-2020-troisieme': _P + _ANCIEN + 'sujets-du-troisieme-concours-administrateur-ou-administratrice-territorial-session-2020/national',
     'inet-int-officiel-2021': _D + 'sujets-meilleures-copies/sujets-concours-interne-administrateur-ou-administratrice',
     'inet-int-officiel-2021-troisieme': _TOUS,

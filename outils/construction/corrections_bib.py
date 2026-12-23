@@ -179,7 +179,7 @@ NOUVELLES = {
         'title': 'À la fin du troisième trimestre 2026, le ratio de dette publique s’établit à 119,6 % du PIB', 'howpublished': 'Informations rapides, n° 312, 18 décembre 2026',
         'note': '\\url{https://www.insee.fr/fr/statistiques/9203481}'},
     'AFT2011Bulletin': {'type': 'misc', 'author': '{Agence France Trésor}', 'year': '2011', 'title': 'Bulletin mensuel, n° 258',
-        'howpublished': 'Agence France Trésor, novembre 2011', 'note': '\\url{https://applis.finances.gouv.fr/files/archives/attachments/20477.pdf}'},
+        'howpublished': 'Agence France Trésor, novembre 2011', 'note': '\\url{https://www.aft.gouv.fr/files/archives/attachments/20477.pdf}'},
     'Agefi2026Spread': {'type': 'misc', 'author': '{Agefi-Dow Jones}', 'year': '2026', 'title': 'L’écart de taux se creuse entre la France et l’Allemagne',
         'howpublished': 'ABC Bourse, 16 novembre 2026', 'note': '\\url{https://www.abcbourse.com/marches/l-ecart-de-taux-se-creuse-entre-la-france-et-l-allemagne_706144}'},
     'FamaFrench2015': {'type': 'article', 'author': 'Fama, Eugene F. and French, Kenneth R.', 'year': '2015', 'title': 'A five-factor asset pricing model',
@@ -1453,7 +1453,7 @@ NOUVELLES.update({
     'ColantoneStanig2018': {'type': 'article', 'author': 'Colantone, Italo and Stanig, Piero', 'year': '2018', 'title': 'Global Competition and Brexit',
         'journal': 'American Political Science Review', 'volume': '112', 'number': '2', 'pages': '201--218'},
     'CommissionEuropeenne2026Accords': {'type': 'misc', 'author': '{Commission européenne}', 'year': '2026', 'title': 'EU Trade Agreements Continue to Benefit European Businesses',
-        'howpublished': 'Communiqué de presse IP/26/1983, 28 septembre 2026', 'note': '\\url{https://europa.eu/newsroom/ecpc-failover/pdf/ip-26-1983_en.pdf}'},
+        'howpublished': 'Communiqué de presse IP/26/1983, 28 septembre 2026', 'note': '\\url{https://ec.europa.eu/commission/presscorner/detail/en/ip_26_1983}'},
     'PE2026Indonesie': {'type': 'misc', 'author': '{Parlement européen}', 'year': '2026', 'title': 'EU-Indonesia Comprehensive Economic Partnership Agreement (CEPA)',
         'howpublished': 'Train législatif', 'note': '\\url{https://www.europarl.europa.eu/legislative-train/package-other-fta/file-eu-indonesia-fta}'},
     'Balassa1961': {'type': 'book', 'author': 'Balassa, Bela', 'year': '1961', 'title': 'The Theory of Economic Integration', 'publisher': 'Richard D. Irwin', 'address': 'Homewood'},
@@ -2397,7 +2397,7 @@ NOUVELLES.update({
     'Curia2022Android': {'type': 'misc', 'author': '{Cour de justice de l’Union européenne}', 'year': '2022', 'title': 'Le Tribunal confirme dans une large mesure la décision de la Commission selon laquelle Google a imposé des restrictions illégales aux fabricants d’appareils mobiles Android et aux opérateurs de réseaux mobiles',
         'howpublished': 'Communiqué de presse n° 147/22, 14 septembre 2022 (affaire T-604/18)', 'note': '\\url{https://curia.europa.eu/jcms/upload/docs/application/pdf/2022-09/cp220147fr.pdf}'},
     'Curia2022Scania': {'type': 'misc', 'author': '{Cour de justice de l’Union européenne}', 'year': '2022', 'title': 'Le Tribunal rejette le recours de Scania et maintient l’amende de 880,52 millions d’euros infligée par la Commission pour sa participation à l’entente entre constructeurs de camions',
-        'howpublished': 'Communiqué de presse n° 20/22, 2 février 2022 (affaire T-799/17)', 'note': '\\url{https://curia.europa.eu/jcms/jcms/p1_3629624/en}'},
+        'howpublished': 'Communiqué de presse n° 20/22, 2 février 2022 (affaire T-799/17)', 'note': '\\url{https://curia.europa.eu/site/upload/docs/application/pdf/2022-02/cp220020fr.pdf}'},
     'OCDE2023Clemence': {'type': 'techreport', 'author': '{OCDE}', 'year': '2023', 'title': 'L’avenir des programmes de clémence : améliorer la détection et la dissuasion en matière d’ententes. Note de référence',
         'institution': 'OCDE, Comité de la concurrence, groupe de travail n° 3', 'number': 'DAF/COMP/WP3(2023)1', 'type_rapport': 'Note',
         'note': '\\url{https://one.oecd.org/document/DAF/COMP/WP3(2023)1/fr/pdf}'},
@@ -6100,7 +6100,7 @@ NOUVELLES.update({
         'title': 'Les opérateurs du commerce extérieur de la France, année 2025', 'howpublished': 'Le chiffre du commerce extérieur, études thématiques',
         'note': '\\url{https://lekiosque.finances.gouv.fr/fichiers/etudes/thematiques/A2025_operateurs.pdf}'},
     'DGTresor2026Allemagne': {'type': 'misc', 'author': '{Direction générale du Trésor}', 'year': '2026', 'title': 'Les relations économiques entre la France et l’Allemagne',
-        'howpublished': 'Service économique régional de Berlin', 'note': '\\url{https://www.tresor.economie.gouv.fr/Pays/DE/les-relations-economiques-entre-la-france-et-l-allemagne-2}'},
+        'howpublished': 'Service économique régional de Berlin', 'note': '\\url{https://www.tresor.economie.gouv.fr/Pays/DE/les-relations-economiques-entre-la-france-et-l-allemagne-1}'},
 })
 
 # Page 6.3.2.3 étoffée (21 décembre 2026, 23 h 29) : sources vérifiées en ligne
@@ -6469,6 +6469,18 @@ NOUVELLES.update({   # 3.4.2.3.1 et 3.4.2.3.2 : différenciation et excès de ca
 })
 
 import courbe_bce as _cb  # noqa: E402
+# remplacements des dernières sources sans page (23 décembre 2026, 22 h 17)
+NOUVELLES.update({
+    'Whitaker2008': {'type': 'incollection', 'author': 'Whitaker, John K.', 'year': '2008', 'title': 'Marshall, Alfred (1842--1924)', 'booktitle': 'The New Palgrave Dictionary of Economics',
+        'editor': 'Durlauf, Steven N. and Blume, Lawrence E.', 'publisher': 'Palgrave Macmillan', 'doi': '10.1057/978-1-349-95121-5_829-2'},
+    'QuotidienPeuple2025': {'type': 'misc', 'author': '{Quotidien du peuple}', 'year': '2025', 'title': 'China’s central bank rolls out digital yuan action plan',
+        'howpublished': '30 décembre 2025', 'note': '\\url{https://en.people.cn/n3/2025/1230/c90000-20408258.html}'},
+    'BanqueFinlande2023': {'type': 'misc', 'author': '{Banque de Finlande}', 'year': '2023', 'title': 'China’s central bank ongoing digital yuan pilot project enters its fourth year',
+        'howpublished': 'BOFIT Weekly Review, n° 28/2023', 'note': '\\url{https://www.bofit.fi/en/monitoring/weekly/2023/vw202328_1/}'},
+    'Decret2022AideEnergie': {'type': 'misc', 'author': '{Légifrance}', 'year': '2022',
+        'title': 'Décret n° 2022-967 du 1er juillet 2022 instituant une aide visant à compenser la hausse des coûts d’approvisionnement de gaz naturel et d’électricité des entreprises particulièrement affectées par les conséquences économiques et financières de la guerre en Ukraine',
+        'note': '\\url{https://www.legifrance.gouv.fr/eli/decret/2022/7/1/2022-967/jo/texte}'},
+})
 import courbe_pays as _cp  # noqa: E402
 NOUVELLES.update(_cp.BIB)   # figure 4.10, taux par pays (23 décembre 2026)
 NOUVELLES.update(_cb.BIB)   # figure 4.9, courbe de la zone euro (23 décembre 2026)
@@ -6884,7 +6896,7 @@ NOUVELLES.update({
         'note': '\\url{https://www.banque-france.fr/fr/publications-et-statistiques/publications/projections-macroeconomiques-decembre-2026}'},
     'Tresor2025Incertitude': {'type': 'misc', 'author': '{Direction générale du Trésor}', 'year': '2025', 'title': 'Flash conjoncture France – L’incertitude politique récente a eu un effet sur l’investissement des entreprises', 'howpublished': '28 novembre 2025',
         'note': '\\url{https://www.tresor.economie.gouv.fr/Articles/2025/11/28/flash-conjoncture-france-l-incertitude-politique-recente-a-eu-un-effet-sur-l-investissement-des-entreprises}'},
-    'BEI2026Enquete': {'type': 'misc', 'author': '{Banque européenne d’investissement}', 'year': '2026', 'title': 'EIB Group Investment Survey 2026 -- France overview', 'howpublished': '8 décembre 2026', 'doi': '10.2867/1531527'},
+    'BEI2026Enquete': {'type': 'misc', 'author': '{Banque européenne d’investissement}', 'year': '2026', 'title': 'EIB Group Investment Survey 2026 -- France overview', 'howpublished': '8 décembre 2026', 'note': '\\url{https://www.eib.org/en/publications/20260193-econ-eibis-2026-france}'},
     'GutierrezPhilippon2017': {'type': 'article', 'author': 'Gutiérrez, Germán and Philippon, Thomas', 'year': '2017', 'title': 'Investmentless Growth: An Empirical Investigation',
         'journal': 'Brookings Papers on Economic Activity', 'volume': '2017', 'number': '2', 'pages': '89--190', 'url': 'https://www.brookings.edu/wp-content/uploads/2018/02/gutierreztextfa17bpea.pdf'},
     # corrigé d'INET externe sur la criminalité (23 h 10)

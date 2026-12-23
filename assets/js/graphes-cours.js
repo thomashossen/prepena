@@ -840,6 +840,58 @@
     zone.appendChild(det);
   };
 
+  /* ---------- les trois approches du PIB (5.1.1.1.1), 23 décembre 2026 : trois colonnes de même total, le terme retranché en hachures ---------- */
+  G.troisPIB = function (zone, p) {
+    var cad = Cadre(zone), A = p.approches, unite = 'e', sel = [0, 0], COL = [C.s2, C.s3, C.s1], id = 'tp' + Math.random().toString(36).slice(2, 8);
+    var sepD = fr(0.5, 1).charAt(1), sepM = sepD === ',' ? '\u202f' : ',';
+    function un(x) { var t = x.toFixed(1).split('.'); return t[0].replace(/\B(?=(\d{3})+(?!\d))/g, sepM) + sepD + t[1]; }
+    function val(x) { return unite === 'e' ? un(x) : (x === p.pib ? '100' : un(100 * x / p.pib)) + '\u00a0%'; }
+    function tous(a) { return a.blocs.concat([a.moins]); }
+    cad.choix('Unité', [['e', 'Milliards d’euros'], ['p', '% du PIB']], unite, function (x) { unite = x; dessiner(); });
+    function dessiner() {
+      cad.vider();
+      var etroit = (cad.hote.clientWidth || 640) < 460, k = unite === 'e' ? 1 : 100 / p.pib, y1 = 4350 * k;
+      var R = Repere(cad.hote, { x0: 0, x1: 3, y0: 0, y1: y1, H: etroit ? 640 : 540, xt: [], d: 8, yt: unite === 'e' ? [0, 1000, 2000, 3000, 4000] : [0, 25, 50, 75, 100, 125], fy: function (t) { return unite === 'e' ? un(t).slice(0, -2) : fr(t, 0) + ' %'; },
+        aria: 'Trois décompositions du PIB de la France en 2025 : par la production, par la demande et par les revenus' });
+      var defs = el('defs', {}, R.svg);
+      A.forEach(function (a, i) { var h = el('pattern', { id: id + i, width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs); el('rect', { width: 6, height: 6, fill: C.fond }, h); el('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: COL[i], 'stroke-width': 2.4 }, h); });
+      function bloc(i, j, b, x, w, bas, haut, retranche) {
+        var X = R.X(x), L = R.X(x + w) - X, Y = R.Y(haut * k), H = Math.max(2, R.Y(bas * k) - Y - 1.5), actif = sel[0] === i && sel[1] === j;
+        var g = el('g', { tabindex: 0, role: 'button', 'aria-label': b.n + ' : ' + val(b.v), style: 'cursor:pointer;outline:none' }, R.svg);
+        el('rect', { x: X - 3, y: Math.min(Y, Y + H / 2 - 9), width: L + 6, height: Math.max(H, 18), fill: 'transparent' }, g);
+        el('rect', { x: X, y: Y, width: L, height: H, rx: 2, fill: retranche ? 'url(#' + id + i + ')' : COL[i], 'fill-opacity': retranche ? 1 : [0.42, 0.24, 0.34, 0.16][j], stroke: COL[i], 'stroke-width': actif ? 2.4 : (retranche ? 1 : 0) }, g);
+        function prendre() { if (sel[0] !== i || sel[1] !== j) { sel = [i, j]; dessiner(); } }
+        g.addEventListener('click', prendre); g.addEventListener('focus', prendre);
+        g.addEventListener('pointerenter', function (ev) { if (ev.pointerType === 'mouse') prendre(); });
+        var cx = X + L / 2, t;
+        if (retranche) return;
+        if (bas < p.pib && haut > p.pib) { Y = R.Y(p.pib * k); H = R.Y(bas * k) - Y; }   // le libellé reste sous le trait du PIB
+        if (H > 36) {
+          t = el('text', { x: cx, y: Y + H / 2 - 3, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: C.encre, 'pointer-events': 'none' }, g); t.textContent = b.s;
+          t = el('text', { x: cx, y: Y + H / 2 + 14, 'text-anchor': 'middle', 'font-size': 12.5, fill: C.encre, 'pointer-events': 'none' }, g); t.textContent = val(b.v);
+        } else { t = el('text', { x: cx, y: Y + H / 2 + 4, 'text-anchor': 'middle', 'font-size': etroit ? 10.5 : 12, fill: C.encre, 'pointer-events': 'none' }, g); t.textContent = b.s + ' ' + val(b.v); }
+      }
+      A.forEach(function (a, i) {
+        var bas = 0, x = i + 0.1, w = 0.58, t, m = a.moins;
+        a.blocs.forEach(function (b, j) { bloc(i, j, b, x, w, bas, bas + b.v); bas += b.v; });
+        bloc(i, a.blocs.length, m, x + w + 0.06, 0.18, p.pib, bas, true);
+        t = el('text', { x: R.X(x + w + 0.24), y: R.Y(bas * k) - 7, 'text-anchor': 'end', 'font-size': 12, fill: C.encre }, R.svg); t.textContent = '− ' + m.s + ' ' + val(m.v);
+        t = el('text', { x: R.X(i + 0.5), y: R.H - 28, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 600, fill: COL[i] }, R.svg); t.textContent = a.nom;
+        var f = a.blocs.map(function (b) { return b.s; }).join(' + ') + ' − ' + m.s, l = [f], c = f.length > 16 && etroit ? f.lastIndexOf(' + ') : -1;
+        if (c > 0) l = [f.slice(0, c), f.slice(c + 1)];
+        l.forEach(function (z, n) { t = el('text', { x: R.X(i + 0.5), y: R.H - 13 + 12 * n, 'text-anchor': 'middle', 'font-size': etroit ? 10.5 : 12.5, fill: C.gris }, R.svg); t.textContent = z; });
+      });
+      el('line', { x1: R.X(0), y1: R.Y(p.pib * k), x2: R.X(3), y2: R.Y(p.pib * k), stroke: C.encre, 'stroke-width': 1.6, 'stroke-dasharray': '6 4', 'pointer-events': 'none' }, R.svg);
+      var e = el('text', { x: R.X(0.1), y: R.Y(p.pib * k) - 26, 'text-anchor': 'start', 'font-size': 14, 'font-weight': 700, fill: C.encre }, R.svg); e.textContent = 'PIB ' + val(p.pib);
+      var b = tous(A[sel[0]])[sel[1]];
+      function egalite(a) { return a.blocs.map(function (q) { return val(q.v); }).join(' + ') + ' − ' + val(a.moins.v) + ' = <b>' + val(p.pib) + '</b>'; }
+      cad.cotes('<span><em>' + b.s + '</em> ' + b.n + ' : <b>' + un(b.v) + ' milliards d’euros</b>, soit ' + un(100 * b.v / p.pib) + ' % du PIB' + (b.d.length ? ' (' + b.d.map(function (d) { return d[0] + ' ' + un(d[1]); }).join(' ; ') + ')' : '') + '</span>'
+        + A.map(function (a) { return '<span><em>' + a.nom + '</em> ' + egalite(a) + '</span>'; }).join('')
+        + '<span class="gc-regime">Chaque colonne additionne tous les termes positifs ; la partie hachurée est retranchée, et les trois calculs aboutissent au même PIB, aux arrondis près. Prix courants, compte provisoire.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
   /* ---------- cycle de la hype (Gartner) : phases et jalons ---------- */
   G.hype = function (zone, p) {
     var cad = Cadre(zone), ph = p.phases, jal = p.jalons, ymax = 1.16;

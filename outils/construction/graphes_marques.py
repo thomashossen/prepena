@@ -3,9 +3,11 @@
 graphique de assets/js/graphes-cours.js, à ses paramètres et à la légende affichée sous la figure."""
 
 import courbe_pays
+import trois_pib
 
 # clef -> (type de graphique, paramètres, légende)
 MARQUES = {
+    'trois-approches-pib': trois_pib.FIGURE,   # 5.1.1.1.1 (23 décembre 2026)
     'taux-dix-ans-pays': courbe_pays.FIGURE,   # figure 4.10 (23 décembre 2026)
     # chapitre 1 (22 décembre 2026)
     'rente-ricardo': ('rente', {}, 'La rente différentielle et l’état stationnaire de Ricardo : partage du produit entre salaires, profits et rente'),

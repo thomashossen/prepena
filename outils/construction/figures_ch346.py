@@ -41,6 +41,7 @@ PLACES = [
     ('4.3.3.1', 'Définition, origine', ('avant', '\\begin{focus}\n\\textbf{Les \\myind{fonds de fonds}'), 'frais-de-gestion'),
     ('4.4.1.2', 'La preuve de travail', ('prop', "Probabilité de rattrapage"), 'attaque-blockchain'),
     ('4.4.2.3', 'Le fonctionnement des DEX', ('avant', "L’utilisation d'un \\textbf{portefeuille}"), 'piscine-de-liquidite'),
+    ('5.1.1.1', 'Les trois approches', ('avant', '\\begin{exercice}\\label{pib-compo-exo}'), 'trois-approches-pib'),   # 23 décembre 2026
     ('6.1.1.1', 'La seconde mondialisation', 'fin', 'ouverture-commerciale'),
     ('6.1.1.2', 'Les chaînes de valeur', ('prop', 'Amplification'), 'droits-en-chaine'),
     ('6.1.3.2', 'Le modèle de Melitz', ('prop', 'Seuils de productivité'), 'melitz'),

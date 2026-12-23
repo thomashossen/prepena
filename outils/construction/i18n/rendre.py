@@ -373,7 +373,8 @@ def main():
         for u, en in reversed(tr):
             poser(u, en, manq)
         for b in bs:
-            biblio(b)
+            if 'tf-l' not in U.classes(b):          # table des figures : refaite plus bas à partir des pages anglaises
+                biblio(b)
         corps = rac.find('.//body')
         for x in corps.iter('text'):            # étiquettes de dessin sur deux lignes dont l'ordre des mots change
             ts = list(x.iter('tspan'))
@@ -405,6 +406,10 @@ def main():
             G.page(racine, p, reste_g)
     if reste_g:
         print(len(reste_g), 'textes de générateurs non traduits :', reste_g[:6])
+    if 'figures-et-tableaux.html' in pages:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+        import table_figures
+        table_figures.anglais(os.path.join(racine, 'en'))
     G.francaises(racine, pages)
     print('boutons EN actifs :', boutons(racine, pages))
     im = N.images(racine)

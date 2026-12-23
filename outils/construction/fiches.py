@@ -315,9 +315,7 @@ def tout(racine):
         _lien_chapitre(racine, n)
         liste.append((n, titre_chap))
         bilan.append(f'ch. {n} : {nb} pages en synthèse, {nq.get(n, 0)} questions, {ne} exercices, {npb} problèmes')
-    corps = ['<h1 class="titre">Fiches imprimables</h1><div class="prose"><p>Pour chaque chapitre, trois fiches à imprimer ou à travailler à l’écran : '
-             'la fiche de synthèse rassemble les points « À retenir » de toutes les pages ; l’interrogation tire dix questions au hasard, '
-             'réponses sur une page séparée ; la feuille de problèmes réunit les exercices, les problèmes à numéro et les corrigés.</p></div>'
+    corps = ['<h1 class="titre">Fiches imprimables</h1>'
              '<div class="fiches-liste">']
     for n, t in liste:
         corps.append(f'<section class="fiches-ch"><h2><span class="n">{n}</span> <a href="chapitre-{n}/index.html">{t}</a></h2>'

@@ -1154,6 +1154,17 @@ nav.fiches-chapitre a:hover{color:var(--bordeaux)}
 .fiches-ch p a{color:var(--bordeaux);text-decoration:none}
 .plan-fiches{font-family:var(--sans);font-size:15px;margin:0 0 16px}
 .plan-fiches a{color:var(--bordeaux);text-decoration:none}
+.plan-fiches:has(+.plan-table){margin-bottom:6px}
+.tf-ch h2{font-family:var(--sans);font-size:20px;margin:34px 0 4px}
+.tf-ch h2 .n{color:var(--bordeaux);margin-right:6px}
+.tf-ch h2 a{color:var(--encre);text-decoration:none}
+.tf-ch h3{font-family:var(--sans);font-size:15px;color:var(--gris);margin:16px 0 4px}
+.tf-l{list-style:none;margin:0;padding:0;font-family:var(--sans);font-size:15px;line-height:1.45}
+.tf-l li{border-bottom:1px solid var(--filet);margin:0}
+.tf-l a{display:grid;grid-template-columns:46px 1fr auto;gap:4px 12px;padding:8px 0;color:var(--encre);text-decoration:none}
+.tf-l .tf-n{color:var(--bordeaux);font-weight:600;font-variant-numeric:tabular-nums}
+.tf-l .tf-p{color:var(--gris);font-variant-numeric:tabular-nums}
+.tf-l a:hover .tf-t{color:var(--bordeaux)}
 @media print{
   .fiche-outils,.fil,nav.fiches-chapitre,.qcm-score,.fiche-intro,[data-valider]{display:none!important}
   main.contenu{max-width:none!important}

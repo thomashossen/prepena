@@ -208,7 +208,7 @@ def _svg(s, sortie):
 
 def est_biblio(e):
     c = classes(e)
-    return 'biblio' in c or 'ann-biblio' in c or 'biblio-liste' in c
+    return 'tf-l' in c or 'biblio' in c or 'ann-biblio' in c or 'biblio-liste' in c
 
 
 def lire(chemin_ou_texte, texte=False):

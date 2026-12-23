@@ -55,7 +55,7 @@ INST = {
     'Conseil de stabilité financière': 'Financial Stability Board', 'Banque européenne d’investissement': 'European Investment Bank',
     'Groupe d’experts intergouvernemental sur l’évolution du climat': 'Intergovernmental Panel on Climate Change', 'GIEC': 'IPCC',
     'Assemblée nationale': 'Assemblée nationale', 'Sénat': 'Sénat', 'Agence européenne pour l’environnement': 'European Environment Agency',
-    'Banque d’Angleterre': 'Bank of England', 'Réserve fédérale': 'Federal Reserve', 'Banque du Japon': 'Bank of Japan',
+    'Banque d’Angleterre': 'Bank of England', 'Réserve fédérale': 'Federal Reserve', 'Banque du Japon': 'Bank of Japan', 'Banque de Finlande': 'Bank of Finland', 'Quotidien du peuple': 'People’s Daily',
     # sigles écrits en toutes lettres (23 décembre 2026, 20 h 23) : nom anglais officiel des institutions internationales
     'Système d’information sur les marchés agricoles': 'Agricultural Market Information System',
     'Groupe consultatif européen sur l’information financière': 'European Financial Reporting Advisory Group',
