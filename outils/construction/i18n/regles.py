@@ -324,6 +324,18 @@ def notice(p, lien={'lien': 'link', 'pdf': 'pdf', 'doi': 'doi'}):
         t = re.sub(r'\b(\d{1,2}|1er) (%s) (\d{4})' % '|'.join(MOIS), lambda m: date(m.group(0)), t)
         t = re.sub(r'(^|, )(%s) (\d{4})' % '|'.join(MOIS), lambda m: m.group(1) + MOIS[m.group(2)] + ' ' + m.group(3), t)
         return t
+    # « , 1<sup>er</sup> juillet 2026 » hors du titre : la date traduite n'a plus d'exposant
+    for c in list(p):
+        i = list(p).index(c)
+        av = (p[i - 1].tail if i else p.text) or ''
+        m = c.tag == 'sup' and (c.text or '') == 'er' and re.search(r'[,.(][ \u00a0]*1$', av) and re.match(r'[ \u00a0](%s)[ \u00a0](\d{4})' % '|'.join(MOIS), c.tail or '')
+        if m:
+            neuf = av + ' ' + MOIS[m.group(1)] + ' ' + m.group(2) + c.tail[m.end():]
+            p.remove(c)
+            if i:
+                p[i - 1].tail = neuf
+            else:
+                p.text = neuf
     p.text = txt(p.text, True)
     for i, c in enumerate(p):
         if 'lien-ref' in (c.get('class') or '') and c.text in lien:

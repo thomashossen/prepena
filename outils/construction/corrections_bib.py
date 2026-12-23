@@ -6469,6 +6469,8 @@ NOUVELLES.update({   # 3.4.2.3.1 et 3.4.2.3.2 : différenciation et excès de ca
 })
 
 import courbe_bce as _cb  # noqa: E402
+import courbe_pays as _cp  # noqa: E402
+NOUVELLES.update(_cp.BIB)   # figure 4.10, taux par pays (23 décembre 2026)
 NOUVELLES.update(_cb.BIB)   # figure 4.9, courbe de la zone euro (23 décembre 2026)
 NOUVELLES.update({   # figure 4.3 : courbe des taux à quatre dates (22 décembre 2026, 11 h 41)
     'TEC2023': {'type': 'misc', 'author': '{Banque de France}', 'year': '2023', 'title': 'Indices obligataires au 29 décembre 2023', 'note': '\\url{https://www.banque-france.fr/fr/statistiques/taux-et-cours/indices-obligataires-quotidiens-29-dec-2023}'},

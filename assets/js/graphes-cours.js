@@ -767,6 +767,79 @@
     zone.appendChild(det);
   };
 
+  /* ---------- le taux à dix ans pays par pays (4.2.2.1), 23 décembre 2026 : taux des deux pays choisis, puis écart entre eux ---------- */
+  G.tauxPays = function (zone, p) {
+    var cad = Cadre(zone), P = p.pays, N = P[0].v.length, a = p.a, b = p.b, per = String(p.debut), sa, sb;
+    var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    function qui(c) { return P.filter(function (q) { return q.c === c; })[0]; }
+    function mois(i) { return MOIS[i % 12] + ' ' + (p.debut + Math.floor(i / 12)); }
+    function deux(x) { return (x / 100).toFixed(2).replace('.', fr(0.5, 1).charAt(1)).replace('-', '−'); }
+    function ecart(x) { return (x > 0 ? '+' : (x < 0 ? '−' : '')) + fr(Math.abs(x), 0); }
+    function X(i) { return p.debut + (i + 0.5) / 12; }
+    var opts = P.slice().sort(function (q, r) { return (q.c === 'U2') - (r.c === 'U2') || q.nom.localeCompare(r.nom); }).map(function (q) { return [q.c, q.nom]; });
+    cad.choix('Période', [['1993', 'Depuis 1993'], ['1999', 'Depuis la création de l’euro'], ['2008', 'Depuis 2008'], ['2020', 'Depuis 2020']], per, function (x) { per = x; dessiner(); });
+    sb = cad.choix('Comparé à', opts, b, function (x) { if (x === a) { a = b; sa.value = a; } b = x; dessiner(); });
+    sa = cad.choix('Pays', opts, a, function (x) { if (x === b) { b = a; sb.value = b; } a = x; dessiner(); });
+    function dessiner() {
+      cad.vider();
+      var A = qui(a), B = qui(b), x0 = +per, i0 = (x0 - p.debut) * 12, xf = X(N - 1), larg = Math.max(300, Math.min(720, cad.hote.clientWidth || 640)) - 72, x1 = x0 + (xf - x0) / (1 - 54 / larg), i, hi = -1e9, lo = 0, dA = [], E = [], m = null;
+      for (i = i0; i < N; i++) {
+        [A, B].forEach(function (q) { if (q.v[i] !== null) { hi = Math.max(hi, q.v[i]); lo = Math.min(lo, q.v[i]); } });
+        if (A.v[i] !== null && B.v[i] !== null) { dA.push(i); E.push([X(i), A.v[i] - B.v[i]]); if (m === null || Math.abs(A.v[i] - B.v[i]) > Math.abs(A.v[m] - B.v[m])) m = i; } else E.push([X(i), null]);
+      }
+      var s = pas((hi - lo) / 100 * 1.08, 5), y0 = lo < 0 ? lo / 100 - s * 0.1 : 0, y1 = Math.ceil((hi / 100 + s * 0.35) / s) * s, xt = [], t, dx = xf - x0 > 24 ? 5 : (xf - x0 > 9 ? 4 : 1);
+      for (t = Math.ceil(x0 / dx) * dx; t <= xf; t += dx) xt.push(t);
+      var axe = { x0: x0, x1: x1, xt: xt, fx: function (z) { return String(z); } };
+      var R = Repere(cad.hote, Object.assign({ y0: y0, y1: y1, H: p.H || 350, yt: graduations(y0, y1, 5), fy: function (z) { return fr(z, 1) + ' %'; }, ly: 'taux à dix ans (%)', aria: 'Taux à dix ans : ' + A.nom + ' et ' + B.nom + ', moyennes mensuelles de 1993 à 2026' }, axe));
+      function ligne(q, st) { R.chemin(q.v.slice(i0).map(function (z, k) { return [X(i0 + k), z === null ? null : z / 100]; }), st); }
+      P.forEach(function (q) { if (q.c !== a && q.c !== b && q.c !== 'U2') ligne(q, { stroke: '#D3CABA', 'stroke-width': 1 }); });
+      if (A.e > x0 && a !== 'U2') { R.segment(A.e, y0, A.e, y1, { stroke: C.pale, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }); R.etiquette(A.e, y1, 'entrée dans l’euro', { dx: A.e > (x0 + xf) / 2 ? -6 : 6, dy: 12, anchor: A.e > (x0 + xf) / 2 ? 'end' : 'start', taille: 12, col: C.gris }); }
+      ligne(B, { stroke: C.s2, 'stroke-width': 2.2 }); ligne(A, { stroke: C.s1, 'stroke-width': 2.8 });
+      var f = N - 1, va = A.v[f], vb = B.v[f], haut = va >= vb;
+      R.point(X(f), vb / 100, C.s2, 4); R.point(X(f), va / 100, C.s1, 4.5);
+      R.etiquette(X(f), va / 100, deux(va) + ' %', { dx: 8, dy: haut ? 1 : 8, taille: 12.5, gras: true, col: C.s1 });
+      R.etiquette(X(f), vb / 100, deux(vb) + ' %', { dx: 8, dy: haut ? 8 : 1, taille: 12.5, col: C.s2 });
+      cad.legende([{ nom: A.nom, col: C.s1 }, { nom: B.nom, col: C.s2 }, { nom: 'autres pays de la zone euro', col: '#D3CABA' }]);
+      function val(q) { return function (x) { var z = q.v[Math.max(0, Math.min(N - 1, Math.floor((x - p.debut) * 12 + 1e-6)))]; return z === null || z === undefined ? null : z; }; }
+      var fa = val(A), fb = val(B), snap = function (x) { return X(Math.max(i0, Math.min(N - 1, Math.floor((x - p.debut) * 12 + 1e-6)))); }, quand = function (x) { return mois(Math.max(0, Math.min(N - 1, Math.floor((x - p.debut) * 12 + 1e-6)))); };
+      function cent(g) { return function (x) { var z = g(x); return z === null ? null : z / 100; }; }
+      R.survol([{ nom: A.nom, f: cent(fa), col: C.s1, fv: function (y) { return deux(Math.round(100 * y)) + ' %'; } }, { nom: B.nom, f: cent(fb), col: C.s2, fv: function (y) { return deux(Math.round(100 * y)) + ' %'; } }], { snap: snap, pas: 1 / 12, fx: quand });
+      // écart entre les deux taux, en points de base, sur le même axe des dates
+      var eh = 0, el_ = 0; dA.forEach(function (k) { var z = A.v[k] - B.v[k]; eh = Math.max(eh, z); el_ = Math.min(el_, z); });
+      var se = pas((eh - el_) * 1.1 || 10, 4), e0 = el_ < 0 ? el_ - se * 0.35 : 0, e1 = Math.ceil((eh + se * 0.45) / se) * se;
+      var Q = Repere(cad.hote, Object.assign({ y0: e0, y1: e1, H: 210, yt: graduations(e0, e1, 4), fy: function (z) { return fr(z, 0); }, ly: 'écart, en points de base', aria: 'Écart de taux entre ' + A.nom + ' et ' + B.nom + ', en points de base' }, axe));
+      var bloc = [];
+      E.concat([[0, null]]).forEach(function (q) {
+        if (q[1] !== null) { bloc.push(q); return; }
+        if (bloc.length > 1) Q.chemin([[bloc[0][0], 0]].concat(bloc, [[bloc[bloc.length - 1][0], 0]]), { fill: C.s1, 'fill-opacity': 0.14, stroke: 'none' });
+        bloc = [];
+      });
+      Q.chemin(E, { stroke: C.s1, 'stroke-width': 2 });
+      if (m !== null) {
+        var em = A.v[m] - B.v[m], dr = X(m) > (x0 + xf) / 2;
+        Q.point(X(m), em, C.s1, 4.5); if (m < N - 1) Q.etiquette(X(m), em, ecart(em) + ' : ' + mois(m), { anchor: dr ? 'end' : 'start', dx: dr ? -9 : 9, dy: 4, taille: 12.5, gras: true, col: C.s1 });
+      }
+      Q.point(xf, va - vb, C.s1, 4); Q.etiquette(xf, va - vb, ecart(va - vb), { dx: 8, dy: 4, taille: 12.5, gras: true, col: C.s1 });
+      Q.survol([{ nom: 'points de base', f: function (x) { var u = fa(x), w = fb(x); return u === null || w === null ? null : u - w; }, col: C.s1, fv: ecart }], { snap: snap, pas: 1 / 12, fx: quand });
+      var rang = P.filter(function (q) { return q.c !== 'U2'; }).sort(function (q, r) { return r.v[f] - q.v[f]; }).map(function (q) { return q.c; });
+      function place(q) { return q.c === 'U2' ? '' : q.nom + ' <b>' + (rang.indexOf(q.c) + 1) + '</b>'; }
+      function euro_(q) { return q.c === 'U2' ? '' : q.nom + ' <b>' + q.e + '</b>'; }
+      function deuxNoms(g) { return [g(A), g(B)].filter(Boolean).join(' ; '); }
+      cad.cotes('<span><em>Taux en ' + mois(f) + '</em> ' + A.nom + ' <b>' + deux(va) + ' %</b> ; ' + B.nom + ' <b>' + deux(vb) + ' %</b></span>'
+        + '<span><em>Écart en ' + mois(f) + '</em> <b>' + ecart(va - vb) + ' points de base</b></span>'
+        + (m === null ? '' : '<span><em>Écart le plus grand de la période</em> <b>' + ecart(A.v[m] - B.v[m]) + ' points de base</b>, en ' + mois(m) + '</span>')
+        + '<span><em>Rang parmi les ' + rang.length + ' pays, du taux le plus élevé au plus faible</em> ' + deuxNoms(place) + '</span>'
+        + '<span><em>Entrée dans l’euro</em> ' + deuxNoms(euro_) + '</span>'
+        + '<span class="gc-regime">Moyennes mensuelles des rendements d’obligations d’État à dix ans environ. Avant son entrée dans l’euro, un pays emprunte dans sa propre monnaie : l’écart comprend alors un risque de change.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+    var dates = [[1999, 1], [2012, 2], [2020, 12], [2026, 11]], idx = dates.map(function (d) { return (d[0] - p.debut) * 12 + d[1] - 1; });
+    var det = document.createElement('details'); det.className = 'gc-donnees gc-serre';
+    det.innerHTML = '<summary>Taux de tous les pays, en %</summary><table><thead><tr><th>Pays</th>' + idx.map(function (i) { return '<th>' + ('0' + (i % 12 + 1)).slice(-2) + '/' + (p.debut + Math.floor(i / 12)) + '</th>'; }).join('') + '</tr></thead><tbody>'
+      + P.slice().sort(function (q, r) { return r.v[N - 1] - q.v[N - 1]; }).map(function (q) { return '<tr><td>' + q.nom + '</td>' + idx.map(function (i) { return '<td>' + (q.v[i] === null ? '–' : deux(q.v[i])) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+    zone.appendChild(det);
+  };
+
   /* ---------- cycle de la hype (Gartner) : phases et jalons ---------- */
   G.hype = function (zone, p) {
     var cad = Cadre(zone), ph = p.phases, jal = p.jalons, ymax = 1.16;

@@ -93,7 +93,7 @@ def normaliser(bib):
             elif mn and mn.group(1) in _ds.TITRES_UE and not t.startswith(('Règlement', 'Directive', 'Décision')):
                 t = _ds.TITRES_UE[mn.group(1)]
             elif a in INSTITUTION:
-                mnum = re.match(r'^((?:Règlement|Directive|Décision)(?: d’exécution| délégué)?(?: \((?:UE|CE)\))?(?: n°)? [\d/]+(?:/UE|/CE)?)', t)
+                mnum = re.match(r'^((?:Règlement|Directive|Décision)(?: d’exécution| délégué)?(?: \((?:UE|CE)\))?(?: n°)? \d+(?:/\d+)*(?:/UE|/CE|/EU)?)', t)
                 if mnum and not re.match(r' (?:du Parlement européen|de la Commission|du Conseil)\b', t[mnum.end():]):
                     t = t[:mnum.end()] + INSTITUTION[a] + t[mnum.end():]
             e['author'] = '{Union européenne}'

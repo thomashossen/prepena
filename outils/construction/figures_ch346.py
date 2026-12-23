@@ -29,6 +29,7 @@ PLACES = [
     ('4.1.3.1', 'Le choix d’investissement', ('avant', '\\begin{exercice}\\label{inv-exo}'), 'van-tri'),
     ('4.1.3.3', 'Tableau d’amortissement pour un emprunt à annuités', ('prop', 'Emprunt à annuités constantes'), 'annuites-constantes'),
     ('4.2.2.1', 'Prix, duration', ('prop', 'Duration, sensibilité'), 'prix-obligation'),
+    ('4.2.2.1', 'Le financement obligataire', ('avant', '\\begin{focus}\n\\textbf{La crise de la dette souveraine'), 'taux-dix-ans-pays'),   # 23 décembre 2026
     ('4.2.2.2', 'Déterminer la juste valeur', ('avant', '\\begin{exercice}\\label{gor-sha-exo}'), 'gordon-shapiro'),
     ('4.2.2.3', 'Diversification des risques', ('avant', "À l'échelle mondiale, les principaux marchés organisés"), 'diversification'),
     ('4.2.3.1', 'Exposition au risque', ('avant', "Du point de vue de l'investisseur individuel"), 'couverture-change'),
@@ -60,9 +61,12 @@ PLACES = [
     ('6.4.3.3', 'Le syndrome hollandais', ('prop', 'Effet dépense'), 'syndrome-hollandais'),
 ]
 
+import courbe_pays
+
 PHRASES = [   # phrases qui introduisent les séries observées, ajoutées à la fin du paragraphe voisin
     ('4.1.2.2', "rendant l'accès au crédit plus coûteux pour les ménages et les entreprises.",
      r" La figure suivante retrace les trois taux directeurs depuis la création de l'euro, d'après la \cite{BCE2026TauxDirecteurs}: négatif de juin~2014 à juillet~2022, le taux de dépôt a ensuite augmenté de 4.5~points en quatorze mois, la hausse la plus rapide de son histoire."),
+    ('4.2.2.1', "sans alourdir encore davantage la charge de la dette.", '\n\n' + courbe_pays.TEXTE),   # quatrième paragraphe, avant la figure 4.10
     ('6.1.1.1', "étudié à la fin de cette sous-section.",
      r" La figure suivante montre que ce mouvement n'a pas la même ampleur partout: d'après la \cite{BanqueMondiale2026WDI}, les échanges représentent 68~\%{} du PIB en France en 2024 et 25~\%{} aux États-Unis, alors qu'en Chine ils sont revenus de 64~\%{} en 2006 à 38~\%."),
     ('6.4.2.1', "explique l'essentiel de son recul.",

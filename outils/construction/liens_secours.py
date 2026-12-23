@@ -497,3 +497,21 @@ SECOURS.update({
     'https://www.justice.gov/opa/pr/samuel-bankman-fried-sentenced-25-years-prison':
         'https://www.justice.gov/archives/opa/pr/samuel-bankman-fried-sentenced-25-years-his-orchestration-multiple-fraudulent-schemes',   # page archivée du ministère
 })
+# pages retrouvées par recherche le 23 décembre 2026, 22 h : adresse complète (elle était coupée), déplacée, ou autre dépôt officiel du même document
+SECOURS.update({
+    'https://www.tresor.economie.gouv.fr/Articles/2020/02/24/signature-d-un-contrat-pour-la-reservation-de-capacites-de-regazeification':
+        'https://www.tresor.economie.gouv.fr/Articles/2020/02/24/signature-d-un-contrat-pour-la-reservation-de-capacites-de-regazeification-en-france-entre-qatar-petroleum-et-elengy',
+    'https://ife.eco/ofce/blog/quels-effets-de-la-hausse-des-taux-dinteret-sur-la-croissance-economique-francaise-un-tour-dhorizon-des-modeles-macroeconometriques':
+        'https://www.ofce.sciences-po.fr/blog/quels-effets-de-la-hausse-des-taux-dinteret-sur-la-croissance-economique-francaise-un-tour-dhorizon-des-modeles-macroeconometriques/',
+    'https://medias.vie-publique.fr/data_storage_s3/rapport/pdf/279560.pdf': 'https://www.vie-publique.fr/sites/default/files/rapport/pdf/279560.pdf',
+    'https://www.francetravail.org/statistiques-analyses/entreprises/metiers/les-employeurs-face-a-lintelligence-artificielle.html':
+        'https://www.francetravail.org/accueil/communiques/enquete--les-employeurs-face-a-lintelligence-artificielle----plus-dun-tiers-des-etablissements-de-10-salaries-et-plus-utilisent.html?type=article',
+    'https://www2.deloitte.com/content/dam/Deloitte/fr/Documents/financial-advisory/economicadvisory/deloitte_ouverture-concurrence-industries-reseaux_janv-19.pdf':
+        'https://www.deloitte.com/content/dam/Deloitte/fr/Documents/financial-advisory/economicadvisory/deloitte_ouverture-concurrence-industries-reseaux_janv-19.pdf',
+    'https://www.pgim.com/fr/en/institutional/insights/asset-class/multi-asset/multi-asset-solutions/direct-infrastructure-equity-performance':
+        'https://www.pgim.com/fr/en/institutional/insights/asset-class/multi-asset/multi-asset-solutions/direct-infrastructure-equity-performance-return-attribution',
+    'https://www.fidh.org/en/issues/business-human-rights-environment/business-and-human-rights/ivory-coast-victory-at-the-african-co':
+        'https://www.fidh.org/en/issues/business-human-rights-environment/business-and-human-rights/ivory-coast-victory-at-the-african-court-for-victims-of-the-trafigura',
+    'https://www.lefigaro.fr/flash-eco/inflation-energie-les-collectivites-naviguent-a-vue-pour-leurs-finances-20221025':
+        'https://www.cnfpt.fr/sites/default/files/document/1710758549/sujet-concours-administrateur-territorial-2023-composition-sujet-deconomie.pdf',   # article reproduit dans le sujet officiel
+})

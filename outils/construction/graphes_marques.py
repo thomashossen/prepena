@@ -2,8 +2,11 @@
 @@GRAPHE-cle@@ dans le fichier LaTeX (chapitres rédigés pour le site). La clef renvoie au type de
 graphique de assets/js/graphes-cours.js, à ses paramètres et à la légende affichée sous la figure."""
 
+import courbe_pays
+
 # clef -> (type de graphique, paramètres, légende)
 MARQUES = {
+    'taux-dix-ans-pays': courbe_pays.FIGURE,   # figure 4.10 (23 décembre 2026)
     # chapitre 1 (22 décembre 2026)
     'rente-ricardo': ('rente', {}, 'La rente différentielle et l’état stationnaire de Ricardo : partage du produit entre salaires, profits et rente'),
     'cycles-schumpeter': ('cycles', {}, 'La superposition des cycles de Kondratiev, de Juglar et de Kitchin chez Schumpeter, représentation schématique'),

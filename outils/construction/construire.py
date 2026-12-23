@@ -317,6 +317,9 @@ def main():
     # aucune référence sans lien (demande de l'auteur, 22 décembre 2026)
     import completer_liens
     completer_liens.passer(RACINE_SITE)
+    # ni date de consultation, ni date de mise à jour dans la bibliographie (demande de l'auteur, 23 décembre 2026, 22 h 09)
+    import mentions_biblio
+    mentions_biblio.passer(RACINE_SITE)
     # numérotation (1), (a), (i) en rouge de tous les exercices du cours (demande de l'auteur, 17 décembre 2026, 21 h 25)
     import numerotation_exos
     numerotation_exos.tout(RACINE_SITE)

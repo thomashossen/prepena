@@ -617,6 +617,8 @@ sup.appel a{color:var(--bordeaux);text-decoration:none}
 .gc-donnees summary{cursor:pointer;color:var(--bordeaux)}
 .gc-donnees table{margin-top:6px;border-collapse:collapse;font-size:13px}
 .gc-donnees td,.gc-donnees th{padding:3px 12px;border-bottom:1px solid var(--filet);text-align:right;font-variant-numeric:tabular-nums}
+.gc-donnees{overflow-x:auto}
+@media (max-width:560px){.prose .gc-serre td,.prose .gc-serre th{padding:5px 7px}}
 figure.fig .graphe+figcaption,figure .gd-matrice~figcaption,figure .gd-flux~figcaption,figure .gd-arbre~figcaption,figure .gd-circuit~figcaption,figure .gd-anneaux~figcaption{margin-top:14px}
 svg.gc-mini{display:inline-block;vertical-align:middle}
 .gc-mini .gcm-axe{stroke:#B9AFA0;stroke-width:1}
