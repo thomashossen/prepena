@@ -7,6 +7,7 @@ Corrigés dans annales_reprise_inet.py.
 """
 from annales_reelles import epreuve
 import annales_resumes_longs as R
+import annales_liens_officiels
 
 # clef : (référence, lien, [paragraphes du résumé])
 DOCS = {
@@ -614,4 +615,5 @@ def epreuves():
         e['documents'] = [{'k': i, 'ref': r, 'lien': l, 'ouvert': False, 'html': '', 'resume': ''} for i, (r, l, _) in enumerate(docs, 1)]
         for i, (_, _, res) in enumerate(docs, 1):
             R.RESUMES_DOC[f"{e['id']}#{i}"] = res
+        annales_liens_officiels.completer(e)
         yield e

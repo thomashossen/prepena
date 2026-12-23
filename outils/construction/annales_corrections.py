@@ -98,5 +98,7 @@ def corriger(s):
     s = re.sub(r'<p[^>]*>(?:(?!</p>).)*</p>', lambda m: '' if re.sub(r'\s+', ' ', re.sub('<[^>]+>', '', m.group(0))).strip() in PARAGRAPHES else m.group(0), s, flags=re.S)
     # fin d'adresse détachée de la référence et laissée en tête du document (« …-de-lagriculture » : « lagriculture »)
     s = re.sub(r'(?m)^<a href="[^"]*?(\w[\w.]*)">\1</a>\s*$', '', s)
+    # adresse coupée après un trait d'union : « assemblee- nationale.fr/… » (lien arrêté au tiret)
+    s = re.sub(r'<a href="([^"]+-)">([^<]*-)</a>\s+([\w%][^\s<]*[\w/])', r'<a href="\1\3">\2\3</a>', s)
     s = s.replace('élèves de 2de générale', 'élèves de 2<sup>de</sup> générale')
     return s

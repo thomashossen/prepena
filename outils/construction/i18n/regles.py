@@ -6,6 +6,9 @@ NB = '\xa0'
 INST = {
     'Fonds monétaire international': 'International Monetary Fund', 'Banque centrale européenne': 'European Central Bank',
     'BCE': 'European Central Bank', 'OCDE': 'OECD', 'Banque mondiale': 'World Bank',
+    'article 34 de la Constitution': 'Article 34 of the Constitution', 'Déclaration de 1789': 'Declaration of 1789',
+    'Déclaration des droits de l’homme et du citoyen de 1789': 'Declaration of the Rights of Man and of the Citizen of 1789',
+    'préambule de la Constitution de 1946': 'preamble to the 1946 Constitution', 'préambule de 1946': 'preamble of 1946',
     'Commission européenne': 'European Commission', 'Conseil de l’Union européenne': 'Council of the European Union',
     'Conseil européen': 'European Council', 'Union européenne': 'European Union', 'Parlement européen': 'European Parliament',
     'Observatoire législatif du Parlement européen': 'European Parliament Legislative Observatory',

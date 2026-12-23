@@ -51,7 +51,7 @@ R.RESUMES_DOC.update({
 INSP_EXT_DOCS = [
     ('Deffains, B., d’Ormesson, O. et Perroud, T. (2020, janvier). Politique de concurrence et politique industrielle\u00a0: pour une réforme du droit européen. <em>Question d’Europe</em>, 543. Fondation Robert Schuman (extraits).',
      'https://server.www.robert-schuman.eu/storage/fr/doc/questions-d-europe/qe-543-fr.pdf'),
-    ('Dupré, M., Kalinowski, W. et Péron, M. (2025). Le nouvel interventionnisme économique européen. <em>L’Économie politique</em>, 105 (extraits). Cairn.', INSP_EXT),
+    ('Dupré, M., Kalinowski, W. et Péron, M. (2025). Le nouvel interventionnisme économique européen. <em>L’Économie politique</em>, 105 (extraits). Cairn.', 'https://www.calameo.com/books/0011913871c16286306de'),
     ('Draghi, M. (2024, septembre). <em>L’avenir de la compétitivité européenne</em>, partie B [traduit de l’anglais par le jury]. Commission européenne (extraits).',
      'https://commission.europa.eu/topics/eu-competitiveness/draghi-report_en'),
     ('OCDE (2024, 15 juillet). Politique industrielle proconcurrentielle\u00a0: note de référence. Comité de la concurrence (extraits).',
@@ -60,9 +60,9 @@ INSP_EXT_DOCS = [
      'https://one.oecd.org/document/DAF/COMP/WP3/WD(2025)9/fr/pdf'),
     ('OCDE (2024, 15 juillet). Politique industrielle proconcurrentielle\u00a0: note de référence. Comité de la concurrence (autre extrait).',
      'https://one.oecd.org/document/DAF/COMP(2024)3/fr/pdf'),
-    ('Commission européenne (2024, 24 septembre). La Commission autorise, sous conditions, l’acquisition de parties de PPF Telecom par e&, en vertu du règlement relatif aux subventions étrangères [communiqué de presse IP/24/4842].', INSP_EXT),
+    ('Commission européenne (2024, 24 septembre). La Commission autorise, sous conditions, l’acquisition de parties de PPF Telecom par e&, en vertu du règlement relatif aux subventions étrangères [communiqué de presse IP/24/4842].', 'https://ec.europa.eu/commission/presscorner/detail/fr/ip_24_4842'),
     ('Direction générale du Trésor (2025). <em>Contrôle des investissements étrangers en France\u00a0: rapport annuel</em> (extraits).', 'https://www.tresor.economie.gouv.fr/Articles/2025/07/30/publication-du-rapport-annuel-sur-le-controle-ief-en-2024'),
-    ('Commission européenne (2025, 11 décembre). La Commission se félicite de l’accord politique sur le renforcement du cadre de filtrage des investissements étrangers [communiqué de presse IP/25/3007].', INSP_EXT),
+    ('Commission européenne (2025, 11 décembre). La Commission se félicite de l’accord politique sur le renforcement du cadre de filtrage des investissements étrangers [communiqué de presse IP/25/3007].', 'https://ec.europa.eu/commission/presscorner/detail/fr/ip_25_3007'),
 ]
 R.RESUMES_DOC.update({
     'insp-officiel-2026-concours-externe#1': [
@@ -108,15 +108,15 @@ R.RESUMES_DOC.update({
 
 # ------------------------------------------------------------------ INSP 2026, concours interne
 INSP_INT_DOCS = [
-    ('Commission de l’intelligence artificielle (2024, mars). <em>IA\u00a0: notre ambition pour la France</em> (extraits).', INSP_INT),
-    ('Aghion, P. (2025, octobre). L’impact économique de l’intelligence artificielle [entretien]. <em>Revue d’économie financière</em>, 159 (extraits).', INSP_INT),
-    ('Besson, L., Dozias, A., Faivre, C., Gallezot, C., Gouy-Waz, J. et Vidalenc, B. (2024, avril). Les enjeux économiques de l’intelligence artificielle. <em>Trésor-Éco</em>, 341 (extraits).', INSP_INT),
-    ('OCDE (2023, 11 juillet). <em>Perspectives de l’emploi de l’OCDE 2023\u00a0: intelligence artificielle et marché du travail</em> (extraits).', INSP_INT),
-    ('OCDE (2025, 9 juillet). <em>Perspectives de l’emploi de l’OCDE 2025\u00a0: pouvons-nous surmonter la crise démographique\u00a0?</em> (extraits).', INSP_INT),
-    ('Pôle emploi (2023, 15 juin). Les employeurs face à l’intelligence artificielle (extraits).', INSP_INT),
-    ('Acemoglu, D. et Johnson, S. (2023, décembre). Rééquilibrer l’intelligence artificielle. <em>Finances et Développement</em>. FMI (extrait).', INSP_INT),
-    ('Guellec, D. et Ralle, P. (2003). <em>Les nouvelles théories de la croissance</em> (5e éd.). La Découverte (extraits).', INSP_INT),
-    ('Spence, M. (2024, septembre). L’économie mondiale et les promesses de l’intelligence artificielle. <em>Finances et Développement</em>. FMI.', INSP_INT),
+    ('Commission de l’intelligence artificielle (2024, mars). <em>IA\u00a0: notre ambition pour la France</em> (extraits).', 'https://www.economie.gouv.fr/files/files/directions_services/cge/commission-IA.pdf'),
+    ('Aghion, P. (2025, octobre). L’impact économique de l’intelligence artificielle [entretien]. <em>Revue d’économie financière</em>, 159 (extraits).', 'https://doi.org/10.3917/ecofi.159.0029'),
+    ('Besson, L., Dozias, A., Faivre, C., Gallezot, C., Gouy-Waz, J. et Vidalenc, B. (2024, avril). Les enjeux économiques de l’intelligence artificielle. <em>Trésor-Éco</em>, 341 (extraits).', 'https://www.tresor.economie.gouv.fr/Articles/2024/04/02/les-enjeux-economiques-de-l-intelligence-artificielle'),
+    ('OCDE (2023, 11 juillet). <em>Perspectives de l’emploi de l’OCDE 2023\u00a0: intelligence artificielle et marché du travail</em> (extraits).', 'https://doi.org/10.1787/aae5dba0-fr'),
+    ('OCDE (2025, 9 juillet). <em>Perspectives de l’emploi de l’OCDE 2025\u00a0: pouvons-nous surmonter la crise démographique\u00a0?</em> (extraits).', 'https://doi.org/10.1787/79445578-fr'),
+    ('Pôle emploi (2023, 15 juin). Les employeurs face à l’intelligence artificielle (extraits).', 'https://www.francetravail.org/statistiques-analyses/entreprises/metiers/les-employeurs-face-a-lintelligence-artificielle.html'),
+    ('Acemoglu, D. et Johnson, S. (2023, décembre). Rééquilibrer l’intelligence artificielle. <em>Finances et Développement</em>. FMI (extrait).', 'https://www.imf.org/fr/Publications/fandd/issues/2023/12/Rebalancing-AI-Acemoglu-Johnson'),
+    ('Guellec, D. et Ralle, P. (2003). <em>Les nouvelles théories de la croissance</em> (5e éd.). La Découverte (extraits).', 'https://catalogue.bnf.fr/ark:/12148/cb390762331'),
+    ('Spence, M. (2024, septembre). L’économie mondiale et les promesses de l’intelligence artificielle. <em>Finances et Développement</em>. FMI.', 'https://www.imf.org/-/media/files/publications/fandd/article/2024/09/spence.pdf'),
 ]
 R.RESUMES_DOC.update({
     'insp-officiel-2026-concours-interne#1': [
@@ -158,13 +158,13 @@ R.RESUMES_DOC.update({
 INSP_3_DOCS = [
     ('Loi n°\u00a02014-856 du 31 juillet 2014 relative à l’économie sociale et solidaire, dite loi Hamon (version en vigueur au 5 janvier 2026). Légifrance (extrait).',
      'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000029313296'),
-    ('Baaklini, N. et Millard, E. (2025, octobre). L’économie sociale et solidaire\u00a0: une réponse aux enjeux démocratiques, sociaux et environnementaux\u00a0? <em>Trésor-Éco</em>, 372 (extraits).', INSP_3),
-    ('Cour des comptes (2025, septembre). <em>Les soutiens publics à l’économie sociale et solidaire 2018-2024</em> (extraits).', INSP_3),
-    ('Observatoire national de l’ESS (2023, novembre). Améliorer la connaissance statistique des données comptables et financières des entreprises de l’ESS. ESS France (extraits).', INSP_3),
-    ('Banque de France (2025, mars). La finance solidaire (extraits).', INSP_3),
-    ('Inspection générale des finances (2023, octobre). Évaluation des réductions d’impôt sur le revenu Madelin [rapport] (extrait).', INSP_3),
-    ('Opération Milliard (2024, février). <em>Le Grand Recueil</em> (extraits).', INSP_3),
-    ('Charnacé, N. et Loiseau, R. (2024, janvier). Dons et mécénat de 2011 à 2021. <em>DGFiP Analyses</em> (extraits).', INSP_3),
+    ('Baaklini, N. et Millard, E. (2025, octobre). L’économie sociale et solidaire\u00a0: une réponse aux enjeux démocratiques, sociaux et environnementaux\u00a0? <em>Trésor-Éco</em>, 372 (extraits).', 'https://www.tresor.economie.gouv.fr/Articles/2025/10/23/l-economie-sociale-et-solidaire-une-reponse-aux-enjeux-democratiques-sociaux-et-environnementaux'),
+    ('Cour des comptes (2025, septembre). <em>Les soutiens publics à l’économie sociale et solidaire 2018-2024</em> (extraits).', 'https://www.ccomptes.fr/sites/default/files/2025-09/20250918-Soutiens-publics-a-economie-sociale-et-solidaire.pdf'),
+    ('Observatoire national de l’ESS (2023, novembre). Améliorer la connaissance statistique des données comptables et financières des entreprises de l’ESS. ESS France (extraits).', 'https://www.ess-france.org/system/files/2023-12/FINAL_ONESS_etude_compta_2023.pdf'),
+    ('Banque de France (2025, mars). La finance solidaire (extraits).', 'https://www.banque-france.fr/system/files/2025-04/mda_finance-solidaire-VF.pdf'),
+    ('Inspection générale des finances (2023, octobre). Évaluation des réductions d’impôt sur le revenu Madelin [rapport] (extrait).', 'https://www.vie-publique.fr/files/rapport/pdf/293818.pdf'),
+    ('Opération Milliard (2024, février). <em>Le Grand Recueil</em> (extraits).', 'https://avise.org/sites/default/files/media/document/Grand-Recueil_VF.pdf'),
+    ('Charnacé, N. et Loiseau, R. (2024, janvier). Dons et mécénat de 2011 à 2021. <em>DGFiP Analyses</em> (extraits).', 'https://www.impots.gouv.fr/dgfip-analyses-dons-et-mecenat-de-2011-2021'),
     ('Fack, G., Landais, C. et Myczkowski, A. (2018, octobre). <em>Biens publics, charité privée\u00a0: comment l’État peut-il réguler le charity business\u00a0?</em> Éditions Rue d’Ulm, collection du Cepremap (extraits).',
      'https://econ.lse.ac.uk/staff/clandais/cgi-bin/Articles/CEP48-BiensPublics.pdf'),
 ]
