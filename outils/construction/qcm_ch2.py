@@ -323,7 +323,7 @@ Q = {
     ("Qu’est-ce qui distingue l’appétence pour le risque de la tolérance au risque ?",
      "L’appétence fixe le niveau de risque recherché par catégorie ; la tolérance définit les écarts acceptables autour des cibles",
      ["Ce sont deux synonymes", "L’appétence concerne seulement les banques", "La tolérance est fixée par l’État, l’appétence par les salariés"],
-     "La déclaration d’appétence se décline ensuite en limites et indicateurs de risque (KRI) suivis dans le temps, selon le COSO (2017)."),
+     "La déclaration d’appétence se décline ensuite en limites et indicateurs de risque (KRI) suivis dans le temps, selon le Committee of Sponsoring Organizations of the Treadway Commission (2017)."),
 ],
 '2.2.3.1': [
     ("Dans la matrice d’Ansoff, comment appelle-t-on le fait de vendre un produit existant à de nouveaux clients ou sur de nouveaux territoires ?",

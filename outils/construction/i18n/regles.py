@@ -34,7 +34,7 @@ INST = {
     'République fédérale d’Allemagne': 'Federal Republic of Germany', 'Office international de l’eau': 'International Office for Water',
     'ministère des Finances du Japon': 'Ministry of Finance of Japan', 'ministère des Finances de Norvège': 'Norwegian Ministry of Finance',
     'ministère des Finances du Sri Lanka': 'Ministry of Finance of Sri Lanka',
-    'Centre virtuel de la connaissance sur l’Europe': 'Centre virtuel de la connaissance sur l’Europe (CVCE)',
+    'Centre virtuel de la connaissance sur l’Europe': 'Centre virtuel de la connaissance sur l’Europe',
     'Département du Trésor des États-Unis': 'U.S. Department of the Treasury', 'Cour suprême des États-Unis': 'Supreme Court of the United States',
     'Bureau du recensement des États-Unis': 'U.S. Census Bureau', 'Agence télégraphique bulgare': 'Bulgarian News Agency',
     'Banque nationale suisse': 'Swiss National Bank', 'Banque du Canada': 'Bank of Canada',
@@ -56,6 +56,22 @@ INST = {
     'Groupe d’experts intergouvernemental sur l’évolution du climat': 'Intergovernmental Panel on Climate Change', 'GIEC': 'IPCC',
     'Assemblée nationale': 'Assemblée nationale', 'Sénat': 'Sénat', 'Agence européenne pour l’environnement': 'European Environment Agency',
     'Banque d’Angleterre': 'Bank of England', 'Réserve fédérale': 'Federal Reserve', 'Banque du Japon': 'Bank of Japan',
+    # sigles écrits en toutes lettres (23 décembre 2026, 20 h 23) : nom anglais officiel des institutions internationales
+    'Système d’information sur les marchés agricoles': 'Agricultural Market Information System',
+    'Groupe consultatif européen sur l’information financière': 'European Financial Reporting Advisory Group',
+    'Autorité européenne des assurances et des pensions professionnelles': 'European Insurance and Occupational Pensions Authority',
+    'Agence de l’Union européenne pour la cybersécurité': 'European Union Agency for Cybersecurity',
+    'Agence européenne pour la sécurité et la santé au travail': 'European Agency for Safety and Health at Work',
+    'Fonds international de développement agricole': 'International Fund for Agricultural Development',
+    'Chambre de commerce internationale': 'International Chamber of Commerce',
+    'Organisation internationale des commissions de valeurs': 'International Organization of Securities Commissions',
+    'Agence internationale pour les énergies renouvelables': 'International Renewable Energy Agency',
+    'Réseau des banques centrales et des superviseurs pour le verdissement du système financier': 'Network for Greening the Financial System',
+    'Office des Nations unies contre la drogue et le crime': 'United Nations Office on Drugs and Crime',
+    'Institut national de la statistique et des études économiques du Grand-Duché de Luxembourg':
+        'National Institute of Statistics and Economic Studies of the Grand Duchy of Luxembourg',
+    'Tribunal fédéral du district sud de New York': 'U.S. District Court for the Southern District of New York',
+    'Institut de l’économie pour le climat': 'Institute for Climate Economics',
 }
 MINISTERES = [
     (r'^[Mm]inistère de l’Économie', 'Ministry of the Economy'), (r'^[Mm]inistère de la Transition écologique', 'Ministry of the Ecological Transition'),
@@ -81,7 +97,7 @@ def institution(a):
 
 # organismes français dont le nom reste en français : le « et » de leur nom ne se traduit pas
 ORGANISME = (r'(?:[Mm]inistère|Direction|Service|Observatoire|Autorité|Haut|Haute|Institut|Fédération|Comité|Conseil|Commission nationale|Agence|Caisse|Centre|Office|'
-             r'Secrétariat|Délégation|Inspection|Cour|Conférence|Association|Syndicat|Assemblée|École|Groupe|Mission|Bureau|Chambre|Ordre)\b')
+             r'Secrétariat|Délégation|Inspection|Cour|Conférence|Association|Syndicat|Assemblée|École|Groupe|Mission|Bureau|Chambre|Ordre|Pôle|Confédération)\b')
 
 
 def citation(t):
@@ -90,8 +106,11 @@ def citation(t):
     m = re.match(r'^(.*?)(\s*\((?:[^()]*)\))?$', t, re.S)
     a, b = m.group(1), m.group(2) or ''
     a = institution(a)
-    if ' et ' in a and a not in INST.values() and not re.match(ORGANISME, a):
-        a = re.sub(r' et (?!al\b)', ' and ', a)
+    if ' et ' in a and a not in INST.values():
+        if re.match(ORGANISME, a):   # deux organismes : « Direction … et Institut … » ; le « et » d'un nom est suivi d'une minuscule
+            a = ' and '.join(institution(x) for x in re.split(r' et (?=[A-ZÀ-Ý])', a))
+        else:
+            a = re.sub(r' et (?!al\b)', ' and ', a)
     b = b.replace('s. d.', 'n.d.').replace('à paraître', 'forthcoming')
     return a + b
 
@@ -193,7 +212,7 @@ MEMES |= {'(Euler)', '(budget)', 'BE', 'CCC', 'CCMP', 'DE', 'DIO', 'DPO', 'DSO',
           '(chain rule)', 'chain rule', 'IPI', 'NO', 'RS', 'SO', 'SUB', 'inflation', 'parent', 'surplus'}
 # sigles définis dans le texte, conservés en anglais (comme les comptes et les soldes du plan comptable)
 MEMES |= set('CAHT VA EBE REX RN BFR CT SM CC DF PCT ACT CCT TD ROE ROCE CP MCV SR CF CA LO CIR eff. nom.'.split())
-MEMES |= set(FORMULES.values())
+MEMES |= set(FORMULES.values()) | {'ij'}      # indices i et j d'une formule
 
 # abréviations françaises des formules, page par page (préfixe du nom de fichier) ; les mêmes sigles sont traduits dans le texte
 FORMULES_PAGE = {
@@ -290,7 +309,8 @@ def notice(p, lien={'lien': 'link', 'pdf': 'pdf', 'doi': 'doi'}):
             if m:
                 a, b, c = m.groups()
                 if re.search(r', [A-ZÀ-Ý]\.', a) or ' et ' in a and not re.search(r'\b(ministère|Conseil|Direction|Agence)\b', a, re.I):
-                    a = re.sub(r' et (?=[^ ]+(?: [^ ]+)*$)', ' and ', a)
+                    a = (' and '.join(institution(x) for x in re.split(r' et (?=[A-ZÀ-Ý])', a)) if re.match(ORGANISME, a) and not re.search(r', [A-ZÀ-Ý]\.', a)
+                         else re.sub(r' et (?=[^ ]+(?: [^ ]+)*$)', ' and ', a))
                 else:
                     a = institution(a)
                 t = a + b.replace('s. d.', 'n.d.').replace('à paraître', 'forthcoming') + c

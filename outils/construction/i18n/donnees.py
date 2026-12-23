@@ -176,11 +176,16 @@ def glossaire(rac):
 # ---------------------------------------------------------------- dessins des sujets (fichiers SVG), étiquettes traduites
 IMAGES = {'assets/img/annales/%s.svg' % n for n in (
     'an-2019-depenses', 'an-2019-desendettement', 'an-2019-recettes', 'an-2021-diplomes', 'an-2021-emplois', 'an-2024-cotisations', 'an-2024-d5d1',
-    'an-2024-d9d1', 'an-2024-d9d5', 'ifp-2026-inegalites-redistribution', 'police-2025-raisonnement-marge')}
+    'an-2024-d9d1', 'an-2024-d9d5', 'ifp-2026-inegalites-redistribution', 'police-2025-raisonnement-marge',
+    'police-2026-inflation-bce', 'police-2026-dette-publique')}
 ETIQUETTES = {
     'Milliards d’euros': 'Billion euros', 'Évolution, en %': 'Change, in %', 'Dépenses (à gauche)': 'Expenditure (left)', 'Évolution (à droite)': 'Change (right)',
     'Sans diplôme supérieur': 'No higher education degree', 'Diplômés du supérieur': 'Higher education graduates', 'Peu': 'Low-', 'Moyennement': 'Medium-', 'Très': 'High-',
     'qualifiés': 'skilled', 'Premier décile': 'First decile', 'Médiane': 'Median', 'Neuvième décile': 'Ninth decile', 'Salaires net et brut': 'Net and gross wages',
+    'Taux d’inflation annuel de la zone euro, en %': 'Annual inflation rate in the euro area, in %', 'Taux d’intérêt directeur de la BCE, en %': 'ECB key interest rate, in %',
+    'Dette publique de la France, en % du PIB': 'French public debt, in % of GDP', 'Dette publique de la France, en milliards d’euros': 'French public debt, in billion euros',
+    'octobre 2022': 'October 2022', 'mai 2024': 'May 2024', '12 juin 2024': '12 June 2024', '3ᵉ trimestre 2024': 'Third quarter of 2024', '3\u202f303 milliards': '3,303 billion',
+    '1\u202f000': '1,000', '2\u202f000': '2,000', '3\u202f000': '3,000', '10,6 %': '10.6%', '2,6 %': '2.6%', '4,25 %': '4.25%', '113,7 %': '113.7%',
     'Coût salarial': 'Labour cost', 'Salaire net': 'Net wage', 'Salaire brut': 'Gross wage', 'Avant redistribution': 'Before redistribution',
     'Après redistribution': 'After redistribution', 'Production (Kpièces)': 'Output (thousand units)', 'K€': '€ thousand'}
 

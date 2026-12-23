@@ -307,7 +307,7 @@ DOCS = {
         'La fiche distingue deux ensembles. Les éco-activités ont pour finalité de protéger l’environnement ou de gérer les ressources, comme le traitement de l’eau ou les énergies renouvelables. Le reste de l’économie verte rassemble des activités ordinaires exercées avec des procédés moins polluants.',
         'Elle recense les outils de l’État en 2023\u00a0: loi du 23\u00a0octobre 2023 relative à l’industrie verte, crédit d’impôt pour les batteries, les panneaux solaires, les éoliennes et les pompes à chaleur, taxonomie européenne des activités durables, label d’investissement responsable, règles contre le gaspillage.',
         'Le document est descriptif. Il présente la transition comme une occasion de créer des emplois, sans parler de ceux qui disparaîtront ni du coût des aides.']),
-    'I24-2': ('ADEME (2023, décembre). <em>Finance durable : favoriser le financement d’une économie plus responsable</em>.',
+    'I24-2': ('Agence de la transition écologique (2023, décembre). <em>Finance durable : favoriser le financement d’une économie plus responsable</em>.',
               'https://agirpourlatransition.ademe.fr/entreprises/conseils/activites-financieres/finance-durable', [
         'La finance durable tient compte du long terme, et non du seul couple entre rendement et risque. L’agence distingue la finance verte, qui soutient des projets favorables au climat, la finance solidaire, tournée vers l’insertion et le logement, et la finance responsable, qui applique des critères environnementaux, sociaux et de gouvernance.',
         'Les conseillers financiers ont désormais l’obligation d’interroger les épargnants sur leurs préférences en la matière. Un guide et des certifications les y aident.',

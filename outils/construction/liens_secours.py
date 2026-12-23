@@ -291,3 +291,209 @@ SECOURS = {
     'https://ia802908.us.archive.org/35/items/in.ernet.dli.2015.183858/2015.183858.The-Crisis-Of-The-Old-Order1919-1933.pdf':
         'https://archive.org/details/in.ernet.dli.2015.183858',
 }
+
+# Contrôle du 23 décembre 2026, 20 h 45 (liens_restants.py, ordinateur de l'auteur). Les livres dont l'adresse menait à une copie non officielle
+# renvoient à la notice du catalogue général de la BnF (même titre, même année), sinon à celle d'Open Library, qui réunit les éditions.
+# Les adresses mortes, ou en panne deux fois de suite et sans copie récente, mènent à la copie d'Internet Archive.
+SECOURS.update({
+    'http://www.riversimulator.org/Resources/Anthropology/RiskSociety/RiskSocietyTowardsAnewModernity1992Beck.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb37709426h',   # livre Beck1986
+    'https://monoskop.org/images/4/4f/Pierre_Bourdieu_Homo_Academicus_1988.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb34765800s',   # livre Bourdieu1984
+    'https://monoskop.org/images/e/e1/Bourdieu_Pierre_Passeron_Jean_Claude_Les_heritiers_Les_etudiants_et_la_culture_1966.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb33129812r',   # livre BourdieuPasseron1964
+    'https://archiv.soms.ethz.ch/sociology_course/Lecture5/colemannorms.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb35510678q',   # livre Coleman1990
+    'http://www.reseauxcitoyens-st-etienne.org/IMG/pdf/SouffranceEnFrance.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb36197945c',   # livre Dejours1998
+    'https://mondesensibleetsciencessociales.e-monsite.com/pages/notes-de-lecture/notes-de-lecture-en-sociologie/n-elias-engagement-et-distanciation.html':
+        'https://catalogue.bnf.fr/ark:/12148/cb35577997r',   # livre Elias1993
+    'https://faculty.washington.edu/matsueda/courses/590/Readings/Granovetter%201974%20ch%201-5.pdf':
+        'https://openlibrary.org/works/OL9944700W',   # livre Granovetter1974
+    'https://professor-murmann.info/images/uploads/Social-mechanism.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb37530150n',   # livre HedstromSwedberg1998
+    'https://socioecotravail.hypotheses.org/files/2012/09/25Note_lecture_JouninFinal.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb41182685s',   # livre Jounin2008
+    'https://www.psicopolis.com/filosofia/Popper,%20Karl/zpopperpdf/Popper,%20Karl%20-%20Logic%20of%20Scientific%20Discovery%20(Routledge,%202002).pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb353791385',   # livre Popper1934
+    'https://cdn.bookey.app/files/pdf/book/fr/street-corner-society.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb31645090c',   # livre Whyte1943
+    'https://users.ssc.wisc.edu/~peoliver/SOC924/Articles/olsonlogic.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb33121643j',   # livre Olson1965
+    'https://cooperative-individualism.org/eichengreen-barry_the-gold-standard-and-the-great-depression-2000-jul.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb37380956m',   # livre Eichengreen1992b
+    'https://gwern.net/doc/statistics/decision/1957-bellman-dynamicprogramming.pdf':
+        'https://openlibrary.org/works/OL10429568W',   # livre Bellman1957
+    'https://faculty.econ.ucdavis.edu/faculty/kdsalyer/LECTURES/Ecn200e/lucas_models_bc.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb37360979v',   # livre Lucas1987
+    'http://piketty.pse.ens.fr/files/Pomeranz2000.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb37645863h',   # livre Pomeranz2000
+    'https://ecogestion.ac-besancon.fr/wp-content/uploads/sites/44/2013/03/la-crise-qui-vient-la-nouvelle-fracture-territoriale.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb427857075',   # livre Davezies2012
+    'https://github.com/yc-liu/readings/blob/master/Brigo%20D.%2C%20Mercurio%20F.%20Interest%20Rate%20Models%20-%20Theory%20and%20Practice.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb446867332',   # livre Brigo2006InterestRateModels
+    "https://www.acsu.buffalo.edu/~keechung/MGF743/Readings/Hasbrouck's%20book.pdf":
+        'https://openlibrary.org/works/OL3608782W',   # livre Hasbrouck2007
+    'http://ndl.ethernet.edu.et/bitstream/123456789/62523/1/144.pdf.pdf':
+        'https://openlibrary.org/works/OL5812279W',   # livre Bernanke1995
+    'http://www.library.fa.ru/files/Shiller2.pdf':
+        'https://openlibrary.org/works/OL3638785W',   # livre Shiller2000
+    'https://www.ee.iitb.ac.in/student/~pdarshan/SmallIsBeautifulSchumacher.pdf':
+        'https://openlibrary.org/works/OL1622912W',   # livre Schumacher1973
+    'https://platform.europeanmoocs.eu/users/8/Lunenburg-Fred-C.-Organizational-Structure-Mintzberg-Framework-IJSAID-V14-N1-2012.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb374584948',   # livre Mintzberg1979
+    'https://www.inctpped.org/spiderweb/pdf_4/Great_Transformation.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb34741302q',   # livre Polanyi1944
+    'https://www.ekof.bg.ac.rs/wp-content/uploads/2014/05/Robert-J.-Gordon-The-Rise-and-Fall-of-American-Growth-Princeton-University-Press.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb445199493',   # livre Gordon2016
+    'https://www.actu-environnement.com/media/pdf/ostrom_1990.pdf':
+        'https://openlibrary.org/works/OL3956145W',   # livre Ostrom1990
+    'https://epistemh.pbworks.com/f/8.%20Institutions__Institutional_Change_and_Economic_Performance.pdf':
+        'https://openlibrary.org/works/OL2095641W',   # livre North1990
+    'http://urlr.me/n8VUdM':
+        'https://openlibrary.org/works/OL3176587W',   # livre Cockett1995
+    'https://groupdocs.vip/reviews/E0GC3C/313752/4984032-the-making-of-the-atomic-bomb-by-richard-rhodes':
+        'https://openlibrary.org/works/OL2617750W',   # livre Rhodes1986
+    'https://sciencepolicy.colorado.edu/students/envs_5110/snow_1959.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb331774753',   # livre Snow1959
+    'https://alvaroeconomia.blog/wp-content/uploads/2010/05/amartya-sen-on-ethics-and-economics.pdf':
+        'https://openlibrary.org/works/OL8006968W',   # livre Sen1987
+    'http://resistir.info/livros/money_and_totality.pdf':
+        'https://openlibrary.org/works/OL22319824W',   # livre Moseley2016
+    'https://cdn.bookey.app/files/pdf/book/en/the-limits-to-capital.pdf':
+        'https://openlibrary.org/works/OL3232635W',   # livre Harvey1982
+    'https://public.econ.duke.edu/~vjh3/e195S/readings/Becker_Demand_Children.pdf':
+        'https://openlibrary.org/works/OL2963144W',   # livre Becker1991
+    'https://www.biw.kuleuven.be/aee/clo/idessa_files/boserup1965.pdf':
+        'https://openlibrary.org/works/OL4798174W',   # livre boserup1964
+    'https://content.csbs.utah.edu/~lozada/Adv_Resource_Econ/En_Law_Econ_Proc_Cropped_Optimized_Clearscan.pdf':
+        'https://openlibrary.org/works/OL6760406W',   # livre roegen1971
+    'https://www.artsrn.ualberta.ca/econweb/landon/1999%20Blinder%20Central%20Banking.pdf':
+        'https://openlibrary.org/works/OL2687993W',   # livre Blinder1998
+    'https://www.ricardopanza.com.ar/files/macro2/Modern_Macroeconomics_Snowdon___Vane_05.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb40095237f',   # livre SnowdonVaneWynarczyk1994
+    'https://public.econ.duke.edu/~kdh9/Courses/Graduate%20Macro%20History/Readings-1/Hoover%20New%20Classical%20Macro%20(ch.%204).pdf':
+        'https://openlibrary.org/works/OL4617819W',   # livre Hoover1988
+    'https://home.ufam.edu.br/andersonlfc/MacroI/Livro%20Macro%20Pos-Graduacao.pdf':
+        'https://openlibrary.org/works/OL1717357W',   # livre BlanchardFischer1989
+    'https://www.nviegi.net/teaching/master/wood1.pdf':
+        'https://openlibrary.org/works/OL6734141W',   # livre Woodford2003
+    'https://public.econ.duke.edu/~kdh9/Courses/Graduate%20Macro%20History/Readings-1/Laidler%20Fabricating%20Keynesian%20Revolution%20(ch.%202).pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb375552240',   # livre Laidler1999
+    'https://www.renessans-edu.uz/files/books/2023-11-01-09-34-52_47e2ec6efea037dd8a2a9ac82cae0826.pdf':
+        'https://openlibrary.org/works/OL2197894W',   # livre Samuelson1948
+    'https://sociologiac.net/2023/08/18/la-distinction-pierre-bourdieu/':
+        'https://catalogue.bnf.fr/ark:/12148/cb34628792q',   # livre Bourdieu1979
+    'http://class.povertylectures.com/AghionWilliamson.pdf':
+        'https://openlibrary.org/works/OL21081367W',   # livre AghionHowitt2014
+    'https://cruel.org/books/hy/shortschumpeter/SchumpeterTheoryofEconDev.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb313345856',   # livre Schumpeter1934
+    'https://library.fa.ru/files/Shiller.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb41485143q',   # livre AkerlofShiller2009
+    'https://www.dropbox.com/scl/fi/4iyg2hdvs11glb3ziyvx7/TD_1_2023_2024_compl-ment.pdf?rlkey=eztjs11unmbqw2wfied1589fu&e=1&dl=0':
+        'https://catalogue.bnf.fr/ark:/12148/cb35842246m',   # livre Barro1996
+    'http://livre21.com/LIVREF/F4/F004061.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb453667547',   # livre Aglietta2017
+    'https://files.libcom.org/files/ernest-mandel-long-waves-of-capitalist-development-a-marxist-interpretation.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb373699880',   # livre Mandel1995
+    'https://proletarios.org/books/Elster-Introduccion_a_Karl_Marx.pdf':
+        'https://openlibrary.org/works/OL1904652W',   # livre Elster1986
+    'https://public.econ.duke.edu/~kdh9/Courses/Graduate%20Macro%20History/Readings-1/Fisher%20Purchasing%20Power%20of%20Money.pdf':
+        'https://openlibrary.org/works/OL1460748W',   # livre Fisher1911
+    'https://library.uniteddiversity.coop/Money_and_Economics/A_History_of_Money-From_Ancient_Times_to_the_Present_Day.pdf':
+        'https://openlibrary.org/works/OL13534634W',   # livre Davies2022
+    'http://joseluisoreiro.com.br/site/link/1bb720e3376005f65afbdb4bcf8b37e39ec01953.pdf':
+        'https://openlibrary.org/works/OL8109260W',   # livre Davidson1983
+    'https://fac.ksu.edu.sa/sites/default/files/options_futures_and_other_derivatives_8th_ed_part1.pdf':
+        'https://openlibrary.org/works/OL2691210W',   # livre Hull2012
+    'https://ekladata.com/t3vvPPP5XdNzCCT_2sdb_tvg9ys/commentlewebchangelemonde-introetchap1.1222126314.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb412494889',   # livre Pisani2008
+    'https://ekladata.com/VWBdNnMtaH3W7BzszGcIuQcK9zc/2-Essais_science_1.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb33221138r',   # livre Weber1918
+    'http://econspace.net/teaching/MGT-528/Porter-HBR-1997.pdf':
+        'https://sk.sagepub.com/book/edvol/embed/navigator-strategy-and-globalization/chpt/how-competitive-forces-shape-strategy',   # livre Porter1989
+    'http://lib.ysu.am/disciplines_bk/33b6e2aa30379171d53274830843d3f8.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb47361367j',   # livre Woolridge2023
+    'https://www.sscc.wisc.edu/soc/faculty/pages/wright/Published%20writing/Class-Counts-chapter-1.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb37509984q',   # livre Wright1997
+    "https://files.libcom.org/files/David%20Harvey%20-%20Companion%20to%20Marx's%20capital.pdf":
+        'https://openlibrary.org/works/OL24516463W',   # livre Harvey2010
+    'https://www.cerclecondorcetdusenonais.fr/uploaded/nos_invites/Jerome_Fourquet/larchipel-frana-ais-ja-ra-me-fourquet.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb45689704b',   # livre Fourquet2019
+    'https://utstat.utoronto.ca/~brunner/oldclass/378f16/readings/CohenPower.pdf':
+        'https://openlibrary.org/works/OL4623796W',   # livre Cohen1988
+    'https://rlaexp.com/studio/images/realities.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb44645327z',   # livre Drucker1964
+    'https://dtleadership.my/wp-content/uploads/2019/05/Drucker-2006-The-Effective-Executive-The-Definitive-Guide-to-Getting-the-Right-Things-Done.pdf':
+        'https://openlibrary.org/works/OL43372163W',   # livre Drucker1966
+    'https://www.homeworkforyou.com/static_media/uploadedfiles/The%20Goal%20A%20Process%20of%20Ongoing%20Improvement%2030th.pdf':
+        'https://openlibrary.org/works/OL2463051W',   # livre GoldrattCox2012
+    'http://www.library.fa.ru/files/Hart-Firms.pdf':
+        'https://openlibrary.org/works/OL11097417W',   # livre Hart1995
+    'https://www.sfu.ca/~wainwrig/Econ400/Baumol-contestableMkts.pdf':
+        'https://openlibrary.org/works/OL72123W',   # livre baumol1982
+    'https://traicie.com/app/uploads/2022/10/The-HR-Scorecard_-Linking-People-Strategy-and-Performance-PDFDrive-.pdf':
+        'https://openlibrary.org/works/OL17810348W',   # livre becker2001
+    'https://msuweb.montclair.edu/~lebelp/DixitPindyck1994.pdf':
+        'https://openlibrary.org/works/OL2979477W',   # livre dixitpindyck1994
+    'https://atumidt.dk/sites/default/files/aktiviteter/hamel_prahalad_1994_competing-for-the-future_reprint_1.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb37460136j',   # livre hamelprahalad1994
+    'http://lib.ysu.am/open_books/413244.pdf':
+        'https://openlibrary.org/works/OL8980380W',   # livre kim2005
+    'http://www.pmm.edu.my/zxc/2022/lib/ebok/The%20Strategy%20And%20Tactics%20Of%20Pricing%20A%20Guide%20To%20Growing%20More%20Profitably%20By%20M%FCller,%20Georg%20Nagle,%20Thomas%20T.pdf':
+        'https://openlibrary.org/works/OL3478605W',   # livre nagle2023
+    'http://ijevanlib.ysu.am/wp-content/uploads/2023/02/Michael-E.-Porter-Competitive-Strategy.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb374037449',   # livre porter1980
+    'https://virtualmmx.ddns.net/gbooks/TheArtoftheLongView.pdf':
+        'https://openlibrary.org/works/OL514578W',   # livre schwartz1991
+    'http://www.library.fa.ru/files/Tirole-Theory.pdf':
+        'https://catalogue.bnf.fr/ark:/12148/cb411160969',   # livre tirole1988
+    'https://curia.europa.eu/fr/actu/communiques/cp09/aff/cp090028fr.pdf':
+        'https://web.archive.org/web/20251217104606/https://curia.europa.eu/fr/actu/communiques/cp09/aff/cp090028fr.pdf',   # archive 20251217
+    'https://www.strategie.gouv.fr/sites/strategie.gouv.fr/files/atoms/files/fs-2024-rapport-france_relance_vol_ii_6_maprimerenov.pdf':
+        'https://web.archive.org/web/20240722152453/https://www.strategie.gouv.fr/sites/strategie.gouv.fr/files/atoms/files/fs-2024-rapport-france_relance_vol_ii_6_maprimerenov.pdf',   # archive 20240722
+    'https://www.tresor.economie.gouv.fr/Articles/149b902e-98a5-4d0d-b927-f9a7cb54121e/files/182ec7de-36c8-44ce-b923-8509fda98410':
+        'https://web.archive.org/web/20241219114252/https://www.tresor.economie.gouv.fr/Articles/149b902e-98a5-4d0d-b927-f9a7cb54121e/files/182ec7de-36c8-44ce-b923-8509fda98410',   # archive 20241219
+    'https://www.strategie.gouv.fr/sites/strategie.gouv.fr/files/atoms/files/fs-dp-immigration-juillet-2019_0.pdf':
+        'https://web.archive.org/web/20250120073332/https://www.strategie.gouv.fr/sites/strategie.gouv.fr/files/atoms/files/fs-dp-immigration-juillet-2019_0.pdf',   # archive 20250120
+    'https://www.tresor.economie.gouv.fr/Articles/2017/09/28/tresor-eco-la-croissance-potentielle-en-france':
+        'https://web.archive.org/web/20261126103206/https://www.tresor.economie.gouv.fr/Articles/2017/09/28/tresor-eco-la-croissance-potentielle-en-france',   # archive 20261126
+    'https://www.strategie.gouv.fr/sites/strategie.gouv.fr/files/atoms/files/note_de_synthese_-_france_relance_-_mars_2024.pdf':
+        'https://web.archive.org/web/20240519012003/https://www.strategie.gouv.fr/sites/strategie.gouv.fr/files/atoms/files/note_de_synthese_-_france_relance_-_mars_2024.pdf',   # archive 20240519
+    'https://www.tresor.economie.gouv.fr/Articles/2019/11/26/tresor-eco-n-250-plateformes-numeriques-et-concurrence':
+        'https://web.archive.org/web/20260819084902/https://www.tresor.economie.gouv.fr/Articles/2019/11/26/tresor-eco-n-250-plateformes-numeriques-et-concurrence',   # archive 20260819
+    'https://francefintech.org/barometre-du-crowdfunding-en-france-s1-2025/':
+        'https://web.archive.org/web/20251001163557/https://francefintech.org/barometre-du-crowdfunding-en-france-s1-2025/',   # archive panne 20251001 RemoteDisconnected : Remo
+    'https://www.eaufrance.fr/chiffres-cles/part-du-volume-deau-mis-en-distribution-perdu-par-fuite-dans-les-canalisations-en':
+        'https://web.archive.org/web/20251116094703/https://www.eaufrance.fr/chiffres-cles/part-du-volume-deau-mis-en-distribution-perdu-par-fuite-dans-les-canalisations-en',   # archive panne 20251116 503
+    'https://www.centre-inffo.fr/site-droit-formation/actualites-droit/loi-ani-salaries-experimentes-et-dialogue-social-les-principales-mesures':
+        'https://web.archive.org/web/20251115040747/https://www.centre-inffo.fr/site-droit-formation/actualites-droit/loi-ani-salaries-experimentes-et-dialogue-social-les-principales-mesures',   # archive panne 20251115 SSLError : [SSL: TLSV1_AL
+    'https://blog.insee.fr/wp-content/uploads/2023/06/blogInsee_2023_06-bilan_macroeconomique_3_annees_tourmentees.pdf':
+        'https://web.archive.org/web/20230928182022/https://blog.insee.fr/wp-content/uploads/2023/06/blogInsee_2023_06-bilan_macroeconomique_3_annees_tourmentees.pdf',   # archive 20230928
+    'https://francefintech.org/wp-content/uploads/2025/02/BAROMETRE-CROWDFUNDING-2024_FRANCE-FINTECH-FORVIS-MAZARS_120225.pdf':
+        'https://web.archive.org/web/20251106233741/https://francefintech.org/wp-content/uploads/2025/02/BAROMETRE-CROWDFUNDING-2024_FRANCE-FINTECH-FORVIS-MAZARS_120225.pdf',   # archive panne 20251106 RemoteDisconnected : Remo
+    'https://www.centre-inffo.fr/site-droit-formation/actualites-droit/representativite-nationale-actualisation-des-listes-des-organisations-syndicales-et-patronales-reconnues':
+        'https://web.archive.org/web/20250724120311/https://www.centre-inffo.fr/site-droit-formation/actualites-droit/representativite-nationale-actualisation-des-listes-des-organisations-syndicales-et-patronales-reconnues',   # archive panne 20250724 SSLError : [SSL: TLSV1_AL
+    'https://bpi.com/why-is-the-frtb-expected-shortfall-calculation-designed-as-it-is/':
+        'https://web.archive.org/web/20240416012750/https://bpi.com/why-is-the-frtb-expected-shortfall-calculation-designed-as-it-is/',   # archive panne 20240416 RemoteDisconnected : Remo
+    'https://harris-interactive.fr/opinion_polls/les-francais-et-les-prelevements-fiscaux-et-sociaux/':
+        'https://web.archive.org/web/20240625105338/https://harris-interactive.fr/opinion_polls/les-francais-et-les-prelevements-fiscaux-et-sociaux/',   # archive panne 20240625 RemoteDisconnected : Remo
+    'https://dukespace.lib.duke.edu/server/api/core/bitstreams/27f540a1-e371-42ee-a13a-27f490f5f2c3/content':
+        'https://web.archive.org/web/20250620201751/https://dukespace.lib.duke.edu/server/api/core/bitstreams/27f540a1-e371-42ee-a13a-27f490f5f2c3/content',   # archive panne 20250620 RemoteDisconnected : Remo
+    'https://southwest50.com/our-stories/the-southwest-jet-fuel-hedge-strategy/':
+        'https://web.archive.org/web/20251003201549/https://southwest50.com/our-stories/the-southwest-jet-fuel-hedge-strategy/',   # archive 20251003
+    'https://www.contretemps.eu/wp-content/uploads/EcoleRegulation_Husson.pdf':
+        'https://web.archive.org/web/20250123124111/https://www.contretemps.eu/wp-content/uploads/EcoleRegulation_Husson.pdf',   # archive panne 20250123 503
+    'https://www.europeansources.info/record/economics-of-monetary-union-12th-edition/':
+        'https://web.archive.org/web/20260505031439/https://www.europeansources.info/record/economics-of-monetary-union-12th-edition/',   # archive panne 20260505 RemoteDisconnected : Remo
+    'https://www.pwc.com.au/government/pwc-ai-analysis-sizing-the-prize-report.pdf':
+        'https://web.archive.org/web/20260717201224/https://www.pwc.com.au/government/pwc-ai-analysis-sizing-the-prize-report.pdf?',   # archive 20260717
+    'https://data.worldbank.org/indicator/NY.ADJ.SVNX.GN.ZS':
+        'https://web.archive.org/web/20230529015600/https://data.worldbank.org/indicator/NY.ADJ.SVNX.GN.ZS',   # archive panne 20230529 TimeoutError : The read o
+    'https://www.urssaf.org/accueil/statistiques/nos-etudes-et-analyses/travailleurs-independants/nationale/2025/auto-entrepreneurs-Juil2025.html':
+        'https://web.archive.org/web/20250825144358/https://www.urssaf.org/accueil/statistiques/nos-etudes-et-analyses/travailleurs-independants/nationale/2025/auto-entrepreneurs-Juil2025.html',   # archive panne 20250825 RemoteDisconnected : Remo
+    'https://webintra.cvce.eu/content/prepublication/2005/9/8/742e5976-1e40-4e37-affa-e463f007d53c/publishable_fr.pdf':
+        'https://web.archive.org/web/20240517235041/https://webintra.cvce.eu/content/prepublication/2005/9/8/742e5976-1e40-4e37-affa-e463f007d53c/publishable_fr.pdf',   # archive panne 20240517 TimeoutError : timed out
+    'https://www.justice.gov/opa/pr/samuel-bankman-fried-sentenced-25-years-prison':
+        'https://www.justice.gov/archives/opa/pr/samuel-bankman-fried-sentenced-25-years-his-orchestration-multiple-fraudulent-schemes',   # page archivée du ministère
+})

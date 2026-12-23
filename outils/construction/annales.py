@@ -502,13 +502,13 @@ def _apa_strict(h):
     return h
 
 
-_LIB_C10 = [
+import noms_sigles as _ns
+_LIB_C10 = [(re.escape(_s), _n) for _s, _n in _ns.LONG.items()] + [
     (r'(?:Entreprendre[ .])?Service[- .]?[Pp]ublic(?:\.(?:gouv\.)?fr)?', 'Direction de l’information légale et administrative'),
     (r'Organisation des Nations unies pour l’alimentation et l’agriculture', 'FAO'),
     (r'Actu-[Jj]uridique', 'Actu juridique'),
     (r'Direction générale des finances publiques', 'Direction générale des Finances publiques'),
     (r'FMI', 'Fonds monétaire international'),
-    (r'Observatoire français des conjonctures économiques', 'OFCE'),
     (r'IRIS', 'Institut de relations internationales et stratégiques'),
     (r'Ministère de la Transition écologique et solidaire', 'Ministère de la Transition écologique'),
 ]
@@ -528,7 +528,8 @@ def _epurer_c10(t):
     t = re.sub(r'^(?:Entreprendre[ .])?Service[- .]?[Pp]ublic(?:\.(?:gouv\.)?fr)?(?= \(\d{4}|\. \(\d{4})', 'Direction de l’information légale et administrative', t)
     t = re.sub(r'^Organisation des Nations unies pour l’alimentation et l’agriculture(?= \(\d{4}|\. \(\d{4})', 'FAO', t)
     t = re.sub(r'^FMI(?= \(\d{4})', 'Fonds monétaire international', t)
-    t = re.sub(r'^Observatoire français des conjonctures économiques(?: \(OFCE\))?(?= \(\d{4})', 'OFCE', t)
+    t = re.sub(r'^Observatoire français des conjonctures économiques \(OFCE\)(?= \(\d{4})', 'Observatoire français des conjonctures économiques', t)
+    t = _ns.R_DEBUT.sub(lambda m: _ns.LONG[m.group(1)], t)   # sigles en toutes lettres (23 décembre 2026, 20 h 23)
     t = re.sub(r'^IRIS(?= \(\d{4})', 'Institut de relations internationales et stratégiques', t)
     t = t.replace('Ministère de la Transition écologique et solidaire', 'Ministère de la Transition écologique')
     t = t.replace('Direction générale des finances publiques', 'Direction générale des Finances publiques')
@@ -629,7 +630,7 @@ def bibliographie(refs):
         if re.match(r'\s*(?:Légifrance|Union européenne)\.? \(\d{4}[a-z]{0,2}\)\.\s*(?:<i>)?\s*(?:Articles?|Loi|Décret|Ordonnance|Code|Arrêté|Règlement|Directive|Décision)\b',
                     re.sub(r'</?(?!i\b)[^>]+>', '', h)):
             h = re.sub(r'</?i>', '', h)
-        k = _cle_tri(h)[:80]
+        k = _cle_tri(h)[:200]
         if k in vus:
             continue
         vus.add(k)
@@ -821,7 +822,7 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
             corps = re.sub(r'(?:,\s*|\s+)(?:publiée?s?\s+par|consultables?\s+sur)\s+(<a class="cite"[^>]*>Légifrance[^<]*</a>)(\s*)(?=(.))',
                            lambda m_: ', accessible sur ' + m_.group(1) + ('' if re.match(r'[,.;:)!?»]', m_.group(3)) else ',') + m_.group(2), corps)
             corps, bib = garder_citees(corps, bib, s['n'])
-            corps = re.sub(r'\b(La\s+)(<a class="cite"[^>]*>)(?=Croix\b)', r'\2\1', corps)   # « La Croix et FAIR (2025) » : l'article fait partie du titre du journal (23/12/2026)
+            corps = re.sub(r'\b(La\s+)(<a class="cite"[^>]*>)(?=Croix\b)', r'\2\1', corps)   # « La Croix et Financer Accompagner Impacter Rassembler (2025) » : l'article fait partie du titre du journal (23/12/2026)
         for b in bib:
             BIB_ANNALES.append({'h': b, 'u': f'annales/{ep["id"]}.html#{ancre}',
                                 'l': f'{court} {ann_court(ep)}' + (f', sujet {s["n"]}' if plusieurs else '')})

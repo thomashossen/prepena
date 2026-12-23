@@ -297,6 +297,13 @@ SUITE_INCISE = set("et ou mais alors puis tandis qui dont soit avant après cont
 
 # phrases où l'introduction automatique répéterait le sujet ou le nom déjà présent : récrites à la main (22 décembre 2026)
 SPECIAUX += [
+    ("élaboré par les institutions \\cite{GHG_Corporate}", "élaboré par le \\cite{GHG_Corporate}"),
+    # l'organisme, désormais nommé en toutes lettres, n'est pas répété dans la phrase (23 décembre 2026, 20 h 45)
+    ("le {Système d'information sur les marchés agricoles} (\\emph{Agricultural Market Information System}, \\myind{AMIS}) a été lancé",
+     "le \\cite{AMISLaunch2011}, ou \\myind{AMIS}, a été lancé"),
+    (", comme l'explique le site officiel de l'\\cite{AMISLaunch2011}", ""),
+    ("\\cite{ARCOMRapport2023} -- Autorité de régulation de la communication audiovisuelle et numérique, héritière des missions de la HADOPI depuis~2022 -- a enregistré",
+     "\\cite{ARCOMRapport2023}, héritière des missions de la HADOPI depuis~2022, a enregistré"),
     ("Simon Kuznets, l'un des pères de la comptabilité nationale américaine, avertissait que le bien-être d'une nation ne pouvait guère se déduire d'une mesure du revenu national \\cite{Kuznets1934}",
      "\\cite{Kuznets1934}, l'un des pères de la comptabilité nationale américaine, avertissait que le bien-être d'une nation ne pouvait guère se déduire d'une mesure du revenu national"),
     ("l'approche par les capacités d'Amartya Sen, pour qui le développement consiste à élargir les possibilités réelles des personnes de mener la vie qu'elles ont des raisons de valoriser \\cite{Sen1993}",
@@ -397,6 +404,13 @@ def _loi(bib, k):
 
 # Auteurs dont le nom a été développé le 23 décembre 2026 (18 h 15 à 18 h 26) : le texte les nomme souvent par leur forme courte
 FORMES = {'Banque centrale européenne': ['BCE'], 'Autorité des marchés financiers': ['AMF'], 'Organisation des Nations unies': ['Nations unies'], 'DARES': ['Dares'], 'ARCEP': ['Arcep'], 'Caisse des Dépôts': ['Caisse des dépôts'], 'Programme des Nations unies pour le développement': ['Programme des Nations Unies pour le développement']}
+# sigles développés à 20 h 23 : le texte garde souvent le sigle, et la citation donne le nom complet
+import noms_sigles as _ns
+ARTICLES.update(_ns.ARTICLES)
+FORMES.pop('DARES', None)
+FORMES.pop('ARCEP', None)
+for _n, _f in _ns._FORMES_DE.items():
+    FORMES[_n] = FORMES.get(_n, []) + _f
 
 
 def _formes(nom, apostrophes=False):
@@ -435,7 +449,7 @@ def _intro(bib, k, n, contexte):
             return loi + ' '
         return 'selon le texte publié par '
     art = _article(bib, k)
-    pref = {'': '', "l'": "l'", 'la': 'la ', 'le': 'le ', 'les': 'les '}[art]
+    pref = {'': '', "l'": "l'", 'la': 'la ', 'le': 'le ', 'les': 'les '}.get(art, art + ' ')
     e = bib.ent.get(k) or {}
     savant = (e.get('type') in ('article', 'book', 'incollection', 'inproceedings', 'phdthesis') and not _institution(a))
     modele = (INTROS_THEORIE if savant else INTROS)[_rang(k, n, contexte)]
@@ -566,7 +580,7 @@ def integrer(t, bib, journal, lieu=''):
                 continue
         # « par la directive \cite{X} » : document juridique nommé juste avant la citation
         if p != 'p' and dernier in LEGAL and art is not None and re.match(r'\s*([,.;:)}]|--|$)', apres):
-            pref = {'': '', "l'": "l'", 'la': 'la ', 'le': 'le ', 'les': 'les '}[art]
+            pref = {'': '', "l'": "l'", 'la': 'la ', 'le': 'le ', 'les': 'les '}.get(art, art + ' ')
             nouveau = f" {LEGAL[dernier]} par {pref}\\cite{{{cles}}}"
             coupe = pos + re.search(r'\s*$', t[pos:debut]).start()
             journal.append((lieu, k, t[max(0, coupe - 90):coupe].replace('\n', ' '), nouveau))
@@ -576,7 +590,7 @@ def integrer(t, bib, journal, lieu=''):
         # « les données \cite{X} suggèrent » : « les données de X »
         if p != 'p' and dernier in DE_NOMS and art is not None:
             nom0 = _auteur(bib, k).strip('{}')
-            de = {'': ("d'" if re.match(r'[AEIOUYÉÈaeiouyéè]', nom0) else 'de '), "l'": "de l'", 'la': 'de la ', 'le': 'du ', 'les': 'des '}[art]
+            de = {'': ("d'" if re.match(r'[AEIOUYÉÈaeiouyéè]', nom0) else 'de '), "l'": "de l'", 'la': 'de la ', 'le': 'du ', 'les': 'des '}.get(art, "de " + art + ' ')
             nouveau = f" {de}\\cite{{{cles}}}"
             coupe = pos + re.search(r'\s*$', t[pos:debut]).start()
             journal.append((lieu, k, t[max(0, coupe - 90):coupe].replace('\n', ' '), nouveau))

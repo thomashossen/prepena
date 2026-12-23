@@ -25,7 +25,7 @@ R(C('Monnaie et financement de l’économie. La monnaie et sa création'),
   ['BDF2025Paiements'])
 R(C('Travail et emploi. Salaire minimum et emploi'),
   "Son effet sur l’emploi est débattu.",
-  "Environ 2,2 millions de salariés y sont rémunérés, selon la DARES (2025). Son effet sur l’emploi est débattu.",
+  "Environ 2,2 millions de salariés y sont rémunérés, selon la Direction de l’animation de la recherche, des études et des statistiques (2025). Son effet sur l’emploi est débattu.",
   ['DARES2025SMIC'])
 R(C('Croissance, capital et progrès technique. Le ralentissement des gains de productivité'),
   "ses gains sont la source principale de l’élévation du niveau de vie.",

@@ -4,7 +4,7 @@ des références déjà vérifiées ou des documents du dossier ; A() ajoute une
 from annales_renfort import R, A  # noqa: F401
 A('an|analysez les determinants des choix de localisation des hommes et des activites dans lespace economique',
   'La concentration n’est cependant pas illimitée : la congesti',
-  'Ces transferts sont massifs : la Sécurité sociale finance 79,4 % des 255 milliards d’euros de consommation de soins de 2024, selon la DREES (2025), quel que soit le territoire où les revenus qui la financent sont produits.',
+  'Ces transferts sont massifs : la Sécurité sociale finance 79,4 % des 255 milliards d’euros de consommation de soins de 2024, selon la Direction de la recherche, des études, de l’évaluation et des statistiques (2025), quel que soit le territoire où les revenus qui la financent sont produits.',
   ['DREES2025Sante'])  # [0]
 R('an|analysez les externalites produites par la finance',
   'jusqu’au seuil identifié par Arcand et al. (2015),',
@@ -92,7 +92,7 @@ A('dgccrf-gea|la gestion des stocks et des approvisionnements face au retour de 
   [])  # [31]
 A('dgccrf-gea|la gestion des stocks et des approvisionnements face au retour de linflation depuis la crise du covid 19',
   'La crise sanitaire a provoqué des ruptures en chaîne : ferme',
-  'La dépendance est extrême pour les semi-conducteurs : Taïwan assure environ 70 % de leur production mondiale, selon le PIPAME (2019).',
+  'La dépendance est extrême pour les semi-conducteurs : Taïwan assure environ 70 % de leur production mondiale, selon le Pôle interministériel de prospective et d’anticipation des mutations économiques (2019).',
   ['PIPAME2019'])  # [32]
 A('dgccrf-gea|la gestion des stocks et des approvisionnements face au retour de linflation depuis la crise du covid 19',
   'Les entreprises sont passées d’une logique de juste à temps ',
@@ -128,11 +128,11 @@ A('dgccrf-gea|le role de lautofinancement dans linvestissement des entreprises',
   ['HyppoliteMichon2018'])  # [40]
 A('dgccrf-gea|le teletravail remet il en question les fondamentaux du management pour les entreprises',
   'Le management a longtemps reposé sur la supervision directe ',
-  'Le cadre est contraignant : une violation du règlement sur la protection des données expose l’employeur à une sanction pouvant atteindre 20 millions d’euros ou 4 % du chiffre d’affaires mondial, selon la CNIL (2023).',
+  'Le cadre est contraignant : une violation du règlement sur la protection des données expose l’employeur à une sanction pouvant atteindre 20 millions d’euros ou 4 % du chiffre d’affaires mondial, selon la Commission nationale de l’informatique et des libertés (2023).',
   ['CNIL2023'])  # [41]
 A('dgccrf-gea|le teletravail remet il en question les fondamentaux du management pour les entreprises',
   'Mintzberg (1979) distingue plusieurs mécanismes de coordinat',
-  'Cette transmission par la proximité est d’autant plus importante que les entrées en apprentissage ont atteint 889 400 en 2024, selon la DARES (2026).',
+  'Cette transmission par la proximité est d’autant plus importante que les entrées en apprentissage ont atteint 889 400 en 2024, selon la Direction de l’animation de la recherche, des études et des statistiques (2026).',
   ['DARES2026Apprentissage'])  # [42]
 A('dgccrf-gea|le teletravail remet il en question les fondamentaux du management pour les entreprises',
   'Le télétravail ne remet pourtant pas en cause les fondamenta',
@@ -176,7 +176,7 @@ R('dgccrf-gea|analyse de documents en vous appuyant sur les documents fournis et
   ['DGCCRF2026Rapport'])  # [7]
 A('dgccrf-gea|analyse de textes en vous appuyant sur les documents fournis et vos connaissances vous analyserez comment le renforcement des pouvoirs de la dgccrf et lintensification de laction de lautorite de la concurrence traduisent une adaptation de la regulation economique aux defis poses par la numerisation de leconomie tout en interrogeant les limites et les risques de ces evolutions pour lequilibre entre protection des consommateurs et liberte dentreprendre',
   'Les trois documents présentent l’évolution de la régulation ',
-  'Le premier document en donne la mesure : en 2024, plus de 260 influenceurs ont été contrôlés, dont 40 % présentaient des anomalies, selon l’IREDIC (2025).',
+  'Le premier document en donne la mesure : en 2024, plus de 260 influenceurs ont été contrôlés, dont 40 % présentaient des anomalies, selon l’Institut de recherche et d’études en droit de l’information et de la culture (2025).',
   ['IREDIC2025DGCCRF'])  # [8]
 A('dgccrf-gea|analyse de textes en vous appuyant sur les documents fournis et vos connaissances vous analyserez comment le renforcement des pouvoirs de la dgccrf et lintensification de laction de lautorite de la concurrence traduisent une adaptation de la regulation economique aux defis poses par la numerisation de leconomie tout en interrogeant les limites et les risques de ces evolutions pour lequilibre entre protection des consommateurs et liberte dentreprendre',
   'Ces évolutions comportent cependant des limites. L’efficacit',
@@ -184,7 +184,7 @@ A('dgccrf-gea|analyse de textes en vous appuyant sur les documents fournis et vo
   ['AdlC2026Bilan2025'])  # [9]
 A('dgccrf-gea|rse et performance financiere',
   'Freeman (1984) soutient que l’entreprise doit gérer les rela',
-  'Les investisseurs y sont de plus en plus sensibles : l’épargne solidaire atteint 34 milliards d’euros à la fin de 2025, en hausse de 15 % sur un an, selon FAIR (2026).',
+  'Les investisseurs y sont de plus en plus sensibles : l’épargne solidaire atteint 34 milliards d’euros à la fin de 2025, en hausse de 15 % sur un an, selon l’association Financer Accompagner Impacter Rassembler (2026).',
   ['FAIR2026Barometre'])  # [10]
 A('dgccrf-gea|rse et performance financiere',
   'Le lien entre RSE et performance financière n’est cependant ',
@@ -292,11 +292,11 @@ A('dgddi|leffacement industriel de lunion europeenne une fatalite',
   ['FMI2025Integration'])  # [36]
 A('dgddi|lemploi des seniors face au recul de lage de depart a la retraite',
   'L’horizon de la retraite influence aussi les comportements a',
-  'L’enjeu est aussi celui du niveau des pensions : la pension moyenne de droit direct s’établit fin 2024 à 1 752 euros bruts par mois, selon la DREES (2026).',
+  'L’enjeu est aussi celui du niveau des pensions : la pension moyenne de droit direct s’établit fin 2024 à 1 752 euros bruts par mois, selon la Direction de la recherche, des études, de l’évaluation et des statistiques (2026).',
   ['DREES2026Retraites'])  # [37]
 A('dgddi|lemploi des seniors face au recul de lage de depart a la retraite',
   'Le recul de l’âge de départ ne garantit pourtant pas l’emplo',
-  'La rupture conventionnelle sert souvent de transition vers la retraite : on en a compté 514 627 en 2024, contre 315 203 en 2015, selon la DARES (2026).',
+  'La rupture conventionnelle sert souvent de transition vers la retraite : on en a compté 514 627 en 2024, contre 315 203 en 2015, selon la Direction de l’animation de la recherche, des études et des statistiques (2026).',
   ['DARES2026RC'])  # [38]
 A('dgddi|lemploi des seniors face au recul de lage de depart a la retraite',
   'Une partie des seniors n’est plus en emploi au moment où ell',
@@ -304,7 +304,7 @@ A('dgddi|lemploi des seniors face au recul de lage de depart a la retraite',
   ['OCDE2025France'])  # [39]
 A('dgddi|lemploi des seniors face au recul de lage de depart a la retraite',
   'Le maintien des seniors en emploi suppose donc des politique',
-  'Ces politiques s’inscrivent dans un effort public considérable : la France consacre 190,1 milliards d’euros aux politiques de l’emploi en 2023, soit 6,7 % du PIB, selon la DARES (2025).',
+  'Ces politiques s’inscrivent dans un effort public considérable : la France consacre 190,1 milliards d’euros aux politiques de l’emploi en 2023, soit 6,7 % du PIB, selon la Direction de l’animation de la recherche, des études et des statistiques (2025).',
   ['DARES2025Depenses'])  # [40]
 A('dgddi|quels effets des trafics illegaux armes drogues etres humains sur leconomie francaise',
   'Ces trafics s’organisent comme des entreprises. Les réseaux ',
@@ -336,7 +336,7 @@ A('dh|les defis economiques poses par lessor des crypto actifs',
   ['AMF2026MiCA'])  # [47]
 A('ifp|a quelles strategies les entreprises du secteur des aides a domiciles pourront recourir pour faire face au desequilibre potentiel sur le marche du travail',
   'Les entreprises peuvent aussi élargir leur vivier de recrute',
-  'Le secteur reste en tension, alors que les entreprises du secteur privé déclarent environ 435 800 emplois vacants au premier trimestre 2026, selon la DARES (2026).',
+  'Le secteur reste en tension, alors que les entreprises du secteur privé déclarent environ 435 800 emplois vacants au premier trimestre 2026, selon la Direction de l’animation de la recherche, des études et des statistiques (2026).',
   ['DARES2026Vacancies'])  # [48]
 A('ifp|dhier a aujourdhui dans quelle mesure la loi des debouches est elle verifiee',
   'Selon Say (1803), « les produits s’échangent contre des prod',
@@ -448,7 +448,7 @@ A('insp-cb3-2027#1',
   ['INSEE2025DepensesEduc'])  # [25]
 A('insp-cb5-2027#1',
   'La maîtrise de la langue conditionne l’accès à l’emploi et à',
-  'Les besoins sont réels, alors que les entreprises du secteur privé déclarent environ 435 800 emplois vacants au premier trimestre 2026, selon la DARES (2026).',
+  'Les besoins sont réels, alors que les entreprises du secteur privé déclarent environ 435 800 emplois vacants au premier trimestre 2026, selon la Direction de l’animation de la recherche, des études et des statistiques (2026).',
   ['DARES2026Vacancies'])  # [26]
 A('insp-cb6-2027#1',
   'Le 16 mai 2023, le Conseil de l’Union européenne (2023a) a a',
@@ -479,16 +479,16 @@ A('insp-cb2-2026#1',
   'Les déterminismes sociaux restent forts : 47,6 % des fils d’ouvriers deviennent eux-mêmes ouvriers, selon l’INSEE (2023).',
   ['INSEE2023MobiliteFQP'])  # [33]
 A('insp-cb3-2025#1',
-  'Les difficultés de recrutement que décrivent la CPME (2022) ',
-  'Les tensions restent fortes : les entreprises du secteur privé déclarent environ 435 800 emplois vacants au premier trimestre 2026, selon la DARES (2026).',
+  'Les difficultés de recrutement que décrivent la Confédération des petites et moyennes entreprises (2022) ',
+  'Les tensions restent fortes : les entreprises du secteur privé déclarent environ 435 800 emplois vacants au premier trimestre 2026, selon la Direction de l’animation de la recherche, des études et des statistiques (2026).',
   ['DARES2026Vacancies'])  # [34]
 A('insp-cb3-2025#1',
   'La faible ouverture internationale des PME industrielles les',
   'La France ne compte que 152 500 entreprises exportatrices au troisième trimestre 2025, sur quelque 5,2 millions d’entreprises, selon Got et Lakrafi (2026).',
   ['GotLakrafi2026'])  # [35]
 A('insp-cb3-2026#1',
-  'Les difficultés de recrutement relevées par la DARES (2022) ',
-  'Les besoins demeurent : les entreprises du secteur privé déclarent environ 435 800 emplois vacants au premier trimestre 2026, selon la DARES (2026).',
+  'Les difficultés de recrutement relevées par la Direction de l’animation de la recherche, des études et des statistiques (2022) ',
+  'Les besoins demeurent : les entreprises du secteur privé déclarent environ 435 800 emplois vacants au premier trimestre 2026, selon la Direction de l’animation de la recherche, des études et des statistiques (2026).',
   ['DARES2026Vacancies'])  # [36]
 A('insp-cb4-2025#1',
   'Les règles du Haut Conseil de stabilité financière doivent ê',
@@ -532,7 +532,7 @@ A('insp-officiel-2026-concours-interne#1',
   ['INSEE2025EmploiSecteurs'])  # [46]
 A('insp-officiel-2026-concours-interne#1',
   'Aghion (2025) estime que, pour maximiser l’impact positif de',
-  'La France dispose des moyens d’un tel dispositif : elle consacre 190,1 milliards d’euros aux politiques de l’emploi en 2023, soit 6,7 % du PIB, selon la DARES (2025).',
+  'La France dispose des moyens d’un tel dispositif : elle consacre 190,1 milliards d’euros aux politiques de l’emploi en 2023, soit 6,7 % du PIB, selon la Direction de l’animation de la recherche, des études et des statistiques (2025).',
   ['DARES2025Depenses'])  # [47]
 A('insp-officiel-2026-concours-interne#1',
   'Acemoglu et Johnson (2023) recommandent de donner une voix a',
@@ -540,7 +540,7 @@ A('insp-officiel-2026-concours-interne#1',
   ['DARES2023Syndicalisation'])  # [48]
 A('insp-officiel-2026-troisième-concours#1',
   'Le manque de fonds propres est le premier frein au développe',
-  'L’épargne salariale solidaire, premier canal de la finance solidaire, atteint 18,5 milliards d’euros à la fin de 2025, soit 54 % des encours, selon FAIR (2026).',
+  'L’épargne salariale solidaire, premier canal de la finance solidaire, atteint 18,5 milliards d’euros à la fin de 2025, soit 54 % des encours, selon l’association Financer Accompagner Impacter Rassembler (2026).',
   [])  # [49]
 A('insp-officiel-2026-troisième-concours#1',
   'Le faible nombre d’entités de l’ESS cotées par la Banque de ',

@@ -4226,7 +4226,7 @@ _AUT_C10 = [
     (re.compile(r"^\{?\s*Organisation des Nations unies pour l(?:['’]|\\')alimentation et l(?:['’]|\\')agriculture\s*\}?$", re.I), '{FAO}'),
     (re.compile(r"^\{?\s*Actu-?\s?[Jj]uridique\s*\}?$"), '{Actu juridique}'),
     (re.compile(r"^\{?\s*FMI\s*\}?$"), '{Fonds monétaire international}'),
-    (re.compile(r"^\{?\s*Observatoire français des conjonctures économiques\s*(?:\(OFCE\))?\s*\}?$"), '{OFCE}'),
+    (re.compile(r"^\{?\s*Observatoire français des conjonctures économiques\s*(?:\(OFCE\))?\s*\}?$"), '{Observatoire français des conjonctures économiques}'),
     (re.compile(r"^\{?\s*IRIS\s*\}?$"), '{Institut de relations internationales et stratégiques}'),
     (re.compile(r"^\{?\s*Ministère de la Transition écologique et solidaire\s*\}?$"), '{Ministère de la Transition écologique}'),
 ]
@@ -6468,6 +6468,8 @@ NOUVELLES.update({   # 3.4.2.3.1 et 3.4.2.3.2 : différenciation et excès de ca
     'BerryWaldfogel1999': {'type': 'article', 'author': 'Berry, Steven T. and Waldfogel, Joel', 'year': '1999', 'title': 'Free Entry and Social Inefficiency in Radio Broadcasting', 'journal': 'The RAND Journal of Economics', 'volume': '30', 'number': '3', 'pages': '397--420', 'note': '\\url{https://www.nber.org/papers/w5528}'},
 })
 
+import courbe_bce as _cb  # noqa: E402
+NOUVELLES.update(_cb.BIB)   # figure 4.9, courbe de la zone euro (23 décembre 2026)
 NOUVELLES.update({   # figure 4.3 : courbe des taux à quatre dates (22 décembre 2026, 11 h 41)
     'TEC2023': {'type': 'misc', 'author': '{Banque de France}', 'year': '2023', 'title': 'Indices obligataires au 29 décembre 2023', 'note': '\\url{https://www.banque-france.fr/fr/statistiques/taux-et-cours/indices-obligataires-quotidiens-29-dec-2023}'},
     'TEC2024': {'type': 'misc', 'author': '{Banque de France}', 'year': '2024', 'title': 'Indices obligataires au 31 décembre 2024', 'note': '\\url{https://www.banque-france.fr/fr/statistiques/taux-et-cours/indices-obligataires-2024-12-31}'},
@@ -6975,3 +6977,23 @@ import faits_113 as _f113   # 1.1.3 et dernières notions de licence (23 décemb
 import etoffage_licence3 as _el3
 NOUVELLES.update(_f113.BIB)
 NOUVELLES.update(_el3.BIB)
+
+
+# Coquille relevée le 23 décembre 2026 : « Willamson » pour Jeffrey G. Williamson
+_appliquer_avant_sigles = appliquer
+
+
+def appliquer(bib):
+    """Auteurs institutionnels en toutes lettres (demande de l'auteur, 23 décembre 2026, 20 h 23) : après toutes les autres corrections."""
+    _appliquer_avant_sigles(bib)
+    for e in bib.ent.values():
+        if 'Willamson' in (e.get('author') or ''):
+            e['author'] = e['author'].replace('Willamson', 'Williamson')
+    # années de parution relevées dans le catalogue de la BnF et dans Open Library (23 décembre 2026) : Edward Elgar, 2002 ; Princeton, 2000
+    for k, ch in {'Davidson1983': {'year': '2002', 'publisher': 'Edward Elgar', 'address': 'Cheltenham'}, 'Bernanke1995': {'year': '2000'}}.items():
+        if k in bib.ent:
+            bib.ent[k].update(ch)
+    if 'FAIR2026Barometre' in bib.ent:
+        bib.ent['FAIR2026Barometre']['howpublished'] = 'Communiqué du 24 juin 2026, avec La Croix'
+    import noms_sigles
+    noms_sigles.notices(bib)

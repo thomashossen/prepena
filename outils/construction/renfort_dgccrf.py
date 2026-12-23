@@ -24,7 +24,7 @@ R(D('emmanuel macron met la valeur travail'),
   ['Eurostat2025Tax'])
 R(D('emmanuel macron met la valeur travail'),
   "surtout lorsque les entreprises peinent à recruter.",
-  "surtout lorsque les entreprises peinent à recruter : elles déclarent environ 435 800 emplois vacants au premier trimestre 2026, selon la DARES (2026).",
+  "surtout lorsque les entreprises peinent à recruter : elles déclarent environ 435 800 emplois vacants au premier trimestre 2026, selon la Direction de l’animation de la recherche, des études et des statistiques (2026).",
   ['DARES2026Vacancies'])
 R(D('emmanuel macron met la valeur travail'),
   "alors même que les contrats courts dominent les embauches.",
@@ -32,7 +32,7 @@ R(D('emmanuel macron met la valeur travail'),
   ['INSEE2025Embauches'])
 R(D('limmigration profite t elle'),
   "La troisième tient à l’adéquation aux besoins :",
-  "La troisième tient à l’adéquation aux besoins, dans un pays où les entreprises déclarent environ 435 800 emplois vacants au premier trimestre 2026 selon la DARES (2026) :",
+  "La troisième tient à l’adéquation aux besoins, dans un pays où les entreprises déclarent environ 435 800 emplois vacants au premier trimestre 2026 selon la Direction de l’animation de la recherche, des études et des statistiques (2026) :",
   ['DARES2026Vacancies'])
 R(D('la regulation des geants du numerique'),
   "Cunningham et al. (2021) montrent que certaines acquisitions visent à supprimer des projets concurrents.",
@@ -100,7 +100,7 @@ R(G('rse et performance financiere'),
   "qui synthétise les résultats de 52 études et 33 878 observations,")
 R(G('la strategie des entreprises face a la reglementation'),
   "Elles peuvent se limiter à une conformité minimale, au moindre coût,",
-  "Elles peuvent se limiter à une conformité minimale, au moindre coût, au risque de sanctions qui atteignent, pour une violation du règlement sur la protection des données, 20 millions d’euros ou 4 % du chiffre d’affaires mondial, selon la CNIL (2023),",
+  "Elles peuvent se limiter à une conformité minimale, au moindre coût, au risque de sanctions qui atteignent, pour une violation du règlement sur la protection des données, 20 millions d’euros ou 4 % du chiffre d’affaires mondial, selon la Commission nationale de l’informatique et des libertés (2023),",
   ['CNIL2023'])
 R(G('la gestion des stocks'),
   "Elles ont diversifié leurs fournisseurs, pour ne plus dépendre d’une seule source,",

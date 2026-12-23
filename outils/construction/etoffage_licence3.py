@@ -135,7 +135,7 @@ $$H(k,c,\lambda)-H(k^*,c^*,\lambda)\leq\lambda\,\frac{\partial g}{\partial k}\,(
 D'après la deuxième condition, le membre de droite vaut $(\beta\lambda-\dot\lambda)(k-k^*)$. Or $u(c)=H-\lambda\dot k$. L'écart d'utilité vérifie par conséquent:
 $$u(c)-u(c^*)\leq(\beta\lambda-\dot\lambda)(k-k^*)-\lambda(\dot k-\dot k^*)$$
 En multipliant par $e^{-\beta t}$, on reconnaît à droite l'opposé de la dérivée de $e^{-\beta t}\lambda(k-k^*)$. En intégrant de $0$ à $T$, et puisque les deux trajectoires partent du même point:
-$$\begin{aligned}&\int_0^Te^{-\beta t}\left(u(c)-u(c^*)\right)dt\\&\quad\leq e^{-\beta T}\lambda(T)\left(k^*(T)-k(T)\right)\end{aligned}$$
+$$\int_0^Te^{-\beta t}\left(u(c)-u(c^*)\right)dt\leq e^{-\beta T}\lambda(T)\left(k^*(T)-k(T)\right)$$
 Comme $k(T)\geq0$, le membre de droite est inférieur ou égal à $e^{-\beta T}\lambda(T)k^*(T)$, qui tend vers 0 lorsque $T$ tend vers l'infini.
 \end{proof}
 

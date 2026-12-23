@@ -105,6 +105,7 @@ inflation stable : $Δπ_{t}$ = 0 ⟶ stable inflation: $Δπ_{t}$ = 0
 trajectoire ⟶ path
 <span>Cliquez ou touchez le graphique pour choisir le point de départ : l’économie converge en spirale vers  ⟶ <span>Click or tap the graph to choose the starting point: the economy converges in a spiral to 
 Date mise en avant ⟶ Highlighted date
+Obligations retenues ⟶ Bonds included
 Maturité comparée $m ⟶ Maturity compared $m
 maturité (années) ⟶ maturity (years)
 taux actuariel (%) ⟶ yield to maturity (%)
@@ -3219,3 +3220,5 @@ utilitarisme ⟶ utilitarianism
 </b></span><span><em>Satisfactions</em> <b> ⟶ </b></span><span><em>Satisfaction levels</em> <b>
 </b>, somme  ⟶ </b>, sum 
 salaire, marché libre ⟶ wage, free market
+taux au comptant (%) ⟶ spot rate (%)
+<summary>Données des courbes</summary> ⟶ <summary>Data for the curves</summary>

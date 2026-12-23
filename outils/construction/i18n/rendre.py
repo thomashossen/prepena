@@ -55,6 +55,8 @@ def poser(u, en, manq):
         p.text = _html.unescape(en)
         return
     enfants = list(p)[u.debut:u.fin]
+    tags = {x.tag for e in enfants for x in e.iter() if isinstance(x.tag, str)}   # la feuille de style distingue <b> et <strong>
+    renv = {**RENV, **{c: c for c, autre in (('b', 'strong'), ('i', 'em')) if c in tags and autre not in tags}}
     avant = p.text if u.debut == 0 else p[u.debut - 1].tail
     apres = enfants[-1].tail if enfants else avant
     g = ' ' if avant and avant[:1].isspace() else ''
@@ -98,7 +100,7 @@ def poser(u, en, manq):
                 x = etree.Element(b.tag, dict(b.attrib))
                 x.text = ''
             else:
-                x = etree.Element(RENV[n])
+                x = etree.Element(renv[n])
             pile[-1].append(x)
             pile.append(x)
         else:
@@ -301,10 +303,38 @@ def boutons(racine, pages):
     return n
 
 
+def _article_the():
+    """« according to INDEC » devenu « according to Instituto Nacional… » : l'article anglais des noms écrits en toutes lettres."""
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import noms_sigles
+    import regles
+    noms = {regles.institution(n) for n, a in noms_sigles.ARTICLES.items() if a in ("l'", 'la', 'le')}
+    motif = '|'.join(sorted((re.escape(_html.escape(n, False)).replace('\\ ', '[ \u00a0]') for n in noms), key=len, reverse=True))
+    return re.compile(r'(<a\b[^>]*class="cite"[^>]*>)(?=(?:' + motif + r')[ \u00a0]\()')
+
+
+R_THE = None
+BLOC = re.compile(r'</?(?:p|h\d|li|div|td|th|section|details|summary|figcaption|blockquote|br)\b[^>]*>')
+
+
+def article_the(s):
+    global R_THE
+    R_THE = R_THE or _article_the()
+
+    def f(m):
+        t = re.sub(r'<[^>]*>', '', BLOC.sub('. ', re.sub(r'^[^<]*>', '', s[max(0, m.start() - 160):m.start()]))).replace('\u00a0', ' ')
+        if re.search(r'(?:\b(?:[Tt]he|same|association|its|French|British|American)|[(\[])\s*$', t):
+            return m.group(0)
+        tete = re.search(r'(?:^|[.!?])\s*$', t)
+        return ('The ' if tete else 'the ') + m.group(1)
+    return R_THE.sub(f, s)
+
+
 def ecrire(rac, f):
     os.makedirs(os.path.dirname(f), exist_ok=True)
     s = '<!DOCTYPE html>\n' + LH.tostring(rac, encoding='unicode', method='html')
     s = s.replace('thomashossen.github.io/prepena/generateurs/', 'thomashossen.github.io/prepena/en/generateurs/')
+    s = article_the(s)
     open(f, 'w', encoding='utf8').write(s)
 
 

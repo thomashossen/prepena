@@ -188,6 +188,8 @@ def main():
     # suffixes a, b… des citations
     tout = ''.join(ch['intro'] + ''.join(se['intro'] + ''.join(su['intro'] + ''.join(p.get('intro', '') + ''.join(t for _, t in p.get('parties', [])) for p in su['pages'] if not p.get('eco')) for su in se['sous']) for se in ch['sections']) for ch in chapitres)
     tout += ''.join(x for ch in chapitres for se in ch['sections'] for su in se['sous'] for p in su['pages'] for _, x in p.get('ajouts_tex', []))
+    import graphes_marques as _gm
+    tout += ''.join(v[2] for v in _gm.MARQUES.values())
     cles = set()
     for m in re.finditer(r'\\cite[a-z]*(?:\[[^\]]*\])*\{([^}]+)\}', tout):
         cles.update(k.strip() for k in m.group(1).split(','))
@@ -231,6 +233,8 @@ def main():
                 su['intro_h'] = cv.blocs(su['intro'])
         ch['cites'], ch['notes'] = cv.cites, cv.notes
         ch['qrcs'] = cv.qrcs
+    import graphes_marques
+    graphes_marques.convertir_legendes(pages, lambda p: Conv(ctx, p['id'], p['url']))
     # chiffres clefs (étape 6) : convertis comme le cours, puis repris dans l'encadré de chaque chapitre
     import chiffres_clefs
     cv = Conv(ctx, 'chiffres-clefs', 'chiffres-clefs.html')
@@ -330,6 +334,8 @@ def main():
     # majuscules et particules dans le texte (ministère, Assemblée nationale, police, de Gaulle), 16 décembre 2026
     import majuscules
     majuscules.tout(RACINE_SITE)
+    import noms_sigles
+    noms_sigles.passer(RACINE_SITE)
     print(len(pages), 'pages ;', len(ctx.maths), 'formules ;', len(erreurs), 'erreurs KaTeX ;', len(ctx.dessins), 'dessins ;', len(ctx.avert), 'avertissements')
 
 

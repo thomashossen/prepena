@@ -31,7 +31,7 @@ Livre sterling&--&10.2\\
 Renminbi&2.11&8.5\\
 Franc suisse&--&6.4\\\hline
 \end{tabular}}
-\caption{Parts des principales monnaies dans les réserves de change mondiales, en pourcentage des réserves de composition connue au deuxième trimestre de 2026, et sur le marché des changes, en pourcentage des transactions en avril 2025, chaque transaction faisant intervenir deux monnaies, de sorte que les parts s'additionnent à 200~\%{}. Le communiqué du FMI ne donne pas la part de la livre et du franc suisse dans les réserves, mais seulement leur progression au cours du trimestre. Sources: \cite{FMI2026COFER}; \cite{BRI2025Communique}}
+\caption{Parts des principales monnaies dans les réserves de change mondiales, en pourcentage des réserves de composition connue au deuxième trimestre de 2026, et sur le marché des changes, en pourcentage des transactions en avril 2025, chaque transaction faisant intervenir deux monnaies, de sorte que les parts s'additionnent à 200~\%{}, d'après le \cite{FMI2026COFER} et la \cite{BRI2025Communique}. Le communiqué du FMI ne donne pas la part de la livre et du franc suisse dans les réserves, mais seulement leur progression au cours du trimestre.}
 \end{table}
 """))
 

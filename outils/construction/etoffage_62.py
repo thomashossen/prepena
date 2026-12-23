@@ -23,7 +23,7 @@ Chine&7.5&3.0&9.7&10.0\\
 Brésil&12.0&9.3&17.8&31.3\\
 Inde&15.8&7.9&4.0&48.5\\\hline
 \end{tabular}}
-\caption{Droits de douane de la nation la plus favorisée, en pourcentage: moyenne simple des droits appliqués (2025, 2026 pour les États-Unis et le Japon, 2024 pour le Brésil), moyenne pondérée par les importations (2024, 2025 pour les États-Unis et le Japon), part des lignes tarifaires en franchise et moyenne simple des droits consolidés. Les droits additionnels américains de 2025 et 2026 ne sont pas compris. Source: \cite{OMC2026ProfilsTTD}}
+\caption{Droits de douane de la nation la plus favorisée, en pourcentage, d'après l'\cite{OMC2026ProfilsTTD}: moyenne simple des droits appliqués (2025, 2026 pour les États-Unis et le Japon, 2024 pour le Brésil), moyenne pondérée par les importations (2024, 2025 pour les États-Unis et le Japon), part des lignes tarifaires en franchise et moyenne simple des droits consolidés. Les droits additionnels américains de 2025 et 2026 ne sont pas compris.}
 \end{table}
 """))
 
@@ -59,7 +59,7 @@ L'Union fait un usage croissant de ces instruments. D'après le rapport annuel d
 1973-1979&Tokyo&Droits de douane, mesures non tarifaires, accords-cadres&102\\
 1986-1994&Uruguay&Droits de douane, mesures non tarifaires, services, propriété intellectuelle, règlement des différends, textiles, agriculture, création de l'OMC&123\\\hline
 \end{tabular}}
-\caption{Les cycles de négociation du GATT. Source: \cite{OMC2027CyclesGATT}}
+\caption{Les cycles de négociation du GATT, d'après l'\cite{OMC2027CyclesGATT}}
 \end{table}
 """))
 

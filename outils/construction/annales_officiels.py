@@ -257,7 +257,7 @@ POLICE_ENONCES = {
         + _fig('police-2024-metiers-2030.png',
                'Diagramme en barres : créations nettes d’emploi, départs en fin de carrière, jeunes débutants et déséquilibre potentiel par métier entre 2019 et 2030. '
                'Aides à domicile : 98 000 créations nettes, 207 000 départs, 81 000 jeunes débutants.',
-               'Document du sujet : France Stratégie et DARES (2022), <em>Les métiers en 2030</em>, figure D, scénario de référence, France métropolitaine.')),
+               'Document du sujet : France Stratégie et Direction de l’animation de la recherche, des études et des statistiques (2022), <em>Les métiers en 2030</em>, figure D, scénario de référence, France métropolitaine.')),
     ('police-officiel-2025', '3'): (
         _fig('police-2025-raisonnement-marge.svg',
              'Courbes de coût marginal (1), de coût moyen (2), de recette marginale (3) et de recette moyenne (4) pour une production de 1 000 à 10 000 pièces',
@@ -268,11 +268,11 @@ POLICE_ENONCES = {
         + '</tbody></table></div><p>Note de lecture\u00a0: pour 1\u202f000 pièces produites, le coût moyen de production s’établit à 100\u202f000\u00a0€. '
         '1\u00a0Kpièces = 1\u202f000 pièces et 1\u00a0K€ = 1\u202f000\u00a0€.</p>'),
     ('police-officiel-2026', '3'): _fig(
-        'police-2026-inflation-bce.png',
+        'police-2026-inflation-bce.svg',
         'Taux d’inflation annuel de la zone euro et taux directeur de la BCE de 2011 à 2024 : inflation de 10,6 % en octobre 2022 et de 2,6 % en mai 2024, taux directeur porté de 0 à 4,5 % puis abaissé à 4,25 % le 12 juin 2024',
         'Document du sujet\u00a0: Brief.eco avec François Prosper, d’après la Banque centrale européenne.'),
     ('police-officiel-2026', '4'): _fig(
-        'police-2026-dette-publique.png',
+        'police-2026-dette-publique.svg',
         'Dette publique de la France de 2000 à 2024, en pourcentage du PIB et en milliards d’euros : environ 60 % du PIB en 2000, 113,7 % et 3 303 milliards d’euros au troisième trimestre 2024',
         'Document du sujet\u00a0: Veracash, d’après la Banque de France, la DGFiP et l’INSEE.'),
 }

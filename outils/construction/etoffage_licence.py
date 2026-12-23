@@ -48,7 +48,7 @@ $$\mathbb E[u(X)]-\mathbb E[u(Y)]=\int_a^bu'(t)\left(G(t)-F(t)\right)\mathrm dt$
 1. Si $F\leq G$, l'intégrale est positive, puisque $u'\geq0$. Réciproquement, supposons $F(t_0)>G(t_0)$ pour un certain $t_0$, nécessairement inférieur à $b$ car $F(b)=G(b)=1$. Les fonctions de répartition étant continues à droite, $F>G$ sur un intervalle $[t_0,t_0+\eta]$. Une fonction $u$ dont la dérivée est positive à l'intérieur de cet intervalle et nulle ailleurs est croissante, et rend l'intégrale strictement négative: cet individu préfère $Y$.
 
 2. Posons $\Phi(s)=\int_a^s\left(G(t)-F(t)\right)\mathrm dt$, fonction continue, nulle en $a$. En intégrant par parties:
-$$\begin{aligned}\mathbb E[u(X)]-\mathbb E[u(Y)]&=u'(b)\,\Phi(b)\\&\quad-\int_a^bu''(t)\,\Phi(t)\,\mathrm dt\end{aligned}$$
+$$\mathbb E[u(X)]-\mathbb E[u(Y)]=u'(b)\,\Phi(b)-\int_a^bu''(t)\,\Phi(t)\,\mathrm dt$$
 Si $\Phi\geq0$ partout, les deux termes sont positifs, puisque $u'\geq0$ et $u''\leq0$ pour une fonction croissante et concave. Réciproquement, supposons $\Phi(s_0)<0$. Si $s_0=b$, la fonction $u(t)=t$ donne une différence égale à $\Phi(b)<0$. Sinon, choisissons $u$ dont la dérivée vaut 1 jusqu'à $s_0$, décroît linéairement jusqu'à 0 en $s_0+\eta$, puis reste nulle: elle est croissante et concave, et la différence vaut $\frac{1}{\eta}\int_{s_0}^{s_0+\eta}\Phi(t)\,\mathrm dt$, strictement négative pour $\eta$ assez petit par continuité de $\Phi$: cet individu averse au risque préfère $Y$.
 
 \emph{Portée.} Ce résultat permet de comparer deux placements sans connaître la fonction d'utilité de l'épargnant. Lorsque les deux gains ont la même espérance, le second critère définit ce que signifie \og plus risqué\fg: \cite{RothschildStiglitz1970} ont montré que $Y$ est alors obtenu à partir de $X$ en ajoutant un aléa d'espérance nulle. Un placement qui rapporte 80 ou 120 avec la même probabilité est ainsi préféré, par tout individu averse au risque, à un placement qui rapporte 60 ou 140: avec $u=\ln$, l'utilité espérée vaut environ 4.585 contre 4.518. La variance, elle, ne suffit pas à classer deux gains de lois quelconques.
@@ -172,7 +172,7 @@ Soit $\mathcal N$ un ensemble de $n$ joueurs. Il existe une unique règle $\varp
 \item l'additivité: $\varphi(v+w)=\varphi(v)+\varphi(w)$.
 \end{itemize}
 La part du joueur $i$ est sa contribution moyenne lorsque les $n!$ ordres d'arrivée des joueurs sont équiprobables:
-$$\begin{aligned}\varphi_i(v)=\sum_{S\subset\mathcal N\setminus\{i\}}&\ \frac{|S|!\,(n-|S|-1){!}}{n!}\\&\times\left(v(S\cup\{i\})-v(S)\right)\end{aligned}$$
+$$\varphi_i(v)=\sum_{S\subset\mathcal N\setminus\{i\}}\frac{|S|!\,(n-|S|-1){!}}{n!}\left(v(S\cup\{i\})-v(S)\right)$$
 \end{proposition}
 
 \begin{proof}

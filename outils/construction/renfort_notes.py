@@ -3,12 +3,12 @@ from annales_renfort import R
 
 CC = ('inet-int-cb2-2027#1', 'insp-cb2-2027#1')   # même dossier « circuits courts »
 for c in CC:
-    # le PIPAME (2017) ne donne aucune part de l'approvisionnement local des chaînes de la grande distribution
-    R(c, " : les grandes surfaces vendent encore près des deux tiers des produits alimentaires, selon le Céreq (2022), et leurs chaînes s’approvisionnent localement pour moins de 5 % de leurs achats, selon le PIPAME (2017).",
+    # le Pôle interministériel de prospective et d’anticipation des mutations économiques (2017) ne donne aucune part de l'approvisionnement local des chaînes de la grande distribution
+    R(c, " : les grandes surfaces vendent encore près des deux tiers des produits alimentaires, selon le Céreq (2022), et leurs chaînes s’approvisionnent localement pour moins de 5 % de leurs achats, selon le Pôle interministériel de prospective et d’anticipation des mutations économiques (2017).",
       " : les grandes surfaces vendent encore près des deux tiers des produits alimentaires, selon le Céreq (2022).")
     # le chiffre de 5 % est une estimation d'Interbio Normandie citée par le rapport
-    R(c, "ne s’approvisionne qu’à hauteur d’environ 5 % en produits locaux, selon le PIPAME (2017)",
-      "ne s’approvisionne qu’à hauteur d’environ 5 % en produits locaux, selon une estimation d’Interbio Normandie reprise par le PIPAME (2017)")
+    R(c, "ne s’approvisionne qu’à hauteur d’environ 5 % en produits locaux, selon le Pôle interministériel de prospective et d’anticipation des mutations économiques (2017)",
+      "ne s’approvisionne qu’à hauteur d’environ 5 % en produits locaux, selon une estimation d’Interbio Normandie reprise par le Pôle interministériel de prospective et d’anticipation des mutations économiques (2017)")
     # 10 % de bio contre 2 % : Pour la Solidarité (2015) et le CIRAD cité par CCFD-Terre Solidaire (doc. 3)
     R(c, "selon le même document et le Labo de l’ESS (2021).",
       "selon le même document et le CIRAD, cité par la page de CCFD-Terre Solidaire (2024).")
@@ -63,5 +63,5 @@ R('insp-officiel-2026-concours-interne#1', "Aghion (2025) observe que les entrep
   "En 2025, 18 % seulement des entreprises implantées en France utilisent au moins une technologie d’intelligence artificielle, contre 20 % dans l’Union, selon l’INSEE (2026), alors que l’OCDE (2026) en attend un gain de productivité de 0,2 à 0,6 point par an. Aghion (2025) observe que les entreprises françaises qui adoptent l’IA",
   ['INSEE2026TIC', 'OCDE2026IA'])
 R('insp-officiel-2026-troisième-concours#1', "le principal frein est l’absence de proposition.",
-  "le principal frein est l’absence de proposition : l’épargne solidaire atteint 34 milliards d’euros à la fin de 2025, en hausse de 15 %, mais ne représente que 0,52 % de l’épargne financière des ménages, selon FAIR (2026).",
+  "le principal frein est l’absence de proposition : l’épargne solidaire atteint 34 milliards d’euros à la fin de 2025, en hausse de 15 %, mais ne représente que 0,52 % de l’épargne financière des ménages, selon l’association Financer Accompagner Impacter Rassembler (2026).",
   ['FAIR2026Barometre'])

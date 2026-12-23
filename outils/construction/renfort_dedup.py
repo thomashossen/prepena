@@ -50,7 +50,7 @@ D = [
     # SMIC
     ("dans un contexte où le SMIC atteint déjà 62,5 % du salaire médian, selon le Groupe d’experts sur le SMIC (2025) :",
      "dans un contexte où le SMIC est déjà élevé au regard du salaire médian :"),
-    ("où le salaire minimum, qui concerne environ 2,2 millions de salariés selon la DARES (2025), atteint 62,5 % du salaire médian selon le Groupe d’experts sur le SMIC (2025),",
+    ("où le salaire minimum, qui concerne environ 2,2 millions de salariés selon la Direction de l’animation de la recherche, des études et des statistiques (2025), atteint 62,5 % du salaire médian selon le Groupe d’experts sur le SMIC (2025),",
      "où le salaire minimum atteint 62,5 % du salaire médian selon le Groupe d’experts sur le SMIC (2025),"),
     ("en France, le SMIC atteint 62,5 % du salaire médian en 2024, l’un des rapports les plus élevés d’Europe, selon le Groupe d’experts sur le SMIC (2025).",
      "en France, le rapport du SMIC au salaire médian est l’un des plus élevés d’Europe, selon le Groupe d’experts sur le SMIC (2025)."),

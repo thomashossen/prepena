@@ -66,7 +66,7 @@ R(A('expliquez le ralentissement des gains'),
 
 R(A('discutez les effets dune augmentation du salaire minimum'),
   "cette prédiction trouve une pertinence particulière en France, où le salaire minimum est élevé,",
-  "cette prédiction trouve une pertinence particulière en France, où le salaire minimum, qui concerne environ 2,2 millions de salariés selon la DARES (2025), atteint 62,5 % du salaire médian selon le Groupe d’experts sur le SMIC (2025),")
+  "cette prédiction trouve une pertinence particulière en France, où le salaire minimum, qui concerne environ 2,2 millions de salariés selon la Direction de l’animation de la recherche, des études et des statistiques (2025), atteint 62,5 % du salaire médian selon le Groupe d’experts sur le SMIC (2025),")
 R(A('discutez les effets dune augmentation du salaire minimum'),
   "Le salaire minimum peut aussi réduire le turnover",
   "Card et Krueger (1994) observent même une légère hausse de l’emploi dans le New Jersey. Le salaire minimum peut aussi réduire le turnover")
@@ -123,7 +123,7 @@ R(A('discutez des effets economiques de limmigration'),
   "Dans une population vieillissante, où le solde naturel est devenu négatif en 2025 avec 645 000 naissances pour 651 000 décès selon l’INSEE (2026), l’immigration soutient en outre la population active")
 R(A('discutez des effets economiques de limmigration'),
   "La politique migratoire a donc moins intérêt à se focaliser sur les flux",
-  "Les besoins existent : les entreprises déclarent environ 435 800 emplois vacants au premier trimestre 2026, selon la DARES (2026). La politique migratoire a donc moins intérêt à se focaliser sur les flux",
+  "Les besoins existent : les entreprises déclarent environ 435 800 emplois vacants au premier trimestre 2026, selon la Direction de l’animation de la recherche, des études et des statistiques (2026). La politique migratoire a donc moins intérêt à se focaliser sur les flux",
   ['DARES2026Vacancies'])
 
 R(A('la transition energetique peut elle devenir'),

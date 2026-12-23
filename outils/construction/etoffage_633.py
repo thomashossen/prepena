@@ -58,6 +58,6 @@ Ancrage souple&Parité fixe conventionnelle&Arabie saoudite (3.75~riyals pour un
 Ancrage souple&Bande de fluctuation&Argentine depuis avril 2025 (de 1\,000 à 1\,400~pesos pour un dollar au départ)\\
 Flottement&Flottement libre&Zone euro, États-Unis, Japon\\\hline
 \end{tabular}}
-\caption{Exemples de régimes de change selon la typologie du FMI. Sources: \cite{FMI2026Ancrage} pour la typologie; \cite{BCE2026Bulgarie}; \cite{CBE2024MPC}; \cite{BCRA2025Fase3}}
+\caption{Exemples de régimes de change selon la typologie du FMI, d'après \cite{FMI2026Ancrage} pour la typologie, la \cite{BCE2026Bulgarie}, la \cite{CBE2024MPC} et le \cite{BCRA2025Fase3}}
 \end{table}
 """))

@@ -33,7 +33,7 @@ AliExpress&Services numériques&20 juillet 2026&550\\
 Google&Marchés numériques&23 juillet 2026&890\\
 TikTok&Services numériques&17 décembre 2026&1~910\\\hline
 \end{tabular}}
-\caption{Amendes infligées aux grandes plateformes au titre des deux règlements européens, en millions d'euros. Source: \cite{ToutelEurope2026DMA}}
+\caption{Amendes infligées aux grandes plateformes au titre des deux règlements européens, en millions d'euros, d'après \cite{ToutelEurope2026DMA}}
 \end{table}
 """))
     SUBSTITUER.append((p, r"et ses premières sanctions ont été prononcées le 23 avril 2025, d'après la \cite{CommissionDMA2025}.",

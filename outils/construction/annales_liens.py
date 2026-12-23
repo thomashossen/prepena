@@ -27,7 +27,7 @@ LIENS = [
     (r'Unified Welfare Analysis', 'https://doi.org/10.1093/qje/qjaa006',
      'Hendren, N. et Sprung-Keyser, B. (2020). A unified welfare analysis of government policies. <em>Quarterly Journal of Economics</em>, 135(3), 1209–1318.'),
     (r'si l’on misait sur le capital humain', 'https://www.economie.gouv.fr/igpde-seminaires-conferences/rencontres-economiques/mobilite-sociale-capital-humain',
-     'IGPDE (2024, 21 mars). <em>Mobilité sociale : si l’on misait sur le capital humain ?</em> Rencontre économique (transcription, extraits). Ministère de l’Économie.'),
+     'Institut de la gestion publique et du développement économique (2024, 21 mars). <em>Mobilité sociale : si l’on misait sur le capital humain ?</em> Rencontre économique (transcription, extraits). Ministère de l’Économie.'),
     (r'Choc des savoirs', 'https://education.gouv.fr/media/159267/download',
      'Ministère de l’Éducation nationale et de la Jeunesse (2023, 5 décembre). <em>Choc des savoirs : élever le niveau de notre École</em>. Dossier de presse (extraits).'),
     (r'Tableau de bord de l’économie française – Education', 'https://www.insee.fr/fr/outil-interactif/5367857/data/commun/InseeTableauDeBordComplet.pdf',

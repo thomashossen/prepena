@@ -711,9 +711,9 @@
     dessiner(); relancer(zone, dessiner);
   };
 
-  /* ---------- courbes des taux de l'État à plusieurs dates (TEC de la Banque de France) ---------- */
-  G.tauxEtat = function (zone, p) {
-    var cad = Cadre(zone), m = p.mat, n = m.length, cs = p.courbes, sel = String(cs.length - 1);
+  /* ---------- courbes des taux des États de la zone euro à plusieurs dates (BCE) ---------- */
+  G.tauxZone = function (zone, p) {
+    var cad = Cadre(zone), m = p.mat, n = m.length, cs = p.courbes, sel = String(cs.length - 1), jeu = p.jeux[0].cle;
     var COUL = ['#8A8377', C.s3, C.s2, C.s1];
     // interpolation monotone (Fritsch-Butland) entre les maturités publiées : pas d'oscillation artificielle
     function interp(r) {
@@ -729,38 +729,42 @@
         return (2 * t3 - 3 * t2 + 1) * r[k] + (t3 - 2 * t2 + t) * h * s[k] + (-2 * t3 + 3 * t2) * r[k + 1] + (t3 - t2) * h * s[k + 1];
       };
     }
-    var F = cs.map(function (c) { return interp(c.taux); });
+    var F, deux = function (x) { return x.toFixed(2).replace('.', fr(0.5, 1).charAt(1)); };
+    cad.choix('Bonds included', p.jeux.map(function (j) { return [j.cle, j.nom]; }), jeu, function (x) { jeu = x; dessiner(); });
     cad.choix('Highlighted date', cs.map(function (c, k) { return [String(k), c.d]; }), sel, function (x) { sel = x; dessiner(); });
     var v = cad.curseurs([{ k: 'm', lab: 'Maturity compared $m', min: 1, max: 30, step: 1, val: 10, f: function (x) { return x + (x > 1 ? ' years' : ' year'); } }], dessiner);
     function dessiner() {
       cad.vider();
+      F = cs.map(function (c) { return interp(c[jeu]); });
       var k0 = +sel, x0 = v.m, pt = function (a) { return Math.round(100 * a); };
       var R = Repere(cad.hote, { x0: 0, x1: 30, y0: p.y0, y1: p.y1, H: p.H || 420, xt: [0, 5, 10, 15, 20, 25, 30],
         fx: function (t) { return String(t); }, fy: function (t) { return fr(t, 1) + '%'; },
-        lx: 'maturity (years)', ly: 'yield to maturity (%)', aria: p.aria });
+        lx: 'maturity (years)', ly: 'spot rate (%)', aria: p.aria });
       R.segment(x0, p.y0, x0, p.y1, { stroke: C.gris, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' });
-      cs.forEach(function (c, k) { if (k !== k0) R.courbe(F[k], 1, 30, { stroke: COUL[k], 'stroke-width': 1.8, 'stroke-opacity': 0.75 }, 300); });
-      R.courbe(F[k0], 1, 30, { stroke: COUL[k0], 'stroke-width': 3.2 }, 300);
-      m.forEach(function (mm, i) { R.point(mm, cs[k0].taux[i], COUL[k0], 4); });
+      cs.forEach(function (c, k) { if (k !== k0) R.courbe(F[k], 0.25, 30, { stroke: COUL[k], 'stroke-width': 1.8, 'stroke-opacity': 0.75 }, 300); });
+      R.courbe(F[k0], 0.25, 30, { stroke: COUL[k0], 'stroke-width': 3.2 }, 300);
+      m.forEach(function (mm, i) { R.point(mm, cs[k0][jeu][i], COUL[k0], 4); });
       cs.forEach(function (c, k) {
-        R.etiquette(30, F[k](30), c.an, { anchor: 'end', dy: -8, dx: -4, taille: 12.5, gras: k === k0, col: COUL[k] });
+        R.etiquette(30, F[k](30), c.an, { anchor: 'end', dy: cs.some(function (d, l) { var e = F[l](30) - F[k](30); return e > 0 && e < 0.3; }) ? 18 : -8, dx: -4, taille: 12.5, gras: k === k0, col: COUL[k] });
         if (k !== k0) R.point(x0, F[k](x0), COUL[k], 4);
       });
       cad.legende(cs.map(function (c, k) { return { nom: c.d, col: COUL[k] }; }));
-      var r = cs[k0].taux, pente = pt(r[5] - r[1]), long = pt(r[9] - r[5]);
-      var h = '<span><em>Rate at ' + x0 + (x0 > 1 ? ' years' : ' year') + '</em> ' + cs.map(function (c, k) { return c.an + ': <b>' + fr(F[k](x0), 2) + '%</b>'; }).join('; ') + '</span>'
+      var f0 = F[k0], g0 = k0 > 0 ? F[k0 - 1] : null, pente = pt(f0(10) - f0(2)), long = pt(f0(30) - f0(10));
+      var h = '<span><em>Rate at ' + x0 + (x0 > 1 ? ' years' : ' year') + '</em> ' + cs.map(function (c, k) { return c.an + ': <b>' + deux(F[k](x0)) + '%</b>'; }).join('; ') + '</span>'
         + '<span><em>Slope on ' + cs[k0].d + '</em> 10-year – 2-year <b>' + signe(pente, 0) + ' basis points</b>; 30-year – 10-year <b>' + signe(long, 0) + '</b></span>';
-      if (k0 > 0) h += '<span><em>Change since the end of ' + cs[k0 - 1].an + '</em> 1-year <b>' + signe(pt(r[0] - cs[k0 - 1].taux[0]), 0) + '</b>, 10-year <b>' + signe(pt(r[5] - cs[k0 - 1].taux[5]), 0) + '</b>, 30-year <b>' + signe(pt(r[9] - cs[k0 - 1].taux[9]), 0) + '</b> basis points</span>';
+      if (k0 > 0) h += '<span><em>Change since the end of ' + cs[k0 - 1].an + '</em> 1-year <b>' + signe(pt(f0(1) - g0(1)), 0) + '</b>, 10-year <b>' + signe(pt(f0(10) - g0(10)), 0) + '</b>, 30-year <b>' + signe(pt(f0(30) - g0(30)), 0) + '</b> basis points</span>';
       cad.cotes(h + '<span class="gc-regime">' + cs[k0].c + ' ' + p.note + '</span>');
-      R.survol(cs.map(function (c, k) { return { nom: c.an, f: F[k], col: COUL[k], fv: function (y) { return fr(y, 2) + '%'; } }; }), {
+      R.survol(cs.map(function (c, k) { return { nom: c.an, f: F[k], col: COUL[k], fv: function (y) { return deux(y) + '%'; } }; }), {
         snap: function (x) { return Math.max(1, Math.min(30, Math.round(x))); },
         fx: function (x) { return 'Maturity: ' + x + ' year' + (x !== 1 ? 's' : '') + (m.indexOf(x) >= 0 ? '' : ' (interpolated)'); }
       });
     }
     dessiner(); relancer(zone, dessiner);
     var det = document.createElement('details'); det.className = 'gc-donnees';
-    det.innerHTML = '<summary>Data for the curves</summary><table><thead><tr><th>Maturity</th>' + cs.map(function (c) { return '<th>' + c.an + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      m.map(function (mm, k) { return '<tr><td>' + mm + ' year' + (mm !== 1 ? 's' : '') + '</td>' + cs.map(function (c) { return '<td>' + fr(c.taux[k], 2) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+    det.innerHTML = '<summary>Data for the curves</summary>' + p.jeux.map(function (j) {
+      return '<table><thead><tr><th>' + j.nom + '</th>' + cs.map(function (c) { return '<th>' + c.an + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        m.map(function (mm, k) { return '<tr><td>' + (mm < 1 ? 12 * mm + ' months' : mm + ' year' + (mm !== 1 ? 's' : '')) + '</td>' + cs.map(function (c) { return '<td>' + deux(c[j.cle][k]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+    }).join('');
     zone.appendChild(det);
   };
 

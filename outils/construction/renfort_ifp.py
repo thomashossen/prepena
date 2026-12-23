@@ -24,7 +24,7 @@ R(I('Individualisme méthodologique et institutions'),
 
 R(I('D’hier à aujourd’hui : dans quelle mesure la loi des débouchés est-elle vérifiée ?'),
   "comme pendant les années 1930.",
-  "comme pendant les années 1930, où le chômage américain est passé de près de 3 % en 1929 à plus de 25 % en 1932-1933, selon Bernanke (1995).",
+  "comme pendant les années 1930, où le chômage américain est passé de près de 3 % en 1929 à plus de 25 % en 1932-1933, selon Bernanke (2000).",
   ['Bernanke1995'])
 R(I('D’hier à aujourd’hui : dans quelle mesure la loi des débouchés est-elle vérifiée ?'),
   "la croissance du niveau de vie dépend d’abord de la productivité, c’est-à-dire de l’offre,",
@@ -74,7 +74,7 @@ R(I('Les femmes face à la culture organisationnelle'),
   ['INSEE2025EcartsFH'])
 R(I('Les femmes face à la culture organisationnelle'),
   "Les quotas ont accru la présence des femmes au sommet,",
-  "Les quotas ont accru la présence des femmes au sommet, mais les inégalités de carrière se prolongent jusqu’à la retraite, où la pension de droit direct des femmes reste inférieure de 37,5 % à celle des hommes, selon la DREES (2025) ;",
+  "Les quotas ont accru la présence des femmes au sommet, mais les inégalités de carrière se prolongent jusqu’à la retraite, où la pension de droit direct des femmes reste inférieure de 37,5 % à celle des hommes, selon la Direction de la recherche, des études, de l’évaluation et des statistiques (2025) ;",
   ['DREES2025Retraites'])
 
 R(I('Dans quelles mesures l’intervention économique de l’État est-elle légitime ?'),
@@ -88,7 +88,7 @@ R(I('Dans quelles mesures l’intervention économique de l’État est-elle lé
 
 R(I('Relance keynésienne et lutte contre le chômage'),
   "et la baisse des salaires, en réduisant la consommation, peut aggraver le mal.",
-  "et la baisse des salaires, en réduisant la consommation, peut aggraver le mal, comme pendant la Grande Dépression, où le chômage américain a dépassé 25 % en 1932-1933, selon Bernanke (1995).",
+  "et la baisse des salaires, en réduisant la consommation, peut aggraver le mal, comme pendant la Grande Dépression, où le chômage américain a dépassé 25 % en 1932-1933, selon Bernanke (2000).",
   ['Bernanke1995'])
 R(I('Relance keynésienne et lutte contre le chômage'),
   "La relance n’est efficace que contre le chômage conjoncturel.",
@@ -146,7 +146,7 @@ R(I('Les remises en question des logiques économiques multilatérales'),
 
 R(I('À quelles stratégies les entreprises du secteur des aides à domiciles pourront recourir pour faire face au déséquilibre potentiel sur le marché du travail ?'),
   "sous l’effet du vieillissement et du souhait des personnes âgées de rester chez elles,",
-  "sous l’effet du vieillissement, le nombre de seniors en perte d’autonomie devant approcher 2,8 millions en 2050 selon la DREES (2025), et du souhait des personnes âgées de rester chez elles,",
+  "sous l’effet du vieillissement, le nombre de seniors en perte d’autonomie devant approcher 2,8 millions en 2050 selon la Direction de la recherche, des études, de l’évaluation et des statistiques (2025), et du souhait des personnes âgées de rester chez elles,",
   ['DREES2025Autonomie'])
 R(I('À quelles stratégies les entreprises du secteur des aides à domiciles pourront recourir pour faire face au déséquilibre potentiel sur le marché du travail ?'),
   "et rémunérations proches du salaire minimum.",
@@ -192,7 +192,7 @@ R(I('La répartition des revenus : courbe de Lorenz et indice de Gini'),
 
 R(I('Emmanuel Macron met la « valeur travail » au centre de son action ( 7 points )'),
   "ce qui justifie de renforcer les incitations à reprendre un emploi, surtout lorsque les entreprises peinent à recruter.",
-  "ce qui justifie de renforcer les incitations à reprendre un emploi, surtout lorsque les entreprises peinent à recruter : elles déclarent encore environ 435 800 emplois vacants au premier trimestre 2026, selon la DARES (2026).",
+  "ce qui justifie de renforcer les incitations à reprendre un emploi, surtout lorsque les entreprises peinent à recruter : elles déclarent encore environ 435 800 emplois vacants au premier trimestre 2026, selon la Direction de l’animation de la recherche, des études et des statistiques (2026).",
   ['DARES2026Vacancies'])
 R(I('Emmanuel Macron met la « valeur travail » au centre de son action ( 7 points )'),
   "La « valeur travail » ne réduit enfin le chômage que si la demande de travail suit :",
