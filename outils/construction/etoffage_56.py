@@ -707,4 +707,6 @@ def appliquer(arbres):
     import figures_ch346
     figures_ch346.placer(pages)   # chapitres 3, 4 et 6
     _el.retenir(pages)
+    import etoffage_licence3   # 1.1.3 et dernières notions de licence (23 décembre 2026, 18 h 05)
+    etoffage_licence3.placer(arbres)
     return arbres

@@ -5143,6 +5143,215 @@
     dessiner(); relancer(zone, dessiner);
   };
 
+  /* ---------- séries à dates irrégulières (1.1.3.2 et 1.1.3.3) : on ne lit que les dates observées ---------- */
+  G.jalons = function (zone, p) {
+    var cad = Cadre(zone), col = [C.s1, C.s2, C.s3, VERT3, C.gris], D = p.dates;
+    function proche(x) { return D.reduce(function (a, b) { return Math.abs(b - x) < Math.abs(a - x) ? b : a; }); }
+    function dessiner() {
+      cad.vider();
+      var R = Repere(cad.hote, { x0: D[0], x1: D[D.length - 1], y0: p.y0 || 0, y1: p.y1, H: p.H || 380, xt: p.xt || D, fx: function (t) { return String(t); }, ly: p.ly, aria: p.aria });
+      if (p.base) { R.segment(D[0], p.base, D[D.length - 1], p.base, { stroke: C.pale, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }); }
+      p.series.forEach(function (s, i) {
+        var P = s.v.map(function (y, k) { return [D[k], y]; });
+        R.chemin(P, { stroke: col[i], 'stroke-width': 2.4 });
+        P.forEach(function (q) { if (q[1] !== null) R.point(q[0], q[1], col[i], 4); });
+      });
+      cad.legende(p.series.map(function (s, i) { return { nom: s.nom, col: col[i] }; }));
+      R.survol(p.series.map(function (s, i) { return { nom: s.nom, f: function (x) { return s.v[D.indexOf(proche(x))]; }, col: col[i], fv: function (y) { return fr(y, 1) + (p.unite || ''); } }; }), { snap: proche, pas: p.pas, fx: function (x) { return String(x); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- la peste noire : rareté du travail (1.1.3.1) ---------- */
+  G.pesteNoire = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'm', lab: 'Share of the population killed $m$', min: 0, max: 60, step: 1, val: 40, f: function (x) { return pct(x, 0); } },
+      { k: 'a', lab: 'Labour share of output $α$', min: 0.3, max: 0.8, step: 0.05, val: 0.5, f: function (x) { return fr(x, 2); } }
+    ], dessiner);
+    function ecart(x) { var e = Math.round(x - 100); return (e > 0 ? '+' : (e < 0 ? '−' : '')) + Math.abs(e) + '%'; }
+    function dessiner() {
+      cad.vider();
+      var w = function (m) { return 100 * Math.pow(1 - m / 100, v.a - 1); }, r = function (m) { return 100 * Math.pow(1 - m / 100, v.a); }, c = function (m) { return 100 * (Math.pow(1 - m / 100, v.a) - v.a * (1 - m / 100)) / (1 - v.a); };
+      var R = Repere(cad.hote, { x0: 0, x1: 60, y0: 0, y1: 200, H: p.H || 390, lx: 'population killed by the epidemic, in %', ly: 'index, 100 before the epidemic', aria: 'Wage and rent by mortality' });
+      R.segment(0, 100, 60, 100, { stroke: C.pale, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' });
+      R.courbe(w, 0, 60, { stroke: C.s1, 'stroke-width': 2.8 }); R.courbe(r, 0, 60, { stroke: C.s2, 'stroke-width': 2.4 }); R.courbe(c, 0, 60, { stroke: C.s3, 'stroke-width': 2.4, 'stroke-dasharray': '7 5' });
+      R.segment(v.m, 0, v.m, 200, { stroke: C.gris, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' });
+      R.point(v.m, w(v.m), C.s1, 5.5); R.point(v.m, r(v.m), C.s2, 5.5); R.point(v.m, c(v.m), C.s3, 5.5);
+      cad.legende([{ nom: 'wage on a free market', col: C.s1 }, { nom: 'rent on a free market', col: C.s2 }, { nom: 'rent if the old wage is imposed', col: C.s3, tirets: true }]);
+      cad.cotes('<span><em>Wage</em> <b>' + ecart(w(v.m)) + '</b></span><span><em>Landowner’s rent</em> <b>' + ecart(r(v.m)) + '</b> on a free market, <b>' + ecart(c(v.m)) + '</b> if the old wage is imposed</span><span class="gc-regime">' + (v.m === 0 ? 'Without an epidemic, coercion brings nothing: the imposed wage is the market wage.' : 'Imposing the old wage would raise the rent by ' + pct(100 * (c(v.m) / r(v.m) - 1), 0) + ' compared with the free market. The scarcer labour is, the more tempting coercion becomes.') + '</span>');
+      R.survol([{ nom: 'wage, free market', f: w, col: C.s1, fv: function (y) { return fr(y, 0); } }, { nom: 'rent, free market', f: r, col: C.s2, fv: function (y) { return fr(y, 0); } }, { nom: 'rent, imposed wage', f: c, col: C.s3, fv: function (y) { return fr(y, 0); } }], { pas: 1, fx: function (x) { return 'mortality ' + pct(x, 0); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- taille du marché et machinisme (1.1.3.2) : c0 = 10, c1 = 6, D = 100 ---------- */
+  G.marcheUnifie = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 't', lab: 'Cost of trade between regions $t$', min: 0, max: 5, step: 0.1, val: 3, f: function (x) { return fr(x, 1); } },
+      { k: 'n', lab: 'Number of regions $n$', min: 2, max: 8, step: 1, val: 4, f: function (x) { return fr(x, 0); } },
+      { k: 'F', lab: 'Fixed cost of the factory $F$', min: 500, max: 2000, step: 50, val: 1000, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var g = function (t) { return 400 + (v.n - 1) * Math.max(0, 4 - t) * 100 - v.F; }, seuil = 4 - (v.F - 400) / ((v.n - 1) * 100), gt = g(v.t);
+      var haut = Math.max(800, 400 * Math.ceil((g(0) * 1.1) / 400)), bas = Math.min(-800, 400 * Math.floor(g(5) * 1.1 / 400));
+      var R = Repere(cad.hote, { x0: 0, x1: 5, y0: bas, y1: haut, H: p.H || 380, g: 58, lx: 'cost of trade $t$', ly: 'net gain of the factory', aria: 'Net gain of a factory by cost of trade between regions' });
+      if (seuil > 0) { R.aire(g, function () { return 0; }, 0, seuil, C.s2, 0.16); R.courbe(g, 0, seuil, { stroke: C.s2, 'stroke-width': 2.8 }); }
+      R.courbe(g, Math.max(0, seuil), 5, { stroke: C.s1, 'stroke-width': 2.8 }, 400);
+      if (seuil > 0) { R.point(seuil, 0, C.encre, 5, true); R.etiquette(seuil, 0, '$t^{*}$ = ' + fr(seuil, 2), { dx: 8, dy: -10, gras: true }); }
+      R.point(v.t, gt, gt >= 0 ? C.s2 : C.s1, 6.5);
+      cad.cotes('<span><em>Net gain of the factory</em> <b>' + fr(gt, 0) + '</b></span><span><em>Market reached</em> <b>' + (v.t < 4 ? v.n + ' regions' : 'a single region') + '</b></span><span class="gc-regime">' + (gt >= 0 ? 'The factory is profitable: the fixed cost is spread over a large enough market.' : (seuil > 0 ? 'The factory loses money: craft production survives. It would become profitable if trade cost less than ' + fr(seuil, 2) + '.' : 'Even without any barrier to trade, the market is too small for this factory.')) + '</span>');
+      R.survol([{ nom: 'net gain', f: g, col: C.s2, fv: function (y) { return fr(y, 0); } }], { pas: 0.1, fx: function (x) { return 'cost of trade ' + fr(x, 1); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- régression et variable omise (1.4.3.8) : données simulées, résidus orthogonaux aux deux variables ---------- */
+  G.variableOmise = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'b', lab: 'Own effect of a year of schooling $β$', min: 0, max: 0.15, step: 0.005, val: 0.075, f: function (x) { return fr(x, 3); } },
+      { k: 'g', lab: 'Effect of a graduate parent $γ$', min: 0, max: 0.6, step: 0.05, val: 0.25, f: function (x) { return fr(x, 2); } },
+      { k: 'd', lab: 'Link between schooling and parental education $δ$', min: 0, max: 0.1, step: 0.01, val: 0.1, f: function (x) { return fr(x, 2); } }
+    ], dessiner);
+    var graine = 7, bruit = [], i;
+    function alea() { graine = (graine * 16807) % 2147483647; return graine / 2147483647; }
+    for (i = 0; i < 110; i++) bruit.push(0.17 * (alea() + alea() + alea() + alea() - 2) * 1.732);
+    function mc(x, y) { var n = x.length, mx = 0, my = 0, sxy = 0, sxx = 0, k; for (k = 0; k < n; k++) { mx += x[k] / n; my += y[k] / n; } for (k = 0; k < n; k++) { sxy += (x[k] - mx) * (y[k] - my); sxx += (x[k] - mx) * (x[k] - mx); } return { p: sxx ? sxy / sxx : 0, mx: mx, my: my }; }
+    function reste(y, x) { var r = mc(x, y); return y.map(function (q, k) { return q - r.my - r.p * (x[k] - r.mx); }); }
+    function dessiner() {
+      cad.vider();
+      var X = [], Z = [], a, j;
+      for (a = 9; a <= 19; a++) for (j = 0; j < 10; j++) { X.push(a); Z.push(0.05 + 0.1 * j < 0.5 + v.d * (a - 14) ? 1 : 0); }
+      // bruit débarrassé de toute liaison avec X et Z : les coefficients estimés avec contrôle sont alors exactement β et γ
+      var zx = reste(Z, X), u = reste(reste(bruit, X), zx), Y = X.map(function (x, k) { return 2.4 + v.b * (x - 14) + v.g * (Z[k] - 0.5) + u[k]; }), naif = mc(X, Y), del = mc(X, Z).p;
+      var R = Repere(cad.hote, { x0: 8, x1: 20, y0: 1, y1: 3.8, H: p.H || 400, xt: [8, 10, 12, 14, 16, 18, 20], lx: 'years of schooling', ly: 'logarithm of the hourly wage (simulated data)', aria: 'Wage and years of schooling by parental education, simulated data' });
+      X.forEach(function (x, k) { var c = R.point(x + (Z[k] ? 0.13 : -0.13), Y[k], Z[k] ? C.s3 : C.s2, 3.6); if (c) { c.setAttribute('stroke-width', 0.8); c.setAttribute('fill-opacity', 0.72); } });
+      R.segment(8.5, 2.4 + v.b * (8.5 - 14) + v.g / 2, 19.5, 2.4 + v.b * 5.5 + v.g / 2, { stroke: C.s3, 'stroke-width': 2, 'stroke-dasharray': '7 5' });
+      R.segment(8.5, 2.4 + v.b * (8.5 - 14) - v.g / 2, 19.5, 2.4 + v.b * 5.5 - v.g / 2, { stroke: C.s2, 'stroke-width': 2, 'stroke-dasharray': '7 5' });
+      R.segment(8.5, naif.my + naif.p * (8.5 - naif.mx), 19.5, naif.my + naif.p * (19.5 - naif.mx), { stroke: C.s1, 'stroke-width': 3 });
+      cad.legende([{ nom: 'without a graduate parent', col: C.s2 }, { nom: 'with a graduate parent', col: C.s3 }, { nom: 'regression without the control', col: C.s1 }]);
+      cad.cotes('<span><em>Slope without the control</em> <b>' + fr(naif.p, 3) + '</b></span><span><em>Slope for given parental education</em> <b>' + fr(v.b, 3) + '</b></span><span><em>Bias</em> <b>' + fr(v.g, 2) + ' × ' + fr(del, 3) + ' = ' + fr(naif.p - v.b, 3) + '</b></span><span class="gc-regime">' + (Math.abs(naif.p - v.b) < 0.0005 ? 'No bias: the omitted variable has no effect on the wage, or it is unrelated to schooling.' : 'The red line credits schooling with part of the effect of family background. The dashed lines compare people from the same background.') + '</span>');
+      R.survol([{ nom: 'line without the control', f: function (x) { return naif.my + naif.p * (x - naif.mx); }, col: C.s1, fv: function (y) { return fr(y, 2); } }], { pas: 1, fx: function (x) { return fr(x, 0) + ' years of schooling'; } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- modèle de Ramsey, Cass et Koopmans (5.2.1.3) : f(k) = k^(1/3), δ = 5 %, γ = 2 %, n = 1 % ---------- */
+  G.ramsey = function (zone, p) {
+    var cad = Cadre(zone), al = 1 / 3, dep = 0.08;
+    var v = cad.curseurs([
+      { k: 'r', lab: 'Time preference $ρ$', min: 1.5, max: 8, step: 0.1, val: 2, f: function (x) { return pct(x, 1); } },
+      { k: 't', lab: 'Aversion to changes in consumption $θ$', min: 1, max: 5, step: 0.1, val: 2, f: function (x) { return fr(x, 1); } },
+      { k: 'k', lab: 'Initial capital', min: 0.5, max: 14, step: 0.1, val: 1.5, f: function (x) { return fr(x, 1); } },
+      { k: 'e', lab: 'Error on initial consumption', min: -20, max: 20, step: 1, val: 0, f: function (x) { return (x > 0 ? '+' : '') + pct(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var seuil = 0.05 + v.r / 100 + 0.02 * v.t, f = function (k) { return Math.pow(k, al); }, f1 = function (k) { return al * Math.pow(k, al - 1); }, ks = Math.pow(al / seuil, 1.5), cs = f(ks) - dep * ks, kor = Math.pow(al / dep, 1.5);
+      var kp = function (k, c) { return f(k) - dep * k - c; }, cp = function (k, c) { return c * (f1(k) - seuil) / v.t; };
+      var be = seuil - dep, D = cs * al * (al - 1) * Math.pow(ks, al - 2) / v.t, la = (be - Math.sqrt(be * be - 4 * D)) / 2;
+      // sentier-selle : intégration de dc/dk à partir de l'équilibre, le long de la direction stable
+      function branche(sens, fin) {
+        var P = [[ks, cs]], h = sens * 0.02, k = ks + h, c = cs + (be - la) * h, q = function (k_, c_) { return cp(k_, c_) / kp(k_, c_); };
+        while (sens > 0 ? k < fin : k > fin) {
+          P.push([k, c]);
+          if (sens < 0 && k < 0.25) h = -0.004;
+          if (sens < 0 && k + h <= 0.003) break;
+          var a = q(k, c), b = q(k + h / 2, c + h * a / 2), d = q(k + h / 2, c + h * b / 2), e = q(k + h, c + h * d);
+          c += h * (a + 2 * b + 2 * d + e) / 6; k += h;
+        }
+        return P;
+      }
+      var S = [[0, 0]].concat(branche(-1, 0.003).reverse()).concat(branche(1, 15).slice(1)), selle = function (k) { for (var i = 1; i < S.length; i++) if (S[i][0] >= k) return S[i - 1][1] + (k - S[i - 1][0]) / (S[i][0] - S[i - 1][0]) * (S[i][1] - S[i - 1][1]); return S[S.length - 1][1]; };
+      var R = Repere(cad.hote, { x0: 0, x1: 15, y0: 0, y1: 2.2, H: p.H || 410, lx: 'capital per unit of effective labour', ly: 'consumption per unit of effective labour', aria: 'Phase diagram of the Ramsey model' });
+      R.courbe(function (k) { return f(k) - dep * k; }, 0, 15, { stroke: C.s2, 'stroke-width': 2.4 }, 400);
+      R.segment(ks, 0, ks, 2.2, { stroke: C.s3, 'stroke-width': 2.4 });
+      R.segment(kor, 0, kor, f(kor) - dep * kor, { stroke: C.pale, 'stroke-width': 1.3, 'stroke-dasharray': '4 4' });
+      R.chemin(S, { stroke: C.s1, 'stroke-width': 2.8 });
+      var c0 = selle(v.k) * (1 + v.e / 100), issue = '';
+      if (v.e !== 0) {
+        var k = v.k, c = c0, T = [[k, c]], dt = 0.05, i;
+        for (i = 0; i < 12000; i++) {
+          var a1 = kp(k, c), b1 = cp(k, c), k2 = k + dt * a1 / 2, c2 = c + dt * b1 / 2; if (k2 <= 0.01) { issue = 'haut'; break; }
+          k += dt * kp(k2, c2); c += dt * cp(k2, c2);
+          if (k <= 0.02) { issue = 'haut'; break; }
+          if (k > 15 || c < 0.01) { issue = 'bas'; break; }
+          T.push([k, c]);
+        }
+        R.chemin(T, { stroke: C.encre, 'stroke-width': 2, 'stroke-dasharray': '6 4' });
+        issue = issue || (v.e > 0 ? 'haut' : 'bas');
+      }
+      R.point(v.k, c0, C.encre, 5.5, true); R.point(ks, cs, C.s1, 6.5);
+      R.etiquette(kor, 0.1, 'golden rule', { dx: 6, dy: 0, taille: 12, col: C.gris });
+      cad.legende([{ nom: 'constant capital', col: C.s2 }, { nom: 'constant consumption', col: C.s3 }, { nom: 'optimal path', col: C.s1 }].concat(v.e !== 0 ? [{ nom: 'path with an error', col: C.encre, tirets: true }] : []));
+      cad.cotes('<span><em>Long-run capital</em> <b>' + fr(ks, 2) + '</b>, against ' + fr(kor, 2) + ' at the golden rule</span><span><em>Long-run saving rate</em> <b>' + pct(100 * al * dep / seuil, 1) + '</b></span><span><em>Gap halved in</em> <b>' + fr(Math.log(2) / -la, 1) + ' years</b></span><span class="gc-regime">' + (v.e === 0 ? 'Initial consumption, ' + fr(c0, 2) + ', puts the economy on the path that leads to the steady state.' : (issue === 'haut' ? 'The economy consumes too much: it eventually runs out of capital, and output collapses.' : 'The economy consumes too little: it builds up capital that benefits no one, and consumption tends to zero.')) + '</span>');
+      R.survol([{ nom: 'optimal path', f: selle, col: C.s1, fv: function (y) { return fr(y, 2); } }, { nom: 'constant capital', f: function (k_) { return f(k_) - dep * k_; }, col: C.s2, fv: function (y) { return fr(y, 2); } }], { pas: 0.1, fx: function (x) { return 'capital ' + fr(x, 1); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- programmation linéaire à deux produits (1.4.2.8) ---------- */
+  G.programmeLineaire = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 'px', lab: 'Profit per table', min: 10, max: 90, step: 5, val: 40, f: function (x) { return eurAvant(fr(x, 0)) + ''; } },
+      { k: 'M', lab: 'Machine hours', min: 60, max: 200, step: 5, val: 100, f: function (x) { return fr(x, 0); } },
+      { k: 'T', lab: 'Labour hours', min: 40, max: 120, step: 5, val: 80, f: function (x) { return fr(x, 0); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var py = 30, bord = function (x) { return Math.max(0, Math.min(v.M - 2 * x, v.T - x)); }, xm = Math.min(v.M / 2, v.T), ym = Math.min(v.M, v.T), S = [[0, 0], [xm, 0]];
+      if (v.M > v.T && 2 * v.T > v.M) S.push([v.M - v.T, 2 * v.T - v.M]);
+      S.push([0, ym]);
+      var val = function (s) { return v.px * s[0] + py * s[1]; }, best = Math.max.apply(null, S.map(val)), O = S.filter(function (s) { return best - val(s) < 1e-9; });
+      // dual : le moins cher des trois sommets de { 2u + w ≥ profit d'une table, u + w ≥ 30 }
+      var U = [[Math.max(v.px / 2, py), 0], [0, Math.max(v.px, py)]]; if (v.px >= py && 2 * py >= v.px) U.push([v.px - py, 2 * py - v.px]);
+      var du = U.reduce(function (a, b) { return v.M * b[0] + v.T * b[1] < v.M * a[0] + v.T * a[1] - 1e-9 ? b : a; });
+      var R = Repere(cad.hote, { x0: 0, x1: 120, y0: 0, y1: 120, H: p.H || 420, lx: 'tables $x$', ly: 'chairs $y$', aria: 'Feasible outputs and constant-profit lines' });
+      R.aire(bord, function () { return 0; }, 0, xm, C.s2, 0.16);
+      R.segment(0, v.M, v.M / 2, 0, { stroke: C.s2, 'stroke-width': 2.2 }); R.segment(0, v.T, v.T, 0, { stroke: VERT3, 'stroke-width': 2.2 });
+      [0.5, 0.75].forEach(function (q) { R.segment(0, q * best / py, q * best / v.px, 0, { stroke: C.s1, 'stroke-width': 1.2, 'stroke-dasharray': '3 5' }); });
+      R.segment(0, best / py, best / v.px, 0, { stroke: C.s1, 'stroke-width': 2.4, 'stroke-dasharray': '7 5' });
+      S.forEach(function (s) { R.point(s[0], s[1], C.encre, 4, true); }); O.forEach(function (s) { R.point(s[0], s[1], C.s1, 7); });
+      cad.legende([{ nom: 'machine hours', col: C.s2 }, { nom: 'labour hours', col: VERT3 }, { nom: 'constant profit', col: C.s1, tirets: true }]);
+      var o = O[0];
+      cad.cotes('<span><em>Production</em> <b>' + (O.length > 1 ? 'a whole side of the polygon' : fr(o[0], 0) + '\u00a0table' + (o[0] !== 1 ? 's' : '') + ' and ' + fr(o[1], 0) + '\u00a0chair' + (o[1] !== 1 ? 's' : '')) + '</b></span><span><em>Profit</em> <b>' + eurAvant(fr(best, 0)) + '</b></span><span><em>Value of one more hour</em> machine <b>' + eurAvant(fr(du[0], 1)) + '</b>, labour <b>' + eurAvant(fr(du[1], 1)) + '</b></span><span class="gc-regime">' + (O.length > 1 ? 'The profit line is parallel to a constraint: every output on that side earns the same.' : (du[0] > 0 && du[1] > 0 ? 'Both resources are used up: each has a value.' : 'Only one resource limits output: one more hour of the other would earn nothing.')) + '</span>');
+      R.survol([{ nom: 'chairs at most', f: function (x) { return x <= xm ? bord(x) : null; }, col: C.s2, fv: function (y) { return fr(y, 0); } }], { pas: 1, fx: function (x) { return fr(x, 0) + ' tables'; } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- quelle répartition choisir ? (3.2.2.2) : un revenu de 100, u_A = a√x, u_B = √(100 − x) ---------- */
+  G.justice = function (zone, p) {
+    var cad = Cadre(zone);
+    var v = cad.curseurs([
+      { k: 's', lab: 'Inequality aversion $η$', min: 0, max: 100, step: 1, val: 0, f: function (s) { return s === 100 ? 'infinite (Rawls)' : fr(s / (100 - s), 2) + (s === 0 ? ' (utilitarianism)' : ''); } },
+      { k: 'a', lab: 'Ratio $a/b$: the first person derives more satisfaction from income', min: 1, max: 3, step: 0.1, val: 2, f: function (x) { return fr(x, 1); } }
+    ], dessiner);
+    function dessiner() {
+      cad.vider();
+      var q = Math.pow(v.a, 2 * (1 - 2 * v.s / 100)), x = 100 * q / (1 + q), A = v.a * Math.sqrt(x), B = Math.sqrt(100 - x), eta = v.s === 100 ? 60 : v.s / (100 - v.s), pw = 1 - Math.min(60, eta);
+      var fr_ = function (u) { return u <= 10 * v.a ? Math.sqrt(Math.max(0, 100 - u * u / v.a / v.a)) : null; };
+      var iso = function (u) { if (u <= 0) return null; if (Math.abs(pw) < 1e-6) return A * B / u; var k = 1 + Math.pow(A / B, pw) * (1 - Math.pow(u / A, pw)); return k > 0 ? B * Math.pow(k, 1 / pw) : null; };
+      var R = Repere(cad.hote, { x0: 0, x1: 32, y0: 0, y1: 14, H: p.H || 400, lx: 'satisfaction of the first person', ly: 'satisfaction of the second', aria: 'Frontier of possible satisfaction levels and chosen distribution' });
+      R.aire(function (u) { return fr_(u) || 0; }, function () { return 0; }, 0, 10 * v.a, C.s2, 0.12);
+      R.courbe(fr_, 0, 10 * v.a, { stroke: C.s2, 'stroke-width': 2.8 }, 500);
+      R.segment(0, 0, 14, 14, { stroke: C.pale, 'stroke-width': 1.3, 'stroke-dasharray': '4 4' }); R.etiquette(11.5, 11.5, 'equal satisfaction', { dx: 8, dy: 4, taille: 12, col: C.gris });
+      R.courbe(iso, eta > 30 ? A : 0.05, 32, { stroke: C.s3, 'stroke-width': 2, 'stroke-dasharray': '7 5' }, 900);
+      if (eta > 30) R.segment(A, B, A, 14, { stroke: C.s3, 'stroke-width': 2, 'stroke-dasharray': '7 5' });   // cas limite de Rawls : courbe en équerre
+      var U = v.a * v.a / (1 + v.a * v.a) * 100, pt = function (y) { return [v.a * Math.sqrt(y), Math.sqrt(100 - y)]; };
+      if (v.a > 1.05) { [[U, 'utilitarianism'], [50, 'equal income shares'], [100 - U, 'Rawls']].forEach(function (e) { var k = pt(e[0]); R.point(k[0], k[1], C.encre, 4, true); if (!R.etroit || e[0] !== 50) R.etiquette(k[0], k[1], e[1], { dx: 9, dy: -8, taille: 12 }); }); }
+      R.point(A, B, C.s1, 7);
+      cad.legende([{ nom: 'efficient distributions', col: C.s2 }, { nom: 'same social welfare', col: C.s3, tirets: true }, { nom: 'chosen distribution', col: C.s1 }]);
+      cad.cotes('<span><em>Income of the first person</em> <b>' + fr(x, 0) + '</b>, of the second <b>' + fr(100 - x, 0) + '</b></span><span><em>Satisfaction levels</em> <b>' + fr(A, 1) + '</b> and <b>' + fr(B, 1) + '</b>, sum ' + fr(A + B, 1) + '</span><span class="gc-regime">' + (v.a < 1.05 ? 'Two identical people: all the theories recommend equal shares.' : (v.s < 45 ? 'Society attaches little importance to inequality: it gives more to the person who derives the most satisfaction.' : (v.s <= 55 ? 'Income is shared almost equally, whatever the satisfaction levels.' : 'Society cares mostly about the less satisfied person: it gives that person more income.'))) + '</span>');
+      R.survol([{ nom: 'second person, at most', f: fr_, col: C.s2, fv: function (y) { return fr(y, 1); } }], { fx: function (u) { return 'first person ' + fr(u, 1); } });
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
   function infobulles() {
     var bulle = null;
     function montrer(cible, x, y) {

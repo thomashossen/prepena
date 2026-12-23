@@ -439,14 +439,18 @@
 
   /* ---------- formules en ligne plus larges que la colonne : bande qui défile ---------- */
   function largeurs() {
+    // mesure refaite à chaque fois, sur la mise en page sans bande : une largeur provisoire (rotation, aperçu) ne laisse pas de trace
+    document.querySelectorAll('.katex.trop-large').forEach(function (k) { k.classList.remove('trop-large'); });
+    var larges = [];
     document.querySelectorAll('.prose .katex').forEach(function (k) {
       if (k.closest('.formule, .katex-display, .math-bloc, .tableau')) return;
       var bloc = k.closest('p, li, dd, td, div');
-      if (!bloc) return;
+      if (!bloc || bloc.clientWidth < 60) return;
       var cs = getComputedStyle(bloc);
       var dispo = bloc.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      if (k.classList.contains('trop-large') || k.getBoundingClientRect().width > dispo + 1) k.classList.add('trop-large');
+      if (k.getBoundingClientRect().width > dispo + 1) larges.push(k);
     });
+    larges.forEach(function (k) { k.classList.add('trop-large'); });
   }
   /* formules centrées trop larges : même taille que les autres (jamais réduites), défilement horizontal aligné à gauche
      (demande de l'auteur, 17 décembre 2026 : toutes les lignes mathématiques à la même taille, sélectionnables) */

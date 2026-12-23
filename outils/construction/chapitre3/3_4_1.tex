@@ -567,6 +567,28 @@ Sous chaque nœud du joueur 2, les trois branches correspondent à ses stratégi
 2. Jouer $-2$ procure au joueur 1 le gain 4, contre 0 ou 1 pour ses autres stratégies, quel que soit le choix du joueur 2: c'est une stratégie strictement dominante. Le joueur 2 n'a pas de stratégie dominante en général: si le joueur 1 jouait 1, le type $A$ préférerait 1. Mais, le joueur 1 jouant $-2$, le type $A$ obtient $-2s_2$, maximal pour $s_2=-2$, et le type $B$ obtient $4s_2^2$, maximal pour $s_2=-2$. L'équilibre bayésien, unique, est celui où le joueur 1 joue $-2$ et le joueur 2 joue $-2$ quel que soit son type; les gains sont 4 pour le joueur 1, 4 pour le type $A$ et 16 pour le type $B$. La stratégie $-2$ n'est dominante pour le joueur 2, quel que soit son type, qu'après l'élimination des stratégies dominées du joueur 1.
 \end{proof}
 
+\paragraph{Croyances et signaux: l'équilibre bayésien parfait}
+
+Un exemple montre comment se construit un équilibre bayésien parfait. Une entreprise en place est soit efficace, soit peu efficace, ce que le concurrent potentiel ignore. Avant de décider s'il entre, il observe le prix qu'elle pratique. Vendre à bas prix lui coûte plus cher si elle est peu efficace: le prix peut donc servir de signal, ou de masque.
+
+\begin{proposition}[Prix bas, signal ou masque]
+L'entreprise en place est efficace avec la probabilité $\theta\in\,]0,1[$. Elle choisit un prix haut ou un prix bas. Le prix bas lui fait perdre $c_E$ si elle est efficace, $c_I>c_E>0$ sinon. Rester seule sur le marché lui rapporte ensuite $M>c_E$ de plus que partager la clientèle. L'entrant gagne $g>0$ face à une entreprise peu efficace et perd $\ell>0$ face à une entreprise efficace; il gagne 0 s'il n'entre pas. On pose $\bar\mu=\frac{g}{g+\ell}$.
+\begin{enumerate}
+\item Si $c_I\geq M$, il existe un équilibre bayésien parfait \emph{séparateur}: l'entreprise efficace choisit le prix bas, l'autre le prix haut, et l'entrée n'a lieu qu'après un prix haut.
+\item Si $c_I\leq M$ et $\theta\geq\bar\mu$, il existe un équilibre bayésien parfait \emph{mélangeant}: les deux types choisissent le prix bas, et l'entrant renonce.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Notons $\mu$ la probabilité que l'entrant accorde à l'efficacité de l'entreprise en place après avoir observé son prix. Il gagne en moyenne $(1-\mu)g-\mu\ell$ en entrant: renoncer est optimal si et seulement si $\mu\geq\bar\mu$.
+
+1. Selon la règle de Bayes, $\mu=1$ après un prix bas et $\mu=0$ après un prix haut: l'entrant renonce dans le premier cas et entre dans le second. L'entreprise efficace perd $c_E$ et gagne $M>c_E$ en choisissant le prix bas. L'autre y gagnerait $M$ et y perdrait $c_I\geq M$: elle n'a pas intérêt à l'imiter.
+
+2. Après un prix bas, l'entrant n'apprend rien: $\mu=\theta\geq\bar\mu$, et il renonce. Un prix haut n'est jamais observé à l'équilibre; la règle de Bayes ne s'applique pas, et l'on peut fixer librement la croyance. Avec $\mu=0$, l'entrant réagirait en entrant. Chaque type préfère donc le prix bas, puisque $c_E<c_I\leq M$.
+\end{proof}
+
+Avec $M=10$, $g=4$ et $\ell=6$, le seuil $\bar\mu$ vaut 0.4. Si baisser son prix coûte 12 à l'entreprise peu efficace, un prix bas prouve l'efficacité, et les consommateurs en profitent sans que la concurrence soit faussée. Si cela ne lui coûte que 8 et que la moitié des entreprises sont efficaces, le prix bas cache une entreprise qui aurait pu être concurrencée. Un même comportement peut donc être loyal ou destiné à décourager l'entrée, ce qui explique la difficulté des enquêtes sur les prix prédateurs. Le second cas montre aussi une faiblesse du concept: il laisse libres les croyances après un événement qui ne devait pas se produire. L'\textbf{équilibre séquentiel}, défini par David Kreps et Robert Wilson, est plus exigeant. Les croyances doivent être la limite de celles qu'on calculerait par la règle de Bayes si chaque joueur se trompait avec une très faible probabilité. \cite{ChoKreps1987} vont plus loin: ils écartent les croyances qui attribuent un écart à un type qui n'aurait eu aucune raison de le commettre.
+
 \paragraph{Enchères et conception de mécanismes}
 
 Une enchère est un jeu à information incomplète: chaque enchérisseur connaît la valeur qu'il attribue au bien, mais pas celle des autres. Dans l'\textbf{enchère au premier prix sous pli scellé}, le plus offrant l'emporte et paie son offre; chacun offre moins que sa valeur, en arbitrant entre la probabilité de gagner et le gain en cas de victoire. Dans l'\textbf{enchère au second prix}, le plus offrant l'emporte mais paie la deuxième offre; \cite{Vickrey1961} a montré qu'il est alors dominant pour chacun d'offrir exactement sa valeur, puisque son offre détermine s'il gagne mais non ce qu'il paie. L'enchère anglaise, ascendante et publique, est stratégiquement proche de l'enchère au second prix, et l'enchère hollandaise, descendante, de l'enchère au premier prix.

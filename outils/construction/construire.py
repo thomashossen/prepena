@@ -54,6 +54,7 @@ def main():
         if isinstance(v_, str) and '\\cite' in v_:
             obj_[k_] = integration_cites.integrer(v_, bib, j_int, obj_.get('id', '') if isinstance(obj_, dict) else '')
     print(len([x for x in j_int if x[0] != 'ERREUR']), 'citations intégrées à la phrase ;', len([x for x in j_int if x[0] == 'ERREUR']), 'erreurs d\'intégration')
+    integration_cites.garder_tournures()
     for x_ in j_int:
         if x_[0] == 'ERREUR':
             print('INTEGRATION', x_)
@@ -66,6 +67,14 @@ def main():
     for a_ in redites_main.manquants():
         print('INTEGRATION redite sans occurrence :', str(a_)[:110])
     _json.dump(integration_cites.ORPHELINES, open('/tmp/orphelines.json', 'w'), ensure_ascii=False, indent=0)
+    # articles devant deux auteurs renommés par l'auteur (23 décembre 2026, 18 h 24 et 18 h 26)
+    for obj_, k_ in retouches._champs(arbres):
+        v_ = obj_.get(k_) if isinstance(obj_, dict) else obj_[k_]
+        if isinstance(v_, str) and ('ONU2025' in v_ or 'UsineNouvelle2026Bilan' in v_):
+            v_ = re.sub(r"\bles (\\cite\{ONU2025(?:SNA|BBNJ|Migrants)\})( ont révisées)?", lambda m: "l'" + m.group(1) + (' a révisées' if m.group(2) else ''), v_)
+            obj_[k_] = v_.replace("de l'\\cite{UsineNouvelle2026Bilan}", "de \\cite{UsineNouvelle2026Bilan}")
+    if os.environ.get('PREPENA_ARRET'):   # essai : s'arrête après l'intégration des citations
+        raise SystemExit('arrêt demandé')
     if os.environ.get('PREPENA_DUMP'):
         import pickle as _pk
         _pk.dump(arbres, open(os.environ['PREPENA_DUMP'], 'wb'))
@@ -110,6 +119,20 @@ def main():
     su_132['pages'].remove(p_dyn)
     ajouts_audit._renumeroter(p_dyn, '1.3.2.7', '1.4.2.9')
     [su for su in se14['sous'] if su['id'] == '1.4.2'][0]['pages'].append(p_dyn)
+    # droite de régression (1.3.2.8 à la construction) : dernière page de statistiques, en 1.4.3.8 (23 décembre 2026, 18 h 05)
+    p_reg = [p for p in su_132['pages'] if p['id'] == '1.3.2.8'][0]
+    su_132['pages'].remove(p_reg)
+    ajouts_audit._renumeroter(p_reg, '1.3.2.8', '1.4.3.8')
+    su_143['pages'].append(p_reg)
+    # parties ajoutées aux pages de mathématiques reprises en HTML : converties plus bas, après leur dernière partie
+    import etoffage_licence3
+    for su in se14['sous']:
+        for p in su['pages']:
+            if p['id'] in etoffage_licence3.PARTIES_ECO:
+                assert p.get('eco'), p['id']
+                p['ajouts_tex'] = etoffage_licence3.PARTIES_ECO[p['id']]
+                fin_ = p['extras_h'].index('</ul>', p['extras_h'].index('eco-retenir'))
+                p['extras_h'] = p['extras_h'][:fin_] + '<li><p>' + etoffage_licence3.RETENIR_ECO[p['id']] + '</p></li>' + p['extras_h'][fin_:]
     pages, chapitres = [], []
     for ch in arbres:
         ch['url'] = f"chapitre-{ch['num']}/index.html"
@@ -164,6 +187,7 @@ def main():
     ctx.niveaux = niveaux
     # suffixes a, b… des citations
     tout = ''.join(ch['intro'] + ''.join(se['intro'] + ''.join(su['intro'] + ''.join(p.get('intro', '') + ''.join(t for _, t in p.get('parties', [])) for p in su['pages'] if not p.get('eco')) for su in se['sous']) for se in ch['sections']) for ch in chapitres)
+    tout += ''.join(x for ch in chapitres for se in ch['sections'] for su in se['sous'] for p in su['pages'] for _, x in p.get('ajouts_tex', []))
     cles = set()
     for m in re.finditer(r'\\cite[a-z]*(?:\[[^\]]*\])*\{([^}]+)\}', tout):
         cles.update(k.strip() for k in m.group(1).split(','))
@@ -178,6 +202,10 @@ def main():
     # conversion
     for p in pages:
         if p.get('eco'):
+            if p.get('ajouts_tex'):
+                cv = Conv(ctx, p['id'], p['url'])
+                p['parties_h'] = list(p['parties_h']) + [(cv.inline(t.replace("'", '’')), cv.blocs('\n' + x.strip() + '\n')) for t, x in p['ajouts_tex']]
+                p['cites'], p['notes'], p['qrcs'], p['exercices'] = cv.cites, cv.notes, cv.qrcs, cv.exercices
             continue
         cv = Conv(ctx, p['id'], p['url'])
         p['titre_h'] = cv.inline(p['titre'])
@@ -263,6 +291,8 @@ def main():
             if isinstance(r, dict):
                 return f'<code class="tex-brut">{esc(r["tex"])}</code>'
             return r
+        # clefs de recherche des chiffres clefs et de la chronologie, mises en minuscules : la formule y est écrite en clair
+        h = re.sub(r'\x00m(\d+)\x00', lambda m: re.sub(r'(?<=\d)\.(?=\d)', ',', re.sub(r'\\[a-zA-Z]+|[{}$\\~^_]', '', ctx.maths[int(m.group(1))][0])).strip(), h)
         return re.sub(r'\x00M(\d+)\x00', rep, h)
     json.dump(ctx.dessins, open(os.path.join(TRAVAIL, 'dessins.json'), 'w'), ensure_ascii=False)
     json.dump(sorted(ctx.images), open(os.path.join(TRAVAIL, 'images.json'), 'w'), ensure_ascii=False)
@@ -275,6 +305,11 @@ def main():
     ecrire.tout(RACINE_SITE, chapitres, pages, ctx, bib, maths)
     import finitions
     finitions.tout(RACINE_SITE)
+    import lier_sections
+    lier_sections.passer(RACINE_SITE)
+    # liens morts relevés par outils/verifier_liens.py (23 décembre 2026) : avant completer_liens, qui rend un lien à ceux qui n'en ont plus
+    import liens_morts
+    liens_morts.passer(RACINE_SITE)
     # aucune référence sans lien (demande de l'auteur, 22 décembre 2026)
     import completer_liens
     completer_liens.passer(RACINE_SITE)

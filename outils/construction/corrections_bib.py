@@ -466,7 +466,7 @@ NOUVELLES.update({
     'BachEtAl2023AER': {'type': 'article', 'author': 'Bach, Laurent and Bozio, Antoine and Guillouzouic, Arthur and Malgouyres, Clément', 'year': '2023', 'title': 'Dividend Taxes and the Allocation of Capital: Comment', 'journal': 'American Economic Review', 'volume': '113', 'number': '7', 'pages': '2048--2052', 'doi': '10.1257/aer.20221432'},
     'BoisselMatray2022': {'type': 'article', 'author': 'Boissel, Charles and Matray, Adrien', 'year': '2022', 'title': 'Dividend Taxes and the Allocation of Capital (article retiré par les auteurs en 2023)', 'journal': 'American Economic Review', 'volume': '112', 'number': '9', 'pages': '2884--2920', 'doi': '10.1257/aer.20210369'},
     'MillerModigliani1961': {'type': 'article', 'author': 'Miller, Merton H. and Modigliani, Franco', 'year': '1961', 'title': 'Dividend Policy, Growth, and the Valuation of Shares', 'journal': 'The Journal of Business', 'volume': '34', 'number': '4', 'pages': '411--433', 'doi': '10.1086/294442'},
-    'LFPT2025CSG': {'type': 'misc', 'author': '{La finance pour tous}', 'year': '2025', 'title': 'CSG : un taux à double vitesse pour 2026', 'howpublished': 'Institut pour l’éducation financière du public', 'note': '\\url{https://www.lafinancepourtous.com/2025/12/17/csg-un-taux-a-double-vitesse-pour-2026/}'},
+    'LFPT2025CSG': {'type': 'misc', 'author': '{La Finance pour tous}', 'year': '2025', 'title': 'CSG : un taux à double vitesse pour 2026', 'howpublished': 'Institut pour l’éducation financière du public', 'note': '\\url{https://www.lafinancepourtous.com/2025/12/17/csg-un-taux-a-double-vitesse-pour-2026/}'},
     'LCP2025Zucman': {'type': 'misc', 'author': 'Fau, Ludovic', 'year': '2025', 'title': 'Budget 2026 : la taxe Zucman rejetée par l’Assemblée nationale', 'howpublished': 'LCP Assemblée nationale', 'note': '\\url{https://lcp.fr/actualites/budget-2026-la-taxe-zucman-rejetee-par-l-assemblee-nationale-413632}'},
     'CourComptes2025JOP': {'type': 'misc', 'author': '{Cour des comptes}', 'year': '2025', 'title': 'Les Jeux olympiques et paralympiques de Paris 2024', 'howpublished': 'Rapport au Parlement, septembre 2025', 'note': '\\url{https://www.vie-publique.fr/files/rapport/pdf/300345.pdf}'},
     'INSEE2024NdcDec': {'type': 'misc', 'author': '{INSEE}', 'year': '2024', 'title': 'Activité économique', 'howpublished': 'Note de conjoncture, décembre 2024', 'note': '\\url{https://www.insee.fr/fr/statistiques/8312445}'},
@@ -3042,6 +3042,11 @@ def appliquer(bib):
         if a.strip('{} ').lower() in ('insee', 'institut national de la statistique et des études économiques',
                                       'insee – institut national de la statistique et des études économiques'):
             e['author'] = '{INSEE}'
+    # DARES toujours en capitales (demande de l'auteur, 23 décembre 2026, 18 h 13)
+    for e in bib.ent.values():
+        for f_ in ('author', 'title', 'howpublished', 'institution', 'publisher', 'journal', 'booktitle'):
+            if isinstance(e.get(f_), str) and 'Dares' in e[f_]:
+                e[f_] = re.sub(r'(?<![\w/%.#])Dares(?![\w%]|\.\w)', 'DARES', e[f_])
     # auteurs institutionnels développés et uniformisés (21 décembre 2026, 13 h 49 à 13 h 53)
     AUTEURS_UNIFORMES = {
         'SDES, Ministère de la Transition écologique': 'Service des données et études statistiques',
@@ -3050,11 +3055,25 @@ def appliquer(bib):
         'Service de la donnée et des études statistiques': 'Service des données et études statistiques',
         'Vie-publique.fr': 'Vie publique',
         'OMC': 'Organisation mondiale du commerce',
+        'Nations unies': 'Organisation des Nations unies',   # 18 h 24
+        'Nations unies, Département des affaires économiques et sociales': 'Organisation des Nations unies, Département des affaires économiques et sociales',
+        'Usine nouvelle': 'L’Usine nouvelle',   # 18 h 26
+        # un même auteur, une même graphie (23 décembre 2026)
+        'Programme des Nations Unies pour le développement': 'Programme des Nations unies pour le développement',
+        'Arcep': 'ARCEP', 'All News': 'Allnews', 'Moneyvox': 'MoneyVox', 'Option finance': 'Option Finance',
+        'Banque des territoires': 'Banque des Territoires', 'Caisse des dépôts': 'Caisse des Dépôts',
+        'Direction générale des Entreprises': 'Direction générale des entreprises',
+        'Groupe d’experts sur le Smic': 'Groupe d’experts sur le SMIC', "Groupe d'experts sur le Smic": "Groupe d'experts sur le SMIC",
+        'BCE': 'Banque centrale européenne',   # 23 décembre 2026, 18 h 16
+        'AMF': 'Autorité des marchés financiers',   # demande de l'auteur, 23 décembre 2026, 18 h 15
         'OFDT': 'Observatoire français des drogues et des tendances addictives',
         'Council of the Union européenne': 'Conseil de l’Union européenne',
     }
     for e in bib.ent.values():
         a = re.sub(r'\s+', ' ', e.get('author') or '').strip()
+        for x_, y_ in (('Wasmer, Etienne', 'Wasmer, Étienne'), ('Heyer, Eric', 'Heyer, Éric'), ('De Long, ', 'DeLong, ')):
+            if x_ in a:
+                a = e['author'] = a.replace(x_, y_)
         if a.strip('{} ') in AUTEURS_UNIFORMES and a.startswith('{') and a.endswith('}') and a.count('{') == 1:
             e['author'] = '{' + AUTEURS_UNIFORMES[a.strip('{} ')] + '}'
     # intitulés de ministères uniformisés (21 décembre 2026, 13 h 44)
@@ -3065,6 +3084,8 @@ def appliquer(bib):
             a = r_.sub(rep_, a)
         if a != re.sub(r'\s+', ' ', e.get('author') or ''):
             e['author'] = a
+# Aven : l'ouvrage est paru chez Routledge en 2019 (DOI relevé dans Crossref le 23 décembre 2026), et non chez Wiley en 2015
+CORRECTIONS['aven2015'] = {'year': '2019', 'publisher': 'Routledge', 'doi': '10.4324/9780429029189', 'note': ''}
 # Reger et Huff (1993) : coquille dans le nom de la revue (« Strategric »), relevée le 17 décembre 2026 en vérifiant 2.2.1.2
 CORRECTIONS['reger1993'] = {'journal': 'Strategic Management Journal'}
 CORRECTIONS['Shaw2002'] = {'author': 'Shaw, Jane S.', 'title': 'Public Choice Theory', 'howpublished': 'The Concise Encyclopedia of Economics', 'note': '\\url{https://www.econlib.org/library/Enc1/PublicChoiceTheory.html}'}  # l'article en lien est de Jane Shaw (dossier INSP 2024, document 1)
@@ -5499,10 +5520,10 @@ NOUVELLES.update({
         'volume': '98', 'pages': '39--60', 'doi': '10.1016/j.jbankfin.2018.10.012'},
     'Flammer2021': {'type': 'article', 'author': 'Flammer, Caroline', 'year': '2021', 'title': 'Corporate green bonds',
         'journal': 'Journal of Financial Economics', 'volume': '142', 'number': '2', 'pages': '499--516', 'doi': '10.1016/j.jfineco.2021.01.010'},
-    'FinancePourTous2025Fitch': {'type': 'misc', 'author': '{La finance pour tous}', 'year': '2025',
+    'FinancePourTous2025Fitch': {'type': 'misc', 'author': '{La Finance pour tous}', 'year': '2025',
         'title': 'Agences de notation : la dégradation de la note de la France par Fitch a-t-elle un impact ?', 'howpublished': 'Institut pour l’éducation financière du public, 17 septembre 2025',
         'note': '\\url{https://www.lafinancepourtous.com/2025/09/17/agences-de-notation-la-degradation-de-la-note-de-la-france-par-fitch-a-t-elle-un-impact/}'},
-    'FinancePourTous2025SP': {'type': 'misc', 'author': '{La finance pour tous}', 'year': '2025',
+    'FinancePourTous2025SP': {'type': 'misc', 'author': '{La Finance pour tous}', 'year': '2025',
         'title': 'Agences de notation : S&P dégrade la note de la France et rejoint Fitch', 'howpublished': 'Institut pour l’éducation financière du public, 20 octobre 2025',
         'note': '\\url{https://www.lafinancepourtous.com/2025/10/20/agences-de-notation-sp-degrade-la-note-de-la-france-et-rejoint-fitch/}'},
     'BanqueTerritoires2025CFP': {'type': 'misc', 'author': '{Banque des territoires}', 'year': '2025',
@@ -6950,3 +6971,7 @@ NOUVELLES.update(_aib.BIB)
 NOUVELLES.update(_el.BIB)
 import etoffage_licence2 as _el2
 NOUVELLES.update(_el2.BIB)
+import faits_113 as _f113   # 1.1.3 et dernières notions de licence (23 décembre 2026, 18 h 05)
+import etoffage_licence3 as _el3
+NOUVELLES.update(_f113.BIB)
+NOUVELLES.update(_el3.BIB)

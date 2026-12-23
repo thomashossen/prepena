@@ -15,7 +15,7 @@ WB = 'https://web.archive.org/web/'
 
 REFS = [
     (r'sixième cycle de Kondratiev',
-     'All News (2021). La vague verte de croissance, sixième cycle de Kondratiev. Accessible sur '
+     'Allnews (2021). La vague verte de croissance, sixième cycle de Kondratiev. Accessible sur '
      'https://www.allnews.ch/content/points-de-vue/la-vague-verte-de-croissance-sixi%C3%A8me-cycle-de-kondratiev (consulté le 11 mai 2024).'),
     (r'Chojni ?cki',
      'Chojnicki, X., Docquier, F. et Ragot, L. (2005). L’immigration « choisie » face aux défis économiques du vieillissement démographique. '

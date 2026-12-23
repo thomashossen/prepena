@@ -150,7 +150,7 @@ ARTICLES.update({
     'Agence de la biomédecine': 'la',
     'Autorité de la concurrence': 'la',
     'Autorité de régulation des transports': 'la',
-    'Autorité des marchés financiers': 'la',
+    'Autorité des marchés financiers': "l'",
     'BCE': 'la',
     'Banque centrale européenne': 'la',
     'Banque de France': 'la',
@@ -218,6 +218,9 @@ ARTICLES.update({
     'AIE': "l'",
     'Agence internationale de l’énergie': "l'",
     'Nations unies': 'les',
+    'Organisation des Nations unies': "l'",
+    'Organisation des Nations unies, Département des affaires économiques et sociales': "l'",
+    'L’Usine nouvelle': '',
     'Partenaires sociaux': 'les',
     'Agefi-Dow Jones': '',
     'Airbus': '',
@@ -332,7 +335,8 @@ SPECIAUX += [
     ("selon la cotation \\cite{NasdaqNQH2O2026}", "selon la cotation que relève \\cite{NasdaqNQH2O2026}"),
     ("selon l'enquête annuelle \\cite{HodesWeill2024}", "selon l'enquête annuelle de \\cite{HodesWeill2024}"),
     ("selon l'association des marchés financiers européens \\cite{AFME2026Snapshot}", "selon les données de l'association des marchés financiers européens que présente \\cite{AFME2026Snapshot}"),
-    ("que les Nations unies ont révisées en mars 2025 \\cite{ONU2025SNA}", "que les \\cite{ONU2025SNA} ont révisées en mars 2025"),
+    ("communiqué officiel de \\cite{AMFPremierVisa2019}", "communiqué officiel de l'\\cite{AMFPremierVisa2019}"),
+    ("que les Nations unies ont révisées en mars 2025 \\cite{ONU2025SNA}", "que l'\\cite{ONU2025SNA} a révisées en mars 2025"),
     ("selon les estimations de la Banque de France \\cite{Svartzman2021BdF}", "selon les estimations de \\cite{Svartzman2021BdF} pour la Banque de France"),
     ("selon les projections du FMI \\cite{Euronews2026PIBHab}", "selon les projections du FMI que rapporte \\cite{Euronews2026PIBHab}"),
     ("selon le Conseil d'analyse économique \\cite{CAE2021Heritage}", "selon \\cite{CAE2021Heritage}, pour le Conseil d'analyse économique"),
@@ -391,6 +395,36 @@ def _loi(bib, k):
     return f"aux termes de l'article {m.group(3)} du {code} publié par"
 
 
+# Auteurs dont le nom a été développé le 23 décembre 2026 (18 h 15 à 18 h 26) : le texte les nomme souvent par leur forme courte
+FORMES = {'Banque centrale européenne': ['BCE'], 'Autorité des marchés financiers': ['AMF'], 'Organisation des Nations unies': ['Nations unies'], 'DARES': ['Dares'], 'ARCEP': ['Arcep'], 'Caisse des Dépôts': ['Caisse des dépôts'], 'Programme des Nations unies pour le développement': ['Programme des Nations Unies pour le développement']}
+
+
+def _formes(nom, apostrophes=False):
+    L = FORMES.get(nom, []) + [nom]
+    if apostrophes:
+        return '(?:' + '|'.join(''.join("['’]" if c in "'’" else re.escape(c) for c in x) for x in L) + ')'
+    return '(?:' + '|'.join(re.escape(x) for x in L) + ')'
+
+
+# Tournure retenue pour chaque citation (« selon », « d'après », « comme l'indique »…) : gardée d'une construction à l'autre, pour qu'un
+# ajout au début du cours ne change pas les phrases qui suivent.
+import json as _json
+import os as _os
+F_TOURNURES = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'tournures_citations.json')
+TOURNURES = _json.load(open(F_TOURNURES, encoding='utf-8')) if _os.path.exists(F_TOURNURES) else {}
+VUES = {}
+
+
+def _rang(k, n, contexte):
+    cle = k + '|' + re.sub(r'\s+', ' ', contexte)[-80:]
+    VUES[cle] = TOURNURES.get(cle, n % 4)
+    return VUES[cle]
+
+
+def garder_tournures():
+    _json.dump({**TOURNURES, **VUES}, open(F_TOURNURES, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
+
+
 def _intro(bib, k, n, contexte):
     """Complément rédigé pour la clef k ; n sert à alterner les tournures."""
     a = _auteur(bib, k)
@@ -404,7 +438,7 @@ def _intro(bib, k, n, contexte):
     pref = {'': '', "l'": "l'", 'la': 'la ', 'le': 'le ', 'les': 'les '}[art]
     e = bib.ent.get(k) or {}
     savant = (e.get('type') in ('article', 'book', 'incollection', 'inproceedings', 'phdthesis') and not _institution(a))
-    modele = (INTROS_THEORIE if savant else INTROS)[n % 4]
+    modele = (INTROS_THEORIE if savant else INTROS)[_rang(k, n, contexte)]
     if art == 'les':
         modele = modele.replace("l'indique", "l'indiquent").replace("le rapporte", "le rapportent").replace("l'explique", "l'expliquent").replace("le montre", "le montrent")
     if art in ('le', 'les') and modele.startswith("d'après"):
@@ -472,7 +506,7 @@ def _redites(t, bib, journal, lieu):
         for mi in re.finditer(_INCISE_K % re.escape(k), t):
             debut = max([0] + [x.end() for x in re.finditer(r'(?<![A-Z])[.!?]\s+(?=[A-ZÀ-Ý\\])|\n\s*\n|\\item\b|\\begin\{\w+\}|\\noindent|[.?!]\}|\s;\s|\\label\{[^}]*\}', t[:mi.start()])])
             phrase = t[debut:mi.start()]
-            forme = ''.join("['’]" if c in "'’" else re.escape(c) for c in nom)
+            forme = _formes(nom, True)
             if re.search(r"(?:[:;(]|\b(?:et|que|qui|mais|où|car|puis|or|donc))\s*$", phrase):
                 continue   # incise en tête de proposition : « et, selon X, … »
             sujets = [x for x in re.finditer(_ART_AVANT + r'(' + forme + r')' + _VERBE_SUJET, phrase)]
@@ -484,7 +518,7 @@ def _redites(t, bib, journal, lieu):
                 continue
             suite = t[mi.end():]
             corps = phrase[:x.start(2)] + '\\cite{' + k + '}' + phrase[x.end(2):]
-            suite = re.sub(r"^,(?=\s+(?:par|de|d['’]|à|au|aux|du|dans|sur)\b)", '', suite)
+            suite = re.sub(r"^,(?=\s+(?:par|de(?!\s+(?:sorte|façon|manière|même|plus))|d['’](?!autant|abord|ailleurs)|à|au|aux|du|dans|sur)\b)", '', suite)
             neuf = t[:debut] + corps + suite
             journal.append((lieu, 'redite', phrase[max(0, x.start() - 30):] + mi.group(0), corps[max(0, x.start() - 30):] + suite[:40]))
             t = neuf
@@ -506,7 +540,7 @@ def integrer(t, bib, journal, lieu=''):
         nom_ = _auteur(bib, k_).strip('{}').split(' and ')[0].split(',')[0].strip()
         if not nom_ or len(nom_) < 3:
             continue
-        motif = re.compile(r"(selon|d’après|d'après)(\s+)(l[’']|la |le |les )?" + re.escape(nom_) + r"\b((?:[^.;!?]|\.(?=\d))*?)\s*\\cite\{" + re.escape(k_) + r"\}")
+        motif = re.compile(r"(selon|d’après|d'après)(\s+)(l[’']|la |le |les )?" + _formes(nom_) + r"\b((?:[^.;!?]|\.(?=\d))*?)\s*\\cite\{" + re.escape(k_) + r"\}")
         m_ = motif.search(t)
         if m_ and '\\cite' not in m_.group(4):
             rempl = m_.group(1) + m_.group(2) + (m_.group(3) or '') + '\\cite{' + k_ + '}' + m_.group(4)
@@ -566,7 +600,7 @@ def integrer(t, bib, journal, lieu=''):
             fin += mf.end()
         phrase = re.split(r'(?<=[.!?])\s+(?=[A-ZÀ-Ý\\])', t[:coupe])[-1]
         nom = _auteur(bib, k).strip('{}').split(' and ')[0].split(',')[0].strip()
-        if p != 'p' and nom and len(nom) > 2 and re.search(r"(selon|d’après|d'après)\s+(l[’']|la |le |les )?" + re.escape(nom), phrase):
+        if p != 'p' and nom and len(nom) > 2 and re.search(r"(selon|d’après|d'après)\s+(l[’']|la |le |les )?" + _formes(nom), phrase):
             continue
         try:
             intro = _intro(bib, k, n, t[:coupe])

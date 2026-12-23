@@ -197,7 +197,7 @@ note('inet-int-officiel-2022-troisieme', [
     (2, "Entraîner les entreprises et protéger les perdants"),
     "Les investissements à réaliser dépassent les moyens de l’agglomération. Son rôle est d’en déclencher d’autres.",
     (3, "Partager l’investissement avec les habitants et les entreprises"),
-    "La Caisse des dépôts (2024) évalue à 11 milliards d’euros par an l’effort supplémentaire que les collectivités devraient fournir jusqu’en 2030, dont 7 pour les communes et leurs groupements. L’épargne locale peut en prendre une part, si elle trouve des projets proches et compréhensibles. Le dispositif « un euro citoyen, un euro public » du document 1 fournit un modèle simple.",
+    "La Caisse des Dépôts (2024) évalue à 11 milliards d’euros par an l’effort supplémentaire que les collectivités devraient fournir jusqu’en 2030, dont 7 pour les communes et leurs groupements. L’épargne locale peut en prendre une part, si elle trouve des projets proches et compréhensibles. Le dispositif « un euro citoyen, un euro public » du document 1 fournit un modèle simple.",
     {'prop': {'titre': "Créer une société locale d’énergie ouverte aux habitants",
               'mesure': "Équiper en panneaux solaires les bâtiments publics et les parkings, doubler chaque euro apporté par un habitant dans la limite de 2 M€, et réserver une part des bénéfices à la rénovation des logements modestes.",
               'pilote': "Agglomération, syndicat d’énergie et coopérative citoyenne",

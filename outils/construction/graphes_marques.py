@@ -172,5 +172,20 @@ MARQUES = {
     'monopsone': ('monopsone', {}, 'Salaire minimum et emploi selon le pouvoir de marché de l’employeur : M est l’équilibre de monopsone, C l’équilibre concurrentiel'),
     'phillips': ('phillips', {}, 'La courbe de Phillips augmentée des anticipations : maintenir le chômage au-dessous de son niveau d’équilibre accélère l’inflation'),
     # chapitre 6, section 6.4
+    # 1.1.3 et dernières notions de licence (23 décembre 2026, 18 h 05)
+    'peste-noire': ('pesteNoire', {}, 'Après une épidémie : le salaire, la rente sur un marché libre et la rente si l’ancien salaire est imposé'),
+    'production-monde': ('jalons', {'dates': [1750, 1800, 1830, 1860, 1880, 1900, 1913], 'xt': [1750, 1800, 1830, 1860, 1880, 1913], 'series': [
+        {'nom': 'Chine', 'v': [32.8, 33.3, 29.8, 19.7, 12.5, 6.2, 3.6]}, {'nom': 'Royaume-Uni', 'v': [1.9, 4.3, 9.5, 19.9, 22.9, 18.5, 13.6]}, {'nom': 'États-Unis', 'v': [0.1, 0.8, 2.4, 7.2, 14.7, 23.6, 32.0]},
+        {'nom': 'Inde', 'v': [24.5, 19.7, 17.6, 8.6, 2.8, 1.7, 1.4]}, {'nom': 'Allemagne', 'v': [2.9, 3.5, 3.5, 4.9, 8.5, 13.2, 14.8]}], 'y1': 36, 'unite': ' %', 'pas': 25, 'ly': 'part de la production manufacturière mondiale, en %', 'aria': 'Parts de cinq pays dans la production manufacturière mondiale de 1750 à 1913'},
+        'La répartition de la production manufacturière mondiale, de 1750 à 1913. Source : Bairoch (1982)'),
+    'marche-unifie': ('marcheUnifie', {}, 'Le gain d’une usine selon le coût de l’échange entre régions : l’unification du marché rend le machinisme rentable'),
+    'pib-guerre': ('jalons', {'dates': [1913, 1914, 1915, 1916, 1917, 1918], 'series': [
+        {'nom': 'Royaume-Uni', 'v': [100, 92.3, 94.9, 108.0, 105.3, 114.8]}, {'nom': 'États-Unis', 'v': [100, 101.0, 109.1, 111.5, 112.5, 113.2]}, {'nom': 'Allemagne', 'v': [100, 85.2, 80.9, 81.7, 81.8, 81.8]},
+        {'nom': 'Russie', 'v': [100, 94.5, 95.5, 79.8, 67.7, None]}, {'nom': 'France', 'v': [100, 92.9, 91.0, 95.6, 81.0, 63.9]}], 'y0': 50, 'y1': 120, 'base': 100, 'pas': 1, 'ly': 'produit intérieur brut réel, 1913 = 100', 'aria': 'Produit intérieur brut réel de cinq pays de 1913 à 1918'},
+        'Le produit intérieur brut réel des principaux belligérants, de 1913 à 1918. Source : Broadberry et Harrison (2005)'),
+    'variable-omise': ('variableOmise', {}, 'Salaire et années d’études : la régression qui omet le diplôme des parents surestime l’effet des études (données simulées)'),
+    'ramsey': ('ramsey', {}, 'Le modèle de Ramsey, Cass et Koopmans : sentier optimal et trajectoires qui s’en écartent'),
+    'programme-lineaire': ('programmeLineaire', {}, 'La programmation linéaire à deux produits : le profit maximal est atteint en un sommet'),
+    'justice': ('justice', {}, 'De l’utilitarisme à Rawls : la répartition choisie selon l’aversion pour l’inégalité'),
     'lewis': ('lewis', {}, 'Le modèle dualiste de Lewis : accumulation du capital et marché du travail du secteur moderne'),
 }

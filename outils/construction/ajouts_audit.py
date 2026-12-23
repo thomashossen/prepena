@@ -167,7 +167,7 @@ def _renumeroter(noeud, ancien, nouveau):
 
 # Ordre définitif des pages de méthodologie (demande de l'auteur, 17 décembre 2026) : la composition sur dossier
 # (1.3.2.5 à la construction) suit la note opérationnelle ; liste des numéros de construction dans l'ordre voulu.
-ORDRES_PAGES = {'1.3.2': ['1.3.2.1', '1.3.2.5', '1.3.2.2', '1.3.2.3', '1.3.2.4', '1.3.2.6', '1.3.2.7'],
+ORDRES_PAGES = {'1.3.2': ['1.3.2.1', '1.3.2.5', '1.3.2.2', '1.3.2.3', '1.3.2.4', '1.3.2.6', '1.3.2.7', '1.3.2.8'],
                 # travaux d'inventaire (2.3.1.4 à la construction) avant l'administration des ventes (17 décembre 2026, 21 h 31)
                 '2.3.1': ['2.3.1.1', '2.3.1.4', '2.3.1.2', '2.3.1.3']}  # puis inversion de 2.3.1.2 et 2.3.1.3 (22 h 35) : inventaire en 2.3.1.2
 

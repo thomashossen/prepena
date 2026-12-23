@@ -29,6 +29,12 @@ R_PART = re.compile(r"([a-zà-ÿ,;(’'] " + TAGS_SANS_ITAL + r")De (?=" + NOMS_
 # particule allemande « von » : minuscule dans le corps de la phrase (« selon von Stackelberg (1934) »)
 R_VON = re.compile(r"([a-zà-ÿ,;(’'] " + TAGS_SANS_ITAL + r")Von (?=[A-ZÀ-Ý])")
 FIXES = [
+    # DARES en capitales, hors adresses et identifiants (demande de l'auteur, 23 décembre 2026, 18 h 13)
+    (re.compile(r"(?<![\w/%.#])Dares(?![\w%]|\.\w)"), "DARES"),
+    # auteur développé dans les renvois et la bibliographie (demande de l'auteur, 23 décembre 2026, 18 h 15)
+    (re.compile(r"(?<![\w(])AMF(?= \(\d{4})"), "Autorité des marchés financiers"),
+    (re.compile(r"(?<![\w(])BCE(?= \(\d{4})"), "Banque centrale européenne"),   # 18 h 16
+    (re.compile(r"\b([Ll])a finance pour tous\b"), r"\1a Finance pour tous"),   # 18 h 21
     (re.compile(r"Assemblée Nationale"), "Assemblée nationale"),
     (re.compile(r"\b([Pp]réfet|[Pp]réfecture|[Pp]réfets|[Pp]réfectures|[Oo]fficiers?|[Cc]ommissaires?|[Cc]oncours|[Dd]irecteur|[Ll]ieutenants?) de Police\b"), r"\1 de police"),
     (re.compile(r"Éducation Nationale|Education Nationale"), "Éducation nationale"),

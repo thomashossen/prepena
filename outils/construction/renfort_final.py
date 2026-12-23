@@ -372,7 +372,7 @@ A('ifp|la formation du produit national contributions a la croissance economique
   ['INSEE2026ComptesNation'])  # [6]
 A('ifp|la monnaie agregats monetaires et obligations',
   '(1) La BCE définit trois agrégats emboîtés. M1, la monnaie a',
-  'La croissance de l’agrégat M3 de la zone euro s’établit à 3,6 % sur un an en octobre 2026, selon la BCE (2026).',
+  'La croissance de l’agrégat M3 de la zone euro s’établit à 3,6 % sur un an en octobre 2026, selon la Banque centrale européenne (2026).',
   ['BCE2026M3'])  # [7]
 A('ifp|la monnaie agregats monetaires et obligations',
   '(2) Selon la théorie quantitative, MV = PY, où M est la mass',
@@ -456,7 +456,7 @@ A('insp-cb6-2027#1',
   [])  # [27]
 A('insp-cb6-2027#1',
   'Face à la popularité croissante des crypto-actifs, la Sociét',
-  'La popularité des jetons adossés au dollar renforce l’enjeu : plus de 95 % des stablecoins sont libellés en dollars, selon la BCE (2026).',
+  'La popularité des jetons adossés au dollar renforce l’enjeu : plus de 95 % des stablecoins sont libellés en dollars, selon la Banque centrale européenne (2026).',
   ['BCE2026Stablecoins'])  # [28]
 A('insp-cb6-2027#1',
   'La loi PACTE du 22 mai 2019 a instauré en France un régime s',

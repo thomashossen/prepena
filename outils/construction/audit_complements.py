@@ -8,6 +8,7 @@ import audit_parties_a
 import audit_parties_b
 import audit_pages_lot3
 import etoffage_licence2
+import etoffage_licence3
 import fp_534
 import sante_5424
 
@@ -24,6 +25,7 @@ PAGES = [
     ('1.3.2', audit_pages_lot3.PAGE_1326),
     # outils dynamiques : greffés en 1.3.2.7, déplacés en 1.4.2.9 par construire.py (23 décembre 2026)
     ('1.3.2', etoffage_licence2.PAGE_1429),
+    ('1.3.2', etoffage_licence3.PAGE_1438),   # droite de régression : greffée en 1.3.2.8, déplacée en 1.4.3.8
     # travaux d'inventaire : page remontée de 2.3.2.5 en 2.3.1.3 (demande de l'auteur, 17 décembre 2026, 21 h 31) ;
     # greffée en 2.3.1.4 puis placée en troisième position par ajouts_audit.ORDRES_PAGES
     ('2.3.1', audit_pages_lot3.PAGE_2325),
