@@ -2,7 +2,7 @@
    Chaque graphique : <div class="graphe" data-graphe="nom" data-p='{…}'>. Survol : réticule et valeurs ; curseurs : paramètres. */
 (function () {
   'use strict';
-  function eu(t) { return String(t).replace(/^([+−-]?)/, '$1€'); }   // symbole monétaire devant le montant
+  function eurAvant(t) { return String(t).replace(/^([+−-]?)/, '$1€').replace(/^([+−-]?€\d)(\d{3})(?=\.|$)/, '$1,$2'); }   // symbole monétaire devant le montant
   var NS = 'http://www.w3.org/2000/svg';
   var C = { encre: '#1D1B18', gris: '#5E584F', pale: '#8A8377', grille: '#E9E2D4', axe: '#3B3732', s1: '#9E2638', s2: '#2C6DB5', s3: '#C5731C', fond: '#FFFDF8' };
   var SANS = "'Public Sans', system-ui, sans-serif", SERIF = "'Literata', Georgia, serif";
@@ -16,7 +16,7 @@
     if (d > 0) t = t.replace(/0+$/, '').replace(/\.$/, '');
     var neg = t.charAt(0) === '-'; if (neg) t = t.slice(1);
     if (t === '0') neg = false;
-    var pr = t.split('.'), ent = pr[0].length > 4 ? pr[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : pr[0];
+    var pr = t.split('.'), ent = pr[0].length > 4 ? pr[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') : pr[0];
     return (neg ? '−' : '') + ent + (pr[1] ? '.' + pr[1] : '');
   }
   function el(tag, at, par) { var e = document.createElementNS(NS, tag); for (var k in at) if (at[k] !== undefined) e.setAttribute(k, at[k]); if (par) par.appendChild(e); return e; }
@@ -377,7 +377,7 @@
       var gainTxt = pe > 1e-9 ? 'unlimited (increases with ' + htmlMath('$S_{T}') + ')' : (pd < -1e-9 && total(0) > gmax ? fr(total(0), 1) + ' (if ' + htmlMath('$S_{T}') + ' = 0)' : fr(gmax, 1));
       var perteTxt = pe < -1e-9 ? 'unlimited (increases with ' + htmlMath('$S_{T}') + ')' : (pd > 1e-9 && total(0) < gmin ? fr(-total(0), 1) + ' (if ' + htmlMath('$S_{T}') + ' = 0)' : fr(-gmin, 1));
       if (gmin >= 0 && pe >= -1e-9) perteTxt = 'none';
-      cad.cotes('<span><em>Break-even' + (seuils.length !== 1 ? 's' : '') + ' point</em> ' + (seuils.length ? seuils.map(function (s) { return htmlMath('$S_{T}') + ' = ' + fr(s, 1); }).join(' and ') : 'none') + '</span>' +
+      cad.cotes('<span><em>Break-even point' + (seuils.length !== 1 ? 's' : '') + '</em> ' + (seuils.length ? seuils.map(function (s) { return htmlMath('$S_{T}') + ' = ' + fr(s, 1); }).join(' and ') : 'none') + '</span>' +
         '<span><em>Maximum gain</em> ' + gainTxt + '</span><span><em>Maximum loss</em> ' + perteTxt + '</span>');
       R.survol(series, { fx: function (x) { return htmlMath('$S_{T}') + ' = ' + fr(x, 1); }, pas: (x1 - x0) / 200 });
     }
@@ -442,7 +442,7 @@
       R.etiquette(xl, Math.min(11.5, IS(Dt)(xl) + 0.45), d && choc ? 'IS′' : 'IS', { anchor: 'end', col: C.s2, gras: true });
       R.etiquette(V + c + 0.2, 11.4, c && choc ? 'LM′' : 'LM', { col: C.s1, gras: true });
       var gl = { taille: 11, col: C.gris };
-      if (2 + c > 0.6) R.etiquette(Math.max(0.3, (2 + c) / 2), 2, 'trappe', Object.assign({ anchor: 'middle', dy: 16 }, gl));
+      if (2 + c > 0.6) R.etiquette(Math.max(0.3, (2 + c) / 2), 2, 'trap', Object.assign({ anchor: 'middle', dy: 16 }, gl));
       R.etiquette(V + c, 9.7, 'classical case', Object.assign({ anchor: 'end', dx: -8 }, gl));
       R.etiquette((Math.max(2 + c, 0) + V + c) / 2 + 0.3, (Math.max(2, -c) + V) / 2, '“normal” phase', Object.assign({ anchor: 'start', dx: 12, dy: 16 }, gl));
       if (choc) {
@@ -667,7 +667,7 @@
       R.point(0, rf, C.s1, 5); R.etiquette(0, rf, '$r_{f}', { dx: 8, dy: -8 });
       R.point(20, 10, C.encre, 4.5); R.etiquette(20, 10, '$A_{1}', { dx: 8, dy: 14 });
       R.point(12, 6, C.encre, 4.5); R.etiquette(12, 6, '$A_{2}', { dx: 8, dy: 14 });
-      R.point(smin, M0, C.s3, 5.5); R.etiquette(smin, M0, 'variance minimale', { dx: 12, dy: 24, taille: 12, col: C.gris });
+      R.point(smin, M0, C.s3, 5.5); R.etiquette(smin, M0, 'minimum variance', { dx: 12, dy: 24, taille: 12, col: C.gris });
       R.point(sT, muT, C.s1, 6.5); R.etiquette(sT, muT, '$T', { anchor: 'end', dx: -10, dy: -9, gras: true, col: C.s1 });
       cad.cotes('<span><em>Tangency portfolio</em> σ = ' + fr(sT, 2) + '%, μ = ' + fr(muT, 2) + '%</span><span><em>Sharpe ratio</em> (μ<sub>T</sub> − r<sub>f</sub>) / σ<sub>T</sub> = <b>' + fr(sh, 3) + '</b></span>');
       R.survol([{ nom: 'market line', f: cml, col: C.s1, fv: function (y) { return fr(y, 2) + '%'; } }, { nom: 'efficient frontier', f: muEff, col: C.s2, fv: function (y) { return fr(y, 2) + '%'; } }], { fx: function (x) { return 'σ = ' + fr(x, 1) + '%'; }, pas: 0.1 });
@@ -736,7 +736,7 @@
       cad.vider();
       var k0 = +sel, x0 = v.m, pt = function (a) { return Math.round(100 * a); };
       var R = Repere(cad.hote, { x0: 0, x1: 30, y0: p.y0, y1: p.y1, H: p.H || 420, xt: [0, 5, 10, 15, 20, 25, 30],
-        fx: function (t) { return t ? t + ' years' : '0'; }, fy: function (t) { return fr(t, 1) + '%'; },
+        fx: function (t) { return String(t); }, fy: function (t) { return fr(t, 1) + '%'; },
         lx: 'maturity (years)', ly: 'yield to maturity (%)', aria: p.aria });
       R.segment(x0, p.y0, x0, p.y1, { stroke: C.gris, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' });
       cs.forEach(function (c, k) { if (k !== k0) R.courbe(F[k], 1, 30, { stroke: COUL[k], 'stroke-width': 1.8, 'stroke-opacity': 0.75 }, 300); });
@@ -1521,7 +1521,7 @@
       { k: 'da', lab: 'Demand shock $Δα', min: -40, max: 40, step: 2, val: mode === 'choc' ? 24 : 0, f: function (x) { return signe(x, 0); } },
       { k: 'dg', lab: 'Supply shock $Δγ', min: -40, max: 40, step: 2, val: 0, f: function (x) { return signe(x, 0); } },
       { k: 'be', lab: 'Price sensitivity of demand $β', min: 1, max: 8, step: 0.5, val: 4, f: function (x) { return fr(x, 1); } },
-      { k: 'of', lab: 'Price sensitivity of supply $δ', min: 1, max: 8, step: 0.5, val: mode === 'choc' ? 6 : 3, f: function (x) { return fr(x, 1); } }
+      { k: 'de', lab: 'Price sensitivity of supply $δ', min: 1, max: 8, step: 0.5, val: mode === 'choc' ? 6 : 3, f: function (x) { return fr(x, 1); } }
     ];
     if (mode === 'cobweb') defs.push({ k: 'p0', lab: 'Initial-period price $p_{0}', min: 4, max: 44, step: 1, val: 34, f: function (x) { return fr(x, 0); } });
     var v = cad.curseurs(defs, dessiner);
@@ -1757,7 +1757,7 @@
   G.selectionAssurance = function (zone, p) {
     var cad = Cadre(zone), mode = p.mode || 'marche';
     cad.choix('Organisation', [['marche', 'Competitive market, single contract'], ['obligation', 'Compulsory insurance']], mode, function (x) { G.selectionAssurance(zone, Object.assign({}, p, { mode: x })); });
-    var eur = function (x) { return eu(fr(x, 0)) + ''; };
+    var eur = function (x) { return eurAvant(fr(x, 0)) + ''; };
     var v = cad.curseurs([
       { k: 'cb', lab: 'Expected cost of the worst risk $c̄ (€)', min: 1000, max: 4000, step: 100, val: 2000, f: function (x) { return fr(x, 0); } },
       { k: 'm', lab: 'Risk premium $m (€)', min: 0, max: 1500, step: 25, val: 400, f: function (x) { return fr(x, 0); } }
@@ -1835,8 +1835,8 @@
         cad.legende([{ nom: 'mechanical effect (gain)', col: C.s3 }, { nom: 'behavioural effect (loss)', col: C.s1 }]);
       }
       var gain = Mf(), perteC = Bf(v.tau);
-      var tx = '<span><em>Saez rate</em> ' + htmlMath('$τ^{*}') + ' = ' + htmlMath('1 / (1 + $ae$)') + ' = <b>' + fr(100 * ts, 1) + '%</b>; <em>maximum revenue</em> ' + eu(fr(rmax, 1)) + 'k per taxpayer</span>'
-        + '<span>At a rate of ' + fr(v.tau, 0) + '%, one more point yields ' + eu(fr(gain, 0)) + ' through the mechanical effect and costs ' + eu(fr(perteC, 0)) + ' through the behavioural effect</span>';
+      var tx = '<span><em>Saez rate</em> ' + htmlMath('$τ^{*}') + ' = ' + htmlMath('1 / (1 + $ae$)') + ' = <b>' + fr(100 * ts, 1) + '%</b>; <em>maximum revenue</em> ' + eurAvant(fr(rmax, 1)) + 'k per taxpayer</span>'
+        + '<span>At a rate of ' + fr(v.tau, 0) + '%, one more point yields ' + eurAvant(fr(gain, 0)) + ' through the mechanical effect and costs ' + eurAvant(fr(perteC, 0)) + ' through the behavioural effect</span>';
       var reg = t0 < ts - 0.005 ? 'At the rate examined, the mechanical effect prevails: raising the rate increases revenue. A state that gave zero weight to the marginal welfare of the richest should raise it to ' + fr(100 * ts, 1) + '%.'
         : (t0 > ts + 0.005 ? 'At the rate examined, the behavioural effect prevails: the rate is on the wrong side of the Laffer curve, and lowering it would increase revenue.' : 'The rate examined is close to the Saez rate: the two effects offset each other.');
       cad.cotes(tx + '<span class="gc-regime">' + reg + ' Local approximation with constant elasticity and Pareto parameter, top bracket threshold set at €200,000; the thicker the tail of the distribution (low' + htmlMath('$a') + '), the higher the optimal rate.</span>');
@@ -2175,7 +2175,7 @@
   G.asad = function (zone, p) {
     var cad = Cadre(zone), sc = p.sc || 'demand';
     cad.choix('Scenario', [['demand', 'Fiscal stimulus'], ['monnaie', 'Monetary expansion'], ['supply', 'Negative supply shock'], ['accommodates', 'Supply shock accommodated by demand']], sc, function (x) { G.asad(zone, Object.assign({}, p, { sc: x })); });
-    var dep = { demande: [4, 0, 25], monnaie: [0, 10, 25], offre: [0, 0, 32], accommode: [1.5, 0, 32] }[sc];
+    var dep = { demand: [4, 0, 25], monnaie: [0, 10, 25], supply: [0, 0, 32], accommodates: [1.5, 0, 32] }[sc];
     var v = cad.curseurs([
       { k: 'g', lab: 'Public expenditure, change $dG', min: -5, max: 5, step: 0.5, val: dep[0], f: function (x) { return signe(x, 1); } },
       { k: 'm', lab: 'Money supply, change $dM/M', min: -10, max: 10, step: 1, val: dep[1], f: function (x) { return signe(x, 0) + '%'; } },
@@ -2395,7 +2395,7 @@
   /* ---------- barème de l'impôt sur le revenu : taux moyen et taux marginal (5.3.1.2) ---------- */
   G.bareme = function (zone, p) {
     var cad = Cadre(zone), S = p.seuils, T = p.taux;
-    var eu = function (x) { return eu(fr(x, 0)) + ''; };
+    var eu = function (x) { return eurAvant(fr(x, 0)) + ''; };
     var v = cad.curseurs([
       { k: 'r', lab: 'Taxable income per share $R', min: 0, max: 200000, step: 500, val: 40000, f: eu },
       { k: 'd', lab: 'Increase in income $ΔR', min: 0, max: 50000, step: 500, val: 0, f: eu }
@@ -2445,7 +2445,7 @@
       cad.legende([{ nom: 'revenue', col: C.s1 }, { nom: 'revenue if the base did not react', col: C.pale, tirets: true }, { nom: 'revenue lost through the shrinking of the base', col: C.s3 }]);
       var x = t / 100, k = 1 - x * e / (1 - x);
       var tx = '<span><em>Revenue</em> <b>' + fr(rec(t), 1) + '</b> instead of ' + fr(t, 0) + ' with an unchanged base; <em>base</em> reduced by ' + fr(100 * (1 - Math.pow(1 - x, e)), 0) + '%</span>';
-      if (k > 1e-9) tx += '<span><em>Marginal cost of public funds</em> <b>' + eu(fr(1 / k, 2)) + '</b> per euro raised</span>';
+      if (k > 1e-9) tx += '<span><em>Marginal cost of public funds</em> <b>' + eurAvant(fr(1 / k, 2)) + '</b> per euro raised</span>';
       var reg = t < ts - 0.5 ? 'To the left of the peak, raising the rate still yields revenue, but each additional euro costs taxpayers more than it yields: public expenditure is justified only if its benefit exceeds this marginal cost.'
         : (t > ts + 0.5 ? 'To the right of the peak, the base shrinks so much that an increase in the rate reduces revenue: a cut in the rate would increase both revenue and taxpayers’ income.' : 'At the peak, an increase in the rate no longer yields anything, and the marginal cost of public funds tends to infinity.');
       cad.cotes(tx + '<span class="gc-regime">' + reg + ' Everything depends on elasticity: the more the base reacts, the further the peak shifts to the left, according to ' + htmlMath('$t^{*}$ = 1/(1 + $e$)') + '.</span>');
@@ -2529,7 +2529,7 @@
       var reg = 'GDP per capita ' + DE[choisi] + ' goes from ' + fr(r0, 0) + ' to ' + fr(r1, 0) + '% of that ' + DE[ref] + ': ' + (Math.abs(r1 - 100) < Math.abs(r0 - 100) - 0.5 ? 'the gap narrows, there is convergence over the period.' : (Math.abs(r1 - 100) > Math.abs(r0 - 100) + 0.5 ? 'the gap widens, there is divergence over the period.' : 'the gap hardly changes.'));
       if (g1 > 0.05) reg += ' At a rate of ' + fr(g1, 1) + '% per year, it doubles in ' + fr(Math.log(2) / Math.log(1 + g1 / 100), 0) + ' years.';
       cad.cotes(tx + '<span class="gc-regime">' + reg + ' On a logarithmic scale, the slope of the curve measures the growth rate; between two benchmark years, it is interpolated.</span>');
-      R.survol([{ nom: choisi, f: interp(s), col: C.s1, fv: function (y) { return fr(Math.pow(10, y), 0) + ' $'; } }, { nom: ref, f: interp(q), col: C.s2, fv: function (y) { return fr(Math.pow(10, y), 0) + ' $'; } }], { pas: 1, snap: function (x) { return AN.reduce(function (m, z) { return Math.abs(z - x) < Math.abs(m - x) ? z : m; }); }, fx: function (x) { return String(x); } });
+      R.survol([{ nom: choisi, f: interp(s), col: C.s1, fv: function (y) { return '$' + fr(Math.pow(10, y), 0); } }, { nom: ref, f: interp(q), col: C.s2, fv: function (y) { return '$' + fr(Math.pow(10, y), 0); } }], { pas: 1, snap: function (x) { return AN.reduce(function (m, z) { return Math.abs(z - x) < Math.abs(m - x) ? z : m; }); }, fx: function (x) { return String(x); } });
     }
     dessiner(); relancer(zone, dessiner);
   };
@@ -2587,7 +2587,7 @@
       var y4 = Ys[4], i4 = Is[4]; Ys = Ys.map(function (z) { return 100 * z / y4; }); Is = Is.map(function (z) { return 100 * z / i4; });
       var hi = Math.max(150, Math.ceil(Math.max.apply(null, Is.concat(Ys)) / 25) * 25), lo = Math.min(0, Math.floor(Math.min.apply(null, Is) / 25) * 25);
       var R = Repere(cad.hote, { x0: 0, x1: N, y0: lo, y1: hi, H: p.H || 380, lx: 'years', ly: 'indices, year 4 = 100', aria: 'Output and net investment when growth changes, according to the accelerator principle' });
-      R.segment(4.5, lo, 4.5, hi, { stroke: C.gris, 'stroke-width': 1.1, 'stroke-dasharray': '3 4' }, 'annot'); R.etiquette(4.5, hi, 'choc', { dx: 5, dy: 14, taille: 12, col: C.gris });
+      R.segment(4.5, lo, 4.5, hi, { stroke: C.gris, 'stroke-width': 1.1, 'stroke-dasharray': '3 4' }, 'annot'); R.etiquette(4.5, hi, 'shock', { dx: 5, dy: 14, taille: 12, col: C.gris });
       R.chemin(Ys.map(function (y, i) { return [i, y]; }), { stroke: C.s2, 'stroke-width': 2.6 });
       R.chemin(Is.map(function (y, i) { return [i, y]; }), { stroke: C.s1, 'stroke-width': 2.6 });
       Is.forEach(function (y, i) { R.point(i, y, C.s1, 3); });
@@ -2645,8 +2645,8 @@
     var cad = Cadre(zone), mode = p.mode || 'choix';
     cad.choix('Show', [['choix', 'The individual’s choice'], ['supply', 'Labour supply curve']], mode, function (x) { G.loisir(zone, Object.assign({}, p, { mode: x, w: v.w, R: v.R, s: v.s })); });
     var v = cad.curseurs([
-      { k: 'w', lab: 'Real hourly wage $w/p', min: 6, max: 45, step: 1, val: p.w || 25, f: function (x) { return eu(fr(x, 0)) + ''; } },
-      { k: 'R', lab: 'Non-wage income per day $R', min: 0, max: 150, step: 5, val: p.R || 0, f: function (x) { return eu(fr(x, 0)) + ''; } },
+      { k: 'w', lab: 'Real hourly wage $w/p', min: 6, max: 45, step: 1, val: p.w || 25, f: function (x) { return eurAvant(fr(x, 0)) + ''; } },
+      { k: 'R', lab: 'Non-wage income per day $R', min: 0, max: 150, step: 5, val: p.R || 0, f: function (x) { return eurAvant(fr(x, 0)) + ''; } },
       { k: 's', lab: 'Elasticity of substitution between consumption and leisure $σ', min: 0.3, max: 2, step: 0.1, val: p.s || 0.6, f: function (x) { return fr(x, 1); } }
     ], dessiner);
     var L0 = 16, W0 = 15;   // calage : à 15 € de l'heure et sans autre revenu, l'individu travaille 8 heures sur 16
@@ -2670,12 +2670,12 @@
         if (chg && Math.abs(v.w - W0) > 0.01) { R.point(S.l, S.c, C.s3, 5, true); R.etiquette(S.l, S.c, '$S', { dx: -8, dy: -7, anchor: 'end', taille: 13, col: C.s3 }); }
         R.guide(e1.l, e1.c, null, null, C.pale); R.point(e1.l, e1.c, C.s1, 6.5); R.etiquette(e1.l, e1.c, chg ? '$E_{1}' : '$E', { dx: 9, dy: -8, gras: true, taille: 13, col: C.s1 });
         cad.legende([{ nom: 'budget constraint', col: C.s2 }, { nom: 'indifference curve reached', col: C.s1 }].concat(chg ? [{ nom: 'starting situation (€15, with no other income)', col: C.pale, tirets: true }] : []));
-        R.survol([{ nom: 'consumption allowed', f: function (x) { return x <= L0 ? v.w * (L0 - x) + v.R : null; }, col: C.s2, fv: function (y) { return eu(fr(y, 0)) + ''; } }], { fx: function (x) { return fr(x, 1) + ' h of leisure, ' + fr(Math.max(0, L0 - x), 1) + ' h of work'; } });
+        R.survol([{ nom: 'consumption allowed', f: function (x) { return x <= L0 ? v.w * (L0 - x) + v.R : null; }, col: C.s2, fv: function (y) { return eurAvant(fr(y, 0)) + ''; } }], { fx: function (x) { return fr(x, 1) + ' h of leisure, ' + fr(Math.max(0, L0 - x), 1) + ' h of work'; } });
       } else {
         var h = function (w) { return opt(w, v.R, s).h; };
         R = Repere(cad.hote, { x0: 4, x1: 46, y0: 0, y1: 16, H: p.H || 400, lx: 'real hourly wage, in euros', ly: 'hours of labour supplied per day $h', aria: 'Individual labour supply curve according to the wage' });
         R.courbe(h, 4, 46, { stroke: C.s1, 'stroke-width': 2.8 }, 200); R.guide(v.w, h(v.w), null, null, C.pale); R.point(v.w, h(v.w), C.s1, 6.5); cad.legende([]);
-        R.survol([{ nom: 'hours supplied', f: h, col: C.s1, fv: function (y) { return fr(y, 1) + ' h'; } }], { fx: function (x) { return eu(fr(x, 0)) + ' per hour'; } });
+        R.survol([{ nom: 'hours supplied', f: h, col: C.s1, fv: function (y) { return fr(y, 1) + ' h'; } }], { fx: function (x) { return eurAvant(fr(x, 0)) + ' per hour'; } });
       }
       var sub = S.h - e0.h, rev = e1.h - S.h, tx = '<span><em>Labour supplied</em> <b>' + fr(e1.h, 1) + ' h</b> per day' + (chg ? ', against ' + fr(e0.h, 1) + ' h at the start' : '') + '</span>';
       if (chg) tx += '<span><em>Substitution effect</em> <b>' + signe(sub, 1) + ' h</b>; <em>income effect</em> <b>' + signe(rev, 1) + ' h</b></span>';
@@ -2693,9 +2693,9 @@
   G.monopsone = function (zone, p) {
     var cad = Cadre(zone);
     var v = cad.curseurs([
-      { k: 'm', lab: 'Hourly minimum wage', min: 6, max: 24, step: 0.5, val: 12, f: function (x) { return eu(fr(x, 1)) + ''; } },
+      { k: 'm', lab: 'Hourly minimum wage', min: 6, max: 24, step: 0.5, val: 12, f: function (x) { return eurAvant(fr(x, 1)) + ''; } },
       { k: 'b', lab: 'Slope of labour supply (employer’s power)', min: 0, max: 0.16, step: 0.01, val: 0.1, f: function (x) { return x < 0.005 ? 'zero (competition)' : fr(x, 2); } },
-      { k: 'A', lab: 'Productivity of the first employee', min: 20, max: 32, step: 1, val: 26, f: function (x) { return eu(fr(x, 0)) + ''; } }
+      { k: 'A', lab: 'Productivity of the first employee', min: 20, max: 32, step: 1, val: 26, f: function (x) { return eurAvant(fr(x, 0)) + ''; } }
     ], dessiner);
     function dessiner() {
       cad.vider();
@@ -2713,14 +2713,14 @@
       R.point(Le, we, C.gris, 5); R.etiquette(Le, we, '$C', { dx: 8, dy: 16, taille: 13, col: C.gris });
       R.guide(L, w, null, null, C.pale); R.point(L, w, C.s1, 6.5);
       cad.legende([{ nom: 'marginal productivity (labour demand)', col: C.s2 }, { nom: 'labour supply', col: C.s3 }].concat(b > 0.005 ? [{ nom: 'marginal cost of hiring', col: C.s3, tirets: true }] : []));
-      var tx = '<span><em>Employment</em> <b>' + fr(L, 0) + '</b>, against ' + fr(Lm, 0) + ' without a minimum wage and ' + fr(Le, 0) + ' under competition</span><span><em>Wage</em> <b>' + eu(fr(w, 1)) + '</b>; <em>marginal productivity</em> ' + eu(fr(P(L), 1)) + '</span>';
+      var tx = '<span><em>Employment</em> <b>' + fr(L, 0) + '</b>, against ' + fr(Lm, 0) + ' without a minimum wage and ' + fr(Le, 0) + ' under competition</span><span><em>Wage</em> <b>' + eurAvant(fr(w, 1)) + '</b>; <em>marginal productivity</em> ' + eurAvant(fr(P(L), 1)) + '</span>';
       var reg;
       if (b < 0.005) reg = m <= we + 1e-9 ? 'The employer has no market power: it pays the competitive wage, which is above the minimum, and the minimum wage has no effect.' : 'Without employer market power, any minimum wage above the competitive wage destroys jobs.';
       else if (m <= wm) reg = 'The minimum wage is lower than the wage already paid by the employer: it has no effect. The employer hires little (point M) because each hire obliges it to raise all wages.';
       else if (m <= we) reg = 'The minimum wage raises both the wage and employment: the employer can no longer push the wage down, and hiring one more employee no longer makes the others more expensive. The effect is at its maximum at the competitive wage (point C).';
       else reg = L >= Lm ? 'The minimum wage exceeds the competitive wage: employment falls relative to its maximum, but remains at least equal to its level without a minimum wage.' : 'The minimum wage is too high in relation to productivity: employment falls below its level without a minimum wage.';
       cad.cotes(tx + '<span class="gc-regime">' + reg + ' Illustrative values: the actual effect depends on employers’ market power and on the starting level of the minimum wage.</span>');
-      R.survol([{ nom: 'marginal productivity', f: P, col: C.s2, fv: function (y) { return eu(fr(y, 1)) + ''; } }, { nom: 'supply wage', f: O, col: C.s3, fv: function (y) { return eu(fr(y, 1)) + ''; } }], { pas: 1, fx: function (x) { return fr(x, 0) + ' employees'; } });
+      R.survol([{ nom: 'marginal productivity', f: P, col: C.s2, fv: function (y) { return eurAvant(fr(y, 1)) + ''; } }, { nom: 'supply wage', f: O, col: C.s3, fv: function (y) { return eurAvant(fr(y, 1)) + ''; } }], { pas: 1, fx: function (x) { return fr(x, 0) + ' employees'; } });
     }
     dessiner(); relancer(zone, dessiner);
   };
@@ -3052,9 +3052,9 @@
   G.sanction = function (zone, p) {
     var cad = Cadre(zone);
     var v = cad.curseurs([
-      { k: 's', lab: 'Expected sanction targeted $pf', min: 5, max: 60, step: 0.5, val: 13.5, f: function (x) { return eu(fr(x, 2)) + ''; } },
+      { k: 's', lab: 'Expected sanction targeted $pf', min: 5, max: 60, step: 0.5, val: 13.5, f: function (x) { return eurAvant(fr(x, 2)) + ''; } },
       { k: 'p', lab: 'Probability of being punished $p', min: 0.5, max: 20, step: 0.5, val: 10, f: function (x) { return fr(x, 1) + '%'; } },
-      { k: 'm', lab: 'Maximum fine $f_{max}', min: 200, max: 2000, step: 50, val: 1350, f: function (x) { return eu(fr(x, 0)) + ''; } }
+      { k: 'm', lab: 'Maximum fine $f_{max}', min: 200, max: 2000, step: 50, val: 1350, f: function (x) { return eurAvant(fr(x, 0)) + ''; } }
     ], dessiner);
     function dessiner() {
       cad.vider();
@@ -3062,14 +3062,14 @@
       var R = Repere(cad.hote, { x0: 0, x1: 20, y0: 0, y1: 2100, H: p.H || 390, lx: 'probability of being punished, in %', ly: 'amount of the fine, in euros', aria: 'Combinations of probability and fine giving the same expected sanction in Becker' });
       R.aire(function () { return 2100; }, function () { return v.m; }, 0, 20, C.pale, 0.16); R.segment(0, v.m, 20, v.m, { stroke: C.gris, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }); R.etiquette(20, v.m, 'maximum fine', { anchor: 'end', dy: -7, taille: 12, col: C.gris });
       R.courbe(iso, 0.2, 20, { stroke: C.s2, 'stroke-width': 2.6 }, 400);
-      if (f <= 2100) { R.guide(v.p, f, null, null, C.pale); R.point(v.p, f, C.s1, 6.5); R.etiquette(v.p, f, eu(fr(f, 0)) + '', { dx: 9, dy: -8, taille: 12.5, col: C.s1, gras: true }); }
+      if (f <= 2100) { R.guide(v.p, f, null, null, C.pale); R.point(v.p, f, C.s1, 6.5); R.etiquette(v.p, f, eurAvant(fr(f, 0)) + '', { dx: 9, dy: -8, taille: 12.5, col: C.s1, gras: true }); }
       if (po <= 20) { R.point(po, v.m, C.s3, 6); R.etiquette(po, v.m, 'Becker’s optimum', { dx: 9, dy: 17, taille: 12, col: C.s3 }); }
       cad.legende([{ nom: 'same expected sanction, hence same deterrence', col: C.s2 }, { nom: 'chosen policy', col: C.s1 }, { nom: 'least costly policy', col: C.s3 }]);
-      var tx = '<span><em>Fine required</em> <b>' + eu(fr(f, 0)) + '</b></span><span><em>Checks relative to the optimum</em> <b>' + fr(v.p / po, 1) + ' times</b> as many</span>';
-      if (v.p < po) tx = '<span><em>Fine required</em> <b>' + eu(fr(f, 0)) + '</b></span>';
+      var tx = '<span><em>Fine required</em> <b>' + eurAvant(fr(f, 0)) + '</b></span><span><em>Checks relative to the optimum</em> <b>' + fr(v.p / po, 1) + ' times</b> as many</span>';
+      if (v.p < po) tx = '<span><em>Fine required</em> <b>' + eurAvant(fr(f, 0)) + '</b></span>';
       var reg = !possible ? 'This fine exceeds the applicable maximum: the deterrence sought requires more frequent checks, at least a ' + fr(po, 1) + '% chance of being punished.' : (Math.abs(v.p - po) < 0.3 ? 'The fine is at its maximum and checks are reduced to a minimum: this is the least costly policy for this level of deterrence.' : 'The same deterrence can be obtained with fewer checks and a higher fine: by moving up the curve to the maximum, the state saves on checks without changing the number of offences.');
       cad.cotes(tx + '<span class="gc-regime">' + reg + ' The reasoning assumes risk-neutral, well-informed individuals, and a fine with no social cost.</span>');
-      R.survol([{ nom: 'fine', f: function (x) { return x < 0.6 ? null : iso(x); }, col: C.s2, fv: function (y) { return eu(fr(y, 0)) + ''; } }], { fx: function (x) { return 'probability ' + fr(x, 1) + '%'; } });
+      R.survol([{ nom: 'fine', f: function (x) { return x < 0.6 ? null : iso(x); }, col: C.s2, fv: function (y) { return eurAvant(fr(y, 0)) + ''; } }], { fx: function (x) { return 'probability ' + fr(x, 1) + '%'; } });
     }
     dessiner(); relancer(zone, dessiner);
   };
@@ -3081,7 +3081,7 @@
     var defs = mode === 'mco'
       ? [{ k: 'b', lab: 'Propensity to consume in the population $b', min: 0, max: 1, step: 0.05, val: 0.7, f: function (x) { return fr(x, 2); } }, { k: 's', lab: 'Dispersion of the disturbance $u', min: 1, max: 20, step: 1, val: 8, f: function (x) { return fr(x, 0); } }]
       : [{ k: 'g', lab: 'Influence of the common cause', min: 0, max: 3, step: 0.1, val: 2, f: function (x) { return fr(x, 1); } }, { k: 'b', lab: 'True effect of $x$ on $y', min: -1, max: 1, step: 0.1, val: 0, f: function (x) { return signe(x, 1); } }];
-    defs.push({ k: 'n', lab: 'Number of observations $n', min: 10, max: 200, step: 10, val: mode === 'mco' ? 60 : 150, f: function (x) { return fr(x, 0); } }, { k: 'e', lab: 'Sample drawn', min: 1, max: 50, step: 1, val: mode === 'mco' ? 1 : 2, f: function (x) { return 'n°\u00a0' + x; } });
+    defs.push({ k: 'n', lab: 'Number of observations $n', min: 10, max: 200, step: 10, val: mode === 'mco' ? 60 : 150, f: function (x) { return fr(x, 0); } }, { k: 'e', lab: 'Sample drawn', min: 1, max: 50, step: 1, val: mode === 'mco' ? 1 : 2, f: function (x) { return 'no. ' + x; } });
     var v = cad.curseurs(defs, dessiner);
     function dessiner() {
       cad.vider();
@@ -3267,7 +3267,7 @@
   G.perspectives = function (zone, p) {
     var cad = Cadre(zone), mode = p.mode || 'valeur';
     cad.choix('Show', [['valeur', 'Value function'], ['weight', 'Probability weighting']], mode, function (x) { G.perspectives(zone, { mode: x }); });
-    var v = cad.curseurs(mode === 'valeur' ? [{ k: 'a', lab: 'Diminishing sensitivity $α', min: 0.3, max: 1, step: 0.01, val: 0.88, f: function (x) { return fr(x, 2); } }, { k: 'l', lab: 'Loss aversion $λ', min: 1, max: 4, step: 0.05, val: 2.25, f: function (x) { return fr(x, 2); } }, { k: 'x', lab: 'Amount at stake', min: 10, max: 100, step: 5, val: 60, f: function (x) { return eu(fr(x, 0)) + ''; } }]
+    var v = cad.curseurs(mode === 'valeur' ? [{ k: 'a', lab: 'Diminishing sensitivity $α', min: 0.3, max: 1, step: 0.01, val: 0.88, f: function (x) { return fr(x, 2); } }, { k: 'l', lab: 'Loss aversion $λ', min: 1, max: 4, step: 0.05, val: 2.25, f: function (x) { return fr(x, 2); } }, { k: 'x', lab: 'Amount at stake', min: 10, max: 100, step: 5, val: 60, f: function (x) { return eurAvant(fr(x, 0)) + ''; } }]
       : [{ k: 'g', lab: 'Distortion of probabilities $γ', min: 0.3, max: 1, step: 0.01, val: 0.61, f: function (x) { return fr(x, 2); } }, { k: 'q', lab: 'Objective probability $p', min: 1, max: 99, step: 1, val: 5, f: function (x) { return fr(x, 0) + '%'; } }], dessiner);
     function dessiner() {
       cad.vider(); var R, tx, reg;
@@ -3279,9 +3279,9 @@
         R.point(v.x, f(v.x), C.s2, 6); R.point(-v.x, f(-v.x), C.s1, 6); R.segment(v.x, 0, v.x, f(v.x), { stroke: C.s2, 'stroke-width': 1.2, 'stroke-dasharray': '3 4' }); R.segment(-v.x, 0, -v.x, f(-v.x), { stroke: C.s1, 'stroke-width': 1.2, 'stroke-dasharray': '3 4' });
         cad.legende([{ nom: 'gains', col: C.s2 }, { nom: 'losses', col: C.s1 }, { nom: 'value equal to the amount', col: C.gris, tirets: true }]);
         var gmin = Math.pow(v.l, 1 / v.a) * v.x;
-        tx = '<span><em>Gain of ' + eu(fr(v.x, 0)) + '</em> ' + signe(f(v.x), 0) + '</span><span><em>Loss of ' + eu(fr(v.x, 0)) + '</em> <b>' + signe(f(-v.x), 0) + '</b></span><span><em>Coin-toss bet accepted</em> if the gain reaches <b>' + eu(fr(gmin, 0)) + '</b> for a loss of ' + eu(fr(v.x, 0)) + '</span>';
+        tx = '<span><em>Gain of ' + eurAvant(fr(v.x, 0)) + '</em> ' + signe(f(v.x), 0) + '</span><span><em>Loss of ' + eurAvant(fr(v.x, 0)) + '</em> <b>' + signe(f(-v.x), 0) + '</b></span><span><em>Coin-toss bet accepted</em> if the gain reaches <b>' + eurAvant(fr(gmin, 0)) + '</b> for a loss of ' + eurAvant(fr(v.x, 0)) + '</span>';
         reg = (v.l < 1.03 ? 'Without loss aversion, gains and losses of the same amount offset each other.' : 'The curve is steeper on the side of losses: losing a sum hurts ' + fr(v.l, 2) + ' times as much as gaining it satisfies.') + (v.a < 0.99 ? ' Concave for gains and convex for losses, it makes people cautious in the face of gains and risk-seeking in the face of losses.' : '');
-        R.survol([{ nom: 'perceived value', f: f, col: C.s1, fv: function (y) { return signe(y, 0); } }], { fx: function (x) { return eu(signe(x, 0)) + ''; } });
+        R.survol([{ nom: 'perceived value', f: f, col: C.s1, fv: function (y) { return signe(y, 0); } }], { fx: function (x) { return eurAvant(signe(x, 0)) + ''; } });
       } else {
         var w = function (x) { x /= 100; if (x <= 0) return 0; if (x >= 1) return 100; var a = Math.pow(x, v.g); return 100 * a / Math.pow(a + Math.pow(1 - x, v.g), 1 / v.g); }, lo = 1, hi = 99, i, mm;
         for (i = 0; i < 50; i++) { mm = (lo + hi) / 2; if (w(mm) > mm) lo = mm; else hi = mm; }
@@ -3594,9 +3594,9 @@
       }
       cad.legende([{ nom: 'payment received', col: C.s3 }, { nom: 'its present value', col: C.s1 }]);
       var inf = v.r > v.g + 0.01 ? 100 / ((v.r - v.g) / 100) : null, tot = 0; for (t = 1; t <= v.n; t++) tot += no(t);
-      cad.cotes(bloc('Total paid', eu(fr(tot, 0)) + '') + bloc('Present value', eu(fr(S, 0)) + '') + (inf ? bloc('Perpetuity', eu(fr(inf, 0)) + '', ', that is, the payment divided by the difference between the two rates') : '')
+      cad.cotes(bloc('Total paid', eurAvant(fr(tot, 0)) + '') + bloc('Present value', eurAvant(fr(S, 0)) + '') + (inf ? bloc('Perpetuity', eurAvant(fr(inf, 0)) + '', ', that is, the payment divided by the difference between the two rates') : '')
         + regime(q >= 1 ? 'The payment grows at least as fast as the discount rate: the series does not converge and a perpetuity would not have a finite value.' : 'The present values form a geometric sequence with common ratio ' + fr(q, 3) + ', whose sum is finite. The first ' + v.n + ' years represent ' + pc(100 * S / inf, 0) + ' of the value of a perpetuity: the distant future counts for little, all the less so the higher the rate.'));
-      R.survol([{ nom: 'payment', f: function (x) { return no(Math.max(1, Math.round(x))); }, col: C.s3, fv: function (y) { return eu(fr(y, 0)) + ''; } }, { nom: 'present value', f: function (x) { return va(Math.max(1, Math.round(x))); }, col: C.s1, fv: function (y) { return eu(fr(y, 1)) + ''; } }], { pas: 1, fx: function (x) { return 'year ' + Math.max(1, Math.round(x)); } });
+      R.survol([{ nom: 'payment', f: function (x) { return no(Math.max(1, Math.round(x))); }, col: C.s3, fv: function (y) { return eurAvant(fr(y, 0)) + ''; } }, { nom: 'present value', f: function (x) { return va(Math.max(1, Math.round(x))); }, col: C.s1, fv: function (y) { return eurAvant(fr(y, 1)) + ''; } }], { pas: 1, fx: function (x) { return 'year ' + Math.max(1, Math.round(x)); } });
     }
     dessiner(); relancer(zone, dessiner);
   };
@@ -3682,9 +3682,9 @@
       R.aire(f, function () { return ps; }, 0, v.q, C.s1, 0.2); R.segment(0, ps, v.q, ps, { stroke: C.encre, 'stroke-width': 1.4 }); R.courbe(f, 0, 10, { stroke: C.s1, 'stroke-width': 2.8 }); R.guide(v.q, ps, '$q^{*}', '$p^{*}'); R.point(v.q, ps, C.encre, 5);
       cad.legende([{ nom: 'demand', col: C.s1 }, { nom: 'rectangles', col: C.s2 }]);
       var I = F(v.q);
-      cad.cotes(bloc('Sum of the rectangles', eu(fr(S, 1)) + '') + bloc('Integral', eu(fr(I, 1)) + '') + bloc('Consumer surplus', eu(fr(I - ps * v.q, 1)) + '', ', the area between the curve and the price')
+      cad.cotes(bloc('Sum of the rectangles', eurAvant(fr(S, 1)) + '') + bloc('Integral', eurAvant(fr(I, 1)) + '') + bloc('Consumer surplus', eurAvant(fr(I - ps * v.q, 1)) + '', ', the area between the curve and the price')
         + regime('The rectangles, placed below the curve, underestimate the area by ' + pc(100 * (I - S) / I, 1) + '. The gap tends to zero as their number increases: this limit is the integral. Here it measures what buyers were willing to pay; subtracting the expenditure gives their surplus. Illustrative demand.'));
-      R.survol([{ nom: 'demand price', f: f, col: C.s1, fv: function (y) { return eu(fr(y, 1)) + ''; } }], { fx: function (x) { return fr(x, 1) + ' units' + (x !== 1 ? 's' : ''); } });
+      R.survol([{ nom: 'demand price', f: f, col: C.s1, fv: function (y) { return eurAvant(fr(y, 1)) + ''; } }], { fx: function (x) { return fr(x, 1) + ' units' + (x !== 1 ? 's' : ''); } });
     }
     dessiner(); relancer(zone, dessiner);
   };
@@ -3744,7 +3744,7 @@
   /* ---------- moyenne, médiane et valeur extrême (1.4.3.1) ---------- */
   G.extreme = function (zone, p) {
     var cad = Cadre(zone);
-    var v = cad.curseurs([{ k: 'm', lab: 'Manager’s monthly salary', min: 2000, max: 30000, step: 500, val: 12000, f: function (x) { return eu(fr(x, 0)) + ''; } }, { k: 'h', lab: 'Increase granted to the other eight', min: 0, max: 500, step: 25, val: 0, f: function (x) { return eu(fr(x, 0)) + ''; } }], dessiner);
+    var v = cad.curseurs([{ k: 'm', lab: 'Manager’s monthly salary', min: 2000, max: 30000, step: 500, val: 12000, f: function (x) { return eurAvant(fr(x, 0)) + ''; } }, { k: 'h', lab: 'Increase granted to the other eight', min: 0, max: 500, step: 25, val: 0, f: function (x) { return eurAvant(fr(x, 0)) + ''; } }], dessiner);
     function dessiner() {
       cad.vider();
       var S = [1600, 1700, 1800, 1900, 2100, 2300, 2500, 2900].map(function (x) { return x + v.h; }).concat([v.m]).sort(function (a, b) { return a - b; }), n = S.length, moy = S.reduce(function (a, b) { return a + b; }, 0) / n, med = S[4], et = Math.sqrt(S.reduce(function (a, b) { return a + (b - moy) * (b - moy); }, 0) / n), q1 = S[2], q3 = S[6], hi = Math.max(6000, Math.ceil(v.m / 2000) * 2000 + 1000);
@@ -3756,7 +3756,7 @@
       R.segment(med, 0, med, 7.2, { stroke: C.s2, 'stroke-width': 2.6 }); R.segment(moy, 0, moy, 8.8, { stroke: C.s1, 'stroke-width': 2.6 });
       R.etiquette(med, 7.2, 'median ' + fr(med, 0), { dy: -6, col: C.s2, gras: true, anchor: 'middle' }); R.etiquette(moy, 8.8, 'mean ' + fr(moy, 0), { dy: -6, col: C.s1, gras: true, anchor: 'middle' });
       cad.legende([{ nom: 'medium', col: C.s1 }, { nom: 'median and quartiles', col: C.s2 }, { nom: 'manager', col: C.s3 }]);
-      cad.cotes(bloc('Mean', eu(fr(moy, 0)) + '') + bloc('Median', eu(fr(med, 0)) + '') + bloc('Standard deviation', eu(fr(et, 0)) + '') + bloc('Interquartile range', eu(fr(q3 - q1, 0)) + '') + bloc('Employees below the mean', S.filter(function (x) { return x < moy; }).length + ' out of 9')
+      cad.cotes(bloc('Mean', eurAvant(fr(moy, 0)) + '') + bloc('Median', eurAvant(fr(med, 0)) + '') + bloc('Standard deviation', eurAvant(fr(et, 0)) + '') + bloc('Interquartile range', eurAvant(fr(q3 - q1, 0)) + '') + bloc('Employees below the mean', S.filter(function (x) { return x < moy; }).length + ' out of 9')
         + regime('A single high salary shifts the mean and the standard deviation, without changing the median or the interquartile range. The median therefore better describes the ordinary employee, while the mean makes it possible to find the total wage bill. A mean clearly above the median signals a distribution stretched upwards, like those of income or wealth. Illustrative wages.'));
     }
     dessiner(); relancer(zone, dessiner);
@@ -3790,10 +3790,10 @@
     var cad = Cadre(zone), loi = p.loi || 'binomial', e0 = function (x) { return fr(x, 0); }, e1 = function (x) { return fr(x, 1); }, e2 = function (x) { return fr(x, 2); };
     cad.choix('Distribution', [['binomial', 'Binomial'], ['poisson', 'Poisson'], ['uniforme', 'Uniform'], ['normal', 'Normal'], ['exponentielle', 'Exponential']], loi, function (x) { G.lois(zone, { loi: x }); });
     var v = cad.curseurs({
-      binomiale: [{ k: 'n', lab: 'Number of trials $n', min: 1, max: 30, step: 1, val: 10, f: e0 }, { k: 'p', lab: 'Probability of success $p', min: 0.05, max: 0.95, step: 0.05, val: 0.3, f: e2 }],
+      binomial: [{ k: 'n', lab: 'Number of trials $n', min: 1, max: 30, step: 1, val: 10, f: e0 }, { k: 'p', lab: 'Probability of success $p', min: 0.05, max: 0.95, step: 0.05, val: 0.3, f: e2 }],
       poisson: [{ k: 'l', lab: 'Average number of events $λ', min: 0.5, max: 15, step: 0.5, val: 3, f: e1 }],
       uniforme: [{ k: 'a', lab: 'Lower bound $a', min: 0, max: 5, step: 0.5, val: 2, f: e1 }, { k: 'c', lab: 'Width of the interval $b$ − $a', min: 1, max: 10, step: 0.5, val: 6, f: e1 }],
-      normale: [{ k: 'm', lab: 'Expected value $μ', min: -5, max: 5, step: 0.5, val: 0, f: e1 }, { k: 's', lab: 'Standard deviation $σ', min: 0.5, max: 4, step: 0.1, val: 1.5, f: e1 }],
+      normal: [{ k: 'm', lab: 'Expected value $μ', min: -5, max: 5, step: 0.5, val: 0, f: e1 }, { k: 's', lab: 'Standard deviation $σ', min: 0.5, max: 4, step: 0.1, val: 1.5, f: e1 }],
       exponentielle: [{ k: 'l', lab: 'Parameter $λ', min: 0.1, max: 2, step: 0.1, val: 0.5, f: e1 }]
     }[loi], dessiner);
     function dessiner() {
@@ -3851,7 +3851,7 @@
   G.tcl = function (zone, p) {
     var cad = Cadre(zone), loi = p.loi || 'expo', NOMS = { expo: 'Exponential', unif: 'Uniform', bern: 'Biased coin (10% success)' };
     cad.choix('Distribution of each observation', [['expo', NOMS.expo], ['unif', NOMS.unif], ['bern', NOMS.bern]], loi, function (x) { G.tcl(zone, { loi: x }); });
-    var v = cad.curseurs([{ k: 'n', lab: 'Sample size $n', min: 1, max: 100, step: 1, val: 5, f: function (x) { return fr(x, 0); } }, { k: 'e', lab: 'Series of draws', min: 1, max: 20, step: 1, val: 1, f: function (x) { return 'n°\u00a0' + x; } }], dessiner);
+    var v = cad.curseurs([{ k: 'n', lab: 'Sample size $n', min: 1, max: 100, step: 1, val: 5, f: function (x) { return fr(x, 0); } }, { k: 'e', lab: 'Series of draws', min: 1, max: 20, step: 1, val: 1, f: function (x) { return 'no. ' + x; } }], dessiner);
     function dessiner() {
       cad.vider();
       var h = hasard(v.e * 131 + 7), M = 3000, n = v.n, tir = loi === 'expo' ? function () { return -Math.log(1 - h.u()) - 1; } : (loi === 'unif' ? function () { return (h.u() - 0.5) * Math.sqrt(12); } : function () { return ((h.u() < 0.1 ? 1 : 0) - 0.1) / 0.3; });
@@ -3873,7 +3873,7 @@
     var cad = Cadre(zone), Z = { 80: 1.282, 90: 1.645, 95: 1.96, 99: 2.576 }, niv = [80, 90, 95, 99];
     var v = cad.curseurs([
       { k: 'n', lab: 'Size of each sample $n', min: 10, max: 400, step: 10, val: 50, f: function (x) { return fr(x, 0); } },
-      { k: 'c', lab: 'Confidence level', min: 0, max: 3, step: 1, val: 2, f: function (x) { return niv[x] + '%'; } }, { k: 'e', lab: 'Series of draws', min: 1, max: 30, step: 1, val: 1, f: function (x) { return 'n°\u00a0' + x; } }
+      { k: 'c', lab: 'Confidence level', min: 0, max: 3, step: 1, val: 2, f: function (x) { return niv[x] + '%'; } }, { k: 'e', lab: 'Series of draws', min: 1, max: 30, step: 1, val: 1, f: function (x) { return 'no. ' + x; } }
     ], dessiner);
     function dessiner() {
       cad.vider();
@@ -3881,7 +3881,7 @@
       R.segment(MU, 0, MU, K + 1, { stroke: C.encre, 'stroke-width': 1.8 });
       for (i = 1; i <= K; i++) { var m = MU + SI / Math.sqrt(v.n) * h.n(), d = z * SI / Math.sqrt(v.n), bon = Math.abs(m - MU) <= d; if (bon) ok++; R.segment(m - d, i, m + d, i, { stroke: bon ? C.s2 : C.s1, 'stroke-width': bon ? 2 : 3 }); R.point(m, i, bon ? C.s2 : C.s1, 2.8); }
       cad.legende([{ nom: 'interval that contains the true mean', col: C.s2 }, { nom: 'interval that misses it', col: C.s1 }]);
-      cad.cotes(bloc('Correct intervals', ok + ' of ' + K, ', against ' + fr(K * niv[v.c] / 100, 0) + ' expected on average') + bloc('Margin of error', '± ' + eu(fr(z * SI / Math.sqrt(v.n), 0)) + '')
+      cad.cotes(bloc('Correct intervals', ok + ' of ' + K, ', against ' + fr(K * niv[v.c] / 100, 0) + ' expected on average') + bloc('Margin of error', '± ' + eurAvant(fr(z * SI / Math.sqrt(v.n), 0)) + '')
         + regime('Each line is a different poll, conducted in the same population, whose average wage is €2,100. The confidence level concerns the method: over a large number of polls, ' + niv[v.c] + '% of the intervals contain the true value. We do not know whether the one that we have calculated is among them. Halving the margin requires four times as many observations. Simulated data, known standard deviation of €600.'));
     }
     dessiner(); relancer(zone, dessiner);
@@ -3912,7 +3912,7 @@
   };
 
   /* ====================== chapitre 2, lot 2 (22 décembre 2026) ====================== */
-  function euro(x, d) { return eu(fr(x, d === undefined ? 0 : d)) + ''; }
+  function euro(x, d) { return eurAvant(fr(x, d === undefined ? 0 : d)) + ''; }
 
   /* ---------- faire ou faire faire : coûts de transaction (2.1.1.1) ---------- */
   G.gouvernance = function (zone, p) {
@@ -3977,7 +3977,7 @@
       R.point(v.n, 0, C.s1, 5);
       cad.legende([{ nom: 'membership', col: C.s2 }, { nom: 'fulfilled expectations', col: C.gris, tirets: true }, { nom: 'path', col: C.s1 }]);
       var ok = lo !== null && v.n / 100 >= lo;
-      cad.cotes((lo !== null ? '<span><em>Critical mass</em> <b>' + fr(100 * lo, 0) + '%</b></span><span><em>Revenue at the high equilibrium</em> <b>' + eu(fr(v.p * hi, 1)) + '</b> per potential user</span>' : '') + '<span><em>Outcome</em> <b>' + (ok ? fr(100 * hi, 0) + '%' : '0%') + '</b></span>'
+      cad.cotes((lo !== null ? '<span><em>Critical mass</em> <b>' + fr(100 * lo, 0) + '%</b></span><span><em>Revenue at the high equilibrium</em> <b>' + eurAvant(fr(v.p * hi, 1)) + '</b> per potential user</span>' : '') + '<span><em>Outcome</em> <b>' + (ok ? fr(100 * hi, 0) + '%' : '0%') + '</b></span>'
         + '<span class="gc-regime">' + (lo === null ? 'The price exceeds a quarter of the strength of the network: no size can be sustained and the platform disappears, whatever its start.' : (ok ? 'The start exceeds critical mass: each arrival attracts others until the high equilibrium.' : 'The start is below critical mass: the first members find few people, leave again, and the network empties.') + ' Lowering the price reduces the threshold to be crossed. This is why platforms often offer free access to their first users, before charging for it. Illustrative model.') + '</span>');
     }
     dessiner(); relancer(zone, dessiner);
@@ -4062,7 +4062,7 @@
         el('text', { x: x + w / 2, y: R.Y(l[1]) + 18, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: k === 2 ? C.encre : '#FFFFFF' }, R.svg).textContent = fr(l[1], 0); R.etiquette(k + 0.5, 0, l[0], { dy: 18, anchor: 'middle', gras: true, fond: false });
       });
       el('line', { x1: R.X(0), x2: R.X(3), y1: R.Y(CA), y2: R.Y(CA), stroke: C.encre, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }, R.svg);
-      cad.legende([{ nom: 'cost of sales', col: C.s1 }, { nom: 'closing stock', col: C.s2 }, { nom: 'turnover, ' + eu(fr(CA, 0)) + '', col: C.encre, tirets: true }]);
+      cad.legende([{ nom: 'cost of sales', col: C.s1 }, { nom: 'closing stock', col: C.s2 }, { nom: 'turnover, ' + eurAvant(fr(CA, 0)) + '', col: C.encre, tirets: true }]);
       cad.cotes('<span><em>FIFO margin</em> <b>' + euro(CA - cp) + '</b></span><span><em>WAC margin</em> <b>' + euro(CA - cc) + '</b></span><span><em>Margin at replacement cost</em> <b>' + euro(CA - der * v.q) + '</b></span>'
         + '<span class="gc-regime">' + (Math.abs(v.g) < 0.5 ? 'With stable prices, the two methods give the same result.' : (v.g > 0 ? 'Prices are rising: the first-in, first-out method charges the oldest, and therefore cheapest, purchases to sales. It shows the highest margin and closing stock. Part of this margin will have to be spent on rebuilding the stock at the new price.' : 'Prices are falling: the first-in, first-out method charges the oldest, and therefore most expensive, purchases to sales, and shows the lowest margin.')) + ' Four deliveries of 100 units, the first at €10, resold at €15.</span>');
     }
@@ -4073,8 +4073,8 @@
   G.seuil = function (zone, p) {
     var cad = Cadre(zone);
     var v = cad.curseurs([
-      { k: 'f', lab: 'Annual fixed costs', min: 0, max: 600, step: 10, val: 300, f: function (x) { return eu(fr(x, 0)) + 'k'; } }, { k: 'm', lab: 'Contribution margin ratio', min: 10, max: 90, step: 1, val: 40, f: function (x) { return fr(x, 0) + '%'; } },
-      { k: 'c', lab: 'Turnover', min: 50, max: 1500, step: 10, val: 1000, f: function (x) { return eu(fr(x, 0)) + 'k'; } }
+      { k: 'f', lab: 'Annual fixed costs', min: 0, max: 600, step: 10, val: 300, f: function (x) { return eurAvant(fr(x, 0)) + 'k'; } }, { k: 'm', lab: 'Contribution margin ratio', min: 10, max: 90, step: 1, val: 40, f: function (x) { return fr(x, 0) + '%'; } },
+      { k: 'c', lab: 'Turnover', min: 50, max: 1500, step: 10, val: 1000, f: function (x) { return eurAvant(fr(x, 0)) + 'k'; } }
     ], dessiner);
     function dessiner() {
       cad.vider();
@@ -4085,9 +4085,9 @@
       R.segment(v.c, ch(v.c), v.c, v.c, { stroke: r >= 0 ? C.s2 : C.s1, 'stroke-width': 5 });
       cad.legende([{ nom: 'turnover', col: C.s2 }, { nom: 'total costs', col: C.s1 }, { nom: 'fixed costs', col: C.gris, tirets: true }]);
       var lev = Math.abs(r) > 0.5 ? m * v.c / r : null, jour = Math.round(360 * sr / v.c);
-      cad.cotes('<span><em>Break-even point</em> <b>' + eu(fr(sr, 0)) + 'k</b></span><span><em>Profit</em> <b>' + eu(signe(r, 0)) + 'k</b></span>' + (r > 0.5 ? '<span><em>Break-even date</em> <b>day ' + jour + '</b> of 360</span><span><em>Safety margin</em> <b>' + fr(100 * (v.c - sr) / v.c, 0) + '%</b></span><span><em>Operating leverage</em> <b>' + fr(lev, 1) + '</b></span>' : '')
+      cad.cotes('<span><em>Break-even point</em> <b>' + eurAvant(fr(sr, 0)) + 'k</b></span><span><em>Profit</em> <b>' + eurAvant(signe(r, 0)) + 'k</b></span>' + (r > 0.5 ? '<span><em>Break-even date</em> <b>day ' + jour + '</b> of 360</span><span><em>Safety margin</em> <b>' + fr(100 * (v.c - sr) / v.c, 0) + '%</b></span><span><em>Operating leverage</em> <b>' + fr(lev, 1) + '</b></span>' : '')
         + '<span class="gc-regime">' + (r > 0.5 ? 'If sales increase by 1%, profit increases by ' + fr(lev, 1) + '%, and it falls by as much if they decline. A firm with high fixed costs earns a great deal above the break-even point and quickly loses below it.' : 'Sales do not cover fixed costs. The firm must sell more, raise its unit margin or reduce its fixed costs, for example by renting instead of buying.') + '</span>');
-      R.survol([{ nom: 'costs', f: ch, col: C.s1, fv: function (y) { return eu(fr(y, 0)) + 'k'; } }, { nom: 'profit', f: function (x) { return m * x - v.f; }, col: C.encre, fv: function (y) { return eu(signe(y, 0)) + 'k'; } }], { fx: function (x) { return 'sales ' + eu(fr(x, 0)) + 'k'; } });
+      R.survol([{ nom: 'costs', f: ch, col: C.s1, fv: function (y) { return eurAvant(fr(y, 0)) + 'k'; } }, { nom: 'profit', f: function (x) { return m * x - v.f; }, col: C.encre, fv: function (y) { return eurAvant(signe(y, 0)) + 'k'; } }], { fx: function (x) { return 'sales ' + eurAvant(fr(x, 0)) + 'k'; } });
     }
     dessiner(); relancer(zone, dessiner);
   };
@@ -4117,7 +4117,7 @@
   G.bfr = function (zone, p) {
     var cad = Cadre(zone);
     var v = cad.curseurs([
-      { k: 'c', lab: 'Annual turnover', min: 100, max: 5000, step: 100, val: 1200, f: function (x) { return eu(fr(x, 0)) + 'k'; } }, { k: 's', lab: 'Storage time', min: 0, max: 120, step: 1, val: 45, f: function (x) { return fr(x, 0) + ' days'; } },
+      { k: 'c', lab: 'Annual turnover', min: 100, max: 5000, step: 100, val: 1200, f: function (x) { return eurAvant(fr(x, 0)) + 'k'; } }, { k: 's', lab: 'Storage time', min: 0, max: 120, step: 1, val: 45, f: function (x) { return fr(x, 0) + ' days'; } },
       { k: 'k', lab: 'Credit period granted to customers', min: 0, max: 90, step: 1, val: 50, f: function (x) { return fr(x, 0) + ' days'; } }, { k: 'f', lab: 'Credit period obtained from suppliers', min: 0, max: 90, step: 1, val: 40, f: function (x) { return fr(x, 0) + ' days'; } }, { k: 'a', lab: 'Purchases, as a share of turnover', min: 10, max: 90, step: 1, val: 60, f: function (x) { return fr(x, 0) + '%'; } }
     ], dessiner);
     function dessiner() {
@@ -4127,7 +4127,7 @@
       barre(0, v.s, 2.7, C.s3, 'inventory ' + v.s + ' d'); barre(v.s, v.s + v.k, 2.7, C.s2, 'customer credit ' + v.k + ' d'); barre(0, v.f, 1.5, C.gris, 'supplier credit ' + v.f + ' d');
       var cy = v.s + v.k - v.f; if (cy > 0) barre(v.f, v.s + v.k, 0.3, C.s1, 'to be financed ' + cy + ' d'); else if (cy < 0) barre(v.s + v.k, v.f, 0.3, '#0F8C78', 'cash in advance ' + (-cy) + ' d');
       var a = v.a / 100, st = v.c * a * v.s / 360, cl = v.c * v.k / 360, fo = v.c * a * v.f / 360, b = st + cl - fo;
-      cad.cotes('<span><em>Inventories</em> <b>' + eu(fr(st, 0)) + 'k</b></span><span><em>Trade receivables</em> <b>' + eu(fr(cl, 0)) + 'k</b></span><span><em>Trade payables</em> <b>' + eu(fr(fo, 0)) + 'k</b></span><span><em>Working capital requirement</em> <b>' + eu(signe(b, 0)) + 'k</b>, or ' + fr(360 * b / v.c, 0) + ' days of sales</span>'
+      cad.cotes('<span><em>Inventories</em> <b>' + eurAvant(fr(st, 0)) + 'k</b></span><span><em>Trade receivables</em> <b>' + eurAvant(fr(cl, 0)) + 'k</b></span><span><em>Trade payables</em> <b>' + eurAvant(fr(fo, 0)) + 'k</b></span><span><em>Working capital requirement</em> <b>' + eurAvant(signe(b, 0)) + 'k</b>, or ' + fr(360 * b / v.c, 0) + ' days of sales</span>'
         + '<span class="gc-regime">' + (b < 0 ? 'The requirement is negative: the firm collects payment before paying its suppliers, like a supermarket. Growth brings it cash, but a fall in sales takes it away.' : 'The firm pays before it collects payment and must finance the difference. The requirement increases with sales: 20% growth would require ' + fr(0.2 * b, 0) + ' thousand euros more, which explains why profitable firms can run short of cash.') + ' Calculation excluding tax, inventories and payables valued at purchase cost.</span>');
     }
     dessiner(); relancer(zone, dessiner);
@@ -4145,9 +4145,9 @@
       R.segment(0, -3, 0, 21, { stroke: C.encre, 'stroke-width': 1.4 }); R.segment(-0.75, 10, 1, 10, { stroke: C.encre, 'stroke-width': 1.4 });
       [[0.97, 20, 'Question marks', 'end'], [-0.72, 20, 'Stars', 'start'], [-0.72, -2.4, 'Cash cows', 'start'], [0.97, -2.4, 'Dogs', 'end']].forEach(function (q) { R.etiquette(q[0], q[1], q[2], { anchor: q[3], col: C.gris, gras: true, fond: false }); });
       A[0][1] = v.r; A[0][2] = v.c;
-      var nat = function (a) { return a[2] >= 10 ? (a[1] >= 1 ? 'vedette' : 'dilemme') : (a[1] >= 1 ? 'cash cow' : 'dog'); };
+      var nat = function (a) { return a[2] >= 10 ? (a[1] >= 1 ? 'star' : 'question mark') : (a[1] >= 1 ? 'cash cow' : 'dog'); };
       A.forEach(function (a, i) { el('circle', { cx: R.X(lx(a[1])), cy: R.Y(a[2]), r: Math.sqrt(a[3]) * 3.6, fill: i ? C.s2 : C.s1, 'fill-opacity': i ? 0.3 : 0.5, stroke: i ? C.s2 : C.s1, 'stroke-width': 1.6 }, R.svg); R.etiquette(lx(a[1]), a[2], a[0], { dy: 4, anchor: 'middle', gras: true, fond: false }); });
-      var n = nat(A[0]), T = { vedette: 'Alpha is gaining share in a fast-growing market: it roughly finances its own investment and will become a cash cow if the market slows down.', dilemme: 'Alpha is lagging behind in a growing market: it must invest heavily to catch up with the leader, or withdraw. This is the business that consumes the most cash.', 'cash cow': 'Alpha dominates a mature market: it yields more than it requires and finances the other businesses.', 'dog': 'Alpha is lagging behind in a market that is no longer growing: little can be expected from investment, except in a profitable niche.' };
+      var n = nat(A[0]), T = { star: 'Alpha is gaining share in a fast-growing market: it roughly finances its own investment and will become a cash cow if the market slows down.', 'question mark': 'Alpha is lagging behind in a growing market: it must invest heavily to catch up with the leader, or withdraw. This is the business that consumes the most cash.', 'cash cow': 'Alpha dominates a mature market: it yields more than it requires and finances the other businesses.', 'dog': 'Alpha is lagging behind in a market that is no longer growing: little can be expected from investment, except in a profitable niche.' };
       cad.cotes('<span><em>Alpha’s position</em> <b>' + n + '</b></span><span><em>Portfolio balance</em> ' + (function (n1, n2) { return n1 + (n1 > 1 ? ' businesses finance' : ' business finances') + ' the others, ' + n2 + (n2 > 1 ? ' require' : ' requires') + ' financing'; })(A.filter(function (a) { return nat(a) === 'cash cow'; }).length, A.filter(function (a) { return nat(a) === 'dilemme'; }).length) + '</span><span class="gc-regime">' + T[n] + ' The matrix assumes that market share reduces costs, through the experience effect, and that each business is independent of the others. A secondary business may nevertheless be necessary for selling another. The area of the discs represents turnover; illustrative data.</span>');
     }
     dessiner(); relancer(zone, dessiner);
@@ -4169,7 +4169,7 @@
       R.segment(z, -3.2, z, 3.2, { stroke: C.s2, 'stroke-width': 1.8 }); R.segment(-3.2, 0, 3.2, 0, { stroke: C.gris, 'stroke-width': 1.2, 'stroke-dasharray': '5 4' }); R.segment(z, v.r * lam, 3.2, v.r * lam, { stroke: C.s1, 'stroke-width': 2.8 });
       cad.legende([{ nom: 'candidates selected', col: C.s2 }, { nom: 'candidates rejected', col: C.pale }, { nom: 'average performance of those selected', col: C.s1 }]);
       var SD = 24000, gain = v.r * lam * SD, net = gain - v.c / (v.s / 100);
-      cad.cotes('<span><em>Average performance of those selected</em> <b>' + signe(v.r * lam, 2) + '</b> standard deviations</span><span><em>Annual gain per recruit</em> <b>' + euro(gain) + '</b></span><span><em>Selection cost per recruit</em> <b>' + euro(v.c / (v.s / 100)) + '</b></span><span><em>Net gain in the first year</em> <b>' + eu(signe(net, 0)) + '</b></span>'
+      cad.cotes('<span><em>Average performance of those selected</em> <b>' + signe(v.r * lam, 2) + '</b> standard deviations</span><span><em>Annual gain per recruit</em> <b>' + euro(gain) + '</b></span><span><em>Selection cost per recruit</em> <b>' + euro(v.c / (v.s / 100)) + '</b></span><span><em>Net gain in the first year</em> <b>' + eurAvant(signe(net, 0)) + '</b></span>'
         + '<span class="gc-regime">' + (v.r < 0.05 ? 'The score predicts nothing: choosing amounts to drawing lots, and the expenditure is wasted.' : 'The gain depends on three factors multiplied together: validity, selectivity and the value of a good hire. A precise method is useless if almost all candidates have to be hired, and so is high selectivity if the method is poor.') + ' Even with a good method, some of those selected will disappoint. One standard deviation of performance is valued here at €24,000 per year, or 40% of a salary of €60,000; simulated candidates.</span>');
     }
     dessiner(); relancer(zone, dessiner);
@@ -4275,8 +4275,8 @@
   G.merite = function (zone, p) {
     var cad = Cadre(zone);
     var v = cad.curseurs([
-      { k: 'D', lab: 'Demand', min: 30, max: 95, step: 1, val: 62, f: function (x) { return fr(x, 0) + '\u00a0GW'; } }, { k: 'g', lab: 'Gas price', min: 10, max: 150, step: 5, val: 30, f: function (x) { return eu(fr(x, 0)) + '/MWh'; } },
-      { k: 'v', lab: 'Wind and solar output', min: 0, max: 35, step: 1, val: 12, f: function (x) { return fr(x, 0) + '\u00a0GW'; } }, { k: 'n', lab: 'Nuclear capacity available', min: 25, max: 60, step: 1, val: 42, f: function (x) { return fr(x, 0) + '\u00a0GW'; } }, { k: 'c', lab: 'Carbon price', min: 0, max: 200, step: 5, val: 75, f: function (x) { return eu(fr(x, 0)) + '/t'; } }
+      { k: 'D', lab: 'Demand', min: 30, max: 95, step: 1, val: 62, f: function (x) { return fr(x, 0) + '\u00a0GW'; } }, { k: 'g', lab: 'Gas price', min: 10, max: 150, step: 5, val: 30, f: function (x) { return eurAvant(fr(x, 0)) + '/MWh'; } },
+      { k: 'v', lab: 'Wind and solar output', min: 0, max: 35, step: 1, val: 12, f: function (x) { return fr(x, 0) + '\u00a0GW'; } }, { k: 'n', lab: 'Nuclear capacity available', min: 25, max: 60, step: 1, val: 42, f: function (x) { return fr(x, 0) + '\u00a0GW'; } }, { k: 'c', lab: 'Carbon price', min: 0, max: 200, step: 5, val: 75, f: function (x) { return eurAvant(fr(x, 0)) + '/t'; } }
     ], dessiner);
     function dessiner() {
       cad.vider();
@@ -4284,9 +4284,9 @@
       var tot = P.reduce(function (a, c) { return a + c[1]; }, 0), q = 0, marg = null, rente = 0, X1 = Math.max(105, Math.ceil((tot + 2) / 5) * 5); P.forEach(function (c) { if (marg === null && q + c[1] >= v.D) marg = c; q += c[1]; });
       var prix = marg ? marg[2] : null, hi = Math.max(260, (prix || 0) * 1.2, P[P.length - 1][2] * 1.1), R = Repere(cad.hote, { x0: 0, x1: X1, y0: 0, y1: hi, H: p.H || 400, g: 54, lx: 'power demand, in GW', ly: 'marginal cost, in €/MWh', aria: 'Power plants ranked by increasing marginal cost' });
       q = 0; P.forEach(function (c) { var u = Math.max(0, Math.min(c[1], v.D - q)); el('rect', { x: R.X(q), y: R.Y(c[2]), width: Math.max(0, R.X(q + c[1]) - R.X(q) - 1), height: Math.max(2, R.Y(0) - R.Y(c[2])), fill: c[3], 'fill-opacity': 0.75 }, R.svg); if (marg) rente += u * (prix - c[2]); q += c[1]; });
-      R.segment(v.D, 0, v.D, hi, { stroke: C.encre, 'stroke-width': 2.4 }); if (marg) { R.segment(0, prix, v.D, prix, { stroke: C.encre, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }); R.point(v.D, prix, C.encre, 6); R.etiquette(v.D, prix, 'price ' + eu(fr(prix, 0)) + '/MWh', { dx: -9, dy: -10, anchor: 'end', gras: true }); }
+      R.segment(v.D, 0, v.D, hi, { stroke: C.encre, 'stroke-width': 2.4 }); if (marg) { R.segment(0, prix, v.D, prix, { stroke: C.encre, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }); R.point(v.D, prix, C.encre, 6); R.etiquette(v.D, prix, 'price ' + eurAvant(fr(prix, 0)) + '/MWh', { dx: -9, dy: -10, anchor: 'end', gras: true }); }
       cad.legende(P.map(function (c) { return { nom: c[0], col: c[3] }; }));
-      cad.cotes(marg ? '<span><em>Marginal plant</em> <b>' + marg[0] + '</b></span><span><em>Wholesale price</em> <b>' + eu(fr(prix, 0)) + '/MWh</b></span><span><em>Rent of the other plants</em> <b>' + uni(rente / 1000, 2, 'million', 'euros') + '</b> per hour</span><span class="gc-regime">' + (marg[0] === 'gas' ? 'The last plant called on runs on gas: it sets the price of all electricity, including that produced by nuclear or wind power. This is what happened in 2022, when gas prices soared while some French reactors were shut down.' : (marg[0] === 'fuel oil and peaking plants' ? 'Demand calls on peaking plants, the most expensive ones: it is during these few hours that these plants must cover their fixed costs.' : (prix < 15 ? 'Demand is covered by plants with almost zero marginal cost: the price collapses, and no one covers their fixed costs during these hours.' : 'The marginal plant sets the price paid to all the others.'))) + ' The generating fleet and the costs are illustrative orders of magnitude.</span>'
+      cad.cotes(marg ? '<span><em>Marginal plant</em> <b>' + marg[0] + '</b></span><span><em>Wholesale price</em> <b>' + eurAvant(fr(prix, 0)) + '/MWh</b></span><span><em>Rent of the other plants</em> <b>' + uni(rente / 1000, 2, 'million', 'euros') + '</b> per hour</span><span class="gc-regime">' + (marg[0] === 'gas' ? 'The last plant called on runs on gas: it sets the price of all electricity, including that produced by nuclear or wind power. This is what happened in 2022, when gas prices soared while some French reactors were shut down.' : (marg[0] === 'fuel oil and peaking plants' ? 'Demand calls on peaking plants, the most expensive ones: it is during these few hours that these plants must cover their fixed costs.' : (prix < 15 ? 'Demand is covered by plants with almost zero marginal cost: the price collapses, and no one covers their fixed costs during these hours.' : 'The marginal plant sets the price paid to all the others.'))) + ' The generating fleet and the costs are illustrative orders of magnitude.</span>'
         : '<span class="gc-regime">The ' + fr(tot, 0) + ' GW available are not enough: without imports or consumers reducing their demand, part of the network must be cut off.</span>');
     }
     dessiner(); relancer(zone, dessiner);
@@ -4390,7 +4390,7 @@
       var R = Repere(cad.hote, { x0: 0, x1: T, y0: 0, y1: hi, H: p.H || 400, g: 56, lx: 'reduction by A, in tonnes (that of B is read from right to left)', ly: 'marginal cost, in euros per tonne', aria: 'Allocation of an emission reduction between two firms' });
       R.aire(function (z) { return Math.max(A(z), B_(z)); }, function (z) { return Math.min(A(z), B_(z)); }, Math.min(x, d), Math.max(x, d), C.s3, 0.35);
       R.courbe(A, 0, T, { stroke: C.s1, 'stroke-width': 2.8 }, 2); R.courbe(B_, 0, T, { stroke: C.s2, 'stroke-width': 2.8 }, 2); R.segment(0, pr, T, pr, { stroke: C.encre, 'stroke-width': 1.4, 'stroke-dasharray': '6 4' }); R.segment(d, 0, d, hi, { stroke: C.gris, 'stroke-width': 1.6, 'stroke-dasharray': '4 4' });
-      R.point(x, pr, C.encre, 6.5); R.etiquette(x, pr, 'price ' + eu(fr(pr, 0)) + '', { dy: -13, anchor: 'middle', gras: true });
+      R.point(x, pr, C.encre, 6.5); R.etiquette(x, pr, 'price ' + eurAvant(fr(pr, 0)) + '', { dy: -13, anchor: 'middle', gras: true });
       cad.legende([{ nom: 'marginal cost of A', col: C.s1 }, { nom: 'marginal cost of B', col: C.s2 }, { nom: 'initial obligation', col: C.gris, tirets: true }, { nom: 'saving from trade', col: C.s3 }]);
       var cs = v.a * d * d / 2 + v.b * (T - d) * (T - d) / 2, cm = v.a * x * x / 2 + v.b * (T - x) * (T - x) / 2, ach = x > d;
       cad.cotes('<span><em>Reductions</em> A <b>' + fr(x, 0) + '\u00a0t</b>, B <b>' + fr(T - x, 0) + '\u00a0t</b></span><span><em>Total cost</em> <b>' + euro(cm) + '</b> instead of ' + euro(cs) + '</span><span><em>Permits traded</em> <b>' + fr(Math.abs(x - d), 0) + '</b>' + (Math.abs(x - d) > 0.5 ? ', sold by ' + (ach ? 'A' : 'B') + ' for ' + euro(pr * Math.abs(x - d)) : '') + '</span>'
@@ -4424,7 +4424,7 @@
     var cad = Cadre(zone);
     var v = cad.curseurs([
       { k: 'e', lab: 'Level of education required $e^{*}$', min: 0, max: 10, step: 0.1, val: 5, f: function (x) { return fr(x, 1) + ' years'; } }, { k: 'd', lab: 'Productivity gap (thousands of euros)', min: 5, max: 40, step: 1, val: 20, f: function (x) { return fr(x, 0); } },
-      { k: 'b', lab: 'Cost of one year for type B', min: 2, max: 12, step: 0.5, val: 6, f: function (x) { return eu(fr(x, 1)) + 'k'; } }, { k: 'h', lab: 'Cost of one year for type H', min: 1, max: 10, step: 0.5, val: 3, f: function (x) { return eu(fr(x, 1)) + 'k'; } }
+      { k: 'b', lab: 'Cost of one year for type B', min: 2, max: 12, step: 0.5, val: 6, f: function (x) { return eurAvant(fr(x, 1)) + 'k'; } }, { k: 'h', lab: 'Cost of one year for type H', min: 1, max: 10, step: 0.5, val: 3, f: function (x) { return eurAvant(fr(x, 1)) + 'k'; } }
     ], dessiner);
     function dessiner() {
       cad.vider();
@@ -4433,7 +4433,7 @@
       R.chemin([[0, B0], [v.e, B0], [v.e, H0], [12, H0]], { stroke: C.encre, 'stroke-width': 2.8 }); R.courbe(function (x) { return B0 + v.b * x; }, 0, 12, { stroke: C.s1, 'stroke-width': 2.2 }, 2); R.courbe(function (x) { return B0 + v.h * x; }, 0, 12, { stroke: C.s2, 'stroke-width': 2.2 }, 2);
       R.point(0, B0, C.s1, 6); R.point(v.e, H0, C.s2, 6.5);
       cad.legende([{ nom: 'wage offered', col: C.encre }, { nom: 'wage required by B to study', col: C.s1 }, { nom: 'wage required by H to study', col: C.s2 }]);
-      cad.cotes('<span><em>Education that separates the types</em> ' + (tri ? 'from <b>' + fr(lo, 1) + '</b> to <b>' + fr(hi, 1) + '</b> years' : '<b>none</b>') + '</span><span><em>H’s expenditure on education</em> <b>' + eu(fr(v.h * v.e, 0)) + 'k</b></span><span><em>Wasted expenditure</em> <b>' + (sep ? eu(fr(v.h * (v.e - lo), 0)) + 'k' : 'not applicable') + '</b></span>'
+      cad.cotes('<span><em>Education that separates the types</em> ' + (tri ? 'from <b>' + fr(lo, 1) + '</b> to <b>' + fr(hi, 1) + '</b> years' : '<b>none</b>') + '</span><span><em>H’s expenditure on education</em> <b>' + eurAvant(fr(v.h * v.e, 0)) + 'k</b></span><span><em>Wasted expenditure</em> <b>' + (sep ? eurAvant(fr(v.h * (v.e - lo), 0)) + 'k' : 'not applicable') + '</b></span>'
         + '<span class="gc-regime">' + (!tri ? 'Education costs productive workers as much or more: the qualification can signal nothing.' : (sep ? 'The qualification separates the two types: it is too costly for the less productive to imitate the others. Any requirement above ' + fr(lo, 1) + ' years is a waste, since it reveals nothing more.' : (v.e < lo ? 'The requirement is too low: the less productive also obtain the qualification, which no longer signals anything. Employers will raise it.' : 'The requirement is too high: even the most productive give up studying.'))) + ' In this model, education does not increase productivity: it reveals it.</span>');
     }
     dessiner(); relancer(zone, dessiner);
@@ -4452,11 +4452,11 @@
       var R = Repere(cad.hote, { x0: 0, x1: 100, y0: 0, y1: 100, H: p.H || 410, lx: 'quantity', ly: 'price, in euros', aria: 'Pricing of a natural monopoly' });
       if (q !== null) { var pr = 100 - q, m = CM(q); if (q < A) R.aire(function (x) { return 100 - x; }, function () { return v.c; }, q, A, C.s3, 0.35); if (Math.abs(m - pr) > 0.3) R.aire(function () { return Math.max(pr, m); }, function () { return Math.min(pr, m); }, 0, q, m > pr ? C.s1 : VERT3, 0.2); }
       R.courbe(function (x) { return 100 - x; }, 0, 100, { stroke: C.s2, 'stroke-width': 2.8 }, 2); R.courbe(CM, 0.5, 100, { stroke: C.s1, 'stroke-width': 2.4 }, 400); R.segment(0, v.c, 100, v.c, { stroke: C.encre, 'stroke-width': 1.8, 'stroke-dasharray': '6 4' });
-      if (q !== null) { R.guide(q, 100 - q, '', ''); R.point(q, 100 - q, C.encre, 6.5); R.etiquette(q, 100 - q, 'price ' + eu(fr(100 - q, 0)) + '', { dx: 9, dy: -9, gras: true }); }
+      if (q !== null) { R.guide(q, 100 - q, '', ''); R.point(q, 100 - q, C.encre, 6.5); R.etiquette(q, 100 - q, 'price ' + eurAvant(fr(100 - q, 0)) + '', { dx: 9, dy: -9, gras: true }); }
       cad.legende([{ nom: 'demand', col: C.s2 }, { nom: 'average cost', col: C.s1 }, { nom: 'marginal cost', col: C.encre, tirets: true }, { nom: 'deadweight loss', col: C.s3 }]);
       if (q === null) { cad.cotes('<span class="gc-regime">No single price covers the fixed cost. The service may still be useful to society: use of it would create up to ' + euro(A * A / 2) + ' of surplus, for a fixed cost of ' + euro(v.F) + '. A subsidy, or a subscription, is then needed.</span>'); return; }
       var pi = (100 - q - v.c) * q - v.F, ds = (A - q) * (A - q) / 2;
-      cad.cotes('<span><em>Quantity</em> <b>' + fr(q, 0) + '</b></span><span><em>Firm’s result</em> <b>' + eu(signe(Math.abs(pi) < 0.5 ? 0 : pi, 0)) + '</b></span><span><em>Users’ surplus</em> <b>' + euro(q * q / 2) + '</b></span><span><em>Deadweight loss</em> <b>' + euro(ds) + '</b></span>'
+      cad.cotes('<span><em>Quantity</em> <b>' + fr(q, 0) + '</b></span><span><em>Firm’s result</em> <b>' + eurAvant(signe(Math.abs(pi) < 0.5 ? 0 : pi, 0)) + '</b></span><span><em>Users’ surplus</em> <b>' + euro(q * q / 2) + '</b></span><span><em>Deadweight loss</em> <b>' + euro(ds) + '</b></span>'
         + '<span class="gc-regime">' + (mode === 'marginal' ? 'A price equal to marginal cost leaves no deadweight loss, but it does not cover the fixed cost: the state must make up a deficit equal to this cost, through a tax that itself has a cost.' : (mode === 'moyen' ? 'A price equal to average cost balances the accounts without a subsidy, at the cost of a moderate deadweight loss. This is the logic of network access tariffs.' : 'Left free, the monopoly halves the quantity and turns part of users’ surplus into profit.')) + ' Two firms would bear the fixed cost twice: here competition would be a waste.</span>');
     }
     dessiner(); relancer(zone, dessiner);
@@ -4476,7 +4476,7 @@
       L.forEach(function (l) { R.segment(l[1], 0, l[1], 100 - l[1], { stroke: l[2], 'stroke-width': 1.2, 'stroke-dasharray': '3 4' }); R.point(l[1], 100 - l[1], l[2], 7); });
       cad.legende(L.map(function (l) { return { nom: l[0], col: l[2] }; }).concat([{ nom: 'marginal cost', col: C.gris, tirets: true }]));
       var pc_ = 100 - q, le = (pc_ - v.c) / pc_;
-      cad.cotes('<span>' + L.map(function (l) { return '<em>' + l[0] + '</em> ' + fr(l[1], 0) + ' to <b>' + eu(fr(100 - l[1], 0)) + '</b>'; }).join('</span><span>') + '</span><span><em>Each firm’s Cournot profit</em> <b>' + euro(A * A / ((v.n + 1) * (v.n + 1))) + '</b></span><span><em>Cournot margin</em> <b>' + fr(100 * le, 0) + '%</b> of the price</span><span><em>Cournot deadweight loss</em> <b>' + euro((A - q) * (A - q) / 2) + '</b></span>'
+      cad.cotes('<span>' + L.map(function (l) { return '<em>' + l[0] + '</em> ' + fr(l[1], 0) + ' to <b>' + eurAvant(fr(100 - l[1], 0)) + '</b>'; }).join('</span><span>') + '</span><span><em>Each firm’s Cournot profit</em> <b>' + euro(A * A / ((v.n + 1) * (v.n + 1))) + '</b></span><span><em>Cournot margin</em> <b>' + fr(100 * le, 0) + '%</b> of the price</span><span><em>Cournot deadweight loss</em> <b>' + euro((A - q) * (A - q) / 2) + '</b></span>'
         + '<span class="gc-regime">' + (v.n === 2 ? 'With two firms, everything depends on what they choose: quantities leave a margin, prices eliminate it. The Stackelberg leader produces more than its competitor and brings the price down.' : (v.n === 3 ? 'With three firms, Cournot output reaches that of the Stackelberg duopoly.' : 'Each additional firm reduces the margin, but less and less: most of the gain for consumers comes from the first entries.')) + ' The deadweight loss falls with the square of the margin. Demand <i>P</i> = 100 − <i>Q</i>.</span>');
     }
     dessiner(); relancer(zone, dessiner);
@@ -4494,11 +4494,11 @@
       function ap(e) { var ce = c - e, S = (m - 1) * c + ce, qf = (100 - (m + 1) * ce + S) / (m + 1), qo = (100 - (m + 1) * c + S) / (m + 1); if (qo < 0) { qo = 0; qf = (100 - ce) / 2; } var Q = qf + (m - 1) * qo; return { qf: qf, qo: qo, P: 100 - Q, pf: (100 - Q - ce) * qf, HH: 10000 * (qf * qf + (m - 1) * qo * qo) / (Q * Q) }; }
       var B1 = ap(v.e), dp = function (e) { return 100 * (ap(e).P / Pa - 1); }, dg = function (e) { return 100 * (ap(e).pf / (2 * qa * qa) - 1); }, seuil = A / (n + 1), lo = Math.min(-30, dp(40) * 1.1, dg(0) * 1.1), hi = Math.max(60, Math.min(160, dg(40)), 1.12 * dg(v.e));
       var R = Repere(cad.hote, { x0: 0, x1: 40, y0: lo, y1: hi, H: p.H || 390, lx: 'reduction in the merged entity’s marginal cost $e$, in euros', ly: 'change, in %', aria: 'Effect of a merger on price and profit according to efficiency gains' });
-      R.courbe(dg, 0, 40, { stroke: C.s2, 'stroke-width': 2.4 }); R.courbe(dp, 0, 40, { stroke: C.s1, 'stroke-width': 2.8 }); R.segment(seuil, lo, seuil, hi, { stroke: C.gris, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }); R.etiquette(seuil, hi, 'seuil' + (R.X(seuil) - R.X(0) > 78 ? ' ' + eu(fr(seuil, 1)) + '' : ''), { anchor: 'end', dx: -6, dy: 16, col: C.gris }); R.point(v.e, dp(v.e), C.s1, 6.5); R.point(v.e, dg(v.e), C.s2, 6.5);
+      R.courbe(dg, 0, 40, { stroke: C.s2, 'stroke-width': 2.4 }); R.courbe(dp, 0, 40, { stroke: C.s1, 'stroke-width': 2.8 }); R.segment(seuil, lo, seuil, hi, { stroke: C.gris, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }); R.etiquette(seuil, hi, 'seuil' + (R.X(seuil) - R.X(0) > 78 ? ' ' + eurAvant(fr(seuil, 1)) + '' : ''), { anchor: 'end', dx: -6, dy: 16, col: C.gris }); R.point(v.e, dp(v.e), C.s1, 6.5); R.point(v.e, dg(v.e), C.s2, 6.5);
       cad.legende([{ nom: 'price paid by customers', col: C.s1 }, { nom: 'profit of the merged firms', col: C.s2 }]);
       cad.cotes('<span><em>Price</em> <b>' + euro(Pa, 1) + '</b> before, <b>' + euro(B1.P, 1) + '</b> after</span><span><em>Concentration index</em> <b>' + fr(10000 / n, 0) + '</b> before, <b>' + fr(B1.HH, 0) + '</b> after</span><span><em>Profit of the merged firms</em> <b>' + signe(dg(v.e), 0) + '%</b></span>'
         + '<span class="gc-regime">' + (v.e > seuil + 0.01 ? 'The efficiency gain exceeds the pre-merger margin: the price falls despite concentration. The authority may authorise the transaction, if this gain is proven and specific to the merger.' : 'The price rises. The entity’s cost would have to fall by more than ' + fr(seuil, 1) + ' euros, the margin made before the merger, for customers not to lose out.') + (dg(v.e) < 0 ? ' The transaction is not even profitable: competitors increase their output while the entity reduces its own.' : '') + ' Competition in quantities, demand <i>P</i> = 100 − <i>Q</i>, cost of 40 euros.</span>');
-      R.survol([{ nom: 'price', f: dp, col: C.s1, fv: function (y) { return signe(y, 1) + '%'; } }, { nom: 'profit', f: dg, col: C.s2, fv: function (y) { return signe(y, 0) + '%'; } }], { fx: function (x) { return 'gain of ' + eu(fr(x, 0)) + ''; } });
+      R.survol([{ nom: 'price', f: dp, col: C.s1, fv: function (y) { return signe(y, 1) + '%'; } }, { nom: 'profit', f: dg, col: C.s2, fv: function (y) { return signe(y, 0) + '%'; } }], { fx: function (x) { return 'gain of ' + eurAvant(fr(x, 0)) + ''; } });
     }
     dessiner(); relancer(zone, dessiner);
   };
@@ -4513,7 +4513,7 @@
       cad.vider();
       var a = 100, w = Math.max(v.w, v.c), pd = (a + w) / 2, q = a - pd, pI = (a + v.c) / 2, qI = a - pI, ws = (a + v.c) / 2, R = Repere(cad.hote, { x0: 0, x1: 100, y0: 0, y1: 100, H: p.H || 420, lx: 'quantity', ly: 'price, in euros', aria: 'Double marginalisation between a producer and a distributor' });
       var cst = function (y) { return function () { return y; }; }; R.aire(cst(w), cst(v.c), 0, q, C.s2, 0.28); R.aire(cst(pd), cst(w), 0, q, C.s3, 0.32); R.aire(function (x) { return a - x; }, cst(pd), 0, q, VERT3, 0.18);
-      R.courbe(function (x) { return a - x; }, 0, 100, { stroke: C.encre, 'stroke-width': 2.4 }, 2); R.segment(0, v.c, 100, v.c, { stroke: C.gris, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }); R.point(q, pd, C.s1, 6.5); R.etiquette(q, pd, 'separate chain ' + eu(fr(pd, 0)) + '', { dx: 10, dy: -8, gras: true, col: C.s1 }); if (Math.abs(q - qI) > 1.5) { R.point(qI, pI, C.encre, 6, true); R.etiquette(qI, pI, 'integrated ' + eu(fr(pI, 0)) + '', { dx: 10, dy: -8, gras: true }); }
+      R.courbe(function (x) { return a - x; }, 0, 100, { stroke: C.encre, 'stroke-width': 2.4 }, 2); R.segment(0, v.c, 100, v.c, { stroke: C.gris, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }); R.point(q, pd, C.s1, 6.5); R.etiquette(q, pd, 'separate chain ' + eurAvant(fr(pd, 0)) + '', { dx: 10, dy: -8, gras: true, col: C.s1 }); if (Math.abs(q - qI) > 1.5) { R.point(qI, pI, C.encre, 6, true); R.etiquette(qI, pI, 'integrated ' + eurAvant(fr(pI, 0)) + '', { dx: 10, dy: -8, gras: true }); }
       cad.legende([{ nom: 'producer’s profit', col: C.s2 }, { nom: 'distributor’s profit', col: C.s3 }, { nom: 'consumer surplus', col: VERT3 }]);
       var P1 = (w - v.c) * q, P2 = (pd - w) * q;
       cad.cotes('<span><em>Quantity</em> <b>' + fr(q, 0) + '</b>, against ' + fr(qI, 0) + ' with integration</span><span><em>Profits</em> producer <b>' + euro(P1) + '</b>, distributor <b>' + euro(P2) + '</b>, total ' + euro(P1 + P2) + '</span><span><em>Integrated profit</em> <b>' + euro(qI * qI) + '</b></span><span><em>Consumer surplus</em> <b>' + euro(q * q / 2) + '</b>, against ' + euro(qI * qI / 2) + '</span>'
@@ -4554,7 +4554,7 @@
       var b = v.b / 100, r = Math.min(1, (v.r + v.e) / 100), q = (1 - b) * (1 - r), m = q < 0.9995 ? 1 / (1 - q) : Infinity, N = 14, V = [], S = 0, i, x = 100; for (i = 0; i < N; i++) { V.push([x, S]); S += x; x *= q; }
       var lim = isFinite(m) ? 100 * m : null, hi = Math.min(lim !== null ? lim * 1.12 : S * 1.1, Math.max(S * 1.35, 160)), R = Repere(cad.hote, { x0: 0, x1: N, y0: 0, y1: hi, H: p.H || 380, g: 56, xt: V.map(function (z, k) { return k + 0.5; }).filter(function (z, k) { return k % 2 === 0; }), fx: function (t) { return String(Math.round(t + 0.5)); }, lx: 'rounds of lending', ly: 'money created, in euros', aria: 'Money creation through successive rounds of lending' });
       V.forEach(function (z, k) { var X = R.X(k + 0.14), w = R.X(0.72) - R.X(0), t = Math.min(hi, z[0] + z[1]); el('rect', { x: X, y: R.Y(Math.min(hi, z[1])), width: w, height: Math.max(0, R.Y(0) - R.Y(Math.min(hi, z[1]))), fill: C.s2, 'fill-opacity': 0.25 }, R.svg); el('rect', { x: X, y: R.Y(t), width: w, height: Math.max(0.5, R.Y(Math.min(hi, z[1])) - R.Y(t)), fill: C.s1, 'fill-opacity': 0.85 }, R.svg); });
-      if (lim !== null && lim < hi) { R.segment(0, lim, N, lim, { stroke: C.encre, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }); R.etiquette(0.2, lim, 'limit ' + eu(fr(lim, 0)) + '', { dy: -7, gras: true }); }
+      if (lim !== null && lim < hi) { R.segment(0, lim, N, lim, { stroke: C.encre, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }); R.etiquette(0.2, lim, 'limit ' + eurAvant(fr(lim, 0)) + '', { dy: -7, gras: true }); }
       cad.legende([{ nom: 'loan of the round', col: C.s1 }, { nom: 'money already created', col: C.pale }]);
       cad.cotes('<span><em>Multiplier</em> <b>' + (isFinite(m) ? fr(m, 2) : 'unlimited') + '</b></span><span><em>Total money per 100 euros lent</em> <b>' + (isFinite(m) ? euro(100 * m) : 'unlimited') + '</b></span><span><em>Central bank money needed per 100 euros of credit</em> <b>' + (isFinite(m) ? euro(100 / m, 1) : '€0') + '</b></span>'
         + '<span class="gc-regime">' + (v.e >= 20 ? 'When banks hold abundant reserves, for want of borrowers or confidence, the multiplier collapses: the central bank can supply money without credit increasing. ' : 'Each loan creates a deposit, part of which leaves as banknotes or reserves; the rest allows a new loan. ') + 'The divisor reading starts from the other end: banks first lend to creditworthy borrowers, then obtain the central bank money that they need. The arithmetic is the same, the causality is reversed. Reserve requirement of 1% in the euro area.</span>');
@@ -4602,7 +4602,7 @@
   G.van = function (zone, p) {
     var cad = Cadre(zone);
     var v = cad.curseurs([
-      { k: 'I', lab: 'Initial investment', min: 20, max: 200, step: 5, val: 100, f: function (x) { return eu(fr(x, 0)) + 'k'; } }, { k: 'F', lab: 'Annual net cash flow', min: 5, max: 60, step: 1, val: 28, f: function (x) { return eu(fr(x, 0)) + 'k'; } }, { k: 'n', lab: 'Duration', min: 1, max: 15, step: 1, val: 5, f: function (x) { return fr(x, 0) + (x > 1 ? ' years' : ' year'); } }, { k: 'r', lab: 'Cost of capital', min: 0, max: 30, step: 0.5, val: 8, f: pct }
+      { k: 'I', lab: 'Initial investment', min: 20, max: 200, step: 5, val: 100, f: function (x) { return eurAvant(fr(x, 0)) + 'k'; } }, { k: 'F', lab: 'Annual net cash flow', min: 5, max: 60, step: 1, val: 28, f: function (x) { return eurAvant(fr(x, 0)) + 'k'; } }, { k: 'n', lab: 'Duration', min: 1, max: 15, step: 1, val: 5, f: function (x) { return fr(x, 0) + (x > 1 ? ' years' : ' year'); } }, { k: 'r', lab: 'Cost of capital', min: 0, max: 30, step: 0.5, val: 8, f: pct }
     ], dessiner);
     function dessiner() {
       cad.vider();
@@ -4611,9 +4611,9 @@
       R.aire(function (x) { return Math.max(0, V(x)); }, function () { return 0; }, 0, 30, VERT3, 0.13); R.aire(function () { return 0; }, function (x) { return Math.min(0, V(x)); }, 0, 30, C.s1, 0.1); R.courbe(V, 0, 30, { stroke: C.s2, 'stroke-width': 2.8 });
       if (tri !== null && tri < 30) { R.point(tri, 0, C.encre, 6); R.etiquette(tri, 0, 'IRR ' + pct(tri), { dx: 8, dy: -10, gras: true }); } R.point(v.r, V(v.r), V(v.r) >= 0 ? VERT3 : C.s1, 7);
       var dr = null, cum = -v.I; for (i = 1; i <= v.n; i++) { var x = v.F / Math.pow(1 + v.r / 100, i); if (cum + x >= 0) { dr = i - 1 + (-cum) / x; break; } cum += x; }
-      cad.cotes('<span><em>NPV</em> <b>' + eu(signe(V(v.r), 1)) + 'k</b></span><span><em>IRR</em> <b>' + (tri === null ? 'negative' : (tri > 30 ? 'above 30%' : pct(tri))) + '</b></span><span><em>Profitability index</em> <b>' + fr((V(v.r) + v.I) / v.I, 2) + '</b></span><span><em>Capital recovered</em> ' + (dr !== null ? 'in <b>' + fr(dr, 1) + ' years</b>' : '<b>never</b>') + '</span>'
+      cad.cotes('<span><em>NPV</em> <b>' + eurAvant(signe(V(v.r), 1)) + 'k</b></span><span><em>IRR</em> <b>' + (tri === null ? 'negative' : (tri > 30 ? 'above 30%' : pct(tri))) + '</b></span><span><em>Profitability index</em> <b>' + fr((V(v.r) + v.I) / v.I, 2) + '</b></span><span><em>Capital recovered</em> ' + (dr !== null ? 'in <b>' + fr(dr, 1) + ' years</b>' : '<b>never</b>') + '</span>'
         + '<span class="gc-regime">' + (V(v.r) >= 0 ? 'The project creates value: it yields more than the providers of funds require.' : 'The project destroys value: the same funds would yield more elsewhere, for equal risk.') + ' A rise in rates lowers the value of distant cash flows: it first eliminates long projects, such as infrastructure or renewable energy.</span>');
-      R.survol([{ nom: 'NPV', f: V, col: C.s2, fv: function (y) { return eu(signe(y, 1)) + 'k'; } }], { fx: function (x) { return 'rate ' + pct(x); } });
+      R.survol([{ nom: 'NPV', f: V, col: C.s2, fv: function (y) { return eurAvant(signe(y, 1)) + 'k'; } }], { fx: function (x) { return 'rate ' + pct(x); } });
     }
     dessiner(); relancer(zone, dessiner);
   };
@@ -4622,14 +4622,14 @@
   G.annuites = function (zone, p) {
     var cad = Cadre(zone);
     var v = cad.curseurs([
-      { k: 'E', lab: 'Capital borrowed $E$', min: 50, max: 500, step: 10, val: 200, f: function (x) { return eu(fr(x, 0)) + 'k'; } }, { k: 'i', lab: 'Interest rate $i$', min: 0.5, max: 8, step: 0.1, val: 3.5, f: pct }, { k: 'n', lab: 'Term $n$', min: 5, max: 30, step: 1, val: 20, f: function (x) { return fr(x, 0) + ' years'; } }
+      { k: 'E', lab: 'Capital borrowed $E$', min: 50, max: 500, step: 10, val: 200, f: function (x) { return eurAvant(fr(x, 0)) + 'k'; } }, { k: 'i', lab: 'Interest rate $i$', min: 0.5, max: 8, step: 0.1, val: 3.5, f: pct }, { k: 'n', lab: 'Term $n$', min: 5, max: 30, step: 1, val: 20, f: function (x) { return fr(x, 0) + ' years'; } }
     ], dessiner);
     function dessiner() {
       cad.vider();
       var i = v.i / 100, a = i * v.E / (1 - Math.pow(1 + i, -v.n)), R = Repere(cad.hote, { x0: 0, x1: v.n, y0: 0, y1: a * 1.18, H: p.H || 380, g: 52, xt: [1, 5, 10, 15, 20, 25, 30].filter(function (t) { return t <= v.n; }).map(function (t) { return t - 0.5; }), fx: function (t) { return String(t + 0.5); }, lx: 'year', ly: 'annual payment, in thousands of euros', aria: 'Split of each annual payment between interest and principal' }), rest = v.E, k, moit = null;
       for (k = 0; k < v.n; k++) { var I = rest * i, K = a - I, x = R.X(k + 0.1), w = R.X(0.8) - R.X(0); el('rect', { x: x, y: R.Y(K), width: w, height: R.Y(0) - R.Y(K), fill: C.s2, 'fill-opacity': 0.8 }, R.svg); el('rect', { x: x, y: R.Y(a), width: w, height: Math.max(0.5, R.Y(K) - R.Y(a) - 1), fill: C.s1, 'fill-opacity': 0.8 }, R.svg); rest -= K; if (moit === null && rest <= v.E / 2) moit = k + 1; }
       cad.legende([{ nom: 'interest', col: C.s1 }, { nom: 'principal repaid', col: C.s2 }]);
-      cad.cotes('<span><em>Annual payment</em> <b>' + eu(fr(a, 1)) + 'k</b>, or ' + euro(1000 * a / 12) + ' per month</span><span><em>Total interest paid</em> <b>' + eu(fr(a * v.n - v.E, 0)) + 'k</b>, or ' + pct(100 * (a * v.n / v.E - 1), 0) + ' of the principal</span><span><em>Interest in the first annual payment</em> <b>' + pct(100 * v.E * i / a, 0) + '</b></span><span><em>Half of the principal repaid</em> after <b>' + moit + ' years</b></span>'
+      cad.cotes('<span><em>Annual payment</em> <b>' + eurAvant(fr(a, 1)) + 'k</b>, or ' + euro(1000 * a / 12) + ' per month</span><span><em>Total interest paid</em> <b>' + eurAvant(fr(a * v.n - v.E, 0)) + 'k</b>, or ' + pct(100 * (a * v.n / v.E - 1), 0) + ' of the principal</span><span><em>Interest in the first annual payment</em> <b>' + pct(100 * v.E * i / a, 0) + '</b></span><span><em>Half of the principal repaid</em> after <b>' + moit + ' years</b></span>'
         + '<span class="gc-regime">Interest is charged on the outstanding principal, which is highest at the beginning: the first annual payments repay little principal. Early repayment therefore saves a great deal of interest if it takes place early, and almost nothing at the end. Lengthening the term reduces the annual payment but increases the total cost. Annual repayment, excluding insurance.</span>');
     }
     dessiner(); relancer(zone, dessiner);
@@ -4722,9 +4722,9 @@
       cad.vider();
       var m = v.R * v.e / 100, K = function (i) { var t = i / 1200; return m * (1 - Math.pow(1 + t, -12 * v.n)) / t / 1000; }, k0 = K(v.i), R = Repere(cad.hote, { x0: 0.8, x1: 7, y0: 0, y1: K(0.8) * 1.1, H: p.H || 380, g: 56, xt: [1, 2, 3, 4, 5, 6, 7], lx: 'loan rate, in %', ly: 'amount that can be borrowed, in thousands of euros', aria: 'Amount that can be borrowed according to the loan rate' });
       R.aire(K, function () { return 0; }, 0.8, 7, C.s2, 0.08); R.courbe(K, 0.8, 7, { stroke: C.s2, 'stroke-width': 2.8 }); R.guide(v.i, k0, '', ''); R.point(v.i, k0, C.s1, 7); R.point(1, K(1), C.gris, 5); R.etiquette(1, K(1), 'at 1%: ' + fr(K(1), 0), { dx: 9, dy: -7, col: C.gris });
-      cad.cotes('<span><em>Monthly payment</em> <b>' + euro(m) + '</b></span><span><em>Amount that can be borrowed</em> <b>' + eu(fr(k0, 0)) + 'k</b></span><span><em>Compared with a rate of 1%</em> <b>' + signe(100 * (k0 / K(1) - 1), 0) + '%</b></span><span><em>Cost of credit</em> <b>' + eu(fr(m * 12 * v.n / 1000 - k0, 0)) + 'k</b></span>'
+      cad.cotes('<span><em>Monthly payment</em> <b>' + euro(m) + '</b></span><span><em>Amount that can be borrowed</em> <b>' + eurAvant(fr(k0, 0)) + 'k</b></span><span><em>Compared with a rate of 1%</em> <b>' + signe(100 * (k0 / K(1) - 1), 0) + '%</b></span><span><em>Cost of credit</em> <b>' + eurAvant(fr(m * 12 * v.n / 1000 - k0, 0)) + 'k</b></span>'
         + '<span class="gc-regime">For the same monthly payment, each additional point on the rate reduces the amount that can be borrowed by about ' + fr(100 * (1 - K(v.i + 1) / k0), 0) + '%. Property prices would then have to fall by as much for the same households to buy the same homes. In reality they fall little and slowly: sales collapse first. Constant monthly payments, excluding insurance and deposit.</span>');
-      R.survol([{ nom: 'principal', f: K, col: C.s2, fv: function (y) { return eu(fr(y, 0)) + 'k'; } }], { fx: function (x) { return 'rate ' + pct(x); } });
+      R.survol([{ nom: 'principal', f: K, col: C.s2, fv: function (y) { return eurAvant(fr(y, 0)) + 'k'; } }], { fx: function (x) { return 'rate ' + pct(x); } });
     }
     dessiner(); relancer(zone, dessiner);
   };
@@ -4752,7 +4752,7 @@
   G.marge = function (zone, p) {
     var cad = Cadre(zone), graine = 8;
     var v = cad.curseurs([
-      { k: 'v', lab: 'Annual volatility of the underlying', min: 5, max: 60, step: 1, val: 25, f: function (x) { return pct(x, 0); } }, { k: 'm', lab: 'Initial margin, in % of the contract', min: 3, max: 30, step: 1, val: 10, f: function (x) { return pct(x, 0); } }, { k: 'd', lab: 'Trend over the period', min: -30, max: 30, step: 2, val: -10, f: function (x) { return signe(x, 0) + '%'; } }, { k: 'g', lab: 'Simulated scenario', min: 1, max: 20, step: 1, val: 9, f: function (x) { return 'n°\u00a0' + x; } }
+      { k: 'v', lab: 'Annual volatility of the underlying', min: 5, max: 60, step: 1, val: 25, f: function (x) { return pct(x, 0); } }, { k: 'm', lab: 'Initial margin, in % of the contract', min: 3, max: 30, step: 1, val: 10, f: function (x) { return pct(x, 0); } }, { k: 'd', lab: 'Trend over the period', min: -30, max: 30, step: 2, val: -10, f: function (x) { return signe(x, 0) + '%'; } }, { k: 'g', lab: 'Simulated scenario', min: 1, max: 20, step: 1, val: 9, f: function (x) { return 'no. ' + x; } }
     ], dessiner);
     function dessiner() {
       cad.vider();
@@ -4778,9 +4778,9 @@
       cad.vider();
       var T = 8, L = [], k, tot = 0, va = 0, ac = 1; for (k = 0; k < T; k++) { var r = Math.max(-0.5, v.a + v.d * k), x = v.N * 10 * (r - v.f); ac /= 1 + r / 100; L.push([r, x]); tot += x; va += x * ac; }
       var m = Math.max.apply(null, L.map(function (q) { return Math.abs(q[1]); }).concat([v.N * 5])) * 1.15, R = Repere(cad.hote, { x0: 0, x1: T, y0: -m, y1: m, H: p.H || 380, g: 62, xt: false, ly: 'balance received by the fixed-rate payer, in thousands of euros', aria: 'Net flows of an interest rate swap' });
-      L.forEach(function (q, i) { var y = q[1], c = y >= 0 ? VERT3 : C.s1; el('rect', { x: R.X(i + 0.18), y: R.Y(Math.max(0, y)), width: R.X(0.64) - R.X(0), height: Math.max(1.2, Math.abs(R.Y(y) - R.Y(0))), fill: c, 'fill-opacity': 0.82 }, R.svg); R.etiquette(i + 0.5, y, signe(y, 0), { dy: y >= 0 ? -6 : 17, anchor: 'middle', taille: 12, gras: true }); R.etiquette(i + 0.5, -m, 'year ' + (i + 1), { dy: 18, anchor: 'middle', taille: 12, fond: false, col: C.gris }); });
+      L.forEach(function (q, i) { var y = q[1], c = y >= 0 ? VERT3 : C.s1; el('rect', { x: R.X(i + 0.18), y: R.Y(Math.max(0, y)), width: R.X(0.64) - R.X(0), height: Math.max(1.2, Math.abs(R.Y(y) - R.Y(0))), fill: c, 'fill-opacity': 0.82 }, R.svg); R.etiquette(i + 0.5, y, signe(y, 0), { dy: y >= 0 ? -6 : 17, anchor: 'middle', taille: 12, gras: true }); R.etiquette(i + 0.5, -m, 'Y' + (i + 1), { dy: 18, anchor: 'middle', taille: 12, fond: false, col: C.gris }); });
       var eq = L.reduce(function (s, q, i) { return s; }, 0), num = 0, den = 0; ac = 1; L.forEach(function (q) { ac /= 1 + q[0] / 100; num += q[0] * ac; den += ac; }); eq = num / den;
-      cad.cotes('<span><em>Sum of the balances</em> <b>' + eu(signe(tot, 0)) + 'k</b></span><span><em>Present value</em> <b>' + eu(signe(va, 0)) + 'k</b></span><span><em>Equilibrium fixed rate</em> <b>' + pct(eq, 2) + '</b></span><span><em>Actual cost of the hedged loan</em> <b>' + pct(v.f, 2) + '</b> each year</span>'
+      cad.cotes('<span><em>Sum of the balances</em> <b>' + eurAvant(signe(tot, 0)) + 'k</b></span><span><em>Present value</em> <b>' + eurAvant(signe(va, 0)) + 'k</b></span><span><em>Equilibrium fixed rate</em> <b>' + pct(eq, 2) + '</b></span><span><em>Actual cost of the hedged loan</em> <b>' + pct(v.f, 2) + '</b> each year</span>'
         + '<span class="gc-regime">A firm with floating-rate debt pays the fixed rate and receives the floating rate: what it gains or loses on the contract exactly offsets the change in its interest payments. Only the balance is paid, never the notional. The equilibrium fixed rate is the discounted average of expected floating rates: at this price, the contract is worth nothing at the outset. ' + (va < -1 ? 'Here, the fixed-rate payer has paid too much for its security.' : (va > 1 ? 'Here, the rise in rates proves it right.' : '')) + '</span>');
     }
     dessiner(); relancer(zone, dessiner);
@@ -4856,7 +4856,7 @@
       var P0 = 2000, X = v.L, Y = X * P0, k = X * Y, a = Math.min(v.a, X * 0.95), X1 = X - a, Y1 = k / X1, pay = (Y1 - Y) / (1 - v.f / 100), moy = pay / a, P1 = Y1 / X1, f = function (x) { return k / x / 1000; }, xm = X * 2, ym = Math.min(f(X1) * 1.25, f(X * 0.2)), R = Repere(cad.hote, { x0: 0, x1: xm, y0: 0, y1: Math.max(ym, Y / 1000 * 2), H: p.H || 400, g: 60, lx: 'ether in the pool', ly: 'dollars in the pool, in thousands', aria: 'Constant product curve of a liquidity pool' });
       R.courbe(f, xm / 200, xm, { stroke: C.s2, 'stroke-width': 2.8 }, 600); R.segment(X, Y / 1000, X1, Y / 1000, { stroke: C.gris, 'stroke-width': 1.6, 'stroke-dasharray': '4 4' }); R.segment(X1, Y / 1000, X1, Y1 / 1000, { stroke: C.s1, 'stroke-width': 3 }); R.point(X, Y / 1000, C.encre, 6); R.point(X1, Y1 / 1000, C.s1, 6.5); R.etiquette(X, Y / 1000, 'before', { dx: 9, dy: -8, gras: true }); R.etiquette(X1, Y1 / 1000, 'after', { dx: 10, dy: -6, gras: true, col: C.s1 });
       var ratio = P1 / P0, pi = 100 * (2 * Math.sqrt(ratio) / (1 + ratio) - 1);
-      cad.cotes('<span><em>Price before the purchase</em> <b>' + fr(P0, 0) + '$</b></span><span><em>Average price paid</em> <b>' + fr(moy, 0) + '$</b>, or ' + signe(100 * (moy / P0 - 1), 1) + '%</span><span><em>Price after the purchase</em> <b>' + fr(P1, 0) + '$</b></span><span><em>Shortfall for liquidity providers if this price persists</em> <b>' + pct(-pi, 1) + '</b></span>'
+      cad.cotes('<span><em>Price before the purchase</em> <b>' + '$' + eurAvant(fr(P0, 0)).slice(1) + '</b></span><span><em>Average price paid</em> <b>' + '$' + eurAvant(fr(moy, 0)).slice(1) + '</b>, or ' + signe(100 * (moy / P0 - 1), 1) + '%</span><span><em>Price after the purchase</em> <b>' + '$' + eurAvant(fr(P1, 0)).slice(1) + '</b></span><span><em>Shortfall for liquidity providers if this price persists</em> <b>' + pct(-pi, 1) + '</b></span>'
         + '<span class="gc-regime">There is no order book: the contract requires the product of the two reserves to remain constant. Buying makes ether scarcer and raises its price. The larger the purchase relative to the pool, the further the price moves away from the market rate: a large reserve limits this gap. Those who provide the tokens receive the fees, but they earn less than by keeping the tokens when the price varies. Initial price of 2,000 dollars, illustrative value.</span>');
     }
     dessiner(); relancer(zone, dessiner);
@@ -4948,7 +4948,7 @@
       var W = 30, P0 = W + v.t, Pp = Math.max(W, v.p), M = function (x) { return Math.max(0, v.s * (90 - x)); }, m0 = M(P0), ok = Pp < P0, m1 = ok ? M(Pp) : m0, cr = ok ? (P0 - Pp) * (m1 - m0) / 2 : 0, de = ok ? (Pp - W) * m0 : 0, X1 = Math.max(60, Math.ceil(v.s * 65 / 10) * 10);
       var R = Repere(cad.hote, { x0: 0, x1: X1, y0: 20, y1: 95, H: p.H || 410, lx: 'imports', ly: 'price, in euros', aria: 'Effects of a customs union on imports' });
       if (ok) { R.aire(function (q) { return 90 - q / v.s; }, function () { return Pp; }, m0, m1, VERT3, 0.4); R.aire(function () { return Pp; }, function () { return W; }, 0, m0, C.s1, 0.3); }
-      R.courbe(function (q) { return 90 - q / v.s; }, 0, X1, { stroke: C.encre, 'stroke-width': 2.4 }, 2); [[W, 'rest of the world ' + eu(fr(W, 0)) + '', C.gris], [P0, 'rest of the world, tariff included ' + eu(fr(P0, 0)) + '', C.s3], [Pp, 'partner ' + eu(fr(Pp, 0)) + '', C.s2]].forEach(function (l) { R.segment(0, l[0], X1, l[0], { stroke: l[2], 'stroke-width': 1.8, 'stroke-dasharray': l[2] === C.s2 ? 'none' : '6 4' }); R.etiquette(X1, l[0], l[1], { dy: -6, anchor: 'end', taille: 12, col: l[2] }); });
+      R.courbe(function (q) { return 90 - q / v.s; }, 0, X1, { stroke: C.encre, 'stroke-width': 2.4 }, 2); [[W, 'rest of the world ' + eurAvant(fr(W, 0)) + '', C.gris], [P0, 'rest of the world, tariff included ' + eurAvant(fr(P0, 0)) + '', C.s3], [Pp, 'partner ' + eurAvant(fr(Pp, 0)) + '', C.s2]].forEach(function (l) { R.segment(0, l[0], X1, l[0], { stroke: l[2], 'stroke-width': 1.8, 'stroke-dasharray': l[2] === C.s2 ? 'none' : '6 4' }); R.etiquette(X1, l[0], l[1], { dy: -6, anchor: 'end', taille: 12, col: l[2] }); });
       R.point(m0, P0, C.s3, 6); if (ok) R.point(m1, Pp, C.s2, 6.5);
       cad.legende([{ nom: 'trade creation', col: VERT3 }, { nom: 'trade diversion', col: C.s1 }]);
       cad.cotes('<span><em>Imports</em> <b>' + fr(m0, 0) + '</b> before, <b>' + fr(m1, 0) + '</b> after</span><span><em>Creation</em> <b>+' + fr(cr, 0) + '</b></span><span><em>Diversion</em> <b>−' + fr(de, 0) + '</b></span><span><em>Welfare</em> <b>' + signe(cr - de, 0) + '</b></span><span class="gc-regime">' + (!ok ? 'The partner remains more expensive than the rest of the world, even when the latter is taxed: the union changes nothing.' : (cr > de ? 'The union improves welfare: the additional purchases are worth more than the extra cost of the previous imports.' : 'The union reduces welfare: the country now buys at a higher price from its partner what it used to obtain cheaply elsewhere, and the state loses the tariff revenue.')) + ' A union is all the more favourable when initial tariffs were high, the partner is efficient and demand reacts to prices. Lowering tariffs towards the rest of the world reduces diversion.</span>');
@@ -5014,7 +5014,7 @@
     cad.choix('Objective given up', [['mon', 'Independent monetary policy'], ['cap', 'Free movement of capital'], ['cha', 'Fixed exchange rate']], mode, function (x) { mode = x; dessiner(); });
     function dessiner() {
       cad.vider();
-      var R = Repere(cad.hote, { x0: 0, x1: 10, y0: 0, y1: 9, H: p.H || 390, xt: false, yt: false, g: 6, d: 6, aria: 'Policy trilemma' }), S = { mon: [5, 7], cap: [1.6, 1.3], cha: [8.4, 1.3] }, cote = { mon: ['cap', 'cha'], cap: ['mon', 'cha'], cha: ['mon', 'cap'] }[mode], nom = { mon: ['Monetary policy', 'independent'], cap: ['Free movement', 'of capital'], cha: ['Exchange rate', 'fixe'] };
+      var R = Repere(cad.hote, { x0: 0, x1: 10, y0: 0, y1: 9, H: p.H || 390, xt: false, yt: false, g: 6, d: 6, aria: 'Policy trilemma' }), S = { mon: [5, 7], cap: [1.6, 1.3], cha: [8.4, 1.3] }, cote = { mon: ['cap', 'cha'], cap: ['mon', 'cha'], cha: ['mon', 'cap'] }[mode], nom = { mon: ['Independent', 'monetary policy'], cap: ['Free movement', 'of capital'], cha: ['Fixed exchange', 'rate'] };
       Array.prototype.slice.call(R.svg.querySelectorAll('g')).forEach(function (g, i) { if (i === 0) g.style.display = 'none'; });
       [['mon', 'cap'], ['cap', 'cha'], ['mon', 'cha']].forEach(function (c) { var on = c.every(function (k) { return k !== mode; }); R.segment(S[c[0]][0], S[c[0]][1], S[c[1]][0], S[c[1]][1], { stroke: on ? C.s2 : C.pale, 'stroke-width': on ? 7 : 2 }); });
       Object.keys(S).forEach(function (k) { var on = k !== mode, x = S[k][0], y = S[k][1]; R.point(x, y, on ? C.s2 : C.s1, 9, !on); R.etiquette(x, y, nom[k][0], { dy: k === 'mon' ? -32 : 26, anchor: 'middle', gras: true, col: on ? C.encre : C.s1 }); R.etiquette(x, y, nom[k][1], { dy: k === 'mon' ? -16 : 42, anchor: 'middle', gras: true, col: on ? C.encre : C.s1 }); });
@@ -5072,7 +5072,7 @@
       E.forEach(function (e, i) { var y = 0; e.forEach(function (x, j) { if (x > 0.05) { el('rect', { x: R.X(i + 0.25), y: R.Y(y + x), width: R.X(0.5) - R.X(0), height: Math.max(0.5, R.Y(y) - R.Y(y + x) - 2), fill: col[j], 'fill-opacity': 0.82 }, R.svg); if (x > 5) el('text', { x: R.X(i + 0.5), y: (R.Y(y) + R.Y(y + x)) / 2 + 4, 'text-anchor': 'middle', 'font-size': 13.5, 'font-weight': 600, fill: '#FFFFFF' }, R.svg).textContent = fr(x, 0) + '%'; } y += x; }); R.etiquette(i + 0.5, 0, i ? 'after' : 'before', { dy: 19, anchor: 'middle', gras: true, fond: false }); });
       cad.legende(N.map(function (n, j) { return { nom: n, col: col[j] }; }));
       var dm = E[0][2] - E[1][2], du = E[1][1] - E[0][1], tx = function (e) { return 100 * e[1] / (e[0] + e[1]); };
-      cad.cotes('<span><em>Urban unemployment rate</em> <b>' + pct(tx(E[0]), 0) + '</b></span><span><em>Migrants attracted</em> <b>' + fr(dm, 1) + '%</b> of the labour force for ' + v.d + ' of jobs created</span><span><em>Additional unemployed</em> <b>' + signe(du, 1) + '%</b></span><span class="gc-regime">' + (v.w <= 1.05 ? 'The two incomes are equal: no one has an interest in waiting for a job in town.' : 'Rural workers migrate as long as the urban wage, multiplied by the probability of obtaining it, exceeds their income. Creating jobs in town therefore attracts more migrants than there are positions, and urban unemployment increases. Raising rural income, or narrowing the wage gap, acts instead at the source.') + ' Urban jobs allocated at random among town dwellers.</span>');
+      cad.cotes('<span><em>Urban unemployment rate</em> <b>' + pct(tx(E[0]), 0) + '</b></span><span><em>Migrants attracted</em> <b>' + fr(dm, 1) + '%</b> of the labour force for ' + v.d + '% in jobs created</span><span><em>Additional unemployed</em> <b>' + signe(du, 1) + '%</b></span><span class="gc-regime">' + (v.w <= 1.05 ? 'The two incomes are equal: no one has an interest in waiting for a job in town.' : 'Rural workers migrate as long as the urban wage, multiplied by the probability of obtaining it, exceeds their income. Creating jobs in town therefore attracts more migrants than there are positions, and urban unemployment increases. Raising rural income, or narrowing the wage gap, acts instead at the source.') + ' Urban jobs allocated at random among town dwellers.</span>');
     }
     dessiner(); relancer(zone, dessiner);
   };

@@ -112,6 +112,9 @@ def decouper(s, num):
     cur_txt = []
     niveau = 'chap'
     sec = sub = page = None
+    if num == '5':   # titre collé au texte dans la source : sans ce saut de ligne, il s'affichait au début du paragraphe
+        s, k = re.subn(r'(\\paragraph\{La politique budgétaire\}) (?=Le modèle IS/LM)', r'\1\n\n', s)
+        assert k == 1, 'titre « La politique budgétaire » introuvable'
     lignes = s.split('\n')
 
     def deposer():

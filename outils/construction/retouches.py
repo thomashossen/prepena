@@ -257,3 +257,16 @@ R.append((r"le BIT estime que 83~\%{} des travailleurs indépendants sont inform
           r"le BIT observe que les travailleurs indépendants sont bien plus souvent informels que les salariés;", 1))
 # 5.1.2.3 : Valfort (2015) a répondu à 6 231 offres d'emploi ; ce ne sont pas 6 231 candidatures.
 R.append((r"compare 6231~candidatures de profils libanais identiques", r"répond à 6231~offres d'emploi avec des profils libanais identiques", 1))
+
+# Relecture faite en traduisant le chapitre 5 (23 décembre 2026). À reporter dans le .tex.
+# 5.4.2.1 : coquilles, et année manquante dans la série du FMI (2015, 2016, 2017, 2020) ; Aiyar et al. raisonnent en PIB.
+R.append((r"technologiques déposés au États-Unis", r"technologiques déposés aux États-Unis", 1))
+R.append((r"\textbf{immigration de travail qualifiée} qui portent des effets positifs", r"\textbf{immigration de travail qualifiée} qui a des effets positifs", 1))
+R.append((r"le PNB européen aurait été supérieur de 0.05~\%{} en 2015, de 0.09~\%, de 0.13~\%{} en 2017",
+          r"le PIB européen aurait été supérieur de 0.05~\%{} en 2015, de 0.09~\%{} en 2016, de 0.13~\%{} en 2017", 1))
+R.append((r"du produit national brut (PNB) de l'Union européenne", r"du produit intérieur brut (PIB) de l'Union européenne", 1))
+# 5.4.1.3 : accord ; 5.4.4.2 : le « tunnel » de Friggit commence en 1965, soit plus de trois décennies de stabilité avant 2000.
+R.append((r"suspendu à l'accord de États membres frugaux", r"suspendu à l'accord des États membres frugaux", 1))
+R.append((r"après une décennie de stabilité du rapport entre prix et revenus", r"après plus de trois décennies de stabilité du rapport entre prix et revenus", 1))
+# 5.3.3.2 : f(theta) = theta q(theta) ; une virgule s'était glissée dans le produit. À reporter dans le .tex.
+R.append((r"$f(\theta)=\theta,q(\theta)$", r"$f(\theta)=\theta q(\theta)$", 1))

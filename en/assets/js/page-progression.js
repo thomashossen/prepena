@@ -260,7 +260,7 @@
     var h = ['<section class="pg-bloc" aria-labelledby="pg-an"><h2 id="pg-an" class="pg-h2">Past papers for the exam</h2><p class="pg-aide">' +
       pl(sujets.length, 'question with a model answer', 'questions with model answers') + ' in ' + pl(Object.keys(sessions).length, 'paper') + ', to be done in limited time once the matching headings have been read.</p><div class="pg-rubriques">'];
     Object.keys(sessions).forEach(function (s) {
-      h.push('<details class="pg-rubrique"><summary><span class="pg-rub-t">' + esc(s) + '</span><span class="pg-rub-av">' + pl(sessions[s].length, 'sujet') + '</span></summary><div class="pg-rub-corps"><ul class="pg-liste">' +
+      h.push('<details class="pg-rubrique"><summary><span class="pg-rub-t">' + esc(s) + '</span><span class="pg-rub-av">' + pl(sessions[s].length, 'question') + '</span></summary><div class="pg-rub-corps"><ul class="pg-liste">' +
         sessions[s].map(function (a) { return '<li><a class="pg-page" href="' + RAC + a.u + '"><span class="pg-titre">' + esc(a.t) + '</span></a></li>'; }).join('') + '</ul></div></details>');
     });
     h.push('</div></section>');

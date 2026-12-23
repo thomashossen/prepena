@@ -61,7 +61,7 @@ INSP_EXT_DOCS = [
     ('OCDE (2024, 15 juillet). Politique industrielle proconcurrentielle\u00a0: note de référence. Comité de la concurrence (autre extrait).',
      'https://one.oecd.org/document/DAF/COMP(2024)3/fr/pdf'),
     ('Commission européenne (2024, 24 septembre). La Commission autorise, sous conditions, l’acquisition de parties de PPF Telecom par e&, en vertu du règlement relatif aux subventions étrangères [communiqué de presse IP/24/4842].', INSP_EXT),
-    ('Direction générale du Trésor (2025). <em>Contrôle des investissements étrangers en France\u00a0: rapport annuel</em> (extraits).', 'https://www.tresor.economie.gouv.fr'),
+    ('Direction générale du Trésor (2025). <em>Contrôle des investissements étrangers en France\u00a0: rapport annuel</em> (extraits).', 'https://www.tresor.economie.gouv.fr/Articles/2025/07/30/publication-du-rapport-annuel-sur-le-controle-ief-en-2024'),
     ('Commission européenne (2025, 11 décembre). La Commission se félicite de l’accord politique sur le renforcement du cadre de filtrage des investissements étrangers [communiqué de presse IP/25/3007].', INSP_EXT),
 ]
 R.RESUMES_DOC.update({

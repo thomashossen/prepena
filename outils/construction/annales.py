@@ -802,7 +802,8 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
         typ = type_sujet(ep, s)
         ancre = f'sujet-{s["n"]}'
         t2 = f'Corrigé du sujet n°{NB}{s["n"]}' if plusieurs else 'Corrigé'
-        corps = s.get('timbre', '') + numeroter(re.sub(r'<p class="proposition">(?:<strong>)?(Proposition\s*\d+\s*\.?)(?:</strong>)?',
+        from annales_timbres import timbre as _timbre
+        corps = _timbre(ep, s) + numeroter(re.sub(r'<p class="proposition">(?:<strong>)?(Proposition\s*\d+\s*\.?)(?:</strong>)?',
                                               r'<p class="proposition"><strong>\1</strong>', s['corrige']))
         bib = bibliographie(s['refs'])
         # auteurs uniformisés dans le texte avant le rattachement des citations à la bibliographie (21 décembre 2026)
@@ -817,6 +818,7 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
             corps = re.sub(r'(?:,\s*|\s+)(?:publiée?s?\s+par|consultables?\s+sur)\s+(<a class="cite"[^>]*>Légifrance[^<]*</a>)(\s*)(?=(.))',
                            lambda m_: ', accessible sur ' + m_.group(1) + ('' if re.match(r'[,.;:)!?»]', m_.group(3)) else ',') + m_.group(2), corps)
             corps, bib = garder_citees(corps, bib, s['n'])
+            corps = re.sub(r'\b(La\s+)(<a class="cite"[^>]*>)(?=Croix\b)', r'\2\1', corps)   # « La Croix et FAIR (2025) » : l'article fait partie du titre du journal (23/12/2026)
         for b in bib:
             BIB_ANNALES.append({'h': b, 'u': f'annales/{ep["id"]}.html#{ancre}',
                                 'l': f'{court} {ann_court(ep)}' + (f', sujet {s["n"]}' if plusieurs else '')})
@@ -846,7 +848,8 @@ SUPPRIMEES = {'dh-cb4-2026', 'dh-cb5-2026', 'dh-cb2-2025', 'ifp-officiel-2026-qr
 
 def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
     """Écrit annales.html et annales/*.html ; renvoie les entrées pour la recherche."""
-    d = json.load(open(os.path.join(ICI, 'annales_donnees', 'epreuves.json'), encoding='utf-8'))
+    with open(os.path.join(ICI, 'annales_donnees', 'epreuves.json'), encoding='utf-8') as f_:   # faute d'accord d'un énoncé (INSP, circuits courts), 23/12/2026
+        d = json.loads(f_.read().replace('l’efficacité économiques des', 'l’efficacité économique des'))
     # doublons exacts des concours blancs IFP n° 1 et 2 (mêmes sujets, mêmes corrigés), retirés le 22 décembre 2026 ; voir redirections.py
     d['epreuves'] = [e for e in d['epreuves'] if e['id'] not in ('ifp-cb3-2027', 'ifp-cb4-2027')]
     # Dissertations retirées à la demande de l'auteur (format inadapté), 18/12/2026
@@ -892,7 +895,7 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
             glos.append((norm(re.sub(r'\s*\([^)]*\)\s*$', '', t)), k))
     glos.sort(key=lambda x: -len(x[0]))
     AFF.clear()
-    AFF.update({k: f['aff'] for k, f in fiches.items()})
+    AFF.update({k: f['aff'].replace("'", '’') for k, f in fiches.items()})
     CLE_G.clear()
     CLE_G.update({k: sorted(f['cles'])[0] for k, f in fiches.items() if f.get('cles')})
     glos_aff = glos

@@ -95,6 +95,7 @@ def citation(t):
 
 def nombre(t):
     """Nombres d'un texte sans mots : 1 744,5 % → 1,744.5%."""
+    t = re.sub(r'(?<![\d,.])0,(?=\d)', '0.', t)          # 0,975 : toujours une décimale, même à trois chiffres
     t = re.sub(r'(?<=\d)[ \xa0\u202f](?=\d{3}(?!\d))', ',', t)
     t = re.sub(r'(?<=\d),(?=\d{1,2}(?!\d)|\d{4,})', '.', t) if not re.search(r'\d,\d{3}(?!\d)', t) else re.sub(
         r'(?<=\d),(?=\d{1,2}(?!\d))', '.', t)
@@ -116,16 +117,21 @@ def katex(e):
         c = (s.get('class') or '').split()
         if 'mpunct' in c and s.text == ',' and len(s) == 0:
             p = s.getparent()
-            if p is not None and (p.get('class') or '') == 'mord' and len(p) == 1:
+            if p is not None and 'mord' in (p.get('class') or '').split() and len(p) == 1:
                 av = p.getprevious()
                 ap = p.getnext()
                 if av is not None and ap is not None and re.search(r'\d$', ''.join(av.itertext())) and re.match(r'\d', ''.join(ap.itertext())):
                     s.text = '.'
-                    s.set('class', 'mord')
+                    s.set('class', ' '.join(['mord'] + [x for x in c if x != 'mpunct']))
+        if 'mspace' in c and s.text and not s.text.strip(' \xa0\u202f') and len(s) == 0:     # 5~240 → 5,240
+            av, ap = s.getprevious(), s.getnext()
+            if av is not None and ap is not None and re.search(r'\d$', ''.join(av.itertext())) and re.match(r'\d{3}$', ''.join(ap.itertext())):
+                s.text = ','
+                s.set('class', 'mord')
         if 'ponct' in c and s.text:
             s.text = re.sub(r'[ \xa0\u202f]*»[ \xa0\u202f]*', '”', s.text)
             s.text = re.sub(r'«[ \xa0\u202f]*', '“', s.text)
-            s.text = re.sub(r'^[ \xa0\u202f]+(?=[:;!?])', '', s.text)
+            s.text = re.sub(r'^[ \xa0\u202f]+(?=[:;!?%])', '', s.text)
 
 
 MEMES = set('CO Tr diag AB BA XA BX BC det PDP PD PI PP PDD AX Ker dim xAx Var Cov call put USD EUR exp int ext'.split()) | {'arg min', 'arg max'}
@@ -189,6 +195,7 @@ MEMES |= set(FORMULES.values())
 # abréviations françaises des formules, page par page (préfixe du nom de fichier) ; les mêmes sigles sont traduits dans le texte
 FORMULES_PAGE = {
     '2-1-2-1': {'CF': 'FC', 'CV': 'VC', 'CM': 'AC', 'CFM': 'AFC', 'CVM': 'AVC', 'RM': 'AR'},
+    '5-1-1-1': {'RM': 'RM'}, 'fiche-synthese': {'RM': 'RM'},      # revenu mixte, comme RS, EBE, IPI et SUB
 }
 LOCALES = {}
 
@@ -254,6 +261,20 @@ def mots_formule(e, manquants=None):
                     setattr(x, a, (NB if w[:1] in ' ' + NB else '') + FORMULES[q] + (NB if w[-1:] in ' ' + NB else ''))
                 elif q not in MEMES and manquants is not None:
                     manquants[q] = manquants.get(q, 0) + 1
+
+
+ANNALES = {'Douanes': 'Customs', 'Affaires maritimes': 'Maritime affairs', 'Assemblée nationale et Sénat': 'Assemblée nationale and Sénat',
+           'DGCCRF · Économie': 'DGCCRF · Economics', 'DGCCRF · Gestion': 'DGCCRF · Management', 'INET externe': 'INET external',
+           'INET interne': 'INET internal', 'Directeur d’hôpital': 'Hospital director', 'Police': 'Police officer',
+           'IFP': 'Public finance inspector', 'CFP': 'Public finance controller', 'INSP': 'INSP', 'D3S': 'D3S'}
+
+
+def etiquette_annale(t):
+    """« INET externe CB4, sujet 2 » → « INET external, mock exam 4, question 2 »."""
+    m = re.fullmatch(r'(%s) (CB)?(\d+)(?:, sujet (\d+))?' % '|'.join(re.escape(x) for x in ANNALES), t or '')
+    if not m:
+        return t
+    return ANNALES[m[1]] + (', mock exam ' if m[2] else ' ') + m[3] + (', question ' + m[4] if m[4] else '')
 
 
 def notice(p, lien={'lien': 'link', 'pdf': 'pdf', 'doi': 'doi'}):

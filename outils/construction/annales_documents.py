@@ -9,6 +9,8 @@ import re
 import html as _html
 from bs4 import BeautifulSoup, NavigableString
 
+import annales_corrections   # fautes relevées à la traduction (23/12/2026)
+
 WB = 'https://web.archive.org/web/'
 
 REFS = [
@@ -610,6 +612,8 @@ def nettoyer(h, cle='', reference=''):
     for c, a, b in CONTENU:
         if c == cle:
             h = h.replace(a, b)
+    # apostrophe lue comme un point d'exclamation ou un guillemet à l'importation : « n</em>!<em>est pas », « jusqu"ici » (23/12/2026)
+    h = re.sub(r'(?<![\w’])([ldnsLDNS]|[Qq]u|[Jj]usqu)((?:</(?:em|strong|b|i)>)?)[!"]((?:<(?:em|strong|b|i)>)?)(?=[a-zàâéèêëîïôœûh])', lambda m: m.group(1) + '’' + ('' if m.group(2) and m.group(3) else m.group(2) + m.group(3)), h)
     h = _texte(h)
     soup = BeautifulSoup(h, 'html.parser')
     for f in TRAITEMENTS.get(cle, ()):
@@ -631,6 +635,20 @@ def nettoyer(h, cle='', reference=''):
     s = str(soup)
     for a, b in APPELS.get(cle, ()):
         s = re.sub(r'(?<![\w])' + re.escape(a) + r'(?=[\s,.;:)»’<]|$)', b.replace('\\', r'\\'), s)
+    # appels de note communs : un même document figure dans plusieurs épreuves, dont la numérotation a changé (23/12/2026)
+    def _appels(m):
+        t = m.group(1)
+        for a, b in APPELS_COMMUNS:
+            if a in t:
+                t = re.sub(r'(?<![\w])' + re.escape(a) + r'(?=[\s,.;:)»’?]|$)', b, t)
+        return '>' + t + '<'
+    s = re.sub(r'>([^<]*)<', _appels, s)
+    for a, b in CORRECTIONS_COMMUNES:
+        s = s.replace(a, b)
+    # Céreq Bref 431 : bandeau de page et fin de phrase déjà rétablis plus haut
+    s = re.sub(r'[\s\u00a0]*BREF Bulletin de Recherches Emploi Formation.{0,160}?décennie a connu une accélération avec la pandémie de Covid-?19, incluant les ventes alimentaires\.', '', s, flags=re.S)
+    if re.search(r'LE CONSEIL DE L[’\']UNION EUROPÉENNE', s):      # appels de note perdus à la numérisation : « (*) », « (1°) », « () », « (3) »
+        s = re.sub(r'(?<=[\w»)])[ \u00a0\u202f]*\((?:\*|\d{0,2}°?|"|&quot;)\)', '', s)
     for r_ in RETRAITS:
         s = re.sub(r_, '', s)
     # renvois à des figures que le document ne reproduit pas (aucune image) : retirés (demande de l'auteur, 18/12/2026)
@@ -690,6 +708,28 @@ APPELS = {
     'insp-cb3-2026#13': [('octobre1', 'octobre')],
 }
 
+# passages mêlés ou mal lus à l'importation (23/12/2026) : (texte importé, texte rétabli)
+CORRECTIONS_COMMUNES = [
+    # Céreq Bref 431 : le chapeau et le bandeau de la page 2 étaient insérés au milieu d'une phrase
+    ('Son essor depuis la transition écologique est un révélateur des tensions et mutations propres à chaque secteur d’activité.', 'Son essor depuis une décennie a connu une accélération avec la pandémie de Covid-19, incluant les ventes alimentaires. La transition écologique est un révélateur des tensions et mutations propres à chaque secteur d’activité.'),
+    ('marché du travail apte', 'marchés du travail aptes'),
+    ('marchés du travail apte.', 'marchés du travail aptes à réagir rapidement à l’évolution de l’économie.'),
+    ('Next Génération EU', 'Next Generation EU'),
+    ('de reconversions à réagir rapidement à l’évolution de l’économie.', 'de reconversion.'),
+    ('le ministère des Années 1980', 'le ministère des années 1980'),
+    # Commission européenne (2020), stratégie en matière de compétences, et recommandations du Conseil : restes de notes et répétitions
+    (' .marquée dans certains secteurs, où elle devrait atteindre entre 20\u00a0% et 40\u00a0% par rapport aux niveaux de 2019.', '.'),
+    ('nouveaux emplois’,', 'nouveaux emplois,'), ('marché du travail’ et', 'marché du travail et'), ('EU\u00a0»®', 'EU\u00a0»'), ('EU »®', 'EU »'),
+    ('en matière de compétences\u00a0? adoptée', 'en matière de compétences adoptée'), ('en matière de compétences ? adoptée', 'en matière de compétences adoptée'),
+    ('en faveur des PME 2, compte', 'en faveur des PME, compte'), ('démographique’3 Le', 'démographique. Le'), ('conserver son emplois,', 'conserver son emploi'),
+    ('elle devrait autour de 80', 'elle devrait être autour de 80'), ('Erasmust', 'Erasmus+'), ('(EaSl)', '(EaSI)'), ('des jeunes (IE))', 'des jeunes (IEJ)'), ('à l’apprentissage.Récemment', 'à l’apprentissage. Récemment'),
+    ('ou l’orientation sexuelle y compris les adultes peu qualifiés/qualifiés et les personnes issues de l’immigration', 'ou l’orientation sexuelle'),
+]
+
+# les mêmes, valables pour toutes les épreuves (mots seulement : un nombre pourrait appartenir à une adresse)
+APPELS_COMMUNS = sorted({(a, b) for l in APPELS.values() for a, b in l if not a[0].isdigit()} | {
+    ('1962)195', '1962)'), ('1962 ans et', '1962 et'), ('Covid19', 'Covid-19'), ('2018)6', '2018)'), ('vigueur2', 'vigueur')})
+
 
 REMPLACEMENTS = {'insp-cb1-2027#11': _article_es, 'inet-int-cb1-2027#11': _article_es}
 TRAITEMENTS = {}
@@ -723,7 +763,7 @@ def traiter(d, cle=''):
     elif d.get('ref'):
         d['ref'] = ref(d['ref'])
     if d.get('ouvert') and d.get('html'):
-        d['html'] = nettoyer(d['html'], cle, d.get('ref') or '')
+        d['html'] = annales_corrections.corriger(nettoyer(d['html'], cle, d.get('ref') or ''))
     return d
 
 

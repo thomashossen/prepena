@@ -648,8 +648,8 @@ const GEN = {
     }
     const r2 = i => (B[i][0] > B[i][1] ? 0 : 1), r1 = j => (A[0][j] > A[1][j] ? 0 : 1);
     const cell = (i, j) => `(${fm(A[i][j])} ; ${fm(B[i][j])})`;
-    const P1 = h.n1, P2 = h.n2, P2m = P2.charAt(0).toUpperCase() + P2.slice(1);
-    const tableau = tab([''].concat(h.b), [0, 1].map(i => [h.a[i]].concat([0, 1].map(j => cell(i, j)))), `En ligne, les choix de ${P1.toLowerCase()} ; en colonne, ceux de ${P2}. Le premier gain est celui du joueur ligne.`);
+    const P1 = h.n1, P2 = h.n2, P2m = P2.charAt(0).toUpperCase() + P2.slice(1), P1m = P1.charAt(0).toLowerCase() + P1.slice(1);
+    const tableau = tab([''].concat(h.b), [0, 1].map(i => [h.a[i]].concat([0, 1].map(j => cell(i, j)))), `En ligne, les choix de ${P1m} ; en colonne, ceux de ${P2}. Le premier gain est celui du joueur ligne.`);
     const contexte = `${h.ctx} Les gains sont donnés par la matrice suivante.`;
     const questions = [
       'On suppose les choix simultanés. Déterminer les équilibres de Nash en stratégies pures.',
@@ -657,7 +657,7 @@ const GEN = {
       `Même question si ${P2} choisit en premier.`,
       'Chaque joueur préfère-t-il jouer en premier ou en second ? Combien serait-il prêt à dépenser pour devenir le meneur lorsque l’autre l’est ?'
     ];
-    if (niv === '2') questions.push(`Lorsque ${P1.toLowerCase()} joue en premier, écrire la forme normale du jeu séquentiel (${P2} a quatre stratégies) et déterminer ses équilibres de Nash. Lesquels reposent sur des menaces non crédibles ?`);
+    if (niv === '2') questions.push(`Lorsque ${P1m} joue en premier, écrire la forme normale du jeu séquentiel (${P2} a quatre stratégies) et déterminer ses équilibres de Nash. Lesquels reposent sur des menaces non crédibles ?`);
     const S = [];
     const purs = [];
     for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) if (r1(j) === i && r2(i) === j) purs.push([i, j]);
@@ -667,14 +667,14 @@ const GEN = {
     const s1 = [r2(0), r2(1)], i1 = A[0][s1[0]] > A[1][s1[1]] ? 0 : 1;
     const arbre = (lead, foll, gains) => `<p>L’arbre part du nœud du meneur (${lead}), qui choisit entre deux branches ; à l’extrémité de chacune, le suiveur (${foll}) choisit à son tour, et les quatre feuilles portent les gains ${gains}.</p>`;
     S.push(boite('2. Le joueur ligne joue en premier',
-      arbre(P1.toLowerCase(), P2, [0, 1].map(i => [0, 1].map(j => cell(i, j)).join(', ')).join(', '))
+      arbre(P1m, P2, [0, 1].map(i => [0, 1].map(j => cell(i, j)).join(', ')).join(', '))
       + `<p>On part des nœuds du suiveur. Après « ${h.a[0]} », il obtient ${fm(B[0][0])} avec « ${h.b[0]} » et ${fm(B[0][1])} avec « ${h.b[1]} » : il répond « ${h.b[s1[0]]} ». Après « ${h.a[1]} », il obtient ${fm(B[1][0])} ou ${fm(B[1][1])} : il répond « ${h.b[s1[1]]} ». Le meneur anticipe ces réponses : « ${h.a[0]} » lui rapportera ${fm(A[0][s1[0]])} et « ${h.a[1]} » ${fm(A[1][s1[1]])} ; il choisit « ${h.a[i1]} ».</p>`
       + `<p>L’équilibre parfait en sous-jeux est le profil où le meneur joue « ${h.a[i1]} » et le suiveur répond « ${h.b[s1[0]]} » à « ${h.a[0]} » et « ${h.b[s1[1]]} » à « ${h.a[1]} » ; le chemin d’équilibre donne les gains ${cell(i1, s1[i1])}.</p>`));
     const s2 = [r1(0), r1(1)], j2 = B[s2[0]][0] > B[s2[1]][1] ? 0 : 1;
     S.push(boite('3. Le joueur colonne joue en premier',
       `<p>Le joueur ligne, devenu suiveur, répond « ${h.a[s2[0]]} » à « ${h.b[0]} » (${fm(A[s2[0]][0])} contre ${fm(A[1 - s2[0]][0])}) et « ${h.a[s2[1]]} » à « ${h.b[1]} » (${fm(A[s2[1]][1])} contre ${fm(A[1 - s2[1]][1])}). Le joueur colonne anticipe : « ${h.b[0]} » lui rapportera ${fm(B[s2[0]][0])} et « ${h.b[1]} » ${fm(B[s2[1]][1])} ; il choisit « ${h.b[j2]} ». Le chemin d’équilibre donne les gains ${cell(s2[j2], j2)}.</p>`));
     const g1L = A[i1][s1[i1]], g1F = A[s2[j2]][j2], g2L = B[s2[j2]][j2], g2F = B[i1][s1[i1]];
-    const comm = (nom, L, F) => (L > F ? `${nom} préfère jouer en premier (${fm(L)} contre ${fm(F)}) et serait prête à dépenser jusqu’à ${numN(L - F, 0)} pour devenir le meneur` : (L < F ? `${nom} préfère jouer en second (${fm(F)} contre ${fm(L)}) : elle n’a aucun intérêt à payer pour devenir le meneur` : `${nom} est indifférent à l’ordre (${fm(L)} dans les deux cas)`));
+    const comm = (nom, L, F) => (L > F ? `${nom} préfère jouer en premier (${fm(L)} contre ${fm(F)}) et serait prête à dépenser jusqu’à ${numN(L - F, 0)} pour devenir le meneur` : (L < F ? `${nom} préfère jouer en second (${fm(F)} contre ${fm(L)}) : elle n’a aucun intérêt à payer pour devenir le meneur` : `${nom} est indifférente à l’ordre (${fm(L)} dans les deux cas)`));
     S.push(boite('4. La valeur de l’engagement',
       `<p>${comm(P1, g1L, g1F)} ; ${comm(P2, g2L, g2F)}.</p>`
       + methode('<p>Jouer en premier permet de s’engager : le meneur choisit l’issue qui lui est la plus favorable parmi celles que le suiveur accepte. L’avantage du premier joueur n’est pas général : dans un jeu où il vaut mieux connaître le choix de l’autre, comme un jeu de pile ou face, c’est le second qui est avantagé. La course au statut de meneur se traduit par des dépenses (accélération d’un projet, annonce publique, capacités installées) qui peuvent dissiper une partie de ce gain.</p>')));

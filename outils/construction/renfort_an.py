@@ -35,9 +35,6 @@ R(A('les enjeux economiques du commerce entre lunion europeenne'),
   "Ces échanges ont contribué à la désinflation des années 2000 et 2010 et au dynamisme des exportations européennes, dans un commerce mondial passé d’environ un quart du PIB mondial en 1970 à plus de 60 % en 2008, selon la Banque mondiale (2026).",
   ['BanqueMondiale2026WDI'])
 R(A('les enjeux economiques du commerce entre lunion europeenne'),
-  "Ces pertes, concentrées sur les travailleurs peu qualifiés des régions industrielles,",
-  "Autor et al. (2013) attribuent ainsi au choc chinois environ un quart du recul de l’emploi manufacturier américain entre 1990 et 2007. Ces pertes, concentrées sur les travailleurs peu qualifiés des régions industrielles,")
-R(A('les enjeux economiques du commerce entre lunion europeenne'),
   "Elle a donc adopté une stratégie de réduction des risques plutôt que de découplage :",
   "La Chine dégage d’ailleurs un excédent commercial record d’environ 1 190 milliards de dollars en 2025, selon Reuters (2026). L’Union a donc adopté une stratégie de réduction des risques plutôt que de découplage :")
 

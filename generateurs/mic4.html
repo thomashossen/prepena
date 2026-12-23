@@ -553,7 +553,7 @@ html.kit-etroit :is(main .context-block, main .context-block p, main .q-text, ma
     <div class="header-badge" data-k="k-badge">MICROÉCONOMIE</div>
     <div class="lang-switch">
       <button type="button" class="flag-btn active" id="flag-fr" onclick="setLang('fr')" title="Français" aria-label="Français"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="20" height="40" fill="#002654"/><rect x="20" width="20" height="40" fill="#ffffff"/><rect x="40" width="20" height="40" fill="#ED2939"/></svg></button>
-      <button type="button" class="flag-btn" id="flag-en" onclick="setLang('en')" title="English" aria-label="English"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#ffffff" stroke-width="8"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V40 M0 20 H60" stroke="#ffffff" stroke-width="12"/><path d="M30 0 V40 M0 20 H60" stroke="#C8102E" stroke-width="7"/></svg></button>
+      <button type="button" class="flag-btn" id="flag-en" onclick="location.href='../en/generateurs/mic4.html'+location.search" title="English" aria-label="English"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#ffffff" stroke-width="8"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V40 M0 20 H60" stroke="#ffffff" stroke-width="12"/><path d="M30 0 V40 M0 20 H60" stroke="#C8102E" stroke-width="7"/></svg></button>
     </div>
   </div>
   <h1 data-k="k-h1">Effet de substitution et effet de revenu</h1>
@@ -764,7 +764,7 @@ const GEN = {
     const RH = Rv * Math.pow(p1 / p0, al), xH = al * RH / p1, yH = (1 - al) * RH / py;
     const RS = p1 * xA + py * yA, xS = al * RS / p1, yS = (1 - al) * RS / py;
     const UA = Math.pow(xA, al) * Math.pow(yA, 1 - al);
-    const verbe = sens === 'hausse' ? 'augmente' : 'baisse';
+    const verbe = sens === 'hausse' ? 'augmente' : 'diminue';
     const bien = pick([['le gaz', 'mégawattheures', 'le mégawattheure'], ['les fruits frais', 'kilogrammes', 'le kilogramme'], ['le carburant', 'litres', 'le litre'], ['les transports en commun', 'trajets', 'le trajet']]);
     const contexte = `Un ménage dispose d’un revenu de $R = ${texN(Rv, 0)}$ euros, qu’il partage entre ${bien[0]} ($x$, en ${bien[1]}) et un bien composite $y$, de prix $p_y = ${py}$. Ses préférences sont représentées par $U(x, y) = x^{${alT}}y^{${bT}}$. Le prix de $x$, initialement de $p_x = ${texN(p0, 2)}$ euros ${bien[2]}, ${verbe} et passe à $p'_x = ${texN(p1, 2)}$ euros.`;
     const questions = [

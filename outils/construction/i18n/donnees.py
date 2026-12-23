@@ -171,3 +171,39 @@ def glossaire(rac):
         for l in lettres:
             a = etree.SubElement(nav, 'a', {'href': '#l-' + (l if l != '#' else 'autres')})
             a.text = l
+
+
+# ---------------------------------------------------------------- dessins des sujets (fichiers SVG), étiquettes traduites
+IMAGES = {'assets/img/annales/%s.svg' % n for n in (
+    'an-2019-depenses', 'an-2019-desendettement', 'an-2019-recettes', 'an-2021-diplomes', 'an-2021-emplois', 'an-2024-cotisations', 'an-2024-d5d1',
+    'an-2024-d9d1', 'an-2024-d9d5', 'ifp-2026-inegalites-redistribution', 'police-2025-raisonnement-marge')}
+ETIQUETTES = {
+    'Milliards d’euros': 'Billion euros', 'Évolution, en %': 'Change, in %', 'Dépenses (à gauche)': 'Expenditure (left)', 'Évolution (à droite)': 'Change (right)',
+    'Sans diplôme supérieur': 'No higher education degree', 'Diplômés du supérieur': 'Higher education graduates', 'Peu': 'Low-', 'Moyennement': 'Medium-', 'Très': 'High-',
+    'qualifiés': 'skilled', 'Premier décile': 'First decile', 'Médiane': 'Median', 'Neuvième décile': 'Ninth decile', 'Salaires net et brut': 'Net and gross wages',
+    'Coût salarial': 'Labour cost', 'Salaire net': 'Net wage', 'Salaire brut': 'Gross wage', 'Avant redistribution': 'Before redistribution',
+    'Après redistribution': 'After redistribution', 'Production (Kpièces)': 'Output (thousand units)', 'K€': '€ thousand'}
+
+
+def images(racine):
+    """Copie anglaise des dessins ; renvoie les étiquettes françaises inconnues."""
+    reste = set()
+
+    def etiquette(m):
+        t = m.group(2)
+        k = t.strip()
+        if k in ETIQUETTES:
+            return m.group(1) + t.replace(k, ETIQUETTES[k]) + m.group(3)
+        x = re.fullmatch(r'([−+]?\d+),(\d+)(?:[ \u00a0\u202f]+(?:Md€|milliards?(?: d’euros)?))?', k)
+        if x:
+            return m.group(1) + ('€' if 'M' in k or 'mill' in k else '') + x.group(1) + '.' + x.group(2) + ('bn' if 'M' in k or 'mill' in k else '') + m.group(3)
+        if re.search(r'[A-Za-zÀ-ÿ]{2}', k):
+            reste.add(k)
+        return m.group(0)
+    for n in IMAGES:
+        s = open(os.path.join(racine, n), encoding='utf8').read()
+        s = re.sub(r'(<text\b[^>]*>)([^<]*)(</text>)', etiquette, s)
+        f = os.path.join(racine, 'en', n)
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        open(f, 'w', encoding='utf8').write(s)
+    return sorted(reste)

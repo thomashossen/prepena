@@ -553,7 +553,7 @@ html.kit-etroit :is(main .context-block, main .context-block p, main .q-text, ma
     <div class="header-badge" data-k="k-badge">CROISSANCE ET CYCLES ÉCONOMIQUES</div>
     <div class="lang-switch">
       <button type="button" class="flag-btn active" id="flag-fr" onclick="setLang('fr')" title="Français" aria-label="Français"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="20" height="40" fill="#002654"/><rect x="20" width="20" height="40" fill="#ffffff"/><rect x="40" width="20" height="40" fill="#ED2939"/></svg></button>
-      <button type="button" class="flag-btn" id="flag-en" onclick="setLang('en')" title="English" aria-label="English"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#ffffff" stroke-width="8"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V40 M0 20 H60" stroke="#ffffff" stroke-width="12"/><path d="M30 0 V40 M0 20 H60" stroke="#C8102E" stroke-width="7"/></svg></button>
+      <button type="button" class="flag-btn" id="flag-en" onclick="location.href='../en/generateurs/cycl8.html'+location.search" title="English" aria-label="English"><svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#ffffff" stroke-width="8"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V40 M0 20 H60" stroke="#ffffff" stroke-width="12"/><path d="M30 0 V40 M0 20 H60" stroke="#C8102E" stroke-width="7"/></svg></button>
     </div>
   </div>
   <h1 data-k="k-h1">Arbitrage entre inflation et chômage</h1>
@@ -1209,14 +1209,14 @@ function phaseSVG(k, beta, L) {
     g += `<line x1="${px(s1[0]).toFixed(1)}" y1="${py(m1 * s1[0]).toFixed(1)}" x2="${px(s1[1]).toFixed(1)}" y2="${py(m1 * s1[1]).toFixed(1)}" stroke="#1a4f8a" stroke-width="2.1"/>`;
     g += `<line x1="${px(s2[0]).toFixed(1)}" y1="${py(m2 * s2[0]).toFixed(1)}" x2="${px(s2[1]).toFixed(1)}" y2="${py(m2 * s2[1]).toFixed(1)}" stroke="#b94040" stroke-width="2.1"/>`;
     g += `<text x="${(px(s1[1]) - 6).toFixed(1)}" y="${(py(m1 * s1[1]) - 8).toFixed(1)}" text-anchor="end" font-family="'Source Serif 4',serif" font-size="12.5" fill="#1a4f8a">${L.iso1}</text>`;
-    g += `<text x="${(px(s2[1]) - 6).toFixed(1)}" y="${(py(m2 * s2[1]) + 18).toFixed(1)}" text-anchor="end" font-family="'Source Serif 4',serif" font-size="12.5" fill="#b94040">${L.iso2}</text>`;
+    g += `<text x="${(px(s2[1]) - 36).toFixed(1)}" y="${(py(m2 * s2[1]) - 3).toFixed(1)}" text-anchor="end" font-family="'Source Serif 4',serif" font-size="12.5" fill="#b94040">${L.iso2}</text>`;
 
     /* fleches directionnelles dans les quatre regions */
     const arrows = [
         { x: -0.35, y: 1.85, dx: 0.55, dy: -0.45, lx: -0.1, ly: 2.35, t1: "u \u2191", t2: "\u03C0 \u2193" },   /* nord */
         { x: -2.55, y: -0.30, dx: 0.55, dy: 0.45, lx: -2.35, ly: -0.95, t1: "u \u2191", t2: "\u03C0 \u2191" }, /* ouest */
         { x: 2.55, y: 0.35, dx: -0.55, dy: -0.45, lx: 2.4, ly: 1.05, t1: "u \u2193", t2: "\u03C0 \u2193" },     /* est */
-        { x: 0.35, y: -1.85, dx: -0.55, dy: 0.45, lx: 0.1, ly: -2.5, t1: "u \u2193", t2: "\u03C0 \u2191" }      /* sud */
+        { x: 0.35, y: -1.85, dx: -0.55, dy: 0.45, lx: 0.85, ly: -1.5, t1: "u \u2193", t2: "\u03C0 \u2191" }      /* sud */
     ];
     arrows.forEach(a => {
         g += `<line x1="${px(a.x).toFixed(1)}" y1="${py(a.y).toFixed(1)}" x2="${px(a.x + a.dx).toFixed(1)}" y2="${py(a.y + a.dy).toFixed(1)}" stroke="#1e1e1e" stroke-width="2" marker-end="url(#arP)"/>`;
@@ -1245,7 +1245,7 @@ function phaseSVG(k, beta, L) {
 
     /* etat stationnaire */
     g += `<circle cx="${px(0).toFixed(1)}" cy="${py(0).toFixed(1)}" r="4" fill="#0d1b2a"/>`;
-    g += `<text x="${(px(0) + 9).toFixed(1)}" y="${(py(0) - 9).toFixed(1)}" font-family="'Source Serif 4',serif" font-style="italic" font-size="13" fill="#0d1b2a">(u*, &#960;*)</text>`;
+    g += `<text x="${(px(0) + 30).toFixed(1)}" y="${(py(0) + 5).toFixed(1)}" font-family="'Source Serif 4',serif" font-style="italic" font-size="13" fill="#0d1b2a">(u*, &#960;*)</text>`;
 
     return `<svg viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L.caption}">${g}</svg>`;
 }

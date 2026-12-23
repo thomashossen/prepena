@@ -15,8 +15,10 @@ AVANT = []      # (clef, débuts possibles du paragraphe suivant, [blocs], [réf
 COUPES = []     # (clef, texte à remplacer, nouveau texte), pour une seule des épreuves qui partagent un corrigé
 
 
-def court(concours, titre, p, refs):
-    COURTS[f'{concours}|{norm(titre)}'] = (p, refs)
+def court(concours, titre, p, refs, premier=2):
+    """Réponse courte en deux paragraphes, comme toutes celles de l'IFP et de la CFP (demande de l'auteur du 23 décembre
+    2026, 1 h 04) : les « premier » premiers blocs forment le premier paragraphe, les suivants le second."""
+    COURTS[f'{concours}|{norm(titre)}'] = ([' '.join(p[:premier]), ' '.join(p[premier:])], refs)
 
 
 def ajout(cle, apres, paragraphes, refs):
@@ -69,13 +71,13 @@ court('cfp', 'Définissez le concept de mondialisation. S’agit-il d’un phén
     "La mondialisation est le processus par lequel les économies deviennent plus dépendantes les unes des autres, à travers les échanges de biens et de services, les mouvements de capitaux, les migrations et la circulation des informations. On la mesure souvent par le poids du commerce dans la production mondiale, passé d’environ un quart en 1970 à plus de 60 % en 2008, selon la Banque mondiale (2026).",
     "Le phénomène n’est pas linéaire. Une première mondialisation, portée par le bateau à vapeur, le télégraphe et l’étalon-or, s’est développée entre 1870 et 1914. Les guerres et la crise de 1929 l’ont interrompue ; Eichengreen et Irwin (2010) décrivent la montée des droits de douane qui a alors contracté les échanges. Une deuxième phase s’ouvre après 1945 avec les accords commerciaux, puis s’accélère dans les années 1990 grâce au conteneur, à l’internet et à l’entrée de la Chine dans le commerce mondial.",
     "Depuis la crise de 2008, la part du commerce ne progresse plus guère, situation que The Economist (2019) a nommée « slowbalisation ». Gopinath et al. (2025) observent que le commerce recule davantage entre pays politiquement éloignés qu’entre pays proches. Les services numériques circulent pourtant de plus en plus. La mondialisation avance donc par vagues, au rythme des techniques et des choix politiques : elle change de forme plus qu’elle ne disparaît.",
-], ['BanqueMondiale2026WDI', 'EichengreenIrwin2010', 'Economist2019Slowbalisation', 'GopinathEtAl2025'])
+], ['BanqueMondiale2026WDI', 'EichengreenIrwin2010', 'Economist2019Slowbalisation', 'GopinathEtAl2025'], premier=1)
 
 court('cfp', 'La Slovaquie a un coefficient de Gini de 0,232. Pouvez-vous expliquer ce que cela signifie ?', [
     "Le coefficient de Gini mesure l’inégalité d’une répartition, le plus souvent celle des revenus. Il serait égal à 0 si tous les habitants avaient le même revenu, et à 1 si une seule personne recevait tout. Il se calcule à partir de la courbe de Lorenz (1905), qui indique quelle part du revenu total perçoivent les 10 %, 20 % ou 50 % les plus modestes : plus cette courbe s’éloigne de la droite d’égalité parfaite, plus le coefficient est élevé.",
     "Une valeur de 0,232 signale une répartition peu inégalitaire. Si l’on tire au hasard deux habitants, l’écart moyen entre leurs revenus est égal à deux fois le coefficient, soit environ 46 % du revenu moyen. La comparaison le confirme : en 2025, le coefficient de la Slovaquie, de 0,230, était le plus bas de l’Union européenne, dont la valeur s’élevait à 0,292 ; il atteignait 0,304 en France et 0,377 en Bulgarie, d’après Eurostat (2026).",
     "Ce résultat doit être interprété avec prudence. Le coefficient ne dit rien du niveau de vie : un pays peut être à la fois plus égalitaire et moins riche. Deux répartitions différentes peuvent donner la même valeur. Le chiffre dépend enfin de ce que l’on mesure : le patrimoine est toujours beaucoup plus inégalement réparti que le revenu, puisque les 10 % les plus riches en possèdent 76 % dans le monde, d’après Chancel et al. (2022).",
-], ['Lorenz1905', 'Eurostat2026Gini', 'WIR2022'])
+], ['Lorenz1905', 'Eurostat2026Gini', 'WIR2022'], premier=1)
 
 court('cfp', 'Décrivez les fonctions de la monnaie internationale', [
     "Une monnaie est internationale lorsqu’elle est utilisée en dehors du pays qui l’émet, par des résidents d’autres pays. Elle remplit à cette échelle les trois fonctions habituelles de la monnaie, que Krugman (1984) a déclinées pour deux catégories d’utilisateurs, les agents privés et les autorités publiques, ce qui donne six rôles.",
@@ -125,3 +127,5 @@ def appliquer():
         if n != 1:
             raise KeyError(f'niveaux : {n} passage(s) à couper « {ancien[:60]} » dans {cle}')
         REPRISE[cle] = dict(r, p=[x.replace(ancien, nouveau).replace('  ', ' ').strip() if isinstance(x, str) else x for x in r['p']])
+    import annales_plan  # deux parties, deux sous-parties, un à deux paragraphes
+    annales_plan.appliquer(REPRISE)

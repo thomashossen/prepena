@@ -172,7 +172,7 @@ details.demo{border:0;padding:0}
 .fiche{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
 .portrait{flex:0 0 132px;width:132px;height:132px;background:var(--encart);display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:700;font-size:34px;color:var(--bordeaux);overflow:hidden}
 .portrait img{width:100%;height:100%;object-fit:cover}
-.credit{font-family:var(--sans);font-size:11.5px;color:var(--gris);margin-top:4px;max-width:132px}
+.credit{font-family:var(--sans);font-size:11.5px;line-height:1.4;color:var(--gris);margin-top:6px;max-width:132px}
 
 /* Infobulle, recherche, dialogues */
 .bulle{position:absolute;z-index:50;max-width:340px;background:var(--papier);border:1px solid var(--filet2);box-shadow:0 6px 18px rgba(29,27,24,.12);padding:10px 12px;font-family:var(--sans);font-size:13.5px;line-height:1.45;color:var(--encre)}
@@ -366,6 +366,7 @@ html:has(.ann-barre){scroll-padding-top:0}
 .ann-liste a:hover .ann-lab{color:var(--bordeaux-fonce)}
 .ann-lab{display:block;font-family:var(--sans);font-size:15px;font-weight:600;color:var(--bordeaux);margin-bottom:2px}
 .ann-officiel .ann-lab::after{content:'Sujet officiel';margin-left:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);border:1px solid var(--filet);padding:1px 6px;vertical-align:2px;display:inline-block;white-space:nowrap;line-height:1.4}
+html[lang="en"] .ann-officiel .ann-lab::after{content:'Official paper'}
 .ann-s{display:block;font-size:15.5px;line-height:1.45;color:var(--encre);padding-left:14px;position:relative}
 .ann-s::before{content:'';position:absolute;left:2px;top:.62em;width:5px;height:5px;background:var(--filet)}
 .ann-meta{font-family:var(--sans);font-size:15px;color:var(--gris);margin:-4px 0 24px;line-height:1.6}

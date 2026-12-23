@@ -479,6 +479,12 @@ def aligner_nombres(soup):
                     if c.name == 'th' and j > 0 and colonnes.get(j) and all(colonnes[j]) and 'num' not in (c.get('class') or []):
                         c['class'] = (c.get('class') or []) + ['num']
                         k += 1
+                    # année isolée dans une colonne de texte (« 1960 » parmi « janvier 2022 » et « fin 2018 ») : aligné comme le texte
+                    elif c.name == 'td' and j > 0 and colonnes.get(j) and sum(colonnes[j]) * 2 < len(colonnes[j]) \
+                            and 'num' in (c.get('class') or []) and re.fullmatch(r'(1[5-9]|20)\d\d', c.get_text().strip()):
+                        c['class'] = [x for x in c['class'] if x != 'num']
+                        if not c['class']:
+                            del c['class']
     return k
 
 
@@ -494,6 +500,11 @@ ARTICLES_CITES = [
     ('INSEE', {'le ': 'l’', 'la ': 'l’', 'du ': 'de l’'}),
     ('Union européenne', {'le ': 'l’', 'la ': 'l’', 'du ': 'de l’'}),
     ('Académie royale', {'le ': 'l’', 'la ': 'l’', 'du ': 'de l’'}),
+    ('France Travail', {'la ': '', 'le ': '', 'l’': '', 'La ': '', 'du ': 'de ', 'de la ': 'de '}),
+    ('EY ', {'l’': '', 'la ': '', 'le ': ''}),
+    ('The Budget Lab', {'Le ': '', 'le ': '', 'la ': '', 'du ': 'de '}),
+    ('Légifrance', {'le ': '', 'la ': '', 'l’': ''}),
+    ('Direction ', {'le ': 'la ', 'Le ': 'La ', 'du ': 'de la '}),
     ('États généraux', {'du ': 'des ', 'le ': 'les ', 'la ': 'les ', 'l’': 'les ', "l'": 'les '}),
 ]
 

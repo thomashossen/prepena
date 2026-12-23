@@ -17,6 +17,7 @@ import memoire as M
 import donnees as N
 import regles as R
 import unites as U
+import generateurs_page as G
 from lxml import etree
 from lxml import html as LH
 
@@ -121,20 +122,50 @@ def biblio(sec):
     from locale import strxfrm
     for x in sec.iter('h2', 'h3', 'h4'):
         t = (x.text or '').strip()
+        if t == 'Œuvres citées dans le cours':
+            x.text = 'Works cited in the course'
         if t.startswith('Bibliographie'):
             x.text = {'Bibliographie de la page': 'References', 'Bibliographie du corrigé': 'References for the model answer'}.get(t, 'References')
+    import unicodedata
+    cle = lambda e: ''.join(ch for ch in unicodedata.normalize('NFD', ''.join(e.itertext()).lower()) if not unicodedata.combining(ch))
+    if 'biblio-generale' in (sec.get('class') or ''):
+        return biblio_generale(sec, cle)
     ps = [x for x in sec if x.tag == 'p' and (x.get('id') or '').startswith('ref-')]
+    if not ps:                                   # page d'auteur : notices sans ancre, dans l'ordre des dates
+        for x in sec:
+            if x.tag == 'p':
+                R.notice(x)
     for x in ps:
         R.notice(x)
     if ps:
-        import unicodedata
-        cle = lambda e: ''.join(ch for ch in unicodedata.normalize('NFD', ''.join(e.itertext()).lower()) if not unicodedata.combining(ch))
         i = sec.index(ps[0])
         ordre = sorted(ps, key=cle)
         for x in ps:
             sec.remove(x)
         for k, x in enumerate(ordre):
             sec.insert(i + k, x)
+
+
+def biblio_generale(sec, cle):
+    """Bibliographie du site : notices traduites, puis reclassées par lettre, le nom anglais des institutions changeant leur place."""
+    ps = [x for x in sec.iter('p') if 'ref-gen' in (x.get('class') or '')]
+    groupes = {}
+    for d in [x for x in sec if 'groupe-lettre' in (x.get('class') or '')]:
+        h = d.find('h2')
+        groupes[(h.text or '').strip()] = d
+        for x in list(d):
+            if x is not h:
+                d.remove(x)
+    for x in ps:
+        for sp in x.iter('span'):
+            for l in sp.iter('a'):
+                l.text = R.etiquette_annale(l.text)
+                l.tail = re.sub(r'\bet (\d+) autres?\b', r'and \1 more', l.tail or '')
+        R.notice(x)
+        x.tail = None
+    for x in sorted(ps, key=cle):
+        l = re.sub(r'[^a-z]', '', cle(x))[:1].upper()
+        groupes[l if l in groupes else sorted(groupes)[0]].append(x)
 
 
 def nombres_libres(corps):
@@ -167,7 +198,7 @@ def parametres(rac, reste):
 
     def rec(x):
         if isinstance(x, dict):
-            return {k: rec(v) for k, v in x.items()}
+            return {(PARAM.get(k, k) if k[:1].isupper() else k): rec(v) for k, v in x.items()}     # clefs : noms de pays ou de secteurs
         if isinstance(x, list):
             return [rec(v) for v in x]
         if isinstance(x, str) and x:
@@ -196,7 +227,7 @@ def adapter_liens(rac, page, existantes):
             if cible.endswith('.html'):
                 if cible not in existantes:
                     e.set(a, fr)
-            elif cible.startswith('assets/js/') and cible.count('/') == 2 or cible.startswith('assets/js/eco/'):
+            elif cible.startswith('assets/js/') and cible.count('/') == 2 or cible.startswith('assets/js/eco/') or cible in N.IMAGES:
                 pass                # scripts : version anglaise dans en/assets/js
             else:
                 e.set(a, fr)
@@ -247,10 +278,12 @@ def boutons(racine, pages):
 def ecrire(rac, f):
     os.makedirs(os.path.dirname(f), exist_ok=True)
     s = '<!DOCTYPE html>\n' + LH.tostring(rac, encoding='unicode', method='html')
+    s = s.replace('thomashossen.github.io/prepena/generateurs/', 'thomashossen.github.io/prepena/en/generateurs/')
     open(f, 'w', encoding='utf8').write(s)
 
 
 LIGNES = {('Partners', 'in research'): ('Research', 'partners'), ('Partners', '(social)'): ('Social', 'partners')}
+ANNALES = {'Solution': 'Model answer', 'Show the solution': 'Show the model answer'}
 
 
 def main():
@@ -278,7 +311,7 @@ def main():
             if 0 < n < 15:
                 print('  ', p, n, '/', t)
         return
-    reste_p = set()
+    reste_p, reste_g = set(), []
     for p, (rac, tr, bs) in pages.items():
         R.page_formules(os.path.basename(p))
         for u, en in reversed(tr):
@@ -291,6 +324,10 @@ def main():
             v = LIGNES.get(tuple((y.text or '').strip() for y in ts))
             for y, w in zip(ts, v or ()):
                 y.text = w
+        if p.startswith('annales/'):            # sujets de concours : « Model answer », et non « Solution » comme pour un exercice
+            for x in corps.iter('h2', 'summary'):
+                if (x.text or '').strip() in ANNALES:
+                    x.text = ANNALES[x.text.strip()]
         nombres_libres(corps)
         for e in corps.iter('span'):            # formules isolées, hors des unités de texte
             if 'katex' in U.classes(e):
@@ -307,7 +344,15 @@ def main():
         adapter_liens(rac, p, pages)
         langue(rac, p, True)
         ecrire(rac, os.path.join(racine, 'en', p))
+        if p.startswith('generateurs/'):
+            G.page(racine, p, reste_g)
+    if reste_g:
+        print(len(reste_g), 'textes de générateurs non traduits :', reste_g[:6])
+    G.francaises(racine, pages)
     print('boutons EN actifs :', boutons(racine, pages))
+    im = N.images(racine)
+    if im:
+        print('étiquettes de dessins non traduites :', im)
     if reste_p:
         print('paramètres de figures non traduits :', sorted(reste_p))
     print('restes des scripts :', N.rendre(racine, mem, pages, manq))

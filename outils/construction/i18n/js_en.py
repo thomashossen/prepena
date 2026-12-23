@@ -66,7 +66,7 @@ def _operande(src, i):
 
 
 def monnaies(src, D):
-    """« fr(x, 0) + ' €' » devient « eu(fr(x, 0)) + '' » : en anglais, le symbole précède le montant (€50, −€50, €12k)."""
+    """« fr(x, 0) + ' €' » devient « eurAvant(fr(x, 0)) + '' » : en anglais, le symbole précède le montant (€50, −€50, €12k)."""
     n = 0
     for a, b, s, q in reversed(list(litteraux(src))):
         m = MONNAIE.match(s)
@@ -75,10 +75,10 @@ def monnaies(src, D):
             continue
         reste = D.get(s, s)
         reste = MONNAIE.sub('', reste) if MONNAIE.match(reste) else re.sub('^' + ESP + '?(?:thousand euros|million euros|billion euros|euros|k?€)', '', reste)
-        src = src[:o[0]] + 'eu(' + src[o[0]:o[1]] + ') + ' + q + UNITE[m.group(1)] + reste + q + src[b:]
+        src = src[:o[0]] + 'eurAvant(' + src[o[0]:o[1]] + ') + ' + q + UNITE[m.group(1)] + reste + q + src[b:]
         n += 1
     if n:
-        src = src.replace("  'use strict';\n", "  'use strict';\n  function eu(t) { return String(t).replace(/^([+−-]?)/, '$1€'); }   // symbole monétaire devant le montant\n", 1)
+        src = src.replace("  'use strict';\n", "  'use strict';\n  function eurAvant(t) { return String(t).replace(/^([+−-]?)/, '$1€').replace(/^([+−-]?€\\d)(\\d{3})(?=\\.|$)/, '$1,$2'); }   // symbole monétaire devant le montant\n", 1)
     return src
 
 
@@ -97,7 +97,9 @@ def traduire(src, D, manquants, figures=False):
     out, pos = [], 0
     for a, b, s, q in litteraux(src):
         out.append(src[pos:a])
-        if s in D:
+        if re.search(r'\bk: $', src[max(0, a - 4):a]):       # identifiant d'un curseur : jamais traduit
+            out.append(src[a:b])
+        elif s in D:
             t = D[s]
             tete = re.match(ESP, s)
             if figures and tete and re.match(r'[^\W_]', t):   # espace insécable de tête perdue à la saisie

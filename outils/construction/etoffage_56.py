@@ -562,6 +562,8 @@ import regroupements_c as _rc   # chapitres 2 et 4 : quatre paragraphes au plus 
 _rc.ajouter(ORDRE, FUSIONS)
 import etoffage_64 as _e64   # 6.4 étoffée (21 décembre 2026, 23 h 43)
 _e64.ajouter(SUBSTITUER)
+import etoffage_minces as _em   # 3.2.3.3, 4.1.3.3, 4.4.1.1, 6.2.1.1 et 6.2.1.2 (23 décembre 2026, 9 h 09)
+_em.ajouter(AJOUTS, SUBSTITUER)
 
 _BLOC_PROP = re.compile(r'\\begin\{proposition\}.*?\\end\{proposition\}\s*(?:\\begin\{proof\}.*?\\end\{proof\})?', re.S)
 _BLOC_FOCUS = re.compile(r'\\begin\{focus\}.*?\\end\{focus\}', re.S)
@@ -690,6 +692,7 @@ def appliquer(arbres):
                 trouve = True
         if not trouve:
             raise ValueError(f"étoffage : fragment introuvable en {pid} : {ancien[:60]}")
+    _em.partie_nouvelle(pages)
     _e513.fusionner_parties(pages)   # avant ORDRE et FUSIONS, qui portent sur les parties réunies
     for pid, debut, ordre in ORDRE:
         _reordonner(_partie(pages[pid], debut), ordre, pid, debut)

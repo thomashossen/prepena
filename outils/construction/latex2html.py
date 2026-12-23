@@ -230,6 +230,7 @@ class Conv:
             tex = re.sub(r'\\quad\s*$', '', tex).strip()
         tex = re.sub(r'(\d)\{\.\}(\d)', r'\1{,}\2', tex)  # 56{.}3 → 56,3
         tex = re.sub(r'(\d)\.(\d)', r'\1{,}\2', tex)
+        tex = re.sub(r'(?<![\d,(\[{;])(\d+),(\d\d)(?![\d,)\]}])', r'\1{,}\2', tex)  # « 14,10 » écrit avec une virgule simple (2.3.1.1)
         tex = re.sub(r'\\(vspace|hspace)\*?\{[^}]*\}|\\(label|index)\{[^}]*\}|\\(nonumber|notag|qedhere|noindent|medskip|bigskip|smallskip|centering)\b', '', tex)
         tex = re.sub(r'@\{[^}]*\}', '', tex)
         tex = re.sub(r'(?<!\\)(\\!)+', '', tex)  # espaces négatifs de mise en page PDF : décalent et rognent les formules à l'écran
@@ -254,7 +255,9 @@ class Conv:
 
     # ---------- en ligne ----------
     def inline(self, s):
-        s = re.sub(r'(\d)\{\.\}(\d)', r'\1,\2', s)  # décimale écrite 56{.}3 dans le source
+        # décimale écrite 56{.}3 dans le source : traitée ici hors des formules, par math() à l'intérieur (sinon une espace suit la virgule)
+        s = re.sub(r'(\\.|\$\$.*?\$\$|\$(?:\\.|[^$\\])*\$)|(\d)\{\.\}(\d)',
+                   lambda m: m.group(1) if m.group(1) is not None else m.group(2) + ',' + m.group(3), s, flags=re.S)
         # [\cite{A}, \cite{B}] ou (\cite{A} ; \cite{B}) → \citep{A,B}
         s = re.sub(r'[\[(]\s*((?:\\cite[a-z]*\{[^}]*\}\s*[,;]\s*)+\\cite[a-z]*\{[^}]*\})\s*[\])]',
                    lambda m: '\\citep{' + ','.join(re.findall(r'\\cite[a-z]*\{([^}]*)\}', m.group(1))) + '}', s)
@@ -726,6 +729,7 @@ class Conv:
         if base == 'exercice':
             mniv = re.search(r'\\niveau\{(\d)\}', corps)
             corps = re.sub(r'\\niveau\{\d\}\s*', '', corps)
+            corps = re.sub(r'\\noindent\s*(?=\\textbf\{)', '', corps, count=1)      # sinon le titre reste dans l'énoncé
             titre, reste, labs = self.titre_tete(corps)
             enonce = self.blocs(reste)
             corrige = ''

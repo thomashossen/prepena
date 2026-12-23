@@ -303,6 +303,10 @@ ALLUSIONS = [
      'étudié dans la section @6.4.3.3|hollandais|malédiction|syndrome@'),
     ('6.4.2.3', 'étudié au chapitre~5 dans le cadre des théories de la croissance',
      'étudié dans la section @5.4.4.1|capital humain@ dans le cadre des théories de la croissance'),
+    ('4.1.3.3', 'dont les effets sont étudiés dans la section consacrée au contrôle des prix',
+     'dont les effets sont étudiés dans la section @3.2.1.3|plafonnement|prix plafonds?@'),
+    ('6.2.1.2', 'objectif présenté dans la section consacrée aux chaînes de valeur',
+     'objectif présenté dans la section @6.1.1.2|matières premières critiques|65@'),
 ]
 
 # (motif, page où la notion est traitée, étiquette de sa QRC, nombre minimal d'occurrences dans la page qui renvoie)

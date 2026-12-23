@@ -222,7 +222,8 @@ def feuille(n, titre_chap, pages):
             p = e['p']
             h.append(f'<section class="exercice fiche-exo"><div class="bloc-lab">Exercice {k}{e["pastille"]}'
                      f'<span class="fiche-src">· <a href="{p["b"]}">{p["id"]}</a></span></div>'
-                     f'<h4 class="bloc-titre">{e["titre"]}</h4><div class="enonce">{e["enonce"]}</div></section>')
+                     + (f'<h4 class="bloc-titre">{e["titre"]}</h4>' if e["titre"].strip() else '')
+                     + f'<div class="enonce">{e["enonce"]}</div></section>')
     if pbs:
         h.append('<h2 class="fiche-h2" id="problemes">Problèmes à numéro</h2>'
                  '<p class="fiche-impr-seul">Chaque problème a un énoncé et un corrigé interactifs, dont les valeurs changent à chaque tirage ; '
@@ -232,7 +233,8 @@ def feuille(n, titre_chap, pages):
         h.append('<section class="fiche-corriges"><h2 class="fiche-h2" id="corriges">Corrigés des exercices</h2>')
         for k, e in enumerate(exos, 1):
             if e['corrige']:
-                h.append(f'<details class="corrige fiche-corr"><summary>Exercice {k} · {BeautifulSoup(e["titre"], "html.parser").get_text()}</summary>'
+                t_ = BeautifulSoup(e["titre"], "html.parser").get_text().strip()   # certains exercices n'ont pas de titre
+                h.append(f'<details class="corrige fiche-corr"><summary>Exercice {k}{" · " + t_ if t_ else ""}</summary>'
                          f'{e["corrige"]}</details>')
         h.append('</section>')
     scripts = []

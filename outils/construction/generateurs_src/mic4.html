@@ -648,7 +648,7 @@ const GEN = {
     const RH = Rv * Math.pow(p1 / p0, al), xH = al * RH / p1, yH = (1 - al) * RH / py;
     const RS = p1 * xA + py * yA, xS = al * RS / p1, yS = (1 - al) * RS / py;
     const UA = Math.pow(xA, al) * Math.pow(yA, 1 - al);
-    const verbe = sens === 'hausse' ? 'augmente' : 'baisse';
+    const verbe = sens === 'hausse' ? 'augmente' : 'diminue';
     const bien = pick([['le gaz', 'mégawattheures', 'le mégawattheure'], ['les fruits frais', 'kilogrammes', 'le kilogramme'], ['le carburant', 'litres', 'le litre'], ['les transports en commun', 'trajets', 'le trajet']]);
     const contexte = `Un ménage dispose d’un revenu de $R = ${texN(Rv, 0)}$ euros, qu’il partage entre ${bien[0]} ($x$, en ${bien[1]}) et un bien composite $y$, de prix $p_y = ${py}$. Ses préférences sont représentées par $U(x, y) = x^{${alT}}y^{${bT}}$. Le prix de $x$, initialement de $p_x = ${texN(p0, 2)}$ euros ${bien[2]}, ${verbe} et passe à $p'_x = ${texN(p1, 2)}$ euros.`;
     const questions = [

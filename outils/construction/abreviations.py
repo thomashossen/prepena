@@ -119,6 +119,9 @@ def corriger(t, html=True):
     s = ''.join(out)
     s = re.sub(NUM + ESP + r"*Mt" + ESP + r"*CO<sub>2</sub>" + ESP + r"*éq\.?", lambda m: f"{m.group(1)}{NB}{_mot(m.group(1), 'million', 'millions')} de tonnes d’équivalent CO<sub>2</sub>", s)
     s = re.sub(NUM + ESP + r"*Md" + ESP + r"*m<sup>3</sup>", lambda m: f"{m.group(1)}{NB}{_mot(m.group(1), 'milliard', 'milliards')} de mètres cubes", s)
+    # CO2 : indice, hors des dessins, des titres d'onglet, des formules et des scripts (23 décembre 2026)
+    s = ''.join(m if m.startswith('<') else re.sub(r'\bCO2\b', 'CO<sub>2</sub>', m)
+                for m in re.split(r'(<svg\b.*?</svg>|<title\b.*?</title>|<option\b.*?</option>|<script\b.*?</script>|<style\b.*?</style>|<annotation\b.*?</annotation>|<[^>]+>)', s, flags=re.S) if m)
     return s
 
 

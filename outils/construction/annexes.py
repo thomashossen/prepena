@@ -229,7 +229,7 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
         credit = ''
         if os.path.exists(img) and a.get('auteur_de_l_image'):
             src = a.get('adresse_de_la_source', '')
-            credit = f'<div class="credit">{esc(a["auteur_de_l_image"])}{", " + esc(a["licence"]) if a.get("licence") else ""}{" · <a href=" + chr(34) + esc(src) + chr(34) + ">source</a>" if src else ""}</div>'
+            credit = f'<div class="credit">{esc(a["auteur_de_l_image"])}{", " + esc(a["licence"]) if a.get("licence") else ""}, image recadrée{" · <a href=" + chr(34) + esc(src) + chr(34) + ">source</a>" if src else ""}</div>'
         c = [f'<div class="fil"><a href="{{{{RACINE}}}}auteurs.html">Auteurs</a></div><div class="fiche"><div><div class="portrait">{portrait}</div>{credit}</div>'
              f'<div style="flex:1 1 360px"><h1 class="titre" style="margin-bottom:4px">{esc(nom)}</h1><p style="font-family:var(--sans);color:var(--gris);margin:0 0 16px">{esc(a["dates"])}</p>']
         bio_p = os.path.join(ICI, 'auteurs', slug + '.html')

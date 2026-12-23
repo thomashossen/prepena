@@ -2858,7 +2858,7 @@ chômage urbain ⟶ urban unemployment
 <span><em>Taux de chômage urbain</em> <b> ⟶ <span><em>Urban unemployment rate</em> <b>
 </b></span><span><em>Migrants attirés</em> <b> ⟶ </b></span><span><em>Migrants attracted</em> <b>
 \u00a0%</b> des actifs pour  ⟶ %</b> of the labour force for 
- d’emplois créés</span><span><em>Chômeurs supplémentaires</em> <b> ⟶  of jobs created</span><span><em>Additional unemployed</em> <b>
+ d’emplois créés</span><span><em>Chômeurs supplémentaires</em> <b> ⟶ % in jobs created</span><span><em>Additional unemployed</em> <b>
 Les deux revenus sont égaux : personne n’a intérêt à attendre un emploi en ville. ⟶ The two incomes are equal: no one has an interest in waiting for a job in town.
 Les ruraux migrent tant que le salaire urbain, multiplié par la probabilité de l’obtenir, dépasse leur revenu. Créer des emplois en ville attire donc plus de migrants qu’il n’y a de postes, et le chômage urbain augmente. Relever le revenu rural, ou réduire l’écart de salaire, agit au contraire à la source. ⟶ Rural workers migrate as long as the urban wage, multiplied by the probability of obtaining it, exceeds their income. Creating jobs in town therefore attracts more migrants than there are positions, and urban unemployment increases. Raising rural income, or narrowing the wage gap, acts instead at the source.
  Emplois urbains attribués au hasard entre les citadins.</span> ⟶  Urban jobs allocated at random among town dwellers.</span>
@@ -2968,11 +2968,16 @@ marginale ⟶ marginal
  épreuves indépendantes de même probabilité ⟶  independent trials with the same probability
  seule épreuve ⟶  single trial
 , comme le nombre de clients qui remboursent leur prêt. Sa variance est la plus grande lorsque le succès et l’échec sont aussi probables. ⟶ , such as the number of customers who repay their loan. Its variance is greatest when success and failure are equally likely.
-§pr[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') ⟶ pr[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+§pr[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') ⟶ pr[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',')
 §',' + pr[1] ⟶ '.' + pr[1]
 §'\u00a0' + mot + (Math.abs(x) >= 2 ? 's' : '') + ' ' ⟶ '\u00a0' + mot + ' '
 §(transfert >= 2 ? 's' : '') ⟶ ''
 §.toFixed(1).replace('.', ',') ⟶ .toFixed(1)
+§mon: ['Politique monétaire', 'autonome'], cap: ⟶ mon: ['Independent', 'monetary policy'], cap:
+§cha: ['Change', 'fixe'] ⟶ cha: ['Fixed exchange', 'rate']
+§? 'vedette' : 'dilemme' ⟶ ? 'star' : 'question mark'
+§T = { vedette: ⟶ T = { star:
+§, dilemme: 'Alpha ⟶ , 'question mark': 'Alpha
 § >= 2 ? 's' : '' ⟶  !== 1 ? 's' : ''
 § > 1 ? 's' : '' ⟶  !== 1 ? 's' : ''
 action ⟶ share
@@ -3088,4 +3093,21 @@ TRI  ⟶ IRR
 VAN ⟶ NPV
 Situation ⟶ Situation
 Organisation ⟶ Organisation
+</b></span><span><em>Prix moyen payé</em> <b> ⟶ </b></span><span><em>Average price paid</em> <b>
+</b>, soit  ⟶ </b>, or 
+</b></span><span><em>Manque à gagner des apporteurs si ce prix se maintient</em> <b> ⟶ </b></span><span><em>Shortfall for liquidity providers if this price persists</em> <b>
 Point hors de l’échelle du graphique ⟶ Point outside the scale of the chart
+§'n°\u00a0' + x ⟶ 'no. ' + x
+§fr(Math.pow(10, y), 0) + ' $' ⟶ '$' + fr(Math.pow(10, y), 0)
+§fr(P0, 0) + '\u00a0$ ⟶ '$' + eurAvant(fr(P0, 0)).slice(1) + '
+§fr(moy, 0) + '\u00a0$ ⟶ '$' + eurAvant(fr(moy, 0)).slice(1) + '
+§fr(P1, 0) + '\u00a0$ ⟶ '$' + eurAvant(fr(P1, 0)).slice(1) + '
+§t ? t + ' ans' : '0' ⟶ String(t)
+¤-m, 'year ' + (i + 1) ⟶ -m, 'Y' + (i + 1)
+¤Break-even' + (seuils.length !== 1 ? 's' : '') + ' point ⟶ Break-even point' + (seuils.length !== 1 ? 's' : '') + '
+variance minimale ⟶ minimum variance
+§R.etiquette(Math.max(0.3, (2 + c) / 2), 2, 'trappe', ⟶ R.etiquette(Math.max(0.3, (2 + c) / 2), 2, 'trap',
+§R.etiquette(4.5, hi, 'choc', ⟶ R.etiquette(4.5, hi, 'shock',
+§      binomiale: [{ k: 'n' ⟶       binomial: [{ k: 'n'
+§      normale: [{ k: 'm' ⟶       normal: [{ k: 'm'
+§{ demande: [4, 0, 25], monnaie: [0, 10, 25], offre: [0, 0, 32], accommode: [1.5, 0, 32] }[sc] ⟶ { demand: [4, 0, 25], monnaie: [0, 10, 25], supply: [0, 0, 32], accommodates: [1.5, 0, 32] }[sc]

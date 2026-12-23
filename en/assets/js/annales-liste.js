@@ -10,7 +10,7 @@
   var choix = barre.querySelector('#ann-theme');
   var compte = barre.querySelector('.ann-compte');
   var sujets = Array.prototype.slice.call(document.querySelectorAll('.ann-s, .qrc-s'));
-  var nom = barre.getAttribute('data-nom') || 'sujet';
+  var nom = barre.getAttribute('data-nom') || 'question';
   barre.querySelector('.ann-filtre').hidden = false;
 
   function hauteur() { racine.style.setProperty('--ann-h', barre.offsetHeight + 'px'); }

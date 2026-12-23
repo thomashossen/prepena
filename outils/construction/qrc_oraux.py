@@ -156,7 +156,7 @@ DEPLACER += [
     ('oral-5-1-1-2-indicateurs-bien-etre', '5.1.1.2.2'),
     ('oral-5-3-1-2-a-quoi-sert-impot', '5.3.1.2.2'),
     ('oral-5-3-1-3-financer-depenses-guerre', '5.3.1.3.2'),
-    ('oral-5-3-2-2-regles-ou-discretion', '5.3.2.2:intro'),
+    ('oral-5-3-2-2-regles-ou-discretion', '5.3.2.2.1'),
     ('oral-5-3-3-1-travailleurs-pauvres', '5.3.3.1.1'),
     ('oral-5-3-3-1-baisse-charges-bas-salaires', '5.3.3.1.2'),
     ('chom-qrc', '5.3.3.2.2'),

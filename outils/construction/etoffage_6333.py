@@ -23,7 +23,7 @@ Pourquoi le dollar, et pourquoi si durablement? Estimant les déterminants des p
 {\footnotesize
 \begin{tabular}{lrr}
 \hline
-\textbf{Monnaie}&\textbf{Réserves de change}&\textbf{Marché des changes}\\\hline
+\textbf{Devise}&\textbf{Réserves de change}&\textbf{Marché des changes}\\\hline
 Dollar des États-Unis&56.70&89.2\\
 Euro&20.60&28.9\\
 Yen&4.96&16.8\\

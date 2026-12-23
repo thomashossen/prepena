@@ -16,6 +16,7 @@ MOTS_NB = {}
 
 
 def typo(t):
+    t = re.sub(r'(</[^>]+>)"', r'\1”', t)  # après une balise fermante, le guillemet ferme
     t = re.sub(r'(^|[\s(\[—–>/])"', r'\1“', t)
     t = t.replace('"', '”')
     t = re.sub(r"(^|[\s(\[—–>“])'(?=\w)", r'\1‘', t)
@@ -97,8 +98,9 @@ def main():
             alertes.append('numéro inconnu : %s|%s' % (n, en[:60]))
             continue
         k, fr = table[n]
-        en = fr if en == '=' else sans_double(typo(en), form.get(n, {}))
-        c = controler(fr, en)
+        libre = en.startswith('!')          # « numéro|!anglais » : titre français cité tel quel (« … », 7,3 %), typographie non contrôlée
+        en = fr if en == '=' else sans_double(en[1:] if libre else typo(en), form.get(n, {}))
+        c = [x for x in controler(fr, en) if not (libre and x.startswith(('typographie', 'nombres')))]
         vus.add(n)
         dur = [x for x in c if not x.startswith('nombres')]
         if c:

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 350" font-family="Public Sans, Arial, sans-serif" font-size="17" fill="#1D1B18">
+<rect width="520" height="350" fill="#FFFEFB"/>
+<line x1="34" x2="504" y1="314.0" y2="314.0" stroke="#1D1B18"/><text x="25" y="320.0" text-anchor="end">2</text>
+<line x1="34" x2="504" y1="242.6" y2="242.6" stroke="#D9D4C7"/><text x="25" y="248.6" text-anchor="end">3</text>
+<line x1="34" x2="504" y1="171.1" y2="171.1" stroke="#D9D4C7"/><text x="25" y="177.1" text-anchor="end">4</text>
+<line x1="34" x2="504" y1="99.7" y2="99.7" stroke="#D9D4C7"/><text x="25" y="105.7" text-anchor="end">5</text>
+<line x1="34" x2="504" y1="28.3" y2="28.3" stroke="#D9D4C7"/><text x="25" y="34.3" text-anchor="end">6</text>
+<line x1="34.0" x2="34.0" y1="314.0" y2="319.0" stroke="#1D1B18"/><text x="34.0" y="339.0" text-anchor="middle">1996</text>
+<line x1="107.4" x2="107.4" y1="314.0" y2="319.0" stroke="#1D1B18"/><text x="107.4" y="339.0" text-anchor="middle">2000</text>
+<line x1="180.9" x2="180.9" y1="314.0" y2="319.0" stroke="#1D1B18"/><text x="180.9" y="339.0" text-anchor="middle">2004</text>
+<line x1="254.3" x2="254.3" y1="314.0" y2="319.0" stroke="#1D1B18"/><text x="254.3" y="339.0" text-anchor="middle">2008</text>
+<line x1="327.8" x2="327.8" y1="314.0" y2="319.0" stroke="#1D1B18"/><text x="327.8" y="339.0" text-anchor="middle">2012</text>
+<line x1="401.2" x2="401.2" y1="314.0" y2="319.0" stroke="#1D1B18"/><text x="401.2" y="339.0" text-anchor="middle">2016</text>
+<line x1="474.6" x2="474.6" y1="314.0" y2="319.0" stroke="#1D1B18"/><text x="474.6" y="339.0" text-anchor="middle">2020</text>
+<polyline fill="none" stroke="#8A1E2C" stroke-width="2.4" stroke-linejoin="round" points="34.0,56.9 52.4,62.6 70.7,65.4 89.1,64.7 107.4,69.0 125.8,76.9 144.2,99.0 162.5,99.7 180.9,104.7 199.2,102.6 217.6,101.9 236.0,101.1 254.3,98.3 272.7,94.0 291.0,73.3 309.4,51.1 327.8,48.3 346.1,66.1 364.5,64.0 382.8,42.6 401.2,34.0 419.5,29.7 437.9,31.9 456.3,48.3 474.6,55.4 493.0,39.7"/>
+<circle cx="34.0" cy="56.9" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="52.4" cy="62.6" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="70.7" cy="65.4" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="89.1" cy="64.7" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="107.4" cy="69.0" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="125.8" cy="76.9" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="144.2" cy="99.0" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="162.5" cy="99.7" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="180.9" cy="104.7" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="199.2" cy="102.6" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="217.6" cy="101.9" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="236.0" cy="101.1" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="254.3" cy="98.3" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="272.7" cy="94.0" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="291.0" cy="73.3" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="309.4" cy="51.1" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="327.8" cy="48.3" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="346.1" cy="66.1" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="364.5" cy="64.0" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="382.8" cy="42.6" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="401.2" cy="34.0" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="419.5" cy="29.7" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="437.9" cy="31.9" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="456.3" cy="48.3" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="474.6" cy="55.4" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<circle cx="493.0" cy="39.7" r="3.8" fill="#8A1E2C" stroke="#FFFEFB"/>
+<rect x="178.9" y="124.0" width="12" height="4" fill="#8A1E2C"/><text x="196.9" y="134.0">Before redistribution</text>
+<polyline fill="none" stroke="#1F5673" stroke-width="2.4" stroke-linejoin="round" points="34.0,206.9 52.4,208.3 70.7,213.3 89.1,211.9 107.4,208.3 125.8,211.9 144.2,214.7 162.5,217.6 180.9,221.1 199.2,217.6 217.6,213.3 236.0,214.7 254.3,215.4 272.7,211.1 291.0,208.3 309.4,201.1 327.8,203.3 346.1,210.4 364.5,211.1 382.8,208.3 401.2,212.6 419.5,211.1 437.9,206.1 456.3,210.4 474.6,220.4 493.0,213.3"/>
+<circle cx="34.0" cy="206.9" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="52.4" cy="208.3" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="70.7" cy="213.3" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="89.1" cy="211.9" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="107.4" cy="208.3" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="125.8" cy="211.9" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="144.2" cy="214.7" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="162.5" cy="217.6" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="180.9" cy="221.1" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="199.2" cy="217.6" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="217.6" cy="213.3" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="236.0" cy="214.7" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="254.3" cy="215.4" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="272.7" cy="211.1" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="291.0" cy="208.3" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="309.4" cy="201.1" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="327.8" cy="203.3" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="346.1" cy="210.4" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="364.5" cy="211.1" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="382.8" cy="208.3" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="401.2" cy="212.6" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="419.5" cy="211.1" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="437.9" cy="206.1" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="456.3" cy="210.4" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="474.6" cy="220.4" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<circle cx="493.0" cy="213.3" r="3.8" fill="#1F5673" stroke="#FFFEFB"/>
+<rect x="178.9" y="242.6" width="12" height="4" fill="#1F5673"/><text x="196.9" y="252.6">After redistribution</text>
+</svg>

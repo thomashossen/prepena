@@ -174,7 +174,7 @@ def ecrire(base, ecrire_fichier, page_simple, entrees_cours=None, refs_annales=(
 
     def ligne(it):
         liens = it['liens'][:8]
-        suite = f' et {len(it["liens"]) - 8} autres' if len(it['liens']) > 8 else ''
+        suite = f' et {len(it["liens"]) - 8} autre' + ('s' if len(it["liens"]) > 9 else '') if len(it['liens']) > 8 else ''
         if not liens:
             return f'<p id="{esc(it["id"])}" class="ref-gen">{it["h"]}</p>'
         return (f'<p id="{esc(it["id"])}" class="ref-gen">{it["h"]} <span style="font-family:var(--sans);font-size:13px;color:var(--gris)">— '

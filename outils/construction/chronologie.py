@@ -306,7 +306,7 @@ ev(1983, 'france', 'Le tournant de la rigueur',
    r"Après la troisième dévaluation, en mars 1983, le choix de rester dans le système monétaire européen fait de la stabilité du franc la contrainte cardinale de la politique économique, d'après l'\cite{Universalis1982Blocage}. Avec la désindexation des salaires, l'inflation revient de 13.4~\%{} en 1981 à 2.7~\%{} en 1986, selon l'\cite{Universalis1983Desindexation}.",
    '5.2.2.3', '', True, 'mars 1983')
 ev(1986, 'france', 'La liberté des prix',
-   r"L'ordonnance du 1\textsuperscript{er} décembre 1986, prise par le \cite{Ordonnance1986Prix}, libère les prix. Elle s'inscrit dans la désinflation compétitive engagée en 1983.",
+   r"L'ordonnance du 1\textsuperscript{er} décembre 1986, publiée par \cite{Ordonnance1986Prix}, libère les prix. Elle s'inscrit dans la désinflation compétitive engagée en 1983.",
    '5.2.2.3', '', False, r'1\textsuperscript{er} décembre 1986')
 ev(2008.92, 'france', 'Le plan de relance de 2008',
    r"Le plan de relance annoncé le 4 décembre 2008 mobilise 26 milliards d'euros, soit environ 1.3~\%{} du PIB, que \cite{CourComptes2010Relance} a évalué \emph{ex post}. Le PIB recule en 2009 de 2.8~\%{} selon les séries de l'\cite{INSEE2026SeriePIB}.",
@@ -353,7 +353,7 @@ ev(2009, 'crises', 'La grande récession',
    r"Les travaux d'\cite{EichengreenORourke2010} montrent que la production industrielle, le commerce et les cours boursiers mondiaux reculent d'abord aussi vite qu'après 1929. La riposte massive des banques centrales et des États évite cette fois la dépression.",
    '5.2.3.1', '', True, '2008-2009')
 ev(2010, 'crises', 'La crise des dettes souveraines',
-   r"Un prêt d'urgence de 110 milliards d'euros est accordé à la Grèce en mai 2010, suivi de la création du FESF et du MESF, selon la page consacrée à la dette publique. \cite{BlanchardLeigh2013} montreront que la consolidation budgétaire de 2010-2013 a sous-estimé les multiplicateurs.",
+   r"Un prêt d'urgence de 110 milliards d'euros est accordé à la Grèce en mai 2010, suivi de la création du FESF et du MESF, selon la page consacrée à la dette publique. \cite{BlanchardLeigh2013} montreront que les prévisions accompagnant la consolidation budgétaire de 2010-2013 avaient sous-estimé les multiplicateurs.",
    '4.2.2.1', '', True, 'mai 2010')
 ev(2020.2, 'crises', 'La pandémie de Covid-19',
    r"L'instrument européen SURE, adopté en mai 2020, lève jusqu'à 100 milliards d'euros pour cofinancer les dispositifs d'activité partielle, comme le détaille la page consacrée aux crises. En France, le PIB recule de 7.4~\%{} en 2020, selon l'\cite{INSEE2026SeriePIB}.",
@@ -629,7 +629,7 @@ ev(1948.29, 'commerce', 'L’OECE et le plan Marshall',
    r"L'Organisation européenne de coopération économique est instituée le 16 avril 1948 pour répartir l'aide américaine du plan Marshall entre ses dix-huit membres, selon l'\cite{OCDE2024OECE}. Elle est transformée en Organisation de coopération et de développement économiques par la convention signée à Paris le 14 décembre 1960, entrée en vigueur le 30 septembre 1961, rappelle l'\cite{OCDE2024Histoire}.",
    '5.2.2.3', '', False, '16 avril 1948')
 ev(2001.58, 'france', 'La LOLF',
-   r"La loi organique relative aux lois de finances, promulguée le 1\textsuperscript{er} août 2001, remplace l'ordonnance du 2 janvier 1959 et réorganise le budget de l'État en missions et programmes, selon \cite{ViePublique2020LOLF}. Elle s'applique pleinement à partir du 1\textsuperscript{er} janvier 2006, d'après le \cite{Budget2012GuideLOLF}.",
+   r"La loi organique relative aux lois de finances, promulguée le 1\textsuperscript{er} août 2001, remplace l'ordonnance du 2 janvier 1959 et réorganise le budget de l'État en missions et programmes, selon \cite{ViePublique2020LOLF}. Elle s'applique pleinement à partir du 1\textsuperscript{er} janvier 2006, d'après la \cite{Budget2012GuideLOLF}.",
    '5.3.1.1', '', False, r'1\textsuperscript{er} août 2001')
 
 # ====================================================================== sources primaires, troisième lot (17 décembre 2026, 12 h)

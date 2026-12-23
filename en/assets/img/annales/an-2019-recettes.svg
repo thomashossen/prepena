@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250" font-family="Public Sans, Arial, sans-serif" font-size="16" fill="#1D1B18"><rect width="480" height="250" fill="#FFFEFB"/>
+<text x="20" y="20" font-size="14.5">Billion euros</text>
+<line x1="40.0" x2="40.0" y1="34" y2="210" stroke="#D9D4C7"/><text x="40.0" y="236" text-anchor="middle">2014</text>
+<line x1="173.3" x2="173.3" y1="34" y2="210" stroke="#D9D4C7"/><text x="173.3" y="236" text-anchor="middle">2015</text>
+<line x1="306.7" x2="306.7" y1="34" y2="210" stroke="#D9D4C7"/><text x="306.7" y="236" text-anchor="middle">2016</text>
+<line x1="440.0" x2="440.0" y1="34" y2="210" stroke="#D9D4C7"/><text x="440.0" y="236" text-anchor="middle">2017</text>
+<line x1="20" x2="460" y1="210" y2="210" stroke="#1D1B18"/>
+<polyline fill="none" stroke="#8A1E2C" stroke-width="2.6" stroke-linejoin="round" points="40.0,60.4 173.3,86.8 306.7,148.4 440.0,91.2"/>
+<circle cx="40.0" cy="60.4" r="5" fill="#8A1E2C"/><text x="40.0" y="47.4" text-anchor="middle" font-weight="600">3.4</text>
+<circle cx="173.3" cy="86.8" r="5" fill="#8A1E2C"/><text x="173.3" y="73.8" text-anchor="middle" font-weight="600">2.8</text>
+<circle cx="306.7" cy="148.4" r="5" fill="#8A1E2C"/><text x="306.7" y="174.4" text-anchor="middle" font-weight="600">1.4</text>
+<circle cx="440.0" cy="91.2" r="5" fill="#8A1E2C"/><text x="440.0" y="78.2" text-anchor="middle" font-weight="600">2.7</text>
+</svg>

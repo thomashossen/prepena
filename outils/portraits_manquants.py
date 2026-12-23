@@ -7,7 +7,7 @@ Licences retenues : domaine public, CC0, CC BY et CC BY-SA. Tout le reste est é
 
 Installation et lancement (Terminal du Mac) :
     python3 -m venv ~/portraits-env
-    ~/portraits-env/bin/pip install requests pillow 'opencv-python-headless<5'
+    ~/portraits-env/bin/pip install --only-binary :all: requests pillow 'opencv-python-headless<5'
     ~/portraits-env/bin/python ~/Downloads/portraits_manquants.py
 
 Résultat, dans ~/Downloads/portraits_manquants/ :

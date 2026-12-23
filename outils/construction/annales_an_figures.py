@@ -93,11 +93,11 @@ def ecrire(nom, s):
     open(os.path.join(DEST, nom), 'w', encoding='utf-8').write('\n'.join(s + ['</svg>']))
 
 
-def ligne(nom, pts, coul, ymin, ymax, dec, unite='', dessous=(), W=480, H=250):
+def ligne(nom, pts, coul, ymin, ymax, dec, unite='', dessous=(), W=480, H=250, titre=''):
     L, R, T, Bm = 40, 40, 34, 40
     fx = lambda i: L + (W - L - R) * i / (len(pts) - 1)
     fy = lambda v: T + (H - T - Bm) * (ymax - v) / (ymax - ymin)
-    s = [TETE.format(W=W, H=H)]
+    s = [TETE.format(W=W, H=H)] + ([f'<text x="20" y="20" font-size="14.5">{titre}</text>'] if titre else [])
     s += [f'<line x1="{fx(i):.1f}" x2="{fx(i):.1f}" y1="{T}" y2="{H - Bm}" stroke="#D9D4C7"/><text x="{fx(i):.1f}" y="{H - 14}" text-anchor="middle">{a}</text>' for i, (a, _) in enumerate(pts)]
     s.append(f'<line x1="{L - 20}" x2="{W - R + 20}" y1="{H - Bm}" y2="{H - Bm}" stroke="#1D1B18"/>')
     s.append(f'<polyline fill="none" stroke="{coul}" stroke-width="2.6" stroke-linejoin="round" points="{" ".join(f"{fx(i):.1f},{fy(v):.1f}" for i, (_, v) in enumerate(pts))}"/>')
@@ -157,7 +157,7 @@ def variations(nom, panneaux, periodes, ymin, ymax, grad, W=440, hp=236):
 
 
 def sujets_2019_2021():
-    ligne('an-2019-recettes.svg', AN2019['recettes'], B, 0, 4, 1, ' Md€', dessous=(2016,))
+    ligne('an-2019-recettes.svg', AN2019['recettes'], B, 0, 4, 1, dessous=(2016,), titre='Milliards d’euros')
     depenses('an-2019-depenses.svg', AN2019['depenses'])
     ligne('an-2019-desendettement.svg', AN2019['desendettement'], OC, 4.6, 5.6, 2, dessous=(2013,))
     variations('an-2021-emplois.svg', [('', AN2021A)], ('1970-1980', '1980-1990', '1990-2000', '2000-2016'), -5, 6, (-4, -2, 0, 2, 4, 6))
