@@ -7,6 +7,7 @@ La bonne réponse est écrite en premier ; l'ordre affiché est mélangé de fa�
 """
 import hashlib, random, re, importlib
 from latex2html import esc, typo_fr
+import apostrophes
 
 Q = {}
 for _m in ('qcm_ch1', 'qcm_ch2', 'qcm_ch3', 'qcm_ch4', 'qcm_ch5', 'qcm_ch6', 'qcm_audit'):
@@ -17,7 +18,7 @@ for _m in ('qcm_ch1', 'qcm_ch2', 'qcm_ch3', 'qcm_ch4', 'qcm_ch5', 'qcm_ch6', 'qc
 
 
 def _fmt(t):
-    t = typo_fr(esc(t))
+    t = apostrophes.texte(typo_fr(esc(t)))
     return re.sub(r'\*(?!\s)([^*]+)\*', r'<em>\1</em>', t)   # « x1* = x2* » : une étoile suivie d'une espace n'ouvre pas l'italique
 
 

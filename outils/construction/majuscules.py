@@ -66,6 +66,7 @@ MINISTERES = [
     (re.compile(r"\bOFDT(?=\s+\(\d{4})"), "Observatoire français des drogues et des tendances addictives"),
     (re.compile(r"Vie-publique\.fr"), "Vie publique"),
     (re.compile(r"([Mm]inistère de l[’'])Éducation\s+nationale\s+et\s+de\s+la\s+Jeunesse"), r"\1Éducation nationale"),
+    (re.compile(r"([Mm]inistère de l[’'])[Ii]ndustrie\s+et\s+de\s+l[’']énergie"), r"\1Industrie et de l’Énergie"),
 ]
 
 
@@ -111,6 +112,8 @@ def tout(racine):
     abreviations.tout(racine)
     import renvois_figures   # numéros des figures et des tableaux cités dans le texte (22 décembre 2026)
     renvois_figures.tout(racine)
+    import apostrophes   # apostrophes courbes partout (23 décembre 2026)
+    apostrophes.tout(racine)
     return modifies
 
 

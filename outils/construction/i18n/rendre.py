@@ -118,6 +118,32 @@ def poser(u, en, manq):
         p.insert(u.debut + i, e)
 
 
+def attributs(rac):
+    """Attributs lus par les scripts (frise de la chronologie, recherche des chiffres clefs) : repris du texte anglais affiché
+    (signalé par l'auteur le 23 décembre 2026 : les titres de la frise restaient en français)."""
+    def txt(e):
+        return re.sub(r'\s+', ' ', ''.join(e.itertext())).strip() if e is not None else ''
+
+    def un(e, cl):
+        return next((x for x in e.iter() if isinstance(x.tag, str) and cl in (x.get('class') or '').split()), None)
+
+    for x in rac.iter('section', 'div'):
+        if x.get('data-lab') and 'fr-periode' in (x.get('class') or '').split():
+            x.set('data-lab', txt(x.find('.//h2')) or x.get('data-lab'))
+    for x in rac.iter('li'):
+        if x.get('data-t') and 'fr-ev' in (x.get('class') or '').split():
+            t, d, g, c = (txt(un(x, k)) for k in ('fr-titre', 'fr-date', 'fr-tag', 'fr-texte'))
+            x.set('data-t', t or x.get('data-t'))
+            x.set('data-d', d or x.get('data-d') or '')
+            x.set('data-q', ' '.join((d, t, c, g)).lower())
+    for x in rac.iter('div'):
+        if x.get('data-nom') == 'problème':
+            x.set('data-nom', 'problem')
+    for x in rac.iter('article'):
+        if x.get('data-q') and 'cc-carte' in (x.get('class') or '').split():
+            x.set('data-q', ' '.join((txt(un(x, 'cc-lib')), txt(un(x, 'cc-txt')))).lower())
+
+
 def biblio(sec):
     from locale import strxfrm
     for x in sec.iter('h2', 'h3', 'h4'):
@@ -338,6 +364,7 @@ def main():
                 if y.text and y.text.strip() in SANS_JS:
                     y.text = SANS_JS[y.text.strip()]
         parametres(rac, reste_p)
+        attributs(rac)
         rac.set('lang', 'en')
         if p == 'glossaire.html':
             N.glossaire(rac)

@@ -121,6 +121,8 @@ GENERATEURS = {
     'int13': ('Le paradoxe de Todaro', []),
     'int14': ('Évaluer par tirage au sort', []),
 }
+import gen_licence
+GENERATEURS.update(gen_licence.LISTE)
 # exercices statiques du LaTeX remplacés par le problème correspondant (chapitre 4 : finance ; chapitre 5 : croissance et cycles), pour éviter les doublons
 REMPLACES = {lab for code, (t, labs) in GENERATEURS.items() for lab in labs
              if code.startswith(('mcaf', 'der', 'cycl'))}
@@ -359,7 +361,9 @@ def theme_css():
     regles = re.findall(r'([^{}]*html\.kit-embed[^{}]*)\{([^{}]*)\}', src)
     plein = ''.join(sel.replace('html.kit-embed', 'html.kit-plein') + '{' + corps + '}\n' for sel, corps in regles
                     if 'header .header-top' not in sel and 'header h1' not in sel)
-    plein += ':root:root.kit-plein body main { max-width: 960px !important; margin: 0 auto !important; padding: 0 0 4rem !important; box-sizing: content-box; }\n'
+    plein += ':root:root.kit-plein body main { max-width: 960px !important; margin: 0 auto !important; padding: 0 24px 4rem !important; box-sizing: content-box; }\n'
+    # l'énoncé et la première question ne se touchent plus (23 décembre 2026)
+    plein += ':root:root.kit-plein body main :is(p, .context-block, .card-body > div) + :is(.event-list, .kit-list, .question-list, .enum-list, .q-list) { margin-top: 22px !important; }\n'
     css = sobre(src + '\n/* --- pleine page --- */\n' + plein) + SOBRE_CSS
     # tableaux : pas d'alternance de couleur d'une ligne à l'autre, comme dans le cours (demande de l'auteur, 22 décembre 2026, 10 h 35)
     css = re.sub(r'[^{}\n]*tr:nth-child\(even\) td[^{}]*\{[^{}]*\}\n?', '', css)

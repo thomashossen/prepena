@@ -564,6 +564,9 @@ import etoffage_64 as _e64   # 6.4 étoffée (21 décembre 2026, 23 h 43)
 _e64.ajouter(SUBSTITUER)
 import etoffage_minces as _em   # 3.2.3.3, 4.1.3.3, 4.4.1.1, 6.2.1.1 et 6.2.1.2 (23 décembre 2026, 9 h 09)
 _em.ajouter(AJOUTS, SUBSTITUER)
+import etoffage_licence as _el   # notions de licence absentes du cours (23 décembre 2026, 12 h 15)
+import etoffage_licence2 as _el2
+_el.ajouter(AJOUTS, SUBSTITUER)
 
 _BLOC_PROP = re.compile(r'\\begin\{proposition\}.*?\\end\{proposition\}\s*(?:\\begin\{proof\}.*?\\end\{proof\})?', re.S)
 _BLOC_FOCUS = re.compile(r'\\begin\{focus\}.*?\\end\{focus\}', re.S)
@@ -693,6 +696,8 @@ def appliquer(arbres):
         if not trouve:
             raise ValueError(f"étoffage : fragment introuvable en {pid} : {ancien[:60]}")
     _em.partie_nouvelle(pages)
+    _el.partie_cooperative(pages)
+    _el2.placer(pages)
     _e513.fusionner_parties(pages)   # avant ORDRE et FUSIONS, qui portent sur les parties réunies
     for pid, debut, ordre in ORDRE:
         _reordonner(_partie(pages[pid], debut), ordre, pid, debut)
@@ -701,4 +706,5 @@ def appliquer(arbres):
     _fig2.placer_lot2(pages)   # après ORDRE et FUSIONS, qui numérotent les blocs
     import figures_ch346
     figures_ch346.placer(pages)   # chapitres 3, 4 et 6
+    _el.retenir(pages)
     return arbres

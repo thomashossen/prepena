@@ -151,3 +151,4 @@ Fichier illisible. ⟶ Unreadable file.
 QRC ⟶ SAQ
 Agrandir l’image ⟶ Enlarge the image
 sujet ⟶ question
+<button type="button" class="fr-fermer" aria-label="Fermer">×</button> ⟶ <button type="button" class="fr-fermer" aria-label="Close">×</button>

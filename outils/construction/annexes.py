@@ -129,6 +129,26 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
         for u, t in [(e['url'], e['titre'])] + e['autres']:
             if u not in [x for x, _ in f['pages']]:
                 f['pages'].append((u, t))
+    # notions fondamentales sans occurrence marquée (defs_21) : leurs pages sont celles du cours qui les nomment le plus
+    from glossaire import defs_21
+    plat = [(u, t, x.lower().replace('’', "'")) for u, (t, x) in textes.items() if u.startswith('chapitre-')]
+    for cle, (aff, d) in defs_21.D.items():
+        if aff == '→' or cle in fiches:
+            continue
+        nom = cle.lower().replace('’', "'")
+        motif = re.compile(r'(?<!\w)' + r'\s+'.join(re.escape(w).replace("'", "['’]") + ('s?' if w[-1] not in "sx'" else '') for w in nom.split()) + r'(?!\w)')
+        autre = {'produit intérieur brut': 'pib|produit intérieur brut', 'quota d’importation': "quotas? d['’]importation|contingents?|quotas?",
+                 'différence de différences': 'différences? de différences?|doubles? différences?|différences?-en-différences?',
+                 'taux marginal effectif d’imposition': 'taux marginal effectif|taux marginaux effectifs', 'insiders et outsiders': 'insiders',
+                 'cycle de vie de l’épargne': 'cycle de vie'}.get(cle)
+        if autre:
+            motif = re.compile(r'(?<!\w)(?:' + autre + r')(?!\w)')
+        n = sorted(((len(motif.findall(x)), u, t) for u, t, x in plat), key=lambda z: -z[0])
+        n = [z for z in n if z[0]]
+        if not n:
+            print('GLOSSAIRE : notion introuvable dans le cours :', cle)
+            continue
+        fiches[cle] = {'aff': aff, 'def': d, 'pages': [(u, t) for _, u, t in n[:6]], 'cles': {cle}}
     # renvois : formes secondaires présentes dans le cours (sigles, synonymes)
     renvois = []
     for e in termes.values():
@@ -173,10 +193,20 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
                          f'<span class="glos-pages">{pp}</span></dd></div>')
         corps.append('</dl></div>')
     ecrire_fichier(base, 'glossaire.html', page_simple('glossaire.html', 'Glossaire', ''.join(corps), 'glossaire'))
+    from glossaire import marquage
     gl = {}
     for k, f in fiches.items():
         for c in f['cles']:
             gl[c] = {'t': typo_fr(f['aff'].replace("'", '’')), 'd': typo_fr(f['def'].replace("'", '’')), 'u': f['pages'][0][0], 'a': ident(k)}
+            x = marquage.drapeau({c, k, f['aff']})
+            if x:
+                gl[c]['x'] = x
+            h = marquage.hors({c, k, f['aff']})
+            if h:
+                gl[c]['h'] = h
+            e = marquage.anglais({c, k, f['aff']})
+            if e:
+                gl[c]['e'] = e
     with open(os.path.join(base, 'assets/js/glossaire-donnees.js'), 'w', encoding='utf-8') as fjs:
         fjs.write('window.PREPENA_GLOSSAIRE=' + json.dumps(gl, ensure_ascii=False) + ';\n')
     if sans_def:
@@ -325,18 +355,30 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
     for p in pages:
         for code, t in p.get('problemes', []):
             ou.setdefault(code, []).append(p)
-    c = ['<h1 class="titre">Problèmes</h1>']
-    for ch in chapitres:
-        codes = [code for code in gen if any(pp['chap'] is ch for pp in ou.get(code, []))]
-        if not codes:
-            continue
-        c.append(f'<h2 style="font-family:var(--sans)">Chapitre {ch["num"]} · {esc(ch["titre"])}</h2><ul class="liste-pages">')
-        for code in sorted(codes, key=lambda k: ou[k][0]['id']):
+    # barre fixe : thématique et chapitres, comme dans l'onglet QRC (demande de l'auteur du 23 décembre 2026, 12 h 34)
+    import problemes_themes
+    par_chap = [(ch, sorted((code for code in gen if any(pp['chap'] is ch for pp in ou.get(code, []))), key=lambda k: ou[k][0]['id'])) for ch in chapitres]
+    par_chap = [(ch, codes) for ch, codes in par_chap if codes]
+    places = [code for _, codes in par_chap for code in codes]
+    print('PROBLÈMES : sans thème, inconnus :', problemes_themes.verifier(places))
+    nb = {}
+    for code in places:
+        for t in problemes_themes.themes(code):
+            nb[t] = nb.get(t, 0) + 1
+    c = ['<h1 class="titre">Problèmes</h1>',
+         '<div class="ann-barre" data-nom="problème"><div class="ann-filtre" hidden><label for="ann-theme">Thématique</label>'
+         '<select id="ann-theme"><option value="">Toutes</option>' + ''.join(
+             f'<option value="{k}">{esc(t)} ({nb[k]})</option>' for k, t in problemes_themes.THEMES if nb.get(k)) + '</select>'
+         '<span class="ann-compte" role="status"></span></div>'
+         '<nav class="ann-chips" aria-label="Chapitres">' + ''.join(f'<a href="#ch-{ch["num"]}">Chapitre {ch["num"]}</a>' for ch, _ in par_chap) + '</nav></div>']
+    for ch, codes in par_chap:
+        c.append(f'<section class="ann-concours qrc-chapitre" id="ch-{ch["num"]}"><h2>Chapitre {ch["num"]} · {esc(ch["titre"])}</h2><ul class="liste-pages">')
+        for code in codes:
             pp = ou[code][0]
-            c.append(f'<li><a href="{{{{RACINE}}}}{pp["url"]}#probleme-{code}"><span class="n">{pp["id"]}</span>{esc(gen[code][0])}</a> '
+            c.append(f'<li class="qrc-s" data-t="{" ".join(problemes_themes.themes(code))}"><a href="{{{{RACINE}}}}{pp["url"]}#probleme-{code}"><span class="n">{pp["id"]}</span>{esc(gen[code][0])}</a> '
                      f'<a class="etiquette" href="{{{{RACINE}}}}generateurs/{code}.html">plein écran</a></li>')
-        c.append('</ul>')
-    ecrire_fichier(base, 'problemes.html', page_simple('problemes.html', 'Problèmes', ''.join(c), 'problemes'))
+        c.append('</ul></section>')
+    ecrire_fichier(base, 'problemes.html', page_simple('problemes.html', 'Problèmes', ''.join(c), 'problemes', scripts=('assets/js/annales-liste.js',)))
 
     # ---------- progression ----------
     corps = ('<h1 class="titre">Ma progression</h1>'

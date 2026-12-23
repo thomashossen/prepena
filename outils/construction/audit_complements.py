@@ -7,6 +7,7 @@ import audit_5223
 import audit_parties_a
 import audit_parties_b
 import audit_pages_lot3
+import etoffage_licence2
 import fp_534
 import sante_5424
 
@@ -21,6 +22,8 @@ SOUS = [
 PAGES = [
     ('5.2.2', audit_5223.PAGE_5223),
     ('1.3.2', audit_pages_lot3.PAGE_1326),
+    # outils dynamiques : greffés en 1.3.2.7, déplacés en 1.4.2.9 par construire.py (23 décembre 2026)
+    ('1.3.2', etoffage_licence2.PAGE_1429),
     # travaux d'inventaire : page remontée de 2.3.2.5 en 2.3.1.3 (demande de l'auteur, 17 décembre 2026, 21 h 31) ;
     # greffée en 2.3.1.4 puis placée en troisième position par ajouts_audit.ORDRES_PAGES
     ('2.3.1', audit_pages_lot3.PAGE_2325),

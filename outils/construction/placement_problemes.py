@@ -123,6 +123,8 @@ PLACEMENT = {
     'int14': [('6.4.2.3', 'révolution des expérimentations')],
     'int6': [('6.4.3.1', 'Évaluer la soutenabilité')],
 }
+import gen_licence
+PLACEMENT.update(gen_licence.PLACEMENT)   # problèmes de niveau licence (23 décembre 2026)
 
 
 def norm(t):

@@ -1,8 +1,8 @@
-"""Définitions du glossaire, rédigées pour le site (tranches defs_01 à defs_19)."""
+"""Définitions du glossaire, rédigées pour le site (tranches defs_01 à defs_21)."""
 import importlib, re, unicodedata
 
 DEFS = {}
-for i in range(1, 21):
+for i in range(1, 22):
     DEFS.update(importlib.import_module(f'glossaire.defs_{i:02d}').D)
 
 

@@ -92,6 +92,8 @@ h1.titre .n,h2 .n,h3 .n{color:var(--bordeaux)}
 .prose li{margin-bottom:6px;text-align:justify;hyphens:auto}
 .prose li>p{margin:6px 0}
 .prose strong.terme{font-weight:600;color:var(--encre);border-bottom:1px dotted var(--gris);cursor:help}
+.terme-auto{border-bottom:1px dotted var(--gris);cursor:help}
+@media print{.terme-auto{border-bottom:0}}
 .prose code{font-family:var(--mono);font-size:.86em;line-height:1;background:var(--encart2);padding:1px 4px}
 .formule{margin:18px 0;text-align:center;overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .katex{font-size:1.05em}
@@ -321,7 +323,7 @@ main figure img{margin-left:auto;margin-right:auto}
 /* figures interactives : en-tête commun (pages de maths et figures du cours) */
 .glos-entree dd{line-height:1.6;text-align:left}
 .glos-pages{display:block;margin-top:4px;font-family:var(--sans);font-size:13px}
-.glos-pages a{margin-right:2px}
+
 .glos-renvoi dd{font-family:var(--sans);font-size:14.5px;color:var(--gris)}
 .glos-entree:target{background:var(--encart)}
 .bulle .bulle-liens{margin:8px 0 0;font-family:var(--sans);font-size:13px}
@@ -524,6 +526,9 @@ form.corrige .qcm-q.juste{border-left:4px solid #2E6B3A}
 .cal-boite td.cal-q{font-weight:600;min-width:10em;max-width:15em}
 .langage-boite ul{margin:0;padding-left:1.2em}
 .langage-boite li{margin:0 0 6px}
+.annexe-points li{margin:0 0 10px}
+.lettre-mission{border:1px solid var(--filet2);background:var(--papier);padding:20px 24px 14px;margin:18px 0 22px}
+.lettre-mission p{margin:0 0 12px;text-align:start}
 @media (max-width:700px){.prop-boite .pb-meta{grid-template-columns:1fr}.cal-boite td.cal-q{white-space:normal}}
 .corrige-texte p.c-inter,main p.c-inter{font-family:var(--sans);font-size:15.5px;font-weight:600;line-height:1.45;margin:22px 0 6px;color:var(--encre)}
 .prop-boite div.pb-langage ul{margin:4px 0 0;padding-left:1.2em}

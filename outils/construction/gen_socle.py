@@ -11,7 +11,7 @@ import json, os, re
 ICI = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ICI, 'generateurs_src')
 JS = os.path.join(ICI, 'gen_js')
-VERSION = 'Version du 16 décembre 2026'
+VERSION = 'Version du 23 décembre 2026'
 
 # code -> métadonnées ; options : [(id, libellé, [(valeur, libellé), …])]
 GENERATEURS_SITE = {
@@ -340,6 +340,9 @@ GENERATEURS_SITE = {
         'options': [('issue', 'Résultat', [('auto', 'Aléatoire'), ('sig', 'Effet significatif'), ('nonsig', 'Effet non significatif')])],
     },
 }
+
+import gen_licence  # seize problèmes de niveau licence (23 décembre 2026)
+GENERATEURS_SITE.update(gen_licence.SITE)
 
 SOCLE_JS = r"""
 /* ============================================================

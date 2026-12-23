@@ -105,6 +105,11 @@ def main():
     ajouts_audit._renumeroter(p_quant, '1.3.2.6', '1.4.3.2')
     su_143 = [su for su in se14['sous'] if su['id'] == '1.4.3'][0]
     su_143['pages'].insert(1, p_quant)
+    # dynamique (1.3.2.7 à la construction) : dernière page d'analyse, en 1.4.2.9 (23 décembre 2026)
+    p_dyn = [p for p in su_132['pages'] if p['id'] == '1.3.2.7'][0]
+    su_132['pages'].remove(p_dyn)
+    ajouts_audit._renumeroter(p_dyn, '1.3.2.7', '1.4.2.9')
+    [su for su in se14['sous'] if su['id'] == '1.4.2'][0]['pages'].append(p_dyn)
     pages, chapitres = [], []
     for ch in arbres:
         ch['url'] = f"chapitre-{ch['num']}/index.html"

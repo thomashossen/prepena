@@ -111,7 +111,7 @@
     var li = document.getElementById(id);
     if (!li) { detail.hidden = true; return; }
     detail.style.setProperty('--c', li.style.getPropertyValue('--c'));
-    detail.innerHTML = '<button type="button" class="fr-fermer" aria-label="Fermer">×</button>' + li.innerHTML;
+    detail.innerHTML = '<button type="button" class="fr-fermer" aria-label="Close">×</button>' + li.innerHTML;
     detail.hidden = false;
     detail.querySelector('.fr-fermer').addEventListener('click', function () { detail.hidden = true; etat.sel = null; dessiner(); });
   }

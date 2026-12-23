@@ -653,7 +653,7 @@ def doc_html(d, num, replie=False):
     tete = (f'Document n°{NB}{num}' if num else 'Document')
     ref = lier(d.get('ref') or '')
     if d.get('lien'):
-        _lab = f'sujet officiel, p.{NB}{d["lien_page"]}' if d.get('lien_page') else 'lien'
+        _lab = f'sujet officiel, p.{NB}{d["lien_page"]}' if d.get('lien_page') else d.get('lien_lab', 'lien')
         ref += f' <a class="lien-ref" href="{esc(d["lien"])}">{_lab}</a>'
     _vide = d.get('ouvert') and d.get('html') and '<img' not in d['html'] and '<table' not in d['html'] \
         and len(re.sub(r'<[^>]+>', '', d['html']).strip()) < 200 and d.get('_cle') in annales_resumes_longs.RESUMES_DOC

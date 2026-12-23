@@ -595,3 +595,32 @@ Q['2.3.1.2'] += [
      ["Toujours au prix de revient", "Toujours au cours du jour", "Au prix de vente diminué de la marge habituelle"],
      "C'est la règle du 3 de l'article 38 du CGI : la dépréciation est constatée dès la clôture, sans attendre la revente."),
 ]
+
+Q.update({
+'1.4.2.9': [
+    ("Une grandeur vérifie x(t+2) = 1.6 x(t+1) − 0.8 x(t). Comment évolue-t-elle ?",
+     "Elle oscille en s'amortissant",
+     ["Elle oscille avec une amplitude croissante", "Elle tend vers 0 sans osciller", "Elle croît sans limite"],
+     "Le discriminant, 2.56 − 3.2, est négatif, donc la suite oscille ; le module des racines, √0.8 ≈ 0.89, est inférieur à 1, donc elle s'amortit."),
+    ("À quelle condition une récurrence linéaire d'ordre deux converge-t-elle quelles que soient les valeurs initiales ?",
+     "Si les deux racines de l'équation caractéristique sont de module inférieur à 1",
+     ["Si l'une des deux racines au moins est de module inférieur à 1", "Si le discriminant de l'équation caractéristique est positif", "Si la somme des deux racines est de module inférieur à 1"],
+     "Une seule racine de module supérieur ou égal à 1 suffit à écarter la suite de l'équilibre pour certaines valeurs initiales."),
+    ("Que compare l'équation de Bellman à chaque date ?",
+     "Le gain immédiat et la valeur actualisée de l'état suivant",
+     ["Le gain immédiat et le gain immédiat de la date précédente", "La valeur de l'état initial et celle de l'état final", "Le gain moyen et le gain marginal de toutes les dates"],
+     "La suite de décisions est ainsi remplacée par un arbitrage à une seule variable, répété à chaque date."),
+    ("Avec une utilité logarithmique, α = 0.3 et β = 0.9, quelle part de la production le planificateur épargne-t-il ?",
+     "27 %",
+     ["30 %", "10 %", "63 %"],
+     "Le taux d'épargne optimal est constant et égal à αβ = 0.3 × 0.9 = 0.27."),
+    ("Qu'est-ce qui caractérise une chaîne de Markov ?",
+     "La probabilité de l'état suivant ne dépend que de l'état présent",
+     ["La probabilité de l'état suivant ne dépend pas de l'état présent", "Chaque individu finit par rester toujours dans le même état", "Toutes les probabilités de passage sont égales entre elles"],
+     "Le chemin suivi pour arriver à l'état présent n'apporte aucune information supplémentaire."),
+    ("Chaque mois, 2 % des salariés perdent leur emploi et 23 % des chômeurs en trouvent un. Quel est le taux de chômage stationnaire ?",
+     "8 %",
+     ["2 %", "9 %", "23 %"],
+     "Les entrées et les sorties s'équilibrent si 0.02 (1 − u) = 0.23 u, soit u = 0.02 / 0.25 = 8 %."),
+],
+})

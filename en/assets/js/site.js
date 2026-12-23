@@ -125,13 +125,17 @@
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
   /* ---------- infobulles du glossaire ---------- */
-  var bulle = null;
+  var bulle = null, ouverte = 0, touche = 0;
+  /* sur téléphone, un appui simule un survol, puis la sortie du survol : cette sortie ne doit pas refermer la définition */
+  document.addEventListener('touchstart', function () { touche = Date.now(); }, { passive: true, capture: true });
+  function auDoigt() { return Date.now() - touche < 1500; }
   function fermerBulle() { if (bulle) { bulle.remove(); bulle = null; } }
   var minuterie = null;
   function montrerBulle(el, g) {
     clearTimeout(minuterie);
     if (bulle && bulle.cible === el) return;
     fermerBulle();
+    ouverte = Date.now();
     bulle = document.createElement('div');
     bulle.className = 'bulle';
     bulle.setAttribute('role', 'tooltip');
@@ -144,7 +148,7 @@
     if (g.u && g.u !== pageUrl) lien(RAC + g.u, 'See in the course');
     lien(RAC + 'glossaire.html' + (g.a ? '#' + g.a : ''), 'Glossary');
     bulle.addEventListener('mouseenter', function () { clearTimeout(minuterie); });
-    bulle.addEventListener('mouseleave', function () { minuterie = setTimeout(fermerBulle, 250); });
+    bulle.addEventListener('mouseleave', function () { if (!auDoigt()) minuterie = setTimeout(fermerBulle, 250); });
     document.body.appendChild(bulle);
     var r = el.getBoundingClientRect();
     var larg = document.documentElement.clientWidth;
@@ -154,15 +158,98 @@
     var y = (r.bottom + 6 + haut > window.innerHeight && r.top - 6 - haut > 0) ? r.top - 6 - haut : r.bottom + 6;
     bulle.style.top = (window.scrollY + y) + 'px';
   }
-  document.querySelectorAll('strong.terme, a.notion[data-terme]').forEach(function (el) {
+  /* première occurrence, dans la page, de chaque notion du glossaire que le texte ne met pas déjà en valeur */
+  function racineMot(w) {
+    w = w.toLowerCase();
+    if (EN) return /[^aeious]ies$/.test(w) && w.length > 4 ? w.slice(0, -3) + 'y' : (w.length > 3 && /[^sui]s$/.test(w) ? w.slice(0, -1) : w);
+    if (/eaux$/.test(w)) return w.slice(0, -1);
+    if (/aux$/.test(w) && w.length > 4) return w.slice(0, -3) + 'al';
+    return w.length > 3 ? w.replace(/[sx]$/, '') : w;
+  }
+  function motsDe(t) {
+    var l = [], m, rx = /[0-9A-Za-zÀ-ÖØ-öø-ÿŒœ]+/g;
+    while ((m = rx.exec(t))) l.push({ m: m[0], a: m.index, b: m.index + m[0].length });
+    return l;
+  }
+  var EN = document.documentElement.lang === 'en';
+  function souligner() {
+    var zones = document.querySelectorAll('.prose, .corrige-texte');
+    if (!zones.length) return;
+    var chap = (/chapitre-\d/.exec(pageUrl || '') || [''])[0], formes = {}, sigles = {}, vus = {}, cle, longueur = 1;
+    function forme(t, k) {
+      var l = motsDe(t);
+      if (!l.length || l.length > 8 || /[α-ω]/.test(t)) return;      // « β-convergence » n'est pas « convergence »
+      if (l.length === 1 && /^[A-Z0-9]{2,7}$/.test(t)) { sigles[t] = sigles[t] || k; return; }
+      if (l.length === 1 && t.length < 4) return;
+      var f = l.map(function (x) { return racineMot(x.m); }).join(' ');
+      if (!formes.hasOwnProperty(f)) { formes[f] = k; longueur = Math.max(longueur, l.length); }
+    }
+    function initiales(t, s) {      // « Conseil des gouverneurs (BCE) » : la parenthèse n'est pas le sigle de la notion
+      var l = motsDe(t).map(function (x) { return x.m.normalize('NFD').charAt(0).toUpperCase(); }).join('');
+      return l.indexOf(s.charAt(0)) >= 0 && l.indexOf(s.charAt(s.length - 1)) >= 0;
+    }
+    var ici = (/([^\/]*)\.html/.exec(pageUrl || '') || ['', ''])[1];
+    if (chap && !/^\d-/.test(ici)) ici = chap.slice(-1) + '-' + ici;
+    for (cle in G) {
+      var g = G[cle];
+      var ou = Math.max(g.x === 1 ? 3 : g.x || 0, EN && g.e ? (g.e === 1 ? 3 : 2) : 0);      // 3 : jamais ; 2 : dans le chapitre de la notion
+      if (ou === 3 || (ou === 2 && (!chap || g.u.indexOf(chap + '/') < 0))) continue;
+      var par = /^(.*?)\s*\(([^)]*)\)$/.exec(g.t);
+      forme(par ? par[1] : g.t, cle);
+      if (par && /^[A-Z][A-Z0-9]{1,6}$/.test(par[2]) && initiales(par[1], par[2])) forme(par[2], cle);
+      if (!EN && !/[()]/.test(cle) && !(cle.length < 8 && g.t.indexOf(cle.toUpperCase()) >= 0)) forme(cle, cle);
+    }
+    document.querySelectorAll('strong.terme').forEach(function (x) { var y = G[x.getAttribute('data-terme')]; if (y) vus[y.a] = 1; });
+    var hors = 'a,button,select,label,code,.terme,.katex,.biblio,.comprehension,.probleme,.demo,.corrige,.exercice,figure,table,.tableau,.formule,.bloc-lab,.bloc-titre,h1,h2,h3,h4,h5,.appel,sup';
+    zones.forEach(function (z) {
+      z.querySelectorAll('p, li, dd').forEach(function (p) {
+        if (p.closest('.biblio,.comprehension,.probleme,.demo,.exercice,figure,table')) return;
+        if (p.querySelector('p, li')) return;
+        var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null), n, l = [];
+        while ((n = w.nextNode())) { if (n.nodeValue.length > 3 && !(n.parentNode !== p && n.parentNode.closest(hors) && p.contains(n.parentNode.closest(hors)))) l.push(n); }
+        l.forEach(function (noeud) {
+          var t = noeud.nodeValue, mots = motsDe(t), i = 0, trouves = [];
+          var gras = noeud.parentNode.closest && noeud.parentNode.closest('strong, b');
+          while (i < mots.length) {
+            var k = null, j, f = '', bout = i;
+            if (sigles.hasOwnProperty(mots[i].m)) k = sigles[mots[i].m];
+            for (j = i; j < mots.length && j < i + longueur; j++) {
+              if (j > i && !/^[ \u00a0\u202f'’\-\u2011]$/.test(t.slice(mots[j - 1].b, mots[j].a))) break;
+              f += (j > i ? ' ' : '') + racineMot(mots[j].m);
+              if (formes.hasOwnProperty(f)) { k = formes[f]; bout = j; }
+            }
+            if (k !== null && gras && t.trim() !== t.slice(mots[i].a, mots[bout].b)) k = null;      // « convergence des prix » en gras : pas de demi-soulignement
+            if (k !== null) {
+              var id = G[k].a;
+              if (!vus[id] && !(G[k].h && new RegExp(G[k].h).test(ici + ' ' + t.slice(Math.max(0, mots[i].a - 25), mots[i].a) + '[' + t.slice(mots[i].a, mots[bout].b) + ']' + t.slice(mots[bout].b, mots[bout].b + 25)))) { vus[id] = 1; trouves.push({ a: mots[i].a, b: mots[bout].b, k: k }); }
+              i = bout + 1;
+            } else i += 1;
+          }
+          for (i = trouves.length - 1; i >= 0; i--) {      // de la fin vers le début : les positions restent justes
+            var x = trouves[i], reste = noeud.splitText(x.a);
+            reste.splitText(x.b - x.a);
+            var s = document.createElement('span');
+            s.className = 'terme terme-auto';
+            s.setAttribute('data-terme', x.k);
+            reste.parentNode.replaceChild(s, reste);
+            s.appendChild(reste);
+          }
+        });
+      });
+    });
+  }
+  souligner();
+  document.querySelectorAll('strong.terme, span.terme-auto, a.notion[data-terme]').forEach(function (el) {
     var g = G[el.getAttribute('data-terme')];
     if (!g) { el.classList.remove('terme'); return; }
+    var bouton = el.tagName !== 'A';
     if (el.tagName === 'STRONG') { el.setAttribute('tabindex', '0'); }
     el.addEventListener('mouseenter', function () { montrerBulle(el, g); });
     el.addEventListener('focus', function () { montrerBulle(el, g); });
-    el.addEventListener('mouseleave', function () { minuterie = setTimeout(function () { if (bulle && !bulle.matches(':hover')) fermerBulle(); }, 250); });
+    el.addEventListener('mouseleave', function () { if (!auDoigt()) minuterie = setTimeout(function () { if (bulle && !bulle.matches(':hover')) fermerBulle(); }, 250); });
     el.addEventListener('blur', function () { minuterie = setTimeout(function () { if (bulle && !bulle.contains(document.activeElement)) fermerBulle(); }, 200); });
-    if (el.tagName === 'STRONG') el.addEventListener('click', function (e) { e.stopPropagation(); if (bulle && bulle.cible === el) fermerBulle(); else montrerBulle(el, g); });
+    /* au toucher, le navigateur simule d'abord un survol, qui ouvre la définition : le clic qui suit ne doit pas la refermer */
+    if (bouton) el.addEventListener('click', function (e) { e.stopPropagation(); if (bulle && bulle.cible === el) { if (Date.now() - ouverte > 600) fermerBulle(); } else montrerBulle(el, g); });
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermerBulle(); });
 
@@ -179,7 +266,7 @@
     copie.removeAttribute('id');
     bulle.appendChild(copie);
     bulle.addEventListener('mouseenter', function () { clearTimeout(minuterie); });
-    bulle.addEventListener('mouseleave', function () { minuterie = setTimeout(fermerBulle, 250); });
+    bulle.addEventListener('mouseleave', function () { if (!auDoigt()) minuterie = setTimeout(fermerBulle, 250); });
     document.body.appendChild(bulle);
     var r = el.getBoundingClientRect();
     var larg = document.documentElement.clientWidth;
@@ -195,7 +282,7 @@
     if (!cible) return;
     el.addEventListener('mouseenter', function () { montrerRef(el, cible); });
     el.addEventListener('focus', function () { montrerRef(el, cible); });
-    el.addEventListener('mouseleave', function () { minuterie = setTimeout(function () { if (bulle && !bulle.matches(':hover')) fermerBulle(); }, 250); });
+    el.addEventListener('mouseleave', function () { if (!auDoigt()) minuterie = setTimeout(function () { if (bulle && !bulle.matches(':hover')) fermerBulle(); }, 250); });
     el.addEventListener('blur', function () { minuterie = setTimeout(fermerBulle, 200); });
     el.addEventListener('click', function () {
       /* corrigé replié : on l'ouvre avant de descendre à la référence */

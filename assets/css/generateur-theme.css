@@ -438,7 +438,8 @@ html .method-box, html.kit-plein .method-box { border-left: 3px solid #8A1E2C !i
 
 /* --- Prép'ENA : barre de réglages allégée (paramètres repliés, numéro redondant masqué) --- */
 html header .ctrls, html.kit-plein body header .ctrls { background: transparent !important; border: 0 !important; border-bottom: 1px solid #D9D2C3 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 0 12px !important; gap: 8px 14px !important; }
-:root:root.kit-plein body main { max-width: 960px !important; margin: 0 auto !important; padding: 0 0 4rem !important; box-sizing: content-box; }
+:root:root.kit-plein body main { max-width: 960px !important; margin: 0 auto !important; padding: 0 24px 4rem !important; box-sizing: content-box; }
+:root:root.kit-plein body main :is(p, .context-block, .card-body > div) + :is(.event-list, .kit-list, .question-list, .enum-list, .q-list) { margin-top: 22px !important; }
 
 /* ==========================================================================
    Problèmes sobres (demande de l'auteur, 17 décembre 2026, 11 h 20-11 h 25) : énoncés et corrigés en noir,

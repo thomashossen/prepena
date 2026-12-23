@@ -1,0 +1,38 @@
+# À placer dans .github/workflows/liens.yml : contrôle hebdomadaire des liens externes.
+# Le résultat s'affiche dans l'onglet Issues, sous le titre « Liens externes à corriger ».
+name: Liens externes
+on:
+  schedule:
+    - cron: '23 3 * * 1'   # chaque lundi à 3 h 23 (temps universel)
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  liens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITRE: Liens externes à corriger
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: etat.json
+          key: liens-${{ github.run_id }}
+          restore-keys: liens-
+      - id: controle
+        run: python3 outils/verifier_liens.py --etat etat.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rapport-liens
+          path: rapport-liens.*
+      - run: |
+          head -c 60000 rapport-liens.md > corps.md
+          n=$(gh issue list --state open --search "in:title \"$TITRE\"" --json number --jq '.[0].number // empty')
+          if [ "${{ steps.controle.outputs.a_corriger }}" = "0" ]; then
+            if [ -n "$n" ]; then gh issue close "$n" --comment "Tous les liens répondent."; fi
+          elif [ -n "$n" ]; then gh issue edit "$n" --body-file corps.md
+          else gh issue create --title "$TITRE" --body-file corps.md; fi

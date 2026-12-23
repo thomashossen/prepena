@@ -10,6 +10,12 @@ CORRECTIONS = {
     'WHO2022Guidelines': {'author': '{Organisation mondiale de la santé}'},
     'rauch2016': {'author': 'Rauch, Andreas and Hatak, Isabella', 'journal': 'Journal of Business Venturing', 'volume': '31', 'number': '5', 'pages': '485--504', 'doi': '10.1016/j.jbusvent.2016.05.005', 'note': ''},
     'wright1992b': {'year': '1994'},
+    # adresses raccourcies ou pages d'accueil remplacées par des pages précises (23 décembre 2026)
+    'ONESS2025': {'howpublished': 'Chiffres présentés par l’Avise', 'note': '\\url{https://www.avise.org/comprendre-ess/economie-sociale-solidaire-ess-contexte}'},
+    'kaplan1996bsc': {'note': '\\url{https://www.semanticscholar.org/paper/Using-the-balanced-scorecard-as-a-strategic-system-Kaplan-Norton/418373ac211f44e50ad148e7e1368a51babfca01}'},
+    'Freeman2010': {'note': '\\url{https://cambridge.org/core/books/stakeholder-theory/bibliography/320B55B77997515C25A486235B7F84EF}'},
+    # l'édition de 1978 est de Kindleberger seul (recension Kirkus, 9 juin 1978) ; Aliber n'a rejoint l'ouvrage que pour les éditions suivantes
+    'Kindleberger1978': {'author': 'Kindleberger, Charles P.', 'note': '\\url{https://www.kirkusreviews.com/book-reviews/a/charles-p-kindleberger-2/manias-panics-and-crashes-a-history-of-financia/}'},
     'Caramichael2022': {'author': 'Caramichael, John and Rapp, Andreas', 'doi': '10.17016/IFDP.2022.1346', 'note': ''},
     'Fed_IFDP_1346': {'author': 'Caramichael, John and Rapp, Andreas', 'doi': '10.17016/IFDP.2022.1346', 'note': ''},
     'StremerchTellis2002': {'author': 'Stremersch, Stefan and Tellis, Gerard J.'},
@@ -3061,6 +3067,7 @@ def appliquer(bib):
             e['author'] = a
 # Reger et Huff (1993) : coquille dans le nom de la revue (« Strategric »), relevée le 17 décembre 2026 en vérifiant 2.2.1.2
 CORRECTIONS['reger1993'] = {'journal': 'Strategic Management Journal'}
+CORRECTIONS['Shaw2002'] = {'author': 'Shaw, Jane S.', 'title': 'Public Choice Theory', 'howpublished': 'The Concise Encyclopedia of Economics', 'note': '\\url{https://www.econlib.org/library/Enc1/PublicChoiceTheory.html}'}  # l'article en lien est de Jane Shaw (dossier INSP 2024, document 1)
 # 2.3.1.3 Les travaux d'inventaire, page remontée de 2.3.2.5 et étoffée (demande de l'auteur, 17 décembre 2026, 21 h 31) ;
 # sources consultées le 17 décembre 2026
 NOUVELLES.update({
@@ -6936,3 +6943,10 @@ NOUVELLES.update({
     'MLex2026Airbus': {'type': 'misc', 'author': '{MLex}', 'year': '2026', 'title': 'EU Commission prolongs pause on tariffs in Airbus-Boeing dispute', 'howpublished': '7 juillet 2026',
         'note': '\\url{https://www.mlex.com/mlex/trade/articles/2497839}'},
 })
+
+import etoffage_licence as _el   # notions de licence (23 décembre 2026)
+import annales_insp_bib as _aib  # noqa: E402  (sessions 2024 et 2025 de l'INSP)
+NOUVELLES.update(_aib.BIB)
+NOUVELLES.update(_el.BIB)
+import etoffage_licence2 as _el2
+NOUVELLES.update(_el2.BIB)

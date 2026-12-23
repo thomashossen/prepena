@@ -18,10 +18,10 @@ c38ac3d460	Avantage comparatif, termes de l’échange et gains à l’échange	
 0a044be982	Afficher le corrigé	Show the solution
 d3220d5da6	Seed :	Seed:
 593f00c9e3	— notez cette valeur pour reproduire exactement cet exercice.	— note this value to reproduce this exact exercise.
-a5cf8dd13c	Inclure l'en-tête de page	Include the page header
-f91844272e	Titre, badge de matière et intitulé de l'exercice	Title, subject badge and exercise heading
+5cbadf8dab	Inclure l’en-tête de page	Include the page header
+b2649277f8	Titre, badge de matière et intitulé de l’exercice	Title, subject badge and exercise heading
 e473c0e486	Inclure le corrigé complet	Include the full solution
-0d09387d76	L'ensemble des développements et commentaires du corrigé	All the workings and comments of the solution
+7a8efd0442	L’ensemble des développements et commentaires du corrigé	All the workings and comments of the solution
 44626c3bfe	🖨 Imprimer / Sauvegarder PDF	🖨 Print / Save as PDF
 49ba329242	Annuler	Cancel
 2ca514ebd7	Français	Français
@@ -75,10 +75,10 @@ e262724bc5	CROISSANCE ET CYCLES ÉCONOMIQUES	GROWTH AND ECONOMIC CYCLES
 8b7eefe491	© Thomas Hossen – Version du 7 mars 2026	© Thomas Hossen – Version of 7 March 2026
 b2648b8e66	Demande globale et chocs de demande	Aggregate demand and demand shocks
 8bf4dceaea	© Thomas Hossen – Version du 29 août 2026	© Thomas Hossen – Version of 29 August 2026
-62e3f99ef9	MÉTHODE D'ÉVALUATION DES ACTIFS FINANCIERS	METHOD FOR VALUING FINANCIAL ASSETS
+65ea9e460a	MÉTHODE D’ÉVALUATION DES ACTIFS FINANCIERS	METHOD FOR VALUING FINANCIAL ASSETS
 2103dd154f	Agrégats monétaires et base monétaire	Monetary aggregates and monetary base
-a3366dec57	Calcul d'agrégats monétaires	Calculation of monetary aggregates
-d2316230cb	L'accumulation du capital dans le modèle de Solow	Capital accumulation in the Solow model
+11b30e37d2	Calcul d’agrégats monétaires	Calculation of monetary aggregates
+37b1f4389c	L’accumulation du capital dans le modèle de Solow	Capital accumulation in the Solow model
 26839a2ef7	Le modèle de Solow simplifié	The simplified Solow model
 f11d766121	PIB nominal, PIB réel et déflateur	Nominal GDP, real GDP and deflator
 5ca78b5d29	Mesure de la production et des prix	Measuring output and prices
@@ -90,13 +90,13 @@ abc82909bc	Ralentissement / stagnation	Slowdown / stagnation
 c1a3bb4891	Expansion soutenue	Sustained expansion
 7f35664869	Décomposition de la croissance par la demande	Demand-side decomposition of growth
 a545dd609a	Croissance cumulative et rattrapage	Cumulative growth and catch-up
-a4880dd706	Niveau d'inégalité	Level of inequality
+620bb81b8b	Niveau d’inégalité	Level of inequality
 614ecb579c	Intermédiaire	Intermediate
 47be0098e6	Élevé	High
 d6bf4da73d	Mesure de la concentration des revenus	Measuring income concentration
 d6ba91e992	Fonction de perte	Loss function
 02650a1c56	Canonique	Canonical
-c38f7ee87b	Avec cible d'inflation	With an inflation target
+a18a581502	Avec cible d’inflation	With an inflation target
 a17b1a2f7f	Règle, discrétion et incohérence temporelle	Rules, discretion and time inconsistency
 d13a0e75cd	Rendement de la production	Returns in production
 6192329c4b	Racine carrée (1/2)	Square root (1/2)
@@ -109,10 +109,10 @@ a255de5a8e	Intermédiaire (2/3)	Intermediate (2/3)
 4d12f9b37a	Élevée (3/4 – 4/5)	High (3/4 – 4/5)
 c76330b172	Ampleur du choc	Size of the shock
 8a5d2a13d5	Marquée	Marked
-e1ec2b3f5f	Étude d'un choc de policy mix	Study of a policy mix shock
+72bf3df7ae	Étude d’un choc de policy mix	Study of a policy mix shock
 a2bd05dcfc	PRODUITS DÉRIVÉS ET STRATÉGIES DE COUVERTURE	DERIVATIVES AND HEDGING STRATEGIES
 56377f625e	Options exotiques	Exotic options
-51c0b832ed	Type d'Option	Type of option
+de9cd209be	Type d’Option	Type of option
 2de74e764d	Up-and-out call (UOC)	Up-and-out call (UOC)
 43f4ddac19	Down-and-out call (DOC)	Down-and-out call (DOC)
 7d446ececc	Up-and-in call (UIC)	Up-and-in call (UIC)
@@ -127,35 +127,35 @@ e69c9479cc	Configurez les paramètres et cliquez sur Générer pour créer un no
 52b77a3757	1 pas (2 dates)	1 step (2 dates)
 5c77575f7d	2 pas (3 dates)	2 steps (3 dates)
 7ba99ae910	3 pas (4 dates)	3 steps (4 dates)
-03cbe8e391	Configurez les paramètres et cliquez sur Générer pour créer un nouvel exercice d'évaluation d'options.	Set the parameters and click on Generate to create a new option pricing exercise.
-8b717863c8	Évaluation d'options européennes	Pricing of European options
-eeb3e0c59b	Déterminer la probabilité risque-neutre et vérifier l'absence d'opportunité d'arbitrage.	Determine the risk-neutral probability and check that there is no arbitrage opportunity.
-4ac3d2c5a9	Déterminer la valeur du <i>call</i> européen à la date $t=0$ en utilisant la méthode de l'arbre binomial.	Determine the value of the European <i>call</i> at date $t=0$ using the binomial tree method.
+15b4a649c0	Configurez les paramètres et cliquez sur Générer pour créer un nouvel exercice d’évaluation d’options.	Set the parameters and click on Generate to create a new option pricing exercise.
+1920e12d13	Évaluation d’options européennes	Pricing of European options
+67662293c2	Déterminer la probabilité risque-neutre et vérifier l’absence d’opportunité d’arbitrage.	Determine the risk-neutral probability and check that there is no arbitrage opportunity.
+fd938af8d7	Déterminer la valeur du <i>call</i> européen à la date $t=0$ en utilisant la méthode de l’arbre binomial.	Determine the value of the European <i>call</i> at date $t=0$ using the binomial tree method.
 5b2303ced5	Déduire la valeur du <i>put</i> européen de mêmes caractéristiques par la relation de parité <i>call-put</i>. Commenter.	Deduce the value of the European <i>put</i> with the same characteristics from <i>put-call</i> parity. Comment.
 882bd3b1ac	Modèle de Black et Scholes	Black-Scholes model
 688e1617c0	Formule de Black et Scholes	Black-Scholes formula
-3ab7280e5e	Soit $\Phi$ la fonction de répartition d'une loi normale centrée et réduite.	Let $\Phi$ be the cumulative distribution function of a standard normal distribution.
-dc90240c05	Combinaison d'options	Combination of options
+5d6a6bb584	Soit $\Phi$ la fonction de répartition d’une loi normale centrée et réduite.	Let $\Phi$ be the cumulative distribution function of a standard normal distribution.
+7a5a8b25ff	Combinaison d’options	Combination of options
 37c378c180	Long butterfly	Long butterfly
 7edf79ba5b	Short butterfly	Short butterfly
 f889cb080a	Short condor	Short condor
 846ca4f9fb	Long condor	Long condor
-01552122a9	Configurez les paramètres et cliquez sur Générer pour créer un nouvel exercice d'analyse de stratégie.	Set the parameters and click on Generate to create a new strategy analysis exercise.
+8ffc155b61	Configurez les paramètres et cliquez sur Générer pour créer un nouvel exercice d’analyse de stratégie.	Set the parameters and click on Generate to create a new strategy analysis exercise.
 ae463bfab5	Profil de couverture et analyse de profitabilité	Hedging profile and profitability analysis
 d9fe6d6315	<i>Futures</i>, <i>forwards</i> et CFD	<i>Futures</i>, <i>forwards</i> and CFDs
 b23515c28d	Produits dérivés usuels	Common derivatives
 b793b825ec	Dossier 1	Part 1
 0a9415a860	Contrat <i>forward</i>	<i>Forward</i> contract
 90b2522195	Dossier 2	Part 2
-f6715cd6ca	Calcul d'un appel de marge	Calculation of a margin call
+b4909fa28c	Calcul d’un appel de marge	Calculation of a margin call
 405ff14b88	Dossier 3	Part 3
-024bcdc2e3	Analyse d'une position CFD	Analysis of a CFD position
+b50c4dee07	Analyse d’une position CFD	Analysis of a CFD position
 e4f6037228	Swaptions et modèle de Black	Swaptions and the Black model
 c184eede15	Configurez les paramètres et cliquez sur Générer pour créer un nouvel exercice de valorisation de swaption.	Set the parameters and click on Generate to create a new swaption pricing exercise.
-299bfb9bbc	Valorisation d'une swaption	Pricing of a swaption
+5c70dffbff	Valorisation d’une swaption	Pricing of a swaption
 6364e7baa2	Swaps et couverture	Swaps and hedging
 be7bd670ba	Type de swap	Type of swap
-11a8fb1d3d	Swap de taux d'intérêt (IRS)	Interest rate swap (IRS)
+0b52ef87f4	Swap de taux d’intérêt (IRS)	Interest rate swap (IRS)
 b6a1741575	Swap de devises (CCS)	Cross-currency swap (CCS)
 3ff4cf398f	Swap de défaut de crédit (CDS)	Credit default swap (CDS)
 012d57dede	Swap de matières premières	Commodity swap
@@ -171,40 +171,40 @@ ecfbd206c4	4 jours ouvrés	4 business days
 60e46d2670	Vendeuse (gamma négatif)	Short (negative gamma)
 db28e0e6b2	Acheteuse (gamma positif)	Long (positive gamma)
 60406d83ff	Configurez les paramètres et cliquez sur Générer pour créer un nouvel exercice de couverture dynamique.	Set the parameters and click on Generate to create a new dynamic hedging exercise.
-27e55a6c4d	Gestion dynamique d'une position optionnelle	Dynamic management of an option position
+39a715d6ac	Gestion dynamique d’une position optionnelle	Dynamic management of an option position
 762e69724c	INFORMATION COMPTABLE ET FINANCIÈRE	ACCOUNTING AND FINANCIAL INFORMATION
 a1351729f5	Soldes intermédiaires de gestion et CAF	Intermediate management balances and cash flow from operations
 44121af5f3	Performance et autofinancement	Performance and self-financing
 b2ef8b3453	Retraitement des SIG	Restatement of intermediate management balances
 5a6e0234b4	Retraitement des SIG et répartition de la valeur ajoutée	Restatement of intermediate management balances and distribution of value added
 a867d0cac8	Retraitements et bilan fonctionnel	Restatements and functional balance sheet
-c66b085b93	Structure financière de l'entreprise	Financial structure of the firm
+fe8a86f096	Structure financière de l’entreprise	Financial structure of the firm
 94a7132f52	Analyse de la structure fonctionnelle	Analysis of the functional structure
 7c5e0ab934	Ratios, BFR et liquidité	Ratios, working capital requirement and liquidity
-174b80be77	Diagnostic du cycle d'exploitation	Diagnosis of the operating cycle
+db6226ffb5	Diagnostic du cycle d’exploitation	Diagnosis of the operating cycle
 c30c6bded4	Tableau de financement	Funding statement
-d47391fd2a	Analyse de l'évolution des flux	Analysis of the change in flows
+ce70d28d27	Analyse de l’évolution des flux	Analysis of the change in flows
 0d33aea4d6	Le plan de financement prévisionnel	The forecast financing plan
-2a5d08ec99	Établissement d'un plan de financement initial et définitif	Preparation of an initial and final financing plan
+d7b19498da	Établissement d’un plan de financement initial et définitif	Preparation of an initial and final financing plan
 b7fd22b048	Le tableau de flux de trésorerie	The cash flow statement
-a250b4a32b	Construction et commentaire d'un tableau de flux de trésorerie	Preparation of and commentary on a cash flow statement
+4ca5ab1848	Construction et commentaire d’un tableau de flux de trésorerie	Preparation of and commentary on a cash flow statement
 0f19187aec	Emprunt ou crédit-bail : le choix du mode de financement	Loan or finance lease: choosing the method of financing
-06ce2b4983	Comparaison d'un financement par emprunt et par crédit-bail	Comparison of loan financing and finance lease financing
+209d07d536	Comparaison d’un financement par emprunt et par crédit-bail	Comparison of loan financing and finance lease financing
 7c2d883431	Résultat différentiel et levier opérationnel	Contribution income statement and operating leverage
 ff07e9857c	Analyse de la structure des coûts	Analysis of the cost structure
-aec1a9a5a7	Données d'exploitation de l'exercice N	Operating data for year N
+2ec1504fb8	Données d’exploitation de l’exercice N	Operating data for year N
 bebb119eb0	Seuil de rentabilité et indicateurs de gestion	Break-even point and management indicators
 cdbd623504	Détermination du seuil de rentabilité et du point mort	Determination of the break-even point and the break-even date
 56801d7a3a	Coût marginal et aide à la décision	Marginal cost and decision support
-18133b030e	Évaluation d'une commande supplémentaire	Assessment of an additional order
-830b12df85	Données relatives à l'exploitation et à la commande	Data on operations and on the order
+ffbd7a1c0e	Évaluation d’une commande supplémentaire	Assessment of an additional order
+a132bce3f6	Données relatives à l’exploitation et à la commande	Data on operations and on the order
 6fb582bf3b	Imputation rationnelle des charges fixes	Rational allocation of fixed costs
-b71b2fd2d6	Amplitude d'activité	Range of activity
+7596839004	Amplitude d’activité	Range of activity
 1e47694077	Découpage	Breakdown
 ec667c25df	Trimestres	Quarters
 0d304bea4c	Mois	Months
-5890a7ba56	Neutraliser l'effet du niveau d'activité sur les coûts	Neutralising the effect of the level of activity on costs
-fa6100717f	Données relatives à l'exploitation	Operating data
+65ef10ed67	Neutraliser l’effet du niveau d’activité sur les coûts	Neutralising the effect of the level of activity on costs
+26a1dfa1eb	Données relatives à l’exploitation	Operating data
 c39243a7d8	Gestion et évaluation des stocks	Inventory management and valuation
 78632b3474	Tendance des prix	Price trend
 c3a495fbf4	Hausse	Rising
@@ -217,20 +217,20 @@ a434c3a2d0	Mouvements de stock de la période	Inventory movements in the period
 4e14941afb	Choix de la structure juridique	Choice of legal structure
 1f900ec78a	Valeurs en vigueur	Values in force
 74d06370d1	PARAMÈTRES FISCAUX — LAISSER VIDE POUR UN TIRAGE ALÉATOIRE	TAX PARAMETERS — LEAVE BLANK FOR A RANDOM DRAW
-9d5d190772	Taux d'IS (%)	Corporate income tax rate (%)
+09d7bac639	Taux d’IS (%)	Corporate income tax rate (%)
 105e132489	Flat tax (%)	Flat tax (%)
 d7d1e7a8e4	Taux micro (%)	Micro-enterprise rate (%)
 9ba51c3a2a	Libératoire IR (%)	Final income tax payment (%)
 3e8debfc8c	Taux de TVA (%)	VAT rate (%)
 75fea31993	Seuil franchise TVA (€)	VAT exemption threshold (€)
-58966118c6	SITUATION DE L'ENTREPRENEUR — LAISSER VIDE POUR UN TIRAGE ALÉATOIRE	ENTREPRENEUR’S SITUATION — LEAVE BLANK FOR A RANDOM DRAW
-db3cccbb02	Chiffre d'affaires HT (€)	Turnover excluding tax (€)
+e5a437e6f3	SITUATION DE L’ENTREPRENEUR — LAISSER VIDE POUR UN TIRAGE ALÉATOIRE	ENTREPRENEUR’S SITUATION — LEAVE BLANK FOR A RANDOM DRAW
+c0514048f5	Chiffre d’affaires HT (€)	Turnover excluding tax (€)
 d091fabca7	Charges HT (€)	Expenses excluding tax (€)
 47e2ef776e	SASU contre micro-entreprise	SASU versus micro-enterprise
 256ff9be6a	Paramètres fiscaux et sociaux retenus	Tax and social contribution parameters used
-ba7d35fde6	Situation de l'entrepreneur	Entrepreneur’s situation
-ad45a3c24a	Construction et exploitation d'un budget de trésorerie	Preparation and use of a cash budget
-881370d858	La méthode des centres d'analyse	The cost centre method
+5ebb0b03f6	Situation de l’entrepreneur	Entrepreneur’s situation
+2002e02c13	Construction et exploitation d’un budget de trésorerie	Preparation and use of a cash budget
+087b1aa25f	La méthode des centres d’analyse	The cost centre method
 4a2307f736	Coûts complets, prestations réciproques et concordance	Full costs, reciprocal services and reconciliation
 e4302c720a	Approfondie	Advanced
 853061476e	Comptabilité extérieure d’une économie ouverte	External accounts of an open economy
@@ -267,27 +267,27 @@ a7bb118629	Surchauffe et excédent	Overheating and surplus
 903636130a	Sous-emploi et déficit	Underemployment and deficit
 9eb15d5609	Multiplicateur ouvert, dilemme des objectifs et règle de Tinbergen	Open-economy multiplier, dilemma between objectives and Tinbergen rule
 8aa75352a3	Investissement et rentabilité	Investment and profitability
-87f5841392	Choix d'investissement	Investment decisions
+2af28967c2	Choix d’investissement	Investment decisions
 6ff13edb30	Prêts bancaires	Bank loans
 93c2667f8e	Analyse des modes de financement	Analysis of financing methods
 c52df75ba3	Dossiers indépendants à traiter	Independent parts to be answered
 d7b3c8d480	Valorisation des actifs et stratégies de change	Asset valuation and currency strategies
 ad2cad33fc	© Thomas Hossen – Version du 6 octobre 2026	© Thomas Hossen – Version of 6 October 2026
 a4357d957e	Évaluation et stratégie financière	Valuation and financial strategy
-7d9da37532	Capacité d'emprunt et arbitrage immobilier	Borrowing capacity and real estate trade-off
+a50c1b14c7	Capacité d’emprunt et arbitrage immobilier	Borrowing capacity and real estate trade-off
 8b601b9e62	Financer un projet immobilier	Financing a property purchase
 0327ac7616	Portefeuille à deux actifs risqués	Portfolio with two risky assets
 1b3a692121	Coût moyen pondéré du capital et effet de levier	Weighted average cost of capital and leverage effect
 473740f324	© Thomas Hossen – Version du 30 août 2026	© Thomas Hossen – Version of 30 August 2026
 4bb4ce2590	Coût du capital de Héliode Énergie	Cost of capital of Héliode Énergie
-14176f8ca1	MÉTHODES D'ÉVALUATION DES ACTIFS FINANCIERS	METHODS FOR VALUING FINANCIAL ASSETS
-0127eeb602	Valorisation d'entreprise par la méthode des flux de trésorerie actualisés	Company valuation by the discounted cash flow method
+b670fa9235	MÉTHODES D’ÉVALUATION DES ACTIFS FINANCIERS	METHODS FOR VALUING FINANCIAL ASSETS
+9386832c8f	Valorisation d’entreprise par la méthode des flux de trésorerie actualisés	Company valuation by the discounted cash flow method
 a203aea2ed	Horizon explicite	Explicit horizon
 3fe9050460	4 ans	4 years
 175e4ae4d6	5 ans	5 years
 8c54a65373	6 ans	6 years
 fb3f2ed322	Configurez les paramètres et cliquez sur Générer pour créer un nouvel exercice de valorisation.	Set the parameters and click on Generate to create a new valuation exercise.
-c25b9dc2ce	Valorisation d'Ondaris Industries par la méthode des DCF	Valuation of Ondaris Industries by the DCF method
+585e487302	Valorisation d’Ondaris Industries par la méthode des DCF	Valuation of Ondaris Industries by the DCF method
 6a0289f6c3	Le coût réel de la dette à court terme	The real cost of short-term debt
 af118dbabc	© Thomas Hossen – Version du 17 septembre 2026	© Thomas Hossen – Version of 17 September 2026
 04d505fe64	Comparaison des formes de financement de trésorerie	Comparison of forms of cash financing
@@ -371,3 +371,28 @@ d86b17ac0b	Approfondie (second théorème)	Advanced (second theorem)
 e73fa2e04d	MÉTHODE	METHOD
 a97423ec31	Approfondie (Fisher, contributions)	Advanced (Fisher, contributions)
 b7fa3cc159	Taux composés, taux de croissance annuel moyen, indices de Laspeyres, Paasche et Fisher, contributions à la croissance	Compound rates, average annual growth rate, Laspeyres, Paasche and Fisher indices, contributions to growth
+3c637dc144	Récurrences linéaires d’ordre deux	Second-order linear recurrences
+f90de8159c	Chaînes de Markov	Markov chains
+69abb24c64	Donner une valeur à ce qui n’a pas de prix	Putting a value on what has no price
+cbef14d96e	Publicité et biens durables : les autres choix du monopole	Advertising and durable goods: the monopolist’s other choices
+c567dcf18b	Les racines budgétaires de l’inflation : seigneuriage et dette publique	The fiscal roots of inflation: seigniorage and public debt
+2f295a13b5	Qui gagne à l’échange ? Le modèle à facteurs spécifiques	Who gains from trade? The specific factors model
+ed265248e6	Surplus, prix plafond et rationnement	Surplus, price ceiling and rationing
+718a132b9f	Un équilibre général avec production	A general equilibrium with production
+7853ecd231	Sélection adverse et assurance obligatoire	Adverse selection and compulsory insurance
+e402f9cf68	Publicité, bien durable et pouvoir du monopole	Advertising, durable goods and monopoly power
+99f2b7991d	Délimiter un marché : le monopoleur hypothétique	Defining a market: the hypothetical monopolist
+9cfa4cc685	La demande de monnaie de Baumol et Tobin	The Baumol-Tobin demand for money
+8867b09573	Rattrapage et convergence	Catching up and convergence
+7074fdaaa3	Épargne et cycle de vie	Saving and the life cycle
+40a5235364	Seigneuriage, hyperinflation et dette	Seigniorage, hyperinflation and debt
+6927f8f77f	L’oscillateur de Samuelson	Samuelson’s oscillator
+1077e859c1	Monopsone et salaire minimum	Monopsony and the minimum wage
+514ffa9474	Entrées et sorties du chômage	Flows into and out of unemployment
+11ec315419	Quelle durée pour un brevet ?	How long should a patent last?
+2f9b6bc1ed	Évaluer un investissement public	Appraising a public investment
+84b4413a1f	Le modèle à facteurs spécifiques	The specific factors model
+f05e40fb71	Problème · Surplus, prix plafond et rationnement	Problem · Surplus, price ceiling and rationing
+f14cd2f5a2	Problème : Surplus, prix plafond et rationnement	Problem: Surplus, price ceiling and rationing
+450f6d6d23	Problème · Un équilibre général avec production	Problem · A general equilibrium with production
+f50d5a860e	Problème : Un équilibre général avec production	Problem: A general equilibrium with production

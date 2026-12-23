@@ -86,6 +86,8 @@ def texte_blocs(blocs):
             out += [v for k, v in x['prop'].items() if isinstance(v, str)]
         elif isinstance(x, dict) and 'langage' in x:
             out += list(x['langage'])
+        elif isinstance(x, dict) and 'annexe' in x:
+            out += list(x.get('points') or []) + list(x.get('lettre') or [])
     return out
 
 
@@ -125,6 +127,12 @@ def rendre(blocs):
                      f'<p class="pb-mesure">{p["mesure"]}</p><dl class="pb-meta">{meta}</dl>{lang}</div>')
         elif isinstance(b, dict) and 'langage' in b:
             h.append(annales_plans.langage_final([typo(m) for m in b['langage']]))
+        elif isinstance(b, dict) and 'annexe' in b:      # annexe demandée par l'énoncé : points-clefs ou lettre
+            h.append(f'<h3 class="c-titre c-annexe">{typo(b["annexe"])}</h3>')
+            if 'points' in b:
+                h.append('<div class="langage-boite annexe-points"><ul>' + ''.join(f'<li>{typo(m)}</li>' for m in b['points']) + '</ul></div>')
+            if 'lettre' in b:
+                h.append('<div class="lettre-mission">' + ''.join(f'<p>{typo(m)}</p>' for m in b['lettre']) + '</div>')
         elif b == 'CALENDRIER':
             h.append(annales_plans.calendrier(props))
         elif isinstance(b, dict) and 'calendrier' in b:
@@ -183,7 +191,10 @@ import annales_reprise_inet_int  # noqa: E402,F401
 import annales_reprise_inet_tro  # noqa: E402,F401
 import annales_reprise_gea_off  # noqa: E402,F401
 import annales_reprise_an_off  # noqa: E402,F401
+import annales_reprise_insp_off  # noqa: E402,F401  (INSP, sessions 2024 et 2025)
 import annales_renfort  # noqa: E402  (lot C3 : renforcement des corrigés)
 annales_renfort.appliquer()
 import annales_niveaux  # noqa: E402  (une longueur par épreuve, 22 décembre 2026)
 annales_niveaux.appliquer()
+import annales_commandes  # noqa: E402  (rappel de la commande en tête des notes opérationnelles)
+annales_commandes.appliquer(REPRISE)

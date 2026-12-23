@@ -45,14 +45,32 @@ TIMBRES = {
                       None),
     'insp-cb5-2025': ([MTE, 'Direction de l’Eau et de la Biodiversité'], 'Monsieur le Directeur général',
                       'Analyse et optimisation de la gouvernance des ressources en eau sur le territoire'),
+    'insp-cb5-2027': ([MEF, DGT, 'Bureau « Démographie, Immigration et Marché du Travail »'], DG_T,
+                      'Immigration et évolution démographique : enjeux économiques et propositions'),
+    # sessions 2025 et 2024 (23 décembre 2026)
+    'insp-officiel-2025-concours-externe': (['Ministère de l’Économie et des Finances', DGT, 'Bureau « Union économique et monétaire »'],
+                                            'Monsieur le Directeur de cabinet du ministre de l’Économie et des Finances',
+                                            'Opportunité et modalités d’une dette européenne commune et pérenne'),
+    'insp-officiel-2025-concours-interne': (['Ministère de l’Économie et des Finances', DGT, 'Sous-direction de la transition écologique', 'Bureau de la synthèse climat'], DG_T,
+                                            'Valorisation du capital naturel : méthodes, coûts et bénéfices pour l’économie française'),
+    'insp-officiel-2025-troisième-concours': (['Ministère de l’Industrie et de l’Énergie', 'Direction générale des entreprises'],
+                                              'Monsieur le Directeur général des entreprises',
+                                              'Politique industrielle et décarbonation : orientations françaises et ajustements au regard du rapport Draghi'),
+    'insp-officiel-2024-concours-externe': ([MEF, DGT, 'Bureau « Politique économique France »'], DG_T,
+                                            'Soutien au pouvoir d’achat des ménages et soutenabilité de la dette publique'),
+    'insp-officiel-2024-concours-interne': (['Ministère de l’Éducation nationale', 'Direction financière'],
+                                            'Monsieur le Directeur financier',
+                                            'Éléments en faveur d’un investissement supplémentaire dans l’éducation'),
+    'insp-officiel-2024-troisième-concours': (['France Stratégie'], 'Monsieur le Commissaire général de France Stratégie',
+                                              'Attribuer une valeur à la biodiversité dans l’évaluation des investissements publics'),
 }
 
 
 def timbre(ep, s):
-    """En-tête de la note : refait pour les concours blancs de l'INSP, inchangé ailleurs."""
+    """En-tête de la note : refait pour les concours blancs de l'INSP et créé pour les sessions 2024 et 2025, inchangé ailleurs."""
     actuel = s.get('timbre', '') or ''
     t = TIMBRES.get(ep.get('id', ''))
-    if not t or not actuel:
+    if not t or (not actuel and t[2] is None):
         return actuel
     service, destinataire, objet = t
     if objet is None:

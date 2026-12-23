@@ -10,6 +10,9 @@ Données INSEE : tableau économique d'ensemble 2025 (CSV DD_CNA_TEE transmis pa
 
 
 def ajouter(SUBSTITUER):
+    # accord politique du 1er décembre 2026 sur l'ajustement carbone aux frontières (23 décembre 2026)
+    SUBSTITUER.append(('5.4.1.3', r"les certificats devant être mis en vente à compter de février~2027 et le champ du dispositif s'étendant à des produits transformés à partir de 2028, selon le \cite{Ecologie2026MACF}.",
+                       r"les certificats devant être mis en vente à compter de février~2027 selon le \cite{Ecologie2026MACF}. L'accord politique conclu entre le Parlement et le Conseil, annoncé le 1\up{er}~décembre~2026 par la \cite{CE2026MACFAval}, l'étend à 417 produits transformés, riches en acier ou en aluminium, à partir de 2028."))
     # ------------------------------------------------------------------ 5.4.3.1
     SUBSTITUER.append(('5.4.3.1', r"les barrières intra-européennes équivalent, selon le FMI, à des droits de douane de 44~\%{} sur les biens et de 110~\%{} sur les services",
         r"les barrières intra-européennes équivalent, d'après les estimations publiées par le \cite{FMI2024Europe}, à des droits de douane de 44~\%{} sur les biens et de 110~\%{} sur les services"))

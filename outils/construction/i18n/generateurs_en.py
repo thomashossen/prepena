@@ -116,7 +116,7 @@ def unites(src):
 # abréviations françaises des formules : partout, puis générateur par générateur
 SIGLES = {'*': {'PIB': 'GDP', 'TMS': 'MRS', 'PPA': 'PPP', 'MR': 'BR', 'VAN': 'NPV'},
           'int1': {'CC': 'CA', 'CK': 'KA', 'CF': 'FA', 'RNDB': 'GNDI', 'RP': 'PI', 'RS': 'SI'},
-          'int3': {'BC': 'TB', 'TC': 'CR'}, 'mic1': {'EC': 'CE'}, 'mic25': {'CE': 'EB'},
+          'int3': {'BC': 'TB', 'TC': 'CR'}, 'mic1': {'EC': 'CE'}, 'mic25': {'CE': 'EB'}, 'mic27': {'EC': 'CE'}, 'mic28': {'SC': 'CS'},
           'mic6': {'CF': 'FC', 'CV': 'VC', 'CM': 'AC', 'CVM': 'AVC', 'Cm': 'MC'},
           'mic22': {'CM': 'AC', 'CT': 'SR'}, 'mic26': {'CM': 'AC', 'PS': 'DWL', 'SC': 'CS', 'SP': 'PS'},
           'mic17': {'PS': 'DWL'}, 'mic8': {'SC': 'CS', 'SP': 'PS', 'PS': 'DWL'}, 'com3': {'SC': 'CS', 'SP': 'PS'}, 'com15': {'SC': 'CS', 'SP': 'PS'}}

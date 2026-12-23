@@ -92,6 +92,7 @@ class Unite:
 
 
 def empreinte(masque):
+    masque = masque.replace("'", '’')   # une même unité, quelle que soit l'apostrophe du français
     return hashlib.sha1(masque.encode('utf8')).hexdigest()[:10]
 
 
