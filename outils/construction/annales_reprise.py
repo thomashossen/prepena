@@ -198,3 +198,5 @@ import annales_niveaux  # noqa: E402  (une longueur par épreuve, 22 décembre 2
 annales_niveaux.appliquer()
 import annales_commandes  # noqa: E402  (rappel de la commande en tête des notes opérationnelles)
 annales_commandes.appliquer(REPRISE)
+import annales_partie2  # noqa: E402  (partie II des notes INSP, récapitulatifs retirés, 24 décembre 2026)
+annales_partie2.appliquer(REPRISE)

@@ -218,6 +218,8 @@ def tout(urls, fils, pause, delai):
         etats = {res[u][0] for u in l}
         if h in ('doi.org', 'dx.doi.org', 'web.archive.org') or not etats & {MORT, PANNE} or etats & {BON, ACCUEIL}:
             continue
+        if MORT in etats and len(l) < 3:              # une ou deux pages en 404 : plutôt mortes que refusées
+            continue
         s = controler(f'{up.urlsplit(l[0]).scheme}://{h}/', delai, 1)
         if s[0] == BON or s[1] == 'nom de domaine introuvable':
             continue

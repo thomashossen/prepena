@@ -7012,8 +7012,8 @@ def appliquer(bib):
     if 'FAIR2026Barometre' in bib.ent:
         bib.ent['FAIR2026Barometre']['howpublished'] = 'Communiqué du 24 juin 2026, avec La Croix'
     # adresses disparues relevées sur l'ordinateur de l'auteur le 24 décembre 2026, 0 h 02
-    for k, ch in {'aurissergues2022': {'title': 'What impact will higher interest rates have on French economic growth? An overview of macroeconometric models',
-                                       'note': '\\url{https://ofce.github.io/Blog_OFCE/en/2022/20221205_EA/20221205_EA.html}'},
+    for k, ch in {'aurissergues2022': {'title': 'How do rising interest rates impact French economic growth? An overview of macroeconometric models',
+                                       'note': '\\url{https://www.ofce.sciences-po.fr/blog/?p=13447}'},
                   'Engler2023': {'author': 'Engler, Philipp and MacDonald, Margaux and Piazza, Roberto and Sher, Galen', 'note': '', 'doi': '10.5089/9798400261794.001'}}.items():
         if k in bib.ent:
             bib.ent[k].update(ch)
