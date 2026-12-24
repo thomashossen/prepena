@@ -507,8 +507,8 @@ NOUVELLES.update({
     'MAASA2026PAT': {'type': 'misc', 'author': '{Ministère de l’Agriculture, de l’Agro-alimentaire et de la Souveraineté alimentaire}', 'year': '2026', 'title': 'Bilan du soutien au déploiement des projets alimentaires territoriaux en 2025', 'howpublished': 'Planification écologique, avril 2026', 'note': '\\url{https://agriculture.gouv.fr/telecharger/154422}'},
     'Gouv2025EGalim': {'type': 'misc', 'author': '{Gouvernement français}', 'year': '2025', 'title': 'Bilan statistique annuel 2025 de l’application des objectifs d’approvisionnement fixés à la restauration collective (données d’achats 2024)', 'howpublished': 'Rapport au Parlement n° 32 (2025-2026)', 'note': '\\url{https://ma-cantine.agriculture.gouv.fr/static/documents/rapport-bilan-statistique-EGALIM_2025.pdf}'},
     'CE2020Competences': {'type': 'misc', 'author': '{Commission européenne}', 'year': '2020', 'title': 'Une stratégie européenne en matière de compétences en faveur de la compétitivité durable, de l’équité sociale et de la résilience, COM(2020) 274', 'howpublished': 'Communication de la Commission', 'note': '\\url{https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A52020DC0274}'},
-    'UE2020EFP': {'type': 'misc', 'author': '{Conseil de l’Union européenne}', 'year': '2020', 'title': 'Recommandation du Conseil du 24 novembre 2020 en matière d’enseignement et de formation professionnels (EFP) en faveur de la compétitivité durable, de l’équité sociale et de la résilience', 'howpublished': 'Journal officiel de l’Union européenne, C 417, 1–16', 'note': '\\url{https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32020H1202(01)}'},
-    'UE2018Apprentissage': {'type': 'misc', 'author': '{Conseil de l’Union européenne}', 'year': '2018', 'title': 'Recommandation du Conseil du 15 mars 2018 relative à un cadre européen pour un apprentissage efficace et de qualité', 'howpublished': 'Journal officiel de l’Union européenne, C 153, 1–6', 'note': '\\url{https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32018H0502(01)}'},
+    'UE2020EFP': {'type': 'misc', 'author': '{Conseil de l’Union européenne}', 'year': '2020', 'title': 'Recommandation du Conseil du 24 novembre 2020 en matière d’enseignement et de formation professionnels (EFP) en faveur de la compétitivité durable, de l’équité sociale et de la résilience', 'howpublished': 'Journal officiel de l’Union européenne, C 417, 1–16', 'note': '\\url{https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32020H1202%2801%29}'},
+    'UE2018Apprentissage': {'type': 'misc', 'author': '{Conseil de l’Union européenne}', 'year': '2018', 'title': 'Recommandation du Conseil du 15 mars 2018 relative à un cadre européen pour un apprentissage efficace et de qualité', 'howpublished': 'Journal officiel de l’Union européenne, C 153, 1–6', 'note': '\\url{https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32018H0502%2801%29}'},
     'Cedefop2023': {'type': 'misc', 'author': '{Cedefop et Centre Inffo}', 'year': '2023', 'title': 'Vocational Education and Training in Europe – France: System Description', 'howpublished': 'Cedefop', 'note': '\\url{https://www.cedefop.europa.eu/en/publications/5576}'},
     'IGAS2022Mobilite': {'type': 'techreport', 'author': '{IGAS}', 'year': '2022', 'title': 'Le développement de la mobilité européenne des apprentis', 'institution': 'Inspection générale des affaires sociales', 'note': '\\url{https://igas.gouv.fr/sites/igas/files/2024-04/Le%20d%C3%A9veloppement%20de%20la%20mobilit%C3%A9%20europ%C3%A9enne%20des%20apprentis.pdf}'},
     'CourComptes2025Situation': {'type': 'techreport', 'author': '{Cour des comptes}', 'year': '2025', 'title': 'La situation et les perspectives des finances publiques', 'institution': 'Rapport public thématique, juillet 2025', 'note': '\\url{https://www.ccomptes.fr/fr/publications/la-situation-et-les-perspectives-des-finances-publiques-16}'},
@@ -1495,8 +1495,8 @@ NOUVELLES.update({
         'howpublished': 'Banque de France, 8 juillet 2026', 'note': '\\url{https://www.banque-france.fr/fr/publications-et-statistiques/publications/la-balance-des-paiements-et-la-position-exterieure-de-la-france-2025}'},
     'BEA2026NIIP': {'type': 'misc', 'author': '{Bureau of Economic Analysis}', 'year': '2026', 'title': 'U.S. International Transactions and Investment Position, 2nd Quarter 2026',
         'howpublished': 'BEA 26-41, 24 septembre 2026', 'note': '\\url{https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-2nd-quarter-2026}'},
-    'FMI2026ESR': {'type': 'misc', 'author': '{Fonds monétaire international}', 'year': '2026', 'title': 'Rising Global Imbalances Underscore Need to Confront Domestic Distortions',
-        'howpublished': 'IMF Blog, 30 juillet 2026 (présentation de l’External Sector Report 2026)', 'note': '\\url{https://www.imf.org/en/blogs/articles/2026/07/30/rising-global-imbalances-underscore-need-to-confront-domestic-distortions}'},
+    'FMI2026ESR': {'type': 'misc', 'author': '{Fonds monétaire international}', 'year': '2026', 'title': '2026 External Sector Report: Amid Rising Imbalances, the Case for Rebalancing',
+        'howpublished': 'Chapitre 1, External Positions and Policies', 'note': '\\url{https://www.imf.org/-/media/files/publications/esr/2026/english/ch1.pdf}'},
     'FMI2026Rapport': {'type': 'misc', 'author': '{Fonds monétaire international}', 'year': '2026', 'title': 'Annual Report 2026. Appendix I: International Reserves',
         'howpublished': 'Fonds monétaire international', 'note': '\\url{https://www.imf.org/annual-report/2026/pdfs/imf-annual-report-2026-appendices.pdf}'},
     'SAFE2026': {'type': 'misc', 'author': '{Administration d’État des changes}', 'year': '2026', 'title': 'SAFE Releases Preliminary Data of China’s Balance of Payments for the Fourth Quarter and the Whole Year of 2025',
@@ -1723,7 +1723,7 @@ NOUVELLES.update({
         'note': '\\url{https://www.tresor.economie.gouv.fr/tresor-international/la-zone-franc/les-principes-et-modalites-de-fonctionnement-de-la-cooperation-monetaire}'},
     'FMI2022IV': {'type': 'techreport', 'author': '{Fonds monétaire international}', 'year': '2022',
         'title': 'Review of the Institutional View on the Liberalization and Management of Capital Flows', 'institution': 'Fonds monétaire international',
-        'number': 'IMF Policy Paper, mars 2022', 'note': '\\url{https://www.imf.org/-/media/Files/Publications/PP/2022/English/PPEA2022008.ashx}'},
+        'number': 'IMF Policy Paper, mars 2022', 'note': '', 'doi': '10.5089/9798400204593.007'},
     'TFUE2012': {'type': 'misc', 'author': '{Union européenne}', 'year': '2012', 'title': 'Version consolidée du traité sur le fonctionnement de l’Union européenne',
         'howpublished': 'Journal officiel de l’Union européenne, C 326, 26 octobre 2012', 'note': '\\url{https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:12012E/TXT}'},
     'CommissionEuropeenne2023SURE': {'type': 'techreport', 'author': '{Commission européenne}', 'year': '2023', 'title': 'SURE after Its Sunset: Final Bi-annual Report',
@@ -1889,7 +1889,7 @@ NOUVELLES.update({
         'howpublished': 'présentation du ministère de l’Europe et des Affaires étrangères et du ministère de l’Économie, des Finances et de la Souveraineté industrielle, énergétique et numérique, février 2026',
         'note': '\\url{https://www.tresor.economie.gouv.fr/Articles/c4e4f991-256d-4547-9835-70659a315ce5/files/58428a93-fb0f-4dae-a887-aac58cd554fa}'},
     'DGTresor2026Rapport': {'type': 'misc', 'author': '{Direction générale du Trésor}', 'year': '2026', 'title': 'Rapport 2026 sur le commerce extérieur de la France',
-        'howpublished': 'tresor.economie.gouv.fr, 6 février 2026', 'note': '\\url{https://www.tresor.economie.gouv.fr/Articles/2026/02/06/rapport-2026-sur-le-commerce-exterieur-de-la-france}'},
+        'howpublished': 'Rapport annuel, février 2026', 'note': '\\url{https://www.vie-publique.fr/files/rapport/pdf/302049.pdf}'},
     'OEIL2024CRMA': {'type': 'misc', 'author': '{Observatoire législatif du Parlement européen}', 'year': '2024',
         'title': 'Cadre permettant d’assurer un approvisionnement durable et sûr en matières premières critiques, procédure 2023/0079(COD): acte final du 3 mai 2024',
         'howpublished': 'Parlement européen, fiche de procédure', 'note': '\\url{https://oeil.europarl.europa.eu/oeil/fr/procedure-document-summary/pdf?id=1784657}'},
@@ -2866,8 +2866,8 @@ NOUVELLES.update({
     'Europarl2025Transports': {'type': 'misc', 'author': '{Parlement européen}', 'year': '', 'title': 'Politique commune des transports : vue d’ensemble', 'howpublished': 'Fiches thématiques sur l’Union européenne, n° 3.4.1', 'note': _u('https://www.europarl.europa.eu/erpl-app-public/factsheets/pdf/fr/FTU_3.4.1.pdf')},
     'Europarl2016Paquet4': {'type': 'misc', 'author': '{Parlement européen}', 'year': '2016', 'title': 'Ouverture du marché des services nationaux de transport de voyageurs par chemin de fer : attribution de contrats de service public. 4e paquet ferroviaire, 2013/0028(COD), acte final',
         'howpublished': 'Observatoire législatif, synthèse', 'note': _u('https://oeil.europarl.europa.eu/oeil/fr/document-summary?id=1470382')},
-    'ART2026Ouverture': {'type': 'misc', 'author': '{Autorité de régulation des transports}', 'year': '2026', 'title': 'Ouverture du marché ferroviaire : des bénéfices déjà concrets, trois défis pour les pérenniser',
-        'howpublished': 'Dossier de presse, 28 juin 2026', 'note': _u('https://www.autorite-transports.fr/wp-content/uploads/2026/06/dossier-de-presse.pdf')},
+    'ART2026Ouverture': {'type': 'misc', 'author': '{Autorité de régulation des transports}', 'year': '2026', 'title': 'Étude sur l’ouverture à la concurrence des services de transport ferroviaire de voyageurs et de fret, édition 2026',
+        'howpublished': 'Principaux résultats, traduction partielle en anglais', 'note': _u('https://www.autorite-transports.fr/wp-content/uploads/2026/07/art-opening-the-french-rail-market-to-competition-2026-key-findings.pdf')},
     'UE2022Reglement720': {'type': 'misc', 'author': '{Commission européenne}', 'year': '2022', 'title': 'Règlement (UE) 2022/720 de la Commission du 10 mai 2022 concernant l’application de l’article 101, paragraphe 3, du traité sur le fonctionnement de l’Union européenne à des catégories d’accords verticaux et de pratiques concertées',
         'howpublished': 'Journal officiel de l’Union européenne, L 134, 11 mai 2022', 'note': _u('https://eur-lex.europa.eu/eli/reg/2022/720/oj/fra')},
     'EURLexVerticales': {'type': 'misc', 'author': '{Office des publications de l’Union européenne}', 'year': '', 'title': 'Lignes directrices sur les restrictions verticales', 'howpublished': 'Synthèses de la législation de l’UE, EUR-Lex', 'note': _u('https://eur-lex.europa.eu/FR/legal-content/summary/guidelines-on-vertical-restraints.html')},
@@ -5289,7 +5289,7 @@ NOUVELLES.update({
                         'howpublished': 'Les Notes de La Fabrique, n\\up{o}~31', 'note': '\\url{https://www.la-fabrique.fr/wp-content/uploads/2019/11/LFI_Note-31-web.pdf}'},
     'FMI2015WEO': {'type': 'techreport', 'author': '{Fonds monétaire international}', 'year': '2015', 'title': 'Private Investment: What’s the Holdup?',
                    'institution': 'FMI', 'howpublished': 'World Economic Outlook, avril 2015, chapitre 4',
-                   'note': '\\url{https://www.imf.org/external/pubs/ft/weo/2015/01/pdf/4sum.pdf}'},
+                   'note': '\\url{https://web.archive.org/web/20160322170412/http://www.imf.org/external/pubs/ft/weo/2015/01/pdf/4sum.pdf}'},
     'KaplanZingales1997': {'type': 'article', 'author': 'Kaplan, Steven N. and Zingales, Luigi', 'year': '1997',
                            'title': 'Do Investment-Cash Flow Sensitivities Provide Useful Measures of Financing Constraints?', 'journal': 'Quarterly Journal of Economics',
                            'volume': '112', 'number': '1', 'pages': '169--215', 'doi': '10.1162/003355397555163'},
@@ -6099,8 +6099,10 @@ NOUVELLES.update({
     'DGDDI2026Operateurs': {'type': 'misc', 'author': '{Direction générale des douanes et droits indirects}', 'year': '2026',
         'title': 'Les opérateurs du commerce extérieur de la France, année 2025', 'howpublished': 'Le chiffre du commerce extérieur, études thématiques',
         'note': '\\url{https://lekiosque.finances.gouv.fr/fichiers/etudes/thematiques/A2025_operateurs.pdf}'},
-    'DGTresor2026Allemagne': {'type': 'misc', 'author': '{Direction générale du Trésor}', 'year': '2026', 'title': 'Les relations économiques entre la France et l’Allemagne',
-        'howpublished': 'Service économique régional de Berlin', 'note': '\\url{https://www.tresor.economie.gouv.fr/Pays/DE/les-relations-economiques-entre-la-france-et-l-allemagne-1}'},
+    'MEAE2026Allemagne': {'type': 'misc', 'author': '{Ministère de l’Europe et des Affaires étrangères}', 'year': '2026', 'title': 'Allemagne : politique et économie',
+        'howpublished': 'Fiche pays', 'note': '\\url{https://www.diplomatie.gouv.fr/fr/information-par-pays/allemagne/politique-et-economie}'},
+    'GIIGNL2020Montoir': {'type': 'misc', 'author': '{Groupe international des importateurs de gaz naturel liquéfié}', 'year': '2020', 'title': 'Qatar Petroleum books capacity in Montoir',
+        'howpublished': 'Communiqué du 20 février 2020', 'note': '\\url{https://giignl.org/?p=6246}'},
 })
 
 # Page 6.3.2.3 étoffée (21 décembre 2026, 23 h 29) : sources vérifiées en ligne
@@ -7009,5 +7011,11 @@ def appliquer(bib):
             bib.ent[k].update(ch)
     if 'FAIR2026Barometre' in bib.ent:
         bib.ent['FAIR2026Barometre']['howpublished'] = 'Communiqué du 24 juin 2026, avec La Croix'
+    # adresses disparues relevées sur l'ordinateur de l'auteur le 24 décembre 2026, 0 h 02
+    for k, ch in {'aurissergues2022': {'title': 'What impact will higher interest rates have on French economic growth? An overview of macroeconometric models',
+                                       'note': '\\url{https://ofce.github.io/Blog_OFCE/en/2022/20221205_EA/20221205_EA.html}'},
+                  'Engler2023': {'author': 'Engler, Philipp and MacDonald, Margaux and Piazza, Roberto and Sher, Galen', 'note': '', 'doi': '10.5089/9798400261794.001'}}.items():
+        if k in bib.ent:
+            bib.ent[k].update(ch)
     import noms_sigles
     noms_sigles.notices(bib)

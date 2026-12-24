@@ -7,8 +7,9 @@
     python3 outils/verifier_liens.py --filtre insee.fr   un seul site
     python3 outils/verifier_liens.py --limite 200        un échantillon
     python3 outils/verifier_liens.py --reprendre rapport-liens.csv --secours
-                                                         reprend les seuls liens en défaut du rapport précédent et cherche,
-                                                         pour chacun, une copie archivée, un DOI ou une version libre
+                                                         reprend les seuls liens en défaut du rapport précédent, et ceux qui
+                                                         ont été ajoutés depuis ; --secours cherche en plus, pour chacun,
+                                                         une copie archivée, un DOI ou une version libre
 
 Le rapport est écrit dans rapport-liens.md (à lire) et rapport-liens.csv (à trier).
 
@@ -18,8 +19,8 @@ fichier robots.txt interdit la page n'est pas interrogé. Un DOI est contrôlé 
   mort        page introuvable (404, 410), nom de domaine disparu, DOI inconnu
   accueil     l'adresse précise renvoie désormais à la page d'accueil du site
   panne       délai dépassé ou erreur du serveur : déclaré « mort » après trois contrôles de suite
-  refus       le site refuse les robots (401, 403, 429, ou 404 sur toutes ses pages, accueil compris) : le lien peut très
-              bien fonctionner dans un navigateur
+  refus       le site refuse les robots (401, 403, 429, ou la même erreur sur toutes ses pages, accueil compris) : le lien
+              peut très bien fonctionner dans un navigateur
 
 Un certificat que l'ordinateur ne reconnaît pas n'est pas une panne : la page est redemandée sans cette vérification.
 """
@@ -112,7 +113,7 @@ def classer(code, u, final):
         return PANNE, f'{code}'
     a, b = up.urlsplit(u), up.urlsplit(final)
     profond = len(a.path.strip('/')) > 3 or a.query
-    if profond and b.path.strip('/') in ('', 'fr', 'en', 'index.html', 'accueil', 'home') and not b.query:
+    if profond and final != u and b.path.strip('/') in ('', 'fr', 'en', 'index.html', 'accueil', 'home') and not b.query:
         return ACCUEIL, final
     if re.search(r'/(404|not-?found|erreur|error|page-introuvable)(?:[./?]|$)', b.path, re.I):
         return MORT, 'page d’erreur : ' + final
@@ -179,6 +180,9 @@ def un_site(hote, urls, pause, delai, res, verrou, total):
     regle = None if hote in ('doi.org', 'dx.doi.org') else robots(hote, up.urlsplit(urls[0]).scheme, delai)
     if regle and regle.crawl_delay(NOM):          # rythme demandé par le site, dans la limite de dix secondes
         pause = max(pause, min(float(regle.crawl_delay(NOM)), 10))
+    archive = hote == 'web.archive.org'           # Internet Archive coupe la connexion au-delà d'une dizaine de demandes par minute
+    if archive:
+        pause = max(pause, 6)
     pannes = 0
     for u in urls:
         t0 = time.monotonic()
@@ -188,6 +192,11 @@ def un_site(hote, urls, pause, delai, res, verrou, total):
             r = (PANNE, 'site muet, non réessayé')
         else:
             r = controler(u, delai)
+            for attente in (75, 150) if archive else ():
+                if r[0] != PANNE and r[1] != '429':
+                    break
+                time.sleep(attente)
+                r = controler(u, delai)
             pannes = pannes + 1 if r[0] == PANNE else 0
         with verrou:
             res[u] = r
@@ -205,11 +214,14 @@ def tout(urls, fils, pause, delai):
         for f in [ex.submit(un_site, h, l, 0.25 if h == 'doi.org' else pause, delai, res, verrou, len(urls))
                   for h, l in sorted(par.items(), key=lambda x: -len(x[1]))]:
             f.result()
-    for h, l in par.items():                      # toutes les pages en 404 : l'accueil dit si le site refuse les robots
-        if len(l) > 2 and all(res[u][0] == MORT and res[u][1][:3] in ('404', '410') for u in l):
-            s = controler(f'{up.urlsplit(l[0]).scheme}://{h}/', delai, 1)
-            if s[0] in (MORT, REFUS):
-                res.update({u: (REFUS, 'tout le site répond 404 aux robots') for u in l})
+    for h, l in par.items():                      # toutes les pages en défaut : l'accueil dit si le site refuse les robots
+        etats = {res[u][0] for u in l}
+        if h in ('doi.org', 'dx.doi.org', 'web.archive.org') or not etats & {MORT, PANNE} or etats & {BON, ACCUEIL}:
+            continue
+        s = controler(f'{up.urlsplit(l[0]).scheme}://{h}/', delai, 1)
+        if s[0] == BON or s[1] == 'nom de domaine introuvable':
+            continue
+        res.update({u: (REFUS, f'tout le site répond aux robots par la même erreur : {res[u][1]}'[:120]) for u in l if res[u][0] in (MORT, PANNE)})
     return res
 
 
@@ -326,7 +338,7 @@ SERVICES = [('archive', s_archive, 2.5), ('crossref', s_crossref, 1), ('hal', s_
 def secours(res, ou, racine, delai):
     """Pour chaque lien en défaut : copie archivée, DOI, version libre, nouvelle adresse. Rien n'est remplacé tout seul."""
     nt = notices(racine)
-    l = sorted(u for u, r in res.items() if r[0] in (MORT, ACCUEIL, PANNE) or r[1] == 'tout le site répond 404 aux robots')
+    l = sorted(u for u, r in res.items() if r[0] in (MORT, ACCUEIL, PANNE) or r[1].startswith('tout le site répond'))
     d = {u: {'etat': res[u][0], 'detail': res[u][1], 'pages': ou.get(u, [])[:6], **nt.get(u, {})} for u in l}
 
     def service(nom, f, pause):
@@ -404,15 +416,15 @@ def main():
     a.add_argument('--pause', type=float, default=1.0)
     a.add_argument('--delai', type=float, default=25)
     a.add_argument('--liste', action='store_true')
-    a.add_argument('--reprendre', default='', help='rapport .csv précédent : ne reprend que les liens morts, renvoyés ou en panne')
+    a.add_argument('--reprendre', default='', help='rapport .csv précédent : ne reprend que les liens morts, renvoyés, en panne ou ajoutés depuis')
     a.add_argument('--secours', action='store_true', help='cherche une copie archivée, un DOI ou une version libre (fichier .json)')
     o = a.parse_args()
     ou = relever(o.racine)
     urls = sorted(u for u in ou if re.search(o.filtre, u)) if o.filtre else sorted(ou)
     if o.reprendre:
         with open(o.reprendre, encoding='utf-8-sig', newline='') as f:
-            defaut = {r[2] for r in csv.reader(f, delimiter=';') if len(r) > 2 and r[0] in (MORT, ACCUEIL, PANNE)}
-        urls = [u for u in urls if u in defaut]
+            avant = {r[2]: r[0] for r in csv.reader(f, delimiter=';') if len(r) > 2}
+        urls = [u for u in urls if avant.get(u, MORT) in (MORT, ACCUEIL, PANNE)]
         print(f'{len(urls)} liens à reprendre', file=sys.stderr)
     if o.limite:
         urls = urls[::max(1, len(urls) // o.limite)][:o.limite]

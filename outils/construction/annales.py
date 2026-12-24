@@ -258,7 +258,7 @@ def lier(t):
                lambda m: m.group(1) + re.sub(r'\s+', '', m.group(2)), t)
     for m in re.finditer(r'(?:URL\s*:\s*|Accessible\s*(?:sur|:)\s*:?\s*|Document complet accessible sur\s*|PDF accessible sur\s*)?(https?://\s?[^\s«»]+)', t):
         out.append(esc(t[pos:m.start()].rstrip(' .,;:')))
-        u = re.sub(r'\s', '', m.group(1)).rstrip('.,;)')
+        u = _sans_fin(re.sub(r'\s', '', m.group(1)), '.,;)')
         lab = 'doi' if 'doi.org' in u else ('pdf' if u.lower().endswith('.pdf') else 'lien')
         out.append(f' <a class="lien-ref" href="{esc(u)}">{lab}</a>')
         pos = m.end()
@@ -287,7 +287,14 @@ def _vers_marques(h):
 
 
 def _url_propre(u):
-    return re.sub(r'\s+', '', u).rstrip('.,;)»')
+    return _sans_fin(re.sub(r'\s+', '', u), '.,;)»')
+
+
+def _sans_fin(u, signes):
+    """Ponctuation finale retirée ; une parenthèse ouverte dans l'adresse garde sa fermeture (CELEX…H1202(01))."""
+    while u and u[-1] in signes and not (u[-1] == ')' and u.count('(') >= u.count(')')):
+        u = u[:-1]
+    return u
 
 
 def _une_ref(t):

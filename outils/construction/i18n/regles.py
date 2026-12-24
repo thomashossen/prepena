@@ -55,7 +55,7 @@ INST = {
     'Conseil de stabilité financière': 'Financial Stability Board', 'Banque européenne d’investissement': 'European Investment Bank',
     'Groupe d’experts intergouvernemental sur l’évolution du climat': 'Intergovernmental Panel on Climate Change', 'GIEC': 'IPCC',
     'Assemblée nationale': 'Assemblée nationale', 'Sénat': 'Sénat', 'Agence européenne pour l’environnement': 'European Environment Agency',
-    'Banque d’Angleterre': 'Bank of England', 'Réserve fédérale': 'Federal Reserve', 'Banque du Japon': 'Bank of Japan', 'Banque de Finlande': 'Bank of Finland', 'Quotidien du peuple': 'People’s Daily',
+    'Banque d’Angleterre': 'Bank of England', 'Réserve fédérale': 'Federal Reserve', 'Banque du Japon': 'Bank of Japan', 'Banque de Finlande': 'Bank of Finland', 'Groupe international des importateurs de gaz naturel liquéfié': 'International Group of Liquefied Natural Gas Importers', 'Quotidien du peuple': 'People’s Daily',
     # sigles écrits en toutes lettres (23 décembre 2026, 20 h 23) : nom anglais officiel des institutions internationales
     'Système d’information sur les marchés agricoles': 'Agricultural Market Information System',
     'Groupe consultatif européen sur l’information financière': 'European Financial Reporting Advisory Group',
@@ -74,6 +74,10 @@ INST = {
     'Institut de l’économie pour le climat': 'Institute for Climate Economics',
 }
 MINISTERES = [
+    (r'^[Mm]inistère de l’Enseignement supérieur et de la Recherche', 'Ministry of Higher Education and Research'),
+    (r'^[Mm]inistère de l’Europe et des Affaires étrangères', 'Ministry for Europe and Foreign Affairs'),
+    (r'^[Mm]inistère des Solidarités et de la Santé', 'Ministry of Solidarity and Health'),
+    (r'^[Mm]inistère du Travail, de la Santé et des Solidarités', 'Ministry of Labour, Health and Solidarity'),
     (r'^[Mm]inistère de l’Économie', 'Ministry of the Economy'), (r'^[Mm]inistère de la Transition écologique', 'Ministry of the Ecological Transition'),
     (r'^[Mm]inistère du Travail et des Solidarités', 'Ministry of Labour and Solidarity'), (r'^[Mm]inistère du Travail', 'Ministry of Labour'),
     (r'^[Mm]inistère de l’Agriculture', 'Ministry of Agriculture'), (r'^[Mm]inistère de la Culture', 'Ministry of Culture'),

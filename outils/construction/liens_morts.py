@@ -16,8 +16,6 @@ REMPLACER = {
     # contrôle du 23 décembre 2026 : documents déplacés, nouvelle adresse trouvée sur le site d'origine
     'https://cae-eco.fr/static/pdf/CAE091_Strategie-emploi-salaires_260616.pdf':
         'https://cae-eco.fr/static/pdf/CAE091_Strategie-emploi-salaires_260623.pdf',
-    'https://www.autorite-transports.fr/wp-content/uploads/2026/06/dossier-de-presse.pdf':
-        'https://www.autorite-transports.fr/wp-content/uploads/2026/06/dossier-de-presse-1.pdf',
     'https://www.autoritedelaconcurrence.fr/sites/default/files/2026-01/Etude%20de%20cle%CC%81mence_public_adlc.pdf':
         'https://www.autoritedelaconcurrence.fr/sites/default/files/2026-01/Etude-de-cle%CC%81mence_public_adlc_0.pdf',
     'https://www.ccomptes.fr/sites/default/files/2023-10/20230707-note-thematique-Aides-%C3%89tat-entreprises-face-aux-crises.pdf':
@@ -25,8 +23,7 @@ REMPLACER = {
     # la direction générale du Trésor a déménagé sur economie.gouv.fr/dgtresor vers le 21 décembre 2026 ; peu de documents y sont repris
     'https://www.tresor.economie.gouv.fr/Articles/2026/09/24/marche-du-travail-quelles-marges-pour-retrouver-le-chemin-du-plein-emploi':
         'https://www.economie.gouv.fr/files/files/directions_services/dgtresor/Publications/Tresor-eco/2026-27-404-Marche%20du%20travail.pdf',
-    'https://www.tresor.economie.gouv.fr/Articles/2026/02/06/rapport-2026-sur-le-commerce-exterieur-de-la-france':
-        'https://www.economie.gouv.fr/files/files/directions_services/dgtresor/Publications/Rapports/Rapport_annuel_commerce_exterieur_France_%202026.pdf',
+    'https://www.tresor.economie.gouv.fr/Articles/2026/02/06/rapport-2026-sur-le-commerce-exterieur-de-la-france': 'https://www.vie-publique.fr/files/rapport/pdf/302049.pdf',
     'https://www.tresor.economie.gouv.fr/Articles/2026/10/06/le-rapport-relatif-aux-mesures-prises-dans-le-cadre-du-mecanisme-de-correction-2027-est-publie':
         'https://www.economie.gouv.fr/files/files/directions_services/dgtresor/Publications/Rapports/PLF_2027_Rapport_mecanisme_correction.pdf',
     'https://www.tresor.economie.gouv.fr/Articles/c4e4f991-256d-4547-9835-70659a315ce5/files/58428a93-fb0f-4dae-a887-aac58cd554fa':

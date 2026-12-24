@@ -1794,3 +1794,6 @@ R.append((r"ainsi que l'explique \cite{RfoudiCambridge}. Par là", r"ainsi que l
 R.append((r"comme l'analyse \cite{RfoudiCambridge}. La première école", r"comme l'analyse \cite{Whitaker2008}. La première école", 1))
 R.append((r"(environ 2300~milliards de dollars) jusqu'en novembre~2025, avec {230~millions de portefeuilles} ouverts, selon \cite{MEXC2025} ;", r"(environ 2~380~milliards de dollars) jusqu'en novembre~2025, avec {230~millions de portefeuilles personnels} ouverts, selon le \cite{QuotidienPeuple2025} ;", 1))
 R.append((r"illustre à grande échelle [\cite{MEXC2025}]", r"illustre à grande échelle [\cite{QuotidienPeuple2025}]", 1))
+
+# page de la direction générale du Trésor disparue avec son ancien site (relevé de l'auteur, 24 décembre 2026, 0 h 02)
+R.append((r"portant sur {3~millions de tonnes par an}, illustre le même mécanisme de \textit{take-or-pay} permettant de sécuriser le financement à long terme, comme le mentionne la \cite{TresorMontoir2020}.", r"portant sur {près de 3~millions de tonnes par an} selon le \cite{GIIGNL2020Montoir}, illustre le même mécanisme de \textit{take-or-pay}, qui permet de sécuriser le financement à long terme.", 1))
