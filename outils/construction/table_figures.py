@@ -136,9 +136,7 @@ def ecrire(racine):
         x.decompose()
     lien = f'<a href="{NOM}">{TITRE}</a>'
     s.select_one('main p.plan-fiches').insert_after(BeautifulSoup(f'<p class="plan-fiches plan-table">{lien}</p>', 'html.parser'))
-    for li in s.select('ul.plan-rub li'):
-        if li.a and li.a.get('href') == 'bibliographie.html':
-            li.insert_before(BeautifulSoup(f'<li class="plan-table">{lien}</li>', 'html.parser'))
+    # en haut de page seulement (demande de l'auteur, 25 décembre 2026, 23 h 19)
     open(f, 'w', encoding='utf-8').write(str(s))
     print('table des figures et des tableaux :', nf, 'figures,', nt, 'tableaux')
 

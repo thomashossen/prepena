@@ -264,8 +264,7 @@ def _plan_du_site(racine):
     for x in soup.select('p.plan-fiches'):
         x.decompose()
     ch = soup.select_one('main p.plan-chiffres') or soup.select_one('main h1')
-    ch.insert_after(BeautifulSoup('<p class="plan-fiches">Pour réviser sur papier : <a href="fiches.html">les fiches imprimables de chaque chapitre</a> '
-                                  '(synthèse, interrogation, feuille de problèmes).</p>', 'html.parser'))
+    ch.insert_after(BeautifulSoup('<p class="plan-fiches"><a href="fiches.html">Fiches de révision de chaque chapitre</a></p>', 'html.parser'))
     open(f, 'w', encoding='utf-8').write(str(soup))
 
 
