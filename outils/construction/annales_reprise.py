@@ -192,6 +192,23 @@ import annales_reprise_inet_tro  # noqa: E402,F401
 import annales_reprise_gea_off  # noqa: E402,F401
 import annales_reprise_an_off  # noqa: E402,F401
 import annales_reprise_insp_off  # noqa: E402,F401  (INSP, sessions 2024 et 2025)
+import annales_insp_cb27  # noqa: E402  (concours blancs INSP n° 14 à 17, 24 décembre 2026)
+annales_insp_cb27.corriges(ajouter)
+import annales_fph_cb27  # noqa: E402  (concours blancs FPH externe n° 6 à 8 et FPH interne n° 1 à 3, 24 décembre 2026)
+annales_fph_cb27.corriges(ajouter)
+import annales_aam_cb27  # noqa: E402  (concours blancs Affaires maritimes n° 1 à 3, 24 décembre 2026)
+annales_aam_cb27.corriges(ajouter)
+import annales_dgddi_cb27  # noqa: E402  (concours blancs DGDDI n° 9 à 11, 24 décembre 2026)
+annales_dgddi_cb27.corriges(ajouter)
+import annales_inet_cb27  # noqa: E402  (concours blancs INET externe n° 7 à 9, 24 décembre 2026)
+annales_inet_cb27.corriges(ajouter)
+import annales_inet_int_cb27  # noqa: E402  (concours blancs INET interne n° 7 à 9, 24 décembre 2026)
+annales_inet_int_cb27.corriges(ajouter)
+import annales_dgccrf_cb27, annales_gea_cb27, annales_an_cb27  # noqa: E402  (DGCCRF, Assemblée nationale et Sénat, 24 décembre 2026)
+for _m in (annales_dgccrf_cb27, annales_gea_cb27, annales_an_cb27):
+    _m.corriges(ajouter)
+import annales_questions_cb27  # noqa: E402  (Police, IFP, CFP, 24 décembre 2026)
+annales_questions_cb27.corriges(ajouter)
 import annales_renfort  # noqa: E402  (lot C3 : renforcement des corrigés)
 annales_renfort.appliquer()
 import annales_niveaux  # noqa: E402  (une longueur par épreuve, 22 décembre 2026)

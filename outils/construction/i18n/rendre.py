@@ -100,7 +100,7 @@ def poser(u, en, manq):
                 x = etree.Element(b.tag, dict(b.attrib))
                 x.text = ''
             else:
-                x = etree.Element(renv[n])
+                x = etree.Element(renv[{'em': 'i', 'strong': 'b'}.get(n, n)])
             pile[-1].append(x)
             pile.append(x)
         else:
@@ -339,7 +339,7 @@ def ecrire(rac, f):
 
 
 LIGNES = {('Partners', 'in research'): ('Research', 'partners'), ('Partners', '(social)'): ('Social', 'partners')}
-ANNALES = {'Solution': 'Model answer', 'Show the solution': 'Show the model answer'}
+ANNALES = {'Problem': 'Question paper', 'Solution': 'Model answer', 'Show the solution': 'Show the model answer'}
 
 
 def main():

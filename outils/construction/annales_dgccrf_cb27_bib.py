@@ -1,0 +1,38 @@
+# -*- coding: utf-8 -*-
+"""Références des concours blancs DGCCRF n° 10 à 12, option économie (24 décembre 2026), vérifiées à la source."""
+from annales_cb27_bib import _m, _a
+
+_L = 'https://www.legifrance.gouv.fr/codes/article_lc/'
+_DG = '{Direction générale de la concurrence, de la consommation et de la répression des fraudes}'
+BIB = {
+    'LegiConso1121': _m('{Légifrance}', 2016, 'Code de la consommation, article L. 112-1', 'Information sur les prix', _L + 'LEGIARTI000032227331'),
+    'LegiConso1212': _m('{Légifrance}', 2022, 'Code de la consommation, article L. 121-2', 'Pratiques commerciales trompeuses', _L + 'LEGIARTI000044563114'),
+    'LegiConso2151': _m('{Légifrance}', 2022, 'Code de la consommation, article L. 215-1', 'Reconduction tacite des contrats', _L + 'LEGIARTI000034072591'),
+    'LegiConso2173': _m('{Légifrance}', 2021, 'Code de la consommation, article L. 217-3', 'Garantie légale de conformité', _L + 'LEGIARTI000044142579'),
+    'LegiCom4102': _m('{Légifrance}', 2008, 'Code de commerce, article L. 410-2', 'Liberté des prix et exceptions', _L + 'LEGIARTI000019798129'),
+    'LegiCom4201': _m('{Légifrance}', 2001, 'Code de commerce, article L. 420-1', 'Ententes', _L + 'LEGIARTI000006231970'),
+    'LegiCom4202': _m('{Légifrance}', 2019, 'Code de commerce, article L. 420-2', 'Abus de position dominante et de dépendance économique', _L + 'LEGIARTI000038725501'),
+    'DGCCRF2026Credoc': _m(_DG, 2026, 'Les priorités d’action de la DGCCRF confirmées par une enquête inédite du Crédoc', 'Communiqué, 18 décembre 2026', 'https://www.economie.gouv.fr/node/3243614'),
+    'DGCCRF2023Vehicules': _m(_DG, 2023, 'Enquête de la DGCCRF sur les ventes de voitures et de deux-trois roues motorisés neufs ou d’occasion : 2/3 des établissements contrôlés en anomalie', '13 février 2023', 'https://www.economie.gouv.fr/dgccrf/enquete-de-la-dgccrf-sur-les-ventes-de-voitures-et-de-deux-trois-roues-motorises-neufs-ou'),
+    'DITP2023Interfaces': _m('{Direction interministérielle de la transformation publique}', 2023, 'Lutter contre les pratiques commerciales déloyales en ligne', 'Rapport de diagnostic, avec la DGCCRF et le Behavioural Insights Team', 'https://www.modernisation.gouv.fr/files/2023-06/Rapport_de_diagnostic_lutter_contre_les_pratiques_commerciales_d%C3%A9loyales_en_ligne_0.pdf'),
+    'LuguriStrahilevitz2021': _a('Luguri, Jamie and Strahilevitz, Lior Jacob', 2021, 'Shining a Light on Dark Patterns', 'Journal of Legal Analysis', '13', '1', '43--109', '10.1093/jla/laaa006'),
+    'Stigler1961': _a('Stigler, George J.', 1961, 'The Economics of Information', 'Journal of Political Economy', '69', '3', '213--225', '10.1086/258464'),
+    'Brun2026Carburants': _m('Brun, Philippe', 2026, 'Mission flash sur la taxation des carburants et le rendement fiscal de la hausse des prix', 'Communication à la commission des finances de l’Assemblée nationale, 15 juillet 2026', 'https://www.assemblee-nationale.fr/dyn/17/documents/tax%20carbu/l17n929420634_document'),
+    'BureauHenrietSchubert2019': _m('Bureau, Dominique and Henriet, Fanny and Schubert, Katheline', 2019, 'Pour le climat : une taxe juste, pas juste une taxe', 'Les notes du Conseil d’analyse économique, n° 50', 'https://cae-eco.fr/static/pdf/cae-note050v2.pdf'),
+    'Cornuet2022': _m('Cornuet, Flore', 2022, 'Entre janvier 2021 et juin 2022, la hausse des prix de l’énergie a entraîné une perte de pouvoir d’achat, malgré la mise en œuvre des mesures exceptionnelles', 'Insee Analyses, n° 78, INSEE', 'https://www.insee.fr/fr/statistiques/6655850'),
+    'INSEE2026Carburant': _m('{INSEE}', 2026, 'Les dépenses de carburant pèsent davantage sur le budget des ménages ruraux', 'Insee Première, n° 2125, septembre 2026', 'https://www.insee.fr/fr/statistiques/9037833'),
+    'Gouv2026Carburants': _m('{Gouvernement français}', 2026, 'Guerre en Iran : le Gouvernement annonce des mesures de soutien à l’activité économique', '21 mai 2026', 'https://www.info.gouv.fr/index.php/actualite/guerre-en-iran-le-gouvernement-annonce-des-mesures-de-soutien-a-l-activite-economique'),
+    'Bond1982': {'type': 'article', 'author': 'Bond, Eric W.', 'year': '1982', 'title': 'A Direct Test of the ``Lemons\'\' Model: The Market for Used Pickup Trucks', 'journal': 'American Economic Review', 'volume': '72', 'number': '4', 'pages': '836--840', 'note': '\\url{https://ideas.repec.org/r/aea/aecrev/v72y1982i4p836-40.html}'},
+    'Economie2025Occasion': _m('{Ministère de l’Économie}', 2025, 'Véhicules d’occasion : cinq conseils pour acheter sereinement', 'Bercy infos, 1er septembre 2025', 'https://www.economie.gouv.fr/particuliers/voyager-et-se-deplacer/vehicules-doccasion-cinq-conseils-pour-acheter-sereinement'),
+    'OFPM2026': _m('{Observatoire de la formation des prix et des marges des produits alimentaires}', 2026, 'Présentation du rapport 2026', 'Communiqué de FranceAgriMer, 9 juillet 2026', 'https://www.franceagrimer.fr/sites/default/files/2026-07/20260709%20CP%20FranceAgriMer%20-%20Rapport%20OFPM%202026.pdf'),
+    'Senat2026Marges': _m('{Sénat}', 2026, 'Guerre des prix : agriculture et industrie en danger', 'L’essentiel sur le rapport de la commission d’enquête sur les marges des industriels et de la grande distribution, n° 632, par A. Guhl, 19 mai 2026', 'https://www.senat.fr/rap/r25-632-1/r25-632-1-syn.pdf'),
+    'AN2026Abonnements': _m('{Assemblée nationale}', 2026, 'Proposition de loi visant à sanctuariser le principe de libre disposition des abonnements numériques pour protéger le pouvoir d’achat', 'Texte n° 3101, 23 juillet 2026', 'https://www.assemblee-nationale.fr/dyn/17/textes/l17b3101_proposition-loi.pdf'),
+    'Dromard2023Decathlon': _m('Dromard, T.', 2023, 'Le plan secret de Decathlon pour s’attaquer à Nike et Adidas', 'Challenges, 8 juillet 2023', 'https://www.challenges.fr/entreprise/le-plan-secret-de-decathlon-pour-sattaquer-a-nike-et-adidas_861234'),
+    'Dalloz2023Resiliation': _m('{Dalloz Actualité}', 2023, 'La résiliation des contrats conclus par voie électronique est ouverte !', 'Commentaire du décret n° 2023-417 du 31 mai 2023', 'https://www.dalloz-actualite.fr/flash/resiliation-des-contrats-conclus-par-voie-electronique-est-ouverte'),
+    'DellaVignaMalmendier2006': _a('DellaVigna, Stefano and Malmendier, Ulrike', 2006, 'Paying Not to Go to the Gym', 'American Economic Review', '96', '3', '694--719', '10.1257/aer.96.3.694'),
+    'EinavKlopackMahoney2025': _a('Einav, Liran and Klopack, Ben and Mahoney, Neale', 2025, 'Selling Subscriptions', 'American Economic Review', '115', '5', '1650--1671', '10.1257/aer.20231612'),
+    'Mediaterranee2026Litiges': _m('{Mediaterranée}', 2026, 'Un Français sur trois se dit lésé par un achat, pour 12 milliards d’euros', 'Décembre 2026', 'https://www.mediaterranee.com/1852026-un-francais-sur-trois-se-dit-lese-par-un-achat-pour-12-milliards-deuros.html'),
+    'AllazVila1993': _a('Allaz, Blaise and Vila, Jean-Luc', 1993, 'Cournot Competition, Forward Markets and Efficiency', 'Journal of Economic Theory', '59', '1', '1--16', '10.1006/jeth.1993.1001'),
+    'ACER2023Terme': _m('{Agence de coopération des régulateurs de l’énergie}', 2023, 'Further Development of the EU Electricity Forward Market', 'Policy Paper, février 2023', 'https://www.acer.europa.eu/Position%20Papers/Electricity_Forward_Market_PolicyPaper.pdf'),
+    'CRE2026Surveillance': _m('{Commission de régulation de l’énergie}', 2026, 'La Commission de régulation de l’énergie publie son rapport de surveillance des marchés de gros 2025', 'Communiqué de presse, 25 juin 2026', 'https://www.cre.fr/fileadmin/Documents/Communiques_de_presse/2026/260625_CP_Rapport_surveillance_marches_de_gros.pdf'),
+}

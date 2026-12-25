@@ -55,7 +55,7 @@ def regle(m):
 
 
 CONCOURS = {'Assemblée nationale et Sénat': 'Assemblée nationale and Sénat', 'CFP': 'CFP', 'IFP': 'IFP', 'INSP': 'INSP', 'Police': 'Police',
-            'D3S': 'D3S', 'Douanes': 'Customs', 'Affaires maritimes': 'Maritime affairs', 'Directeur d’hôpital': 'Hospital director',
+            'D3S': 'D3S', 'Douanes': 'Customs', 'Affaires maritimes': 'Maritime affairs', 'Directeur d’hôpital': 'Hospital director', 'DH': 'DH', 'FPH externe': 'FPH external', 'FPH interne': 'FPH internal',
             'INET externe': 'INET external', 'INET interne': 'INET internal', 'DGCCRF': 'DGCCRF', 'Économie': 'Economics',
             'Gestion': 'Management', 'concours externe': 'external exam', 'concours interne': 'internal exam',
             'troisième concours': 'third-track exam', 'concours Talents': 'Talents exam', 'Assemblée nationale': 'Assemblée nationale',

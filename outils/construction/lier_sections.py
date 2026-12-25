@@ -5,7 +5,7 @@ import glob
 import os
 import re
 
-NUM = r'[1-6](?:\.\d+){2,4}'
+NUM = r'[1-6](?:\.\d+){1,4}'
 
 
 def passer(racine):
@@ -16,8 +16,11 @@ def passer(racine):
         if m:
             pages[m.group(1)] = os.path.relpath(f, racine)
             cibles[m.group(1)] = set(re.findall(r'<h2 id="p(\d+)"', s))
+    gardes = set()
+    for f in glob.glob(os.path.join(racine, 'chapitre-*', 'index.html')):
+        gardes |= {x.replace('-', '.') for x in re.findall(r'id="sec-([\d-]+)"', open(f, encoding='utf-8').read())}
     n = doublons = 0
-    absents = []
+    absents, courts = [], []
     for f in sorted(glob.glob(os.path.join(racine, 'chapitre-*', '*.html'))):
         s0 = s = open(f, encoding='utf-8').read()
 
@@ -31,25 +34,34 @@ def passer(racine):
             return t
         s = re.sub(r'<(p|li)\b[^>]*>(?:(?!</?\1\b).)*?</\1>', bloc, s, flags=re.S)
 
-        def lien(m):
+        def un(num):
             nonlocal n
-            num = m.group(2)
             x = num.split('.')
             pid = '.'.join(x[:4])
-            if len(x) < 4 or pid not in pages:
+            if len(x) < 4:                       # section ou sous-section : elle est présentée sur la page de garde du chapitre
+                if num not in gardes:
+                    absents.append((os.path.basename(f), num))
+                    return num
+                n += 1
+                courts.append((os.path.basename(f), num))
+                return f'<a href="../chapitre-{x[0]}/index.html#sec-{num.replace(".", "-")}">{num}</a>'
+            if pid not in pages:
                 absents.append((os.path.basename(f), num))
-                return m.group(0)
+                return num
             anc = f'#p{x[4]}' if len(x) == 5 and x[4] in cibles[pid] else ''
             if len(x) == 5 and not anc:
                 absents.append((os.path.basename(f), num))
             n += 1
-            return f'{m.group(1)}\xa0<a href="../{pages[pid]}{anc}">{num}</a>'
+            return f'<a href="../{pages[pid]}{anc}">{num}</a>'
+
+        def lien(m):
+            return m.group(1) + '\xa0' + re.sub(NUM, lambda k: un(k.group(0)), m.group(2))
         # hors balises, scripts et liens existants
         L = re.split(r'(<script\b.*?</script>|<a\b.*?</a>|<[^>]+>)', s, flags=re.S)
-        L[::2] = [re.sub(r'(sections?)[ \xa0](' + NUM + r')(?!\d)', lien, x) for x in L[::2]]
+        L[::2] = [re.sub(r'(sections?)[ \xa0](' + NUM + r'(?:,[ \xa0]' + NUM + r')*(?:[ \xa0]et[ \xa0]' + NUM + r')?)(?!\d)', lien, x) for x in L[::2]]
         s = ''.join(L)
         # espace insécable devant les deux-points des légendes (« Source : … » se coupait en fin de ligne)
         s = re.sub(r'<figcaption>.*?</figcaption>', lambda m: re.sub(r' (?=[:;?!»](?:\s|<|$))', '\xa0', m.group(0)), s, flags=re.S)
         if s != s0:
             open(f, 'w', encoding='utf-8').write(s)
-    print(f'RENVOIS écrits : {n} reliés, {doublons} parenthèses en double retirées ; cibles absentes : {absents}')
+    print(f'RENVOIS écrits : {n} reliés, {doublons} parenthèses en double retirées ; cibles absentes : {absents} ; sections courtes : {courts}')

@@ -249,11 +249,10 @@ def _lien_chapitre(racine, n):
     soup = BeautifulSoup(open(f, encoding='utf-8').read(), 'html.parser')
     for x in soup.select('nav.fiches-chapitre'):
         x.decompose()
-    h1 = soup.select_one('main h1')
     nav = BeautifulSoup('<nav class="fiches-chapitre" aria-label="Fiches imprimables du chapitre"><span class="fiches-lab">Fiches imprimables</span>'
                         '<a href="fiche-synthese.html">Fiche de synthèse</a><a href="interrogation.html">Interrogation</a>'
                         '<a href="feuille-problemes.html">Feuille de problèmes</a></nav>', 'html.parser')
-    h1.insert_after(nav)
+    soup.select_one('main .garde-bref').append(nav)
     open(f, 'w', encoding='utf-8').write(str(soup))
 
 

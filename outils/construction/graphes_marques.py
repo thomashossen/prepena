@@ -4,9 +4,15 @@ graphique de assets/js/graphes-cours.js, à ses paramètres et à la légende af
 
 import courbe_pays
 import trois_pib
+import lot1_figures
+import lot2_figures
+import lot3_figures
 
 # clef -> (type de graphique, paramètres, légende)
 MARQUES = {
+    **lot3_figures.FIGURES,   # démographie, climat, électricité, logement, santé, Union, outre-mer (25 décembre 2026)
+    **lot2_figures.FIGURES,   # budget, dette, emploi, coût du travail, pouvoir d'achat (25 décembre 2026)
+    **lot1_figures.FIGURES,   # finances publiques, redistribution, niveau de vie, PISA (25 décembre 2026)
     'trois-approches-pib': trois_pib.FIGURE,   # 5.1.1.1.1 (23 décembre 2026)
     'taux-dix-ans-pays': courbe_pays.FIGURE,   # figure 4.10 (23 décembre 2026)
     # chapitre 1 (22 décembre 2026)

@@ -176,9 +176,12 @@ def glossaire(rac):
 # ---------------------------------------------------------------- dessins des sujets (fichiers SVG), étiquettes traduites
 IMAGES = {'assets/img/annales/%s.svg' % n for n in (
     'an-2019-depenses', 'an-2019-desendettement', 'an-2019-recettes', 'an-2021-diplomes', 'an-2021-emplois', 'an-2024-cotisations', 'an-2024-d5d1',
-    'an-2024-d9d1', 'an-2024-d9d5', 'ifp-2026-inegalites-redistribution', 'police-2025-raisonnement-marge',
+    'an-2024-d9d1', 'an-2024-d9d5', 'ifp-2026-inegalites-redistribution', 'ifp-2026-relance-schema', 'police-2025-raisonnement-marge',
     'police-2026-inflation-bce', 'police-2026-dette-publique')}
 ETIQUETTES = {
+    'Relance': 'Demand-side', 'par la demande': 'stimulus', 'Augmentation': 'Increase in', 'des dépenses': 'public', 'publiques': 'spending', 'des revenus': 'disposable', 'disponibles': 'income',
+    'Hausse des dépenses': 'Higher investment', 'd’investissement et': 'and consumption', 'de consommation': 'spending', 'de la production': 'output', 'Nouveaux revenus': 'New income',
+    '(dont hausse des': '(including higher', 'recettes publiques)': 'public revenue)',
     'Milliards d’euros': 'Billion euros', 'Évolution, en %': 'Change, in %', 'Dépenses (à gauche)': 'Expenditure (left)', 'Évolution (à droite)': 'Change (right)',
     'Sans diplôme supérieur': 'No higher education degree', 'Diplômés du supérieur': 'Higher education graduates', 'Peu': 'Low-', 'Moyennement': 'Medium-', 'Très': 'High-',
     'qualifiés': 'skilled', 'Premier décile': 'First decile', 'Médiane': 'Median', 'Neuvième décile': 'Ninth decile', 'Salaires net et brut': 'Net and gross wages',

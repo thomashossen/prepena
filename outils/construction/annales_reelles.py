@@ -139,7 +139,15 @@ def ajouter(d):
     import annales_fph   # directeur d'hôpital et D3S 2025 et 2026 : épreuves, documents résumés, mises en situation
     import annales_inet   # administrateur territorial 2020 à 2025 : externe, interne, troisième concours
     import annales_insp_off   # INSP, sessions 2024 et 2025 : externe, interne, troisième concours
-    for e in [*questions(), *annales_fph.epreuves(), *annales_inet.epreuves(), *annales_insp_off.epreuves()]:
+    import annales_insp_cb27   # concours blancs INSP n° 14 à 17
+    import annales_fph_cb27   # concours blancs FPH externe n° 6 à 8 et FPH interne n° 1 à 3
+    import annales_aam_cb27   # concours blancs Affaires maritimes n° 1 à 3
+    import annales_dgddi_cb27   # concours blancs DGDDI n° 9 à 11
+    import annales_inet_cb27   # concours blancs INET externe n° 7 à 9
+    import annales_inet_int_cb27   # concours blancs INET interne n° 7 à 9
+    import annales_dgccrf_cb27, annales_gea_cb27, annales_an_cb27   # DGCCRF économie 10 à 12, gestion 7 à 9, AN et Sénat 6 à 8
+    import annales_questions_cb27   # Police 7 à 9, IFP 9 à 11, CFP 7 à 9
+    for e in [*questions(), *annales_fph.epreuves(), *annales_inet.epreuves(), *annales_insp_off.epreuves(), *annales_insp_cb27.epreuves(), *annales_fph_cb27.epreuves(), *annales_aam_cb27.epreuves(), *annales_dgddi_cb27.epreuves(), *annales_inet_cb27.epreuves(), *annales_inet_int_cb27.epreuves(), *annales_dgccrf_cb27.epreuves(), *annales_gea_cb27.epreuves(), *annales_an_cb27.epreuves(), *annales_questions_cb27.epreuves()]:
         if e['id'] not in ids:
             d['epreuves'].append(e)
             n += 1

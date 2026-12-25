@@ -380,7 +380,7 @@ def libelles(notice):
             labs += [noms[0] + ' et ' + noms[1], noms[0] + ' & ' + noms[1]]
         labs.append(noms[0])
     else:
-        labs.append(auteurs)
+        labs.append(auteurs + '.' if auteurs.endswith(' et al') else auteurs)   # « Ville de Paris et al. »
         if ' – ' in auteurs:
             labs.append(auteurs.split(' – ')[0])
     return labs, an.group(1)
@@ -470,7 +470,7 @@ def lier_citations(corps, bib, n):
             _txt = texte[a:z]
             if i in lettre_de:
                 _txt = re.sub(r'(?<!\d)' + lettre_de[i][0] + r'(?![\da-z])', lettre_de[i][0] + lettre_de[i][1], _txt, count=1)
-            morceaux.append(f'<a class="cite" href="#bib-{n}-{i}">{esc_txt(re.sub(r" &amp; | & ", " et ", _txt))}</a>')
+            morceaux.append(f'<a class="cite" href="#bib-{n}-{i}">{esc_txt(re.sub(r"(?: &amp; | & )(?!Company|Case\b|Watkins)", " et ", _txt))}</a>')
             pos = z
         morceaux.append(esc_txt(texte[pos:]))
         return ''.join(morceaux)
@@ -479,6 +479,8 @@ def lier_citations(corps, bib, n):
             continue
         h = remplacer(str(noeud))
         if h is not None:
+            # « S&P Global » : l'esperluette du nom appartient au lien (24 décembre 2026)
+            h = re.sub(r'(\bS&amp;)(<a class="cite"[^>]*>)(?=P )', r'\2\1', h)
             noeud.replace_with(BeautifulSoup(h, 'html.parser'))
     return str(soup)
 
@@ -629,6 +631,8 @@ def bibliographie(refs):
                 _liens = ' '.join(re.findall(r'<a class="lien-ref"[^>]*>[^<]*</a>', h))
                 h = f'Union européenne ({_mu.group(1)}). {_ds.TITRES_UE[_mu.group(2)]}. Journal officiel de l’Union européenne.' + (' ' + _liens if _liens else '')
         import biblio as _bb
+        # raison sociale : « Bain & Company » garde son esperluette (24 décembre 2026)
+        h = re.sub(r'^((?:<[^>]+>)*)(Bain|McKinsey|White|Latham) et (Company|Case|Watkins)\b', r'\1\2 &amp; \3', h)
         h = _bb.initiale_unique(h)
         h = _lettre_juridique(h)
         # APA 7 (21 décembre 2026) : pas de lieu d'édition après l'éditeur (« Dunod, Paris. » devient « Dunod. »)
@@ -716,8 +720,34 @@ def ann_court(ep):
     return f"CB{ep['cb_n']}" if ep.get('cb_n') else str(ep['annee'])
 
 
+# Nouveaux concours blancs (24 décembre 2026) : chaque chiffre du corrigé renvoie à sa source ; « document 4 » mène au document 4
+# du dossier de la page (survol : sa référence ; clic : le document s'ouvre).
+DOCS_LIES = re.compile(r'(?:insp-cb1[4-9]|fph-ext-cb[6-9]|fph-int-cb[1-9]|inet-ext-cb[7-9]|inet-int-cb[7-9]|dgccrf-gea-cb(?:8|9|10))-2027$')
+
+
+def lier_documents(page):
+    i = page.find('<div class="corrige-texte')
+    if i < 0:
+        return page
+    nums = []
+
+    def ancre(m):
+        n = re.sub(r'\D', '', re.sub(r'<[^>]+>', '', m.group(1)).split('\u00a0')[-1].split(' ')[-1])
+        if not n or n in nums:
+            return m.group(0)
+        nums.append(n)
+        return f'<span class="ann-doc-n">{m.group(1)}</span><span class="ann-doc-ref" id="doc-{n}">'
+    tete = re.sub(r'<span class="ann-doc-n">(.*?)</span><span class="ann-doc-ref">', ancre, page[:i], flags=re.S)
+    L = re.split(r'(<[^>]+>)', page[i:])
+
+    def lien(m):
+        return f'<a class="cite ren-doc" href="#doc-{m.group(1)}">document\u00a0{m.group(1)}</a>' if m.group(1) in nums else m.group(0)
+    L[::2] = [re.sub(r'\bdocument[ \u00a0\u202f](\d{1,2})(?!\d|,\d)', lien, x) for x in L[::2]]
+    return tete + ''.join(L)
+
+
 def page_epreuve(ep, conc, glos_aff, ident, auteurs):
-    court, nom, nature_c = conc[1], conc[2], conc[3]
+    court, nom, nature_c = conc[1], ep.get('nom') or conc[2], conc[3]
     titre = f"{court} · {ann_label(ep)}"
     an = ep['annees']
     prop = ''
@@ -781,7 +811,7 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
             if s.get('question') and s['question'] != s['titre']:
                 q += f'<p class="ann-q2">{esc(s["question"])}</p>'
         h.append(f'<div class="ann-sujet">{tete}<div class="ann-sujet-c">{ligne}{q}')
-        if s.get('enonce') and _n(re.sub('<[^>]+>', '', s['enonce'])) not in _n(t_aff) + _n(s['titre']) + _n(s.get('question')):
+        if s.get('enonce') and ('<img' in s['enonce'] or _n(re.sub('<[^>]+>', '', s['enonce'])) not in _n(t_aff) + _n(s['titre']) + _n(s.get('question'))):   # figure sans légende : toujours affichée (24 décembre 2026)
             h.append(f'<div class="ann-enonce-texte">{numeroter(_absent_propre(s["enonce"]))}</div>')   # (consigne déjà reprise dans l'encadré : omise)
         h.append('</div></div>')
     # documents d'appui d'un sujet : hors de l'encadré, en dossier documentaire comme pour l'INSP (demande de l'auteur, 18/12/2026)
@@ -832,7 +862,7 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
             corps = re.sub(r'\b(La\s+)(<a class="cite"[^>]*>)(?=Croix\b)', r'\2\1', corps)   # « La Croix et Financer Accompagner Impacter Rassembler (2025) » : l'article fait partie du titre du journal (23/12/2026)
         for b in bib:
             BIB_ANNALES.append({'h': b, 'u': f'annales/{ep["id"]}.html#{ancre}',
-                                'l': f'{court} {ann_court(ep)}' + (f', sujet {s["n"]}' if plusieurs else '')})
+                                'l': f'{ep.get("court_bib") or court} {ann_court(ep)}' + (f', sujet {s["n"]}' if plusieurs else '')})
         if bib:
             corps += ('<section class="biblio ann-biblio"><h3 class="biblio-titre">Bibliographie du corrigé</h3>'
                       + ''.join(f'<p id="bib-{s["n"]}-{i}">{b}</p>' for i, b in enumerate(bib, 1)) + '</section>')
@@ -847,11 +877,13 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
     page = ''.join(h).replace('@RACINE@', '../')
     # 1er → 1<sup>er</sup> (hors balises et formules)
     page = re.sub(r'>[^<]*\b1er\b[^<]*', lambda m: re.sub(r'\b1er\b', '1<sup>er</sup>', m.group(0)), page)
+    if DOCS_LIES.match(ep['id']):
+        page = lier_documents(page)
     return titre, page
 
 
 # libellés courts des concours dans la barre fixe de la page Annales
-CHIPS = {'aam': 'AAM', 'an': 'AN et Sénat', 'dgccrf': 'DGCCRF économie', 'dgccrf-gea': 'DGCCRF gestion', 'dh': 'FPH · DH', 'd3s': 'FPH · D3S'}
+CHIPS = {'aam': 'AAM', 'an': 'AN et Sénat', 'dgccrf': 'DGCCRF économie', 'dgccrf-gea': 'DGCCRF gestion'}
 
 # ifp-officiel-2026-qrc : devenu ifp-officiel-2027 (22/12/2026) ; ifp-officiel-2026, retiré à tort le même jour, est rétabli
 SUPPRIMEES = {'dh-cb4-2026', 'dh-cb5-2026', 'dh-cb2-2025', 'ifp-officiel-2026-qrc'}
@@ -860,7 +892,8 @@ SUPPRIMEES = {'dh-cb4-2026', 'dh-cb5-2026', 'dh-cb2-2025', 'ifp-officiel-2026-qr
 def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
     """Écrit annales.html et annales/*.html ; renvoie les entrées pour la recherche."""
     with open(os.path.join(ICI, 'annales_donnees', 'epreuves.json'), encoding='utf-8') as f_:   # faute d'accord d'un énoncé (INSP, circuits courts), 23/12/2026
-        d = json.loads(f_.read().replace('l’efficacité économiques des', 'l’efficacité économique des'))
+        d = json.loads(f_.read().replace('l’efficacité économiques des', 'l’efficacité économique des')
+                       .replace('Défis et les opportunités', 'Défis et opportunités'))
     # doublons exacts des concours blancs IFP n° 1 et 2 (mêmes sujets, mêmes corrigés), retirés le 22 décembre 2026 ; voir redirections.py
     d['epreuves'] = [e for e in d['epreuves'] if e['id'] not in ('ifp-cb3-2027', 'ifp-cb4-2027')]
     # Dissertations retirées à la demande de l'auteur (format inadapté), 18/12/2026
@@ -890,6 +923,8 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
             e['sujets'][0]['enonce'] = annales_reelles.IFP2026_SCHEMA
     import annales_officiels
     print(annales_officiels.appliquer(d), 'documents ajoutés aux annales réelles de 2026')
+    import annales_fph_rubriques
+    print(annales_fph_rubriques.regrouper(d), 'épreuves réunies dans FPH externe et FPH interne')
     numeroter_cb(d)
     # intitulés : « Analyse de documents : », « Analyse de textes. » retirés, la consigne vient directement (19/12/2026)
     for e_ in d['epreuves']:
@@ -957,7 +992,7 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
         eps = [e for e in d['epreuves'] if e['concours'] == k]
         if not eps:
             continue
-        eps.sort(key=lambda e: (not e['officielle'], -max(e['annees']) if e['officielle'] else e['cb_n'], e['id']))
+        eps.sort(key=lambda e: (not e['officielle'], -max(e['annees']) if e['officielle'] else e['cb_n'], e['id'].replace('d3s-', 'dz-')))
         corps.append(f'<section class="ann-concours" id="c-{k}"><h2>{esc(c[1])}<span class="ann-nom">{esc(c[2])}</span></h2>'
                      f'<p class="ann-nature">{esc(c[3])}</p><ul class="ann-liste">')
         for e in eps:

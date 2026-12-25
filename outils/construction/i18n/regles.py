@@ -291,7 +291,8 @@ def mots_formule(e, manquants=None):
 
 ANNALES = {'Douanes': 'Customs', 'Affaires maritimes': 'Maritime affairs', 'Assemblée nationale et Sénat': 'Assemblée nationale and Sénat',
            'DGCCRF · Économie': 'DGCCRF · Economics', 'DGCCRF · Gestion': 'DGCCRF · Management', 'INET externe': 'INET external',
-           'INET interne': 'INET internal', 'Directeur d’hôpital': 'Hospital director', 'Police': 'Police officer',
+           'INET interne': 'INET internal', 'Directeur d’hôpital': 'Hospital director', 'FPH externe': 'FPH external', 'FPH interne': 'FPH internal',
+           'DH externe': 'DH external', 'DH interne': 'DH internal', 'D3S externe': 'D3S external', 'D3S interne': 'D3S internal', 'Police': 'Police officer',
            'IFP': 'Public finance inspector', 'CFP': 'Public finance controller', 'INSP': 'INSP', 'D3S': 'D3S'}
 
 
@@ -321,6 +322,7 @@ def notice(p, lien={'lien': 'link', 'pdf': 'pdf', 'doi': 'doi'}):
                 t = re.sub(r'\((\d{4}[a-z]*), ([^)]*)\)', lambda q: '(%s, %s)' % (q.group(1), date(q.group(2))), t)
         t = re.sub(r'\bDans (?=[A-ZÀ-Ý«]|$)', 'In ', t)
         t = t.replace('(dir.)', '(Ed.)').replace('(éd.)', '(Ed.)').replace('(coord.)', '(Ed.)').replace('(trad.)', '(Trans.)')
+        t = re.sub(r'\bIn ([^<>()]{3,120}?) et ([^<>()]{3,60}?) \(Ed\.\)', r'In \1 and \2 (Eds.)', t)   # plusieurs directeurs (24 décembre 2026)
         t = re.sub(r'\(p\. (\d+[–-]\d+)\)', r'(pp. \1)', t)
         t = re.sub(r'\bn[º°o]\s*(?=\d)', 'no. ', t)
         t = re.sub(r'\b[Cc]onsulté le\b', 'retrieved', t)

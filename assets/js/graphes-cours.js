@@ -227,9 +227,9 @@
         ligne.setAttribute('x1', X(x)); ligne.setAttribute('x2', X(x)); ligne.setAttribute('visibility', 'visible');
         var lignes = [];
         series.forEach(function (s, i) {
-          var v = s.f(x);
-          if (v === null || v === undefined || !isFinite(v) || v < o.y0 - 1e-9 || v > o.y1 + 1e-9) { pts[i].setAttribute('visibility', 'hidden'); if (v === null || v === undefined || !isFinite(v)) return; }
-          else { pts[i].setAttribute('cx', X(x)); pts[i].setAttribute('cy', Y(v)); pts[i].setAttribute('visibility', 'visible'); }
+          var v = s.f(x), vy = s.y ? s.y(x) : v;   // s.y : hauteur du point quand elle diffère de la valeur lue (séries empilées)
+          if (v === null || v === undefined || !isFinite(v) || vy < o.y0 - 1e-9 || vy > o.y1 + 1e-9) { pts[i].setAttribute('visibility', 'hidden'); if (v === null || v === undefined || !isFinite(v)) return; }
+          else { pts[i].setAttribute('cx', X(x)); pts[i].setAttribute('cy', Y(vy)); pts[i].setAttribute('visibility', 'visible'); }
           lignes.push('<div class="gc-b-l"><span class="gc-cle" style="background:' + s.col + '"></span><b>' + (s.fv ? s.fv(v) : fr(v)) + '</b><span>' + htmlMath(s.nom) + '</span></div>');
         });
         bulle.innerHTML = '<div class="gc-b-t">' + (op.fx ? op.fx(x) : fr(x)) + '</div>' + lignes.join('');
@@ -3358,6 +3358,469 @@
   };
 
   /* ---------- contributions à la croissance (1.3.2.6) ---------- */
+  /* ---------- finances publiques, redistribution, niveau de vie, PISA (25 décembre 2026) ---------- */
+  /* barres signées empilées : colonnes [{v: [valeurs], tot}], couleurs, libellés sous l'axe */
+  function piles(R, D, cols, noms, m, dec, sansSigne) {
+    var fmt = sansSigne ? fr : signe;
+    D.forEach(function (d, i) {
+      var a = 0, b = 0;
+      d.v.forEach(function (x, j) {
+        if (Math.abs(x) < 0.001) return;
+        var y0 = x > 0 ? a : b, y1 = y0 + x, h; if (x > 0) a = y1; else b = y1;
+        h = Math.abs(R.Y(y0) - R.Y(y1));
+        var re = el('rect', { x: R.X(i + m), y: Math.min(R.Y(y0), R.Y(y1)) + 1, width: R.X(i + 1 - m) - R.X(i + m), height: Math.max(1, h - 2), fill: cols[j], rx: 1.5 }, R.svg);
+        el('title', {}, re).textContent = d.nom + ' : ' + noms[j] + ', ' + fmt(x, dec);
+        if (h > 17) { var t = el('text', { x: R.X(i + 0.5) - (d.tot === undefined ? 0 : (R.etroit ? 3 : 8)), y: (R.Y(y0) + R.Y(y1)) / 2 + 4, 'text-anchor': 'middle', 'font-size': R.etroit ? 11 : 12, fill: '#fff', 'pointer-events': 'none' }, R.svg); t.textContent = fmt(x, dec); }
+      });
+      if (d.tot !== undefined) el('circle', { cx: R.X(i + 1 - m), cy: R.Y(d.tot), r: 6, fill: C.encre, stroke: C.fond, 'stroke-width': 2 }, R.svg);
+    });
+    el('line', { x1: R.X(0), y1: R.Y(0), x2: R.X(D.length), y2: R.Y(0), stroke: C.axe, 'stroke-width': 1.2 }, R.svg);
+  }
+  /* 1714,1 → 1 714,1 */
+  function anglais() { return fr(0.5, 1).charAt(1) === '.'; }
+  function mil(x, d) { return fr(x, d).replace(/^(\d)(\d{3})(?!\d)/, '$1' + (anglais() ? ',' : '\u00a0') + '$2'); }
+  /* libellés sous chaque colonne, sur une ou deux lignes */
+  function sousColonnes(R, L, col2) {
+    L.forEach(function (l, i) {
+      [].concat(l).forEach(function (t, k) {
+        var e = el('text', { x: R.X(i + 0.5), y: R.H - R.zone.b + 17 + 14 * k, 'text-anchor': 'middle', 'font-size': R.etroit ? 11 : 12.5, fill: k ? (col2 || C.gris) : C.encre }, R.svg); e.textContent = t;
+      });
+    });
+  }
+  G.detteHistoire = function (zone, p) {
+    var cad = Cadre(zone), vue = 'v1', per = '0', fin = p.debut + p.dette.length - 1, d2 = fin - p.solde.length + 1;
+    cad.choix('Période', [['0', 'Toutes les années']].concat(p.periodes.map(function (q) { return [String(q[0]), q[0] + '-' + q[1]]; })), per, function (x) { per = x; dessiner(); });
+    cad.choix('Afficher', [['v1', 'La dette publique'], ['v2', 'Les dépenses et les recettes']], vue, function (x) { vue = x; dessiner(); });
+    function lire(L, a0) { return function (x) { var i = Math.round(x) - a0; return i < 0 || i >= L.length ? null : L[i]; }; }
+    function droite(L, a0) { return function (x) { var i = Math.max(0, Math.min(L.length - 1, x - a0)), k = Math.min(L.length - 2, Math.floor(i)); return L[k] + (i - k) * (L[k + 1] - L[k]); }; }
+    function dessiner() {
+      cad.vider();
+      var q = p.periodes.filter(function (z) { return String(z[0]) === per; })[0], pc = function (x) { return fr(x, 1) + '\u00a0%'; }, an = function (x) { return String(Math.round(x)); }, R, tx, reg;
+      var a0 = vue === 'v1' ? p.debut : d2, xt = []; for (var t = Math.ceil(a0 / 5) * 5; t <= fin; t += (cad.hote.clientWidth || 640) < 460 ? 10 : 5) xt.push(t);
+      var a = q ? Math.max(a0, q[0]) : a0, b = q ? q[1] : fin, vide = q && q[1] <= a0; if (vide) { a = a0; b = fin; }
+      if (vue === 'v1') {
+        R = Repere(cad.hote, { x0: a0, x1: fin + 1.5, y0: 0, y1: 130, H: p.H || 360, xt: xt, fx: an, yt: [0, 20, 40, 60, 80, 100, 120], ly: 'dette publique, % du PIB', aria: 'Dette publique de la France en pourcentage du PIB, de 1978 à 2025' });
+        var D = droite(p.dette, a0), L = lire(p.dette, a0), da = L(a), db = L(b);
+        R.aire(D, function () { return 0; }, a, b, C.s1, q ? 0.16 : 0.07);
+        R.segment(a0, 60, fin, 60, { stroke: C.gris, 'stroke-width': 1.2, 'stroke-dasharray': '5 4' }); R.etiquette(a0, 60, 'seuil européen de 60\u00a0%', { dx: 8, dy: -6, taille: 12, col: C.gris });
+        R.chemin(p.dette.map(function (y, i) { return [a0 + i, y]; }), { stroke: C.s1, 'stroke-width': 2.6 });
+        R.point(a, da, C.s1, 5); R.point(b, db, C.s1, 5);
+        R.etiquette(a, da, pc(da), { dx: q ? -8 : 4, dy: -10, anchor: q ? 'end' : 'start', gras: true, taille: 12.5 }); R.etiquette(b, db, pc(db), { dx: -8, dy: -10, anchor: 'end', gras: true, taille: 12.5 });
+        cad.legende([]);
+        R.survol([{ nom: 'dette publique', f: L, col: C.s1, fv: pc }], { pas: 1, fx: an });
+        var pic = null; for (t = a + 1; t <= b; t++) if (pic === null || L(t) - L(t - 1) > L(pic) - L(pic - 1)) pic = t;
+        tx = '<span><em>' + a + '</em> <b>' + pc(da) + '</b></span><span><em>' + b + '</em> <b>' + pc(db) + '</b></span><span><em>Variation</em> <b>' + signe(db - da, 1) + ' points de PIB</b></span><span><em>Plus forte hausse annuelle</em> <b>' + signe(L(pic) - L(pic - 1), 1) + ' points</b> en ' + pic + '</span>';
+        reg = 'Dette brute consolidée des administrations publiques à la fin de chaque année, au sens du traité de Maastricht.';
+      } else {
+        R = Repere(cad.hote, { x0: a0, x1: fin + 1.5, y0: 48, y1: 64, H: p.H || 360, xt: xt, fx: an, yt: [48, 52, 56, 60, 64], ly: '% du PIB (l’axe commence à 48)', aria: 'Dépenses et recettes publiques de la France en pourcentage du PIB, de 1995 à 2025' });
+        var Fd = droite(p.dep, a0), Fr = droite(p.rec, a0), Ld = lire(p.dep, a0), Lr = lire(p.rec, a0), Ls = lire(p.solde, a0), som = 0, n = 0, pire = a;
+        R.aire(Fd, Fr, a, b, C.s3, 0.24);
+        R.chemin(p.dep.map(function (y, i) { return [a0 + i, y]; }), { stroke: C.s1, 'stroke-width': 2.6 });
+        R.chemin(p.rec.map(function (y, i) { return [a0 + i, y]; }), { stroke: C.s2, 'stroke-width': 2.6 });
+        R.point(b, Ld(b), C.s1, 5); R.point(b, Lr(b), C.s2, 5);
+        for (t = a; t <= b; t++) { som += Ls(t); n++; if (Ls(t) < Ls(pire)) pire = t; }
+        cad.legende([{ nom: 'dépenses publiques', col: C.s1 }, { nom: 'recettes publiques', col: C.s2 }, { nom: 'déficit', col: C.s3 }]);
+        R.survol([{ nom: 'dépenses', f: Ld, col: C.s1, fv: pc }, { nom: 'recettes', f: Lr, col: C.s2, fv: pc }], { pas: 1, fx: an });
+        tx = '<span><em>Déficit moyen, ' + a + '-' + b + '</em> <b>' + fr(-som / n, 1) + '\u00a0% du PIB</b></span><span><em>Déficit le plus élevé</em> <b>' + pc(-Ls(pire)) + '</b> en ' + pire + '</span><span><em>Déficit en ' + b + '</em> <b>' + pc(-Ls(b)) + '</b></span>';
+        reg = (vide ? 'Cette série commence en 1995. ' : '') + 'La surface entre les deux courbes représente le déficit : elle ne disparaît jamais depuis 1995.';
+      }
+      cad.cotes(tx + '<span class="gc-regime">' + reg + '</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+  G.detteCauses = function (zone, p) {
+    var cad = Cadre(zone), vue = 'v1';
+    cad.choix('Afficher', [['v1', 'L’effet « boule de neige »'], ['v2', 'Les intérêts et la croissance séparément']], vue, function (x) { vue = x; dessiner(); });
+    function dessiner() {
+      cad.vider();
+      var net = vue === 'v1', cols = net ? [C.s1, C.s3, '#8A8378'] : [C.s1, C.s3, C.s2, '#8A8378'];
+      var noms = net ? ['déficits hors intérêts', 'intérêts moins croissance', 'autres opérations'] : ['déficits hors intérêts', 'intérêts versés', 'croissance du PIB en valeur', 'autres opérations'];
+      var D = p.val.map(function (v, i) { return { nom: p.per[i][0] + '-' + p.per[i][1], v: net ? [v[0], v[1] + v[2], v[3]] : v.slice(0, 4), tot: v[4] }; });
+      var haut = 0, bas = 0; D.forEach(function (d) { var a = 0, b = 0; d.v.forEach(function (x) { if (x > 0) a += x; else b += x; }); haut = Math.max(haut, a); bas = Math.min(bas, b); });
+      var R = Repere(cad.hote, { x0: 0, x1: D.length, y0: Math.floor(bas / 5) * 5, y1: Math.ceil(haut / 5) * 5, H: p.H || 380, d: 12, xt: [], ly: 'variation de la dette, en points de PIB', aria: 'Causes de la variation de la dette publique, par période' });
+      piles(R, D, cols, noms, R.etroit ? 0.13 : 0.2, 1);
+      sousColonnes(R, D.map(function (d) { return d.nom; }));
+      cad.legende(noms.map(function (n, j) { return { nom: n, col: cols[j] }; }).concat([{ nom: 'variation totale', col: C.encre }]));
+      cad.cotes(D.map(function (d) { return '<span><em>' + d.nom + '</em> <b>' + signe(d.tot, 1) + '</b></span>'; }).join('') + '<span class="gc-regime">' + (net ? 'Quand la croissance du PIB en valeur dépasse le taux d’intérêt apparent, le terme « intérêts moins croissance » est négatif et réduit le ratio, comme de 2019 à 2025.' : 'Les intérêts augmentent toujours la dette ; la croissance en valeur la réduit toujours en proportion du PIB, sauf en récession.') + '</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+  G.hausseTaux = function (zone, p) {
+    var cad = Cadre(zone), v = cad.curseurs([{ k: 'd', lab: 'Hausse de tous les taux d’intérêt', min: 0.25, max: 3, step: 0.25, val: 1, f: function (x) { return fr(x, 2) + (x >= 2 || (x !== 1 && anglais()) ? ' points' : ' point'); } }], dessiner);
+    function dessiner() {
+      cad.vider();
+      var N = p.an.length, m = 0.2, R = Repere(cad.hote, { x0: 0, x1: N, y0: 0, y1: 60, H: p.H || 330, d: 12, xt: [], yt: [0, 10, 20, 30, 40, 50, 60], ly: 'surcoût annuel, en milliards d’euros', aria: 'Surcoût annuel d’une hausse des taux d’intérêt pour l’État, de la première à la cinquième année' });
+      var cum = 0;
+      p.an.forEach(function (c, i) {
+        var y = c * v.d, est = i === 2 || i === 3; cum += y;
+        el('rect', { x: R.X(i + m), y: R.Y(y), width: R.X(i + 1 - m) - R.X(i + m), height: R.Y(0) - R.Y(y), fill: C.s1, 'fill-opacity': est ? 0.45 : 1, rx: 2 }, R.svg);
+        R.etiquette(i + 0.5, y, fr(y, 1), { anchor: 'middle', dy: -7, gras: true, taille: 12.5 });
+      });
+      sousColonnes(R, p.an.map(function (c, i) { return R.etroit ? ['an ' + (i + 1)] : ['année ' + (i + 1)]; }));
+      cad.legende([{ nom: 'chiffrage officiel', col: C.s1 }, { nom: 'années interpolées', col: '#CB8E97' }]);
+      var y5 = p.an[N - 1] * v.d;
+      cad.cotes('<span><em>Première année</em> <b>' + fr(p.an[0] * v.d, 1) + ' milliards d’euros</b></span><span><em>Cinquième année</em> <b>' + fr(y5, 1) + ' milliards</b>, soit ' + fr(100 * y5 / p.ref, 0) + '\u00a0% de la charge de la dette de 2025</span><span class="gc-regime">Le coût augmente d’année en année, parce que seuls les titres arrivés à échéance et les nouveaux emprunts sont émis au taux plus élevé.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+  G.milleEuros = function (zone, p) {
+    var cad = Cadre(zone), vue = 'v1', uni = 'u1';
+    cad.choix('Unité', [['u1', 'Pour 1\u00a0000 euros'], ['u2', 'En milliards d’euros']], uni, function (x) { uni = x; dessiner(); });
+    cad.choix('Afficher', [['v1', 'Où va l’argent public'], ['v2', 'D’où vient l’argent public']], vue, function (x) { vue = x; dessiner(); });
+    function dessiner() {
+      cad.vider();
+      var L = vue === 'v1' ? p.dep : p.rec, W = Math.round(Math.min(720, Math.max(300, cad.hote.clientWidth || 640))), etroit = W < 520, h = etroit ? 37 : 25, g = etroit ? 0 : 292, H = L.length * h + 6, max = L[0][1];
+      var f = uni === 'u1' ? function (x) { return fr(1000 * x / p.total, 0); } : function (x) { return fr(x, 1); };
+      var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', role: 'img', 'aria-label': vue === 'v1' ? 'Répartition des dépenses publiques' : 'Répartition des recettes publiques et de l’emprunt', 'font-family': SANS }, cad.hote);
+      svg.style.display = 'block';
+      L.forEach(function (q, i) {
+        var y = i * h + 4, l = (W - g - 58) * q[1] / max, emp = vue === 'v2' && i === p.emprunt;
+        var t = el('text', etroit ? { x: 0, y: y + 11, 'font-size': 12.5, fill: C.encre } : { x: g - 10, y: y + 14, 'text-anchor': 'end', 'font-size': 13, fill: C.encre }, svg); t.textContent = q[0];
+        el('rect', { x: g, y: y + (etroit ? 16 : 2), width: Math.max(2, l), height: etroit ? 13 : 17, fill: vue === 'v1' ? C.s1 : (emp ? C.s3 : C.s2), rx: 2 }, svg);
+        var n = el('text', { x: g + l + 7, y: y + (etroit ? 27 : 15), 'font-size': 12.5, 'font-weight': 600, fill: C.encre }, svg); n.textContent = f(q[1]);
+      });
+      cad.legende(vue === 'v1' ? [] : [{ nom: 'recettes', col: C.s2 }, { nom: 'emprunt', col: C.s3 }]);
+      cad.cotes('<span><em>Total des dépenses publiques en 2025</em> <b>' + mil(p.total, 1) + ' milliards d’euros</b></span><span class="gc-regime">' + (vue === 'v1' ? 'Toutes les administrations publiques sont comptées : l’État, les collectivités locales et la sécurité sociale.' : 'Les cotisations de l’État employeur sont une écriture comptable : l’État se les verse à lui-même pour financer les pensions de ses agents. L’emprunt correspond au déficit de l’année.') + '</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+  G.avantApres = function (zone, p) {
+    var cad = Cadre(zone), vue = 'v1';
+    cad.choix('Afficher', [['v1', 'Avant et après transferts'], ['v2', 'Le gain ou la perte de chaque groupe']], vue, function (x) { vue = x; dessiner(); });
+    function dessiner() {
+      cad.vider();
+      var N = p.noms.length, v1 = vue === 'v1', net = p.av.map(function (x, i) { return p.ap[i] - x; });
+      var R = Repere(cad.hote, { x0: 0, x1: N, y0: v1 ? 0 : -65, y1: v1 ? 165 : 35, H: p.H || 370, d: 12, xt: [], yt: v1 ? [0, 40, 80, 120, 160] : [-60, -40, -20, 0, 20], ly: 'milliers d’euros par an et par unité de consommation', aria: 'Niveau de vie élargi des cinq groupes de ménages avant et après transferts' });
+      p.noms.forEach(function (n, i) {
+        (v1 ? [[p.av[i], '#8A8378', 0.13, 0.49], [p.ap[i], C.s1, 0.51, 0.87]] : [[net[i], net[i] > 0 ? C.s2 : C.s1, 0.2, 0.8]]).forEach(function (q) {
+          var y = q[0] / 1000, haut = Math.min(R.Y(0), R.Y(y));
+          el('rect', { x: R.X(i + q[2]), y: haut, width: R.X(i + q[3]) - R.X(i + q[2]), height: Math.abs(R.Y(0) - R.Y(y)), fill: q[1], rx: 2 }, R.svg);
+          R.etiquette(i + (q[2] + q[3]) / 2, y, v1 ? fr(y, 1) : signe(y, 1), { anchor: 'middle', dy: y >= 0 ? -6 : 16, taille: R.etroit ? 11 : 12.5, gras: !v1 || q[1] === C.s1, fond: false });
+        });
+      });
+      if (!v1) el('line', { x1: R.X(0), y1: R.Y(0), x2: R.X(N), y2: R.Y(0), stroke: C.axe, 'stroke-width': 1.2 }, R.svg);
+      sousColonnes(R, p.noms.map(function (n, i) { return [n, p.part[i] + '\u00a0%']; }));
+      cad.legende(v1 ? [{ nom: 'avant transferts', col: '#8A8378' }, { nom: 'après transferts', col: C.s1 }] : [{ nom: 'gain', col: C.s2 }, { nom: 'perte', col: C.s1 }]);
+      cad.cotes('<span><em>Rapport entre aisés et pauvres avant transferts</em> <b>' + fr(p.av[N - 1] / p.av[0], 1) + '</b></span><span><em>après transferts</em> <b>' + fr(p.ap[N - 1] / p.ap[0], 1) + '</b></span><span class="gc-regime">Sous chaque groupe figure sa part dans la population. Les groupes dépendent du niveau de vie médian : moins de 60\u00a0%, de 60 à 90\u00a0%, de 90 à 120\u00a0%, de 120 à 180\u00a0% et plus de 180\u00a0%.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+  G.ecartPIB = function (zone, p) {
+    var cad = Cadre(zone), F = p.pays[0], c = p.pays[1][0];
+    cad.choix('La France comparée à', p.pays.slice(1).map(function (q) { return [q[0], q[1]]; }), c, function (x) { c = x; dessiner(); });
+    function dessiner() {
+      cad.vider();
+      var A = p.pays.filter(function (q) { return q[0] === c; })[0], r = F[2] / A[2], k = 100 * (r - 1) / Math.log(r);
+      var E = [5, 3, 4].map(function (j) { return k * Math.log(F[j] / A[j]); }), tot = 100 * (r - 1), cum = 0;
+      var R = Repere(cad.hote, { x0: 0, x1: 4, y0: -35, y1: 25, H: p.H || 350, d: 12, xt: [], yt: [-30, -20, -10, 0, 10, 20], ly: 'contribution à l’écart, en points', aria: 'Décomposition de l’écart de PIB par habitant entre la France et ' + A[1] });
+      E.concat([tot]).forEach(function (x, i) {
+        var y0 = i === 3 ? 0 : cum, y1 = y0 + x, m = 0.18; if (i < 3) cum = y1;
+        el('rect', { x: R.X(i + m), y: Math.min(R.Y(y0), R.Y(y1)), width: R.X(i + 1 - m) - R.X(i + m), height: Math.max(1.5, Math.abs(R.Y(y0) - R.Y(y1))), fill: i === 3 ? C.encre : (x >= 0 ? C.s2 : C.s1), rx: 2 }, R.svg);
+        if (i < 3) el('line', { x1: R.X(i + 1 - m), y1: R.Y(y1), x2: R.X(i + 1 + m), y2: R.Y(y1), stroke: C.gris, 'stroke-width': 1, 'stroke-dasharray': '3 3' }, R.svg);
+        R.etiquette(i + 0.5, x >= 0 ? Math.max(y0, y1) : Math.min(y0, y1), signe(x, 1), { anchor: 'middle', dy: x >= 0 ? -6 : 16, gras: true, taille: 13, fond: false });
+      });
+      el('line', { x1: R.X(0), y1: R.Y(0), x2: R.X(4), y2: R.Y(0), stroke: C.axe, 'stroke-width': 1.2 }, R.svg);
+      sousColonnes(R, [['productivité', 'horaire'], ['durée', 'du travail'], ['part en', 'emploi'], ['écart total']], C.encre);
+      cad.legende([{ nom: 'avantage de la France', col: C.s2 }, { nom: 'retard de la France', col: C.s1 }, { nom: 'écart de PIB par habitant', col: C.encre }]);
+      function deux(nom, j, d, u) { return '<span><em>' + nom + '</em> France <b>' + mil(F[j], d) + u + '</b> ; ' + A[1] + ' <b>' + mil(A[j], d) + u + '</b></span>'; }
+      cad.cotes(deux('PIB par habitant (UE = 100)', 2, 1, '') + deux('Productivité horaire (UE = 100)', 5, 1, '') + deux('Heures par emploi et par an', 3, 0, '') + deux('Emplois pour 100 habitants', 4, 1, '') + '<span class="gc-regime">Les barres s’enchaînent : chacune part du niveau atteint par la précédente, et leur somme donne l’écart total, en pourcentage du PIB par habitant du pays de comparaison.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+  G.pisaPays = function (zone, p) {
+    var cad = Cadre(zone), mat = 'm', pays = 1;
+    cad.choix('Comparée à', p.pays.slice(1).map(function (q, i) { return [String(i + 1), q]; }), '1', function (x) { pays = +x; dessiner(); });
+    cad.choix('Discipline', [['m', 'Culture mathématique'], ['l', 'Compréhension de l’écrit'], ['s', 'Culture scientifique']], mat, function (x) { mat = x; dessiner(); });
+    function dessiner() {
+      cad.vider();
+      var V = p.val[mat], nF = p.pays[0], nA = p.pays[pays], T = p.cycles, n = T.length - 1, a0 = 0; while (V[0][a0] === null) a0++;
+      var pe = (cad.hote.clientWidth || 640) < 460;
+      var R = Repere(cad.hote, { x0: T[a0] - 0.5, x1: 2028, y0: 440, y1: 570, H: p.H || 370, xt: T.slice(a0).filter(function (t, i) { return !pe || i % 2 === 0; }), fx: function (x) { return String(x); }, yt: [440, 460, 480, 500, 520, 540, 560], ly: 'score moyen, en points (l’axe commence à 440)', aria: 'Scores moyens aux enquêtes PISA : ' + nF + ' et ' + nA });
+      function pts(L) { return L.map(function (y, i) { return [T[i], y]; }).filter(function (q) { return q[1] !== null; }); }
+      V.forEach(function (L, i) { if (i && i !== pays) R.chemin(pts(L), { stroke: '#D3CABA', 'stroke-width': 1 }); });
+      [[pays, C.s2, 2.2], [0, C.s1, 2.8]].forEach(function (q) { R.chemin(pts(V[q[0]]), { stroke: q[1], 'stroke-width': q[2] }); pts(V[q[0]]).forEach(function (z) { R.point(z[0], z[1], q[1], 4); }); });
+      var f = V[0][n], a = V[pays][n], haut = f >= a, pr = Math.abs(f - a) < 7;
+      R.etiquette(T[n], f, fr(f, 0), { dx: 9, dy: pr ? (haut ? -4 : 13) : 4, gras: true, col: C.s1, taille: 13 }); R.etiquette(T[n], a, fr(a, 0), { dx: 9, dy: pr ? (haut ? 13 : -4) : 4, gras: true, col: C.s2, taille: 13 });
+      cad.legende([{ nom: nF, col: C.s1 }, { nom: nA, col: C.s2 }, { nom: 'autres pays', col: '#D3CABA' }]);
+      function proche(x) { var m = a0; for (var i = a0; i <= n; i++) if (Math.abs(T[i] - x) < Math.abs(T[m] - x)) m = i; return m; }
+      function lu(c) { return function (x) { return V[c][proche(x)]; }; }
+      var pt = function (x) { return fr(x, 0) + ' points'; };
+      R.survol([{ nom: nF, f: lu(0), col: C.s1, fv: pt }, { nom: nA, f: lu(pays), col: C.s2, fv: pt }], { snap: function (x) { return T[proche(x)]; }, fx: function (x) { return String(Math.round(x)); } });
+      function evol(c) { var i = 0; while (V[c][i] === null) i++; return '<span><em>' + p.pays[c] + ', ' + T[i] + '-' + T[n] + '</em> <b>' + signe(V[c][n] - V[c][i], 0) + ' points</b></span>'; }
+      cad.cotes(evol(0) + evol(pays) + '<span class="gc-regime">Élèves de quinze ans. Les pays de la figure ne sont qu’une partie de ceux qui participent à l’enquête ; un pays absent d’un cycle n’a pas de point cette année-là.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+  /* ---------- lot 2 : budget, dette, emploi, coût du travail, pouvoir d'achat (25 décembre 2026) ---------- */
+  /* barres horizontales : lignes [libellé, valeur, couleur] ; f formate la valeur ; g largeur réservée aux libellés sur grand écran */
+  function barresH(hote, L, f, g, aria, maxi) {
+    var W = Math.round(Math.min(720, Math.max(300, hote.clientWidth || 640))), etroit = W < 520, h = etroit ? 37 : 27, x0 = etroit ? 0 : g, H = L.length * h + 6, max = maxi || Math.max.apply(null, L.map(function (q) { return q[1]; }));
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', role: 'img', 'aria-label': aria, 'font-family': SANS }, hote);
+    svg.style.display = 'block';
+    L.forEach(function (q, i) {
+      var y = i * h + 4, l = (W - x0 - 66) * q[1] / max;
+      var t = el('text', etroit ? { x: 0, y: y + 11, 'font-size': 12.5, fill: C.encre } : { x: x0 - 10, y: y + 15, 'text-anchor': 'end', 'font-size': 13, fill: C.encre }, svg); t.textContent = q[0];
+      el('rect', { x: x0, y: y + (etroit ? 16 : 3), width: Math.max(2, l), height: etroit ? 13 : 17, fill: q[2], rx: 2 }, svg);
+      var n = el('text', { x: x0 + l + 7, y: y + (etroit ? 27 : 16), 'font-size': 12.5, 'font-weight': 600, fill: C.encre }, svg); n.textContent = f(q[1]);
+    });
+    return svg;
+  }
+  G.anneeBudget = function (zone, p) {
+    var cad = Cadre(zone), k = 0, COL = [C.s2, C.s1, C.s3, '#0F8C78'], N = p.et.length;
+    var s = cad.choix('Étape', p.et.map(function (q, i) { return [String(i), (i + 1) + '. ' + q[2]]; }), '0', function (x) { k = +x; dessiner(); });
+    function dessiner() {
+      cad.vider();
+      var W = Math.round(Math.min(720, Math.max(300, cad.hote.clientWidth || 640))), etroit = W < 520, H = etroit ? 178 : 168, g = 12, T0 = 2, T1 = 30, X = function (m) { return g + (m - T0) / (T1 - T0) * (W - 2 * g); }, y = 92;
+      var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', role: 'img', 'aria-label': 'Calendrier du budget de l’État sur trente mois', 'font-family': SANS }, cad.hote); svg.style.display = 'block';
+      p.ph.forEach(function (q, i) {
+        el('rect', { x: X(q[0]) + 1, y: y - 7, width: X(q[1]) - X(q[0]) - 2, height: 14, rx: 4, fill: COL[i], 'fill-opacity': i === p.et[k][1] ? 1 : 0.35 }, svg);
+      });
+      [[12, 'année N'], [24, 'année N + 1']].forEach(function (q) {
+        el('line', { x1: X(q[0]), y1: y - 44, x2: X(q[0]), y2: y + 34, stroke: C.pale, 'stroke-width': 1.2, 'stroke-dasharray': '4 4' }, svg);
+        var t = el('text', { x: X(q[0]) + 5, y: y + 34, 'font-size': 12, fill: C.gris }, svg); t.textContent = q[1];
+      });
+      var t0 = el('text', { x: X(T0), y: y + 34, 'font-size': 12, fill: C.gris }, svg); t0.textContent = 'année N − 1';
+      var rang = 0, px = -99;
+      p.et.forEach(function (q, i) {
+        var x = X(q[0]); rang = x - px < 25 ? rang + 1 : 0; if (!rang) px = x;
+        var cy = y - 26 - 25 * (rang % 3), a = i === k, gr = el('g', { style: 'cursor:pointer', tabindex: 0, role: 'button', 'aria-label': q[2] }, svg);
+        el('line', { x1: x, y1: cy + 11, x2: x, y2: y - 7, stroke: COL[q[1]], 'stroke-width': 1.4 }, gr);
+        el('circle', { cx: x, cy: cy, r: 11, fill: a ? COL[q[1]] : C.fond, stroke: COL[q[1]], 'stroke-width': 1.8 }, gr);
+        var n = el('text', { x: x, y: cy + 4.5, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 600, fill: a ? '#fff' : COL[q[1]] }, gr); n.textContent = String(i + 1);
+        gr.addEventListener('click', function () { k = i; s.value = String(i); dessiner(); });
+        gr.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); k = i; s.value = String(i); dessiner(); } });
+      });
+      var e = p.et[k], t1 = el('text', { x: W / 2, y: H - 10, 'text-anchor': 'middle', 'font-size': etroit ? 13 : 14, 'font-weight': 600, fill: COL[e[1]] }, svg); t1.textContent = e[3];
+      cad.legende(p.ph.map(function (q, i) { return { nom: q[2], col: COL[i] }; }));
+      cad.cotes('<span><b>' + e[2] + '</b></span><span class="gc-regime">' + e[4] + '</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+  G.ressourcesAPU = function (zone, p) {
+    var cad = Cadre(zone), vue = 'v1';
+    cad.choix('Afficher', [['v1', 'Les ressources de chaque ensemble'], ['v2', 'La répartition de la dette']], vue, function (x) { vue = x; dessiner(); });
+    function dessiner() {
+      cad.vider();
+      if (vue === 'v2') {
+        var tot = p.dette.reduce(function (a, q) { return a + q[1]; }, 0);
+        barresH(cad.hote, p.dette.map(function (q) { return [q[0], q[1], C.s1]; }), function (x) { return mil(x, 0); }, 250, 'Dette publique à la fin de 2025 par administration');
+        cad.legende([]);
+        cad.cotes('<span><em>Dette publique à la fin de 2025</em> <b>' + mil(tot, 1) + ' milliards d’euros</b></span><span><em>Part de l’État</em> <b>' + fr(100 * p.dette[0][1] / tot, 0) + '\u00a0%</b></span><span class="gc-regime">Les collectivités locales n’empruntent que pour investir : leur part reste faible.</span>');
+        return;
+      }
+      var cols = [C.s2, '#0F8C78', '#8A8378', C.s3], noms = ['impôts et cotisations', 'transferts reçus', 'autres recettes', 'emprunt'], N = p.adm.length;
+      var R = Repere(cad.hote, { x0: 0, x1: N, y0: 0, y1: 900, H: p.H || 380, d: 12, xt: [], yt: [0, 200, 400, 600, 800], ly: 'milliards d’euros', aria: 'Ressources des administrations publiques en 2025' });
+      piles(R, p.adm.map(function (q) { return { nom: q[0], v: q[2] }; }), cols, noms, R.etroit ? 0.16 : 0.24, 0, true);
+      p.adm.forEach(function (q, i) { R.etiquette(i + 0.5, q[2].reduce(function (a, b) { return a + b; }, 0), fr(q[2].reduce(function (a, b) { return a + b; }, 0), 0), { anchor: 'middle', dy: -7, gras: true, taille: 13, fond: false }); });
+      sousColonnes(R, p.adm.map(function (q) { return [].concat(q[1]); }), C.encre);
+      cad.legende(noms.map(function (n, j) { return { nom: n, col: cols[j] }; }));
+      cad.cotes(p.adm.map(function (q) { var s = q[2].reduce(function (a, b) { return a + b; }, 0); return '<span><em>' + q[0] + '</em> impôts et cotisations <b>' + fr(100 * q[2][0] / s, 0) + '\u00a0%</b> des dépenses, transferts versés aux autres <b>' + fr(q[3], 1) + ' milliards</b></span>'; }).join('') + '<span class="gc-regime">La hauteur de chaque colonne est égale aux dépenses de l’année : ce que les recettes ne couvrent pas est emprunté.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+  G.composerBudget = function (zone, p) {
+    /* p.fam : familles [nom, [[type, libellé, nature, montants, départ]]] ; p.comp : compositions [nom, valeurs] */
+    var cad = Cadre(zone), val = p.comp[0][1].map(function (L) { return L.slice(); }), maj = [], cols = [C.s2, C.s1, C.s3, '#6D4FA3'];
+    var noms = ['dépenses et retraites', 'consommation et énergie', 'revenus et patrimoine des ménages', 'entreprises'];
+    function lib(l, v) { return l[0] === 'an' ? fr(v, 0) + (v > 1 ? ' ans' : ' an') : l[0] === 'is' ? fr(v, 1) + '\u00a0%' : fr(v, 1) + (v >= 2 || (v !== 1 && anglais()) ? ' points' : ' point'); }
+    function un(x) { var s = fr(x, 1); return x < 0.05 ? '0' : /[.,]/.test(s) ? s : s + (anglais() ? '.0' : ',0'); }   // une décimale partout, pour aligner les colonnes
+    function mrd(x) { return fr(x, 1) + (x < 2 && x > -2 ? ' milliard' : ' milliards'); }
+    function montant(l, v) { return l[0] === 'an' ? (v ? l[3][v - 1] : 0) : l[0] === 'is' ? (v - 25) * l[3] / 8.5 : l[3] * v; }
+    var tete = document.createElement('div'); tete.className = 'gcb-comp'; zone.insertBefore(tete, zone.querySelector('.gc-reglages'));
+    var boite = document.createElement('div'); boite.className = 'gcb-fam'; zone.insertBefore(boite, zone.querySelector('.gc-reglages'));
+    p.comp.forEach(function (c, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = c[0]; b.setAttribute('aria-pressed', i ? 'false' : 'true');
+      b.addEventListener('click', function () { val = c[1].map(function (L) { return L.slice(); }); maj.forEach(function (f) { f(); }); dessiner(b); }); tete.appendChild(b);
+    });
+    var totaux = p.fam.map(function (F, i) {
+      var d = document.createElement('details'), s = document.createElement('summary'), n = document.createElement('span'), t = document.createElement('b'), g = document.createElement('div'); d.className = 'gcb-f'; d.name = 'familles-budget';
+      n.textContent = F[0]; s.appendChild(n); s.appendChild(t); d.appendChild(s); g.className = 'gcb-l'; d.appendChild(g); boite.appendChild(d);
+      F[1].forEach(function (l, k) {
+        var a = document.createElement('label'), e = document.createElement('input'), x = document.createElement('span'), m = document.createElement('i');
+        if (l[0] === 'c') {
+          a.className = 'gcb-case'; e.type = 'checkbox'; x.textContent = l[1]; m.textContent = un(l[3]); a.appendChild(e); a.appendChild(x); a.appendChild(m);
+          e.addEventListener('change', function () { val[i][k] = e.checked ? 1 : 0; dessiner(); }); maj.push(function () { e.checked = !!val[i][k]; });
+        } else {
+          a.className = 'gcb-curs'; e.type = 'range'; e.min = l[0] === 'is' ? 25 : 0; e.max = l[0] === 'an' ? 5 : l[0] === 'is' ? 33.5 : 3; e.step = l[0] === 'an' ? 1 : 0.5;
+          var ecrire = function () { x.innerHTML = l[1] + ' <b>' + lib(l, val[i][k]) + '</b>'; m.textContent = un(montant(l, val[i][k])); };
+          a.appendChild(x); a.appendChild(m); a.appendChild(e); e.addEventListener('input', function () { val[i][k] = +e.value; ecrire(); dessiner(); }); maj.push(function () { e.value = val[i][k]; ecrire(); });
+        }
+        g.appendChild(a);
+      });
+      return t;
+    });
+    maj.forEach(function (f) { f(); });
+    var v = cad.curseurs([{ k: 'm', lab: 'Multiplicateur budgétaire', min: 0, max: 1.5, step: 0.1, val: 0.5, f: function (x) { return fr(x, 1); } }], function () { dessiner(); });
+    function dessiner(bouton) {
+      cad.vider();
+      if (bouton !== true) Array.prototype.forEach.call(tete.children, function (b) { b.setAttribute('aria-pressed', b === bouton ? 'true' : 'false'); });
+      var B = [0, 0, 0, 0];
+      p.fam.forEach(function (F, i) {
+        var s = 0; F[1].forEach(function (l, k) { var x = montant(l, val[i][k]); s += x; B[l[2]] += x; });
+        totaux[i].textContent = un(s); totaux[i].className = s > 0.04 ? '' : 'gcb-zero';
+      });
+      var brut = B[0] + B[1] + B[2] + B[3], pib = 100 * brut / p.pib, net = brut * (1 - p.eps * v.m);
+      var W = Math.round(Math.min(720, Math.max(300, cad.hote.clientWidth || 640))), H = 104, d = 14, max = Math.max(160, Math.ceil((brut + 8) / 20) * 20), X = function (z) { return d + z / max * (W - 2 * d); };
+      var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', role: 'img', 'aria-label': 'Montant des mesures choisies et effort à réaliser', 'font-family': SANS }, cad.hote); svg.style.display = 'block';
+      for (var t = 0; t <= max; t += max > 200 ? 100 : 40) { el('line', { x1: X(t), y1: 28, x2: X(t), y2: 78, stroke: C.grille, 'stroke-width': 1 }, svg); var tx = el('text', { x: X(t), y: 94, 'text-anchor': 'middle', 'font-size': 12, fill: C.gris }, svg); tx.textContent = fr(t, 0); }
+      var x = 0; B.forEach(function (b, j) { if (b <= 0) return; var g = X(x), w = X(x + b) - g; el('rect', { x: g, y: 34, width: Math.max(1, w - 2), height: 38, fill: cols[j], rx: 2 }, svg); if (w > 34) { var e = el('text', { x: g + w / 2 - 1, y: 58, 'text-anchor': 'middle', 'font-size': 13, fill: '#fff' }, svg); e.textContent = fr(b, 1); } x += b; });
+      el('line', { x1: X(p.cible), y1: 22, x2: X(p.cible), y2: 80, stroke: C.encre, 'stroke-width': 2, 'stroke-dasharray': '5 4' }, svg);
+      var o = el('text', { x: X(p.cible) - 5, y: 17, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 600, fill: C.encre }, svg); o.textContent = 'objectif : ' + fr(p.cible, 0) + ' milliards d’euros';
+      cad.legende(noms.map(function (n, j) { return { nom: n, col: cols[j] }; }));
+      cad.cotes('<span><em>Mesures choisies</em> <b>' + mrd(brut) + ' d’euros</b>, soit ' + fr(pib, 1) + '\u00a0% du PIB</span><span><em>Reste à trouver</em> <b>' + mrd(Math.max(0, p.cible - brut)) + '</b></span><span><em>Part des dépenses et des retraites</em> <b>' + fr(brut ? 100 * B[0] / brut : 0, 0) + '\u00a0%</b></span><span><em>Activité à court terme</em> <b>' + signe(-v.m * pib, 1) + '\u00a0%</b></span><span><em>Gain net pour le solde public à court terme</em> <b>' + mrd(net) + '</b></span>'
+        + '<span class="gc-regime">Ouvrez une famille pour choisir ses mesures, ou partez d’une composition toute faite : la première représente à peu près l’effort envisagé pour la première année. Ces ordres de grandeur ne s’additionnent pas toujours, car plusieurs mesures frappent les mêmes personnes ou se recouvrent, et leurs effets sur les inégalités ne sont pas comptés.</span>');
+    }
+    dessiner(true); relancer(zone, function () { dessiner(true); });
+  };
+  G.detenteursDette = function (zone, p) {
+    var cad = Cadre(zone), vue = 'v1', tot = p.det.reduce(function (a, q) { return a + q[1]; }, 0);
+    cad.choix('Unité', [['v1', 'En pourcentage de la dette'], ['v2', 'En milliards d’euros']], vue, function (x) { vue = x; dessiner(); });
+    function dessiner() {
+      cad.vider();
+      barresH(cad.hote, p.det.map(function (q, i) { return [q[0], q[1], i === 0 ? C.s1 : C.s2]; }), vue === 'v1' ? function (x) { return fr(100 * x / tot, 1) + '\u00a0%'; } : function (x) { return mil(x, 1); }, 330, 'Détenteurs de la dette publique française à la fin de 2025');
+      cad.legende([{ nom: 'non-résidents', col: C.s1 }, { nom: 'résidents', col: C.s2 }]);
+      cad.cotes('<span><em>Dette publique à la fin de 2025</em> <b>' + mil(tot, 1) + ' milliards d’euros</b></span><span class="gc-regime">Les titres achetés par la Banque de France l’ont été surtout dans le cadre de la politique monétaire de la zone euro. Les ménages détiennent aussi de la dette publique sans le voir, par leurs contrats d’assurance-vie.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+  G.emploiAge = function (zone, p) {
+    var cad = Cadre(zone), k = 1;
+    cad.choix('La France comparée à', p.pays.slice(1).map(function (q, i) { return [String(i + 1), q]; }), '1', function (x) { k = +x; dessiner(); });
+    function dessiner() {
+      cad.vider();
+      var N = p.ages.length, F = p.val[0], A = p.val[k], R = Repere(cad.hote, { x0: 0, x1: N, y0: 0, y1: 100, H: p.H || 360, d: 12, xt: [], yt: [0, 20, 40, 60, 80, 100], ly: 'personnes en emploi, % de la tranche d’âge', aria: 'Taux d’emploi par âge en 2025 : France et ' + p.pays[k] });
+      p.ages.forEach(function (a, i) {
+        [[F[i], C.s1, 0.13, 0.49], [A[i], C.s2, 0.51, 0.87]].forEach(function (q, j) {
+          el('rect', { x: R.X(i + q[2]), y: R.Y(q[0]), width: R.X(i + q[3]) - R.X(i + q[2]), height: R.Y(0) - R.Y(q[0]), fill: q[1], rx: 2 }, R.svg);
+          R.etiquette(i + (q[2] + q[3]) / 2, q[0], fr(q[0], R.etroit ? 0 : 1), { anchor: 'middle', dy: -6, taille: R.etroit ? 11 : 12.5, gras: j === 0, fond: false });
+        });
+      });
+      sousColonnes(R, p.ages.map(function (a) { return R.etroit ? [a] : [a + ' ans']; }));
+      cad.legende([{ nom: p.pays[0], col: C.s1 }, { nom: p.pays[k], col: C.s2 }]);
+      cad.cotes(p.ages.map(function (a, i) { return '<span><em>' + a + ' ans</em> <b>' + signe(F[i] - A[i], 1) + '</b></span>'; }).join('') + '<span class="gc-regime">Écart entre la France et le pays choisi, en points. La définition de l’emploi diffère légèrement en France et en Espagne.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+  G.coutTravail = function (zone, p) {
+    var cad = Cadre(zone), eu = function (x) { return mil(x, 0) + ' €'; };
+    var v = cad.curseurs([{ k: 'w', lab: 'Salaire brut mensuel', min: p.smic, max: p.plafond, step: 1, val: p.smic, f: eu }], dessiner);
+    function red(w) { return Math.max(0, w * (p.tmin + p.td * Math.pow(0.5 * (3 * p.ref / w - 1), 1.75))); }
+    function net(w) { return w * (1 - p.sal); }
+    function cout(w) { return w * (1 + p.pat) - red(w); }
+    function dessiner() {
+      cad.vider();
+      var a = p.smic, b = p.plafond, w = v.w, brut = function (x) { return x; }, plein = function (x) { return x * (1 + p.pat); };
+      var R = Repere(cad.hote, { x0: a, x1: b, y0: 0, y1: 6000, H: p.H || 380, d: 16, xt: [2000, 2500, 3000, 3500, 4000], fx: function (x) { return mil(x, 0); }, fy: function (x) { return mil(x, 0); }, lx: 'salaire brut mensuel, en euros', ly: 'euros par mois', aria: 'Du coût du travail au salaire net selon le salaire brut' });
+      R.aire(net, function () { return 0; }, a, b, C.s2, 0.3); R.aire(brut, net, a, b, C.s3, 0.32); R.aire(cout, brut, a, b, C.s1, 0.3);
+      R.courbe(net, a, b, { stroke: C.s2, 'stroke-width': 2.2 }); R.courbe(brut, a, b, { stroke: C.s3, 'stroke-width': 2.2 }); R.courbe(cout, a, b, { stroke: C.s1, 'stroke-width': 2.6 }); R.courbe(plein, a, b, { stroke: C.gris, 'stroke-width': 1.8, 'stroke-dasharray': '6 5' });
+      R.segment(w, 0, w, plein(w), { stroke: C.encre, 'stroke-width': 1.3, 'stroke-dasharray': '3 4' });
+      R.point(w, net(w), C.s2, 5); R.point(w, w, C.s3, 5); R.point(w, cout(w), C.s1, 5);
+      cad.legende([{ nom: 'salaire net avant impôt', col: C.s2 }, { nom: 'cotisations et CSG du salarié', col: C.s3 }, { nom: 'cotisations de l’employeur', col: C.s1 }, { nom: 'coût sans la réduction générale', col: C.gris, tirets: true }]);
+      var m = 100 * (cout(w + 1) - cout(w)) / (1 - p.sal);
+      cad.cotes('<span><em>Coût pour l’employeur</em> <b>' + eu(cout(w)) + '</b></span><span><em>Salaire net avant impôt</em> <b>' + eu(net(w)) + '</b>, soit ' + fr(100 * net(w) / cout(w), 0) + '\u00a0% du coût</span><span><em>Réduction générale</em> <b>' + eu(red(w)) + '</b></span><span><em>Coût de 100 € nets de plus</em> <b>' + eu(m) + '</b></span>'
+        + '<span class="gc-regime">Salarié non cadre d’une entreprise de moins de onze salariés, barèmes de décembre 2026, cotisation accidents du travail supposée de 2\u00a0%, sans versement mobilité ni mutuelle.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+  G.quatreMesures = function (zone, p) {
+    var cad = Cadre(zone), COL = [C.s1, C.s2, C.s3, '#0F8C78'];
+    function dessiner() {
+      cad.vider();
+      var N = p.val[0].length - 1, fin = p.debut + N, an = function (x) { return String(Math.round(x)); };
+      var R = Repere(cad.hote, { x0: p.debut, x1: fin + (((cad.hote.clientWidth || 640) < 460) ? 3 : 1.6), y0: 98, y1: 120, H: p.H || 360, xt: [2013, 2016, 2019, 2022, 2025], fx: an, yt: [100, 105, 110, 115, 120], ly: 'pouvoir d’achat, base 100 en 2013', aria: 'Pouvoir d’achat des ménages de 2013 à 2025 selon quatre mesures' });
+      p.val.forEach(function (L, j) {
+        R.chemin(L.map(function (y, i) { return [p.debut + i, y]; }), { stroke: COL[j], 'stroke-width': 2.4 }); R.point(fin, L[N], COL[j], 4.5);
+        R.etiquette(fin, L[N], signe(L[N] - 100, 1) + '\u00a0%', { dx: 8, dy: 4, gras: true, col: COL[j], taille: 12.5, fond: false });
+      });
+      cad.legende(p.noms.map(function (n, j) { return { nom: n, col: COL[j] }; }));
+      R.survol(p.noms.map(function (n, j) { return { nom: n, f: function (x) { return p.val[j][Math.max(0, Math.min(N, Math.round(x) - p.debut))]; }, col: COL[j], fv: function (y) { return fr(y, 1); } }; }), { pas: 1, fx: an });
+      cad.cotes('<span class="gc-regime">Les quatre courbes partent du même revenu disponible et des mêmes prix. Seul change le nombre par lequel on divise : rien, la population, les unités de consommation ou les ménages, dont le nombre augmente plus vite que la population parce qu’ils sont plus petits.</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+
+  /* ---------- lot 3 : séries annuelles (lignes, colonnes, colonnes empilées), colonnes groupées et rangs européens ---------- */
+  var PAL = [C.s1, C.s2, C.s3, '#0F8C78', '#8A8378', '#6B4E9B'];
+  G.seriesChoix = function (zone, p) {
+    var cad = Cadre(zone), k = 0;
+    if (p.v.length > 1) cad.choix('Afficher', p.v.map(function (q, i) { return ['v' + i, q.n]; }), 'v0', function (x) { k = +x.slice(1); dessiner(); });
+    function dessiner() {
+      cad.vider();
+      var q = p.v[k], S = q.s, a0 = q.a, n = S[0][2].length, fin = a0 + n - 1, pe = (cad.hote.clientWidth || 640) < 460, col = q.t !== 'l', st = n > 24 ? (pe ? 10 : 5) : (pe ? 5 : 3), xt = [];
+      for (var t = Math.ceil(a0 / st) * st; t <= fin; t += st) xt.push(t);
+      var R = Repere(cad.hote, { x0: col ? a0 - 0.7 : a0, x1: col ? fin + 0.7 : fin + (fin - a0) * (pe ? 0.13 : 0.075), y0: q.y[0], y1: q.y[1], H: p.H || 360, d: 10, xt: xt, fx: function (x) { return String(Math.round(x)); }, yt: q.yt, ly: q.ly, aria: q.n });
+      var val = function (j, x) { var i = Math.round(x) - a0; return i < 0 || i >= n ? null : S[j][2][i]; }, fv = function (x) { return mil(x, q.d) + (Math.abs(x) < 2 ? (q.u || '').replace(/(milliard|millier)s$/, '$1') : (q.u || '')); };
+      var lire = S.map(function (s, j) { return { nom: s[0], col: PAL[s[1]], fv: fv, f: function (x) { return val(j, x); } }; });
+      if (q.t === 'l') {
+        S.forEach(function (s) { R.chemin(s[2].map(function (y, i) { return [a0 + i, y]; }), { stroke: PAL[s[1]], 'stroke-width': 2.4 }); });
+        S.slice().sort(function (u, w) { return w[2][n - 1] - u[2][n - 1]; }).forEach(function (s) { R.point(fin, s[2][n - 1], PAL[s[1]], 4); R.etiquette(fin, s[2][n - 1], mil(s[2][n - 1], q.d), { dx: 7, dy: 4, gras: true, col: PAL[s[1]], taille: 12 }); });
+      } else {
+        for (var i = 0; i < n; i++) {
+          var h = 0;
+          S.forEach(function (s) {
+            var y = s[2][i]; if (!y) return;
+            el('rect', { x: R.X(a0 + i - 0.4), y: R.Y(Math.max(h, h + y)), width: R.X(a0 + i + 0.4) - R.X(a0 + i - 0.4), height: Math.max(1, Math.abs(R.Y(h) - R.Y(h + y)) - (S.length > 1 ? 1 : 0)), fill: S.length > 1 ? PAL[s[1]] : (y < 0 ? C.s1 : C.s2) }, R.svg);
+            h += y;
+          });
+        }
+        el('line', { x1: R.X(a0 - 0.7), y1: R.Y(0), x2: R.X(fin + 0.7), y2: R.Y(0), stroke: C.axe, 'stroke-width': 1.2 }, R.svg);
+        if (S.length === 1) {
+          lire[0].col = C.encre;
+          (q.m || [fin]).forEach(function (x) { var y = val(0, x); R.etiquette(x, y, mil(y, q.d), { anchor: 'middle', dy: y < 0 ? 15 : -6, gras: true, taille: 12, fond: false }); });
+        } else lire.forEach(function (z, j) { z.y = function (x) { var i = Math.round(x) - a0, h = 0; for (var c = 0; c <= j; c++) h += (S[c][2][i] || 0); return h; }; });
+        if (S.length > 1) lire.reverse();
+      }
+      cad.legende(S.length > 1 ? S.map(function (s) { return { nom: s[0], col: PAL[s[1]] }; }) : []);
+      R.survol(lire, { pas: 1, snap: function (x) { return Math.max(a0, Math.min(fin, x)); }, fx: function (x) { return (q.f && q.f[Math.round(x)]) || String(Math.round(x)); } });
+      cad.cotes((q.c || []).map(function (c) {
+        var s = S[c[0]], u = val(c[0], c[1]), w = val(c[0], c[2]);
+        return '<span><em>' + s[0] + ', ' + c[1] + (c[2] === undefined ? '' : '-' + c[2]) + '</em> <b>' + (c[2] === undefined ? fv(u) : signe(100 * (w / u - 1), 0) + '\u00a0%') + '</b></span>';
+      }).join('') + (q.o ? '<span class="gc-regime">' + q.o + '</span>' : ''));
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+  G.colonnesChoix = function (zone, p) {
+    var cad = Cadre(zone), k = 0;
+    if (p.v.length > 1) cad.choix('Afficher', p.v.map(function (q, i) { return ['v' + i, q.n]; }), 'v0', function (x) { k = +x.slice(1); dessiner(); });
+    function dessiner() {
+      cad.vider();
+      var q = p.v[k], N = q.l.length, M = q.s.length, R = Repere(cad.hote, { x0: 0, x1: N, y0: 0, y1: q.y, H: p.H || 350, d: 10, xt: [], yt: q.yt, ly: q.ly, aria: q.n }), w = 0.8 / M;
+      q.s.forEach(function (s, j) {
+        s[2].forEach(function (y, i) {
+          if (y === null) return;
+          var a = i + 0.1 + j * w, re = el('rect', { x: R.X(a + 0.012), y: R.Y(y), width: R.X(a + w - 0.012) - R.X(a + 0.012), height: R.Y(0) - R.Y(y), fill: PAL[s[1]], rx: 1.5 }, R.svg);
+          el('title', {}, re).textContent = q.l[i].replace(/-?\|/, '') + ', ' + s[0] + ' : ' + fr(y, q.d) + (q.u || '');
+          R.etiquette(a + w / 2, y, fr(y, q.d), { anchor: 'middle', dy: -5, taille: R.etroit ? 10.5 : 12, gras: j === M - 1, fond: false });
+        });
+      });
+      sousColonnes(R, q.l.map(function (z) { return z.split('|'); }), C.encre);
+      cad.legende(q.s.map(function (s) { return { nom: s[0], col: PAL[s[1]] }; }));
+      cad.cotes('<span class="gc-regime">' + q.o + '</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
+  G.rangEurope = function (zone, p) {
+    var cad = Cadre(zone), k = 0;
+    cad.choix('Indicateur', p.v.map(function (q, i) { return ['v' + i, q.n]; }), 'v0', function (x) { k = +x.slice(1); dessiner(); });
+    function dessiner() {
+      cad.vider();
+      var q = p.v[k], L = p.pays.map(function (z, i) { return { c: z[0], n: z[1], v: q.x[i] }; }).sort(function (a, b) { return b.v - a.v || (a.c < b.c ? -1 : 1); }), N = L.length, f = L.filter(function (z) { return z.c === 'FR'; })[0];
+      var R = Repere(cad.hote, { x0: 0, x1: N, y0: q.y[0], y1: q.y[1], H: p.H || 360, d: 8, xt: [], yt: q.yt, ly: q.ly, aria: q.n }), fv = function (x) { return fr(x, q.d) + (q.u || ''); };
+      R.segment(0, q.ue, N, q.ue, { stroke: C.s2, 'stroke-width': 1.4, 'stroke-dasharray': '5 4' });
+      L.forEach(function (z, i) {
+        var F = z === f, x = R.X(i + 0.5);
+        el('line', { x1: x, y1: R.Y(q.y[0]), x2: x, y2: R.Y(z.v), stroke: F ? C.s1 : C.grille, 'stroke-width': F ? 2 : 1.4 }, R.svg);
+        el('circle', { cx: x, cy: R.Y(z.v), r: F ? 6.5 : 4.5, fill: F ? C.s1 : C.pale, stroke: C.fond, 'stroke-width': 1.5 }, R.svg);
+        var t = el('text', { x: x, y: R.H - R.zone.b + (R.etroit && i % 2 ? 26 : 15), 'text-anchor': 'middle', 'font-size': R.etroit ? 9.5 : 11.5, 'font-weight': F ? 700 : undefined, fill: F ? C.s1 : C.gris }, R.svg); t.textContent = z.c;
+      });
+      R.etiquette(L.indexOf(f) + 0.5, f.v, fv(f.v), { anchor: 'middle', dy: -12, gras: true, col: C.s1, taille: 13 });
+      cad.legende([{ nom: 'France', col: C.s1 }, { nom: 'autres pays de l’Union', col: C.pale }, { nom: 'moyenne de l’Union', col: C.s2, tirets: true }]);
+      R.survol([{ nom: '', f: function (x) { var z = L[Math.max(0, Math.min(N - 1, Math.floor(x)))]; return z.v; }, col: C.encre, fv: fv }], { snap: function (x) { return Math.max(0, Math.min(N - 1, Math.floor(x))) + 0.5; }, fx: function (x) { return L[Math.max(0, Math.min(N - 1, Math.floor(x)))].n; } });
+      var r = 1 + L.filter(function (z) { return q.r > 0 ? z.v > f.v : z.v < f.v; }).length;
+      cad.cotes('<span><em>France</em> <b>' + fv(f.v) + '</b></span><span><em>Moyenne de l’Union</em> <b>' + fv(q.ue) + '</b></span><span><em>Rang de la France</em> <b>' + r + '\u00a0/\u00a027</b></span><span class="gc-regime">' + q.o + '</span>');
+    }
+    dessiner(); relancer(zone, dessiner);
+  };
   G.contributions = function (zone, p) {
     var cad = Cadre(zone), mode = p.mode || 'france';
     cad.choix('Afficher', [['france', 'France, 2021 à 2025'], ['calcul', 'Calculer des contributions']], mode, function (x) { G.contributions(zone, Object.assign({}, p, { mode: x })); });

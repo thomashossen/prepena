@@ -149,9 +149,8 @@ ARBRE_STOCKS = (
 
 
 def _circuit():
-    W, H = 720, 440
-    agents = {'M': ('Ménages', 105, 62), 'E': ('Entreprises', 360, 62), 'R': ('Reste du monde', 615, 62),
-              'F': ('Sociétés financières', 105, 378), 'A': ('Administrations publiques', 615, 378)}
+    noms_a = {'M': 'Ménages', 'E': 'Entreprises', 'R': 'Reste du monde', 'F': 'Sociétés financières', 'A': 'Administrations publiques'}
+    agents = {k: (v,) for k, v in noms_a.items()}
     liens = [  # (a, b, flux a→b, flux b→a)
         ('M', 'E', 'travail ; paiement des biens et services', 'salaires ; biens et services'),
         ('E', 'R', 'exportations', 'importations'),
@@ -161,22 +160,33 @@ def _circuit():
         ('A', 'E', 'subventions ; services non marchands', 'prélèvements obligatoires'),
         ('F', 'A', 'prêts', 'remboursements'),
     ]
-    s = [f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Circuit économique simplifié entre cinq agents" class="gc-svg">']
-    for i, (a, b, _, _) in enumerate(liens, 1):
-        _, xa, ya = agents[a]
-        _, xb, yb = agents[b]
-        s.append(f'<line class="gci-l" data-n="{i}" data-a="{a}" data-b="{b}" x1="{xa}" y1="{ya}" x2="{xb}" y2="{yb}"/>')
-    for i, (a, b, _, _) in enumerate(liens, 1):
-        _, xa, ya = agents[a]
-        _, xb, yb = agents[b]
-        t = 0.5 if (a, b) not in (('F', 'E'), ('A', 'M')) else (0.38 if (a, b) == ('F', 'E') else 0.62)
-        cx, cy = xa + (xb - xa) * t, ya + (yb - ya) * t
-        s.append(f'<g class="gci-n" data-n="{i}" tabindex="0" role="button" aria-label="Flux {i}"><circle cx="{cx:.0f}" cy="{cy:.0f}" r="14"/><text x="{cx:.0f}" y="{cy + 5:.0f}">{i}</text></g>')
-    for k, (nom, x, y) in agents.items():
-        lw = max(150, round(len(nom) * 8.6 + 30))
-        x = min(max(x, lw / 2 + 2), W - lw / 2 - 2)
-        s.append(f'<g class="gci-a" data-a="{k}" tabindex="0" role="button" aria-label="{nom}"><rect x="{x - lw / 2:.0f}" y="{y - 25}" width="{lw}" height="50" rx="8"/><text x="{x:.0f}" y="{y + 5}">{nom}</text></g>')
-    s.append('</svg>')
+
+    def dessin(W, H, lieux, classe, tel):
+        s = [f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Circuit économique simplifié entre cinq agents" class="gc-svg{classe}">']
+        for i, (a, b, _, _) in enumerate(liens, 1):
+            (xa, ya), (xb, yb) = lieux[a], lieux[b]
+            s.append(f'<line class="gci-l" data-n="{i}" data-a="{a}" data-b="{b}" x1="{xa}" y1="{ya}" x2="{xb}" y2="{yb}"/>')
+        for i, (a, b, _, _) in enumerate(liens, 1):
+            (xa, ya), (xb, yb) = lieux[a], lieux[b]
+            t = 0.5 if (a, b) not in (('F', 'E'), ('A', 'M')) else (0.38 if (a, b) == ('F', 'E') else 0.62)
+            cx, cy = xa + (xb - xa) * t, ya + (yb - ya) * t
+            s.append(f'<g class="gci-n" data-n="{i}" tabindex="0" role="button" aria-label="Flux {i}"><circle cx="{cx:.0f}" cy="{cy:.0f}" r="14"/><text x="{cx:.0f}" y="{cy + 5:.0f}">{i}</text></g>')
+        for k, (x, y) in lieux.items():
+            nom = noms_a[k]
+            if tel:                              # téléphone : cadres étroits, le nom long passe sur deux lignes
+                mots = nom.replace('Sociétés', 'Sociétés\u200b').split(' ') if k in 'FA' else [nom]   # espace nul : « Sociétés » seul se traduit autrement
+                lw, lh = 152, 54
+                x = min(max(x, lw / 2 + 2), W - lw / 2 - 2)
+                txt = ''.join(f'<text x="{x:.0f}" y="{y + 5 + (n - (len(mots) - 1) / 2) * 19:.0f}">{m}</text>' for n, m in enumerate(mots))
+            else:
+                lw, lh = max(150, round(len(nom) * 8.6 + 30)), 50
+                x = min(max(x, lw / 2 + 2), W - lw / 2 - 2)
+                txt = f'<text x="{x:.0f}" y="{y + 5}">{nom}</text>'
+            s.append(f'<g class="gci-a" data-a="{k}" tabindex="0" role="button" aria-label="{nom}"><rect x="{x - lw / 2:.0f}" y="{y - lh // 2}" width="{lw}" height="{lh}" rx="8"/>{txt}</g>')
+        s.append('</svg>')
+        return ''.join(s)
+    s = [dessin(720, 440, {'M': (105, 62), 'E': (360, 62), 'R': (615, 62), 'F': (105, 378), 'A': (615, 378)}, '', False),
+         dessin(400, 372, {'R': (322, 30), 'M': (78, 150), 'E': (322, 150), 'F': (78, 342), 'A': (322, 342)}, ' gc-tel', True)]
     noms = {k: v[0] for k, v in agents.items()}
     items = ''.join(
         f'<li data-n="{i}" data-a="{a}" data-b="{b}"><span class="gci-num">{i}</span><span><b>{noms[a]} → {noms[b]}</b> : {f1}.<br><b>{noms[b]} → {noms[a]}</b> : {f2}.</span></li>'

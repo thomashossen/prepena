@@ -9,6 +9,12 @@ Les numéros sont calculés à la construction : ils suivent toute réorganisati
 import re
 
 ALLUSIONS = [
+    ('1.3.1.1', 'maîtrisez le circuit économique (production, revenus, dépenses) car',
+     'maîtrisez le circuit économique (production, revenus, dépenses), représenté par la figure~\\ref{circuitFIG}, car'),
+    ('5.1.1.1', 'En effet, toute la richesse créée est redistribuée',
+     'En effet, comme le montre le circuit économique représenté par la figure~\\ref{circuitFIG}, toute la richesse créée est redistribuée'),
+    ('5.1.1.1', 'vers une désinflation compétitive pour le second mouvement',      # paragraphe qui porte déjà le renvoi à la figure
+     'vers une désinflation compétitive pour le second mouvement (voir section~@5.1.4.3@)'),
     ('2.4.1.1', 'C’est précisément ce que quantifie la sous-section suivante via',
      'C’est précisément ce que quantifie la section @2.4.1.1#3@ via'),
     ('3.1.1.1', 'présentées dans la page suivante',

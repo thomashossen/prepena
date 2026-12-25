@@ -36,7 +36,7 @@ HORS = {
 
 
 # mots courants en anglais : 1, jamais sur les pages anglaises ; 2, seulement dans le chapitre de la notion
-ANGLAIS = {'produit dérivé': 2, 'commodities': 2}
+ANGLAIS = {'produit dérivé': 2, 'commodities': 2, 'overnight': 2, 'overnight (au jour le jour)': 2}
 ANGLAIS.update({k: 1 for k in ('forwards', 'différenciation retardée', 'power of postponement', 'sociétés de personnes', 'taux équivalent', 'float',
                                'momentum', 'warrant', 'halving', 'white paper', 'goodwill', 'duration', 'valeur vénale', 'phœnix', 'blé',
                                'biens de première nécessité', 'soutenabilité', 'provision', 'midpoint')})

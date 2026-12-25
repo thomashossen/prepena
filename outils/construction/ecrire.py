@@ -179,23 +179,12 @@ def page_cours(p, prec, suiv, bib, maths):
     return gabarit.document(titre, r, html_, 'cours', description=re.sub(r'<[^>]+>', '', p['titre_h']), scripts=sc)
 
 
-def page_chapitre(ch, bib, maths, premiere):
-    url = ch['url']
-    r = racine_de(url)
-    h = [f'<main class="contenu" id="contenu" data-page="{url}"><div class="fil"><a href="{r}index.html">Cours</a></div>',
-         f'<h1 class="titre"><span class="n">Chapitre {ch["num"]}</span> {esc(ch["titre"])}</h1><div class="prose">{ch["intro_h"]}</div>', ch.get('chiffres_h', '')]
-    for se in ch['sections']:
-        h.append(f'<h2 id="sec-{se["id"].replace(".", "-")}"><span class="n">{se["id"]}</span> {se["titre_h"]}</h2><div class="prose">{se["intro_h"]}</div>')
-        for su in se['sous']:
-            h.append(f'<h3 id="sec-{su["id"].replace(".", "-")}"><span class="n">{su["id"]}</span> {su["titre_h"]}</h3><div class="prose">{su["intro_h"]}</div>')
-            h.append('<ul class="liste-pages">' + ''.join(f'<li><a href="{r}{p["url"]}" data-url="{p["url"]}"><span class="n">{p["id"]}</span>{p["titre_h"]}</a></li>' for p in su['pages']) + '</ul>')
-    h.append(notes_html(ch['notes']))
-    h.append(bibliographie(ch['cites'], bib, 'Bibliographie de l’introduction'))
-    if premiere:
-        h.append(f'<nav class="voisins"><a class="suiv" href="{r}{premiere["url"]}">Commencer →<b>{premiere["id"]} {premiere["titre_h"]}</b></a></nav>')
-    h.append('</main>')
-    corps = gabarit.bandeau(r, ch['num'], ch['titre'], ch['url']) + f'<div class="cadre">{plan_chapitre(ch, url, r)}{"".join(h)}</div>'
-    corps = maths(corps).replace('{{RACINE}}', r)
+def page_chapitre(ch, chapitres, bib, maths):
+    """Page de garde du chapitre (gardes.py)."""
+    import gardes
+    r = racine_de(ch['url'])
+    pied = notes_html(ch['notes']) + bibliographie(ch['cites'], bib, 'Bibliographie de l’introduction')
+    corps = maths(gardes.page(ch, chapitres, r, pied)).replace('{{RACINE}}', r)
     corps, graphes = graphes_cours.remplacer(corps)
     return gabarit.document(f'Chapitre {ch["num"]} · {ch["titre"]} — Prép’ENA', r, corps, 'cours',
                             scripts=('assets/js/graphes-cours.js',) if graphes else ())
@@ -255,10 +244,9 @@ def tout(base, chapitres, pages, ctx, bib, maths):
                  f'<p class="prose">Ce chapitre est en cours de réécriture complète et sera mis en ligne prochainement.</p>')
             ecrire_fichier(base, ch['url'], page_simple(ch['url'], f'Chapitre {ch["num"]}', c, 'cours'))
             continue
-        prem = next((p for p in pages if p['chap'] is ch), None)
-        doc_ch = page_chapitre(ch, bib, maths, prem)
+        doc_ch = page_chapitre(ch, chapitres, bib, maths)
         ecrire_fichier(base, ch['url'], doc_ch)
-        # les notions définies sur la page d'ouverture du chapitre entrent aussi au glossaire
+        # les notions définies et les auteurs cités sur la page de garde entrent aussi au glossaire et dans les fiches d'auteur
         rendus.append((ch['url'], f'Ch.\u00a0{ch["num"]} {ch["titre"]}', doc_ch))
     import annexes
     annexes.ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_fichier, extraire_termes, lettre)

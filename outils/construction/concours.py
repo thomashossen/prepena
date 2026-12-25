@@ -293,3 +293,14 @@ CONCOURS = [
         ],
     },
 ]
+
+# Fonction publique hospitalière : deux entrées, comme dans les annales (demande de l'auteur, 24 décembre 2026, 11 h 46).
+# L'identifiant « dh » reste celui du concours externe : les plannings déjà enregistrés dans le navigateur sont conservés.
+_dh = next(c for c in CONCOURS if c['id'] == 'dh')
+_int = dict(_dh, id='fph-int', nom='Fonction publique hospitalière, concours interne', court='FPH interne',
+            epreuve='Note opérationnelle sur dossier au concours interne et au troisième concours de directeur d’hôpital (écrit n° 3), si l’économie est choisie en majeure ou en mineure',
+            annales=['FPH interne'], methode=['1.3.1', '1.3.2.1'])
+_dh.update(nom='Fonction publique hospitalière, concours externe', court='FPH externe',
+           epreuve='Composition sur dossier au concours externe de directeur d’hôpital (écrit n° 3), si l’économie est choisie en majeure ou en mineure',
+           annales=['FPH externe'], methode=['1.3.1', '1.3.2.2'])
+CONCOURS.insert(CONCOURS.index(_dh) + 1, _int)

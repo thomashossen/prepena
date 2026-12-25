@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 356" font-family="Public Sans, Arial, sans-serif" font-size="17" fill="#1D1B18">
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8A1E2C"/></marker></defs>
+<rect width="440" height="356" fill="#FFFEFB"/>
+<rect x="6" y="10" width="196" height="84" fill="#F8F5EE" stroke="#1D1B18"/>
+<text x="104.0" y="47.0" text-anchor="middle">Demand-side</text>
+<text x="104.0" y="68.0" text-anchor="middle">stimulus</text>
+<rect x="238" y="10" width="196" height="84" fill="#F8F5EE" stroke="#1D1B18"/>
+<text x="336.0" y="36.5" text-anchor="middle">Increase in</text>
+<text x="336.0" y="57.5" text-anchor="middle">public</text>
+<text x="336.0" y="78.5" text-anchor="middle">spending</text>
+<rect x="238" y="136" width="196" height="84" fill="#F8F5EE" stroke="#1D1B18"/>
+<text x="336.0" y="162.5" text-anchor="middle">Increase in</text>
+<text x="336.0" y="183.5" text-anchor="middle">disposable</text>
+<text x="336.0" y="204.5" text-anchor="middle">income</text>
+<rect x="238" y="262" width="196" height="84" fill="#F8F5EE" stroke="#1D1B18"/>
+<text x="336.0" y="288.5" text-anchor="middle">Higher investment</text>
+<text x="336.0" y="309.5" text-anchor="middle">and consumption</text>
+<text x="336.0" y="330.5" text-anchor="middle">spending</text>
+<rect x="6" y="262" width="196" height="84" fill="#F8F5EE" stroke="#1D1B18"/>
+<text x="104.0" y="299.0" text-anchor="middle">Increase in</text>
+<text x="104.0" y="320.0" text-anchor="middle">output</text>
+<rect x="6" y="136" width="196" height="84" fill="#F8F5EE" stroke="#1D1B18"/>
+<text x="104.0" y="162.5" text-anchor="middle">New income</text>
+<text x="104.0" y="183.5" text-anchor="middle">(including higher</text>
+<text x="104.0" y="204.5" text-anchor="middle">public revenue)</text>
+<line x1="205" y1="52" x2="235" y2="52" stroke="#8A1E2C" stroke-width="2.4" marker-end="url(#f)"/>
+<line x1="336" y1="97" x2="336" y2="133" stroke="#8A1E2C" stroke-width="2.4" marker-end="url(#f)"/>
+<line x1="336" y1="223" x2="336" y2="259" stroke="#8A1E2C" stroke-width="2.4" marker-end="url(#f)"/>
+<line x1="235" y1="304" x2="205" y2="304" stroke="#8A1E2C" stroke-width="2.4" marker-end="url(#f)"/>
+<line x1="104" y1="259" x2="104" y2="223" stroke="#8A1E2C" stroke-width="2.4" marker-end="url(#f)"/>
+</svg>

@@ -57,8 +57,8 @@ ch('emploi', 'Taux de chômage des 15-24 ans', r'21~\%', r'21.0~\%{} au 3\textsu
 ch('emploi', 'Taux d’emploi des 15-64 ans', r'69.5~\%', r'1\textsuperscript{er} trimestre 2026',
    r"Au premier trimestre 2026, le taux d'emploi des 15-64 ans atteint 69.5~\%{} en France, un niveau élevé en perspective historique, selon l'\cite{INSEE2026Chomage}.",
    '5.3.3.1', True)
-ch('emploi', 'Taux d’emploi des 60-64 ans', r'42~\%', r'42.4~\%',
-   r"Le taux d'emploi des 60-64 ans n'est que de 42.4~\%, selon le \cite{Senat2025Seniors}.", '5.3.3.3')
+ch('emploi', 'Taux d’emploi des 60-64 ans', r'44~\%', r'44.4~\%{} en 2025, contre 55.0~\%{} dans l’Union européenne',
+   r"Le taux d'emploi des 60-64 ans n'est que de 44.4~\%{} en 2025, contre 55.0~\%{} en moyenne dans l'Union européenne, selon \cite{Eurostat2026EmploiAge}.", '5.3.3.3')
 ch('emploi', 'Chômage structurel', r'7.8~\%', r'2025',
    r"La \cite{BanqueFrance2026Structurel} estime le chômage structurel français à 7.8~\%{} en 2025, soit près de trois points au-dessus de la cible de plein emploi.",
    '5.3.3.3', True)
@@ -66,8 +66,8 @@ ch('emploi', 'Chômeurs (BIT) et inscrits à France Travail', r'2.6 contre 5.7~m
    r'1\textsuperscript{er} trimestre 2026 : 5.73~millions d’inscrits en catégories A, B et C, dont 3.30~millions en catégorie A',
    r"Au premier trimestre 2026, les 5.73~millions de demandeurs d'emploi inscrits en catégories A, B et C, que recense \cite{DARES2026Vacants}, représentent plus du double des 2.6~millions de chômeurs au sens du BIT, comme l'indique l'\cite{INSEEChomageEssentiel2026}.",
    '5.3.3.2', True)
-ch('emploi', 'Apprentis', r'1~million', r'1~048~800 fin 2025 ; 889~400 entrées en 2024, contre environ 300~000 avant la réforme de 2018',
-   r"Les entrées en apprentissage sont passées d'environ 300~000 par an avant la réforme de 2018 à 889~400 en 2024, portant le nombre d'apprentis à 1~048~800 en fin d'année, d'après la \cite{DARES2026Apprentissage}.",
+ch('emploi', 'Apprentis', r'1~million', r'1.017~million fin 2025, après 1~048~800 fin 2024 ; 847~000 entrées en 2025, après 889~400 en 2024 et environ 300~000 avant la réforme de 2018',
+   r"Les entrées en apprentissage sont passées d'environ 300~000 par an avant la réforme de 2018 à 889~400 en 2024, d'après la \cite{DARES2026Apprentissage}. De plus, elles ont reculé pour la première fois en 2025, à 847~000, et le nombre d'apprentis est revenu à 1.017~million, selon \cite{OFCE2026Apprentissage}.",
    '5.3.3.3', True)
 ch('emploi', 'SMIC mensuel brut', r'1~897~€', r'depuis le 1\textsuperscript{er} décembre 2026 (hausse de 1.6~\%, coup de pouce compris), après 1~867.02~€ au 1\textsuperscript{er} juin 2026',
    r"Le décret du 25~novembre 2026 porte le SMIC mensuel brut à 1~897.35 euros au 1\textsuperscript{er} décembre 2026, soit une hausse de 1.6~\%, selon la \cite{DILA2026SmicDec}. Il avait été porté à 1~867.02 euros au 1\textsuperscript{er} juin 2026 par la revalorisation automatique de 2.41~\%, d'après le \cite{InfoGouv2026SMICJuin}, et à 1~823.03 euros au 1\textsuperscript{er} janvier 2026, selon le \cite{InfoGouv2025SMIC}.",
@@ -100,16 +100,16 @@ ch('prix', 'Résultat de la Banque de France', r'−7.7~Md€', r'2024, conséqu
    '4.1.2.2')
 
 # ------------------------------------------------------------------ finances publiques
-ch('fp', 'Déficit public', r'5.1~\%{} du PIB', r'2025, après 5.8~\%{} en 2024 ; 152.5~milliards d’euros, dont 128.1 pour l’État',
-   r"Le déficit public atteint 5.1~\%{} du PIB en 2025, après 5.8~\%{} en 2024, selon l'\cite{INSEE2026IP2106}.", '5.1.3.3', True)
+ch('fp', 'Déficit public', r'5.1~\%{} du PIB', r'2025, après 5.8~\%{} en 2024 ; 151.6~milliards d’euros, dont 128.1 pour l’État',
+   r"Le déficit public atteint 5.1~\%{} du PIB en 2025, soit 151.6~milliards d'euros, après 5.8~\%{} en 2024, selon l'\cite{INSEE2026ComptesAPU}.", '5.1.3.3', True)
 ch('fp', 'Dette publique (au sens de Maastricht)', r'119.6~\%{} du PIB', r'3~631.2~milliards d’euros à la fin du 3\textsuperscript{e} trimestre 2026',
    r"La dette publique au sens de Maastricht atteint 3~631.2~milliards d'euros à la fin du troisième trimestre 2026, soit 119.6~\%{} du PIB, selon l'\cite{INSEE2026Dette}.",
    '4.2.2.1', True)
 ch('fp', 'Taux de prélèvements obligatoires', r'43.6~\%{} du PIB', r'2025, en hausse de 0.9~point, dont 0.8~point de mesures nouvelles (23~milliards d’euros)',
    r"Le taux de prélèvements obligatoires atteint 43.6~\%{} du PIB en 2025, en hausse de 0.9~point, selon l'\cite{INSEE2026IP2106}.",
    '5.3.1.2', True, r"Avec un ratio impôts/PIB de 44.2~\%{} en 2025 au sens de l'organisation, contre 34.2~\%{} en moyenne, la France occupe le premier rang des pays de l'OCDE, selon l'\cite{OCDE2026Recettes}.")
-ch('fp', 'Besoin de financement de l’État', r'128~Md€', r'2025, sur 152.5~milliards d’euros pour l’ensemble des administrations publiques',
-   r"En 2025, le besoin de financement de l'État atteint 128.1~milliards d'euros sur un total de 152.5~milliards, d'après l'\cite{INSEE2026IP2106}.",
+ch('fp', 'Besoin de financement de l’État', r'128~Md€', r'2025, sur 151.6~milliards d’euros pour l’ensemble des administrations publiques',
+   r"En 2025, le besoin de financement de l'État atteint 128.1~milliards d'euros sur un total de 151.6~milliards, d'après l'\cite{INSEE2026ComptesAPU}.",
    '5.3.1.1')
 ch('fp', 'Charge de la dette', r'51~Md€', r'2025',
    r"La charge de la dette atteint 50.9~milliards d'euros en 2025, selon \cite{Juvin2026PLRG}.", '5.3.1.1', True)
@@ -147,13 +147,13 @@ ch('protection', 'Cotisations dans les recettes de la Sécurité sociale', r'49~
    r"Les cotisations représentent 48.7~\%{} des recettes de la sécurité sociale en 2025, soit 316~milliards d'euros, selon le \cite{Senat2026PLACSS}.", '5.3.1.2')
 
 # ------------------------------------------------------------------ inégalités, revenus, patrimoine
-ch('inegalites', r'Taux de pauvreté monétaire (seuil de 60~\%{} du niveau de vie médian)', r'15.4~\%', r'2023, soit 9.8~millions de personnes (650~000 de plus en un an), plus haut niveau depuis 1996 ; maintenu en 2024',
-   r"Le taux de pauvreté monétaire atteint 15.4~\%{} en 2023 après 14.4~\%{} en 2022, soit 9.8~millions de personnes, son plus haut niveau depuis 1996, selon \cite{INSEE2025NiveauVie}.",
+ch('inegalites', r'Taux de pauvreté monétaire (seuil de 60~\%{} du niveau de vie médian)', r'15.4~\%', r'2024, comme en 2023, après 14.4~\%{} en 2022, soit 9.8~millions de personnes ; plus haut niveau depuis 1996',
+   r"Le taux de pauvreté monétaire se maintient à 15.4~\%{} en 2024, son plus haut niveau depuis 1996, soit 9.8~millions de personnes, selon \cite{INSEE2026NiveauVie2024}. De plus, il avait augmenté de 14.4 à 15.4~\%{} entre 2022 et 2023, d'après \cite{INSEE2025NiveauVie}.",
    '5.1.2.3', True)
 ch('inegalites', r'Seuil de pauvreté (60~\%{} du niveau de vie médian)', r'1~337~€ par mois', r'2024 ; 1~288~euros en 2023',
    r"Le seuil de pauvreté à 60~\%{} du niveau de vie médian s'établit à 1~337~euros par mois en 2024, d'après \cite{INSEE2026NiveauVie2024}.", '5.1.2.1', True)
-ch('inegalites', 'Indice de Gini des niveaux de vie', r'0.297', r'2023, proche du maximum historique de 0.298 (2011)',
-   r"L'indice de Gini des niveaux de vie remonte à 0.297 en 2023, proche de son maximum historique de 0.298 atteint en 2011, selon \cite{INSEE2025NiveauVie}.",
+ch('inegalites', 'Indice de Gini des niveaux de vie', r'0.302', r'2024, après 0.297 en 2023 ; plus haut niveau depuis trente ans',
+   r"L'indice de Gini des niveaux de vie atteint 0.302 en 2024, le niveau d'inégalité le plus élevé depuis trente ans, selon \cite{INSEE2026NiveauVie2024}. De plus, il était de 0.297 en 2023 et de 0.298 en 2011, d'après \cite{INSEE2025NiveauVie}.",
    '5.1.2.3', True)
 ch('inegalites', 'Rapport interdécile des niveaux de vie (D9/D1)', r'3.5', r'3.49 en 2023, contre 3.41 en 2022 ; les 20~\%{} les plus aisés perçoivent 4.5~fois la masse des 20~\%{} les plus modestes',
    r"Le rapport interdécile des niveaux de vie atteint 3.49 en 2023, contre 3.41 en 2022, et les 20~\%{} les plus aisés perçoivent 4.5~fois la masse des niveaux de vie des 20~\%{} les plus modestes, selon \cite{INSEE2025NiveauVie}.", '5.1.2.1', True)
@@ -465,7 +465,7 @@ ch('emploi', 'Chômeurs de longue durée', r'626~000', r'1\textsuperscript{er} t
 ch('emploi', 'Contrats temporaires', r'9.5~\%', r'part des CDD et de l’intérim parmi les personnes en emploi, 2024',
    r"En 2024, 9.5~\%{} des personnes en emploi occupaient un contrat à durée déterminée ou une mission d'intérim, selon l'\cite{INSEE2025ECRT}.", '1.2.3.3')
 ch('fp', 'Dépenses des administrations publiques', r'57.3~\%{} du PIB', r'2025, après +2.5~\%{} en valeur sur un an',
-   r"Les dépenses des administrations publiques ont atteint 57.3~\%{} du PIB en 2025, pour un déficit de 152.5~milliards d'euros, selon l'\cite{INSEE2026IP2106}.", '5.1.3.1')
+   r"Les dépenses des administrations publiques ont atteint 57.3~\%{} du PIB en 2025, pour un déficit de 151.6~milliards d'euros, selon l'\cite{INSEE2026ComptesAPU}.", '5.1.3.1')
 ch('fp', 'Investissement des collectivités locales', r'70.7~Md€', r'2025, soit 54~\%{} de l’investissement public',
    r"L'investissement des administrations publiques locales atteint 70.7~milliards d'euros en 2025, soit 54~\%{} de l'investissement public et 2.4~\%{} du PIB, selon \cite{FIPECO2026Invest}.", '5.3.4.2')
 ch('fp', 'Dotation globale de fonctionnement', r'27.2~Md€', r'2025, sur 38.2~milliards de concours de l’État aux collectivités',
@@ -474,8 +474,8 @@ ch('fp', 'Commande publique', r'233.3~Md€', r'2024, soit environ 8~\%{} du PIB
    r"Les acheteurs publics ont conclu 223~383 marchés en 2024 pour 233.3~milliards d'euros, dont 100.7~milliards pour le secteur public local, selon l'\cite{OECP2026}.", '5.3.4.2')
 ch('protection', 'Foyers bénéficiaires de la prime d’activité', r'4.73~millions', r'juin 2026 ; environ la moitié des foyers éligibles ne la percevait pas fin 2021',
    r"La prime d'activité est perçue par 4.73~millions de foyers en juin 2026, selon la \cite{DREES2026Suivi}, alors que la moitié des foyers éligibles ne la percevait pas à la fin de 2021, d'après \cite{Gayet2026NonRecours}.", '5.1.2.1')
-ch('protection', 'Effet de la redistribution sur la pauvreté', r'−6.9~points', r'2022, de 21.3~\%{} à 14.4~\%{} de la population',
-   r"Les prestations sociales non contributives et la fiscalité directe ont réduit le taux de pauvreté de 21.3~\%{} à 14.4~\%{} en 2022, selon \cite{DREES2025Minima}.", '5.1.2.1')
+ch('protection', 'Effet de la redistribution sur la pauvreté', r'−6.9~points', r'2024, de 22.3~\%{} à 15.4~\%{} de la population',
+   r"Les prestations sociales ont réduit le taux de pauvreté monétaire de 22.3~\%{} à 15.4~\%{} en 2024, selon l'\cite{INSEE2026PouvoirAchat}.", '5.1.2.1')
 ch('entreprises', 'Sommes rendues aux actionnaires par le CAC~40', r'107.5~Md€', r'2025, dont 34.8~milliards par des rachats d’actions',
    r"Les groupes du CAC~40 ont rendu 107.5~milliards d'euros à leurs actionnaires en 2025, en hausse de 9.5~\%, dont 34.8~milliards par des rachats d'actions, selon \cite{Vernimmen2026Retours}.", '2.1.1.1')
 ch('entreprises', 'Poids des grandes entreprises', r'342 entreprises', r'2024 : 33~\%{} de la valeur ajoutée, 58.3~\%{} des exportations, 28~\%{} des salariés',
@@ -494,17 +494,28 @@ ch('europe', 'Prix du carbone sur le marché européen', r'74~€ la tonne', r'm
    r"Le prix moyen du quota européen s'est établi à 74~euros la tonne en 2025, en hausse de 13~\%, selon l'\cite{ESMA2026}.", '3.3.1.3')
 ch('europe', 'Prêts de l’instrument SURE', r'98.4~Md€', r'2020-2022, à 19 États membres',
    r"L'instrument SURE a prêté 98.4~milliards d'euros à 19 États membres pour financer l'activité partielle, et soutenu environ 31.5~millions de travailleurs en 2020, selon la \cite{CommissionEuropeenne2023SURE}.", '6.3.3.3')
-ch('demo', 'Émissions de gaz à effet de serre de la France', r'367~Mt', r'2024, −3.0~\%{} sur un an, en équivalent CO$_2$ hors puits ; il faudrait environ −5~\%{} par an',
-   r"Les émissions françaises ont reculé de 3.0~\%{} en 2024, à 367~millions de tonnes d'équivalent CO$_2$ hors puits de carbone, selon le \cite{MTE2026Secten}, alors que l'objectif de 2030 demande une baisse d'environ 5~\%{} par an.", '5.4.1.2')
-ch('demo', 'Passoires énergétiques', r'3.9~millions', r'au 1\textsuperscript{er} janvier 2025, soit 12.7~\%{} des résidences principales',
-   r"La France comptait 3.9~millions de passoires énergétiques au 1\textsuperscript{er} janvier 2025, soit 12.7~\%{} des résidences principales, selon le \cite{SDES2025ParcDPE}.", '5.4.4.2')
+ch('demo', 'Émissions de gaz à effet de serre de la France', r'359~Mt', r'2025, −2.1~\%{} sur un an après −3.0~\%{} en 2024, en équivalent CO$_2$ hors puits ; il faudrait environ −5~\%{} par an',
+   r"Les émissions françaises ont reculé de 2.1~\%{} en 2025, à 359~millions de tonnes d'équivalent CO$_2$ hors puits de carbone, selon \cite{GrenierLarrieuBaude2026}, alors que l'objectif de 2030 demande une baisse d'environ 5~\%{} par an.", '5.4.1.2')
+ch('demo', 'Passoires énergétiques', r'3.1~millions', r'au 1\textsuperscript{er} janvier 2026, soit 10.0~\%{} des résidences principales, contre 12.7~\%{} un an plus tôt (baisse due à 88~\%{} au nouveau mode de calcul)',
+   r"La France compte 3.1~millions de passoires énergétiques au 1\textsuperscript{er} janvier 2026, soit 10.0~\%{} des résidences principales, contre 12.7~\%{} un an plus tôt, mais près de 88~\%{} de la baisse vient du nouveau mode de calcul, selon le \cite{SDES2026ParcDPE}.", '5.4.4.2')
 ch('monde', 'Consommation électrique des centres de données', r'415 → 945~TWh', r'de 2024 à 2030',
    r"La consommation mondiale d'électricité des centres de données passerait d'environ 415~térawattheures en 2024 à 945 en 2030, selon l'\cite{OCDE2026IA}.", '5.4.1.1')
 ch('monde', 'Stocks de poissons exploités durablement', r'62.3~\%', r'2021, contre 90~\%{} en 1974',
    r"La part des stocks marins exploités à un niveau durable est tombée de 90~\%{} en 1974 à 62.3~\%{} en 2021, selon la \cite{FAO2024SOFIA}.", '3.3.1.2')
 
+ch('demo', 'Logements mis en chantier', r'316~600', r'douze mois à la fin d’octobre 2026, contre 433~900 en 2017 et 493~800 en 2006',
+   r"En douze mois, 316~600 logements ont été mis en chantier à la fin d'octobre 2026, après un creux de 256~600 en mai 2025, mais contre 433~900 en 2017, selon l'\cite{INSEE2026Commences}.", '5.4.4.2')
+ch('demo', 'Part des transports dans les émissions françaises', r'34~\%', r'2025, contre 23~\%{} en 1990 ; émissions en baisse de 2~\%{} seulement en trente-cinq ans',
+   r"Les transports représentent 34~\%{} des émissions françaises de gaz à effet de serre en 2025, contre 23~\%{} en 1990, par notre calcul d'après le \cite{Citepa2026Secten}.", '5.4.1.2')
+ch('prix', 'Écart de prix entre l’outre-mer et la métropole', r'8.9 à 15.8~\%', r'2022, ensemble des prix ; de 30.2 à 41.8~\%{} pour l’alimentation',
+   r"En 2022, les prix dépassaient ceux de la France métropolitaine de 8.9~\%{} à La Réunion et de 15.8~\%{} en Guadeloupe, et l'écart atteignait 30.2 à 41.8~\%{} pour l'alimentation, selon \cite{DufourMonziols2023}.", '5.3.4.1')
+ch('protection', 'Inégalité d’accès aux médecins généralistes', r'De 1 à 4.3', r'2024 : écart entre les 10~\%{} de la population les moins bien dotés et les 10~\%{} les mieux dotés ; moyenne de 3.3~consultations par an',
+   r"Les 10~\%{} de la population les mieux dotés ont accès à 4.3~fois plus de consultations de généraliste que les 10~\%{} les moins bien dotés en 2024, selon la \cite{DREES2026APL}.", '5.4.2.4')
+ch('europe', 'Solde net de la France avec le budget de l’Union', r'−9.5~Md€', r'2025, soit 0.31~\%{} du revenu national brut ; deuxième contributeur net',
+   r"En 2025, la France a versé au budget de l'Union 9.5~milliards d'euros de plus qu'elle n'en a reçu, soit 0.31~\%{} de son revenu national brut, selon \cite{Mizzon2026PLF27}.", '5.3.1.3')
 
-MAJ = '22 décembre 2026'
+
+MAJ = '25 décembre 2026'
 SEUIL_DISTINCTION = 100   # en deçà, aucun tri entre indispensables et autres chiffres
 import re as _re
 import unicodedata as _ud

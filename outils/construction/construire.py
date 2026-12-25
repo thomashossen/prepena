@@ -75,6 +75,13 @@ def main():
             obj_[k_] = v_.replace("de l'\\cite{UsineNouvelle2026Bilan}", "de \\cite{UsineNouvelle2026Bilan}")
     if os.environ.get('PREPENA_ARRET'):   # essai : s'arrête après l'intégration des citations
         raise SystemExit('arrêt demandé')
+    # sept figures sur les finances publiques, la redistribution, le niveau de vie et PISA, et chiffres mis à jour (25 décembre 2026)
+    import lot1_figures
+    arbres = lot1_figures.appliquer(arbres)
+    import lot2_figures
+    arbres = lot2_figures.appliquer(arbres)
+    import lot3_figures
+    arbres = lot3_figures.appliquer(arbres)
     if os.environ.get('PREPENA_DUMP'):
         import pickle as _pk
         _pk.dump(arbres, open(os.environ['PREPENA_DUMP'], 'wb'))
@@ -133,6 +140,9 @@ def main():
                 p['ajouts_tex'] = etoffage_licence3.PARTIES_ECO[p['id']]
                 fin_ = p['extras_h'].index('</ul>', p['extras_h'].index('eco-retenir'))
                 p['extras_h'] = p['extras_h'][:fin_] + '<li><p>' + etoffage_licence3.RETENIR_ECO[p['id']] + '</p></li>' + p['extras_h'][fin_:]
+    # pages de garde : chapôs réécrits, définitions et références déplacées dans les pages de cours (24 décembre 2026, 20 h 53)
+    import gardes
+    arbres = gardes.appliquer(arbres, lambda t: accords_cites.accorder(t, bib, n_acc))
     pages, chapitres = [], []
     for ch in arbres:
         ch['url'] = f"chapitre-{ch['num']}/index.html"

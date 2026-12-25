@@ -3,6 +3,7 @@ Chaque correction est notée dans le journal des corrections."""
 import re
 
 CORRECTIONS = {
+    'Akerlof1970': {'title': 'The Market for “Lemons”: Quality Uncertainty and the Market Mechanism', 'journal': 'The Quarterly Journal of Economics'},   # coquilles de ref.bib (24 décembre 2026)
     # actes de l'Union cités dans des phrases françaises (corrigés d'annales repris)
     'CSRD2022': {'author': '{Parlement européen et Conseil}'},
     'EUAIAct2024': {'author': '{Parlement européen et Conseil}'},
@@ -6484,6 +6485,12 @@ NOUVELLES.update({
         'note': '\\url{https://www.legifrance.gouv.fr/eli/decret/2022/7/1/2022-967/jo/texte}'},
 })
 import courbe_pays as _cp  # noqa: E402
+import lot1_figures as _l1  # noqa: E402
+import lot2_figures as _l2  # noqa: E402
+NOUVELLES.update(_l2.BIB)
+import lot3_figures as _l3  # noqa: E402
+NOUVELLES.update(_l3.BIB)
+NOUVELLES.update(_l1.BIB)   # sept figures et chiffres du chapitre 5 (25 décembre 2026)
 NOUVELLES.update(_cp.BIB)   # figure 4.10, taux par pays (23 décembre 2026)
 NOUVELLES.update(_cb.BIB)   # figure 4.9, courbe de la zone euro (23 décembre 2026)
 NOUVELLES.update({   # figure 4.3 : courbe des taux à quatre dates (22 décembre 2026, 11 h 41)
@@ -6986,6 +6993,21 @@ NOUVELLES.update({
 import etoffage_licence as _el   # notions de licence (23 décembre 2026)
 import annales_insp_bib as _aib  # noqa: E402  (sessions 2024 et 2025 de l'INSP)
 NOUVELLES.update(_aib.BIB)
+import annales_cb27_bib as _acb  # noqa: E402  (concours blancs INSP n° 14 à 17, 24 décembre 2026)
+NOUVELLES.update(_acb.BIB)
+import annales_fph_cb27_bib as _afb  # noqa: E402  (concours blancs FPH, 24 décembre 2026)
+NOUVELLES.update(_afb.BIB)
+import annales_aam_cb27_bib as _aamb  # noqa: E402  (concours blancs Affaires maritimes, 24 décembre 2026)
+NOUVELLES.update(_aamb.BIB)
+import annales_inet_cb27_bib as _ineb  # noqa: E402  (concours blancs INET externe, 24 décembre 2026)
+NOUVELLES.update(_ineb.BIB)
+import annales_inet_int_cb27_bib as _inib  # noqa: E402  (concours blancs INET interne, 24 décembre 2026)
+NOUVELLES.update(_inib.BIB)
+import annales_dgccrf_cb27_bib as _dgb, annales_gea_cb27_bib as _geb, annales_an_cb27_bib as _anb  # noqa: E402  (24 décembre 2026)
+for _x in (_dgb, _geb, _anb):
+    NOUVELLES.update(_x.BIB)
+import annales_questions_cb27_bib as _qub  # noqa: E402
+NOUVELLES.update(_qub.BIB)
 NOUVELLES.update(_el.BIB)
 import etoffage_licence2 as _el2
 NOUVELLES.update(_el2.BIB)
