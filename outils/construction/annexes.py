@@ -169,7 +169,7 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
     entrees = [(f['aff'], 'fiche', k) for k, f in fiches.items()]
     vus = set()
     for t, k in renvois:
-        if cle_tri(t) not in vus and cle_tri(t) != cle_tri(fiches[k]['aff']):
+        if cle_tri(t) not in vus and cle_tri(t) != cle_tri(fiches[k]['aff']) and glossaire.renvoi_utile(t, fiches[k]['aff']):
             vus.add(cle_tri(t))
             entrees.append((t[:1].upper() + t[1:] if t[:1].islower() and len(t) > 4 and not t.isupper() else t, 'renvoi', k))
     entrees.sort(key=lambda x: cle_tri(x[0]))
@@ -196,7 +196,7 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
     from glossaire import marquage
     gl = {}
     for k, f in fiches.items():
-        for c in f['cles']:
+        for c in sorted(f['cles'] | {a for a, v in glossaire.AUSSI.items() if v == k}):
             gl[c] = {'t': typo_fr(f['aff'].replace("'", '’')), 'd': typo_fr(f['def'].replace("'", '’')), 'u': f['pages'][0][0], 'a': ident(k)}
             x = marquage.drapeau({c, k, f['aff']})
             if x:

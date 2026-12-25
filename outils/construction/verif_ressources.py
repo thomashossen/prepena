@@ -6,7 +6,7 @@ import collections, glob, html, os, re, sys
 from urllib.parse import unquote
 
 ATTR = re.compile(r'<(script|link|img|iframe|a|source)\b[^>]*?\s(?:data-)?(?:src|href)="([^"]+)"', re.I)
-OBLIGATOIRES = ['assets/js/site.js', 'assets/js/site-donnees.js', 'assets/js/glossaire-donnees.js', 'assets/js/graphes-cours.js', 'assets/js/annales.js']
+OBLIGATOIRES = ['assets/js/site.js', 'assets/js/site-donnees.js', 'assets/js/glossaire-donnees.js', 'assets/js/graphes-cours.js', 'assets/js/annales.js', 'assets/js/trouver.js', 'assets/js/recherche.js', 'assets/texte/lots.js']
 
 
 def controler(racine):

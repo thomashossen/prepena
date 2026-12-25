@@ -27,10 +27,14 @@ HORS = {
     'taux de marge': r'^4-', 'décroissance': r'^(4-1-3-3|5-3-3-1)|\[décroissance\] (du|de |des)', 'déclassement': r'^5-4-4-3',
     'compte financier': r'^[24]-', 'conseil des gouverneurs': r'\] de la Réserve|Federal', 'mécanisme européen de stabilité': r'^2-', 'agence des participations de l’état': r'[Cc]ode \[',
     'allocation personnalisée d’autonomie': r'ormat|\[APA', 'irs': r'^5-|États-Unis', 'grand livre': r'^1-', 'fonction valeur': r'\] absolue',
-    'centre opérationnel': r'^[^2]', 'marchés implicites': r'^2-', 'union économique et monétaire': r'ouest-|West', 'capabilités': r'^2-|allistic', '401': r'suppliers|fournisseurs', 'capacité d’autofinancement': r'[Cc]aisse|allocations|allowance',
+    'centre opérationnel': r'^[^2]', 'marchés implicites': r'^2-', 'union économique et monétaire': r'ouest-|West', 'capabilités': r'^2-|allistic', '401': r'\](?!\(k)', 'capacité d’autofinancement': r'[Cc]aisse|allocations|allowance|amily',
     'droit de douane': r'(ospital|lectricity|egulated|part|ccess|etwork|nergy|gas|ocial|ale|lock|inear|feed-in|binomial) \[|^2-|\[tariffs?\] (is set|shield|structure)',
-    'taux de couverture': r'^[^6]', 'capital social': r'^[24]-', 'bien inférieur': r'est \[|\] à', 'fonds de solidarité': r'^[^5]|vieillesse',
+    'taux de couverture': r'^[^6]', 'capital social': r'^[24]-', 'bien inférieur': r'est \[|\] (à|aux?)(?!\w)', 'fonds de solidarité': r'^[^5]|vieillesse',
     'valeur nominale': r'^1-', 'dumping': r'\] (social|fiscal)|social \[', 'couverture partielle': r'^[^4]', 'liens faibles': r'^[^1]',
+    # sigles à deux sens (25 décembre 2026) : PER (plan d'épargne retraite), TMS (gestion des transports), ORA (exploitant de la RATP), SAS (compagnie aérienne), CIR (imputation rationnelle)…
+    'price earnings ratio': r'^(5-|4-2-3-3|[a-z]).*\[PER', 'taux marginal de substitution': r'^2-', 'obligations remboursables en actions': r'RATP', 'société par actions simplifiée': r'candinav',
+    'crédit d’impôt recherche': r'^2-3-2-4', 'prime pour l’emploi': r'^5-4-1-2.*\[PPE', 'législation de protection de l’emploi': r'^5-3-4-2.*\[EPL', 'rct': r'^3-1-1-1', 'cpf': r'^6-',
+    'intelligence artificielle': r'\] \(\d', 'choix public': r'\[(choix publics|public choices)\]', 'impôt forfaitaire': r'crédits? d.\[|\] (tax )?credit',
     'lien faible': r'^[^1]', 'convergence': r'critères de|convergence crit',
 }
 
@@ -39,7 +43,7 @@ HORS = {
 ANGLAIS = {'produit dérivé': 2, 'commodities': 2, 'overnight': 2, 'overnight (au jour le jour)': 2}
 ANGLAIS.update({k: 1 for k in ('forwards', 'différenciation retardée', 'power of postponement', 'sociétés de personnes', 'taux équivalent', 'float',
                                'momentum', 'warrant', 'halving', 'white paper', 'goodwill', 'duration', 'valeur vénale', 'phœnix', 'blé',
-                               'biens de première nécessité', 'soutenabilité', 'provision', 'midpoint')})
+                               'biens de première nécessité', 'soutenabilité', 'provision', 'midpoint', 'gdp')})      # GDP : « gross domestic product », pas « good distribution practice »
 
 
 def _r(t):

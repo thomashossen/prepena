@@ -152,3 +152,34 @@ QRC ⟶ SAQ
 Agrandir l’image ⟶ Enlarge the image
 sujet ⟶ question
 <button type="button" class="fr-fermer" aria-label="Fermer">×</button> ⟶ <button type="button" class="fr-fermer" aria-label="Close">×</button>
+## recherche dans tout le texte (25 décembre 2026)
+<label class="saut" for="rq">Rechercher</label><input id="rq" type="search" placeholder="Rechercher une page, une notion, un auteur, une QRC, une figure" autocomplete="off"><ul class="resultats"></ul><a class="r-texte" href="#">Recherche approfondie dans tout le texte</a> ⟶ <label class="saut" for="rq">Search</label><input id="rq" type="search" placeholder="Search for a page, a notion, an author, an SAQ, a figure" autocomplete="off"><ul class="resultats"></ul><a class="r-texte" href="#">Advanced search in the full text</a>
+<li style="padding:8px;color:var(--gris)">Aucun titre, aucune notion et aucun auteur ne correspond.</li> ⟶ <li style="padding:8px;color:var(--gris)">No matching title, notion or author.</li>
+Occurrences dans la page ⟶ Occurrences on this page
+ sur  ⟶  of 
+<span class="trouve-n" aria-live="polite"></span><button type="button" data-d="-1" aria-label="Occurrence précédente">‹</button><button type="button" data-d="1" aria-label="Occurrence suivante">›</button><button type="button" data-fin aria-label="Effacer le surlignage">×</button> ⟶ <span class="trouve-n" aria-live="polite"></span><button type="button" data-d="-1" aria-label="Previous occurrence">‹</button><button type="button" data-d="1" aria-label="Next occurrence">›</button><button type="button" data-fin aria-label="Clear the highlighting">×</button>
+Cours et QRC ⟶ Course and SAQs
+Annales ⟶ Past papers
+Auteurs ⟶ Authors
+Chiffres et dates ⟶ Figures and dates
+Bibliographie ⟶ Bibliography
+Tout ⟶ All
+mots présents, mais séparés ⟶ words present, but apart
+Afficher les  ⟶ Show 
+ autres passages ⟶  more passages
+Afficher l’autre passage ⟶ Show the other passage
+une page ⟶ one page
+ notions du glossaire ⟶  glossary entries
+une notion du glossaire ⟶ one glossary entry
+ et  ⟶  and 
+ Lecture du site en cours… ⟶  Reading the site…
+Écrivez au moins deux lettres. ⟶ Type at least two letters.
+Recherche en cours… ⟶ Searching…
+Aucune occurrence. Essayez un mot plus court, ou une autre forme. ⟶ No occurrence. Try a shorter word, or another form.
+Un passage ⟶ One passage
+Une occurrence ⟶ One occurrence
+ dans  ⟶  in 
+ Mots présents mais séparés dans  ⟶  Words present but apart in 
+ autres pages ou notions. ⟶  other pages or entries.
+ Mots présents mais séparés dans une autre page ou notion. ⟶  Words present but apart in one other page or entry.
+Afficher la suite ( ⟶ Show more (

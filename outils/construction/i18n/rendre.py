@@ -314,6 +314,7 @@ def _article_the():
 
 
 R_THE = None
+RENVOI = re.compile(r'((?:<(?:p|li|td)\b[^>]*>|[.!?][\s\u00a0])(?:<(?:b|i|strong|em)>)?)(<a class="cite ren-doc"[^>]*>)document')
 BLOC = re.compile(r'</?(?:p|h\d|li|div|td|th|section|details|summary|figcaption|blockquote|br)\b[^>]*>')
 
 
@@ -333,6 +334,7 @@ def article_the(s):
 def ecrire(rac, f):
     os.makedirs(os.path.dirname(f), exist_ok=True)
     s = '<!DOCTYPE html>\n' + LH.tostring(rac, encoding='unicode', method='html')
+    s = RENVOI.sub(r'\1\2Document', s)                       # « Document 8 counts… » en tête de phrase
     s = s.replace('thomashossen.github.io/prepena/generateurs/', 'thomashossen.github.io/prepena/en/generateurs/')
     s = article_the(s)
     open(f, 'w', encoding='utf8').write(s)
@@ -418,6 +420,10 @@ def main():
     if reste_p:
         print('paramètres de figures non traduits :', sorted(reste_p))
     print('restes des scripts :', N.rendre(racine, mem, pages, manq))
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+    import recherche_texte                              # index de la recherche dans le texte, sur les pages définitives
+    recherche_texte.indexer(racine)
+    recherche_texte.indexer(os.path.join(racine, 'en'))
     if manq:
         json.dump(manq, open('/tmp/tr/mots_formules.json', 'w'), ensure_ascii=False, indent=0)
         print(len(manq), 'mots de formules à traduire')

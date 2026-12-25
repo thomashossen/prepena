@@ -722,7 +722,6 @@ def ann_court(ep):
 
 # Nouveaux concours blancs (24 décembre 2026) : chaque chiffre du corrigé renvoie à sa source ; « document 4 » mène au document 4
 # du dossier de la page (survol : sa référence ; clic : le document s'ouvre).
-DOCS_LIES = re.compile(r'(?:insp-cb1[4-9]|fph-ext-cb[6-9]|fph-int-cb[1-9]|inet-ext-cb[7-9]|inet-int-cb[7-9]|dgccrf-gea-cb(?:8|9|10))-2027$')
 
 
 def lier_documents(page):
@@ -742,6 +741,13 @@ def lier_documents(page):
 
     def lien(m):
         return f'<a class="cite ren-doc" href="#doc-{m.group(1)}">document\u00a0{m.group(1)}</a>' if m.group(1) in nums else m.group(0)
+    def liens(m):                                    # « documents 8 et 9 »
+        a = re.findall(r'\d+', m.group(0))
+        if any(n not in nums for n in a):
+            return m.group(0)
+        x = f'<a class="cite ren-doc" href="#doc-{a[0]}">documents\u00a0{a[0]}</a>'
+        return x + re.sub(r'\d+', lambda k: f'<a class="cite ren-doc" href="#doc-{k.group(0)}">{k.group(0)}</a>', m.group(0)[len('documents ') + len(a[0]):])
+    L[::2] = [re.sub(r'\bdocuments[ \u00a0\u202f]\d{1,2}(?:, \d{1,2})* et \d{1,2}(?!\d|,\d)', liens, x) for x in L[::2]]
     L[::2] = [re.sub(r'\bdocument[ \u00a0\u202f](\d{1,2})(?!\d|,\d)', lien, x) for x in L[::2]]
     return tete + ''.join(L)
 
@@ -877,8 +883,8 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
     page = ''.join(h).replace('@RACINE@', '../')
     # 1er → 1<sup>er</sup> (hors balises et formules)
     page = re.sub(r'>[^<]*\b1er\b[^<]*', lambda m: re.sub(r'\b1er\b', '1<sup>er</sup>', m.group(0)), page)
-    if DOCS_LIES.match(ep['id']):
-        page = lier_documents(page)
+    import annales_renvois_documents                 # « document N » pour toute source du dossier (25/12/2026, 14 h 49)
+    page = lier_documents(annales_renvois_documents.completer(page, ep['id']))
     return titre, page
 
 

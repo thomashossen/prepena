@@ -152,8 +152,13 @@ def glossaire(rac):
     for g in groupes:
         haut.remove(g)
     par = {}
+    import glossaire as _g
     for e in entrees:
         e.tail = None
+        if 'glos-renvoi' in e.get('class'):                 # même règle qu'en français, sur les titres anglais
+            t = ''.join(e.find('dt').itertext()).strip()
+            if t in _g.SANS_ANGLAIS or not _g.renvoi_utile(t, ''.join(e.find('dd').find('a').itertext())):
+                continue
         k = cle(''.join(e.find('dt').itertext()))
         par.setdefault(k[0].upper() if k[:1].isalpha() else '#', []).append((k, e))
     lettres = sorted(x for x in par if x != '#') + (['#'] if '#' in par else [])

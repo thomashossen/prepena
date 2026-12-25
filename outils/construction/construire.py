@@ -345,6 +345,9 @@ def main():
     # table des figures et des tableaux, reliée au plan du site (23 décembre 2026, 22 h 47)
     import table_figures
     table_figures.ecrire(RACINE_SITE)
+    # page « Recherche » dans tout le texte (25 décembre 2026, 14 h 10) ; l'index est écrit à la fin de i18n/rendre.py
+    import recherche_texte
+    recherche_texte.ecrire(RACINE_SITE)
     import progression_donnees
     progression_donnees.tout(RACINE_SITE)
     # majuscules et particules dans le texte (ministère, Assemblée nationale, police, de Gaulle), 16 décembre 2026

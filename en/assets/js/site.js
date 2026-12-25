@@ -122,6 +122,7 @@
       });
     });
   });
+  function simple(s) { return norm(s); }
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
   /* ---------- infobulles du glossaire ---------- */
@@ -200,10 +201,10 @@
       if (!EN && !/[()]/.test(cle) && !(cle.length < 8 && g.t.indexOf(cle.toUpperCase()) >= 0)) forme(cle, cle);
     }
     document.querySelectorAll('strong.terme').forEach(function (x) { var y = G[x.getAttribute('data-terme')]; if (y) vus[y.a] = 1; });
-    var hors = 'a,button,select,label,code,.terme,.katex,.biblio,.comprehension,.probleme,.demo,.corrige,.exercice,figure,table,.tableau,.formule,.bloc-lab,.bloc-titre,h1,h2,h3,h4,h5,.appel,sup';
+    var hors = 'a,button,select,label,code,.terme,.katex,.biblio,.comprehension,.probleme,.demo,.corrige,.exercice,figure,table,.tableau,.formule,.timbre,.bloc-lab,.bloc-titre,h1,h2,h3,h4,h5,.appel,sup';
     zones.forEach(function (z) {
       z.querySelectorAll('p, li, dd').forEach(function (p) {
-        if (p.closest('.biblio,.comprehension,.probleme,.demo,.exercice,figure,table')) return;
+        if (p.closest('.biblio,.comprehension,.probleme,.demo,.exercice,.timbre,figure,table')) return;
         if (p.querySelector('p, li')) return;
         var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null), n, l = [];
         while ((n = w.nextNode())) { if (n.nodeValue.length > 3 && !(n.parentNode !== p && n.parentNode.closest(hors) && p.contains(n.parentNode.closest(hors)))) l.push(n); }
@@ -311,10 +312,17 @@
   function recherche() {
     var ouverte = document.querySelector('.voile.voile-recherche');
     if (ouverte) { var champ = ouverte.querySelector('input'); champ.focus(); champ.select(); return; }
-    var v = fenetre('<label class="saut" for="rq">Search</label><input id="rq" type="search" placeholder="Search for a page, a notion, an author, an SAQ, a figure" autocomplete="off"><ul class="resultats"></ul>');
+    var v = fenetre('<label class="saut" for="rq">Search</label><input id="rq" type="search" placeholder="Search for a page, a notion, an author, an SAQ, a figure" autocomplete="off"><ul class="resultats"></ul><a class="r-texte" href="#">Advanced search in the full text</a>');
     v.classList.add('voile-recherche');
-    var inp = v.querySelector('input'), ul = v.querySelector('ul');
+    var inp = v.querySelector('input'), ul = v.querySelector('ul'), prof = v.querySelector('.r-texte');
+    /* recherche dans le texte intégral (25 décembre 2026) : lien au bas de la fenêtre, ou touche Entrée */
+    function approfondir() { prof.href = RAC + 'recherche.html' + (inp.value.trim() ? '?q=' + encodeURIComponent(inp.value.trim()) : ''); }
+    approfondir(); inp.addEventListener('input', approfondir);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && inp.value.trim()) { e.preventDefault(); location.href = prof.href; } });
     inp.focus();
+    function norm(s) { return simple(String(s || '').replace(/[œŒ]/g, 'oe')); }
+    /* un mot de quatre lettres ou moins est cherché en début de mot (« ISIN » ne trouve pas « voisin »), un mot plus long partout */
+    function rang(k, m) { var i = k.search(new RegExp('(?:^|[^a-z0-9])' + m.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&'))); return i > 0 ? i + 1 : i === 0 && k.indexOf(m) !== 0 ? 1 : i < 0 && m.length > 4 ? k.indexOf(m) : i; }
     var idx = [];
     D.pages.forEach(function (p) { idx.push({ t: p.t, n: p.i, u: p.u, s: p.p.join(' · '), k: norm(p.i + ' ' + p.t + ' ' + p.p.join(' ')) }); });
     D.qrc.forEach(function (q) { idx.push({ t: q.titre, n: 'SAQ', u: q.url + '#' + q.id, s: 'Short-answer question · ' + q.page, k: norm(q.titre) }); });
@@ -340,13 +348,13 @@
       if (!mots.length) { ul.innerHTML = ''; return; }
       var res = idx.map(function (it) {
         var sc = 0;
-        mots.forEach(function (m) { var i = it.k.indexOf(m); if (i >= 0) sc += (i === 0 ? 3 : 1) + (norm(it.t).indexOf(m) >= 0 ? 2 : 0); else sc -= 10; });
+        mots.forEach(function (m) { var i = rang(it.k, m); if (i >= 0) sc += (i === 0 ? 3 : 1) + (rang(it.tn || (it.tn = norm(it.t)), m) >= 0 ? 2 : 0); else sc -= 10; });
         return [sc, it];
       }).filter(function (x) { return x[0] > 0; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 25);
       ul.innerHTML = res.map(function (x) {
         var it = x[1];
         return '<li><a href="' + RAC + it.u + '"><span class="n">' + it.n + '</span>' + esc(it.t) + '<small>' + esc(it.s || '') + '</small></a></li>';
-      }).join('') || '<li style="padding:8px;color:var(--gris)">No results.</li>';
+      }).join('') || '<li style="padding:8px;color:var(--gris)">No matching title, notion or author.</li>';
     });
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -437,6 +445,14 @@
     if (q0 && q0.classList.contains('qrc')) setTimeout(function () { entrainer(q0); }, 300);
   }
 
+  /* ---------- arrivée depuis la page Recherche : occurrences surlignées ---------- */
+  var ch = new URLSearchParams(location.search);
+  if (ch.get('cherche')) {
+    var st = document.createElement('script'); st.src = RAC + 'assets/js/trouver.js';
+    st.onload = function () { window.PREPENA_TROUVER.surligner(ch.get('cherche'), +ch.get('o') || 0, +ch.get('t') || 0); };
+    document.head.appendChild(st);
+  }
+
   /* ---------- formules en ligne plus larges que la colonne : bande qui défile ---------- */
   function largeurs() {
     // mesure refaite à chaque fois, sur la mise en page sans bande : une largeur provisoire (rotation, aperçu) ne laisse pas de trace
@@ -487,6 +503,7 @@
   }
   function adresse(b) {
     var u = new URL(location.href);
+    ['cherche', 'o', 't'].forEach(function (k) { u.searchParams.delete(k); });
     var v = (b.querySelector('.pb-n').value || '').trim();
     if (/^\d+$/.test(v)) u.searchParams.set('n', v); else u.searchParams.delete('n');
     var sel = b.querySelector('.pb-niv'), g = b.querySelector('.pb-g-niv');
