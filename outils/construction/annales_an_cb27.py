@@ -21,7 +21,7 @@ SUJETS = {
 
 def epreuves():
     for c, (n, sujets) in SUJETS.items():
-        e = epreuve('an', 2027, [{'titre': t, 'themes': th} for t, th in sujets], type_='questions', duree=4, coef=4, label=f'Concours blanc n° {n}')
+        e = epreuve('an', 2027, [{'titre': t, 'themes': th} for t, th in sujets], type_='questions', duree=4, coef=4, label=f'Concours blanc {n}')
         e.update(id=f'an-{c}-2027', cb=n, officielle=False)
         yield e
 

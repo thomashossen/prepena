@@ -236,8 +236,8 @@ A('dgccrf|leconomie sociale et solidaire peut elle etre une alternative au capit
   ['BaakliniMillard2025'])  # [22]
 A('dgccrf|leconomie sociale et solidaire peut elle etre une alternative au capitalisme',
   'L’ESS ne constitue pourtant pas une alternative globale : el',
-  'Son financement en témoigne : l’encours des placements solidaires n’atteignait que 30,2 milliards d’euros à la fin de 2023, selon la Banque de France (2025).',
-  ['BDF2025FinanceSolidaire'])  # [23]
+  'Son financement en témoigne : l’encours des placements solidaires n’atteignait que 27,5 milliards d’euros à la fin de 2023, selon la Cour des comptes (2025).',
+  ['CourComptes2025ESS'])  # [23]
 A('dgccrf|leconomie sociale et solidaire peut elle etre une alternative au capitalisme',
   'Les grandes organisations de l’ESS tendent à se banaliser : ',
   'Natixis, filiale cotée du groupe coopératif BPCE, revendique ainsi 22 % du financement de l’économie française, selon Natixis (2023).',

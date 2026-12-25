@@ -20,7 +20,7 @@ RUBRIQUES = ['cours', 'annales', 'glossaire', 'auteurs', 'reperes', 'biblio']   
 TAILLE = 1_300_000                                                              # caractères par lot, au plus
 BALISES = {'script', 'style', 'svg', 'noscript', 'button', 'iframe', 'nav', 'select', 'input', 'textarea', 'template'}
 ECARTES = {'fil', 'qexp', 'probleme', 'figure-seule', 'minuteur', 'glos-pages', 'cc-barre', 'cc-pied', 'lettres', 'voisins', 'marquer', 'sur-page', 'fr-liens', 'saut', 'sr', 'appel', 'lien-ref', 'katex-mathml'}
-# étiquettes suivies sans espace du texte qu'elles annoncent (« Proposition 1 », « Document no 1 », une date) : une espace est ajoutée entre deux lettres ou chiffres ; même liste dans trouver.js
+# étiquettes suivies sans espace du texte qu'elles annoncent (« Proposition 1 », « Document 1 », une date) : une espace est ajoutée entre deux lettres ou chiffres ; même liste dans trouver.js
 ETIQUETTES = {'n', 'qn', 'ann-doc-n', 'fr-date', 'pb-n', 'taf-s', 'taf-n', 'gb-lib', 'gb-titre', 'dn-n', 'gt-odd-n', 'gt-lettre'}
 PORTEURS = {'g-crit', 'g-total', 'ann-resume'}
 BLOCS = {'p', 'div', 'li', 'ul', 'ol', 'dl', 'dt', 'dd', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'section', 'article', 'details', 'summary',

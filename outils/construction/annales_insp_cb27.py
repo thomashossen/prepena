@@ -50,7 +50,7 @@ for _n, (_objet, _service, _blocs, _refs) in CORRIGES.items():
 def epreuves():
     for n, (titre, themes, docs, _, mise) in NOTES.items():
         ident = f'insp-cb{n}-2027'
-        e = epreuve('insp', 2027, [{'titre': titre, 'themes': themes}], type_='note', duree=5, coef=None, label=f'Concours blanc n° {n}', consigne=mise)
+        e = epreuve('insp', 2027, [{'titre': titre, 'themes': themes}], type_='note', duree=5, coef=None, label=f'Concours blanc {n}', consigne=mise)
         e.update(id=ident, cb=n, officielle=False)
         e['mise'] = list(mise)
         e['documents'] = [{'k': i, 'ref': r, 'lien': l, 'ouvert': False, 'html': '', 'resume': ''} for i, (r, l, _) in enumerate(docs, 1)]

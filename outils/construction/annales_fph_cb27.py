@@ -42,7 +42,7 @@ for _c, (_objet, _service, _dest, _blocs, _refs) in CORRIGES.items():
 def epreuves():
     for c, (n, titre, themes, mise) in SUJETS.items():
         ident = _id(c)
-        e = epreuve('dh', 2027, [{'titre': titre, 'themes': themes}], type_='note' if mise else 'dossier', duree=4, coef='4 (majeure) ou 2 (mineure)', label=f'Concours blanc n° {n}', consigne=mise)
+        e = epreuve('dh', 2027, [{'titre': titre, 'themes': themes}], type_='note' if mise else 'dossier', duree=4, coef='4 (majeure) ou 2 (mineure)', label=f'Concours blanc {n}', consigne=mise)
         e.update(id=ident, cb=n, officielle=False)
         if mise:
             e['mise'] = list(mise)

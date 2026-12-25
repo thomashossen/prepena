@@ -1404,7 +1404,7 @@
       if (te <= 0.05) reg = 'Free trade: the domestic price is the world price and national welfare is at its maximum, as established by the proposition that follows the figure.';
       else if (prohib) reg = 'Prohibitive tariff: from t = ' + fr(tmax, 1) + ', imports cease and the domestic price is the autarky price; any further increase in the tariff has no effect (“water in the tariff”), and the revenue ' + htmlMath('$c') + ' disappears.';
       else if (inst === 'droit') reg = 'The tariff transfers ' + htmlMath('$a') + ' from consumers to producers and ' + htmlMath('$c') + ' to the state; the national loss is limited to triangles ' + htmlMath('$b') + ' (production distortion) and ' + htmlMath('$d') + ' (consumption distortion), and it grows with the square of the tariff.';
-      else if (inst === 'contingent') reg = 'A quota set at the level of imports ' + fr(Qd1 - Qs1, 1) + ' produces the same prices and the same quantities; area ' + htmlMath('$c') + ' becomes a rent captured by the importers who hold the licences, and the national loss remains ' + htmlMath('$b+d') + '. But a rise in demand would raise the domestic price instead of increasing imports.';
+      else if (inst === 'contingent') reg = 'A quota set equal to imports ' + fr(Qd1 - Qs1, 1) + ' produces the same prices and the same quantities; area ' + htmlMath('$c') + ' becomes a rent captured by the importers who hold the licences, and the national loss remains ' + htmlMath('$b+d') + '. But a rise in demand would raise the domestic price instead of increasing imports.';
       else reg = 'With an export restraint, it is foreign exporters who sell at a higher price: the rent ' + htmlMath('$c') + ' leaves the country, and the national loss rises to ' + htmlMath('$b+c+d') + ', as with the Japanese export restraint of 1981.';
       cad.cotes('<span><em>Domestic price</em> ' + fr(Pw, 0) + ' → <b>' + fr(Pt, 1) + '</b>' + (prohib && v.t > tmax ? ' (actual tariff ' + fr(tmax, 1) + ')' : '') + '</span>'
         + '<span><em>Output</em> ' + fr(Qs, 1) + ' → <b>' + fr(Qs1, 1) + '</b>; <em>consumption</em> ' + fr(Qd, 1) + ' → <b>' + fr(Qd1, 1) + '</b>; <em>imports</em> ' + fr(Qd - Qs, 1) + ' → <b>' + fr(Qd1 - Qs1, 1) + '</b></span>'
@@ -4784,7 +4784,7 @@
         cmd = cmd.filter(function (c) { if (c <= i + 1) { cyc++; if (enRup) rup++; enRup = false; P.push([i + 1, st]); st += Q; return false; } return true; });
         if (st + Q * cmd.length <= Rc) cmd.push(i + 1 + v.L);
       }
-      var hi = Math.ceil((Math.max.apply(null, P.map(function (q) { return q[1]; })) + 200) / 500) * 500, R = Repere(cad.hote, { x0: 0, x1: T, y0: 0, y1: hi, H: p.H || 380, g: 56, lx: 'days', ly: 'stock, in units', aria: 'Simulated evolution of stock with a reorder point' });
+      var hi = Math.ceil((Math.max.apply(null, P.map(function (q) { return q[1]; })) + 200) / 500) * 500, R = Repere(cad.hote, { x0: 0, x1: T, y0: 0, y1: hi, H: p.H || 380, g: 56, lx: 'days', ly: 'stock, in units', aria: 'Simulated path of stock with a reorder point' });
       if (SS > 0) R.aire(function () { return SS; }, function () { return 0; }, 0, T, C.s3, 0.2);
       R.segment(0, Rc, T, Rc, { stroke: C.s1, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }); R.etiquette(T - 2, Rc, 'reorder point ' + fr(Rc, 0), { dy: -7, anchor: 'end', col: C.s1, gras: true }); R.chemin(P, { stroke: C.s2, 'stroke-width': 2.2 });
       cad.legende([{ nom: 'stock', col: C.s2 }, { nom: 'safety stock', col: C.s3 }, { nom: 'reorder point', col: C.s1, tirets: true }]);
@@ -5351,7 +5351,7 @@
       var h = hasard(100 + v.g), S = 100, M = v.m, mn = 0.75 * v.m, verse = v.m, P = [[0, M]], A = [], t, cum = v.m, dt = 1 / 252, hi = v.m * 2.2, n = 60;
       for (t = 1; t <= n; t++) { var S1 = S * Math.exp((v.d / 100) / n + v.v / 100 * Math.sqrt(dt) * h.n()); M += S1 - S; S = S1; P.push([t, M]); if (M < mn) { A.push([t, M]); verse += v.m - M; M = v.m; P.push([t, M]); } }
       hi = Math.max(hi, Math.max.apply(null, P.map(function (q) { return q[1]; })) * 1.1); var lo = Math.min(0, Math.min.apply(null, P.map(function (q) { return q[1]; })) * 1.2);
-      var R = Repere(cad.hote, { x0: 0, x1: n, y0: lo, y1: hi, H: p.H || 380, lx: 'trading days', ly: 'margin deposit, for a contract of 100', aria: 'Simulated evolution of the margin deposit of a futures buyer' });
+      var R = Repere(cad.hote, { x0: 0, x1: n, y0: lo, y1: hi, H: p.H || 380, lx: 'trading days', ly: 'margin deposit, for a contract of 100', aria: 'Simulated path of the margin deposit of a futures buyer' });
       R.segment(0, v.m, n, v.m, { stroke: C.gris, 'stroke-width': 1.3, 'stroke-dasharray': '5 4' }); R.segment(0, mn, n, mn, { stroke: C.s1, 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }); R.chemin(P, { stroke: C.s2, 'stroke-width': 2.4 }); A.forEach(function (q) { R.point(q[0], q[1], C.s1, 5.5); });
       cad.legende([{ nom: 'deposit', col: C.s2 }, { nom: 'initial margin', col: C.gris, tirets: true }, { nom: 'maintenance margin', col: C.s1, tirets: true }]);
       var g = S - 100; cad.cotes('<span><em>Final price</em> <b>' + fr(S, 1) + '</b></span><span><em>Margin calls</em> <b>' + A.length + '</b></span><span><em>Total paid in</em> <b>' + fr(verse, 1) + '</b></span><span><em>Result</em> <b>' + signe(g, 1) + '</b>, or ' + signe(100 * g / v.m, 0) + '% of the initial stake</span>'

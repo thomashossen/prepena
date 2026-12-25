@@ -22,7 +22,7 @@ def _id(c):
 def epreuves():
     for c, (n, titre, themes) in SUJETS.items():
         ident = _id(c)
-        e = epreuve('inet-int', 2027, [{'titre': titre, 'themes': themes}], type_='dossier', duree=4, coef=3, label=f'Concours blanc n° {n}')
+        e = epreuve('inet-int', 2027, [{'titre': titre, 'themes': themes}], type_='dossier', duree=4, coef=3, label=f'Concours blanc {n}')
         e.update(id=ident, cb=n, officielle=False)
         e['documents'] = [{'k': i, 'ref': r, 'lien': l, 'ouvert': False, 'html': '', 'resume': ''} for i, (r, l, _) in enumerate(DOCS[c], 1)]
         for i, (_, _, res) in enumerate(DOCS[c], 1):

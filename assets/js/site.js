@@ -189,8 +189,8 @@
       var l = motsDe(t).map(function (x) { return x.m.normalize('NFD').charAt(0).toUpperCase(); }).join('');
       return l.indexOf(s.charAt(0)) >= 0 && l.indexOf(s.charAt(s.length - 1)) >= 0;
     }
-    var ici = (/([^\/]*)\.html/.exec(pageUrl || '') || ['', ''])[1];
-    if (chap && !/^\d-/.test(ici)) ici = chap.slice(-1) + '-' + ici;
+    var chemin = pageUrl || decodeURIComponent(location.pathname), ici = (/([^\/]*)\.html/.exec(chemin) || ['', ''])[1], num = /chapitre-(\d)\//.exec(chemin);      // fiches et annales n'ont pas de data-page
+    if (num && !/^\d-/.test(ici)) ici = num[1] + '-' + ici;
     for (cle in G) {
       var g = G[cle];
       var ou = Math.max(g.x === 1 ? 3 : g.x || 0, EN && g.e ? (g.e === 1 ? 3 : 2) : 0);      // 3 : jamais ; 2 : dans le chapitre de la notion
@@ -206,10 +206,10 @@
       z.querySelectorAll('p, li, dd').forEach(function (p) {
         if (p.closest('.biblio,.comprehension,.probleme,.demo,.exercice,.timbre,figure,table')) return;
         if (p.querySelector('p, li')) return;
-        var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null), n, l = [];
-        while ((n = w.nextNode())) { if (n.nodeValue.length > 3 && !(n.parentNode !== p && n.parentNode.closest(hors) && p.contains(n.parentNode.closest(hors)))) l.push(n); }
-        l.forEach(function (noeud) {
-          var t = noeud.nodeValue, mots = motsDe(t), i = 0, trouves = [];
+        var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null), n, l = [], tout = '';      // tout : texte du paragraphe, où l'on lit le contexte d'un mot en italique
+        while ((n = w.nextNode())) { if (n.nodeValue.length > 3 && !(n.parentNode !== p && n.parentNode.closest(hors) && p.contains(n.parentNode.closest(hors)))) l.push({ n: n, o: tout.length }); tout += n.nodeValue; }
+        l.forEach(function (y) {
+          var noeud = y.n, t = noeud.nodeValue, mots = motsDe(t), i = 0, trouves = [];
           var gras = noeud.parentNode.closest && noeud.parentNode.closest('strong, b');
           while (i < mots.length) {
             var k = null, j, f = '', bout = i;
@@ -222,7 +222,7 @@
             if (k !== null && gras && t.trim() !== t.slice(mots[i].a, mots[bout].b)) k = null;      // « convergence des prix » en gras : pas de demi-soulignement
             if (k !== null) {
               var id = G[k].a;
-              if (!vus[id] && !(G[k].h && new RegExp(G[k].h).test(ici + ' ' + t.slice(Math.max(0, mots[i].a - 25), mots[i].a) + '[' + t.slice(mots[i].a, mots[bout].b) + ']' + t.slice(mots[bout].b, mots[bout].b + 25)))) { vus[id] = 1; trouves.push({ a: mots[i].a, b: mots[bout].b, k: k }); }
+              if (!vus[id] && !(G[k].h && new RegExp(G[k].h).test(ici + ' ' + tout.slice(Math.max(0, y.o + mots[i].a - 25), y.o + mots[i].a) + '[' + t.slice(mots[i].a, mots[bout].b) + ']' + tout.slice(y.o + mots[bout].b, y.o + mots[bout].b + 25)))) { vus[id] = 1; trouves.push({ a: mots[i].a, b: mots[bout].b, k: k }); }
               i = bout + 1;
             } else i += 1;
           }

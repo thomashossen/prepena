@@ -66,15 +66,15 @@ NIVEAUX = {'Facile': 'Easy', 'Intermédiaire': 'Intermediate', 'Difficile': 'Dif
 
 
 def source(m):
-    """« Douanes · Concours blanc n° 4 », « D3S · Session 2026, concours externe et concours Talents »."""
-    if not re.search(r'(?:Concours blanc n° \d+|[Ss]ession \d{4}|[Cc]oncours \d{4})', m):
+    """« Douanes · Concours blanc 4 », « D3S · Session 2026, concours externe et concours Talents »."""
+    if not re.search(r'(?:Concours blanc \d+|[Ss]ession \d{4}|[Cc]oncours \d{4})', m):
         return None
     out = []
     for x in re.split(r'( · |, | et (?=concours|troisième))', m):
         y = {' et ': ' and '}.get(x, x)
-        z = re.match(r'^Concours blanc n° (\d+)$', x)
+        z = re.match(r'^Concours blanc (\d+)$', x)
         if z:
-            y = 'Mock exam no. ' + z.group(1)
+            y = 'Mock exam ' + z.group(1)
         z = re.match(r'^[Ss]ession (\d{4})$', x)
         if z:
             y = z.group(1) + ' session'

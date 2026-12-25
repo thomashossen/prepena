@@ -66,7 +66,7 @@ def epreuves():
                 L.append({'titre': s[0], 'themes': s[1]})
         if c in DOCUMENTS:
             t, lignes, leg = DOCUMENTS[c]; L[3]['enonce'] = f'<p><strong>{t}</strong></p>' + tableau(lignes, leg)
-        e = epreuve(k, 2027, L, type_='questions', duree=duree, coef=coef, label=f'Concours blanc n° {n}')
+        e = epreuve(k, 2027, L, type_='questions', duree=duree, coef=coef, label=f'Concours blanc {n}')
         e.update(id=f'{c}-2027', cb=n, officielle=False)
         yield e
 

@@ -28,6 +28,9 @@ CONTEXTES['insp-officiel-2026-concours-externe'] = [('OCDE (2024)', 'subventions
 
 # (épreuves, français, français nouveau, anglais, anglais nouveau) ; les fragments ne contiennent ni citation ni formule
 REMPLACER = [
+ (('inet-int-cb8-2027',), 'contre 30 % dans ceux de l’État, et que', 'contre 30 % dans ceux de l’État (document 3), et que', 'against 30% in those of central government, and when', 'against 30% in those of central government (document 3), and when'),
+ (('dgccrf-gea-cb8-2027',), 'a d’ailleurs reculé de 1,7 %, et cette', 'a d’ailleurs reculé de 1,7 % (document 1), et cette', 'actually fell by 1.7%, and this', 'actually fell by 1.7% (document 1), and this'),
+ (('dgccrf-gea-cb2-2027',), 'l’amende ne représente qu’environ 1,2 %', 'l’amende ne représente, par notre calcul, qu’environ 1,2 %', 'the fine represents only around 1.2%', 'the fine represents, by our calculation, only around 1.2%'),
  (('d3s-officiel-2025-externe',), 'dont le dossier résume l’étude', 'dont le document 2 résume l’étude', 'whose study is summarised in the documents', 'whose study is summarised in document 2'),
  (('d3s-officiel-2025-interne',), 'à la fin de 2024 dans le dossier, a', 'à la fin de 2024 (document 3), a', 'at the end of 2024 in the documents, reached', 'at the end of 2024 (document 3), reached'),
  (('d3s-officiel-2025-interne',), 'La note de 2022 présente dans le dossier fait', 'Le document 1 fait', 'The 2022 note included in the documents makes', 'Document 1 makes'),
@@ -160,11 +163,49 @@ AJOUTER = [
   'The fifty largest sites must cut their emissions by 24 million tonnes by 2030 (document 10).'),
 ]
 
+# (épreuves, numéro du document, phrase ajoutée à la fin du résumé affiché, la même en anglais) : chiffres du document que le corrigé cite et que le résumé ne
+# donnait pas (règle de l'auteur, 24 décembre 2026, 14 h 02) ; relus dans le document le 25 décembre 2026
+COMPLEMENTS = [
+ (('inet-int-officiel-2020',), 2, 'Autre chiffre du document : en 2009, les droits de douane ne formaient que 8 % des mesures protectionnistes.',
+  'Another figure in the document: in 2009, customs duties made up only 8% of protectionist measures.'),
+ (('inet-int-officiel-2024-troisieme',), 8, 'Autre chiffre du document : en 2070, plus de 30 % des habitants auraient 65 ans ou plus dans 64 départements.',
+  'Another figure in the document: by 2070, more than 30% of inhabitants would be aged 65 or over in 64 departments.'),
+ (('inet-int-officiel-2024',), 11, 'Autres chiffres du document : l’effort annuel se partage surtout entre la rénovation des logements (21 milliards d’euros), celle des bureaux et des commerces (17), les entreprises (13) et les bâtiments publics (10).',
+  'Other figures in the document: the annual effort is mainly divided between the renovation of housing (21 billion euros), that of offices and shops (17), firms (13) and public buildings (10).'),
+ (('inet-int-officiel-2025',), 7, 'Autre chiffre du document : les volontaires étaient privés d’emploi depuis 56 mois en moyenne.',
+  'Another figure in the document: the volunteers had been out of work for 56 months on average.'),
+ (('fph-int-cb3-2027',), 1, 'Autres chiffres du document : entre 2020 et 2024, l’écart d’espérance de vie entre les 5 % les plus aisés et les 5 % les plus modestes atteint 13 ans chez les hommes et près de 9 ans chez les femmes.',
+  'Other figures in the document: between 2020 and 2024, the gap in life expectancy between the richest 5% and the poorest 5% was 13 years for men and almost 9 years for women.'),
+ (('inet-int-cb7-2027',), 5, 'Autres chiffres du document : les recettes tarifaires atteignent 38 millions d’euros à Grenoble et 265 millions à Lyon.',
+  'Other figures in the document: fare revenue amounts to 38 million euros in Grenoble and 265 million in Lyon.'),
+ (('inet-int-cb8-2027',), 2, 'Autres chiffres du document : la Cour des comptes européenne évalue l’ensemble de la commande publique à 400 milliards d’euros par an, soit 14 % du PIB.',
+  'Other figures in the document: the European Court of Auditors puts public procurement as a whole at 400 billion euros per year, or 14% of GDP.'),
+ (('inet-int-cb8-2027',), 8, 'Autre chiffre du document : les jeunes entreprises innovantes ont reçu 1,75 milliard d’euros de commandes publiques en 2022.',
+  'Another figure in the document: innovative young companies received 1.75 billion euros of public orders in 2022.'),
+ (('inet-int-cb9-2027',), 2, 'Autre chiffre du document : le nombre de médecins en activité a augmenté de 40,6 % en Haute-Savoie entre 2010 et 2026.',
+  'Another figure in the document: the number of practising doctors rose by 40.6% in Haute-Savoie between 2010 and 2026.'),
+ (('inet-int-cb9-2027',), 10, 'Autre chiffre du document : les recettes des centres de la région Centre-Val de Loire se sont élevées à 0,25 million d’euros en 2021.',
+  'Another figure in the document: the revenue of the centres in the Centre-Val de Loire region amounted to 0.25 million euros in 2021.'),
+ (('dgccrf-gea-cb8-2027',), 1, 'Autre chiffre du document : un avion de nouvelle génération consomme jusqu’à 25 % de carburant de moins par passager.',
+  'Another figure in the document: a new-generation aircraft uses up to 25% less fuel per passenger.'),
+ (('insp-cb3-2026',), 11, 'Autre chiffre du document : au premier semestre 2022, les salaires mensuels réels ont baissé de 0,9 % dans le monde.',
+  'Another figure in the document: in the first half of 2022, real monthly wages fell by 0.9% worldwide.'),
+ (('insp-officiel-2024-concours-interne',), 12, 'Autres chiffres du document : un professeur titulaire débute à 2 102 euros nets par mois, et à 2 466 euros en réseau d’éducation prioritaire renforcé.',
+  'Other figures in the document: a tenured teacher starts on 2,102 euros net per month, and on 2,466 euros in a reinforced priority education network.'),
+ (('insp-officiel-2026-concours-interne',), 4, 'Autres chiffres du document : 63 % des utilisateurs de l’IA dans la finance et l’industrie manufacturière se disent plus satisfaits de leur travail, mais 75 % dans la finance et 77 % dans l’industrie jugent que leurs cadences se sont accélérées.',
+  'Other figures in the document: 63% of AI users in finance and manufacturing say that they enjoy their work more, but 75% in finance and 77% in manufacturing consider that their pace of work has increased.'),
+ (('insp-officiel-2026-concours-interne',), 6, 'Autre chiffre du document : en mai 2023, 35 % des établissements de dix salariés ou plus utilisaient l’intelligence artificielle ou la déployaient.',
+  'Another figure in the document: in May 2023, 35% of establishments with ten or more employees were using or deploying artificial intelligence.'),
+ (('insp-officiel-2026-troisième-concours',), 7, 'Autres chiffres du document : la trésorerie est un enjeu pour 72 % des structures interrogées, et les fonds propres pour 75 %.',
+  'Other figures in the document: cash flow is an issue for 72% of the organisations surveyed, and equity for 75%.'),
+]
+
 DANS_LE_DOSSIER = re.compile(r',?\s(?:jointe?s? au dossier|cité dans le dossier|reproduit dans le dossier|dans le dossier|dans le document joint au dossier|dans l’éditorial joint au dossier'
                              r'|dont la note figure au dossier|dont le dossier présente l’étude)(?=[,.])')
 CITE = re.compile(r'<a class="cite" href="#(bib-\d+-\d+)"[^>]*>(?:(?!</a>).)*</a>', re.S)
 REPRISE = re.compile(r'(?<![;:(])(?<!\bet)(?<!\bou)(?<!\bmais)(,?)[ \u00a0](?:selon|d’après) (?:l’|la |le |les )?$')
 VUS = {'remplacer': set(), 'ajouter': set(), 'sources': set()}
+TETE_DOC = re.compile(r'<span class="ann-doc-n">Document[^0-9]*?(\d+)</span>')
 
 
 def cle(notice):
@@ -187,8 +228,41 @@ def _suite(t):
     return '' if not t.strip() or re.match(r'\s*[.,;:)!?»]', t) else ','
 
 
+def nombres(t):
+    """Nombres écrits en chiffres dans un fragment de page, années exceptées."""
+    t = re.sub(r'<[^>]+>', '', t).replace('&nbsp;', ' ').replace('&#8239;', ' ')
+    t = re.sub(r'[\u202f\u00a0\u2009]', ' ', t)
+    t = re.sub(r'(?<=\d) (?=\d{3}(?!\d))', '', t)
+    return {x[:-2] if x.endswith(',0') else x for x in re.findall(r'\d+(?:,\d+)?', t) if not re.fullmatch(r'(?:19|20)\d\d', x)}
+
+
+def complements(page, ident):
+    """Ajoute aux résumés affichés les chiffres de COMPLEMENTS ; sans effet si la phrase y est déjà."""
+    for ids, n, fr, _en in COMPLEMENTS:
+        if ident not in ids:
+            continue
+        p = '<p>' + _typo(fr) + '</p>'
+        if p in page:
+            continue
+        m = next((m for m in TETE_DOC.finditer(page) if m.group(1) == str(n)), None)
+        fin = page.find('</details>', m.end()) if m else -1
+        i = page.find('<p class="ann-doc-absent">Texte non reproduit', m.end(), fin) if fin > 0 else -1
+        if i < 0:
+            print('RENVOIS DOCUMENTS : résumé introuvable', ident, n)
+            continue
+        page = page[:i] + p + page[i:]
+    return page
+
+
+def documents(tete):
+    """Nombres affichés par document : {numéro: ensemble}."""
+    L = list(TETE_DOC.finditer(tete))
+    return {int(m.group(1)): nombres(tete[m.end():tete.find('</details>', m.end())]) for m in L}
+
+
 def completer(page, ident, trace=False):
     """trace : l'attribut data-r indique la nature de chaque renvoi (a : ajouté après la citation ; r : mis à la place de la citation), pour deriver_documents.py."""
+    page = complements(page, ident)
     i = page.find('<div class="corrige-texte')
     if i < 0:
         return page
@@ -226,7 +300,7 @@ def completer(page, ident, trace=False):
     X = [(a, b, n) for a, b, n in CONTEXTES.get(ident, [])]
     if not B and not X:
         return tete + corps
-    out, pos, deja, corrige = [], 0, set(), None
+    out, pos, deja, corrige, affiche = [], 0, set(), None, documents(tete)
     for m in CITE.finditer(corps):
         n = B.get(m.group(1))
         avant, apres = corps[pos:m.start()], corps[m.end():m.end() + 700]
@@ -250,6 +324,10 @@ def completer(page, ident, trace=False):
             deja.add(n)
             continue
         r = REPRISE.search(avant)
+        if r and len(affiche.get(n, ())) >= 3:            # la source reste nommée quand le résumé affiché ne donne pas le chiffre
+            bout = re.split(r'[.?!;]\s|</a>|<p>|<li>', re.sub(r'\([^()]*\)', '', corps[max(0, m.start() - 600):m.start()]))[-1]
+            if 'par notre calcul' not in bout and nombres(bout) - affiche[n]:
+                r = None
         ref = 'document' + NB + str(n)
         t = f'<span data-r="%s" data-b="{m.group(1)}">{ref}</span>' if trace else '%.0s' + ref
         if n in deja and r and not _suite(apres) and not re.match(r'\s*, (?:qui|dont|lequel|laquelle|où)\b', apres) and not re.sub(r'<[^>]+>', '', avant[:r.start()]).endswith(')'):

@@ -299,7 +299,7 @@ Le droit transfère  ⟶ The tariff transfers
  à l’État ; la perte nationale se limite aux triangles  ⟶  to the state; the national loss is limited to triangles 
  (distorsion de production) et  ⟶  (production distortion) and 
  (distorsion de consommation), et elle croît comme le carré du droit. ⟶  (consumption distortion), and it grows with the square of the tariff.
-Un contingent fixé au niveau des importations  ⟶ A quota set at the level of imports 
+Un contingent fixé au niveau des importations  ⟶ A quota set equal to imports 
  produit les mêmes prix et les mêmes quantités ; l’aire  ⟶  produces the same prices and the same quantities; area 
  devient une rente captée par les importateurs qui détiennent les licences, et la perte nationale reste  ⟶  becomes a rent captured by the importers who hold the licences, and the national loss remains 
 . Mais une hausse de la demande ferait monter le prix intérieur au lieu d’accroître les importations. ⟶ . But a rise in demand would raise the domestic price instead of increasing imports.
@@ -2121,7 +2121,7 @@ Probabilité visée de ne pas être en rupture ⟶ Target probability of not run
 Délai de livraison ⟶ Delivery time
 jours ⟶ days
 stock, en unités ⟶ stock, in units
-Évolution simulée du stock avec un point de commande ⟶ Simulated evolution of stock with a reorder point
+Évolution simulée du stock avec un point de commande ⟶ Simulated path of stock with a reorder point
 point de commande  ⟶ reorder point 
 stock de sécurité ⟶ safety stock
 point de commande ⟶ reorder point
@@ -2586,7 +2586,7 @@ Tendance sur la période ⟶ Trend over the period
 Scénario simulé ⟶ Simulated scenario
 jours de bourse ⟶ trading days
 dépôt de garantie, pour un contrat de 100 ⟶ margin deposit, for a contract of 100
-Évolution simulée du dépôt de garantie d’un acheteur de contrat à terme ⟶ Simulated evolution of the margin deposit of a futures buyer
+Évolution simulée du dépôt de garantie d’un acheteur de contrat à terme ⟶ Simulated path of the margin deposit of a futures buyer
 dépôt ⟶ deposit
 marge initiale ⟶ initial margin
 marge de maintien ⟶ maintenance margin

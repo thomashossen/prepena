@@ -16,7 +16,7 @@ SUJETS = {
 def epreuves():
     for c, (n, sujets) in SUJETS.items():
         e = epreuve('dgccrf', 2027, [{'titre': t, 'points': p, 'themes': th} for t, p, th in sujets], type_='questions', duree=3, coef=1,
-                    label=f'Concours blanc n° {n}')
+                    label=f'Concours blanc {n}')
         e.update(id=f'dgccrf-{c}-2027', cb=n, officielle=False)
         yield e
 

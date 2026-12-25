@@ -51,7 +51,7 @@ def epreuves():
     for c, (n, sujets) in SUJETS.items():
         ident = f'dgccrf-gea-{c}-2027'
         e = epreuve('dgccrf-gea', 2027, [{'titre': t, 'points': p, 'themes': th} for t, p, th in sujets], type_='questions', duree=3, coef=1,
-                    label=f'Concours blanc n° {n}')
+                    label=f'Concours blanc {n}')
         e.update(id=ident, cb=n, officielle=False)
         e['sujets'][1]['support'] = {'mots': [], 'docs': [_doc(j, r, l) for j, (r, l, _) in enumerate(DOCS[c], 1)]}
         for j, (_, _, res) in enumerate(DOCS[c], 1):

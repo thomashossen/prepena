@@ -352,7 +352,7 @@ note('inet-int-officiel-2024-troisieme', [
               'cout': "Environ 2 € par heure d’intervention (hypothèse), en partie couvert par la branche autonomie",
               'langage': "« On ne vieillit bien chez soi que si celle qui nous aide vit bien de son métier. »"}},
     (3, "Prolonger les carrières et accueillir utilement"),
-    "Les collectivités sont de gros employeurs, et leurs agents vieillissent aussi. Or 42,4 % seulement des Français de 60 à 64 ans occupent un emploi, relève le Sénat (2025). Le document 7 recommande de prévenir l’usure plutôt que d’organiser les départs. Pour l’accueil, le département gagnera à cibler les personnes qu’il peut convaincre, en offrant ce qui décide une installation, un emploi pour les deux conjoints, une garde d’enfant et un logement.",
+    "Les collectivités sont de gros employeurs, et leurs agents vieillissent aussi. Or 42,4 % seulement des Français de 60 à 64 ans occupaient un emploi en 2024, relève le Sénat (2025). Le document 7 recommande de prévenir l’usure plutôt que d’organiser les départs. Pour l’accueil, le département gagnera à cibler les personnes qu’il peut convaincre, en offrant ce qui décide une installation, un emploi pour les deux conjoints, une garde d’enfant et un logement.",
     {'prop': {'titre': "Préparer dès 50 ans la seconde partie de carrière des agents",
               'mesure': "Proposer à chaque agent un entretien, une formation et un poste adapté avant l’inaptitude ; recourir au tutorat pour transmettre les savoirs ; partager les offres de reconversion avec les autres collectivités.",
               'pilote': "Direction des ressources humaines et centre de gestion",

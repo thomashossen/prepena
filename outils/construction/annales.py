@@ -197,7 +197,7 @@ def numeroter_cb(d):
                      key=lambda e: (max(e['annees']), e['cb'] or 0, e['id']))
         for i, e in enumerate(cbs, 1):
             e['cb_n'] = i
-            e['label'] = f'Concours blanc n° {i}'
+            e['label'] = f'Concours blanc {i}'
 
 
 def _duree(h):
@@ -662,7 +662,7 @@ def _absent_propre(h):
 
 
 def doc_html(d, num, replie=False):
-    tete = (f'Document n°{NB}{num}' if num else 'Document')
+    tete = (f'Document{NB}{num}' if num else 'Document')      # « Document 3 », comme dans les corrigés (demande de l'auteur, 25 décembre 2026, 16 h 31)
     ref = lier(d.get('ref') or '')
     if d.get('lien'):
         _lab = f'sujet officiel, p.{NB}{d["lien_page"]}' if d.get('lien_page') else d.get('lien_lab', 'lien')
@@ -824,7 +824,7 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
     for s in ep['sujets']:
         if s.get('support') and (s['support'].get('docs') or []):
             docs_s = s['support']['docs']
-            vise = f' (sujet n°{NB}{s["n"]})' if plusieurs else ''
+            vise = f' (sujet{NB}{s["n"]})' if plusieurs else ''
             h.append(f'<h3>Dossier documentaire{vise}</h3><div class="ann-dossier">'
                      '<p class="ann-support"><button type="button" class="b-lien" data-deplier>Tout déplier</button></p>')
             for j, d in enumerate(docs_s, 1):
@@ -848,7 +848,7 @@ def page_epreuve(ep, conc, glos_aff, ident, auteurs):
     for s in ep['sujets']:
         typ = type_sujet(ep, s)
         ancre = f'sujet-{s["n"]}'
-        t2 = f'Corrigé du sujet n°{NB}{s["n"]}' if plusieurs else 'Corrigé'
+        t2 = f'Corrigé du sujet{NB}{s["n"]}' if plusieurs else 'Corrigé'
         from annales_timbres import timbre as _timbre
         corps = _timbre(ep, s) + numeroter(re.sub(r'<p class="proposition">(?:<strong>)?(Proposition\s*\d+\s*\.?)(?:</strong>)?',
                                               r'<p class="proposition"><strong>\1</strong>', s['corrige']))

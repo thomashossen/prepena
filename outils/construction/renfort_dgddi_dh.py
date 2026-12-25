@@ -13,7 +13,7 @@ R(X('dgddi', 'le systeme financier'),
   ['LaevenValencia2020'])
 R(X('dgddi', 'lemploi des seniors'),
   "Le comportement des employeurs est décisif.",
-  "Le comportement des employeurs est décisif, alors que le taux d’emploi des 60-64 ans n’est que de 42,4 %, selon le Sénat (2025).",
+  "Le comportement des employeurs est décisif, alors que le taux d’emploi des 60-64 ans n’était que de 42,4 % en 2024, selon le Sénat (2025).",
   ['Senat2025Seniors'])
 R(X('dgddi', 'lemploi des seniors'),
   "ce que les économistes appellent le sophisme de la masse fixe de travail.",

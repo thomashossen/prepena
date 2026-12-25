@@ -101,6 +101,7 @@ def main():
         s = open(f, encoding='utf8').read()
         if 'ren-doc' in s or 'ann-doc-n' not in s:
             continue
+        s = A.complements(s, ident)
         T = types(annales.lier_documents(A.completer(s, ident, trace=True)))
         p1 = annales.lier_documents(A.completer(s, ident))
         U0, U1 = U.unites(U.lire(s, True))[0], U.unites(U.lire(p1, True))[0]
@@ -108,6 +109,13 @@ def main():
             print('ÉCART', ident, len(U0), len(U1))
             continue
         rang = 0
+        C = {re.sub('[\u202f\u00a0]', ' ', fr): en for ids, _n, fr, en in A.COMPLEMENTS if ident in ids}
+        for u in U1:
+            m = M.noyau(u.masque)[1]
+            if m in C:
+                ecrits.append((U.empreinte(m), m, C.pop(m)))
+        if C:
+            print('COMPLÉMENT NON TROUVÉ', ident, list(C)[0][:80])
         for u0, u1 in zip(U0, U1):
             n = sum(est_renvoi(a) for a in u1.atomes or [])
             if u0.masque == u1.masque:

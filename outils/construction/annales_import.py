@@ -1783,7 +1783,7 @@ def principal():
         del e['empreinte']
         e.pop('entete', None)
         e['annees'] = sorted(set(e['annees']))
-        lab = e['label'] or f"Concours blanc n° {e['cb']}"
+        lab = e['label'] or f"Concours blanc {e['cb']}"
         e['label'] = lab
         e['id'] = e['concours'] + '-' + (f"cb{e['cb']}-{e['annees'][-1]}" if e['cb'] else 'officiel-' + str(e['annee']) +
                                          ('-' + re.sub(r'\W+', '-', lab.split(',')[-1].strip().lower()) if ',' in lab else ''))

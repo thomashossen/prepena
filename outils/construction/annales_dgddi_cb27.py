@@ -17,7 +17,7 @@ def _id(c):
 
 def epreuves():
     for c, (n, titre, themes) in SUJETS.items():
-        e = epreuve('dgddi', 2027, [{'titre': titre, 'themes': themes}], duree=3, coef=4, label=f'Concours blanc n° {n}')
+        e = epreuve('dgddi', 2027, [{'titre': titre, 'themes': themes}], duree=3, coef=4, label=f'Concours blanc {n}')
         e.update(id=_id(c), cb=n, officielle=False)
         yield e
 
