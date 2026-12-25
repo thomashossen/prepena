@@ -236,7 +236,7 @@ def ecrire(racine):
     s = BeautifulSoup(open(f, encoding='utf-8').read(), 'html.parser')
     for x in s.select('.plan-recherche'):
         x.decompose()
-    lien = f'<a href="{NOM}">Recherche dans tout le texte</a>'
+    lien = f'<a href="{NOM}">Recherche</a>'
     # en bas de page seulement (demande de l'auteur, 25 décembre 2026, 23 h 19)
     for li in s.select('ul.plan-rub li'):
         if li.a and li.a.get('href') == 'bibliographie.html':

@@ -1214,7 +1214,7 @@ def page(evs, pages, chapitres, cites, bib, bibliographie, esc):
             p = par_id.get(e['p'])
             liens = []
             if p:
-                liens.append(f'<a href="{{{{RACINE}}}}{p["url"]}">Cours : {p["id"]} {p["titre_h"]}</a>')
+                liens.append(f'<a href="{{{{RACINE}}}}{p["url"]}">{p["id"]} {p["titre_h"]}</a>')
             if e['aut']:
                 liens.append(f'<a href="{{{{RACINE}}}}auteurs/{e["aut"]}.html">Fiche de l’auteur</a>')
             ch = e['p'].split('.')[0] if e['p'] else ''

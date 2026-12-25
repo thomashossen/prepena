@@ -37,6 +37,9 @@
       var n = ps.filter(function (x) { return p.lus[x.u]; }).length;
       var pct = Math.round(100 * n / ps.length);
       document.querySelectorAll('[data-chapitre="' + c.n + '"] [data-pct], [data-pct-chap="' + c.n + '"]').forEach(function (el) { el.textContent = pct; });
+      document.querySelectorAll('.ac-col [data-chapitre="' + c.n + '"]').forEach(function (el) {
+        el.style.setProperty('--lu', pct + '%'); el.querySelector('.ac-lu').hidden = !pct; el.querySelector('.ac-n').hidden = !!pct;
+      });
       document.querySelectorAll('.bandeau-prog[data-chapitre="' + c.n + '"] .jauge > div').forEach(function (el) { el.style.width = pct + '%'; });
     });
   }
@@ -428,17 +431,6 @@
       suite.scrollIntoView({ behavior: 'smooth' });
     });
   }
-  document.querySelectorAll('[data-qrc-hasard]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (!D.qrc.length) return;
-      // page QRC filtrée par thématique : le tirage se fait parmi les questions affichées
-      var vus = Array.prototype.slice.call(document.querySelectorAll('.qrc-s:not([hidden])')).map(function (l) { return l.getAttribute('data-q'); });
-      var lot = vus.length ? D.qrc.filter(function (x) { return vus.indexOf(x.id) >= 0; }) : D.qrc;
-      if (!lot.length) lot = D.qrc;
-      var q = lot[Math.floor(Math.random() * lot.length)];
-      location.href = RAC + q.url + '?entrainer=' + encodeURIComponent(q.id) + '#' + q.id;
-    });
-  });
   var m0 = location.search.match(/[?&]entrainer=([^&]+)/);
   if (m0) {
     var q0 = document.getElementById(decodeURIComponent(m0[1]));
@@ -585,4 +577,51 @@
     var a = document.createElement('a'); a.href = im.src; a.title = 'Enlarge the image'; a.setAttribute('aria-label', 'Enlarge the image'); a.style.cursor = 'zoom-in';
     im.parentNode.insertBefore(a, im); a.appendChild(im);
   });
+})();
+
+/* page d'accueil : figures en défilement automatique, lent et en boucle ; il s'arrête au toucher, au survol, au clavier ou par le bouton (26 décembre 2026) */
+(function () {
+  'use strict';
+  var d = document.querySelector('.ac-defile');
+  if (!d || !window.requestAnimationFrame) return;
+  var ul = d.querySelector('ul'), n = ul.children.length, cmd = document.querySelector('.ac-cmd'), bouton = cmd.querySelector('[data-ac="0"]');
+  var VITESSE = 26, REPRISE = 2500;                         // pixels par seconde ; attente après un geste, en millisecondes
+  Array.prototype.slice.call(ul.children).forEach(function (li) {
+    var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelector('a').tabIndex = -1; ul.appendChild(c);
+  });
+  cmd.hidden = false;
+  var tour = function () { return ul.children[n].offsetLeft - ul.children[0].offsetLeft; };
+  var x = 0, avant = 0, attente = 0, survol = false, clavier = false, visible = true;
+  var arret = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var montrer = function () { bouton.setAttribute('aria-pressed', arret ? 'true' : 'false'); };
+  var geste = function () { attente = Infinity; }, fin = function () { attente = performance.now() + REPRISE; };
+  function pas(t) {
+    var dt = Math.min(t - avant, 60); avant = t;
+    if (!arret && !survol && !clavier && visible && t > attente) {
+      if (Math.abs(d.scrollLeft - x) > 2) x = d.scrollLeft;   // la personne a déplacé la rangée
+      x += VITESSE * dt / 1000;
+      var s = tour(); if (x >= s) x -= s;
+      d.scrollLeft = x;
+    }
+    requestAnimationFrame(pas);
+  }
+  d.addEventListener('touchstart', geste, { passive: true });
+  d.addEventListener('touchend', fin); d.addEventListener('touchcancel', fin);
+  d.addEventListener('wheel', fin, { passive: true });
+  d.addEventListener('scroll', function () { if (attente !== Infinity && performance.now() < attente) fin(); }, { passive: true });
+  d.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') survol = true; });
+  d.addEventListener('pointerleave', function () { survol = false; });
+  d.addEventListener('focusin', function (e) { clavier = !e.target.matches || e.target.matches(':focus-visible'); });
+  d.addEventListener('focusout', function () { clavier = false; });
+  cmd.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var sens = +b.getAttribute('data-ac');
+    if (!sens) { arret = !arret; attente = 0; montrer(); return; }
+    var li = ul.children[1].offsetLeft - ul.children[0].offsetLeft, s = tour(), saut = Math.max(1, Math.floor(d.clientWidth / li) - 1) * li;
+    if (sens < 0 && d.scrollLeft < saut) d.scrollLeft += s;
+    if (sens > 0 && d.scrollLeft >= s) d.scrollLeft -= s;
+    d.scrollBy({ left: sens * saut, behavior: 'smooth' }); fin();
+  });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(d);
+  montrer(); requestAnimationFrame(pas);
 })();

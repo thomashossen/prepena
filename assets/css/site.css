@@ -175,7 +175,7 @@ details.demo{border:0;padding:0}
 .fiche{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
 .portrait{flex:0 0 132px;width:132px;height:132px;background:var(--encart);display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:700;font-size:34px;color:var(--bordeaux);overflow:hidden}
 .portrait img{width:100%;height:100%;object-fit:cover}
-.credit{font-family:var(--sans);font-size:11.5px;line-height:1.4;color:var(--gris);margin-top:6px;max-width:132px}
+.credits{margin-top:40px;font-family:var(--sans);font-size:13.5px;line-height:1.5;color:var(--gris)}.credits summary{cursor:pointer}.credits p{margin:10px 0 6px}.credits ul{margin:0;padding-left:18px}
 
 /* Infobulle, recherche, dialogues */
 .bulle{position:absolute;z-index:50;max-width:340px;background:var(--papier);border:1px solid var(--filet2);box-shadow:0 6px 18px rgba(29,27,24,.12);padding:10px 12px;font-family:var(--sans);font-size:13.5px;line-height:1.45;color:var(--encre)}
@@ -1335,3 +1335,46 @@ a.cite{hyphens:manual;-webkit-hyphens:manual}
   .garde-index .garde-p{flex:0 0 auto;margin:0}
 }
 @media print{.garde-bref .b-plein,.garde-index{display:none}}
+
+/* page d’accueil : le temple et les figures à manipuler (26 décembre 2026) */
+.cadre.ac{display:block;max-width:none;padding:0;overflow-x:clip}
+.ac .contenu{max-width:none;font-family:var(--sans)}
+.ac #reprendre{max-width:1120px;margin:0 auto}.ac #reprendre p{margin:22px 0 0}
+.ac-temple{max-width:1120px;margin:0 auto;padding:40px 0 0}
+.ac-fronton{position:relative;height:158px}.ac-fronton svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--bordeaux)}
+.ac-fronton h1{position:absolute;left:0;right:0;bottom:16px;margin:0;text-align:center;color:var(--fond);font:700 56px/1 var(--sans);letter-spacing:-.01em}
+.ac-archi{margin:9px 0 0;background:var(--bordeaux);color:var(--fond);text-align:center;text-wrap:balance;padding:15px 16px;font-size:21px;line-height:1.35}
+.ac-col{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 26px;padding:0 26px;height:400px;align-items:end}
+.ac-col a{display:flex;flex-direction:column;height:var(--p);padding:18px 14px;color:var(--fond);font-size:18px;font-weight:600;line-height:1.3;background:linear-gradient(to top,var(--bordeaux-fonce) var(--lu,0%),var(--bordeaux) var(--lu,0%))}
+.ac-col a:hover{background:var(--bordeaux-fonce)}
+.ac-col b{font-size:46px;line-height:1;color:var(--rose2);margin-bottom:12px}
+.ac-col small{margin-top:auto;font-size:14px;font-weight:400;color:var(--rose)}.ac-col small[hidden]{display:none}.ac-col i{font-style:normal}
+.ac-base{height:20px;background:var(--bordeaux)}
+.ac-m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 26px}
+.ac-m1{background:#E9DCD0;margin:0 -24px;padding:18px 50px 20px}.ac-m2{background:var(--encart2);margin:0 -48px;padding:18px 74px 20px}
+.ac-m a{display:block;color:var(--encre);line-height:1.4}.ac-m b{display:block;font-size:18px;font-weight:600}.ac-m span{display:block;font-size:14.5px;color:var(--gris)}.ac-m a:hover b{color:var(--bordeaux)}
+.ac-fig{padding:44px 0 46px}.ac-tete{max-width:1120px;margin:0 auto 14px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ac-tete h2{margin:0;font:700 28px/1.2 var(--sans)}
+.ac-cmd{display:flex;gap:6px}.ac-cmd[hidden]{display:none}
+.ac-cmd button{width:44px;height:44px;border:1px solid var(--filet2);background:var(--papier);color:var(--encre);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.ac-cmd button:hover{border-color:var(--bordeaux);color:var(--bordeaux)}
+.ac-cmd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2}.ac-lire{display:none}
+.ac-cmd [aria-pressed=true] .ac-pause{display:none}.ac-cmd [aria-pressed=true] .ac-lire{display:inline;fill:currentColor;stroke:none}
+.ac-defile{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ac-defile::-webkit-scrollbar{display:none}
+.ac-defile ul{display:flex;gap:18px;list-style:none;margin:0;padding:2px 18px 4px;width:max-content}.ac-defile li{flex:none;width:300px;margin:0}
+.ac-defile a{display:block;height:100%;border:1px solid var(--filet);background:var(--papier);padding:14px 14px 16px;color:var(--encre);line-height:1.35}.ac-defile a:hover{border-color:var(--bordeaux)}
+.ac-defile img{display:block;width:100%;height:160px;margin-bottom:12px}.ac-defile b{display:block;font-size:17px;font-weight:600}.ac-defile span{display:block;margin-top:4px;font-size:14.5px;color:var(--gris)}
+.ac-toutes{max-width:1120px;margin:18px auto 0;font-size:16px;font-weight:600}
+@media(max-width:1230px){.ac-temple,.ac #reprendre,.ac-tete,.ac-toutes{margin-left:32px;margin-right:32px}.ac-m1{margin:0 -12px;padding:18px 38px 20px}.ac-m2{margin:0 -24px;padding:18px 50px 20px}.ac-col a{padding:16px 12px;font-size:17px}}
+@media(max-width:1100px){.ac-col a{align-items:center;padding:14px 4px 16px;font-size:19px;line-height:1.22}.ac-col small{margin-top:10px}
+  .ac-col span{flex:1;min-height:0;writing-mode:vertical-rl;text-orientation:sideways;transform:rotate(180deg);text-align:right;display:flex;align-items:center;justify-content:flex-end}
+}
+@media(max-width:760px){
+  .ac #reprendre,.ac-tete,.ac-toutes{margin-left:16px;margin-right:16px}.ac #reprendre p{margin-top:16px}
+  .ac-temple{margin:0;padding:24px 16px 0}.ac-fronton{height:92px}.ac-fronton h1{font-size:30px;bottom:9px}.ac-archi{margin-top:6px;font-size:16.5px;padding:10px 12px}
+  .ac-col{gap:0 9px;padding:0 9px;height:372px}.ac-col a{align-items:center;padding:10px 2px 12px;font-size:16px;line-height:1.22}.ac-col b{font-size:28px;margin-bottom:10px}.ac-col small{display:none}
+  .ac-base{height:12px}.ac-m{grid-template-columns:1fr 1fr;gap:14px 16px}.ac-m1{margin:0;padding:16px 16px 18px}.ac-m2{margin:0 -16px;padding:16px 32px 20px}.ac-m b{font-size:17px}.ac-m span{font-size:13.5px;line-height:1.35}
+  .ac-fig{padding:32px 0 34px}.ac-tete h2{font-size:24px}.ac-cmd button:not([data-ac="0"]){display:none}
+  .ac-defile ul{gap:14px;padding-left:16px}.ac-defile li{width:270px}.ac-defile img{height:144px}
+}
+@media print{.ac-cmd{display:none}}

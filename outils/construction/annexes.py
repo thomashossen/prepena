@@ -69,6 +69,17 @@ def monogramme(nom):
     return (w[0][0] + w[-1][0]) if len(w) > 1 else w[0][:2]
 
 
+def credits_portraits(base, auteurs):
+    """Crédits exigés par les licences Creative Commons, réunis au bas de la page Auteurs (aucune mention sous les photos)."""
+    li = []
+    for a in auteurs:
+        m = re.match(r'CC (BY(?:-SA)?) (\d\.\d)$', a.get('licence') or '')
+        if m and os.path.exists(os.path.join(base, 'assets/portraits', a['fichier'])):
+            li.append(f'<li><a href="{esc(a["adresse_de_la_source"])}">{esc(a["nom"])}</a> : {esc(a["auteur_de_l_image"])}, '
+                      f'<a href="https://creativecommons.org/licenses/{m.group(1).lower()}/{m.group(2)}/">{a["licence"]}</a></li>')
+    return (f'<details class="credits"><summary>Crédits des photographies</summary><p>Images recadrées.</p><ul>{"".join(li)}</ul></details>' if li else '')
+
+
 def ecrire_qrc(base, ecrire_fichier, page_simple, qrcs, chapitres):
     """Page des questions à réponse courte."""
     # barre fixe : chapitres et thématique, comme sur la page Annales (demande de l'auteur du 22 décembre 2026, 15 h 36)
@@ -87,8 +98,7 @@ def ecrire_qrc(base, ecrire_fichier, page_simple, qrcs, chapitres):
                  f'<option value="{k}">{esc(t)} ({nb_theme[k]})</option>' for k, t in qrc_themes.THEMES if nb_theme.get(k)) + '</select>'
              '<span class="ann-compte" role="status"></span></div>'
              '<nav class="ann-chips" aria-label="Chapitres">' + ''.join(
-                 f'<a href="#ch-{ch["num"]}">Chapitre {ch["num"]}</a>' for ch in chapitres if any(q['chap'] == ch['num'] for q in qrcs)) + '</nav></div>',
-             '<p><button type="button" class="b-plein" data-qrc-hasard>Tirer une question au hasard</button></p>']
+                 f'<a href="#ch-{ch["num"]}">Chapitre {ch["num"]}</a>' for ch in chapitres if any(q['chap'] == ch['num'] for q in qrcs)) + '</nav></div>']      # bouton « Tirer une question au hasard » retiré (demande de l'auteur, 25 décembre 2026, 23 h 50)
     for ch in chapitres:
         qs = [q for q in qrcs if q['chap'] == ch['num']]
         if not qs:
@@ -256,11 +266,7 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
         a.update({'slug': slug, 'cite': cite, 'oeuvres': oeuvres, 'fam': fam})
         img = os.path.join(base, 'assets/portraits', a['fichier'])
         portrait = (f'<img src="{{{{RACINE}}}}assets/portraits/{esc(a["fichier"])}" alt="Portrait {_de(nom)}{esc(nom)}">' if os.path.exists(img) else esc(monogramme(nom)))
-        credit = ''
-        if os.path.exists(img) and a.get('auteur_de_l_image'):
-            src = a.get('adresse_de_la_source', '')
-            credit = f'<div class="credit">{esc(a["auteur_de_l_image"])}{", " + esc(a["licence"]) if a.get("licence") else ""}, image recadrée{" · <a href=" + chr(34) + esc(src) + chr(34) + ">source</a>" if src else ""}</div>'
-        c = [f'<div class="fil"><a href="{{{{RACINE}}}}auteurs.html">Auteurs</a></div><div class="fiche"><div><div class="portrait">{portrait}</div>{credit}</div>'
+        c = [f'<div class="fil"><a href="{{{{RACINE}}}}auteurs.html">Auteurs</a></div><div class="fiche"><div><div class="portrait">{portrait}</div></div>'
              f'<div style="flex:1 1 360px"><h1 class="titre" style="margin-bottom:4px">{esc(nom)}</h1><p style="font-family:var(--sans);color:var(--gris);margin:0 0 16px">{esc(a["dates"])}</p>']
         bio_p = os.path.join(ICI, 'auteurs', slug + '.html')
         if os.path.exists(bio_p):
@@ -278,7 +284,7 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
                       f'<div class="t">{esc(nom)}</div><div class="d">{esc(a["dates"])}{" · " + str(len(cite)) + " page" + ("s" if len(cite) > 1 else "") if cite else ""}</div></a>')
     corps = (f'<h1 class="titre">Auteurs</h1>'
              f'<label class="saut" for="filtre-aut">Filtrer</label><input id="filtre-aut" class="filtre" type="search" placeholder="Filtrer par nom" data-filtre=".carte">'
-             f'<div class="carte-grille">{"".join(cartes)}</div>')
+             f'<div class="carte-grille">{"".join(cartes)}</div>' + credits_portraits(base, auteurs))
     ecrire_fichier(base, 'auteurs.html', page_simple('auteurs.html', 'Auteurs', corps, 'auteurs'))
 
     # ---------- bibliographie générale (écrite après les annales, dont elle reprend les références) ----------
@@ -299,25 +305,8 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
                    for k in sorted(par_cle, key=bib.cle_tri) if k in bib.ent]
     biblio_generale.sauver_cours(entrees_bib)
 
-    # ---------- accueil ----------
-    cartes = []
-    for ch in chapitres:
-        n = sum(1 for p in pages if p['chap'] is ch)
-        cartes.append(f'<a class="carte{" prepa" if ch["prepa"] else ""}" href="{ch["url"]}" data-chapitre="{ch["num"]}"><div class="num">{int(ch["num"]):02d}</div><div class="t">{esc(ch["titre"])}</div>'
-                      f'<div class="d">{"En préparation" if ch["prepa"] else "Lu à <span data-pct-chap=" + chr(34) + ch["num"] + chr(34) + ">0</span>" + NB + "%"}</div></a>')
-    outils = [('progression.html', 'Ma progression', 'Votre concours, votre planning et vos questions à revoir'),
-              ('glossaire.html', 'Glossaire', 'Les notions du cours et leur définition'), ('auteurs.html', 'Auteurs', 'Les grands noms et les pages qui les citent'),
-              ('qrc.html', 'QRC', 'Les questions à réponse courte et le mode entraînement'), ('annales.html', 'Annales', 'Sujets de concours et concours blancs corrigés'),
-              ('problemes.html', 'Problèmes', 'Exercices chiffrés aux valeurs renouvelables'), ('chiffres-clefs.html', 'Chiffres clefs', 'Les données à connaître, datées et sourcées'),
-              ('chronologie.html', 'Chronologie', 'Auteurs, courants et grands faits économiques')]
-    corps = (f'<div class="cadre"><main class="contenu" id="contenu" style="max-width:1120px">'
-             f'<h1 class="titre" style="font-size:44px;margin-bottom:8px">Prép’ENA</h1>'
-             f'<p style="font-family:var(--sans);font-size:19px;color:var(--gris);margin:0 0 18px">Économie pour les concours de la haute fonction publique</p>'
-             f'<div id="reprendre"></div>'
-             f'<h2 style="font-family:var(--sans)">Le cours</h2><div class="carte-grille">{"".join(cartes)}</div>'
-             f'<h2 style="font-family:var(--sans)">S’entraîner et réviser</h2><div class="carte-grille">'
-             + ''.join(f'<a class="carte" href="{u}"><div class="t">{t}</div><div class="d">{d}</div></a>' for u, t, d in outils) +
-             '</div></main></div>')
+    # ---------- accueil : coquille ; le contenu est écrit en fin de construction par accueil.py ----------
+    corps = '<div class="cadre"><main class="contenu" id="contenu"></main></div>'
     from gabarit import document
     ecrire_fichier(base, 'index.html', document("Prép’ENA — économie pour les concours de la haute fonction publique", '', corps, 'cours',
                                                 "Cours d'économie, QRC, problèmes et annales pour les concours administratifs (INSP, DGFiP, DGCCRF, Police…).", katex=False))

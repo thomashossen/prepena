@@ -7,7 +7,7 @@ NB = '\u00a0'
 
 SUJETS = {
     2024: ('Session 2024', [
-        {'titre': 'En vous appuyant sur les articles du journal Le Monde (cf. doc 1) et du journal Le Revenu (cf. doc 2), vous identifierez et analyserez la stratégie de la marque Nespresso',
+        {'titre': 'En vous appuyant sur les articles du journal Le Monde (cf. doc. 1) et du journal Le Revenu (cf. doc. 2), vous identifierez et analyserez la stratégie de la marque Nespresso',
          'points': '10', 'themes': 'entreprise marches'},
         {'titre': 'Stratégies de gestion des stocks et des approvisionnements en période d’inflation (sans document)', 'points': '10', 'themes': 'entreprise monnaie'}]),
     2025: ('Session 2025', [
