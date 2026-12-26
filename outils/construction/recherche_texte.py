@@ -238,9 +238,11 @@ def ecrire(racine):
         x.decompose()
     lien = f'<a href="{NOM}">Recherche</a>'
     # en bas de page seulement (demande de l'auteur, 25 décembre 2026, 23 h 19)
-    for li in s.select('ul.plan-rub li'):
-        if li.a and li.a.get('href') == 'bibliographie.html':
-            li.insert_after(BeautifulSoup(f'<li class="plan-recherche">{lien}</li>', 'html.parser'))
+    # après « Chronologie » : la bibliographie générale n'est plus que dans le bas de page (auteur, 26 décembre 2026, 11 h 36)
+    lis = [li for li in s.select('ul.plan-rub li') if li.a and li.a.get('href') == 'chronologie.html']
+    assert len(lis) == 1, 'plan du site : rubrique « Chronologie » introuvable'
+    for li in lis:
+        li.insert_after(BeautifulSoup(f'<li class="plan-recherche">{lien}</li>', 'html.parser'))
     open(f, 'w', encoding='utf-8').write(str(s))
 
 

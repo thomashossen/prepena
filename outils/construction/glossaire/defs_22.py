@@ -1,0 +1,9 @@
+# Glossaire Prép'ENA — tranche 22 : notions des titres ajoutés le 26 décembre 2026 (lot4_contenu.py).
+D = {
+"nouveau management public": ("Nouveau management public", "Ensemble de réformes qui appliquent à l’administration des méthodes de l’entreprise : objectifs chiffrés, autonomie et responsabilité des gestionnaires, mise en concurrence des prestataires, rémunération liée aux résultats. Le terme, dû à Christopher Hood, désigne les réformes engagées au Royaume-Uni, en Nouvelle-Zélande et en Australie à partir des années 1980."),
+"revue de dépenses": ("Revue de dépenses", "Examen approfondi d’une politique publique existante, destiné à établir ce qu’elle coûte, ce qu’elle apporte et ce qui pourrait être supprimé ou réorganisé. Elle s’oppose au « rabot », qui réduit tous les crédits d’un même pourcentage."),
+"effet d’aubaine": ("Effet d’aubaine", "Avantage obtenu par un bénéficiaire qui aurait agi de la même façon sans l’aide publique. Une aide aux embauches versée pour des recrutements déjà prévus coûte à la collectivité sans créer d’emploi supplémentaire."),
+"neet": ("NEET", "Sigle anglais (« not in employment, education or training ») qui désigne les jeunes ni en emploi, ni en études, ni en formation. Leur part dans une classe d’âge, le plus souvent les 15-29 ans, mesure les difficultés d’insertion mieux que le taux de chômage, qui ne compte que les actifs."),
+"mal-logement": ("Mal-logement", "Situation des personnes privées de logement personnel, hébergées chez un tiers faute de mieux ou vivant dans un logement surpeuplé, insalubre ou dépourvu du confort de base."),
+"logement d’abord": ("Logement d’abord", "Approche qui donne d’emblée un logement stable à une personne sans domicile, puis l’accompagne, au lieu de lui demander de se soigner et de se réinsérer avant d’obtenir un logement."),
+}

@@ -322,6 +322,15 @@ SPECIAUX = [
      "Le règlement (UE) 2022/720 adopté le 10 mai 2022 par la Commission, accessible sur le Journal officiel de l'\\citeX{UE2022Reglement720}, a succédé"),
     ("comme le prévoit le texte adopté par le \\cite{UE2023DAC8},",
      "comme le prévoit la directive (UE) 2023/2226 du Conseil du 17 octobre 2023, accessible sur le Journal officiel de l'\\citeX{UE2023DAC8},"),
+    # questions d'oral du 26 décembre 2026 (lot4_qrc_a, lot4_qrc_b)
+    ("La réforme européenne de juin~2024, publiée par l'\\cite{UE2024Reg1747}, impose",
+     "Le règlement (UE) 2024/1747 du 13~juin~2024, accessible sur le Journal officiel de l'\\citeX{UE2024Reg1747}, impose"),
+    ("Pendant la crise, le \\cite{ReglementUE2022Energie} a plafonné",
+     "Pendant la crise, le règlement (UE) 2022/1854 du 6~octobre~2022, accessible sur le Journal officiel de l'\\citeX{ReglementUE2022Energie}, a plafonné"),
+    ("Le règlement européen du 14~septembre~2022, présenté par l'\\cite{Reglement2022DMA}, impose",
+     "Le règlement européen du 14~septembre~2022, accessible sur le Journal officiel de l'\\citeX{Reglement2022DMA}, impose"),
+    ("en phase définitive depuis le 1\\up{er}~janvier~2026 selon l'\\cite{Reglement2023MACF}, qui porte",
+     "en phase définitive depuis le 1\\up{er}~janvier~2026 en application du règlement (UE) 2023/956 du 10~mai~2023, accessible sur le Journal officiel de l'\\citeX{Reglement2023MACF}, et qui porte"),
 ]
 
 

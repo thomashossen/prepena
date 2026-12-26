@@ -70,7 +70,8 @@ outils/construction/       scripts qui produisent le site à partir du LaTeX
 
 `assets/portraits/portraits.csv` donne, pour chaque auteur, le nom du fichier attendu (`adam-smith.jpg`…). Déposer l'image
 (carrée, au moins 400 × 400 px) dans `assets/portraits/` et remplir les colonnes `auteur_de_l_image`, `licence` et
-`adresse_de_la_source` : la fiche affiche alors le portrait et son crédit à la prochaine construction.
+`adresse_de_la_source` : la fiche affiche alors le portrait et son crédit à la prochaine construction. Les images publiées
+sont recadrées à partir des originaux.
 
 ## Reconstruire le site
 

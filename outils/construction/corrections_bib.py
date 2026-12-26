@@ -6490,6 +6490,8 @@ import lot2_figures as _l2  # noqa: E402
 NOUVELLES.update(_l2.BIB)
 import lot3_figures as _l3  # noqa: E402
 NOUVELLES.update(_l3.BIB)
+import lot4_contenu as _l4  # noqa: E402
+NOUVELLES.update(_l4.BIB)
 NOUVELLES.update(_l1.BIB)   # sept figures et chiffres du chapitre 5 (25 décembre 2026)
 NOUVELLES.update(_cp.BIB)   # figure 4.10, taux par pays (23 décembre 2026)
 NOUVELLES.update(_cb.BIB)   # figure 4.9, courbe de la zone euro (23 décembre 2026)

@@ -938,6 +938,9 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
             s_['titre'] = t_[:1].upper() + t_[1:]
             if e_['concours'] == 'cfp' and not e_.get('officielle'):      # la question posée, telle que dans l'énoncé (26/12/2026)
                 s_['intitule'] = s_.get('question') or s_['titre'].split('. ', 1)[-1]
+            if e_['id'] == 'dgccrf-cb3-2027' and s_['titre'].startswith('Emmanuel Macron met'):      # le titre était celui de l'article joint (26/12/2026) : première phrase de l'énoncé
+                s_['intitule'] = 'En vous appuyant sur l’article du Monde du 10 novembre 2021 ci-après et sur vos connaissances personnelles, vous expliquerez dans quelle mesure les réformes du marché du travail proposées par le président de la République, Emmanuel Macron, pourraient permettre de maintenir le modèle de redistribution à la française d’une part, et de lutter contre le chômage d’autre part.'
+                assert s_['intitule'][:60] in (s_.get('question') or s_.get('texte') or str(s_)), 'énoncé DGCCRF modifié'
     conc = {c[0]: c for c in d['concours']}
     # termes du glossaire : intitulé et clefs du cours, en minuscules
     glos = []

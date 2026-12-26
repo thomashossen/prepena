@@ -7,9 +7,11 @@ import trois_pib
 import lot1_figures
 import lot2_figures
 import lot3_figures
+import lot4_contenu
 
 # clef -> (type de graphique, paramètres, légende)
 MARQUES = {
+    **lot4_contenu.FIGURES,   # immigration, emploi public, dépense par élève, souveraineté alimentaire (26 décembre 2026)
     **lot3_figures.FIGURES,   # démographie, climat, électricité, logement, santé, Union, outre-mer (25 décembre 2026)
     **lot2_figures.FIGURES,   # budget, dette, emploi, coût du travail, pouvoir d'achat (25 décembre 2026)
     **lot1_figures.FIGURES,   # finances publiques, redistribution, niveau de vie, PISA (25 décembre 2026)

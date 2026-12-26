@@ -82,6 +82,8 @@ def main():
     arbres = lot2_figures.appliquer(arbres)
     import lot3_figures
     arbres = lot3_figures.appliquer(arbres)
+    import lot4_contenu   # quatre figures, cinq titres et huit questions d'oral (26 décembre 2026, 10 h 17)
+    arbres = lot4_contenu.appliquer(arbres)
     if os.environ.get('PREPENA_DUMP'):
         import pickle as _pk
         _pk.dump(arbres, open(os.environ['PREPENA_DUMP'], 'wb'))

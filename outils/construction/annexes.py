@@ -72,12 +72,13 @@ def monogramme(nom):
 def credits_portraits(base, auteurs):
     """Crédits exigés par les licences Creative Commons, réunis au bas de la page Auteurs (aucune mention sous les photos)."""
     li = []
-    for a in auteurs:
+    cle = lambda a: re.sub(r'[^a-z ]', '', unicodedata.normalize('NFD', re.sub(r'^(von|van) ', '', nom_famille(a['nom']))).lower())
+    for a in sorted(auteurs, key=lambda a: (cle(a), a['nom'])):   # ordre alphabétique du nom de famille de la personne représentée (26 décembre 2026, 10 h 54)
         m = re.match(r'CC (BY(?:-SA)?) (\d\.\d)$', a.get('licence') or '')
         if m and os.path.exists(os.path.join(base, 'assets/portraits', a['fichier'])):
             li.append(f'<li><a href="{esc(a["adresse_de_la_source"])}">{esc(a["nom"])}</a> : {esc(a["auteur_de_l_image"])}, '
                       f'<a href="https://creativecommons.org/licenses/{m.group(1).lower()}/{m.group(2)}/">{a["licence"]}</a></li>')
-    return (f'<details class="credits"><summary>Crédits des photographies</summary><p>Images recadrées.</p><ul>{"".join(li)}</ul></details>' if li else '')
+    return (f'<details class="credits"><summary>Crédits des photographies</summary><ul>{"".join(li)}</ul></details>' if li else '')
 
 
 def ecrire_qrc(base, ecrire_fichier, page_simple, qrcs, chapitres):
@@ -437,7 +438,7 @@ def ecrire(base, chapitres, pages, rendus, ctx, bib, maths, page_simple, ecrire_
     c.append('<h2 class="plan-rub-t">Rubriques</h2><ul class="plan-rub">' + ''.join(
         f'<li><a href="{u}">{t}</a></li>' for u, t in [('glossaire.html', 'Glossaire'), ('auteurs.html', 'Auteurs'), ('qrc.html', 'QRC'), ('annales.html', 'Annales'),
                                                       ('problemes.html', 'Problèmes'), ('chiffres-clefs.html', 'Chiffres clefs'), ('chronologie.html', 'Chronologie'),
-                                                      ('bibliographie.html', 'Bibliographie générale'), ('progression.html', 'Ma progression')]) + '</ul>')
+                                                      ('progression.html', 'Ma progression')]) + '</ul>')
     ecrire_fichier(base, 'plan-du-site.html', page_simple('plan-du-site.html', 'Plan du site', ''.join(c), '', description='Sommaire complet du site, des chapitres aux parties de chaque page',
                                                           scripts=('assets/js/plan-site.js',)))
 
