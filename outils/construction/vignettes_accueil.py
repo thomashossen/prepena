@@ -72,7 +72,7 @@ def main(base):
                     e.get_by_text(nom, exact=True).first.click()
                     p.wait_for_timeout(500)
                     for o in e.evaluate(JS)['out']:
-                        if o['t'] == 'rect' and o['b'][3] > 15:
+                        if o['t'] == 'rect' and o['b'][3] > 15 and o['b'][1] < 60:      # première barre seulement : les ressources trouvées
                             x, y, l, h = o['b']
                             out.append(dict(o, s=f'<rect x="{x:.1f}" y="{40 + 62 * i}" width="{l:.1f}" height="40" fill="{o["fill"]}"/>', b=[x, 40 + 62 * i, l, 40]))
                         elif o['t'] == 'line' and 'dasharray' in o['s'] and not i:

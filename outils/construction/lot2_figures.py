@@ -11,6 +11,14 @@ BIB = {
     'AuclertEtAl2026Focus': {'type': 'misc', 'author': 'Auclert, Adrien and Jaravel, Xavier and Philippon, Thomas and Ragot, Xavier and Taugourdeau, Emmanuelle', 'year': '2026',
         'title': 'Maîtriser les finances publiques : fixer une trajectoire crédible et transformer la gouvernance', 'howpublished': 'Conseil d’analyse économique, Focus n° 147, octobre 2026',
         'note': _u('https://cae-eco.fr/static/pdf/Focus_147_Synthese_Fipu_261008.pdf')},
+    'HCSP2026Focus': {'type': 'misc', 'author': '{Haut-commissariat à la stratégie et au plan}', 'year': '2026', 'title': 'Finances publiques : faire des choix budgétaires à la hauteur des défis des 10 et 25 prochaines années',
+        'howpublished': 'France 2035-2050, Focus, juillet 2026', 'note': _u('https://www.strategie-plan.gouv.fr/files/files/Publications/2026/2026-07-17%20-%20Focus%20Finances%20publiques/HCSP-2026-FRANCE%202035-2050_Focus-Finances%20publiques_0.pdf')},
+    'CAE2026Education': {'type': 'misc', 'author': '{Conseil d’analyse économique}', 'year': '2026', 'title': 'Réformes éducatives : chiffrages budgétaires et effets sur le niveau scolaire et les inégalités',
+        'howpublished': 'Focus n° 139, septembre 2026', 'note': _u('https://cae-eco.fr/static/pdf/Focus_Reformes-educatives_260903.pdf')},
+    'Malaterre2026Indice': {'type': 'misc', 'author': 'Malaterre, Marie', 'year': '2026', 'title': 'Une augmentation de 1 % du point d’indice des fonctionnaires coûterait 2,4 milliards d’euros',
+        'howpublished': 'Acteurs publics, 9 novembre 2026', 'note': _u('https://acteurspublics.fr/articles/une-augmentation-de-1-du-point-dindice-des-fonctionnaires-couterait-24-milliards-deuros/')},
+    'Rexecode2025CPO': {'type': 'misc', 'author': '{Rexecode}', 'year': '2025', 'title': 'Le plan du Conseil des prélèvements obligatoires pour soutenir l’industrie en France sans creuser le déficit',
+        'howpublished': 'Document de la semaine', 'note': _u('https://www.rexecode.fr/site/conjoncture-previsions/archives/document-de-la-semaine/le-plan-du-conseil-des-prelevements-obligatoires-pour-soutenir-l-industrie-en-france-sans-creuser-le-deficit')},
     'CourComptes2026SPFP': {'type': 'misc', 'author': '{Cour des comptes}', 'year': '2026', 'title': 'La situation et les perspectives des finances publiques', 'howpublished': 'Juin 2026',
         'note': _u('https://www.vie-publique.fr/files/rapport/pdf/303867.pdf')},
     'Godard2025': {'type': 'misc', 'author': 'Godard, François', 'year': '2025', 'title': 'Comment sort-on d’une crise budgétaire ? Les leçons de la Suède et du Canada',
@@ -124,6 +132,23 @@ FAMILLES = [
   ['Entreprises', [['is', 'Taux de l’impôt sur les sociétés', 3, 12, 25], ['c', 'Geler les allègements de cotisations au niveau du SMIC de 2026', 3, 4.9], ['c', 'Lutter contre la manipulation des prix de transfert', 3, 4.6],
     ['c', 'Reconduire la contribution exceptionnelle des grandes entreprises', 3, 4.3], ['c', 'Réduire de moitié le crédit d’impôt recherche des grandes entreprises', 3, 1.5], ['c', 'Imposer les armateurs dans les conditions de droit commun', 3, 1.4]]]]
 NB_LEVIERS = sum(len(f[1]) for f in FAMILLES); assert (len(FAMILLES), NB_LEVIERS) == (8, 46), NB_LEVIERS
+# Second volet, les mesures qui coûtent. Natures : 4 dépenses nouvelles, 5 baisses d'impôts ; 'pc' : pour cent, de 0 à 5 ; 'pt5' : points, de 0 à 5.
+# Besoins de 2035 en euros de 2025, en plus de la tendance : HCSP (2026), tableau 1. Écoles : CAE (2026), Focus n° 139 (coût annuel en 2035 ; classes 759 + 714 + 470 millions, formation 714 et accompagnement 721).
+# 63 ans : Focus n° 147, annexe D1 (8,8 de recettes et 4,2 de dépenses). Point d'indice : Malaterre (2026). C3S et CVAE : effet net, Rexecode (2025) d'après le CPO. Successions : Sénat (2025l).
+# TVA, CSG, impôt sur le revenu et impôt sur les sociétés : montants par point du Focus n° 147, pris dans l'autre sens.
+COUTS = [
+  ['Défense, climat et recherche', [['c', 'Porter les dépenses de défense à 3,5 % du PIB', 4, 36], ['c', 'Financer la part publique de la transition écologique', 4, 34], ['c', 'Porter la recherche publique à 1 % du PIB', 4, 11]]],
+  ['École, formation et petite enfance', [['c', 'Couvrir l’ensemble des besoins d’éducation et de formation professionnelle', 4, 13], ['c', 'Créer 200 000 places d’accueil des jeunes enfants', 4, 5], ['c', 'Ramener les classes du primaire à 19 élèves en moyenne', 4, 1.94],
+    ['c', 'Former et accompagner les enseignants du CP à la troisième', 4, 1.44], ['c', 'Offrir un tutorat individuel aux 10 % d’élèves les plus en difficulté', 4, 0.71]]],
+  ['Retraites, prestations et salaires publics', [['pc', 'Point d’indice des fonctionnaires relevé de', 4, 2.4, 0], ['c', 'Fixer l’âge légal de départ à 63 ans au lieu de 64', 4, 13], ['c', 'Indexer les prestations sociales sur la croissance', 4, 6], ['c', 'Réduire le non-recours aux prestations sociales', 4, 2]]],
+  ['Baisses d’impôts des ménages', [['pt', 'Tous les taux de TVA abaissés de', 5, 11.4, 0], ['pt', 'CSG abaissée de', 5, 14.6, 0], ['pt', 'Tous les taux de l’impôt sur le revenu abaissés de', 5, 6.8, 0], ['c', 'Supprimer les droits de succession et de donation', 5, 20]]],
+  ['Baisses d’impôts des entreprises', [['pt5', 'Taux de l’impôt sur les sociétés abaissé de', 5, round(12 / 8.5, 3), 0], ['c', 'Supprimer la contribution sociale de solidarité des sociétés', 5, 4.4], ['c', 'Supprimer la cotisation sur la valeur ajoutée des entreprises', 5, 3.3]]]]
+NB_COUTS = sum(len(f[1]) for f in COUTS); assert (len(COUTS), NB_COUTS, NB_LEVIERS + NB_COUTS) == (5, 19, 65), NB_COUTS
+# mesures qui s'excluent : choisir l'une annule l'autre
+def _rang(debut):
+    t = [[fi, li] for fi, (_, L) in enumerate(FAMILLES + COUTS) for li, l in enumerate(L) if l[1] == debut or l[1].startswith(debut + ' ') and debut != 'Taux de l’impôt sur les sociétés']; assert len(t) == 1, (debut, t); return t[0]
+EXCLUSIONS = [_rang(a) + _rang(b) for a, b in (('Porter l’âge légal de départ', 'Fixer l’âge légal'), ('Prestations sociales non', 'Indexer les prestations'), ('Tous les taux de TVA relevés', 'Tous les taux de TVA abaissés'), ('CSG relevée', 'CSG abaissée'),
+    ('Tous les taux de l’impôt sur le revenu relevés', 'Tous les taux de l’impôt sur le revenu abaissés'), ('Taux de l’impôt sur les sociétés', 'Taux de l’impôt sur les sociétés abaissé'))]
 def _total(regle): return sum(regle(fi, li, l) for fi, (_, L) in enumerate(FAMILLES) for li, l in enumerate(L))
 def _depart(fi, li, l): return (l[3][l[4] - 1] if l[4] else 0) if l[0] == 'an' else l[3] * l[4] if l[0] == 'pt' else 0
 assert abs(_total(_depart) - 28.5) < 0.01             # 28 milliards prévus en 2027 par la mission
@@ -139,7 +164,19 @@ COMPOSITIONS = [['Première année', _comp(lambda l: l[4] if len(l) > 4 else 0)]
   ['Tous les prélèvements', _comp(lambda l: 0 if not l[2] else 33.5 if l[0] == 'is' else 1)],
   ['Tout effacer', _comp(_nul)]]
 SOMMES = [round(_somme(c), 1) for _, c in COMPOSITIONS]; assert SOMMES == [28.5, 125.0, 118.8, 139.6, 0], SOMMES
-LEVIERS = {'fam': FAMILLES, 'comp': COMPOSITIONS, 'pib': 3430, 'cible': 126, 'eps': 0.57}
+# deux compositions avec des mesures qui coûtent : la même demi-mesure de chaque côté, puis un redressement complet avec des dépenses d'avenir
+_ECHANGE = {'Pensions de base': 2, 'Budget de l’État': 2, 'Budget des coll': 2, 'Mieux contrôler': 1, 'Tous les taux de TVA': 0.5, 'CSG relevée': 1, 'Tous les taux de l’impôt': 0.5, 'Supprimer les tarifs réduits': 1, 'Imposer les revenus du capital': 1, 'Reconduire': 1, 'Créer une écotaxe': 1}
+_AVENIR = dict(_MOITIE, **{'Pensions de base': 4, 'Budget de l’État': 4, 'Renforcer la lutte': 1, 'Lutter contre la manip': 1, 'Imposer les heures': 1})
+def _choix(d): return _comp(lambda l: next((v for k, v in d.items() if l[1].startswith(k)), _nul(l)))
+def _couts(debuts): return [[1 if any(l[1].startswith(k) for k in debuts) else 0 for l in L] for _, L in COUTS]
+_zero = _couts(())
+COMPOSITIONS = [[n, c + _zero] for n, c in COMPOSITIONS[:4]] + [
+  ['Défense et climat financés', _choix(_ECHANGE) + _couts(('Porter les dépenses de défense', 'Financer la part publique'))],
+  ['Redresser et investir', _choix(_AVENIR) + _couts(('Porter la recherche', 'Créer 200 000', 'Ramener les classes', 'Former et accompagner'))],
+  ['Tout effacer', COMPOSITIONS[4][1] + _zero]]
+def _sommes(c): n = len(FAMILLES); return round(_somme(c[:n]), 1), round(sum(l[3] * v for (_, L), C in zip(COUTS, c[n:]) for l, v in zip(L, C)), 1)
+DEUX = [_sommes(c) for _, c in COMPOSITIONS]; print('composer-budget :', DEUX)
+LEVIERS = {'fam': FAMILLES + COUTS, 'n': len(FAMILLES), 'ex': EXCLUSIONS, 'comp': COMPOSITIONS, 'pib': 3430, 'cible': 126, 'eps': 0.57}
 
 FIGURES = {
     'annee-budget': ('anneeBudget', {'et': [list(e) for e in ETAPES], 'ph': [list(x) for x in PHASES]},
@@ -147,7 +184,7 @@ FIGURES = {
     'ressources-apu': ('ressourcesAPU', {'adm': [list(a) for a in ADM], 'dette': [list(x) for x in DETTE_ADM]},
         'Les ressources et la dette des administrations publiques en 2025, en milliards d’euros, d’après l’\\cite{INSEE2026IP2106}'),
     'composer-budget': ('composerBudget', LEVIERS,
-        'Composer un redressement des comptes publics : montants annuels des mesures en régime de croisière, en milliards d’euros, d’après \\cite{AuclertEtAl2026Focus} pour les mesures et \\cite{JaravelEtAl2026} pour l’objectif'),
+        'Composer un budget : montants annuels des mesures en régime de croisière, en milliards d’euros, d’après \\cite{AuclertEtAl2026Focus} pour les mesures qui rapportent, le \\cite{HCSP2026Focus}, le \\cite{CAE2026Education}, \\cite{Malaterre2026Indice}, \\cite{Rexecode2025CPO} et le \\cite{Senat2025PPL190} pour celles qui coûtent, et \\cite{JaravelEtAl2026} pour l’objectif'),
     'detenteurs-dette': ('detenteursDette', {'det': [list(x) for x in DETENT]}, 'Les détenteurs de la dette publique française à la fin de 2025, d’après \\cite{Eurostat2026Detenteurs}'),
     'emploi-age': ('emploiAge', {'ages': AGES, 'pays': [n for n, _ in EMPLOI], 'val': [v for _, v in EMPLOI]}, 'Le taux d’emploi par âge en 2025, d’après \\cite{Eurostat2026EmploiAge}'),
     'cout-travail': ('coutTravail', CT, 'Du coût du travail au salaire net entre le SMIC et le plafond de la sécurité sociale, calculé d’après les barèmes de l’\\cite{Urssaf2026Taux} et de \\cite{FichePaie2026}'),
@@ -157,7 +194,9 @@ FIGURES = {
 
 # ---------------------------------------------------------------- textes
 REDRESSER_TITRE = 'Redresser les comptes: l’effort, les leviers et leur coût'
-REDRESSER = r"""L'ampleur d'un redressement dépend de l'objectif visé. \cite{JaravelEtAl2026}, chargés d'une mission sur la transparence des finances publiques, estiment que stabiliser la dette en 2032 suppose un excédent primaire structurel de 0.8~\%{} du PIB et un effort de 125 à 126~milliards d'euros de 2030, soit 3.6 à 3.7~points de PIB; sans effort, la dette passerait de 118.4~\%{} du PIB en 2026 à 130.5~\%{} en 2030. Pour le Conseil d'analyse économique, \cite{AuclertEtAl2026Focus} chiffrent des dizaines de mesures possibles. Un point de plus sur tous les taux de TVA rapporterait 11.4~milliards d'euros par an, un point de CSG 14.6~milliards, et le relèvement du taux de l'impôt sur les sociétés de 25 à 33.5~\%{} 12~milliards; cinq ans de gel en volume du budget de l'État, hors charge de la dette, dégageraient 35~milliards, et cinq ans sans indexation des retraites de base 20.7~milliards. Aucune mesure ne suffit donc à elle seule. La figure suivante en réunit quarante-six, rangées en huit familles, et permet de les combiner. Toutes les économies retenues, gels portés à cinq ans, totalisent 119~milliards d'euros, et tous les prélèvements, avec un point de plus pour la TVA, la CSG et l'impôt sur le revenu, 140~milliards, par notre calcul: chaque voie, suivie seule, suppose d'employer presque tous ses leviers. Ce n'est qu'un exercice: les auteurs avertissent que ces ordres de grandeur ne s'additionnent pas toujours et qu'ils laissent de côté les effets sur l'activité et sur la répartition des revenus.
+REDRESSER = r"""L'ampleur d'un redressement dépend de l'objectif visé. \cite{JaravelEtAl2026}, chargés d'une mission sur la transparence des finances publiques, estiment que stabiliser la dette en 2032 suppose un excédent primaire structurel de 0.8~\%{} du PIB et un effort de 125 à 126~milliards d'euros de 2030, soit 3.6 à 3.7~points de PIB; sans effort, la dette passerait de 118.4~\%{} du PIB en 2026 à 130.5~\%{} en 2030. Pour le Conseil d'analyse économique, \cite{AuclertEtAl2026Focus} chiffrent des dizaines de mesures possibles. Un point de plus sur tous les taux de TVA rapporterait 11.4~milliards d'euros par an, un point de CSG 14.6~milliards, et le relèvement du taux de l'impôt sur les sociétés de 25 à 33.5~\%{} 12~milliards; cinq ans de gel en volume du budget de l'État, hors charge de la dette, dégageraient 35~milliards, et cinq ans sans indexation des retraites de base 20.7~milliards. Aucune mesure ne suffit donc à elle seule. La figure ci-après en réunit quarante-six, rangées en huit familles. Toutes les économies retenues, gels portés à cinq ans, totalisent 119~milliards d'euros, et tous les prélèvements, avec un point de plus pour la TVA, la CSG et l'impôt sur le revenu, 140~milliards, par notre calcul: chaque voie, suivie seule, suppose d'employer presque tous ses leviers. Ce n'est qu'un exercice: les auteurs avertissent que ces ordres de grandeur ne s'additionnent pas toujours et qu'ils laissent de côté les effets sur l'activité et sur la répartition des revenus.
+
+Un budget ne se résume pourtant pas à un redressement: toute dépense nouvelle et toute baisse d'impôt s'ajoutent à l'effort. Le \cite{HCSP2026Focus} évalue à 36~milliards d'euros par an en 2035 le surcroît de dépenses, par rapport à la tendance, qu'exigerait une défense portée à 3.5~\%{} du PIB, à 34~milliards celui de la transition écologique, dont 13 de recettes perdues, et à 11~milliards celui d'une recherche publique portée à 1~\%{} du PIB. À l'école, ramener les classes du primaire à dix-neuf élèves en moyenne coûterait 1.9~milliard par an selon le \cite{CAE2026Education}. Fixer l'âge légal de la retraite à 63~ans au lieu de 64 priverait les comptes publics d'environ 13~milliards en 2035, cotisations perdues comprises, d'après \cite{AuclertEtAl2026Focus}, et relever de 1~\%{} le point d'indice des fonctionnaires coûterait 2.4~milliards, rapporte \cite{Malaterre2026Indice}. Une baisse d'impôt pèse de la même façon: supprimer la contribution sociale de solidarité des sociétés priverait les administrations de 4.4~milliards nets selon \cite{Rexecode2025CPO}, et abolir les droits de succession et de donation, de 20~milliards environ, le montant que le \cite{Senat2025PPL190} leur attribue. L'effort grandit donc vite: qui finance à la fois la défense et la transition écologique tout en stabilisant la dette doit trouver 196~milliards au lieu de 126, par notre calcul. La figure ajoute dix-neuf mesures de ce type aux précédentes, afin que chaque dépense choisie trouve sa contrepartie.
 
 @@GRAPHE-composer-budget@@
 

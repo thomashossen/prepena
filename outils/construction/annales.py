@@ -82,7 +82,7 @@ DIFF = {1: 'sujet accessible, en deçà des exigences habituelles', 2: 'difficul
 
 
 def _intitule(s):
-    """Intitulé d'un sujet dans les listes : pour le CFP, le sujet seul, sans le thème du programme qui le précède (demande de l'auteur, 22/12/2026)."""
+    """Intitulé d'un sujet dans les listes et au-dessus de son corrigé : celui de l'énoncé, jamais une reformulation thématique (CFP ; demande de l'auteur, 26/12/2026)."""
     return s.get('intitule') or s['titre']
 
 
@@ -910,9 +910,6 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
             e['duree'], e['coef'] = 2.5, 3
         if e['concours'] == 'an' and not e.get('officielle'):
             e['coef'] = 4   # coefficient de l'épreuve à l'Assemblée nationale et au Sénat (brochures des concours)
-        if e['concours'] == 'cfp' and not e.get('officielle'):
-            for s in e['sujets']:
-                s['intitule'] = s['titre'].split('. ', 1)[-1]
         if e['id'] == 'ifp-officiel-2026':
             e['duree'], e['coef'], e['label'] = 2.5, 3, 'Session 2026'
             e['consigne'] = ['Analyse économique, questions à réponses courtes. Les quatre questions doivent être traitées, dans l’ordre choisi par le candidat, en 20 lignes au maximum chacune.']
@@ -939,6 +936,8 @@ def ecrire(base, ecrire_fichier, page_simple, fiches, ident, auteurs):
             if e_['id'] == 'dgccrf-gea-cb4-2027':
                 t_ = t_.replace('l’article du Monde ci-après', 'l’article de Capital ci-après')
             s_['titre'] = t_[:1].upper() + t_[1:]
+            if e_['concours'] == 'cfp' and not e_.get('officielle'):      # la question posée, telle que dans l'énoncé (26/12/2026)
+                s_['intitule'] = s_.get('question') or s_['titre'].split('. ', 1)[-1]
     conc = {c[0]: c for c in d['concours']}
     # termes du glossaire : intitulé et clefs du cours, en minuscules
     glos = []

@@ -3619,56 +3619,71 @@
     dessiner(); relancer(zone, dessiner);
   };
   G.composerBudget = function (zone, p) {
-    /* p.fam : familles [nom, [[type, libellé, nature, montants, départ]]] ; p.comp : compositions [nom, valeurs] */
-    var cad = Cadre(zone), val = p.comp[0][1].map(function (L) { return L.slice(); }), maj = [], cols = [C.s2, C.s1, C.s3, '#6D4FA3'];
-    var noms = ['dépenses et retraites', 'consommation et énergie', 'revenus et patrimoine des ménages', 'entreprises'];
-    function lib(l, v) { return l[0] === 'an' ? fr(v, 0) + (v > 1 ? ' ans' : ' an') : l[0] === 'is' ? fr(v, 1) + '\u00a0%' : fr(v, 1) + (v >= 2 || (v !== 1 && anglais()) ? ' points' : ' point'); }
+    /* p.fam : familles [nom, [[type, libellé, nature, montants, départ]]], les p.n premières rapportent, les suivantes coûtent ; p.ex : mesures qui s’excluent ; p.comp : compositions [nom, valeurs] */
+    var cad = Cadre(zone), val = p.comp[0][1].map(function (L) { return L.slice(); }), maj = [], cols = [C.s2, C.s1, C.s3, '#6D4FA3', '#0B5F52', '#4FA08F'], volet = 0;
+    var noms = ['dépenses et retraites', 'consommation et énergie', 'revenus et patrimoine des ménages', 'entreprises', 'dépenses nouvelles', 'baisses d’impôts'];
+    function lib(l, v) { return l[0] === 'an' ? fr(v, 0) + (v > 1 ? ' ans' : ' an') : l[0] === 'is' || l[0] === 'pc' ? fr(v, 1) + '\u00a0%' : fr(v, 1) + (v >= 2 || (v !== 1 && anglais()) ? ' points' : ' point'); }
     function un(x) { var s = fr(x, 1); return x < 0.05 ? '0' : /[.,]/.test(s) ? s : s + (anglais() ? '.0' : ',0'); }   // une décimale partout, pour aligner les colonnes
     function mrd(x) { return fr(x, 1) + (x < 2 && x > -2 ? ' milliard' : ' milliards'); }
     function montant(l, v) { return l[0] === 'an' ? (v ? l[3][v - 1] : 0) : l[0] === 'is' ? (v - 25) * l[3] / 8.5 : l[3] * v; }
-    var tete = document.createElement('div'); tete.className = 'gcb-comp'; zone.insertBefore(tete, zone.querySelector('.gc-reglages'));
-    var boite = document.createElement('div'); boite.className = 'gcb-fam'; zone.insertBefore(boite, zone.querySelector('.gc-reglages'));
+    function mini(l) { return l[0] === 'is' ? 25 : 0; }
+    var regl = zone.querySelector('.gc-reglages'), tete = document.createElement('div'), ong = document.createElement('div'), boites = [0, 1].map(function () { var b = document.createElement('div'); b.className = 'gcb-fam'; return b; });
+    tete.className = 'gcb-comp'; ong.className = 'gcb-ong'; ong.setAttribute('role', 'group');
+    [tete, ong, boites[0], boites[1]].forEach(function (b) { zone.insertBefore(b, regl); });
+    var onglets = ['Ce qui rapporte', 'Ce qui coûte'].map(function (n, i) {
+      var b = document.createElement('button'), x = document.createElement('span'), t = document.createElement('b'); b.type = 'button'; x.textContent = n; b.appendChild(x); b.appendChild(t);
+      b.addEventListener('click', function () { ouvrir(i); }); ong.appendChild(b); return [b, t];
+    });
+    function ouvrir(i) { volet = i; onglets.forEach(function (o, k) { o[0].setAttribute('aria-pressed', k === i ? 'true' : 'false'); boites[k].hidden = k !== i; }); }
     p.comp.forEach(function (c, i) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = c[0]; b.setAttribute('aria-pressed', i ? 'false' : 'true');
       b.addEventListener('click', function () { val = c[1].map(function (L) { return L.slice(); }); maj.forEach(function (f) { f(); }); dessiner(b); }); tete.appendChild(b);
     });
+    function exclure(i, k) {      // relever et abaisser le même impôt, 63 et 65 ans : le dernier choix l’emporte
+      var l = p.fam[i][1][k]; if (val[i][k] <= mini(l)) return;
+      p.ex.forEach(function (e) { var a = e[0] === i && e[1] === k ? [e[2], e[3]] : e[2] === i && e[3] === k ? [e[0], e[1]] : null; if (a) val[a[0]][a[1]] = mini(p.fam[a[0]][1][a[1]]); });
+      maj.forEach(function (f) { f(); });
+    }
     var totaux = p.fam.map(function (F, i) {
       var d = document.createElement('details'), s = document.createElement('summary'), n = document.createElement('span'), t = document.createElement('b'), g = document.createElement('div'); d.className = 'gcb-f'; d.name = 'familles-budget';
-      n.textContent = F[0]; s.appendChild(n); s.appendChild(t); d.appendChild(s); g.className = 'gcb-l'; d.appendChild(g); boite.appendChild(d);
+      n.textContent = F[0]; s.appendChild(n); s.appendChild(t); d.appendChild(s); g.className = 'gcb-l'; d.appendChild(g); boites[i < p.n ? 0 : 1].appendChild(d);
       F[1].forEach(function (l, k) {
         var a = document.createElement('label'), e = document.createElement('input'), x = document.createElement('span'), m = document.createElement('i');
         if (l[0] === 'c') {
           a.className = 'gcb-case'; e.type = 'checkbox'; x.textContent = l[1]; m.textContent = un(l[3]); a.appendChild(e); a.appendChild(x); a.appendChild(m);
-          e.addEventListener('change', function () { val[i][k] = e.checked ? 1 : 0; dessiner(); }); maj.push(function () { e.checked = !!val[i][k]; });
+          e.addEventListener('change', function () { val[i][k] = e.checked ? 1 : 0; exclure(i, k); dessiner(); }); maj.push(function () { e.checked = !!val[i][k]; });
         } else {
-          a.className = 'gcb-curs'; e.type = 'range'; e.min = l[0] === 'is' ? 25 : 0; e.max = l[0] === 'an' ? 5 : l[0] === 'is' ? 33.5 : 3; e.step = l[0] === 'an' ? 1 : 0.5;
+          a.className = 'gcb-curs'; e.type = 'range'; e.min = mini(l); e.max = l[0] === 'is' ? 33.5 : l[0] === 'pt' ? 3 : 5; e.step = l[0] === 'an' ? 1 : 0.5;
           var ecrire = function () { x.innerHTML = l[1] + ' <b>' + lib(l, val[i][k]) + '</b>'; m.textContent = un(montant(l, val[i][k])); };
-          a.appendChild(x); a.appendChild(m); a.appendChild(e); e.addEventListener('input', function () { val[i][k] = +e.value; ecrire(); dessiner(); }); maj.push(function () { e.value = val[i][k]; ecrire(); });
+          a.appendChild(x); a.appendChild(m); a.appendChild(e); e.addEventListener('input', function () { val[i][k] = +e.value; exclure(i, k); ecrire(); dessiner(); }); maj.push(function () { e.value = val[i][k]; ecrire(); });
         }
         g.appendChild(a);
       });
       return t;
     });
-    maj.forEach(function (f) { f(); });
+    maj.forEach(function (f) { f(); }); ouvrir(0);
     var v = cad.curseurs([{ k: 'm', lab: 'Multiplicateur budgétaire', min: 0, max: 1.5, step: 0.1, val: 0.5, f: function (x) { return fr(x, 1); } }], function () { dessiner(); });
     function dessiner(bouton) {
       cad.vider();
       if (bouton !== true) Array.prototype.forEach.call(tete.children, function (b) { b.setAttribute('aria-pressed', b === bouton ? 'true' : 'false'); });
-      var B = [0, 0, 0, 0];
+      var B = [0, 0, 0, 0, 0, 0];
       p.fam.forEach(function (F, i) {
         var s = 0; F[1].forEach(function (l, k) { var x = montant(l, val[i][k]); s += x; B[l[2]] += x; });
         totaux[i].textContent = un(s); totaux[i].className = s > 0.04 ? '' : 'gcb-zero';
       });
-      var brut = B[0] + B[1] + B[2] + B[3], pib = 100 * brut / p.pib, net = brut * (1 - p.eps * v.m);
-      var W = Math.round(Math.min(720, Math.max(300, cad.hote.clientWidth || 640))), H = 104, d = 14, max = Math.max(160, Math.ceil((brut + 8) / 20) * 20), X = function (z) { return d + z / max * (W - 2 * d); };
-      var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', role: 'img', 'aria-label': 'Montant des mesures choisies et effort à réaliser', 'font-family': SANS }, cad.hote); svg.style.display = 'block';
-      for (var t = 0; t <= max; t += max > 200 ? 100 : 40) { el('line', { x1: X(t), y1: 28, x2: X(t), y2: 78, stroke: C.grille, 'stroke-width': 1 }, svg); var tx = el('text', { x: X(t), y: 94, 'text-anchor': 'middle', 'font-size': 12, fill: C.gris }, svg); tx.textContent = fr(t, 0); }
-      var x = 0; B.forEach(function (b, j) { if (b <= 0) return; var g = X(x), w = X(x + b) - g; el('rect', { x: g, y: 34, width: Math.max(1, w - 2), height: 38, fill: cols[j], rx: 2 }, svg); if (w > 34) { var e = el('text', { x: g + w / 2 - 1, y: 58, 'text-anchor': 'middle', 'font-size': 13, fill: '#fff' }, svg); e.textContent = fr(b, 1); } x += b; });
-      el('line', { x1: X(p.cible), y1: 22, x2: X(p.cible), y2: 80, stroke: C.encre, 'stroke-width': 2, 'stroke-dasharray': '5 4' }, svg);
-      var o = el('text', { x: X(p.cible) - 5, y: 17, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 600, fill: C.encre }, svg); o.textContent = 'objectif : ' + fr(p.cible, 0) + ' milliards d’euros';
-      cad.legende(noms.map(function (n, j) { return { nom: n, col: cols[j] }; }));
-      cad.cotes('<span><em>Mesures choisies</em> <b>' + mrd(brut) + ' d’euros</b>, soit ' + fr(pib, 1) + '\u00a0% du PIB</span><span><em>Reste à trouver</em> <b>' + mrd(Math.max(0, p.cible - brut)) + '</b></span><span><em>Part des dépenses et des retraites</em> <b>' + fr(brut ? 100 * B[0] / brut : 0, 0) + '\u00a0%</b></span><span><em>Activité à court terme</em> <b>' + signe(-v.m * pib, 1) + '\u00a0%</b></span><span><em>Gain net pour le solde public à court terme</em> <b>' + mrd(net) + '</b></span>'
-        + '<span class="gc-regime">Ouvrez une famille pour choisir ses mesures, ou partez d’une composition toute faite : la première représente à peu près l’effort envisagé pour la première année. Ces ordres de grandeur ne s’additionnent pas toujours, car plusieurs mesures frappent les mêmes personnes ou se recouvrent, et leurs effets sur les inégalités ne sont pas comptés.</span>');
+      var gain = B[0] + B[1] + B[2] + B[3], cout = B[4] + B[5], brut = gain - cout, pib = 100 * brut / p.pib, net = brut * (1 - p.eps * v.m), but = p.cible + cout, ecart = but - gain;
+      onglets[0][1].textContent = un(gain); onglets[1][1].textContent = un(cout);
+      var W = Math.round(Math.min(720, Math.max(300, cad.hote.clientWidth || 640))), H = 170, d = 14, max = Math.max(160, Math.ceil((Math.max(gain, but) + 8) / 20) * 20), X = function (z) { return d + z / max * (W - 2 * d); };
+      var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', role: 'img', 'aria-label': 'Montant des mesures choisies et effort à financer', 'font-family': SANS }, cad.hote); svg.style.display = 'block';
+      for (var t = 0; t <= max; t += max > 200 ? 100 : 40) { el('line', { x1: X(t), y1: 18, x2: X(t), y2: 142, stroke: C.grille, 'stroke-width': 1 }, svg); var tx = el('text', { x: X(t), y: 160, 'text-anchor': 'middle', 'font-size': 12, fill: C.gris }, svg); tx.textContent = fr(t, 0); }
+      function titre(y, txt) { var o = el('text', { x: X(0), y: y, 'font-size': 13, 'font-weight': 600, fill: C.encre, stroke: C.fond, 'stroke-width': 4, 'paint-order': 'stroke' }, svg); o.textContent = txt; }
+      function barre(y, L) { var x = 0; L.forEach(function (q) { if (q[0] <= 0) return; var g = X(x), w = X(x + q[0]) - g; el('rect', { x: g, y: y, width: Math.max(1, w - 2), height: 34, fill: q[1], rx: 2 }, svg); if (w > 34) { var e = el('text', { x: g + w / 2 - 1, y: y + 22, 'text-anchor': 'middle', 'font-size': 13, fill: '#fff' }, svg); e.textContent = fr(q[0], 1); } x += q[0]; }); }
+      titre(14, 'Ressources trouvées : ' + mrd(gain) + ' d’euros'); barre(22, B.slice(0, 4).map(function (b, j) { return [b, cols[j]]; }));
+      titre(82, 'Effort à financer : ' + mrd(but) + ' d’euros'); barre(90, [[p.cible, C.gris], [B[4], cols[4]], [B[5], cols[5]]]);
+      el('line', { x1: X(but) - 1, y1: 18, x2: X(but) - 1, y2: 142, stroke: C.encre, 'stroke-width': 2, 'stroke-dasharray': '5 4' }, svg);
+      cad.legende(noms.slice(0, 4).map(function (n, j) { return { nom: n, col: cols[j] }; }).concat([{ nom: 'redressement des comptes', col: C.gris }, { nom: noms[4], col: cols[4] }, { nom: noms[5], col: cols[5] }]));
+      cad.cotes('<span><em>' + (ecart >= 0.05 ? 'Reste à trouver' : 'Marge au-delà de l’objectif') + '</em> <b>' + mrd(Math.abs(ecart)) + '</b></span><span><em>Effort net, coûts déduits</em> <b>' + mrd(brut) + ' d’euros</b>, soit ' + fr(pib, 1) + '\u00a0% du PIB</span><span><em>Part des économies dans les ressources</em> <b>' + fr(gain ? 100 * B[0] / gain : 0, 0) + '\u00a0%</b></span><span><em>Activité à court terme</em> <b>' + signe(-v.m * pib, 1) + '\u00a0%</b></span><span><em>Gain net pour le solde public à court terme</em> <b>' + mrd(net) + '</b></span>'
+        + '<span class="gc-regime">Choisissez d’un côté les mesures qui rapportent, de l’autre celles qui coûtent, ou partez d’une composition toute faite : la première représente à peu près l’effort envisagé pour la première année. Stabiliser la dette demande 126 milliards d’euros, et chaque dépense nouvelle ou baisse d’impôt s’y ajoute. Ces ordres de grandeur, établis pour 2030 ou 2035, ne s’additionnent pas toujours, car plusieurs mesures frappent les mêmes personnes ou se recouvrent, et leurs effets sur les inégalités ne sont pas comptés.</span>');
     }
     dessiner(true); relancer(zone, function () { dessiner(true); });
   };

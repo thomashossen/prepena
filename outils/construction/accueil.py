@@ -10,7 +10,7 @@ import os
 import re
 
 FIGURES = [
-    ('composerBudget', 'chapitre-5/5-3-1-3-*.html', 'Comment redresser les comptes publics ?', 'Choisissez parmi 46 leviers'),
+    ('composerBudget', 'chapitre-5/5-3-1-3-*.html', 'Comment redresser les comptes publics ?', 'Choisissez parmi 65 mesures'),
     ('tauxPays', 'chapitre-4/4-2-2-1-*.html', 'À quel taux chaque pays emprunte-t-il ?', 'La zone euro depuis 1993'),
     ('merite', 'chapitre-3/3-2-3-1-*.html', 'Qui fixe le prix de l’électricité ?', 'Changez la demande et le prix du gaz'),
     ('milleEuros', 'chapitre-5/5-3-1-2-*.html', 'Où vont 1 000 euros d’argent public ?', 'Dépenses et recettes de 2025'),
